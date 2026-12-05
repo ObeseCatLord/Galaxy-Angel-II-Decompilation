@@ -42,10 +42,16 @@ This repository holds the decompiled code, the database and the tools. It is bui
 checked against the recompiled game, which you generate from your own discs with the port's tools. No game code
 or data is included here.
 
-1. Set up the [Galaxy Angel II PC port](https://github.com/ObeseCatLord/Galaxy-Angel-II-PC) and generate the game
-   programs from your discs.
+The runtime side this attaches to (the native-function registry, the lockstep harness, the fast-path/decline
+support) is on the port's development branch and is not in a public release of the
+[Galaxy Angel II PC port](https://github.com/ObeseCatLord/Galaxy-Angel-II-PC) yet, so building this repository is
+currently only possible in that development setup. Once it is public:
+
+1. Set up the port and generate the game programs from your discs.
 2. Configure the runtime with `-DGA2_EXTRA_CMAKE=<this repo>/cmake/attach.cmake` (clang is recommended).
 3. Build. Unit tests: `ga2d_tests` and the `ga2d_snd_*_tests`.
+
+`tools/status.py` and `tools/progress.py` run on their own (Python 3, standard library only).
 
 Analysis tools that read the original programs take the location of your extracted files from `GA2_PRIVATE`.
 
