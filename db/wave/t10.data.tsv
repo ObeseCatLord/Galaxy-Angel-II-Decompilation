@@ -1,0 +1,7 @@
+name	zettai_addr	note
+Word_2cf780	2cf780	pointer word tested and set by C04841 (the record at most once)
+Word_2cf774	2cf774	word set by C04837
+Obj_7fe0d0	7fe0d0	first of three static objects written by C04933
+Obj_7fe0e0	7fe0e0	second of three static objects written by C04933 (first + 0x10)
+Obj_7fe160	7fe160	third of three static objects written by C04933 (first + 0x90)
+Block_2cef90	2cef90	block of 0x3d0 bytes initialised by C04737

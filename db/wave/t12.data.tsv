@@ -1,0 +1,8 @@
+name	zettai_addr	note	override
+NamedTableArg_2bcf00	2bcf00	pointer argument of Common_NamedTableHasWord24OfWord0 in C01245 (lui 0x2c / addiu -0x3100)	
+Word_2cca70	2cca70	word tested for non-zero by C01248 (lui 0x2d / lw -0x3590)	
+WordTable_2fd15c	-	word table indexed by the argument (1..7) in C01704 (mugen-1 lui 0x30 / lw -0x2ea4 at index*4)	mugen-1=2fd15c,eigou-1=30b73c
+RangeLow_2fa998	-	six words: lower bound per axis read by C01271 (mugen-1 lui 0x30 / addiu -0x5668)	mugen-1=2fa998,eigou-1=308da0
+RangeHigh_2fa9b0	-	six words: upper bound per axis read by C01271 (mugen-1 lui 0x30 / addiu -0x5650)	mugen-1=2fa9b0,eigou-1=2e74b0
+EffectTable36_2e46a8	2e46a8	table of 36-byte entries C03288 reads (lui 0x2e / ldr 0x46a8)	
+EffectTable28_2e48c8	2e48c8	table of 28-byte entries C03288 reads (lui 0x2e / addiu 0x48c8)	

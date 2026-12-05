@@ -1,0 +1,6 @@
+name	zettai_addr	note	override
+GamePtr_2cca6c	2cca6c	global pointer to the game object (lui 0x2d / lw -0x3594 on zettai, lui 0x2f / lw -0x7044 on mugen-1)	
+GameWord_2cca74	2cca74	word 8 bytes after the game object pointer; C01754 returns whether it is non-zero (lui 0x2d / lw -0x358c on zettai)	
+ThresholdTable5_2decf0	2decf0	five signed thresholds copied to the stack by C01600 (lui 0x2e / addiu -0x1310 on zettai)	
+VtblCEnemyUnitModel_2d57b8	2d57b8	vtable of CEnemyUnitModel stored at +0 by the constructor C06945 (lui 0x2d / addiu 0x57b8 on zettai; name vtbl_CEnemyUnitModel from the program's symbols)	mugen-1=0,eigou-1=0,eigou-2=0
+Word_2cd36c	2cd36c	word cleared by the CEnemyUnitModel constructor C06945 (lui 0x2d / sw -0x2c94 on zettai)	mugen-1=0,eigou-1=0,eigou-2=0

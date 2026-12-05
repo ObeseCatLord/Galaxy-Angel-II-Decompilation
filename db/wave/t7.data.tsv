@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+Word_2e8fbc	-	pointer to the image manager object read by C02550 (mugen-1 lui 0x2f / lw -0x7044; eigou-1 0x2f7070, eigou-2 0x2ea06c)	mugen-1=2e8fbc,eigou-1=2f7070,eigou-2=2ea06c
+Table_2fe718	-	256 byte index table read by C02209 (mugen-1 lui 0x30 / addiu -0x18e8; eigou-1 0x30cc58 (lui 0x31 / -0x33a8), eigou-2 0x2ffb48 (lui 0x30 / -0x4b8))	mugen-1=2fe718,eigou-1=30cc58,eigou-2=2ffb48
+Table_2e3198	2e3198	word table indexed by the value Game_GetWord2F4 returns, read by C02588 (zettai lui 0x2e / addiu 0x3198; mugen-2 0x2e4e38, mugen-1 0x3006e8, eigou-1 0x30ec88, eigou-2 0x301b18)	mugen-2=2e4e38,mugen-1=3006e8,eigou-1=30ec88,eigou-2=301b18

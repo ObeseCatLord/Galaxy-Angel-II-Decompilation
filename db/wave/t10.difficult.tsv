@@ -1,0 +1,1 @@
+C04643	the function reads its own stack slots at sp+0x10/0x20/0x30/0x40 (ld before any store, and bytes 0x43..0x47) and ors the stale bits into the globals it writes (the structure at zettai 0x7f9640); a native cannot reproduce the recompiled stack garbage (same finding as the earlier waves)

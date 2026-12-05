@@ -1,0 +1,23 @@
+name	zettai_addr	note
+Vtbl_CDeviceController	2d3db0	virtual table of CDeviceController (db/classes.tsv zettai.vtable); stored at +0 by C00331
+FcacheEnabled_4e90e8	4e90e8	flag word of the file cache (common/fcache.c string): zero makes C00206/C00211 return -1
+FcacheHead_4e90ec	4e90ec	head of the file cache's list of entries (next at +0x88, previous at +0x8c; name at +0)
+FcacheTail_4e90f0	4e90f0	tail of the file cache's list of entries
+ItemTable_2b6958	2b6958	table of 256 records of 0x2c bytes initialised by C00818 (word +0x10 = -1, the rest 0 except +0xc)
+PoolS_2b9558	2b9558	first of two 0x20-word node pools set up by C00818 (+0xc sentinel, +0x18 count, +0x20 nodes of 12 bytes); C00808 moves nodes from it
+PoolA_2ba178	2ba178	second node pool set up by C00818 (same layout as PoolS_2b9558; +4 points to its list head); C00808 moves nodes into it
+AngleKeyTable_2bae00	2bae00	16 ints (angles) indexed by the keys C00934 produces; interpolated by C00935 and C00936
+Word_2bca94	2bca94	limit compared at the end of C00956
+Word_2bcaa0	2bcaa0	flag word of C00956 (bit 1 set skips the name searches)
+Word_2bcaa8	2bcaa8	word read by C00956
+Word_2bcaac	2bcaac	word read by C00956
+Word_2bcabc	2bcabc	word compared with Word_2bce74 by C00971
+Word_2bce60	2bce60	word read by C00956
+Word_2bce74	2bce74	word read by C00956 and C00971
+Word_2bce78	2bce78	word read by C00956
+Word_2bce7c	2bce7c	word read by C00956
+Ptr_2bcea0	2bcea0	pointer to a list of 0x30-byte name strings, ended by an empty one (C00956)
+Str_2bcca1	2bcca1	name searched in the named table by C00956 (first search)
+Str_2dc810	2dc810	name searched by C00956 (second search)
+Str_2bcdfc	2bcdfc	name searched by C00956 (third search)
+Str_2bccc0	2bccc0	name searched by C00956 (fourth search)

@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+SlotMgr_2b68e0	2b68e0	global pointer passed as the first argument of Common_IsSlotFlagSet / Common_ActivateSlot by C03566 and C03617 (lui 0x2b / lw 0x68e0 on zettai; lui 0x2d / lw 0x2de0 on mugen-1)	
+GamePtr_2cca6c	2cca6c	global game object pointer read by C02872 (lui 0x2f / lw -0x7044 on mugen-1); its word at +0xa90 (+0xb9c on eigou-1) is a float	
+Word_2cda28	-	word returned by C07214 (lui 0x2d / lw -0x25d8 on zettai, -0xab8 on mugen-2); the cluster exists on zettai and mugen-2 only	mugen-2=2cf548,zettai=2cda28

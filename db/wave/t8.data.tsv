@@ -1,0 +1,2 @@
+name	zettai_addr	note
+DataObj_2e43f0	2e43f0	data object whose address C03232 returns (lui 0x2e / addiu 0x43f0 on zettai; 0x2e/0x6090 on mugen-2, 0x30/0x1ac0 on mugen-1, 0x30/0x2ef0 on eigou-2, 0x31/0x130 on eigou-1)
