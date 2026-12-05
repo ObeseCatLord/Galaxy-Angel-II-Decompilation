@@ -1,0 +1,269 @@
+# MultiStream (STREAM.IRX, identical on all five discs): the functions of the release module found by the static view (image offsets). name: from a string of the module (S) / the SDK (K) / ours (guess); tag: V verified by a string or SDK semantics, I inferred; host: where it is translated. See docs/snd/STREAM.md.
+offset	size	name	name_source	tag	host
+0	160	_start (module entry)	guess	V	
+a0	320	SplitInterleaved	guess	I	xfer.cpp
+1e0	640	DSP_CalibrateTransferTiming	guess	I	
+460	1352	DSP_ProcessBlock	guess	I	
+9a8	1268		guess		
+e9c	436	DSP_FetchBlock	guess	V	
+1050	568	SOUND_DSP_SetEffect ( name)	guess	I	
+1288	472	DSP_EffectDelay	guess	I	
+1460	400	DSP_EffectFlange	guess	I	
+15f0	160	DSP_InitPitchTypes5_6	guess	I	
+1690	588	DSP_EffectTypes5_6	guess	I	
+18dc	1156	SOUND_InitDSPEngine / SOUND_DSP_OnOff / param setter	S	V	
+1d60	536	DSP_AllocInputBuffers	guess	I	
+1f78	56		guess		
+1fb0	56	WaitVoiceTrans	guess	I	
+1fe8	32	DSP_Thread	guess	I	
+2008	296		guess		
+2130	140		guess		
+21bc	48		guess		
+21ec	228	DSP_EffectType3 (soft clip, prints "k=%x")	guess	V	
+22d0	244	SOUND_DSP_InitFlange	S	V	
+23c4	124		guess		
+2440	76		guess		
+248c	116		guess		
+2500	284	DSP_EffectType4	guess	I	
+261c	144		guess		
+26ac	188		guess		
+2768	172		guess		
+2814	108	DSP_ClearByTag	guess	I	
+2880	64		guess		
+28c0	248	DSP_EffectType8	guess	I	
+29b8	120		guess		
+2a30	124		guess		
+2aac	148		guess		
+2b40	264		guess		poll.cpp
+2c48	84		guess		
+2c9c	92		guess		
+2cf8	88	SOUND_CloseDSP	S	V	
+2d50	136		guess		engine.cpp
+2dd8	76		guess		engine.cpp
+2e24	60	DSP_CheckVoiceTransDone	guess	I	
+2e60	468	DisplayDMAInfo	guess	V	
+3034	700	DisplayStream	guess	V	init.cpp
+32f0	856	SOUND_DisplayStats	S	V	init.cpp
+3648	540	SOUND_InitStreams	guess	I	init.cpp
+3864	1008	StopStreamChannel	guess	I	streams.cpp
+3c54	1308	SOUND_PlayStream	S	V	streams.cpp
+4170	1964	StartStream	S	V	engine.cpp
+491c	620	SOUND_AppendStream	S	V	streams.cpp
+4b88	612	StartCdRead	guess	I	cdread.cpp
+4dec	408	CdCallback	guess	V	cdread.cpp
+4f84	592	SOUND_FindEndOfData	S	V	cdread.cpp
+51d4	3840	CdStageStep (CD read completion + next-issue state machine)	guess	I	cdread.cpp
+60d4	588	CDError_PauseStreams	S	V	cdread.cpp
+6320	1040	CDError_ResumeStreams	guess	I	cdread.cpp
+6730	1780	StreamerThread (body of SOUND_CheckUpdate; string appears in it)	guess	V	engine.cpp
+6e24	304	SOUND_CheckForNextLoad	S	V	engine.cpp
+6f54	512	CheckBufferHalf	guess	I	engine.cpp
+7154	696	SnapshotChannel	guess	I	engine.cpp
+740c	284	PrepareStart	guess	I	engine.cpp
+7528	1056	LoadSlotManager	guess	I	engine.cpp
+7948	328	PollVoicePositions	guess	I	engine.cpp
+7a90	560	QueueChannelLoad	guess	I	engine.cpp
+7cc0	216	AdvanceMibCounter	guess	I	cdread.cpp
+7d98	1176	StreamReadyToDie (string in unknown-flag message)	guess	I	xfer.cpp
+8230	360	FirstHalfTransfer	guess	I	xfer.cpp
+8398	556	SkipStreamHeader	guess	V	xfer.cpp
+85c4	600	HandleSPUTrans_part	guess	I	xfer.cpp
+881c	2324	SOUND_HandleSPUTrans (body)	guess	I	xfer.cpp
+9130	528	SaveSegmentState	guess	I	cdread.cpp
+9340	844	RequestRead (queue a chunk)	guess	I	cdread.cpp
+968c	272	LoadFileSlotInfo	guess	I	streams.cpp
+979c	364	SOUND_AllocateStreamBuffer	S	V	streams.cpp
+9908	396	SOUND_ResizeSPUBuffer	S	V	streams.cpp
+9a94	324	Stream_ResizeStreamBuffer	S	V	streams.cpp
+9bd8	432	SPU_Init (string tags it sce_adpcm_loop)	guess	I	voices.cpp
+9d88	3088		guess		poll.cpp
+a998	928	SOUND_PlaySFX	S	V	
+ad38	796	SOUND_PauseAll	guess	I	voices.cpp
+b054	900	SOUND_PauseVoiceRange	guess	I	
+b3d8	2236	SOUND_ResumeAll	guess	I	voices.cpp
+bc94	2084	SOUND_ResumeVoiceRange	guess	I	
+c4b8	5948		guess		message.cpp (RPC entry 0x15e34 + dispatcher)
+dbf4	444	SOUND_StreamAddSPUChannel	S	V	
+ddb0	1224	StreamService (advance/start state machine step)	guess	I	engine.cpp
+e278	452	SyncPairPitch	guess	I	engine.cpp
+e43c	244	PollVoiceStates	guess	I	engine.cpp
+e530	424	ServiceSFXAutoStop	guess	I	engine.cpp
+e6d8	372	SOUND_ResetReverb / DisableReverb	guess	I	voices.cpp
+e84c	352	SOUND_VoiceReverbOn	guess	I	voices.cpp
+e9ac	356	SOUND_VoiceReverbOff	guess	I	voices.cpp
+eb10	624	SOUND_ChainStreams	S	V	
+ed80	444	SOUND_GetFileInfo	S	V	files.cpp
+ef3c	548	SOUND_FreeFileID	S	V	files.cpp
+f160	924	SOUND_CreateFileInfo (inlines SOUND_SetFileInfo + SOUND_StoreHOST0FileName)	S	V	
+f4fc	392	SOUND_FreeALLFileIDs	S	V	
+f684	324	SOUND_GetSpotFXSlot	S	V	
+f7c8	388	SOUND_InitCD	S	V	voices.cpp
+f94c	1360	SOUND_SetStreamChild_Int	S	V	streams.cpp
+fe9c	4740	SOUND_StreamKeyOn (name in strings of caller: "Key On Failed!")	guess	I	engine.cpp
+11120	408	SOUND_StopStream (stop by stream id, or by voice id+0x40)	guess	I	streams.cpp
+112b8	492	SOUND_CheckSPUMemory	S	V	engine.cpp
+114a4	400	SOUND_StreamDissableKeyOn (sic)	S	V	
+11634	2448	SOUND_StreamEnableKeyOn (release key-on held by 114a4)	guess	I	
+11fc4	988	SOUND_SetStreamParent	S	V	streams.cpp
+123a0	376	SOUND_SetStreamLoadSource	S	V	
+12518	348	SOUND_StreamIgnoreVAGPitch	S	V	
+12674	536	SOUND_InitPCMPlayback	S	V	
+1288c	904	PCM_ToAutoDMALayout (copy/duplicate into 0x200-byte L/R blocks)	guess	I	xfer.cpp
+12c14	368	SOUND_HandleSPUTrans (string says "moved code") flush-silence	guess	I	xfer.cpp
+12d84	624	StreamEE_RpcNotify (reverse RPC "fast load")	guess	V	xfer.cpp
+12ff4	372	SOUND_VoiceMixOn (msg 0x55)	guess	V	
+13168	376	SOUND_VoiceMixOff (msg 0x56)	guess	V	
+132e0	424	StreamQueueXfer	guess	V	xfer.cpp
+13488	200	StreamResetXferQueue	guess	V	xfer.cpp
+13550	360	SpuXferPump	guess	V	xfer.cpp
+136b8	512	SpuStreamTick	guess	V	xfer.cpp
+138b8	404	SpuStartSlotXfer	guess	I	xfer.cpp
+13a4c	692	StreamChunkDone_Start	guess	I	xfer.cpp
+13d00	512	StreamPrepareFirstChunk	guess	I	xfer.cpp
+13f00	324	StreamInterleaveGate	guess	I	xfer.cpp
+14044	408	StreamMonitorSpuPtr	guess	I	xfer.cpp
+141dc	352	StreamCheckHalfCrossed	guess	I	xfer.cpp
+1433c	472	StreamPrepareRefill	guess	I	xfer.cpp
+14514	436	StreamContinueChunk	guess	I	xfer.cpp
+146c8	300	StreamWaitSpuClear	guess	I	xfer.cpp
+147f4	1120	StreamAfterXfer	guess	I	xfer.cpp
+14c54	540	StreamPlayPosTrack	guess	I	xfer.cpp
+14e70	484	SOUND_SetVoiceVolumeSlide (msg 0x60)	guess	I	engine.cpp
+15054	712	VoiceVolSlideStep	guess	I	engine.cpp
+1531c	580	SOUND_SetStreamPriority (msg 0x64)	S	V	
+15560	340	StreamBuildPriorityList	guess	I	engine.cpp
+156b4	472	SOUND_ATWinMonOpenFile (msg 0x68)	S	V	
+1588c	140		guess		timer.cpp
+15918	60	StartStreamTimer	guess	V	init.cpp (inline)
+15954	176	InitStreamTimer	guess	V	init.cpp (inline)
+15a04	368	SOUND_SetReverb (msg 0x13, only when word1 != 0)	guess	I	voices.cpp
+15b74	76	SOUND_SetReverbDepth (msg 0x15)	guess	V	
+15bc0	192	SOUND_ReverbSendOff (msg 0x17)	guess	I	
+15c80	200	SOUND_ReverbSendOn (msg 0x16)	guess	I	
+15d48	120	SOUND_PatchSFX (msg 0x1c)	S	V	
+15dc0	116	RpcServerThread	guess	V	
+15e34	72	RpcDispatch	guess	V	message.cpp
+15e7c	240	SOUND_SetStreamBuffer helper (msg 0x73 inlined in F_c4b8)	guess	V	
+15f6c	120	SetMasterVolume	guess	I	
+15fe4	68	CreateStreamThread	guess	V	
+16028	44	SpuTransIntrHandler	guess	V	engine.cpp
+16054	248	SetupSpuVoice	guess	I	
+1614c	76		guess		
+16198	132	SOUND_GetSFXSlot (string ">>>>>ERROR: GetSFXSlot")	S	V	
+1621c	328	SetVoiceVolume	guess	V	engine.cpp
+16364	108	SetVoicePitch	guess	V	voices.cpp
+163d0	52	SOUND_SetEEStreamHook (msg 0x11)	guess	I	
+16404	16	SOUND_ClearEEStreamHook (msg 0x12)	guess	I	
+16414	68	SOUND_QueryFreeIOPMem (msg 0x2d)	guess	I	
+16458	448	SOUND_SetFileInfo (msg 0x1e)	S	V	files.cpp
+16618	304	SOUND_AllocateFileMemory (msg 0x23)	S	V	init.cpp
+16748	144	SOUND_FreeFileMemory (msg 0x24)	S	V	
+167d8	136	SOUND_FreeSpotFXMemory (msg 0x26)	S	V	
+16860	240	SOUND_AllocateSpotFXMemory (msg 0x25)	S	V	init.cpp
+16950	124	SOUND_FreeAllSpotFXIDs (msg 0x27)	S	V	init.cpp
+169cc	176	SOUND_FreeSpotFXID (msg 0x28)	S	V	
+16a7c	380	SOUND_StoreHOST0FileName (msg 0x22)	S	V	
+16bf8	324	SOUND_SetFileOffsetAndPlaySize (msg 0x29)	S	V	files.cpp
+16d3c	232	AddLoadedBytes	guess	I	cdread.cpp
+16e24	180	DetectTrayOpen	guess	V	cdread.cpp
+16ed8	156	StreamStopIfSilent	guess	I	engine.cpp
+16f74	636		guess		cdread.cpp
+171f0	32	Voice_ToCore	guess	V	stream_driver.h
+17210	48	Voice_InCore	guess	V	stream_driver.h
+17240	144	SOUND_CheckStream	S	V	streams.cpp
+172d0	372	SOUND_SetStreamTrack_Int (msg 0x30)	S	V	
+17444	108		guess		
+174b0	320	SOUND_TransferDataToEE (SifDma wrapper)	guess	V	xfer.cpp
+175f0	268	SOUND_GetFileIDInfo (msg 0x33)	S	V	
+176fc	348	SOUND_TransIOPToSPU (scream extern SPU mem trans func; msg 0x34)	S	V	
+17858	196	SOUND_CheckUpdate	guess	V	
+1791c	192	SOUND_RestartFromCDError (msg 0x35 inlined)	guess	V	
+179dc	100	SOUND_CheckDisc (msg 0x37 inlined)	guess	I	
+17a40	144	SOUND_EXTERNAL_CDErrorPause (msg 0x36)	S	V	
+17ad0	124	SOUND_EXTERNAL_CDErrorPause restart (msg 0x38)	S	V	
+17b4c	220	SilenceManagedVoices	guess	V	voices.cpp
+17c28	32	SOUND_ClearCdCallback (msg 0x3a)	guess	I	message.cpp (inline)
+17c48	52	SOUND_DisableSpuTransIntr (msg 0x3b)	guess	V	message.cpp (inline)
+17c7c	60	SOUND_EnableSpuTransIntr (msg 0x3c)	guess	V	message.cpp (inline)
+17cb8	288	SOUND_HandleSPUTrans (string)	S	V	xfer.cpp
+17dd8	88	SOUND_MarkVoice (msg 0x3f inlined)	guess	I	
+17e30	88	SOUND_StopDTS	S	V	
+17e88	88	SOUND_SetDTSMode (msg 0x3d inlined)	S	V	
+17ee0	112	SOUND_SetOutput (msg 0x41)	S	V	
+17f50	36	SetOutputPCM	guess	I	
+17f74	36	SetOutputBitstream	guess	I	
+17f98	236	SOUND_ModifyEETransferAddress (msg 0x42 inlined)	S	V	
+18084	356	SOUND_SetPCMType (msg 0x46)	S	V	
+181e8	248	SOUND_StartPCM (msg 0x4b)	S	V	voices.cpp
+182e0	176	SOUND_ClosePCMBuffer (msg 0x4f)	S	V	
+18390	180	SOUND_StopPCM (msg 0x4c)	S	V	streams.cpp (UNVERIFIED)
+18444	96	SOUND_PausePCM (msg 0x59)	guess	I	voices.cpp
+184a4	176	SOUND_ResumePCM (msg 0x5a)	guess	I	voices.cpp
+18554	96	SOUND_SetPCMVolume (msg 0x48 case)	guess	I	
+185b4	80		guess		
+18604	228	SOUND_SetStreamStartPosition (msg 0x4a inlined)	S	V	
+186e8	280	SOUND_InitPCMPlaybackNoStream (msg 0x4d)	S	V	
+18800	32	Delay40us	guess	V	engine.cpp
+18820	260	SOUND_InitINTERNALFastLaod (msg 0x51)	S	V	init.cpp
+18924	16	StreamLockOff	guess	I	message.cpp (inline)
+18934	20	StreamLockOn	guess	I	message.cpp (inline)
+18948	104	StreamBufferHalfNotify	guess	I	xfer.cpp
+189b0	224		guess		cdread.cpp
+18a90	200	SOUND_AllVoiceMixOn (msg 0x53)	guess	I	
+18b58	192	SOUND_AllVoiceMixOff (msg 0x54)	guess	I	
+18c18	48	SOUND_MixOn (msg 0x57)	guess	I	
+18c48	48	SOUND_MixOff (msg 0x58)	guess	I	
+18c78	144	StreamChunkDone_Cont	guess	I	xfer.cpp
+18d08	220	StreamChunkDone_Clear	guess	I	xfer.cpp
+18de4	260	StreamAdvanceHalf	guess	I	xfer.cpp
+18ee8	116	StreamGetNAX	guess	V	xfer.cpp
+18f5c	144	StreamSpuPtrInRing	guess	I	xfer.cpp
+18fec	176	StreamComputeChunk	guess	I	xfer.cpp
+1909c	200	StreamQueueRawXfer	guess	I	xfer.cpp
+19164	140	StreamXferBlocked	guess	I	xfer.cpp
+191f0	108	StreamRawDone	guess	I	xfer.cpp
+1925c	244	StreamXferComplete	guess	I	xfer.cpp
+19350	348		guess		
+194ac	104	SOUND_SetSwitch (msg 0x5b)	S	V	
+19514	104	SOUND_SetParam (msg 0x5c)	S	V	
+1957c	104	SOUND_SetAddr (msg 0x5d)	S	V	
+195e4	104	SOUND_SetCoreAttr (msg 0x5e)	S	V	
+1964c	48	SOUND_BlockTrans (msg 0x5f)	guess	V	
+1967c	48	InRange	guess	V	
+196ac	64	SlideRateCode	guess	I	engine.cpp
+196ec	188	VolSlideTick	guess	I	engine.cpp
+197a8	140	VolSlideCancelManaged	guess	I	voices.cpp
+19834	44	VolSlideCancel	guess	V	message.cpp (inline)
+19860	256	SOUND_SetPitchMask (msg 0x61)	guess	I	
+19960	104	SOUND_SetThreadPriority (msg 0x62)	S	V	
+199c8	144	SOUND_SetMIBEndOffset (msg 0x63)	S	V	streams.cpp
+19a58	144	SOUND_SetAppendMIBEndOffset (msg 0x74)	S	V	streams.cpp
+19ae8	124	SOUND_SetReverbAreas (msg 0x67)	guess	I	voices.cpp
+19b64	212	PickChannelByPriority	guess	I	engine.cpp
+19c38	204	SOUND_ATWinMonCloseFile (msg 0x69)	S	V	
+19d04	40	CallHostCallback	guess	I	cdread.cpp
+19d2c	256	SOUND_SetSFXPlayOffset (msg 0x6a)	S	V	
+19e2c	252		guess		
+19f28	136	StreamSetSpuRange	guess	I	xfer.cpp
+19fb0	96	StreamPlayedTick	guess	I	xfer.cpp
+1a010	76	StreamVoiceId	guess	I	streams.cpp
+1a05c	20	SOUND_SetVoiceMasks (msg 0x72)	guess	I	message.cpp (inline)
+1a070	180	_AdpcmSetMarkClearEND (string)	guess	V	cdread.cpp
+1a124	184	_AdpcmSetMarkRESTART (string)	guess	V	cdread.cpp
+1a1dc	184	_AdpcmSetMarkRESTART (duplicate)	guess	V	cdread.cpp
+1a294	184	_AdpcmSetMarkEND (string)	guess	V	cdread.cpp
+1a34c	168	_AdpcmSetMarkSTART (string)	guess	V	cdread.cpp
+1a3f4	192	_AdpcmSetMarkFINAL (string)	guess	V	cdread.cpp
+1a4b4	88	AdpcmAddrInBuffer	guess	V	xfer.cpp
+1a50c	52	StreamOwner	guess	V	xfer.cpp
+1a540	24	Abs	guess	V	
+1a558	64	WakeRpcThread	guess	I	cdread.cpp
+1a598	224	SOUND_CloseStreamBuffer (msg 0x0f inlined)	S	V	
+1a678	92	StreamThreadEnterCritical	guess	I	cdread.cpp
+1a6d4	128	StreamThreadLeaveCritical	guess	I	cdread.cpp
+1a754	116	ReadModeLookup	guess	I	
+1a7c8	316		guess		
+1a904	188	StartCdRead	guess	V	cdread.cpp
+1a9c0	244		guess		cdread.cpp
+1aab4	120	SearchForFileID (string "SearchForFileID...ID not found")	guess	V	cdread.cpp
+1ab2c	168	GetSpotFXFreeSlot (same logic as F_f684 body)	guess	V	

@@ -1,0 +1,39 @@
+name	cluster	signature	src	notes	flags
+Game_GetBit0OfWord6C	C01519	u32(gptr<void> self)	game/n4c_small.cpp	descriptive: bit 0 of the word at +0x6c	
+Game_GetWord90ViaLink14	C02349	u32(gptr<void> self)	game/n4c_small.cpp	descriptive: word +0x90 of the object at +0x14	
+Game_GetWord8CViaLink14	C02350	u32(gptr<void> self)	game/n4c_small.cpp	descriptive: word +0x8c of the object at +0x14	
+Game_GetWord20IfWord24	C02568	u32(gptr<void> self)	game/n4c_small.cpp	descriptive: word +0x20 when word +0x24 is not 0, else 0	
+Game_GetBit1OfWord0	C03316	u32(gptr<void> self)	game/n4c_small.cpp	descriptive: bit 1 of the word at +0	
+Game_GetBit4OfWord48	C03610	u32(gptr<void> self)	game/n4c_small.cpp	descriptive: bit 4 of the word at +0x48	
+Game_GetBit6OfWord48	C03613	u32(gptr<void> self)	game/n4c_small.cpp	descriptive: bit 6 of the word at +0x48	
+CLODModel::GetAddr64	C06390	gptr<void>(gptr<void> self)	game/n4c_small.cpp	class from RTTI (db/classes.tsv), vtable slot 8; method name descriptive: word at +4 plus 0x64	
+CLODModel::GetAddr68Elem	C06391	gptr<void>(gptr<void> self, u32 idx)	game/n4c_small.cpp	class from RTTI, vtable slot 9; descriptive: word at +4 plus 0x68 plus idx*4	
+CLODModel::GetAddrD0	C06394	gptr<void>(gptr<void> self)	game/n4c_small.cpp	class from RTTI, vtable slot 12; descriptive: word at +4 plus 0xd0	
+CLODModel::GetAddr90	C06397	gptr<void>(gptr<void> self)	game/n4c_small.cpp	class from RTTI, vtable slot 15; descriptive: word at +4 plus 0x90	
+CEnemyUnitModel::GetAddr64	C06470	gptr<void>(gptr<void> self)	game/n4c_small.cpp	class from RTTI (db/vtables.tsv), vtable slot 8; descriptive: word +8 of the object at +0x14 plus 0x64	
+CEnemyUnitModel::GetAddr68Elem	C06471	gptr<void>(gptr<void> self, u32 idx)	game/n4c_small.cpp	class from RTTI, vtable slot 9; descriptive	
+CEnemyUnitModel::GetAddrD0	C06474	gptr<void>(gptr<void> self)	game/n4c_small.cpp	class from RTTI, vtable slot 12; descriptive	
+CEnemyUnitModel::GetAddr90	C06477	gptr<void>(gptr<void> self)	game/n4c_small.cpp	class from RTTI, vtable slot 15; descriptive	
+Math_Orient2D	C01772	f32(f32 x0, f32 y0, f32 x1, f32 y1, f32 px, f32 py)	game/n4c_small.cpp	descriptive: 2D edge function (cross product) of a point against a segment	
+Game_PointInTriangle	C01771	u32(u32 unk_a0, gptr<f32> tri, f32 px, f32 py)	game/n4c_small.cpp	descriptive: point-in-triangle by three edge functions; a0 unused	
+HandleTable_Find	C06109	gptr<void>(gptr<void> self, u32 handle)	game/n4c_misc.cpp	descriptive: slot address of a handle (index low 16 bits, generation high 16 bits)	
+HandleTable_Get	C06099	gptr<void>(gptr<void> self, u32 handle)	game/n4c_misc.cpp	descriptive: wrapper of HandleTable_Find	
+HandleTable_GetValue	C00097	u32(gptr<void> self, u32 handle)	game/n4c_misc.cpp	descriptive: slot content for a handle, 0 when unresolved	
+HandleTable_MoveToList	C00082	i32(gptr<void> self, u32 handle, i32 list)	game/n4c_misc.cpp	descriptive: moves the handle's node to another of the table's lists	
+Common_GetWord30	C04506	u32(gptr<void> self)	game/n4c_misc.cpp	descriptive: the word at +0x30	
+Common_GetSpan4To18	C04517	i32(gptr<void> self)	game/n4c_misc.cpp	descriptive: word +0x18 minus word +4	
+Game_HideCgAndClearMode	C03745	u32(gptr<void> self)	game/n4c_cg.cpp	descriptive: Cg_SetVisible(+0, +4, 0) and clear +0xc; returns the Cg_SetVisible result (v0 as left)	
+Game_StepCgFade	C03713	void(gptr<void> self, f32 dt)	game/n4c_cg.cpp	descriptive: steps a fade of a Cg object by dt; v0 not meaningful	
+Game_StepCgToggle	C03737	void(gptr<void> self)	game/n4c_cg.cpp	descriptive: counter-driven Cg_Start; v0 not meaningful	
+AdvMode::CPlaceBoard::vfn_2	C03343	void(gptr<void> self)	game/n4c_cg.cpp	vtable slot 2 of AdvMode::CPlaceBoard (RTTI, db/vtables.tsv); v0 not meaningful	
+AdvMode::CGuideWin::vfn_2	C03327	void(gptr<void> self)	game/n4c_cg.cpp	vtable slot 2 of AdvMode::CGuideWin (RTTI, db/vtables.tsv); v0 not meaningful	
+Sce_DmaAddrFromScratchpad	C05130	u32(u32 addr)	sdk/n4c_sce.cpp	descriptive: 0x7xxxxxxx -> 0x80000000 | low 28 bits	
+Sce_GetTable10Word	C05132	u32(u32 idx)	sdk/n4c_sce.cpp	descriptive: word idx of a ten-word table, 0 out of range	
+Sce_Copy64Bytes	C05156	void(gptr<void> dst, gptr<void> src)	sdk/n4c_sce.cpp	descriptive: four lq/sq copies (same code shape as sceVu0CopyMatrix, not confirmed)	
+Sce_Packet_Init	C05193	void(gptr<void> pk, u32 base)	sdk/n4c_sce.cpp	descriptive: packet buffer init	
+Sce_Packet_Reset	C05194	u32(gptr<void> pk)	sdk/n4c_sce.cpp	descriptive: packet buffer reset; returns the base (v0 as left)	
+Sce_Packet_AlignQw	C05195	u32(gptr<void> pk)	sdk/n4c_sce.cpp	descriptive: pad to a quadword, close the open tag; returns the write pointer	
+Sce_Packet_OpenTag	C05196	u32(gptr<void> pk, u32 tagBits)	sdk/n4c_sce.cpp	descriptive: align and open a tag (tagBits | 0x10000000); returns the write pointer	
+sceSifCheckStatRpc	C05876	i32(gptr<void> cd)	sdk/n4c_sce.cpp	name hint of the cluster (SDK name)	
+Mpeg_SkipSystemHeader	C05279	i32(gptr<void> st)	sdk/n4c_mpeg.cpp	descriptive: MPEG-2 PS system header skip (bit layout), 2nd argument unused	
+Mpeg_ReadPackHeader	C05280	i32(gptr<void> st, gptr<void> out)	sdk/n4c_mpeg.cpp	descriptive: MPEG-2 PS pack header reader (bit layout, 0x1bb start code test)	

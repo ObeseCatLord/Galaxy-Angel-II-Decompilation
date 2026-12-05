@@ -1,0 +1,41 @@
+name	cluster	signature	src	notes	flags
+Libc_copysignf	C05507	f32(f32 x, f32 y)	lib/n5a_libm.cpp	copysignf of the program's math library (newlib s_copysign.c; no SDK name): magnitude of x with the sign of y, by bit operations	
+Libc_floorf	C05504	f32(f32 x)	lib/n5a_libm.cpp	SDK symbol database match: floorf (newlib s_floor.c)	
+Libc_scalbnf	C05505	f32(f32 x, i32 n)	lib/n5a_libm.cpp	descriptive (newlib s_scalbn.c shape, no subnormal handling; no SDK name): x * 2^n by exponent patch, overflow/underflow through Libc_copysignf	
+Libc_kernel_cosf	C05497	f32(f32 x, f32 y)	lib/n5a_libm.cpp	SDK symbol database match: __kernel_cosf	
+Libc_kernel_sinf	C05499	f32(f32 x, f32 y, i32 iy)	lib/n5a_libm.cpp	SDK symbol database match: __kernel_sinf	
+Libc_kernel_tanf	C05500	f32(f32 x, f32 y, i32 iy)	lib/n5a_libm.cpp	SDK symbol database match: __kernel_tanf	
+Libc_kernel_rem_pio2f	C05498	i32(gptr<f32> x, gptr<f32> y, i32 e0, i32 nx, i32 prec, gptr<i32> ipio2)	lib/n5a_libm_trig.cpp	SDK symbol database match: __kernel_rem_pio2f; returns n & 7	
+Libc_ieee754_rem_pio2f	C05492	i32(f32 x, gptr<f32> y)	lib/n5a_libm_trig.cpp	SDK symbol database match: __ieee754_rem_pio2f	
+Libc_sinf	C05481	f32(f32 x)	lib/n5a_libm_trig.cpp	SDK symbol database match: sinf	
+Libc_cosf	C05478	f32(f32 x)	lib/n5a_libm_trig.cpp	SDK symbol database match: cosf	
+Libc_tanf	C05482	f32(f32 x)	lib/n5a_libm_trig.cpp	SDK symbol database match: tanf	
+Libc_hi0bits	C05711	i32(u32 x)	lib/n5a_dtoa.cpp	SDK symbol database match: _hi0bits (newlib mprec.c)	
+Libc_lo0bits	C05712	i32(gptr<u32> y)	lib/n5a_dtoa.cpp	SDK symbol database match: _lo0bits (newlib mprec.c)	
+Libc_b2d	C05721	u64(gptr<void> a, gptr<i32> e)	lib/n5a_dtoa.cpp	SDK symbol database match: _b2d (newlib mprec.c); double in v0	
+Libc_ulp	C05720	u64(u64 x)	lib/n5a_dtoa.cpp	SDK symbol database match: _ulp (newlib mprec.c); double argument and result	
+Libc_ratio	C05723	u64(gptr<void> a, gptr<void> b)	lib/n5a_dtoa.cpp	SDK symbol database match: _ratio (newlib mprec.c); double result	
+Libgcc_dptoul	C06061	u32(u64 x)	lib/n5a_libgcc.cpp	SDK symbol database match: dptoul; double to unsigned 32-bit through unpack_d	
+Libgcc_floatdidf	C06057	u64(u64 x)	lib/n5a_libgcc.cpp	SDK symbol database match: __floatdidf	
+Libgcc_fixunsdfdi	C06058	u64(u64 x)	lib/n5a_libgcc.cpp	SDK symbol database match: __fixunsdfdi	
+Libgcc_fixdfdi	C06059	i64(u64 x)	lib/n5a_libgcc.cpp	SDK symbol database match: __fixdfdi	
+Libc_strcasecmp	C05668	i32(gptr<const char> a, gptr<const char> b)	lib/n5a_strcasecmp.cpp	SDK symbol database match: strcasecmp; ctype table at _ctype_+1	
+Mpeg_updateRefImage	C05244	i32(gptr<void> ctx, i32 keep)	sdk/n5a_mpeg.cpp	SDK symbol database match: _updateRefImage (libmpeg internal)	
+Timer_ConvertTicksFolded	C04560	f32(u64 ticks, u64 mode)	common/n5a_small.cpp	descriptive: Timer_ConvertTicks (C04562) with the scale constants folded in; sibling in the tick-conversion run	
+Common_ScaleMirrored15	C04351	i32(i32 scale, i32 x)	common/n5a_small.cpp	descriptive: x in 0..0x7fff scaled by scale/4096, mirrored about 0x4000	
+Common_StorePairScaled	C04350	void(i32 idx, i16 a, i16 b)	common/n5a_small.cpp	descriptive: stores an int16 pair at tables [idx] and publishes it (scaled when the selector word is not 0) in two globals	
+Common_ListNextOrNull	C04533	gptr<void>(gptr<void> list, gptr<gptr<void>> slot)	common/n5a_small.cpp	descriptive: *slot, or 0 when it is the list sentinel (list + 0x10)	
+Common_ListNodeAt	C04532	gptr<void>(gptr<void> list, u32 index)	common/n5a_small.cpp	descriptive: node number index of a circular doubly linked list (sentinel at +0x10, count at +0x18), walked from the nearer end	
+Common_GetEntryRecord	C04508	i32(gptr<void> self, gptr<void> out)	common/n5a_small.cpp	descriptive: fills a 0x14 byte record from an entry (empty record when the entry is idle); 0 when the entry's state is 2	
+Common_OffsetInKiB	C05076	u32(gptr<void> self, u32 addr)	common/n5a_small.cpp	descriptive: (addr - block base) >> 10, or 0 when addr is the block's computed end	
+Common_SetFields94	C04447	void(gptr<void> self, u32 a, u32 b)	common/n5a_small.cpp	descriptive: sets +0x94, +0x98 and clears +0x9c	
+Common_CopyWords6	C04331	u8(gptr<void> dst)	common/n5a_small.cpp	descriptive: copies six global words to dst; v0 keeps the low byte of the fourth word	
+Common_IncrementCounter8	C04386	u8()	common/n5a_small.cpp	descriptive: increments a byte counter; v0 keeps the old value	
+Common_StampSerial16	C06083	void(gptr<u16> out, u16 tag)	common/n5a_small.cpp	descriptive: advances a serial counter (wraps to 1 after 0xffff), writes tag and the counter's low half	
+Common_NonNegativeMask2	C04434	i32()	common/n5a_small.cpp	descriptive: bit 0 / bit 1 = two global words are not negative	
+Common_LowerBound44	C06524	gptr<void>(gptr<void> first, gptr<void> last, gptr<i32> key)	common/n5a_small.cpp	descriptive: lower bound by the first int of 0x2c byte records	
+Common_FixString64_Init	C06178	void(gptr<void> self)	common/n5a_fixstring.cpp	RTTI class t10CFixString2ZScSc_64_ (db/classes.tsv): default constructor	
+Common_FixString64_Copy	C06180	void(gptr<void> self, gptr<void> other)	common/n5a_fixstring.cpp	RTTI class t10CFixString2ZScSc_64_: copy constructor	
+Common_FixString30_Init	C06528	void(gptr<void> self)	common/n5a_fixstring.cpp	RTTI class t10CFixString2ZUsUs_30_ (db/classes.tsv): default constructor	
+Common_FixString30_CopyRange	C06539	gptr<void>(gptr<void> first, gptr<void> last, gptr<void> dest)	common/n5a_fixstring.cpp	uninitialised copy of 0x2c byte records holding a t10CFixString2ZUsUs_30_ at +4	
+Common_FixString30_FillN	C06540	gptr<void>(gptr<void> dest, i32 count, gptr<void> src)	common/n5a_fixstring.cpp	uninitialised fill of count records from one record (t10CFixString2ZUsUs_30_ at +4)	

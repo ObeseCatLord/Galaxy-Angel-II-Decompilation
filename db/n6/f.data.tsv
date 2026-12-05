@@ -1,0 +1,11 @@
+name	zettai_addr	note
+PlugInTable_7fb788	7fb788	word stored by AxlPlgGetPlugInTable C04736 through its argument (lui 0x80 / addiu -0x4878); the word before it (7fb784) is returned
+FrameTableOffset_2cf90c	2cf90c	offset word added to the argument of C04995 (lui 0x2d / lw -0x6f4) to reach the frame table header
+Matrix_2cefe0	2cefe0	4x4 matrix applied by C00437 to the vector (lui 0x2d / addiu -0x1020)
+MsFileBlock_7f6400	7f6400	multistream file table block: +0x1a8 the table (0xb8-byte entries), +0x1ac the entry count (lui 0x7f / addiu 0x6400)
+MsAudioQueue_7f65f0	7f65f0	multistream audio file-open queue control block initialised by C04445 (lui 0x7f / addiu 0x65f0)
+MsAudioQueueBuffer_7f6620	7f6620	multistream audio file-open queue buffer (0x2600 bytes, 0x20 entries of 0x130 bytes with C04919 parameters) of C04445 (lui 0x7f / addiu 0x6620)
+Vtbl_CAtomicObj	2d3f60	virtual table of CAtomicObj (db/classes.tsv 10CAtomicObj vtable); stored by C00435 (lui 0x2d / addiu 0x3f60)
+ClumpVec_2ec3e0	2ec3e0	16-byte vector of C04886 (lui 0x2f / addiu -0x3c20), read by two 64-bit loads into a stack local
+ObjVec_2dbbb0	2dbbb0	16-byte vector of C00643 (lui 0x2e / addiu -0x4450), read by two 64-bit loads into a stack local
+GsEnvBlock_7f9640	7f9640	display setup block built by C04643: ten quadwords at +0..+0x4f, flags at +0x50, fields at +0x64 +0x68 +0x6c +0x70 +0x74, +0x90 +0x94 (lui 0x80 / addiu -0x69c0)

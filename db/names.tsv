@@ -1,0 +1,562 @@
+name	cluster	signature	src	notes	flags
+Arz_Decompress	C00199	i32(gptr<u8> dst, gptr<i32> size, gptr<const char> src, i32 srcSize)	common/arz.cpp	ARZ block decoder (LZSS xor 0x72); name: the tag string 'ARZ' and the plan's T6 text	
+Arz_CopyStored	C00204	i32(u32 unk_a0, gptr<u8> dst, gptr<i32> size, gptr<const char> src, i32 srcSize)	common/arz.cpp	method 0 of the ARZ block: payload xor 0x72	
+CIdxRead::OpenSection	C00236	i32(gptr<CIdxRead> self, gptr<const char> name)	common/cidxread.cpp	name from BaseLib CIdxRead::OpenSection (research/eternal-lovers)	
+CIdxRead::GetStrFromIdx	C00237	i32(gptr<CIdxRead> self, i32 id, gptr<char> buf, i32 size, gptr<const char> def)	common/cidxread.cpp	name from BaseLib CIdxRead::GetStrFromIdx(int,char*,DWORD)	
+CIdxRead::GetStrPtrFromKey	C00238	gptr<const char>(gptr<CIdxRead> self, gptr<const char> key, gptr<const char> def)	common/cidxread.cpp	BaseLib GetStrFromKey(PCSTR) overload; Ptr suffix keeps the C++ identifier unique	
+CIdxRead::GetStrFromKey	C00239	i32(gptr<CIdxRead> self, gptr<const char> key, gptr<char> buf, i32 size, gptr<const char> def)	common/cidxread.cpp	name from BaseLib CIdxRead::GetStrFromKey(PCSTR,PSTR,DWORD)	
+CIdxRead::GetIntFromIdx	C00240	i32(gptr<CIdxRead> self, i32 id, i32 def)	common/cidxread.cpp	name from BaseLib CIdxRead::GetIntFromIdx	
+CIdxRead::GetIntsFromIdx	C00241	i32(gptr<CIdxRead> self, i32 id, gptr<i32> out, i32 count)	common/cidxread.cpp	descriptive name: comma separated int list of the key with this id	
+CIdxRead::GetIntsFromKey	C00242	i32(gptr<CIdxRead> self, gptr<const char> key, gptr<i32> out, i32 count)	common/cidxread.cpp	descriptive name	
+CIdxRead::EnumEntry	C00245	gptr<const char>(gptr<CIdxRead> self, i32 index, gptr<i32> outId, gptr<gptr<const char>> outKey, gptr<const char> def)	common/cidxread.cpp	descriptive name (BaseLib has EnumKeys/EnumIndexes separately); T1 sizes the cluster 808 bytes: two unreferenced functions follow it	
+CIdxRead::FindSection	C00253	u32(gptr<CIdxRead> self, gptr<const char> name)	common/cidxread.cpp	descriptive name	
+CIdxRead::CloseSection	C00254	void(gptr<CIdxRead> self)	common/cidxread.cpp	name from BaseLib CIdxRead::CloseSection	
+CIdxRead::HasSection	C00255	u32(gptr<CIdxRead> self, gptr<const char> name)	common/cidxread.cpp	descriptive name	
+CIdxRead::GetKeyCount	C00256	i32(gptr<CIdxRead> self)	common/cidxread.cpp	descriptive name	
+CIdxRead::GetMaxId	C00257	i32(gptr<CIdxRead> self)	common/cidxread.cpp	descriptive name	
+CIdxRead::GetIdAt	C00258	i32(gptr<CIdxRead> self, i32 index)	common/cidxread.cpp	descriptive name (BaseLib EnumIndexes)	
+CIdxRead::GetKeyAt	C00259	gptr<const char>(gptr<CIdxRead> self, i32 index)	common/cidxread.cpp	descriptive name (BaseLib EnumKeys)	
+CIdxRead::GetSectionFirstKey	C00260	i32(gptr<CIdxRead> self)	common/cidxread.cpp	descriptive name	
+CIdxRead::GetSectionEndKey	C00261	i32(gptr<CIdxRead> self)	common/cidxread.cpp	descriptive name	
+CIdxRead::GetStrPtrFromIdx	C00262	gptr<const char>(gptr<CIdxRead> self, i32 id, gptr<const char> def)	common/cidxread.cpp	BaseLib GetStrFromIdx(int) overload; Ptr suffix keeps the identifier unique	
+CIdxRead::GetIntFromKey	C00263	i32(gptr<CIdxRead> self, gptr<const char> key, i32 def)	common/cidxread.cpp	name from BaseLib CIdxRead::GetIntFromKey	
+Idx_ParseInts	C00264	i32(gptr<const char> p, gptr<i32> out, i32 count)	common/cidxread.cpp	descriptive name; not a method	
+CIdxRead::EnumEntryInt	C00268	i32(gptr<CIdxRead> self, i32 index, gptr<i32> outId, gptr<gptr<const char>> outKey, i32 def)	common/cidxread.cpp	descriptive name	
+Libc_memcpy	C05641	gptr<void>(gptr<void> dst, gptr<const void> src, u32 n)	lib/libc.cpp	memcpy of the program's C library (newlib copy; quadword steps when both pointers are 16-byte aligned); name: the routine; copies forwards in its own steps	
+Libc_memmove	C05642	gptr<void>(gptr<void> dst, gptr<const void> src, u32 n)	lib/libc.cpp	memmove of the program's C library (backwards byte copy when dst lies inside the source block)	
+Libc_memset	C05643	gptr<void>(gptr<void> dst, i32 c, u32 n)	lib/libc.cpp	memset of the program's C library (quadword fill when aligned)	
+Libc_strcmp	C05671	i32(gptr<const char> a, gptr<const char> b)	lib/libc.cpp	strcmp of the program's C library (word-at-a-time); T6's host::strcmp	
+Libc_strcpy	C05672	gptr<char>(gptr<char> dst, gptr<const char> src)	lib/libc.cpp	strcpy of the program's C library; returns dst	
+Libc_strlen	C05673	u32(gptr<const char> s)	lib/libc.cpp	strlen of the program's C library; T6's host::strlen	
+Libc_strncpy	C05674	gptr<char>(gptr<char> dst, gptr<const char> src, u32 n)	lib/libc.cpp	strncpy of the program's C library (pads with zeros)	
+Libc_strrchr	C05675	gptr<char>(gptr<const char> s, i32 c)	lib/libc.cpp	strrchr of the program's C library	
+Libc_strstr	C05676	gptr<char>(gptr<const char> hay, gptr<const char> needle)	lib/libc.cpp	strstr of the program's C library	
+Libc_strncmp	C05474	i32(gptr<const u8> a, gptr<const u8> b, u32 n)	lib/libc.cpp	strncmp of the program's C library (cluster sits in the libgcc/libm run: descriptive name)	
+Libc_fabsf	C05479	f32(f32 x)	lib/libc.cpp	fabsf of the program's math library: clears the sign bit through memory	
+Libc_modff	C05480	f32(f32 x, gptr<f32> ip)	lib/libc.cpp	modff of the program's math library (works on the bit pattern)	
+Libc_muldi3	C05508	u64(u64 a, u64 b)	lib/libc.cpp	the compiler runtime's 64-bit multiply (low 64 bits); used by strtol (T6 comment: cluster 5508)	
+Axl_SetFlag	C04752	void(i32 n)	axl/axl_state.cpp	descriptive name: sets flag n (1..8) of the Axl state flag word; 'Axl' is the library's own prefix (assert strings axl_*.c)	
+Axl_SetFlag2	C04753	void()	axl/axl_state.cpp	descriptive name: the flag word with bit 4 set (flag 2 of Axl_SetFlag, separate copy)	
+Axl_ClearFlag	C04760	void(i32 n)	axl/axl_state.cpp	descriptive name: clears flag n (1..8) of the Axl state flag word	
+Axl_GetFlags	C04770	u32()	axl/axl_state.cpp	descriptive name: the Axl state flag word	
+Axl_SetVec4	C04766	void(f32 x, f32 y, f32 z, f32 w)	axl/axl_state.cpp	descriptive name: four floats into the Axl state block	
+Axl_SetVec2Slot	C04769	void(f32 x, f32 y, u32 idx)	axl/axl_state.cpp	descriptive name: two floats into slot idx (0 or 1) of the Axl state block	
+Axl_SetSlotHeader	C04650	void(u32 a, u32 b)	axl/axl_state.cpp	descriptive name: two words at the head of the Axl slot table	
+Axl_TestStateBit0	C04601	u32()	axl/axl_state.cpp	descriptive name: bit 0 of a state word	
+Axl_GetObjectPtr	C04727	gptr<void>()	axl/axl_state.cpp	descriptive name: the state block's object pointer	
+Axl_SetObjectWord10	C04731	u32(u32 value)	axl/axl_state.cpp	descriptive name: stores a word into the object of Axl_GetObjectPtr; returns 1	
+Axl_GetPair	C04733	void(gptr<u32> a, gptr<u32> b)	axl/axl_state.cpp	descriptive name: reads a pair of state words	
+Axl_ResetPair	C04734	void()	axl/axl_state.cpp	descriptive name: resets the pair of Axl_GetPair to (0, -1)	
+Axl_GetState64	C04834	u64()	axl/axl_state.cpp	descriptive name: a doubleword of the state block	
+Axl_GetEntry12	C04630	u32(u32 idx, gptr<u32> a, gptr<u32> c, gptr<u32> b)	axl/axl_state.cpp	descriptive name: reads a 12-byte state entry (2 of them)	
+Axl_GetScaledPair	C04632	u32(u32 idx, gptr<f32> x, gptr<f32> y)	axl/axl_state.cpp	descriptive name: two halfwords of a state entry as floats scaled by 1/16	
+Axl_InitState	C04751	void()	axl/axl_state.cpp	descriptive name: initialises the Axl state block	
+Axl_SetTableBlock	C04741	void(gptr<const void> src)	axl/axl_state.cpp	descriptive name: copies a 200-byte block into the static tables	
+Axl_SetTablePair	C04742	void(f32 x, f32 y)	axl/axl_state.cpp	descriptive name: two floats into the static tables	
+Axl_SetTableMatrix	C04743	void(gptr<const void> src, i32 which)	axl/axl_state.cpp	descriptive name: a 64-byte matrix into one of two places of the static tables	
+Axl_SetRect	C04793	void(i32 x, i32 y, i32 w, i32 h)	axl/axl_state.cpp	descriptive name: the screen rectangle in 1/16 pixel units	
+Axl_SetRectF	C04794	void(f32 x, f32 y, f32 w, f32 h)	axl/axl_state.cpp	descriptive name: Axl_SetRect with float arguments	
+Axl_GetU16_54	C04715	u32(gptr<void> self)	axl/axl_misc.cpp	descriptive name: the halfword at +0x54	
+Axl_GetU16_56	C04716	u32(gptr<void> self)	axl/axl_misc.cpp	descriptive name: the halfword at +0x56	
+Axl_GetWord_58	C04870	u32(gptr<void> self)	axl/axl_misc.cpp	descriptive name: the word at +0x58	
+Axl_GetByte_58	C04717	u32(gptr<void> self)	axl/axl_misc.cpp	descriptive name: the byte at +0x58	
+Axl_AddrOf_34	C04714	gptr<void>(gptr<void> self)	axl/axl_misc.cpp	descriptive name: the address of the member at +0x34	
+Axl_SetWord_0	C04892	void(gptr<void> self, u32 value)	axl/axl_misc.cpp	descriptive name: stores a word at +0	
+Axl_SetFloat_4	C04893	void(gptr<void> self, f32 value)	axl/axl_misc.cpp	descriptive name: stores a float at +4	
+Axl_AddRef	C04709	void(gptr<void> self)	axl/axl_misc.cpp	descriptive name: increments the count at +0x18	
+Axl_GetStateMember	C04652	gptr<void>()	axl/axl_misc.cpp	descriptive name: the address of a member of the Axl state block	
+Axl_GetSizesFromWord	C04718	void(gptr<u64> desc, gptr<i32> a, gptr<i32> b)	axl/axl_misc.cpp	descriptive name: two powers of two from bit fields of a descriptor	
+Axl_SetU64_10	C04720	void(gptr<void> self, u64 value)	axl/axl_misc.cpp	descriptive name: stores a doubleword at +0x10	
+Axl_GetLow14	C04721	u32(gptr<u64> p)	axl/axl_misc.cpp	descriptive name: the low 14 bits of a doubleword	
+Axl_ImageBytes	C04703	i32(u32 fmt, i32 width, i32 height)	axl/axl_misc.cpp	descriptive name: the byte size of an image by pixel format	
+Axl_ListAppend	C04879	void(gptr<void> list, gptr<void> node)	axl/axl_misc.cpp	descriptive name: appends a node to a circular list	
+Axl_FindChunk	C04881	gptr<void>(gptr<void> p, u32 tag)	axl/axl_misc.cpp	descriptive name: finds a tagged block in a chain ending in 'END '	
+AxlFixedMemPool_Alloc	C04825	gptr<void>(gptr<void> pool)	axl/axl_mempool.cpp	axl_mempool.c (assert string); the mates AxlFixedMemPool_Init/_Free are named by assert-def strings, this one by symmetry (takes a block from the free list)	
+Axl_QuatToMatrix	C04806	void(gptr<f32> m, gptr<f32> p)	axl/axl_matrix.cpp	descriptive name: rotation matrix of a quaternion; in the run of axl_matrix.c	
+Axl_WrapAngle	C04810	f32(f32 a)	axl/axl_matrix.cpp	descriptive name: angle into [-pi, pi]	
+Axl_QuatIdentity	C04811	void(gptr<f32> p)	axl/axl_matrix.cpp	descriptive name: the identity quaternion	
+Rng_Init	C04813	void(gptr<u32> st, u32 seed)	axl/axl_random.cpp	descriptive name: seeds a lagged generator	
+Rng_Next	C04814	u32(gptr<u32> st)	axl/axl_random.cpp	descriptive name: next number of a generator in an object	
+Rng_NextGlobal	C04815	u32()	axl/axl_random.cpp	descriptive name: next number of the library's own generator	
+Cg_SetVisible	C00554	u32(gptr<void> mgr, gptr<void> obj, i32 flag)	common/cgman_obj.cpp	link-order name (next to common/cgman_pd.cpp): bit 29 of the object's flags and its parts	
+Cg_Start	C00555	i32(f32 t, gptr<void> mgr, gptr<void> obj, i32 mode)	common/cgman_obj.cpp	link-order name: starts or ends a timed change	
+Cg_GetData	C00583	gptr<void>(gptr<void> mgr, gptr<void> obj, gptr<u32> out)	common/cgman_obj.cpp	link-order name	
+Cg_SetPair	C00586	void(gptr<void> mgr, gptr<void> obj, u32 a, u32 b)	common/cgman_obj.cpp	link-order name	
+Cg_FindPart	C00587	gptr<void>(gptr<void> mgr, gptr<void> obj, i32 key)	common/cgman_obj.cpp	link-order name	
+Cg_TestFlag4	C00589	u32(gptr<void> mgr, gptr<void> obj)	common/cgman_obj.cpp	link-order name	
+Cg_SetFloatPair	C00591	u32(f32 a, f32 b, gptr<void> mgr, gptr<void> obj)	common/cgman_obj.cpp	link-order name	
+Cg_SetBits	C00594	u32(gptr<void> mgr, gptr<void> obj, u32 bits)	common/cgman_obj.cpp	link-order name	
+Cg_SetTime	C00597	u32(f32 t, gptr<void> mgr, gptr<void> obj)	common/cgman_obj.cpp	link-order name	
+Cg_GetTime	C00598	f32(gptr<void> mgr, gptr<void> obj)	common/cgman_obj.cpp	link-order name	
+Cg_GetDuration	C00599	f32(gptr<void> mgr, gptr<void> obj)	common/cgman_obj.cpp	link-order name	
+Cg_TestVisible	C00601	u32(gptr<void> mgr, gptr<void> obj)	common/cgman_obj.cpp	link-order name	
+Cg_SetBit30	C00602	u32(gptr<void> mgr, gptr<void> obj, i32 flag)	common/cgman_obj.cpp	link-order name	
+Cg_GetRect	C00605	u32(gptr<void> mgr, gptr<void> obj, gptr<f32> out)	common/cgman_obj.cpp	link-order name	
+Cg_SetColor	C00612	u32(gptr<void> mgr, gptr<void> obj, u32 a, u32 b, u32 c, u32 d)	common/cgman_obj.cpp	link-order name	
+Cg_GetWord0C	C00614	u32(gptr<void> mgr, gptr<void> obj)	common/cgman_obj.cpp	link-order name	
+Cg_TestFlagBySelector	C00618	u32(gptr<void> mgr, gptr<void> obj, i32 which)	common/cgman_obj.cpp	link-order name	
+Cg_SampleCurve	C00619	f32(f32 x, i32 curve)	common/cgman_obj.cpp	link-order name: interpolated lookup in a table of 16-bit curves	
+Common_ElementAddr50	C00307	gptr<void>(gptr<void> self, i32 idx)	common/misc.cpp	descriptive name	
+Common_ExchangeWord1C	C00309	u32(gptr<void> self, u32 value)	common/misc.cpp	descriptive name	
+CIdxRead::CIdxRead	C00250	void(gptr<void> self)	common/misc.cpp	constructor: stores the virtual table of CIdxRead (db/classes.tsv); T2	
+Common_GetTableWord	C00500	u32(gptr<u32> self, i32 idx)	common/misc.cpp	descriptive name	
+Common_GetTableFloat	C00505	f32(gptr<u32> self, i32 idx)	common/misc.cpp	descriptive name (the same lookup returning a float)	
+Common_SetStreamWord10	C00507	void(gptr<u32> self, u32 value)	common/misc.cpp	descriptive name	
+Common_SeekStream	C00508	void(gptr<u32> self, i32 off)	common/misc.cpp	descriptive name	
+Common_ListInit	C00577	void(gptr<void> node)	common/misc.cpp	descriptive name: a one-element circular list	
+Common_InitFade	C00716	void(gptr<void> self)	common/misc.cpp	descriptive name	
+Common_HasWord4	C00719	u32(gptr<void> self)	common/misc.cpp	descriptive name	
+Sjis_IsLeadByte	C00189	u32(u32 c)	common/misc.cpp	descriptive name: Shift-JIS lead byte test (the cluster sits before common/util.cpp)	
+Common_ObjectOfLink	C00112	gptr<void>(gptr<void> self, i32 idx)	common/misc.cpp	descriptive name	
+Common_CurrentRecordWord4	C00405	u32(gptr<void> self)	common/misc.cpp	descriptive name	
+Common_IsReady	C00828	u32(gptr<u32> self)	common/misc.cpp	descriptive name	
+CSpaceSoundSourceControlImp::CSpaceSoundSourceControlImp	C00904	void(gptr<void> self, u32 a, i32 b, f32 c)	common/misc.cpp	constructor: stores the virtual table of CSpaceSoundSourceControlImp (db/classes.tsv); T2	
+AdvMode::CEventMode::CEventMode	C03716	void(gptr<void> self)	game/misc.cpp	constructor: stores the virtual table of AdvMode::CEventMode (db/classes.tsv); T2	
+Game_GetTableWord14	C03724	u32(gptr<void> self, u32 idx)	game/misc.cpp	descriptive name	
+Game_GetWord150	C03238	u32(gptr<void> self)	game/misc.cpp	descriptive name	
+Game_GetBit0Of16_6	C03728	u32(gptr<void> self)	game/misc.cpp	descriptive name	
+Game_SetWordAt	C01607	void(gptr<void> self, i32 idx, u32 value)	game/misc.cpp	descriptive name	
+Game_ElementAddr28	C03230	gptr<void>(gptr<void> self, i32 idx)	game/misc.cpp	descriptive name	
+Axl_GetGlobalWord_2cdc5c	C04385	u32()	axl/n4a_state.cpp	descriptive: the word at zettai 0x2cdc5c (kData_Word_2cdc5c)	
+Axl_GetGlobalWord_2cdc18	C04394	u32()	axl/n4a_state.cpp	descriptive: the word at zettai 0x2cdc18 (kData_Word_2cdc18)	
+Axl_GetWord_38	C04535	u32(gptr<void> self)	axl/n4a_state.cpp	descriptive: the word at +0x38	
+Axl_GetWord_2C	C04536	u32(gptr<void> self)	axl/n4a_state.cpp	descriptive: the word at +0x2c	
+Axl_GetLow2BitsOfIndirectWord	C04570	u32(gptr<void> self)	axl/n4a_state.cpp	descriptive: low two bits of the word that the pointer stored at +0 points to	
+Axl_GetStateMember98OrNull	C04582	gptr<void>()	axl/n4a_state.cpp	descriptive: address of the member at +0x98 of the state block (zettai 0x7f8d20), 0 when the signed word at +0x94 is negative	
+Axl_GetSelectedEntryWord18	C04593	u32()	axl/n4a_state.cpp	descriptive: word +0x18 of the 16-byte entry that the signed index at +0x34 of the state block selects, 0 when the index is negative	
+Axl_GetSelectedSpanAndWord	C04598	i32(gptr<i32> outSpan, gptr<i32> outWord)	axl/n4a_state.cpp	descriptive: two values read from the state block (zettai 0x7f8d20) through the selected entry; returns the span (the value stored through outSpan); calls Axl_TestStateBit0 (C04601)	
+Axl_SetLow9BitsOfSlotWords	C04641	void(u32 value)	axl/n4a_state.cpp	descriptive: replaces bits 0-8 of the two 64-bit words at +0x20 and +0x70 of the block at zettai 0x7f8df0	
+Axl_ReleaseBlockEntries	C04685	void(i32 bits)	axl/n4a_list.cpp	descriptive: frees the table entries of the block that starts at entry bits/32 (clears them) and lowers the upper bound at +0x2008 of the table at zettai 0x7f96e8	
+Axl_ReleaseBlockRange	C04686	void(i32 start, i32 count)	axl/n4a_list.cpp	descriptive: clears the table entries start..start+count (all entries when count is negative) of the table at zettai 0x7f96e8, clamped to the shorts at +0x2008 and +0x200a	
+Axl_FindNodeByName	C04707	gptr<void>(gptr<const char> name)	axl/n4a_list.cpp	descriptive: walks the circular list at zettai 0x7fb700 (node = link - 0x1c) and returns the first node whose name (Axl_AddrOf_34 of the node) strcmp-equals name, else 0	
+Axl_SetFloatBlock_2cf690	C04787	void(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8)	axl/n4a_state.cpp	descriptive: stores nine floats (the ninth passed on the stack) into the block at zettai 0x2cf690	
+Axl_AddrOf_10	C04869	gptr<void>(gptr<void> self)	axl/n4a_state.cpp	descriptive: the address of the member at +0x10	
+Axl_GetFirstListElementAddr	C04921	u32(gptr<void> self)	axl/n4a_list.cpp	descriptive: the first link of the circular list at +0x24 plus the word at +0x10, 0 when the list is empty	
+Axl_BuildVifBatchPacket	C04923	void(gptr<u32> cursorVar, gptr<void> src, u32 flag)	axl/n4a_gs.cpp	descriptive: appends VIF/DMA packets (STCYCL 0x01000404, UNPACK 0x6c.., MSCAL 0x14000000 / MSCNT 0x17000000 codes) for the vertex records of src in batches of 63 at the cursor stored in *cursorVar	
+Axl_MapInputCodeToIndex	C04927	u32(u32 code)	axl/n4a_input.cpp	descriptive: maps an input code (bit mask / key code) to a small index 0-13, 0 when unknown	
+Axl_SetInputCodeAndIndex	C04944	i32(u32 code)	axl/n4a_input.cpp	descriptive: stores the code and Axl_MapInputCodeToIndex(code) at +4/+8 of the block at zettai 0x2cf7c0; returns 0	
+Axl_AdvanceAccumSlot	C04998	void()	axl/n4a_state.cpp	descriptive: moves the counter at zettai 0x2cf958 to the other of two 12-byte accumulator slots (zettai 0x2cf940) and clears that slot	
+Axl_AddToAccumSlot	C04999	void(i32 a, i32 b)	axl/n4a_state.cpp	descriptive: adds a and b to the words +4 and +8 of the current accumulator slot	
+Axl_TestSlotValuePositive	C05002	u32(u32 a, u32 b)	axl/n4a_state.cpp	descriptive: 1 when a<2, b<4, the word of the flag table (zettai 0x7fea00) at index a*4+b is not 0 and the word of the value table (zettai 0x2cf9d0) is greater than 0 (signed)	
+Gs_EmitImageUploadPackets	C05055	void(u32 dst, u32 dbp, u32 srcAddr, i32 stride, i32 x0, i32 y0, i32 rows16, i32 cols16)	axl/n4a_gs.cpp	descriptive: writes DMA/GIF packets (BITBLTBUF 0x50, TRXPOS 0x51, TRXREG 0x52, TRXDIR 0x53 image uploads of 16x16 tiles) at the uncached address dst; clip state at zettai 0x2cfa28; calls Dma_PackTag, Gif_PackTag, Gif_PackAdQuad	
+Dma_PackTag	C05056	void(gptr<u64> tag, u32 spr, u32 addr, u32 irq, u32 id, u32 pce, u32 qwc)	axl/n4a_gs.cpp	descriptive: packs an EE DMA tag (QWC 0-15, PCE 26, ID 28-30, IRQ 31, ADDR 32-62, SPR 63)	
+Gif_PackTag	C05057	void(gptr<u32> tag, u64 regs, u32 nreg, u32 flg, u32 prim, u32 pre, u32 eop, u32 nloop)	axl/n4a_gs.cpp	descriptive: packs a GS GIF tag (NLOOP, EOP, PRE, PRIM, FLG, NREG, REGS)	
+Gif_PackAdQuad	C05058	void(gptr<u32> quad, u32 reg, u64 data)	axl/n4a_gs.cpp	descriptive: writes a GIF A+D quadword (64-bit data, register address)	
+Dma_PackTagAddrIdQwc	C05079	void(gptr<u64> tag, u32 addr, u32 id, u32 qwc)	axl/n4a_gs.cpp	descriptive: packs a DMA tag from address (high word), id (bits 28-30) and quadword count (low word)	
+Axl_SetupGsContextRegisters	C04628	void(gptr<void> table, u32 ctx, u32 fbp, u32 width, u32 height, u32 fbPsm, u32 zbp, u32 zPsm, f32 xOffset, f32 yOffset)	axl/n4a_gs.cpp	descriptive: fills the GS register (data, address) entries FRAME_n 0x4c, ZBUF_n 0x4e, XYOFFSET_n 0x18, SCISSOR_n 0x40, TEST_n 0x47, DTHE 0x45, DIMX 0x44 of context ctx (0 or 1) in the table	
+Axl_GetRingBufferSegments	C05066	void(gptr<void> self, gptr<u32> outStart1, gptr<i32> outLen1, gptr<u32> outStart2, gptr<i32> outLen2)	axl/n4a_list.cpp	descriptive: splits the used part of a ring buffer (members +0, +0x30-+0x40) into two segments (start, length)	
+Axl_GetSpanLengthAndStart	C05093	i32(gptr<void> self, gptr<u32> outStart)	axl/n4a_list.cpp	descriptive: returns word +0xc minus word +8; when not 0 stores word +0 plus word +4 through outStart	
+Axl_ConsumeFromSpan	C05096	i32(gptr<void> self, i32 n)	axl/n4a_list.cpp	descriptive: takes min(n, word +8) from the signed counter at +8 and returns the amount taken	
+Axl_InitFreeListArray	C05380	void(gptr<u32> array, i32 count)	axl/n4a_list.cpp	descriptive: remembers array and count in two globals (kData_FreeListHead_4e6400 / kData_FreeListCount_4e6404) and clears array[0] and array[count+1]	
+Libc_sqrtf	C05493	f32(f32 x)	axl/n4a_math.cpp	descriptive: float square root (integer digit-by-digit algorithm); neighbours in the program are the libm functions Libc_fabsf (C05479) / Libc_modff (C05480); returns x for zero/denormal, 0/0 of the FPU for negative	
+Libc_ascii_mbtowc	C05705	i32(u32 unk_a0, gptr<u32> out, gptr<u8> src, u32 enable)	axl/n4a_list.cpp	behaves as newlib __ascii_mbtowc(reent, pwc, s, n): 0 when s is 0, -1 when n is 0, else stores the byte as a word through pwc (if not 0) and returns whether it is not 0; first argument unused	
+Libc_Bfree	C05708	void(gptr<void> self, gptr<u32> node)	axl/n4a_list.cpp	behaves as newlib dtoa _Bfree(reent, bigint): pushes the bigint on the free list heads[k] (heads = word +0x4c of the reent, k = word +4 of the bigint)	
+Libc_mcmp	C05718	i32(gptr<void> a, gptr<void> b)	axl/n4a_list.cpp	behaves as newlib dtoa __mcmp(a, b): compares bigints (_wds at +0x10, words from +0x14): length difference, then the words from the top; -1/0/1	
+Common_SizeTreeRemove	C00008	void(gptr<void> self, gptr<void> item)	common/n4b_list.cpp	descriptive name: removes a block from a binary tree keyed on the size word (+0xc of the block, links in a 0x10 byte header at +0x10: parent, left, right); updates the pool counters and the largest size	
+Common_SizeTreeInsert	C00009	void(gptr<void> self, gptr<void> item)	common/n4b_list.cpp	descriptive name: inserts a block into the size tree (ties by address); updates the pool counters and the largest size	
+Common_GetWord0C	C00035	u32(gptr<void> self)	common/n4b_misc.cpp	descriptive name: the word at +0xc (the cluster is the first 8 bytes of a 56 byte Ghidra function; the rest are separate entry points)	
+Sjis_EndsWithPathSeparator	C00171	u32(gptr<const char> path)	common/n4b_text.cpp	descriptive name: 1 when the last character of the Shift-JIS string is / or a backslash	
+Sjis_NormalizePath	C00174	i32(gptr<char> dst, gptr<const char> src, i32 size)	common/n4b_text.cpp	descriptive name: copies a path to dst (size bytes): drops a leading ./ or .backslash, lower-cases A-Z, maps backslash to /, copies double byte characters unchanged; -1 when it does not fit	
+Common_ParseKeyValueLine	C00232	gptr<char>(gptr<const char> line, gptr<i32> keyLen, gptr<gptr<const char>> value, gptr<i32> valueLen)	common/n4b_text.cpp	descriptive name: parses one 'key = value' line of a text configuration (comments start with ; or //, the value may be in double quotes with backslash escapes); the key '#end' (a prefix of it) stops; returns the key start or 0	
+Sjis_FindGlyphRecord	C00274	gptr<void>(gptr<const u8> text, gptr<void> table)	common/n4b_text.cpp	descriptive name: table + 0x120 * index of the Shift-JIS character at text (JIS row/column index compacted by three ranges); 0 for an invalid code	
+CDeviceController::vfn_2	C00334	u32(gptr<void> self, u32 mask)	common/n4b_misc.cpp	name from RTTI class CDeviceController (db/vtables.tsv slot 2): mask & tableA[self[1]] & ~tableB[self[1]]	
+Common_CurrentEntryWord	C00404	u32(gptr<void> self, i32 idx)	common/n4b_misc.cpp	descriptive name: word idx of the table of the record the current entry names (see Common_CurrentRecordWord4)	
+Common_AdvanceFloat104	C00410	u32(f32 delta, f32 limit, gptr<void> self, i32 wrap)	common/n4b_misc.cpp	descriptive name: adds delta to the float at +0x104 and clamps it to 0 .. limit (returns 0 when it hit a bound) or wraps it into 0 .. limit (always 1)	
+Common_SetWordECAndPackedF0	C00411	void(gptr<void> self, u32 value, u32 a, u32 b, u32 c)	common/n4b_misc.cpp	descriptive name: stores value at +0xec and (a & 0xff) << 16 + (b & 0xff) << 8 + (c & 0xff) at +0xf0	
+Common_QueueInsert	C00425	void(gptr<void> self, gptr<void> link)	common/n4b_list.cpp	descriptive name: links an entry into one of three circular lists of the object (sentinels at +0x30, +0x34/+0x30 pair, +0x38/+0x3c) by its flag words and float key	
+Common_LerpColor	C00525	u32(f32 t, u32 c0, u32 c1)	common/n4b_cgfade.cpp	descriptive name: blends the four bytes of two colours (c0 * (1 - t) + c1 * t per byte, float arithmetic) and repacks them	
+Cg_ApplyKeyframes	C00530	void(gptr<void> obj, i32 flag)	common/n4b_cgfade.cpp	link-order name (next to common/cgman_pd.cpp): for each part of a kind 4 object finds the keyframe pair for the current time and writes the interpolated colour, position, scale and angles into the part	
+Cg_UpdateTimed	C00531	void(f32 dt, gptr<void> obj)	common/n4b_cgfade.cpp	link-order name: advances the times (+0x30, +0x34) of a kind 4 object by dt, handles the flag bits and calls Cg_ApplyKeyframes	
+Cg_UpdateFade	C00540	void(f32 dt, gptr<void> mgr, gptr<void> obj)	common/n4b_cgfade.cpp	link-order name: advances the fade-in (flag bit 0) or fade-out (bit 1) of a kind 0 or 2 object by dt and sets the alpha byte of its colour (+0x38)	
+Cg_UpdateAll	C00556	void(f32 dt, gptr<void> list)	common/n4b_cgfade.cpp	link-order name: runs Cg_UpdateFade over the kind 0 and 2 objects and Cg_UpdateTimed over the kind 4 objects of a circular list	
+Cg_GetEndTime	C00600	f32(gptr<void> mgr, gptr<void> obj)	common/n4b_cgfade.cpp	link-order name: for a kind 4 object the description's halfword at +0xe in seconds (1/60); else 0	
+Cg_SetPosition	C00604	u32(f32 x, f32 y, gptr<void> mgr, gptr<void> obj)	common/n4b_cgfade.cpp	link-order name: for a kind 0 or 2 object stores two floats at +0x3c and +0x40 (the x and y of Cg_GetRect)	
+Cg_SetFloats54	C00608	u32(f32 a, f32 b, f32 c, gptr<void> mgr, gptr<void> obj)	common/n4b_cgfade.cpp	link-order name: for a kind 0, 1 or 2 object stores three floats at +0x54, +0x58, +0x5c	
+Cg_GetColor	C00610	u32(gptr<void> mgr, gptr<void> obj, gptr<u8> out)	common/n4b_cgfade.cpp	link-order name: for a kind 0, 1 or 2 object the colour word at +0x38 as four bytes (the inverse of Cg_SetColor)	
+Cg_SetColorBytes	C00611	u32(gptr<void> mgr, gptr<void> obj, u32 rgba)	common/n4b_cgfade.cpp	link-order name: Cg_SetColor taking the four bytes packed in one word (byte 0 -> bits 16..23, byte 1 -> 8..15, byte 2 -> 0..7, byte 3 -> 24..31)	
+Common_UpdateFade	C00715	void(f32 dt, gptr<void> self)	common/n4b_cgfade.cpp	descriptive name: ticks the object Common_InitFade initialises (state +4: 1 counts +0x10 up to +0xc then 2; 2 -> 0 and re-initialises when +0 is 1)	
+Common_GetWord80	C00742	u32(gptr<void> self)	common/n4b_misc.cpp	descriptive name: the word at +0x80	
+Common_GetWords34And24	C00743	void(gptr<void> self, gptr<u32> out34, gptr<u32> out24)	common/n4b_misc.cpp	descriptive name: stores the words at +0x34 and +0x24 through the two pointers	
+Common_SetKeyedFloat1C	C00900	u32(f32 value, u32 unk_a0, i32 id)	common/n4b_misc.cpp	descriptive name: finds the entry with key id in a hash table (index id & 0x1ff, keys at +0x82c, entry pointers at +0x2c of the table the global pointer names) and stores the float at its +0x1c; 1 when found	
+Game_GetBit0OfWord6C	C01519	u32(gptr<void> self)	game/n4c_small.cpp	descriptive: bit 0 of the word at +0x6c	
+Game_GetWord90ViaLink14	C02349	u32(gptr<void> self)	game/n4c_small.cpp	descriptive: word +0x90 of the object at +0x14	
+Game_GetWord8CViaLink14	C02350	u32(gptr<void> self)	game/n4c_small.cpp	descriptive: word +0x8c of the object at +0x14	
+Game_GetWord20IfWord24	C02568	u32(gptr<void> self)	game/n4c_small.cpp	descriptive: word +0x20 when word +0x24 is not 0, else 0	
+Game_GetBit1OfWord0	C03316	u32(gptr<void> self)	game/n4c_small.cpp	descriptive: bit 1 of the word at +0	
+Game_GetBit4OfWord48	C03610	u32(gptr<void> self)	game/n4c_small.cpp	descriptive: bit 4 of the word at +0x48	
+Game_GetBit6OfWord48	C03613	u32(gptr<void> self)	game/n4c_small.cpp	descriptive: bit 6 of the word at +0x48	
+CLODModel::GetAddr64	C06390	gptr<void>(gptr<void> self)	game/n4c_small.cpp	class from RTTI (db/classes.tsv), vtable slot 8; method name descriptive: word at +4 plus 0x64	
+CLODModel::GetAddr68Elem	C06391	gptr<void>(gptr<void> self, u32 idx)	game/n4c_small.cpp	class from RTTI, vtable slot 9; descriptive: word at +4 plus 0x68 plus idx*4	
+CLODModel::GetAddrD0	C06394	gptr<void>(gptr<void> self)	game/n4c_small.cpp	class from RTTI, vtable slot 12; descriptive: word at +4 plus 0xd0	
+CLODModel::GetAddr90	C06397	gptr<void>(gptr<void> self)	game/n4c_small.cpp	class from RTTI, vtable slot 15; descriptive: word at +4 plus 0x90	
+CEnemyUnitModel::GetAddr64	C06470	gptr<void>(gptr<void> self)	game/n4c_small.cpp	class from RTTI (db/vtables.tsv), vtable slot 8; descriptive: word +8 of the object at +0x14 plus 0x64	
+CEnemyUnitModel::GetAddr68Elem	C06471	gptr<void>(gptr<void> self, u32 idx)	game/n4c_small.cpp	class from RTTI, vtable slot 9; descriptive	
+CEnemyUnitModel::GetAddrD0	C06474	gptr<void>(gptr<void> self)	game/n4c_small.cpp	class from RTTI, vtable slot 12; descriptive	
+CEnemyUnitModel::GetAddr90	C06477	gptr<void>(gptr<void> self)	game/n4c_small.cpp	class from RTTI, vtable slot 15; descriptive	
+Math_Orient2D	C01772	f32(f32 x0, f32 y0, f32 x1, f32 y1, f32 px, f32 py)	game/n4c_small.cpp	descriptive: 2D edge function (cross product) of a point against a segment	
+Game_PointInTriangle	C01771	u32(u32 unk_a0, gptr<f32> tri, f32 px, f32 py)	game/n4c_small.cpp	descriptive: point-in-triangle by three edge functions; a0 unused	
+HandleTable_Find	C06109	gptr<void>(gptr<void> self, u32 handle)	game/n4c_misc.cpp	descriptive: slot address of a handle (index low 16 bits, generation high 16 bits)	
+HandleTable_Get	C06099	gptr<void>(gptr<void> self, u32 handle)	game/n4c_misc.cpp	descriptive: wrapper of HandleTable_Find	
+HandleTable_GetValue	C00097	u32(gptr<void> self, u32 handle)	game/n4c_misc.cpp	descriptive: slot content for a handle, 0 when unresolved	
+HandleTable_MoveToList	C00082	i32(gptr<void> self, u32 handle, i32 list)	game/n4c_misc.cpp	descriptive: moves the handle's node to another of the table's lists	
+Common_GetWord30	C04506	u32(gptr<void> self)	game/n4c_misc.cpp	descriptive: the word at +0x30	
+Common_GetSpan4To18	C04517	i32(gptr<void> self)	game/n4c_misc.cpp	descriptive: word +0x18 minus word +4	
+Game_HideCgAndClearMode	C03745	u32(gptr<void> self)	game/n4c_cg.cpp	descriptive: Cg_SetVisible(+0, +4, 0) and clear +0xc; returns the Cg_SetVisible result (v0 as left)	
+Game_StepCgFade	C03713	void(gptr<void> self, f32 dt)	game/n4c_cg.cpp	descriptive: steps a fade of a Cg object by dt; v0 not meaningful	
+Game_StepCgToggle	C03737	void(gptr<void> self)	game/n4c_cg.cpp	descriptive: counter-driven Cg_Start; v0 not meaningful	
+AdvMode::CPlaceBoard::vfn_2	C03343	void(gptr<void> self)	game/n4c_cg.cpp	vtable slot 2 of AdvMode::CPlaceBoard (RTTI, db/vtables.tsv); v0 not meaningful	
+AdvMode::CGuideWin::vfn_2	C03327	void(gptr<void> self)	game/n4c_cg.cpp	vtable slot 2 of AdvMode::CGuideWin (RTTI, db/vtables.tsv); v0 not meaningful	
+Sce_DmaAddrFromScratchpad	C05130	u32(u32 addr)	sdk/n4c_sce.cpp	descriptive: 0x7xxxxxxx -> 0x80000000 | low 28 bits	
+Sce_GetTable10Word	C05132	u32(u32 idx)	sdk/n4c_sce.cpp	descriptive: word idx of a ten-word table, 0 out of range	
+Sce_Copy64Bytes	C05156	void(gptr<void> dst, gptr<void> src)	sdk/n4c_sce.cpp	descriptive: four lq/sq copies (same code shape as sceVu0CopyMatrix, not confirmed)	
+Sce_Packet_Init	C05193	void(gptr<void> pk, u32 base)	sdk/n4c_sce.cpp	descriptive: packet buffer init	
+Sce_Packet_Reset	C05194	u32(gptr<void> pk)	sdk/n4c_sce.cpp	descriptive: packet buffer reset; returns the base (v0 as left)	
+Sce_Packet_AlignQw	C05195	u32(gptr<void> pk)	sdk/n4c_sce.cpp	descriptive: pad to a quadword, close the open tag; returns the write pointer	
+Sce_Packet_OpenTag	C05196	u32(gptr<void> pk, u32 tagBits)	sdk/n4c_sce.cpp	descriptive: align and open a tag (tagBits | 0x10000000); returns the write pointer	
+sceSifCheckStatRpc	C05876	i32(gptr<void> cd)	sdk/n4c_sce.cpp	name hint of the cluster (SDK name)	
+Mpeg_SkipSystemHeader	C05279	i32(gptr<void> st)	sdk/n4c_mpeg.cpp	descriptive: MPEG-2 PS system header skip (bit layout), 2nd argument unused	
+Mpeg_ReadPackHeader	C05280	i32(gptr<void> st, gptr<void> out)	sdk/n4c_mpeg.cpp	descriptive: MPEG-2 PS pack header reader (bit layout, 0x1bb start code test)	
+Libgcc_pack_d	C05604	u64(gptr<void> p)	lib/softfloat.cpp	libgcc fp-bit.c pack_d (class/sign/exp/fraction structure, fraction cut without rounding); name by structure and behaviour, the program has no symbols	
+Libgcc_unpack_d	C05605	void(gptr<const u64> src, gptr<void> out)	lib/softfloat.cpp	libgcc fp-bit.c unpack_d	
+Libgcc_unpack_f	C05602	void(gptr<const u32> src, gptr<void> out)	lib/softfloat.cpp	libgcc fp-bit.c unpack_f	
+Libgcc_pack_f	C05614	f32(gptr<void> p)	lib/softfloat.cpp	libgcc fp-bit.c pack_f; result in f0	
+Libgcc_pack_f_parts	C05603	f32(u32 cls, u32 sign, i32 exp, u32 frac)	lib/softfloat.cpp	pack_f of the four fields as arguments (the structure built on the stack)	
+Libgcc_pack_d_parts	C05550	u64(u32 cls, u32 sign, i32 exp, u64 frac)	lib/softfloat.cpp	pack_d of the four fields as arguments	
+Libgcc_extendsfdf2	C05541	u64(f32 a)	lib/softfloat.cpp	libgcc __extendsfdf2	
+Libgcc_truncdfsf2	C05551	f32(u64 a)	lib/softfloat.cpp	libgcc __truncdfsf2; result in f0	
+Libgcc_floatsidf	C05548	u64(u64 a0)	lib/softfloat.cpp	libgcc __floatsidf; reads the whole register (zero test)	
+Libgcc_floatdisf	C05509	f32(u64 x)	lib/softfloat.cpp	libgcc __floatdisf computed through the double routines; result in f0	
+Libgcc_adddf3	C05543	u64(u64 a, u64 b)	lib/softfloat.cpp	libgcc __adddf3	
+Libgcc_subdf3	C05544	u64(u64 a, u64 b)	lib/softfloat.cpp	libgcc __subdf3	
+Libgcc_muldf3	C05545	u64(u64 a, u64 b)	lib/softfloat.cpp	libgcc __muldf3	
+Libgcc_divdf3	C05546	u64(u64 a, u64 b)	lib/softfloat.cpp	libgcc __divdf3	
+Libgcc_cmpdf2	C05547	i32(u64 a, u64 b)	lib/softfloat.cpp	libgcc __cmpdf2 family (one compare routine)	
+Libgcc_fpcmp_parts	C05606	i32(gptr<void> a, gptr<void> b)	lib/softfloat.cpp	libgcc fp-bit.c fpcmp_parts	
+Libgcc_fpadd_parts	C05542	gptr<void>(gptr<void> a, gptr<void> b, gptr<void> tmp)	lib/softfloat.cpp	libgcc fp-bit.c _fpadd_parts; returns one of a, b, tmp or the constant NaN part	
+Libc_atanf	C05477	f32(f32 x)	lib/atanf.cpp	newlib s_atanf.c (atanhi/atanlo/aT tables, same structure)	
+Timer_ConvertTicks	C04562	f32(u64 ticks, u64 mode)	common/n4s_time.cpp	descriptive: tick count to float units; mode names are an inference from the constants 16, 256, 147456000 (EE timer prescalers and bus clock)	
+Timer_ConvertTicksScaled	C04561	f32(u64 ticks, u64 mode)	common/n4s_time.cpp	descriptive: the same, times 100 and a float scale word	
+Game_StepFadeAlphas	C03280	void(f32 dt, gptr<void> self)	game/n4s_fade.cpp	descriptive: staged fade, per-layer alpha step	
+Game_StepFadeOut	C03281	void(f32 dt, gptr<void> self)	game/n4s_fade.cpp	descriptive: staged fade, fade-out	
+Game_StepStagedFade	C03265	void(f32 dt, gptr<void> self)	game/n4s_fade.cpp	descriptive: staged fade per-frame update (uses the soft double library)	
+Libc_copysignf	C05507	f32(f32 x, f32 y)	lib/n5a_libm.cpp	copysignf of the program's math library (newlib s_copysign.c; no SDK name): magnitude of x with the sign of y, by bit operations	
+Libc_floorf	C05504	f32(f32 x)	lib/n5a_libm.cpp	SDK symbol database match: floorf (newlib s_floor.c)	
+Libc_scalbnf	C05505	f32(f32 x, i32 n)	lib/n5a_libm.cpp	descriptive (newlib s_scalbn.c shape, no subnormal handling; no SDK name): x * 2^n by exponent patch, overflow/underflow through Libc_copysignf	
+Libc_kernel_cosf	C05497	f32(f32 x, f32 y)	lib/n5a_libm.cpp	SDK symbol database match: __kernel_cosf	
+Libc_kernel_sinf	C05499	f32(f32 x, f32 y, i32 iy)	lib/n5a_libm.cpp	SDK symbol database match: __kernel_sinf	
+Libc_kernel_tanf	C05500	f32(f32 x, f32 y, i32 iy)	lib/n5a_libm.cpp	SDK symbol database match: __kernel_tanf	
+Libc_kernel_rem_pio2f	C05498	i32(gptr<f32> x, gptr<f32> y, i32 e0, i32 nx, i32 prec, gptr<i32> ipio2)	lib/n5a_libm_trig.cpp	SDK symbol database match: __kernel_rem_pio2f; returns n & 7	
+Libc_ieee754_rem_pio2f	C05492	i32(f32 x, gptr<f32> y)	lib/n5a_libm_trig.cpp	SDK symbol database match: __ieee754_rem_pio2f	
+Libc_sinf	C05481	f32(f32 x)	lib/n5a_libm_trig.cpp	SDK symbol database match: sinf	
+Libc_cosf	C05478	f32(f32 x)	lib/n5a_libm_trig.cpp	SDK symbol database match: cosf	
+Libc_tanf	C05482	f32(f32 x)	lib/n5a_libm_trig.cpp	SDK symbol database match: tanf	
+Libc_hi0bits	C05711	i32(u32 x)	lib/n5a_dtoa.cpp	SDK symbol database match: _hi0bits (newlib mprec.c)	
+Libc_lo0bits	C05712	i32(gptr<u32> y)	lib/n5a_dtoa.cpp	SDK symbol database match: _lo0bits (newlib mprec.c)	
+Libc_b2d	C05721	u64(gptr<void> a, gptr<i32> e)	lib/n5a_dtoa.cpp	SDK symbol database match: _b2d (newlib mprec.c); double in v0	
+Libc_ulp	C05720	u64(u64 x)	lib/n5a_dtoa.cpp	SDK symbol database match: _ulp (newlib mprec.c); double argument and result	
+Libc_ratio	C05723	u64(gptr<void> a, gptr<void> b)	lib/n5a_dtoa.cpp	SDK symbol database match: _ratio (newlib mprec.c); double result	
+Libgcc_dptoul	C06061	u32(u64 x)	lib/n5a_libgcc.cpp	SDK symbol database match: dptoul; double to unsigned 32-bit through unpack_d	
+Libgcc_floatdidf	C06057	u64(u64 x)	lib/n5a_libgcc.cpp	SDK symbol database match: __floatdidf	
+Libgcc_fixunsdfdi	C06058	u64(u64 x)	lib/n5a_libgcc.cpp	SDK symbol database match: __fixunsdfdi	
+Libgcc_fixdfdi	C06059	i64(u64 x)	lib/n5a_libgcc.cpp	SDK symbol database match: __fixdfdi	
+Libc_strcasecmp	C05668	i32(gptr<const char> a, gptr<const char> b)	lib/n5a_strcasecmp.cpp	SDK symbol database match: strcasecmp; ctype table at _ctype_+1	
+Mpeg_updateRefImage	C05244	i32(gptr<void> ctx, i32 keep)	sdk/n5a_mpeg.cpp	SDK symbol database match: _updateRefImage (libmpeg internal)	
+Timer_ConvertTicksFolded	C04560	f32(u64 ticks, u64 mode)	common/n5a_small.cpp	descriptive: Timer_ConvertTicks (C04562) with the scale constants folded in; sibling in the tick-conversion run	
+Common_ScaleMirrored15	C04351	i32(i32 scale, i32 x)	common/n5a_small.cpp	descriptive: x in 0..0x7fff scaled by scale/4096, mirrored about 0x4000	
+Common_StorePairScaled	C04350	void(i32 idx, i16 a, i16 b)	common/n5a_small.cpp	descriptive: stores an int16 pair at tables [idx] and publishes it (scaled when the selector word is not 0) in two globals	
+Common_ListNextOrNull	C04533	gptr<void>(gptr<void> list, gptr<gptr<void>> slot)	common/n5a_small.cpp	descriptive: *slot, or 0 when it is the list sentinel (list + 0x10)	
+Common_ListNodeAt	C04532	gptr<void>(gptr<void> list, u32 index)	common/n5a_small.cpp	descriptive: node number index of a circular doubly linked list (sentinel at +0x10, count at +0x18), walked from the nearer end	
+Common_GetEntryRecord	C04508	i32(gptr<void> self, gptr<void> out)	common/n5a_small.cpp	descriptive: fills a 0x14 byte record from an entry (empty record when the entry is idle); 0 when the entry's state is 2	
+Common_OffsetInKiB	C05076	u32(gptr<void> self, u32 addr)	common/n5a_small.cpp	descriptive: (addr - block base) >> 10, or 0 when addr is the block's computed end	
+Common_SetFields94	C04447	void(gptr<void> self, u32 a, u32 b)	common/n5a_small.cpp	descriptive: sets +0x94, +0x98 and clears +0x9c	
+Common_CopyWords6	C04331	u8(gptr<void> dst)	common/n5a_small.cpp	descriptive: copies six global words to dst; v0 keeps the low byte of the fourth word	
+Common_IncrementCounter8	C04386	u8()	common/n5a_small.cpp	descriptive: increments a byte counter; v0 keeps the old value	
+Common_StampSerial16	C06083	void(gptr<u16> out, u16 tag)	common/n5a_small.cpp	descriptive: advances a serial counter (wraps to 1 after 0xffff), writes tag and the counter's low half	
+Common_NonNegativeMask2	C04434	i32()	common/n5a_small.cpp	descriptive: bit 0 / bit 1 = two global words are not negative	
+Common_LowerBound44	C06524	gptr<void>(gptr<void> first, gptr<void> last, gptr<i32> key)	common/n5a_small.cpp	descriptive: lower bound by the first int of 0x2c byte records	
+Common_FixString64_Init	C06178	void(gptr<void> self)	common/n5a_fixstring.cpp	RTTI class t10CFixString2ZScSc_64_ (db/classes.tsv): default constructor	
+Common_FixString64_Copy	C06180	void(gptr<void> self, gptr<void> other)	common/n5a_fixstring.cpp	RTTI class t10CFixString2ZScSc_64_: copy constructor	
+Common_FixString30_Init	C06528	void(gptr<void> self)	common/n5a_fixstring.cpp	RTTI class t10CFixString2ZUsUs_30_ (db/classes.tsv): default constructor	
+Common_FixString30_CopyRange	C06539	gptr<void>(gptr<void> first, gptr<void> last, gptr<void> dest)	common/n5a_fixstring.cpp	uninitialised copy of 0x2c byte records holding a t10CFixString2ZUsUs_30_ at +4	
+Common_FixString30_FillN	C06540	gptr<void>(gptr<void> dest, i32 count, gptr<void> src)	common/n5a_fixstring.cpp	uninitialised fill of count records from one record (t10CFixString2ZUsUs_30_ at +4)	
+Common_SetWord4C	C00369	void(gptr<void> self, u32 value)	common/n5b_misc.cpp	descriptive name: stores a word at +0x4c	
+Common_GetWord10OfWord0	C00506	u32(gptr<void> self)	common/n5b_misc.cpp	descriptive name: word +0x10 of the object at +0	
+Common_CurrentRecordTableWord1C	C00403	u32(gptr<void> self)	common/n5b_misc.cpp	descriptive name: sibling of Common_CurrentRecordWord4 (C00405)	
+Common_GetFloatA0	C00454	f32(gptr<void> self)	common/n5b_misc.cpp	descriptive name: float at +0xa0	
+Common_AddressOfA0	C00452	gptr<void>(gptr<void> self)	common/n5b_misc.cpp	descriptive name: address of the member at +0xa0	
+Common_GetWord4OfWord10OfWord20	C00439	u32(gptr<void> self)	common/n5b_misc.cpp	descriptive name: pointer chain +0x20, +0x10, word +4	
+Common_GetWord30OfWord4	C00475	u32(gptr<void> self)	common/n5b_misc.cpp	descriptive name: word +0x30 of the object at +4	
+CAxo::CAxo	C00512	void(gptr<void> self)	common/n5b_misc.cpp	constructor: stores the virtual table of CAxo (db/classes.tsv, 4CAxo vtable 0x2d4008 on zettai) at +8; N5	
+Common_GlobalKindIsOther	C00164	u32()	common/n5b_misc.cpp	descriptive name: 0 for no global object or kind 1 or 5, else 1	
+Cg_TestKind4Bit8	C00596	u32(gptr<void> mgr, gptr<void> obj)	common/n5b_misc.cpp	link-order name (Cg family of common/cgman_obj.cpp, between Cg_SetBits C00594 and Cg_SetTime C00597): kind (+8) == 4 and bit 8 (0x100) of the flag word +0x10	
+Cg_SetFloats60	C00609	u32(f32 a, f32 b, gptr<void> mgr, gptr<void> obj)	common/n5b_misc.cpp	link-order name (Cg family, next to Cg_SetFloats54 C00608 and Cg_SetColor C00612): stores two floats at +0x60/+0x64 for kinds 0, 1, 2	
+Common_RandomNextWord	C00144	u32()	common/n5b_rand.cpp	descriptive name: additive lagged xor generator over 521 words	
+Common_RandomNext31	C00145	u32()	common/n5b_rand.cpp	descriptive name: Common_RandomNextWord shifted right by one	
+Common_LookupTable1024	C00068	f32(f32 angle)	common/n5b_rand.cpp	descriptive name: 1024 entry float table indexed by angle * 1024/2pi	
+Common_FindNamedEntry	C00213	gptr<void>(gptr<const char> name, gptr<u32> out)	common/n5b_resource.cpp	descriptive name: binary search by strcmp in eight records	
+Common_GetNamedEntrySize	C00216	i32(gptr<const char> name)	common/n5b_resource.cpp	descriptive name: entry word +8 or -1	
+Common_ReadNamedEntry	C00217	i32(gptr<const char> name, gptr<u8> dst, i32 capacity)	common/n5b_resource.cpp	descriptive name: copies or ARZ-decompresses the named entry	
+Common_ScanToSlash	C00186	u32(gptr<const char> s, gptr<i32> outLen)	common/n5b_path.cpp	descriptive name: length of the path component, 1 when a '/' ended it	
+Common_FindPathEntry	C00179	gptr<void>(gptr<const char> path)	common/n5b_path.cpp	descriptive name: lookup in the global path table of 24 byte entries	
+Common_GetPathEntryInfo	C00184	u32(gptr<const char> path, gptr<u32> out)	common/n5b_path.cpp	descriptive name: copies words +8..+0x14 of the path entry	
+Common_SplitPath	C00175	void(gptr<const char> path, gptr<char> dir, gptr<char> name, gptr<char> ext)	common/n5b_path.cpp	descriptive name: dir / name / extension split (strcpy, strrchr on '.', '\\' or '/')	
+Common_IsTimeInGap	C00681	u32(gptr<void> self, f32 t)	common/n5b_obj.cpp	descriptive name: frame t*60+0.5 outside the object's (start, length) spans	
+Common_SelectEntryByIndex	C00401	u32(gptr<void> self, i32 idx)	common/n5b_obj.cpp	descriptive name: sets the current entry (+0x50) and the float +0x104 from it	
+Common_GetScaledPair	C00674	u32(gptr<void> self, i32 flag, gptr<i32> outA, gptr<i32> outB)	common/n5b_obj.cpp	descriptive name: two ints, scaled by the float +0xc * 8 when flag bit 1 is set	
+Common_SetListedMask2ByKey	C00737	void(gptr<void> self, i32 key, i32 set)	common/n5b_obj.cpp	descriptive name: sets or clears the mask 2 of +0x90 of the list nodes with the key	
+Common_SetListedKey	C00738	void(gptr<void> self, i32 key, i32 value)	common/n5b_obj.cpp	descriptive name: sets the key +0x94 of the list nodes with the key	
+CLODModel::GetAddrD4	C06395	gptr<void>(gptr<void> self)	game/n5c_small.cpp	class from RTTI (db/classes.tsv, db/vtables.tsv key 9CLODModel@0:13), vtable slot 13; descriptive: word at +4 plus 0xd4	
+CEnemyUnitModel::GetAddrD4	C06475	gptr<void>(gptr<void> self)	game/n5c_small.cpp	class from RTTI (db/vtables.tsv key 15CEnemyUnitModel@0:13), vtable slot 13; descriptive: word at +8 of the object at +0x14 plus 0xd4	
+Game_IsBit4ClearOrWord4CZero	C03632	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: 0 when bit 4 of word +0x48 is set and word +0x4c is not 0, else 1	
+Game_GetBit8OfWord48	C03629	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: bit 8 of the word at +0x48	
+Game_LastEntryHighByteIs80	C03277	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: count at +0x1c08 of 8 byte entries; 1 when count <= 0 else top byte of the word at +count*8-4 == 0x80	
+Game_GetWord8C	C02323	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: word at +0x8c	
+Game_GetWord164	C02174	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: word at +0x164	
+Game_GetWord170	C02534	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: word at +0x170	
+Game_GetWord90	C02551	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: word at +0x90	
+Game_SetFloat6CToOne	C02288	void(gptr<void> self)	game/n5c_small.cpp	descriptive: stores 1.0f at +0x6c	
+Game_SetFloat70FromInt	C02291	void(gptr<void> self, i32 value)	game/n5c_small.cpp	descriptive: stores (float)value at +0x70	
+Game_SetFloat68	C02293	void(gptr<void> self, f32 value)	game/n5c_small.cpp	descriptive: stores the float at +0x68	
+Game_GetFloat68	C02294	f32(gptr<void> self)	game/n5c_small.cpp	descriptive: the float at +0x68	
+Game_SetWord84	C02600	void(gptr<void> self, u32 value)	game/n5c_small.cpp	descriptive: stores the word at +0x84	
+Game_SetFloats88And8C	C02601	void(gptr<void> self, f32 x, f32 y)	game/n5c_small.cpp	descriptive: stores two floats at +0x88 and +0x8c	
+Game_SetWord94	C02602	void(gptr<void> self, u32 value)	game/n5c_small.cpp	descriptive: stores the word at +0x94	
+Game_FindEntryWord4ByKey	C01822	u32(gptr<void> self, u32 key)	game/n5c_small.cpp	descriptive: three 56 byte entries from +0x10 indexed by key & 0xff; word +4 when entry word +0xc == key, else 0	
+Game_AnyListNodeKeyInTable	C02539	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: list at +0x10; 1 when Game_FindEntryWord4ByKey(global table, node word +0x90) is non-zero for some node	
+Game_Copy6WordsViaLink0	C01797	void(gptr<void> self, gptr<void> dst)	game/n5c_small.cpp	descriptive: copies 6 words from the block at word +4 of the object at word +0	
+Game_SeekStreamToTableWord0	C02838	u32(gptr<u32> self)	game/n5c_small.cpp	descriptive: Common_SeekStream(self, Common_GetTableWord(self, 0)); returns 0	
+Game_SetFloat1C18IfNotNegative	C03272	void(gptr<void> self, f32 value)	game/n5c_small.cpp	descriptive: stores the float at +0x1c18 unless it is < 0	
+Game_Word0CSetAndFloat18Below14	C03744	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: word +0xc != 0 and float +0x18 < float +0x14	
+CLODModel::CLODModel	C01776	void(gptr<void> self)	game/n5c_small.cpp	class from RTTI: stores the 9CLODModel vtable (db/classes.tsv) at +0; the vtable slot 1 is the next cluster (C01777); constructor by that evidence	
+Game_ClearWords0And4	C01794	void(gptr<void> self)	game/n5c_small.cpp	descriptive: clears the words at +0 and +4	
+Game_IsWord1C08Zero	C03278	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: word +0x1c08 == 0	
+CHGObjAnime::CHGObjAnime	C01630	void(gptr<void> self)	game/n5c_small.cpp	class from RTTI: stores the 11CHGObjAnime vtable (db/classes.tsv) at +0x20 (cf. CAxo::CAxo of group B, vtable at +8); vtable slot 1 is the next cluster (C01626); constructor by that evidence	
+Game_InitRecordWithDataPointers	C01621	void(gptr<void> self)	game/n5c_small.cpp	descriptive: fills a record with constants and three data object addresses	
+Game_TestVisibleOfSlot	C04145	u32(gptr<void> self, u32 idx)	game/n5c_small.cpp	descriptive: slot idx < 8 of the 16 byte records at +0x40; Cg_TestVisible(word +0x48, record word +0x18) when record word +0x10 >= 0	
+Game_StartCgAndHideParts	C03333	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: once (word +0x58): Cg_Start on obj +0x4c, Cg_SetVisible(off) on objs +0x50 and +0x54	
+Game_ParseTextToGlyphEntries	C03264	i32(gptr<void> dst, gptr<const u8> src, i32 maxCount, u32 attr, u32 color, gptr<u16> speeds)	game/n5c_text.cpp	descriptive: backslash command text parser (\s \c \v) producing 8 byte glyph entries; uses Sjis_IsLeadByte	
+Game_IsSlotNotKind4WithBit8	C04144	u32(gptr<void> self, u32 idx)	game/n5c_slotvis.cpp	descriptive: as Game_TestVisibleOfSlot with Cg_TestKind4Bit8 (group B, C00596), result inverted	
+Axl_InitGlobalBlock_2cf7c0	C04934	u32()	axl/n5c_small.cpp	descriptive: initialises the global block at zettai 0x2cf7c0 (+0x10 = 1, +4 = 0, +0xc = 0), returns 1	
+Axl_FindEntryByFirstWord	C04729	gptr<void>(i32 key)	axl/n5c_small.cpp	descriptive: searches the pointer table at zettai 0x7fb780 (count +4, entries from +8) for an entry whose first word is key	
+Axl_NextRandomFromGlobalState	C04817	u32()	axl/n5c_small.cpp	descriptive: Rng_Next on the generator state at zettai 0x7fd890 (= AxlBss + 0x1da0 on all five discs, the state Rng_NextGlobal uses)	
+Axl_SetOrClearBit34	C04719	void(gptr<void> p, i32 set)	axl/n5c_small.cpp	descriptive: sets or clears bit 34 of the 64 bit word at p	
+Axl_ClearRecordFields	C04905	void(gptr<void> self)	axl/n5c_small.cpp	descriptive: clears a 0x20 byte record	
+Axl_SetRecordHalf8	C04906	void(gptr<void> self, u32 value)	axl/n5c_small.cpp	descriptive: halfword at +8	
+Axl_SetRecordWord14	C04907	void(gptr<void> self, u32 value)	axl/n5c_small.cpp	descriptive: word at +0x14	
+Axl_SetRecordHalfA	C04908	void(gptr<void> self, u32 value)	axl/n5c_small.cpp	descriptive: halfword at +0xa	
+Axl_SetRecordWord18	C04909	void(gptr<void> self, u32 value)	axl/n5c_small.cpp	descriptive: word at +0x18	
+Axl_AllocTextureEntry	C04691	gptr<void>(gptr<const char> name, i32 kind)	axl/n5c_tex.cpp	file hint axl_tex.c (Ghidra export, anchored); descriptive: allocates a texture entry from a fixed pool and links it into a list	
+Axl_BuildDiscPath	C04819	u32(gptr<char> dst, gptr<const char> src, i32 size)	axl/n5c_path.cpp	file hint axl_pathutil.c (Ghidra export, anchored); string "cdrom0:" in rodata; builds an upper case backslash path with ;1	
+Axl_EmitVifVertexBatches	C04925	void(gptr<u32> cursorPtr, gptr<void> mesh, i32 flag)	axl/n5c_vif.cpp	descriptive (gap file axl_axo_to_plg_default_01 in the export is only a guess): VIF UNPACK batches of a vertex array	
+Axl_EmitVifVertexFanBatches	C04926	void(gptr<u32> cursorPtr, gptr<void> mesh, i32 flag)	axl/n5c_vif.cpp	descriptive: as Axl_EmitVifVertexBatches with the two leading vertices of a fan	
+DIntr	C05959	i32()	sdk/n5k_intr.cpp	libkernel DIntr: SDK symbol database match (analysis/<disc>/analyzer.toml)	
+EIntr	C05960	i32()	sdk/n5k_intr.cpp	libkernel EIntr: not matched by the symbol database; the body (EI, previous EIE) is EIntr's and it follows DIntr in the library	
+Timer_ReadTicks	C04567	u64(gptr<void> timer)	common/n5k_timer.cpp	descriptive: 64-bit tick count of the game timer object (Tn_COUNT plus software overflow count, Tn_MODE OVFF)	
+Timer_ElapsedSince	C00311	u32(gptr<void> stamp)	common/n5k_timer.cpp	descriptive: Timer_ConvertTicks(now - stamp+0x10) as unsigned	
+receiveDataFromIPU	C05316	i32(u32 dst, i32 size)	sdk/n5k_mpeg.cpp	libmpeg: SDK symbol database match	
+_sceMpegStopIpuDma	C05286	i32()	sdk/n5k_mpeg.cpp	libmpeg: SDK symbol database match	
+dmaRefImage	C05311	i32(gptr<void> dec)	sdk/n5k_mpeg.cpp	libmpeg: SDK symbol database match	
+Dma_WriteFromIpuChcr	C05077	i32(u32 value)	sdk/n5k_dma.cpp	descriptive: D3_CHCR write with DMA suspended	
+Dma_WriteToIpuChcr	C05078	i32(u32 value)	sdk/n5k_dma.cpp	descriptive: D4_CHCR write with DMA suspended	
+sceVu0ApplyMatrix	C05144	void(gptr<f32> out, gptr<f32> m, gptr<f32> v)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0MulMatrix	C05145	void(gptr<f32> out, gptr<f32> a, gptr<f32> b)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+Vu0_OuterProduct	C05146	void(gptr<f32> out, gptr<f32> a, gptr<f32> b)	sdk/n5v_vu0.cpp	descriptive (libvu0 sceVu0OuterProduct by its body; not matched by the symbol database)	
+sceVu0InnerProduct	C05147	f32(gptr<f32> a, gptr<f32> b)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0Normalize	C05148	void(gptr<f32> out, gptr<f32> v)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0TransposeMatrix	C05149	void(gptr<f32> out, gptr<f32> m)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0InversMatrix	C05150	void(gptr<f32> out, gptr<f32> m)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+Vu0_AddVector	C05151	void(gptr<f32> out, gptr<f32> a, gptr<f32> b)	sdk/n5v_vu0.cpp	descriptive (sceVu0AddVector by its body; not matched)	
+Vu0_MulVector	C05152	void(gptr<f32> out, gptr<f32> a, gptr<f32> b)	sdk/n5v_vu0.cpp	descriptive (sceVu0MulVector by its body; not matched)	
+Vu0_ScaleVector	C05153	void(gptr<f32> out, gptr<f32> v, f32 s)	sdk/n5v_vu0.cpp	descriptive (sceVu0ScaleVector by its body; not matched)	
+sceVu0TransMatrix	C05154	void(gptr<f32> out, gptr<f32> m, gptr<f32> v)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+Vu0_CopyVector	C05155	void(gptr<f32> out, gptr<f32> v)	sdk/n5v_vu0.cpp	descriptive (sceVu0CopyVector by its body; not matched)	
+sceVu0UnitMatrix	C05157	void(gptr<f32> out)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0RotMatrixZ	C05159	void(gptr<f32> out, gptr<f32> m, f32 angle)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0RotMatrixX	C05160	void(gptr<f32> out, gptr<f32> m, f32 angle)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0RotMatrixY	C05161	void(gptr<f32> out, gptr<f32> m, f32 angle)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0RotMatrix	C05162	void(gptr<f32> out, gptr<f32> m, gptr<f32> rot)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0CameraMatrix	C05163	void(gptr<f32> out, gptr<f32> p, gptr<f32> zd, gptr<f32> yd)	sdk/n5v_vu0mat.cpp	libvu0: SDK symbol database match	
+sceVu0NormalLightMatrix	C05164	void(gptr<f32> out, gptr<f32> l0, gptr<f32> l1, gptr<f32> l2)	sdk/n5v_vu0mat.cpp	libvu0: SDK symbol database match	
+sceVu0LightColorMatrix	C05165	void(gptr<f32> out, gptr<f32> c0, gptr<f32> c1, gptr<f32> c2, gptr<f32> a)	sdk/n5v_vu0mat.cpp	libvu0: SDK symbol database match	
+sceVu0ViewScreenMatrix	C05166	void(gptr<f32> out, f32 scrz, f32 ax, f32 ay, f32 cx, f32 cy, f32 zmin, f32 zmax, f32 nearz, f32 farz)	sdk/n5v_vu0mat.cpp	libvu0: SDK symbol database match	
+Axl_Sin	C04808	f32(f32 x)	axl/n5d_trig.cpp	descriptive name: sin(x) by range reduction + odd polynomial (4 coefficients at zettai 0x2eb540) on VU0; the result of the polynomial is the VU0 sine	
+Axl_Cos	C04809	f32(f32 x)	axl/n5d_trig.cpp	descriptive name: cos(x) = Axl_Sin of x + pi/2 (same body as C04808 after the addition)	
+Axl_EulerToQuat	C04804	void(gptr<f32> out, gptr<f32> in)	axl/n5d_trig.cpp	descriptive name: quaternion (x,y,z,w) from three Euler angles; the half-angle sines and cosines inline (6 evaluations of the C04808 body)	
+Axl_AxisAngleToQuat	C04805	void(gptr<f32> out, gptr<f32> axis, f32 angle)	axl/n5d_trig.cpp	descriptive name: quaternion of a rotation around an axis: axis * sin(angle/2), cos(angle/2) (2 evaluations of the C04808 body inline)	
+Axl_NormalizeVec4InPlace	C04812	void(gptr<f32> v)	axl/n5d_vec.cpp	descriptive name: v *= 1/sqrt(x*x+y*y+z*z+w*w) (all four lanes)	
+Axl_ConcatNodeMatrices	C04882	void(gptr<void> node, gptr<f32> parent)	axl/n5d_vec.cpp	descriptive name: world matrices (+0x70) of a node tree (sibling +0x18, child +0x20) = local (+0x30) applied to the parent matrix; recursive	
+Axl_SetupProjectionMatrices	C04740	void(gptr<void> obj, f32 p0, f32 p1, f32 p2, f32 p3, f32 p4, f32 p5, f32 p6, f32 p7, f32 p8)	axl/n5d_proj.cpp	descriptive name: three 4x4 matrices at +0/+0x40/+0x80 from nine floats (p8 on the stack) and the floats at zettai 0x2cf1a0..0x2cf1ac; meaning inferred	
+Axl_InitVecRecord_23c940	C04902	void(gptr<void> self)	axl/n5d_proj.cpp	descriptive name: record init, four vectors from +0x10 built on the stack (constant at zettai 0x2ec440)	
+Axl_InitVecRecord_23c9d0	C04903	void(gptr<void> self)	axl/n5d_proj.cpp	descriptive name: copies the constant vector at zettai 0x2ec450 to +0, clears +0x10/+0x14	
+Axl_InitVecRecord_23ca18	C04904	void(gptr<void> self)	axl/n5d_proj.cpp	descriptive name: like C04902 (constant at zettai 0x2ec460) but a unit matrix at +0x40	
+Common_TestSixPlanes	C00072	i32(gptr<f32> planes, gptr<f32> vec, f32 limit)	common/n5d_planes.cpp	descriptive name: 1 when the dot products of vec with six 4-float vectors are all <= limit	
+CSpaceSoundSourceControlKeepBase::vfn_4	C00846	void(gptr<void> self, f32 dt)	common/n5d_planes.cpp	vtable slot 4 of CSpaceSoundSourceControlKeepBase (RTTI, db/vtables.tsv): (current - previous position) / dt	
+Common_InitViewParams	C00445	void(gptr<void> self)	common/n5d_planes.cpp	descriptive name: initialises a view-parameter object (60 degree fov at +0xa0, ...), calls C00449, unit matrix at +0x20	
+Common_UpdateFocalScale	C00449	void(gptr<void> self)	common/n5d_planes.cpp	descriptive name: +0xbc = (state word +0x1c * 0.5) / tanf(fov * 0.5)	
+Game_UpdateTimedState_14a1e0	C01274	void(gptr<void> self, f32 dt)	game/n5d_misc.cpp	descriptive name: timer (+0x30, limit 0.325) and pending-value update, sin of the timer ratio, two wrapped angles	
+Game_InitRecord_1e5c28	C03688	void(gptr<void> self)	game/n5d_misc.cpp	descriptive name: record init with two memsets and a quadword store of vf0	
+Axl_SetupViewScreenMatrices	C04739	void(gptr<void> obj, f32 p0, f32 p1, f32 p2, f32 p3, f32 p4, f32 p5, f32 p6, f32 p7, f32 p8)	axl/n5d_proj.cpp	descriptive name: three unit matrices, sceVu0ViewScreenMatrix at +0, then elements from nine floats (p8 on the stack) and the floats at zettai 0x2cf1a0..0x2cf1ac; sibling of C04740	
+_sceMpegWaitIpuIdle64	C05302	u64(gptr<void> dec)	sdk/n6k_mpeg_wait.cpp	libmpeg: SDK symbol database match; fast path (IPU idle), declines when busy (N6)	fastpath
+Axl_ClosePacket	C04597	void()	axl/n6p_packet.cpp	descriptive: closes the DMA packet (cnt tag, VIF FLUSH + DIRECT); declines on its assert (N6)	fastpath
+Axl_FlipPacketBuffer	C04577	gptr<void>()	axl/n6p_packet.cpp	descriptive: double-buffer flip of the DMA packet; declines when the other buffer is still busy (the original spins) or on the close assert (N6)	fastpath
+Axl_SetPacketBase	C04594	void(u32 base)	axl/n6p_packet.cpp	descriptive: sets the packet buffer word; declines on its assert (N6)	fastpath
+Axl_AllocPacketQwords	C04595	gptr<void>(i32 qwords)	axl/n6p_packet.cpp	descriptive: reserves quadwords in the DMA packet (close and flip when full); declines with its callees (N6)	fastpath
+Mpeg_getRef0	C05293	void(gptr<void> ctx, gptr<void> pic, i32 p3, i32 p4, i32 p5, i32 p6, i32 p7, i32 p8, i32 p9, i32 p10, i32 p11, i32 p12)	sdk/n6a_mpeg.cpp	SDK symbol database match: _getRef0 (libmpeg internal)	
+CCamera::vfn_3	C00455	void(gptr<void> self)	common/n6a_xform.cpp	name from RTTI class CCamera (db/vtables.tsv slot 3): builds the view matrix at +0x20 and its inverse at +0x60	
+Common_UpdateMatrixSource	C00860	void(gptr<void> self, f32 dt)	common/n6a_xform.cpp	descriptive name: sets the position at +0 to the inverse translation of the matrix at +0x20 and the velocity at +0x10	
+Common_SetMatrixSource	C00913	void(gptr<void> self, gptr<void> matrix, u32 mode)	common/n6a_xform.cpp	descriptive name: stores the matrix pointer and mode; for mode 0 sets position and clears velocity	
+Gs_StartGifChain	C05059	i32(u32 tag)	axl/n6a_gs.cpp	descriptive name: starts the DMA channel 2 (GIF) chain at tag; stores TADR, QWC, CHCR (hardware registers 0x1000a030/a020/a000); v0 = 0x105 incidental	
+Gs_UploadBlitImage	C05027	i32(u32 dbp)	axl/n6a_gs.cpp	descriptive name: builds the image upload packets of the blit state (BlitState_2cfa28 +0x5c/+0x60 on eigou-1) with Gs_EmitImageUploadPackets and starts the GIF chain when +0x1a8 == 1; v0 incidental	
+Libc_strcat	C05669	gptr<char>(gptr<char> dst, gptr<const char> src)	lib/n6a_string.cpp	SDK symbol database match: strcat; scans for the terminator then calls strcpy	
+Common_UpdateStateFromPackedBit	C00821	i32(u32 value, gptr<void> entry)	common/n6a_list.cpp	descriptive name: clears flag bits and sets the state word to 3/4/5; v0 = the state	
+Common_PoolAcquireEntry	C00803	i32(gptr<void> mgr, gptr<void> out, u32 v, u32 a3, u32 t0, u32 t1, u32 t2)	common/n6a_list.cpp	descriptive name: moves a node between two pool lists (global 0x2ba178) and initialises its record	
+Common_AcquireEntryAngle	C00826	i32(gptr<void> out, i32 a1, u32 a2, i32 angle, u32 t0, u32 t1)	common/n6a_list.cpp	descriptive name: wraps the angle into 0..359 and calls C00803; -1 when a1 is -1	
+Common_SetPairIfStateBelow2	C00607	i32(gptr<void> self, gptr<void> obj, f32 a, f32 b)	common/n6a_list.cpp	descriptive name: stores two floats at +0x44/+0x48 when the state is 0 or 1	
+Common_GetU16At2Div60	C00682	f32(gptr<void> obj)	common/n6a_list.cpp	descriptive name: the halfword at +2 divided by 60.0	
+Common_GetWord20	C00914	u32(gptr<void> obj)	common/n6a_list.cpp	descriptive name: the word at +0x20	
+Common_QueuePathEntry	C00156	i32(gptr<const char> path, u32 p1, u32 p2, u32 p3, u32 p4, u32 p5)	common/n6a_queue.cpp	descriptive name: takes a node from the free list kData_NodeListFree_4e8898, fills it for the normalised path and appends it to the used list; returns its flags word or -1	
+Common_FindEntryByName	C00185	gptr<void>(gptr<const char> name)	common/n6a_queue.cpp	descriptive name: binary search of a case-insensitively sorted table of entry pointers (global 0x2b6518/0x2b651c)	
+Game_GetBit2	C03320	u32(gptr<void> obj)	game/n6a_small.cpp	descriptive name: bit 2 of the word at +0	
+Game_AddressOf14	C03233	gptr<void>(gptr<void> obj)	game/n6a_small.cpp	descriptive name: obj + 0x14	
+Game_AddressOf6C	C03637	gptr<void>(gptr<void> obj)	game/n6a_small.cpp	descriptive name: obj + 0x6c	
+Game_AddressOfB0	C03726	gptr<void>(gptr<void> obj)	game/n6a_small.cpp	descriptive name: obj + 0xb0	
+CTaskBase::vfn_3	C06096	void(gptr<void> self)	game/n6a_small.cpp	name from RTTI class CTaskBase (db/vtables.tsv slot 3): empty	
+CEnemyUnitModel::vfn_16	C06478	gptr<void>(gptr<void> self)	game/n6a_small.cpp	name from RTTI class CEnemyUnitModel (db/vtables.tsv slot 16): address 0xdc into the object named at +0x14 -> +8	
+CEnemyUnitModel::vfn_17	C06479	gptr<void>(gptr<void> self)	game/n6a_small.cpp	name from RTTI class CEnemyUnitModel (db/vtables.tsv slot 17): as slot 16 with 0xf8	
+Game_AddressOfRecord38	C03234	gptr<void>(gptr<void> obj, u32 idx)	game/n6a_small.cpp	descriptive name: address of the idx-th 0x38 byte record from +0x14, 0 when idx >= 5	
+Game_ClearWords4	C01792	void(gptr<void> obj)	game/n6a_small.cpp	descriptive name: clears the words +0xc, +0, +4, +8	
+Game_InitFields6C7C	C02549	void(gptr<void> obj)	game/n6a_small.cpp	descriptive name: +0x6c = 6, +0x7c = 1	
+Game_TestBit100	C01609	i32(gptr<void> obj, i32 bit)	game/n6a_small.cpp	descriptive name: bit of the bit set at +0x100	
+Game_FindRingEntry	C01827	gptr<void>(gptr<void> obj, i32 key)	game/n6a_small.cpp	descriptive name: backwards search of a ring of 16 eight byte records	
+Game_FindKeyIndexSorted	C01809	i32(gptr<void> vec, i32 key)	game/n6a_small.cpp	descriptive name: binary search of a vector of 0x14 byte records by their first word	
+Game_ResetTextEntries	C03276	void(gptr<void> obj)	game/n6a_small.cpp	descriptive name: re-arms the glyph entries of the text block (count +0x1c08, scale +0x1c10)	
+Game_SetupTextEntries	C03273	void(gptr<void> obj, gptr<const u8> src, u32 attr, u32 color, u32 t0, u32 t1)	game/n6a_small.cpp	descriptive name: parses text into the glyph entries and sets the block's fields	
+Game_ParseTextToScratch	C03284	i32(gptr<const u8> src)	game/n6a_small.cpp	descriptive name: parses text into a discarded local buffer, returns the entry count	
+Game_InitFixStrings8	C03215	void(gptr<void> obj)	game/n6a_small.cpp	descriptive name: constructs eight FixString30 members and clears six words	
+Game_AlignedSizeOfNonNullPair	C03401	u32(gptr<void> obj)	game/n6a_small.cpp	descriptive name: aligned size for the non-null words of the pair at +0x94	
+Game_AlignedSizeOfActiveEntries	C03553	u32(gptr<void> obj)	game/n6a_small.cpp	descriptive name: aligned size for the active records (+0xa8, stride 0x18)	
+Game_HideCgObjects	C03328	u32(gptr<void> obj, u32 flag)	game/n6a_small.cpp	descriptive name: hides three Cg objects, optionally after fading the first; v0 = last Cg_SetVisible	
+Common_ClearActiveEntry	C04529	void(gptr<void> list)	game/n6a_small.cpp	descriptive name: advances the current entry (+0x20) of a circular list, clearing bit 0 of its halfword +8	
+Axl_ClearSlotEntry	C05000	void(u32 a, u32 b)	axl/n6a_slots.cpp	descriptive name: clears entry (a, b) of the slot tables (a < 2, b < 4)	
+Common_CopyRange38	C06428	gptr<void>(gptr<void> first, gptr<void> last, gptr<void> dst)	lib/n6a_copy.cpp	descriptive name: copies 0x38 byte elements [first, last) to dst, returns the end of the destination	
+Common_GetWord10OfWord0OrMinus1	C00834	i32(gptr<void> obj)	common/n6a_list.cpp	descriptive name: sibling of Common_GetWord10OfWord0 (C00506) with a null check, -1 when null	
+Game_AllListedNodesStateOnePair	C03249	u32(gptr<void> obj, i32 key)	game/n6a_small.cpp	descriptive name: Common_AllListedNodesStateOne (C00739) for the two owners at +0 and +4; returns 0 or 1	
+Common_SetViewScreenFromObject	C00450	void(gptr<void> self)	common/n6b_small.cpp	descriptive name: Axl_SetTablePair(1856.0, 1856.0), then Axl_SetupViewScreenMatrices on a stack block from nine floats of the object and Axl_SetTableBlock of that block	
+Common_SetAngleA0AndScaleBC	C00453	void(gptr<void> self, f32 angle)	common/n6b_small.cpp	descriptive name: stores the angle at +0xa0, +0xbc = (unsigned word +0x1c of the Axl state member * 0.5) / tanf(angle * 0.5)	
+Common_GetNodeState90	C00746	u32(gptr<void> node)	common/n6b_small.cpp	descriptive name: 2 when bit 0 of word +0x90 is set, else 3 when bit 2 is set, else 1	
+Common_AllListedNodesStateOne	C00739	u32(gptr<void> self, i32 key)	common/n6b_small.cpp	descriptive name: walks the link list at +0x78 (the list of Common_SetListedMask2ByKey) and requires Common_GetNodeState90 == 1 for the nodes with the key	
+Common_GetElem284	C00800	gptr<void>(gptr<void> vec, i32 idx)	common/n6b_small.cpp	descriptive name: element idx (0x11c bytes) of a vector with begin at +4 and end at +8, 0 when out of range	
+Common_TestBitSet	C00796	u32(gptr<void> obj, i32 bit)	common/n6b_small.cpp	descriptive name: bit test in the bit array at +0x14, bounded by the count at +0xc	
+Common_TestFlagByPackedIndex	C00833	u32(i32 packed)	common/n6b_small.cpp	descriptive name: element index packed value >> 16 of the vector at kData_ElemVecPtr_2b694c, bit packed & 0xffff (-1: none); tail call of Common_TestBitSet	
+CScreamSoundServiceMngImp::GetEntryWord4	C00823	u32(gptr<void> self, i32 idx)	common/n6b_small.cpp	class from RTTI (db/vtables.tsv key 25CScreamSoundServiceMngImp@0:4), vtable slot 4; descriptive: word +4 of Common_GetElem284 of the vector at kData_ElemVecPtr_2b694c	
+Common_SetVtblCAmtAt4	C00516	void(gptr<void> self)	common/n6b_small.cpp	descriptive name: word +0 = 0, word +4 = the virtual table of CAmt (db/classes.tsv)	
+Common_TestFlagBits3C	C00125	u32(gptr<void> self)	common/n6b_small.cpp	descriptive name: 1 when bit 1 or bit 2 of word +0x3c is set	
+Common_SetWordInArray48	C00359	void(gptr<void> self, i32 idx, u32 value)	common/n6b_small.cpp	descriptive name: stores a word in the array the pointer at +0x48 holds	
+Common_GetWord18OfWord0	C00835	u32(gptr<void> self)	common/n6b_small.cpp	descriptive name: word +0x18 of the object at +0, 0 when that is null	
+Common_ReinsertSortedNode	C00537	void(gptr<void> head, gptr<void> node, u32 key, u32 unk_a3)	common/n6b_small.cpp	descriptive name: moves a node of a sorted circular doubly linked list (next +0, prev +4, key +0xc) to the place of its new key; the fourth argument is whatever a3 holds (read only for an equal key)	
+Common_ReinsertSortedNodeIfAny	C00615	u32(gptr<void> head, gptr<void> node, u32 key, u32 unk_a3)	common/n6b_small.cpp	descriptive name: Common_ReinsertSortedNode when the node is not null (result 1), else 0	
+Common_AllocSortedNode	C00551	gptr<void>(gptr<void> head, u32 p1, u32 p2, u32 flag, u32 key)	common/n6b_small.cpp	descriptive name: allocates a node from the fixed pool at kData_FixedPool_2b6690 (AxlFixedMemPool_Alloc), initialises it and links it into the sorted circular list	
+Common_NamedTableHasWord24	C00218	u32(u32 idx)	common/n6b_small.cpp	descriptive name: record idx (< 8) of the named table (kData_NamedTables, C00213) has a non-zero first word and a non-zero word +0x24	
+Common_NamedTableHasWord24OfWord0	C00228	u32(gptr<i32> p)	common/n6b_small.cpp	descriptive name: 1 when the word at p is negative, else Common_NamedTableHasWord24 of it (tail call)	
+Common_GetNamedEntryInfo	C00222	u32(gptr<const char> name, gptr<u32> out)	common/n6b_small.cpp	descriptive name: Common_FindNamedEntry, then four output words from the entry	
+Common_FixString30_CopyElems	C06536	gptr<void>(gptr<void> first, gptr<void> last, gptr<void> dst)	common/n6b_small.cpp	RTTI class t10CFixString2ZUsUs_30_ (db/classes.tsv; vtable kData_VtblFixString30): uninitialised copy of the 0x28 byte strings of [first, last) to dst; sibling of Common_FixString30_CopyRange (0x2c byte records)	
+Common_GetIndexedPtrBounded	C04457	u32(gptr<void> self, i32 idx)	common/n6b_small.cpp	descriptive name: word +0x34 plus idx when 0 <= idx < unsigned word +0x38, else 0	
+Common_GetIndexedPtrOfWord1C	C04509	u32(gptr<void> self, i32 idx)	common/n6b_small.cpp	descriptive name: 0 when word +0x1c is null, else Common_GetIndexedPtrBounded of the object at its +0x24 (tail call)	
+Common_BuildSixRowsMulTransposed	C00071	void(gptr<f32> out, gptr<const f32> m, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16)	common/n6b_vu0.cpp	descriptive name: writes six rows (0x60 bytes) from five floats (RSQRT.S of squared sums) and multiplies each by the transposed matrix m on VU0 (vmulax/vmadday/vmaddaz/vmaddw)	
+Game_GetBit9OfWord48	C03631	u32(gptr<void> self)	game/n6b_small.cpp	descriptive name: bit 9 of word +0x48 (sibling of Game_GetBit8OfWord48)	
+Game_GetBit0OfWord48	C03480	u32(gptr<void> self)	game/n6b_small.cpp	descriptive name: bit 0 of word +0x48	
+Game_GetWord228	C03551	u32(gptr<void> self)	game/n6b_small.cpp	descriptive name: word +0x228	
+Game_GetFloats70And74	C03388	void(gptr<void> self, gptr<f32> outA, gptr<f32> outB)	game/n6b_small.cpp	descriptive name: copies the floats at +0x70 and +0x74 to the two outputs	
+Game_GetEntry40OrDefault	C03231	gptr<void>(gptr<void> self, u32 idx)	game/n6b_small.cpp	descriptive name: entry idx (< 8, 0x28 bytes each) of an array, else the address of kData_DefaultEntry_2e43e8	
+Game_StepCountdown	C02842	u32(gptr<u32> self, gptr<void> state, f32 dt)	game/n6b_small.cpp	descriptive name: countdown float at +8 and flag at +0xc of the state; uses Common_GetTableFloat and Common_SetStreamWord10	
+Game_SumStringSlotSizes	C03569	u32(gptr<void> self)	game/n6b_small.cpp	descriptive name: four slots of 0xa0 bytes (object +0x50, string +0x70); total of the padded string lengths of the slots whose object does not have Game_IsWord1C08Zero set	
+Game_CountReadyEntriesSize	C04147	u32(gptr<void> self)	game/n6b_small.cpp	descriptive name: counts ready entries of eight (stride 0x10) and returns the 16 byte rounded size 8 * count + 0x13	
+Game_SetEntryValueByKey	C03902	u32(gptr<void> base, u32 key, u32 value)	game/n6b_small.cpp	descriptive name: four groups of 0x58 byte entries with counts at +0..+0xc; stores value at +0x14 of the first entry whose word +4 is key	
+Game_GetCgWord0COfMembers64And68	C03362	u32(gptr<void> self)	game/n6b_small.cpp	descriptive name: Cg_GetWord0C of the objects at +0x64 and +0x68 (tail call)	
+Game_SetObjState150	C02584	void(gptr<void> obj, u32 p1, u32 p2, u32 p3, f32 f)	game/n6b_small.cpp	descriptive name: sets state 2 (word +0x150) with p1, p2 and the float when the object is not busy; copies the quadword at +0 to +0x180	
+Game_BeginObjState24	C02569	u32(gptr<void> self, u32 p1, u32 p2, u32 p3, f32 f)	game/n6b_small.cpp	descriptive name: Game_SetObjState150 on the object behind kData_ObjPtr_2b6640, then +0x20 = p1, +0x24 = 1	
+CEnemyUnitModel::GetAddrFC	C06480	gptr<void>(gptr<void> self)	game/n6b_small.cpp	class from RTTI (db/vtables.tsv key 15CEnemyUnitModel@0:18), vtable slot 18; descriptive: word at +8 of the object at +0x14 plus 0xfc	
+Libc_memchr	C05706	gptr<void>(gptr<const void> s, i32 c, u32 n)	lib/n6b_mem.cpp	SDK symbol database match: memchr (newlib; quadword MMI steps when 16 byte aligned and n >= 16)	
+Libc_memcmp	C06063	i32(gptr<const void> a, gptr<const void> b, u32 n)	lib/n6b_mem.cpp	SDK symbol database match: memcmp (newlib; quadword MMI steps when both 16 byte aligned and n >= 16)	
+Axl_GetWordOfWord40	C05253	u32(gptr<void> self)	axl/n6b_axl.cpp	descriptive name: the word the pointer at +0x40 points to	
+Axl_GetBlitModeResult	C05037	u32()	axl/n6b_axl.cpp	descriptive name: status from the blit state block kData_BlitState_2cfa28 (mode word at +0: 1 -> word +0x110 == 3, 2 -> Axl_GetWordOfWord40 of the block + 8, else 1)	
+Axl_IsWord58NotBelow4C	C05068	u32(gptr<void> p)	axl/n6b_axl.cpp	descriptive name: 1 unless the signed word +0x58 is below the signed word +0x4c	
+Axl_IsBlitRangeValid	C05047	u32()	axl/n6b_axl.cpp	descriptive name: 1 when the word +0x19c of kData_BlitState_2cfa28 is 0, else Axl_IsWord58NotBelow4C of the sub-block at +0x118	
+Axl_SetByteTable	C04784	void(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, u32 t3, u32 s0, u32 s1, u32 s2, u32 s3, u32 s4, u32 s5, u32 s6, u32 s7)	axl/n6b_axl.cpp	descriptive name: sixteen word arguments (eight in registers, eight on the stack) stored as bytes into the table kData_ByteTable_2cf630	
+Axl_BuildRectSpritePacket	C04659	i32(u32 pkt, i32 x, i32 y, i32 w, i32 h, u32 r, u32 g, u32 b, u32 a, u32 unk_s8, u32 flagA, u32 flagB)	axl/n6b_axl.cpp	descriptive name: writes a GIF packet that fills a rectangle with a colour as sprites cut at 64 pixel columns; returns the quadword count	
+_CalcChannelKey	C04888	void(gptr<f32> out, gptr<void> chan, gptr<void> keys, f32 t)	axl/n6f_anim.cpp	name from the assert string _CalcChannelKey (axl_anim.c, clusters.tsv name_hint); evaluates an animation channel at time t (keys: 16-byte records, hermite/linear/step); declines on the assert (key type above 2)	fastpath
+Common_RingTailAddress	C05095	i32(gptr<void> ring, gptr<i32> out)	common/n6f_small.cpp	descriptive name: ring buffer words (+0 base, +4 head, +8 count, +0xc capacity); *out = base + (head - count + capacity) % capacity; returns the count; declines on capacity 0 with count nonzero (break 0, 7)	fastpath
+Common_AdvanceFillWrap	C05067	void(gptr<void> obj, u32 n)	common/n6f_small.cpp	descriptive name: fill counter +0x30 up to 0x28 (flag +0), counters +0x3c +0x44 += n, +0x38 = (+0x38 + n) % +0x40; declines on a zero divisor (break 0, 7)	fastpath
+AxlPlgGetPlugInTable	C04736	i32(gptr<u32> out)	common/n6f_small.cpp	name from the assert string AxlPlgGetPlugInTable (clusters.tsv name_hint); stores the plug-in table address through out, returns the word before it; declines on a null out (assert)	fastpath
+Axl_ComputeFrameWorldMatrices	C04995	i32(gptr<void> base)	axl/n6f_anim.cpp	descriptive name (assert string pFrame != NULL / AxlFrameGetWorld of axl_clump.h at line 0x225 inside): for each 0x90-byte entry of a frame table, world matrix (+0x50) = sceVu0MulMatrix(frame +0x70 of the entry's frame at +4, local matrix +0x10); returns 1; declines when an entry's frame pointer is null (assert)	fastpath
+Axl_GetListElementWord0	C04871	u32(gptr<void> obj, u32 n)	axl/n6f_node.cpp	descriptive name: first word of the n-th element of the circular node list at obj + 0x50 (list link at +0x10 of the element), 0 for a null element; declines where the original calls the assert handler (empty list, index beyond the list)	fastpath
+Axl_SetListElementWordC	C04875	u32(gptr<void> obj, u32 n, u32 value)	axl/n6f_node.cpp	descriptive name: stores value at +0xc of the n-th element of the circular node list at obj + 0x50, returns 1 (0 for a null element); declines where the original calls the assert handler	fastpath
+Libgcc_udivdi3	C06055	u64(u64 n, u64 d)	lib/n6f_libgcc.cpp	SDK symbol database match: __udivdi3 (libgcc2, udivmoddi4 on 32-bit words); declines on d == 0 (divide trap)	fastpath
+Libgcc_umoddi3	C06056	u64(u64 n, u64 d)	lib/n6f_libgcc.cpp	SDK symbol database match: __umoddi3 (libgcc2, udivmoddi4 on 32-bit words); declines on d == 0 (divide trap)	fastpath
+AxlFixedMemPool_Free	C04826	void(gptr<void> pool, gptr<void> p)	axl/n6f_pool.cpp	name from the assert string AxlFixedMemPool_Free (clusters.tsv name_hint); pushes block p on the pool's free list (+0x10, count at +0xc); declines when p is not a block of the pool (assert)	fastpath
+Game_FreePoolBlockD4	C04149	void(gptr<void> obj, gptr<void> p)	axl/n6f_pool.cpp	descriptive name: AxlFixedMemPool_Free(obj + 0xd4, p) (a1 passes through); declines like C04826	fastpath
+AxlFixedMemPool_IsBlock	C04829	u32(gptr<void> pool, u32 p)	axl/n6g_pool.cpp	descriptive name: p is a block address of the pool (+0 first, +4 size, +8 count); the divide trap is unreachable (size 0 fails the range test first)	
+Common_RingAdvance	C05094	void(gptr<void> ring, i32 n)	common/n6f_small.cpp	descriptive name: ring push (+4 head, +8 count, +0xc capacity): k = min(n, capacity - count); count += k; head = (head + k) % capacity; declines on capacity 0 (break 0, 7)	fastpath
+Common_SplitRingWindow	C05070	void(gptr<i32> out1, gptr<i32> len1, gptr<i32> out2, gptr<i32> len2, gptr<void> obj, i32 pos0)	common/n6f_small.cpp	descriptive name: splits a window of the ring buffer object (+0x48 buffer, +0x4c capacity, +0x50 position) into two spans written through the four outputs; declines on capacity 0 (break 0, 7)	fastpath
+Common_RegionAlignedRemainder	C00029	i32(gptr<void> obj, u32 align)	common/n6f_small.cpp	descriptive name: bytes left of the region (+0x20 start, +0x24 size, 0x10 reserved at the end) after aligning start + 0xf + align up to a multiple of align; declines on align 0 (break 0, 7)	fastpath
+Common_RampAboveByte	C00632	f32(i32 x, i32 m, i32 step, f32 lo, f32 hi)	common/n6f_ramp.cpp	descriptive name: integer-step ramp lo..hi over x in (m, 255]: lo + (float)((x - m) / step) * ((hi - lo) / (float)((0xff - m) / step)), 0.0 for x <= m; declines on step 0 (break 0, 7)	fastpath
+Common_RampAroundCentre	C00631	f32(i32 x, i32 m, i32 step, f32 lo, f32 hi)	common/n6f_ramp.cpp	descriptive name: integer-step ramp around the centre 0x80 with dead zone m (mirrored for x - 0x80 < -m), 0.0 inside the dead zone; declines on step 0 (break 0, 7)	fastpath
+Common_UpdateAtomicDepth	C00437	void(gptr<void> obj)	common/n6f_atomic.cpp	descriptive name (the assert string inlined in it is AxlAtomicGetBoundingBox's pFrame != NULL, clusters.tsv name_hint): updates the flag (+0x10) and depth (+0xc) of the object from its model object (+0x24) and frame (+0x20); declines when the frame word is 0 on the path that reaches it (assert)	fastpath
+AxlFixedMemPool_Init	C04822	void(gptr<void> pool, u32 mem, i32 total, i32 size)	axl/n6f_pool.cpp	name from the assert string AxlFixedMemPool_Init (clusters.tsv name_hint): sets up the pool over mem (total bytes, blocks of size) and builds the free list; mem 0 clears it; declines on the asserts (size < 4, misaligned mem or size, total < size)	fastpath
+Axl_CreateTextureEntry	C04688	gptr<void>(gptr<const char> name, u32 kind, u64 w, u64 h, u32 p5, u32 p6, u64 p7)	axl/n6f_texentry.cpp	descriptive name (sibling of Axl_AllocTextureEntry C04691): takes an entry from the texture pool, fills it from the explicit parameters and links it into the node list; declines when the pool is empty (assert path, returns 0)	fastpath
+AxlAxoGetTextureNum	C04915	u32(gptr<void> axo)	axl/n6f_axo.cpp	name from the assert string AxlAxoGetTextureNum (clusters.tsv name_hint): texture count of the model's TEX chunk (0 without); declines on a null model (assert)	fastpath
+AxlAxoGetTextureName	C04916	u32(gptr<void> axo, u32 index)	axl/n6f_axo.cpp	name from the assert string AxlAxoGetTextureName: address of texture entry index of the TEX chunk (0x24-byte entries), 0 out of range; declines on a null model (assert)	fastpath
+AxlAxoGetTextureNameByTextureId	C04917	u32(gptr<void> axo, i32 id)	axl/n6f_axo.cpp	name from the assert string AxlAxoGetTextureNameByTextureId: address of the name of the texture entry with id word id, 0 when none; declines on a null model (assert)	fastpath
+AxlMsFileGetStatus	C04422	u32(u32 handle)	axl/n6f_msfile.cpp	name from the assert string AxlMsFileGetStatus (multistream/axl_ms.c); maps the file entry's state word (1 2 3 4) to a status (3 1 2 4), 0 for an unknown handle; declines on any other state (assert + break)	fastpath
+AxlMsFileGetFileId	C04439	u32(u32 handle)	axl/n6f_msfile.cpp	name from the error string AxlMsFileGetFileId; (+0x84 low half) | 0x10000000 for an entry in state 3, else 0xffffffff; declines on an unknown handle (error report through C05648)	fastpath
+AxlMsFileGetSize	C04440	u32(u32 handle)	axl/n6f_msfile.cpp	name from the error string AxlMsFileGetSize; word +0x8c of an entry in state 3 or 4, else 0; declines on an unknown handle (error report through C05648)	fastpath
+AxlMsFileGetInfo	C04438	u32(u32 handle)	axl/n6f_msfile.cpp	name from the error string AxlMsFileGetInfo; entry + 0x88 for an entry in state 3 or 4, else 0; declines on an unknown handle (error report through C05648)	fastpath
+AxlAxoCheckAxoModel	C04910	u32(gptr<void> model, gptr<u32> out1, gptr<u32> out2, gptr<u32> out3)	axl/n6f_axo.cpp	name from the assert string AxlAxoCheckAxoModel (axl_axo.c); checks the INFO / AXO_ words and copies the three header words to the optional outputs, returns 1 (0 if the check fails); declines on a null model (assert)	fastpath
+AxlAnimSetMotionData	C04891	void(gptr<void> anim, gptr<void> data)	axl/n6f_axo.cpp	name from the warning string AxlAnimSetMotionData; clears +0x1c and stores the motion block when it has the AMT_ tag and version 1; declines on the warning paths (report through C05648)	fastpath
+Axl_CalcClumpSize	C04887	u32(gptr<void> clump)	axl/n6f_axo.cpp	descriptive name (inlined accessors AxlClumpGetMatTex assert strings, axl_clump.h): size of a clump's data from its counts and the sum of its 0x80-byte entries' +0x58 words; declines when the entry array is null with n > 0 or the clump is null (assert)	fastpath
+AxlTexMgrSetTextureAllocator	C04677	u32(gptr<void> desc)	axl/n6f_axo.cpp	name from the error string AxlTexMgrSetTextureAllocator; stores the 12-byte allocator description (zeros for null) in the texture manager block and returns 1; declines when the block is locked or in use (error report through C05648)	fastpath
+Axl_QueueStorageBytes	C04918	i32(u32 size, u32 count, u32 align)	axl/n6g_msqueue.cpp	descriptive name: bytes of a queue storage ((size + a - 1) / a + (a + 11) / a) * a * count with a = align or 4; the divide trap is unreachable (a is never 0); DIVU1 not modelled beyond its result	
+Axl_InitMsQueue	C04919	void(gptr<void> q, gptr<void> buffer, u32 size, u32 count, u32 align, u32 shift)	axl/n6f_msqueue.cpp	descriptive name: initialises a queue control block and links count entries of the buffer into its free list; declines when align == 0 (break 0, 7)	fastpath
+AxlMsAudioInit	C04445	void()	axl/n6f_msqueue.cpp	name from the assert string AxlMsAudioInit (multistream/axl_ms.c line 0x956); initialises the audio file-open queue (constant arguments, the assert cannot fire); tail call of C04919 through its predicate and body	fastpath
+CAtomicObj::CAtomicObj	C00435	void(gptr<void> self, u32 a1, u32 a2)	common/n6g_atomic.cpp	constructor by its stores: class from RTTI (db/classes.tsv 10CAtomicObj, vtable 0x2d3f60 on zettai stored at +0x1c); reads decimal digits of Common_GetWord4OfWord10OfWord20(this) into +0x10 +0x28 +0x30; the divide trap tests the constant 10000 (unreachable)	
+Game_BuildRingVertices	C01267	void(gptr<void> obj, gptr<f32> out)	game/n6g_ring.cpp	descriptive name: three rings of 7 vertices (x, y, colour word) from a table of six radii at obj + 0xc (stride 8), rings with radius r, r + 0.5, r - 0.5; uses Axl_Cos and Axl_Sin; the divide trap tests the constant 6 (unreachable)	
+Axl_FillStripRecords	C04645	i32(gptr<void> rec, gptr<void> desc)	axl/n6g_strip.cpp	descriptive name: fills (desc+0x18 >> 6) packet records of 0x50 bytes (scratchpad possible: ga2::store) from the descriptor; returns count * 5; the divide trap (desc+0x18 == 0) is unreachable inside the loop	
+Common_CheckHeapBlocks	C00020	u32(gptr<void> heap)	common/n6g_heap.cpp	descriptive name: consistency walk of the heap's block chain (+0x20 first block, +0x24 size); 1 when inconsistent, 0 when fine; reads only	
+Common_CheckHeapTree	C00021	u32(gptr<void> heap, u32 flag)	common/n6g_heap.cpp	descriptive name: consistency walk of the heap's free block tree (root at +0x28, links +4 +8, parent +0); returns the number of invalid links found at the first bad node, else 0; the depth countdown delay loop of the original is not reproduced; reads only	
+Common_HeapFindBlockA	C00006	u32(gptr<void> heap, u32 size, u32 align)	common/n6f_heap.cpp	descriptive name: finds a free block in the heap (tree search, then block chain scan); declines when align == 0 (break 0, 7)	fastpath
+Common_HeapFindBlockB	C00007	u32(gptr<void> heap, u32 size, u32 align)	common/n6f_heap.cpp	descriptive name: twin of C00006 with the tree descents on the +8 link; declines when align == 0 (break 0, 7)	fastpath
+Axl_UpdateClumpFrames	C04886	void(gptr<void> clump)	axl/n6f_node.cpp	descriptive name (asserts from axl_clump.h AxlClumpGetFrame/AxlClumpGetMatTex): rebuilds the destination frame matrices and the element matrices of a clump; declines where the original calls the assert handler or when its writes may alias its control-flow reads	fastpath
+Common_UpdateObjectFrames	C00643	void(gptr<void> obj)	axl/n6f_node.cpp	descriptive name: the same update for an object holding a clump (+4) and a node chain (+8); declines on an empty list head (assert of C04875) or possible aliasing	fastpath
+Axl_SplitPathParts	C04818	i32(gptr<const char> path, gptr<char> drive, gptr<char> dir, gptr<char> name, gptr<char> ext, gptr<char> version, i32 n)	axl/n6f_path.cpp	descriptive name (assert strings CopyString / axl_pathutil.c, clusters.tsv name_hint CopyString): splits a path into drive, directory, name, extension (stopping before a ;1 suffix) and version into buffers of n bytes; returns 1 when all pieces fitted; declines on a negative piece length (assert)	fastpath
+Common_ShiftedDiv48000	C04314	i32(i32 x)	common/n6g_small.cpp	descriptive name: (x << 12) / 48000 as an unsigned 32-bit division; the divide trap tests a constant (unreachable)	
+Gs_WriteRegisterList	C04620	void(gptr<void> src, i32 count)	axl/n6p_adlist.cpp	descriptive name: allocates a GIF A+D packet (Axl_AllocPacketQwords(count + 1)) with a header quadword and copies count register write quadwords from src; declines when the allocation does	fastpath
+Gs_SetZState	C04623	i32(u32 selector, u32 value)	axl/n6p_adlist.cpp	descriptive name: Z state of context 0 by selector (0 test enable, 1 write flag, 2 test mode: TEST_1/ZBUF_1 register writes; 3..14 plain words); declines when the packet allocation does	fastpath
+Gs_SetZStateContext	C04625	i32(u32 ctx, u32 testEnable, u32 testMode, u32 writeFlag)	axl/n6p_adlist.cpp	descriptive name: Z state words of context ctx (0/1) and the TEST_n/ZBUF_n register writes; 0 when ctx > 1 or mode > 3; declines when the packet allocation does	fastpath
+Gs_LoadRegisterBlock	C04627	void(gptr<void> src)	axl/n6p_adlist.cpp	descriptive name: loads twelve register quadwords into the shadow block at zettai 0x7f8e10, derives the Z state words, writes the block as a register list; declines when the packet allocation does	fastpath
+Gs_WriteRegister	C04619	gptr<void>(u64 reg, u64 value)	axl/n6p_gsreg.cpp	descriptive name: allocates two quadwords (Axl_AllocPacketQwords) and writes a GIF tag (NLOOP 1, EOP, A+D) and one register write (data = value, register = reg); v0 = the packet address; declines when the allocation does	fastpath
+Gs_SetAlphaPreset	C04626	i32(u32 ctx, u32 preset)	axl/n6p_gsreg.cpp	descriptive name: ALPHA_1/2 of context ctx (0/1) set to one of four presets (0x44, 0x48, 0x42, 0x80000000a8) through Gs_WriteRegister's packet; 0 for another preset or ctx > 1; declines when the allocation does	fastpath
+Gs_SetFrameMask	C04629	i32(u32 ctx, u32 mask)	axl/n6p_gsreg.cpp	descriptive name: replaces the high word (FBMSK) of the FRAME_1/2 shadow (zettai 0x7f8e10 + ctx * 0x50) and writes the register (0x4c + ctx); 0 for ctx > 1; declines when the allocation does	fastpath
+Gs_SetAlphaTest	C04631	i32(u32 ctx, u32 enable, u32 method, u32 ref, u32 fail)	axl/n6p_gsreg.cpp	descriptive name: updates the TEST_1/2 shadow (ATE, ATST, AREF, AFAIL) and writes the register (0x47 + ctx); 0 for ctx > 1, method > 7 or fail > 3; declines when the allocation does	fastpath
+Gs_SetAlphaBlend	C04636	i32(u32 ctx, u32 a, u32 b, u32 c, u32 d, u32 fix)	axl/n6p_gsreg.cpp	descriptive name: writes ALPHA_1/2 (0x42 + ctx) = a | b << 2 | c << 4 | d << 6 | fix << 32; 0 for ctx > 1; declines when the allocation does	fastpath
+Axl_SubmitPacketCopy	C04609	i32(gptr<void> src)	axl/n6p_submit.cpp	descriptive name: flips the packet buffer (Axl_FlipPacketBuffer), copies the packet at src (halfword count + 1 quadwords) into it and calls Axl_SetPacketBase behind it; returns the quadword count; declines when the flip or the base assert would	fastpath
+Axl_SubmitBlockWith64Bytes	C04547	i32(gptr<void> src)	axl/n6p_submit.cpp	descriptive name: Sce_Copy64Bytes of src to +0x10 of the packet block at zettai 0x7f8c20, then Axl_SubmitPacketCopy of the block; tail call, result its count; declines as Axl_SubmitPacketCopy	fastpath
+Axl_QueueQuadword	C04732	void(gptr<void> src)	axl/n6p_submit.cpp	descriptive name: copies a quadword to the queue payload (zettai 0x7fbad0, the pair of Axl_GetPair), Axl_SubmitPacketCopy of the queue header 0x7fbac0, clears the word 0x7fb7c8; declines as Axl_SubmitPacketCopy	fastpath
+Axl_QueueInputPair	C04930	i32()	axl/n6p_submit.cpp	descriptive name: table lookup by the input selector words (zettai 0x2cf7c8 row, 0x2cf7d0 column) queued as a pair (value, flags) unless the queue pair holds it; -1 for row 0 or column >= 4; declines for a row > 13 (stale stack read) and as Axl_SubmitPacketCopy	fastpath
+Axl_AddCallTag	C04606	void(u32 address)	axl/n6p_submit.cpp	descriptive name: flips the packet buffer, writes a DMA call tag with the address in its second word and sets the buffer base behind it (the inlined AxlPktSetCurrentPointer assert, axl_pkt.c, is the decline); declines when the flip or the assert would	fastpath
+Axl_SubmitCallPacket	C04618	i32(gptr<void> src, i32 qwords, u32 address)	axl/n6p_submit.cpp	descriptive name: flips the packet buffer, writes a DMA call tag (qwc = qwords, address) and two VIF FLUSH codes, copies qwords quadwords from src behind it, sets the buffer base after them; returns qwords + 1; declines as Axl_SubmitPacketCopy	fastpath
+Axl_FinishPacketBuffer	C04575	void()	axl/n6p_submit.cpp	descriptive name: end-of-frame packet: flips, writes a DMA end tag with a GIF write of FINISH (0x61), clears the chain words and marks the row sent (busy word 2, DIntr/EIntr around it); declines when the flip or the base assert would	fastpath
+Axl_AddImageUploadPacket	C04664	void(gptr<void> image)	axl/n6p_image.cpp	descriptive name: queues the GS upload of the image described by the object (+8 size, +0xc/+0xe width/height, +0x10 dbp, +0x14 format, +0x15 buffer width, +0x18 data): accumulator add, buffer flip, BITBLTBUF/TRXPOS/TRXREG/TRXDIR and the data as ref chunks, Axl_SetPacketBase behind it (tail call); declines when the flip or the base assert would	fastpath
+AxlTexMgrAddUploadImagePacket	C04683	i32(u32 dbp, u32 dbw, u32 psm, u32 dsax, u32 dsay, u32 width, u32 height, u32 source)	axl/n6p_image.cpp	name from the string AxlTexMgrAddUploadImagePacket (axl_tex.c); same packet as C04664 from arguments; returns 1; declines on its three error reports (C05648: width, size or x origin not aligned) and when the flip or the base assert would	fastpath
+AxlTexSetMipmapTextureStateRaw	C04673	i32(gptr<gptr<void>> textures, i32 count, i32 ctx, u64 tex0, u64 tex1, u64 clamp)	axl/n6p_texstate.cpp	name from the string AxlTexSetMipmapTextureStateRaw (axl_tex.c); GIF A+D packet of TEXFLUSH, TEX1, TEX0, MIPTBP1, MIPTBP2 (from the level descriptors of the first six textures), CLAMP; returns 7 (the qwc assert cannot fail); declines when the allocation does or count > 8 (the original overruns its stack arrays)	fastpath
+AxlTexSetTextureStateRaw	C04674	i32(gptr<void> texture, i32 ctx)	axl/n6p_texstate.cpp	name from the string AxlTexSetTextureStateRaw (axl_tex.c); the texture state packet of the object (TEX0 +0, TEX1 +8, CLAMP +0x10): plain (5 quadwords, result 5) or, with levels (+0x5b) and mipmap filtering, AxlTexSetMipmapTextureStateRaw (result 7); declines as those	fastpath
+Axl_TexSetTextureStateModified	C04675	i32(gptr<void> texture, i32 ctx, u32 flags, u32 filter, u32 function, u32 cc, u64 clamp)	axl/n6p_texstate.cpp	descriptive name: AxlTexSetTextureStateRaw with TEX1 filter, TEX0 function and TCC and CLAMP replaced under the flags bits (its assert string is AxlTexSetTextureStateRaw: the raw function inlined); results 5 or 7; declines as those	fastpath
+Axl_CopyToPacket	C04596	gptr<void>(gptr<void> src, i32 qwords)	axl/n6p_copy.cpp	descriptive name: Axl_AllocPacketQwords inlined (open packet cursor, 0xffff limit, close and flip) followed by a tail call of memcpy from src; result the copy's address; declines when the allocation does	fastpath
+Axl_CopyFloatBlock6ToPacket	C04790	gptr<void>()	axl/n6p_copy.cpp	descriptive name: Axl_CopyToPacket of the float block at zettai 0x2cf690, 6 quadwords (tail call); declines as Axl_CopyToPacket	fastpath
+Axl_CopyFloatBlock3ToPacket	C04803	gptr<void>()	axl/n6p_copy.cpp	descriptive name: Axl_CopyToPacket of the float block at zettai 0x2cf4e0, 3 quadwords (tail call); declines as Axl_CopyToPacket	fastpath
+Common_DrawSprite	C00197	void(i32 flag, f32 x0, f32 y0, f32 x1, f32 y1, f32 u0, f32 v0, f32 u1, f32 v1, f32 alpha)	common/n6p_gsprim.cpp	descriptive name: a screen sprite as a register list of six GS writes (PRIM 0x116, or 0x156 for flag != 0; RGBAQ grey with alpha * 128, UV and XYZ2 of the two corners, coordinates * 16 by cvt.w.s); the ninth float is the stack slot at sp + 0; declines when the register list does	fastpath
+Common_DrawVertices	C00192	void(u32 prim, gptr<void> vertices, i32 count, f32 xoff, f32 yoff)	common/n6p_gsprim.cpp	descriptive name: a GIF A+D packet (NLOOP 3 * count, PRE, PRIM = prim) of count vertices of 0x18 bytes (x y z color s t): ST, RGBAQ and XYZ2 = 16 bit x and y of (v + offset) * 16; the Z conversion is dead; declines when the packet allocation does	fastpath
+l_BeamBegin	C04542	u32()	axl/n6p_beam.cpp	name from the string l_BeamBegin (with the warning "Plugin is diffrent."); opens a beam on a flipped Axl buffer (Sce_Packet_Init/Reset/OpenTag), result 1 when one is open, else the header start pointer; declines on the plug-in check (C05648 x2) and when the flip does	fastpath
+l_BeamEnd	C04543	void(u32 arg)	axl/n6p_beam.cpp	name from the string l_BeamEnd (with the warning "Plugin is diffrent."); closes the beam (VIF words, header, Sce_Packet_AlignQw) and moves the Axl buffer base behind it (flip + Axl_SetPacketBase); declines on the plug-in check, when the flip or the base assert would, and when its stores may reach the packet state	fastpath
+AxlBeamAddPoint	C04544	void(gptr<void> point, i32 mode, f32 t)	axl/n6p_beam.cpp	name from the string AxlBeamAddPoint; appends a point (0x40 byte matrix) to the open beam, blending with the previous point (VU0 distance, libgcc double routines for the weights); closes and reopens the beam when it is full; declines as l_BeamBegin/l_BeamEnd for the flips it may make	fastpath
+Axl_BeamBegin	C04545	u32(i32 paramA, i32 flagD4, i32 flagD8)	axl/n6p_beam.cpp	descriptive name: stores the three beam parameter words (0x2cedcc, 0x2cedd4, 0x2cedd8), clears the beam count and tail-calls l_BeamBegin; declines as l_BeamBegin	fastpath
+Axl_BeamEnd	C04546	void()	axl/n6p_beam.cpp	descriptive name: tail call of l_BeamEnd(1); declines as l_BeamEnd	fastpath

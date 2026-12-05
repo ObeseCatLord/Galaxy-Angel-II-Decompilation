@@ -1,0 +1,27 @@
+name	cluster	signature	src	notes	flags
+Common_SetWord4C	C00369	void(gptr<void> self, u32 value)	common/n5b_misc.cpp	descriptive name: stores a word at +0x4c	
+Common_GetWord10OfWord0	C00506	u32(gptr<void> self)	common/n5b_misc.cpp	descriptive name: word +0x10 of the object at +0	
+Common_CurrentRecordTableWord1C	C00403	u32(gptr<void> self)	common/n5b_misc.cpp	descriptive name: sibling of Common_CurrentRecordWord4 (C00405)	
+Common_GetFloatA0	C00454	f32(gptr<void> self)	common/n5b_misc.cpp	descriptive name: float at +0xa0	
+Common_AddressOfA0	C00452	gptr<void>(gptr<void> self)	common/n5b_misc.cpp	descriptive name: address of the member at +0xa0	
+Common_GetWord4OfWord10OfWord20	C00439	u32(gptr<void> self)	common/n5b_misc.cpp	descriptive name: pointer chain +0x20, +0x10, word +4	
+Common_GetWord30OfWord4	C00475	u32(gptr<void> self)	common/n5b_misc.cpp	descriptive name: word +0x30 of the object at +4	
+CAxo::CAxo	C00512	void(gptr<void> self)	common/n5b_misc.cpp	constructor: stores the virtual table of CAxo (db/classes.tsv, 4CAxo vtable 0x2d4008 on zettai) at +8; N5	
+Common_GlobalKindIsOther	C00164	u32()	common/n5b_misc.cpp	descriptive name: 0 for no global object or kind 1 or 5, else 1	
+Cg_TestKind4Bit8	C00596	u32(gptr<void> mgr, gptr<void> obj)	common/n5b_misc.cpp	link-order name (Cg family of common/cgman_obj.cpp, between Cg_SetBits C00594 and Cg_SetTime C00597): kind (+8) == 4 and bit 8 (0x100) of the flag word +0x10	
+Cg_SetFloats60	C00609	u32(f32 a, f32 b, gptr<void> mgr, gptr<void> obj)	common/n5b_misc.cpp	link-order name (Cg family, next to Cg_SetFloats54 C00608 and Cg_SetColor C00612): stores two floats at +0x60/+0x64 for kinds 0, 1, 2	
+Common_RandomNextWord	C00144	u32()	common/n5b_rand.cpp	descriptive name: additive lagged xor generator over 521 words	
+Common_RandomNext31	C00145	u32()	common/n5b_rand.cpp	descriptive name: Common_RandomNextWord shifted right by one	
+Common_LookupTable1024	C00068	f32(f32 angle)	common/n5b_rand.cpp	descriptive name: 1024 entry float table indexed by angle * 1024/2pi	
+Common_FindNamedEntry	C00213	gptr<void>(gptr<const char> name, gptr<u32> out)	common/n5b_resource.cpp	descriptive name: binary search by strcmp in eight records	
+Common_GetNamedEntrySize	C00216	i32(gptr<const char> name)	common/n5b_resource.cpp	descriptive name: entry word +8 or -1	
+Common_ReadNamedEntry	C00217	i32(gptr<const char> name, gptr<u8> dst, i32 capacity)	common/n5b_resource.cpp	descriptive name: copies or ARZ-decompresses the named entry	
+Common_ScanToSlash	C00186	u32(gptr<const char> s, gptr<i32> outLen)	common/n5b_path.cpp	descriptive name: length of the path component, 1 when a '/' ended it	
+Common_FindPathEntry	C00179	gptr<void>(gptr<const char> path)	common/n5b_path.cpp	descriptive name: lookup in the global path table of 24 byte entries	
+Common_GetPathEntryInfo	C00184	u32(gptr<const char> path, gptr<u32> out)	common/n5b_path.cpp	descriptive name: copies words +8..+0x14 of the path entry	
+Common_SplitPath	C00175	void(gptr<const char> path, gptr<char> dir, gptr<char> name, gptr<char> ext)	common/n5b_path.cpp	descriptive name: dir / name / extension split (strcpy, strrchr on '.', '\\' or '/')	
+Common_IsTimeInGap	C00681	u32(gptr<void> self, f32 t)	common/n5b_obj.cpp	descriptive name: frame t*60+0.5 outside the object's (start, length) spans	
+Common_SelectEntryByIndex	C00401	u32(gptr<void> self, i32 idx)	common/n5b_obj.cpp	descriptive name: sets the current entry (+0x50) and the float +0x104 from it	
+Common_GetScaledPair	C00674	u32(gptr<void> self, i32 flag, gptr<i32> outA, gptr<i32> outB)	common/n5b_obj.cpp	descriptive name: two ints, scaled by the float +0xc * 8 when flag bit 1 is set	
+Common_SetListedMask2ByKey	C00737	void(gptr<void> self, i32 key, i32 set)	common/n5b_obj.cpp	descriptive name: sets or clears the mask 2 of +0x90 of the list nodes with the key	
+Common_SetListedKey	C00738	void(gptr<void> self, i32 key, i32 value)	common/n5b_obj.cpp	descriptive name: sets the key +0x94 of the list nodes with the key	

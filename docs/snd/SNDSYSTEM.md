@@ -1,0 +1,46 @@
+# SndSystem and the host sound driver (task A6)
+
+Runtime tree (branch native-snd): `ps2xIOP/include/ps2x/iop/snd_system.h` (SndSystem: owns the SPU2 Device, PCM sinks, the game-time timeline; `GA2_SND=emu|host`),
+`ps2xIOP/include/ps2x/iop/snd_eventlog.h` (the event-log writer shared with the harness). This tree: `include/ga2/snd/snd_host.h` (HostSound: SCREAM driver + libsd shim + RPC servers).
+
+## Seam for MultiStream (A5c): `ga2::snd::StreamPlug` in `snd_host.h`
+- Implement `StreamPlug` and register a factory with `ga2::snd::setStreamPlugFactory()` before the IopSubsystem is constructed (static initializer in an object linked into the game, like `src/snd/snd_host_register.cpp`).
+- `StreamPlug::Env` gives: `IopHost` (EE memory, reverse RPC, logging), `SndSystem`, the `Device`, the `SpuBus` (logged), the one `LibSd` shim shared with SCREAM, the SCREAM `Driver` (setExternSPUMemTransFunc, hard locks), `now()` (sound timeline, IOP cycles since the first RPC).
+- `sids()` (0x12345) are routed to `handleRpc()` inside the call (reply written to the receive buffer, same RpcResult policy as `HostSound::handleRpc`).
+- Time: `runUntil(t, stepDevice)` runs every own event with time <= t, calling `stepDevice(e)` before each event at e. HostSound calls it before every SCREAM tick (t = tick boundary) and once up to `now`.
+- Module keys `libsd, sdrdrv, scream, stream` are replaced (never loaded as guest code) in host mode; the factory is only consulted at HostSound construction, so sids are fixed then.
+- Until a plug is registered, GA2_SND=host has no STREAM server (development mode, no streams).
+
+## What SndSystem owns, and the switch
+- `ps2x::iop::SndSystem` (runtime tree, `ps2xIOP/src/snd_system.cpp`; a never-destroyed singleton because the Device is process-global) owns the `ga2::spu::Device`, the PCM sink fan-out (statistics + WAV + the host's PCM queue) and the game-time timeline.
+- `GA2_SND=emu`: the emulated IOP runs LIBSD/SCREAM/STREAM; it acquires the Device from SndSystem at its first SPU2 access (same sequence as before: create, drain the queue, install the sink) and releases it on reset/teardown. Emu mode is unchanged: the T3 state trace, the SCREAM RPC capture and the producer PCM of a zettai-title run are identical to the unmodified binary's; the reference harness's `events.log`/`pcm.s16le` hashes are unchanged.
+- `GA2_SND=host` (**the default since A8, when the build has the driver**; `emu` stays selectable): a host driver (`ga2::snd::HostSound`) acquires the Device instead; the IOP emulator is refused it. LIBSD, SDRDRV, SCREAM and STREAM are not loaded as guest code (loadcore's load of those leaf keys goes to the HLE loader, `IopEmulator::setModuleReplacer`; `IopSubsystem::loadModule` does the same for host loads). The RPC servers 0x123456 / 0x123457 are an `IopService` (`modules/snd_host.cpp`) answered inside the call. An unknown `GA2_SND` value, or host mode in a build without the driver, is a start-up error. There is no `GA2_IOP` variable: the IOP emulator stays on in both modes (file, pad, memory-card modules).
+- Sinks / environment: `GA2_SND_WAV=<file>` (48 kHz stereo 16-bit WAV, header rewritten every MiB and at exit), `GA2_SND_QUEUE=0` (drop the queue sink), `GA2_SND_STATS=1` (statistics line at exit; always printed with a WAV): frames, non-zero frames, peak, FNV-1a of the samples, queue pushes/refusals. `GA2_SND_LOG=<file>` (host mode): the event log of EVENTLOG.md written by the harness's own writer (`snd_eventlog.h`); `GA2_SND_CAPTURE=<file>` also records host-mode calls (a host run is a replayable stream). `GA2_SND_FAIL_ALLOC=1`: reproduce the unfixed reference's failed bank loads.
+
+## Timeline and threading
+- Sound clock = EE cycles granted to the IOP / 8 (`IopSubsystem::runEeCycles` / `tryDeferEeCycles`), plus the virtual time driver waits take (`SndSystem::skip`). The timeline starts at the first RPC (Device time 0).
+- `SndSystem::advance()` runs at the entry of every driver RPC and at every EE vsync (`EeScheduler`): `HostSound::advanceTo` fires SCREAM's tick at every 153,600 IOP cycles (`Driver::advanceTicks`), steps the Device to each boundary before the tick reads envelopes (the STREAM plug's events run before that boundary), then steps the Device to `now`. The Device's PCM goes through the sinks as it is produced; the audio device only consumes the queue (drift correction and underrun fade as before). No producer thread, no audio-thread locking: one recursive mutex (`SndSystem::lock()`) serialises the RPC path, the vsync path and the driver's re-entry; a tick fire that lands while a command holds the driver's tick/voice locks is counted and caught up by the driver itself (DV-110), never dropped.
+- `snd_StopAllSounds` waits (33 ms steps) for the tick to take the last handler off the list: `EngineSeams::delayThread` is `SndSystem::skip(33 ms)` (the timeline runs inside the call, capped at 1,200 waits, then an error). A condition variable would never wake without a thread that fires ticks. DV-121. (No recorded or synthetic sound outlives the silencing, so the real wait was not exercised; the seam is tested directly.)
+
+## State of GA2_SND=host (A8, 2026-11-27): the default
+The host sound path (SCREAM, MultiStream and the SDR driver as host code, no IRX of the sound stack loaded) passed the Phase 2 parity gate on the five discs and is the default; `GA2_SND=emu` runs the emulated modules as before.
+Gate (tools/snd/a8gate.py; runs by research/native-decomp/run/a8run.sh: headless, free-running, frozen RTC, scripted pad (game-time), scratch card, null sink, WAV sink, state trace, SCREAM capture; emu x1, host x3):
+
+| disc (scenario, game vsyncs) | SCREAM / MultiStream RPCs, emu vs host | three host runs | scenes (vsync of each change, emu vs host) | PCM (energy host/emu) | card |
+|---|---|---|---|---|---|
+| zettai (new game, 5,200) | 10,326+2 / 5,193 = 10,326+2 / 5,193 | identical (wav, trace, capture, event log) | same 3 scenes, 2 vsyncs later | 1.000, no gap second | equal |
+| mugen-1 (title + circle, 8,000) | 16,510+2 / 7,738 vs 16,472+2 / 7,725 | identical | same, at the same vsyncs | 0.988 | equal |
+| mugen-2 (prebattle load, movie, 14,500) | 27,747+3 / 13,550 vs 27,737+3 / 13,551 | identical | same 7 scenes (the launch movie 601 iterations in both), 3 vsyncs later | 1.001; the movie's audio correlates 0.9998 for 20 s at a constant 32 ms offset | equal (11 files) |
+| eigou-1 (prebattle load, battle, movie, 26,000) | 50,928+4 / 22,818 vs 50,936+4 / 22,819 | identical | same 7 scenes, 1 to 3 vsyncs later | 1.005 | equal (11 files) |
+| eigou-2 (prologue to first battle, 21,500) | 44,843+3 / 20,996 vs 44,824+3 / 20,995 | identical | same 6 scenes, 1 vsync later | 0.998 | equal |
+| zettai save scenario (7,000: New Game, narration, system menu save) | | | same | | the 10 files of the card byte-identical |
+
+Criteria as the gate script applies them: every SCREAM command but the polls (GETVOICEALLOC, SOUNDISSTILLPLAYING) in the same order with the same arguments (bank pointers and sound handles are masked: IOP addresses in the reference, arena addresses here); poll counts within 5 % or 10 calls per scene (the game polls ~100 times a second; scenes differ by up to 5 vsyncs); the same scenes in the same order within 5 vsyncs; no second that is silent in one run and audible (RMS > 200) in the other; total PCM energy within 10 %. The waveform itself is not bit-identical: streams start at their own offset (a few ticks), so per-second correlation of mixes is low where sounds overlap (the movie, which is one stream, matches at 0.9998). SFX are audible in both modes (patch 0195 fixed the IOP memory bug of the reference; the PLAYSOUND commands and the per-second energy equal).
+Determinism: in the deterministic mode emu is identical to itself, and host to itself, over three runs (WAV, state trace, SCREAM capture, event log). In realtime runs both modes differ between runs (below): identity checks use the deterministic mode.
+Results under `research/native-decomp/snd/runs/gate-a8/` (private root).
+
+### What A8 found and fixed (the live game was the first full test of the pieces)
+1. Device voices left playing (DV-124), 2. the SDR driver's server (docs/snd/SDRDRV.md, DV-125), 3. scratch inside the module's file table (STREAM.md 12.4), 4. CheckDisc, 5. the vsync's IOP call scope (DV-123), 6. ADMA forwarding in the event-log bus.
+### Realtime nondeterminism (not a sound bug; present in emu mode)
+Two realtime runs of the same scripted input (hidden display, null sink) differ in both modes: in emu mode the SCREAM call stamps differ by a few IOP cycles from call 44 on and the EE RAM at vsync 60 differs in ten bytes of a stack page (0x6ff83 .. 0x6ffd2). The EE's cycles at the vsync are equal; the difference is which guest invocation (callback) is on the executor when the paced vsync event fires. The deterministic mode (headless + frozen RTC + game-time pad script) removes it; the cause inside the realtime scheduler is not traced.
+Open for later: Deck and Wine runs (coordinator); the SDR driver's other commands (GetCoreAttr, Pitch2Note, ProcBatch..) throw if a game sends them; a failure of the host driver is logged (`[snd] host ...`), the call fails with -5 and the game goes on.

@@ -1,0 +1,20 @@
+name	zettai_addr	note	override
+InitJk	4e4e60	newlib k_rem_pio2f init_jk[3] = {4, 7, 9} (ints), indexed by the precision code	mugen-1=5029e8,eigou-1=511258,eigou-2=503e78
+PIo2	4e4e70	k_rem_pio2f PIo2[8] floats (pi/2 in 24 bit pieces)	
+Npio2Hw	4e4d90	e_rem_pio2f npio2_hw[32] words (high words of n*pi/2); the original addresses element n-1 as 4e4d8c + 4n	
+TwoOverPi	4e4a78	e_rem_pio2f two_over_pi[] (2/pi in 8 bit chunks, ints) passed to the kernel	
+TanT	4e4ed8	k_tanf T[13] coefficients (floats)	
+PairTab250	2ce250	word table indexed by idx (C04350): selector, high half minus 1 indexes the factor tables	
+PairTab190	2ce190	int16 table indexed by idx (C04350): first value of the pair	
+PairTab1F0	2ce1f0	int16 table indexed by idx (C04350): second value of the pair	
+PairTab3D0	2ce3d0	int16 factor table for the first value (C04350)	
+PairTab3D8	2ce3d8	int16 factor table for the second value (C04350)	
+PairOut0	7edde8	bss word written by C04350 (first value, scaled or not)	
+PairOut1	7eddec	bss word written by C04350 (second value)	
+Words6	2ce0d4	six consecutive words copied by C04331	
+Counter8	2ce3fc	byte counter incremented by C04386	
+Serial16	2b64c4	word counter (wraps to 1 after 0xffff) used by C06083	
+Flag1CC	7f65cc	bss word tested for >= 0 by C04434 (+0x1cc of the block at 7f6400)	
+Flag1D0	7f65d0	bss word tested for >= 0 by C04434	
+VtblFixString64	2d3f48	vtable of t10CFixString2ZScSc_64_ (db/classes.tsv)	
+VtblFixString30	2d5be0	vtable of t10CFixString2ZUsUs_30_ (db/classes.tsv)	

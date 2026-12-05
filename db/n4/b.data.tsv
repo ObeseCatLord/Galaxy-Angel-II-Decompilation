@@ -1,0 +1,5 @@
+name	zettai_addr	note
+DeviceControllerTableA	2b6848	two words (indexed by the word at +4 of the controller): the first table CDeviceController::vfn_2 reads
+DeviceControllerTableB	2b6850	two words (same index): the second table, whose complement masks the first
+ParseEndKeyString	2d9650	the string "#end" (read from the program image): a key that is a prefix of it ends the parse
+KeyedEntryTablePtr	2badf0	a pointer variable: the table of 512 keys (+0x82c) and 512 entry pointers (+0x2c) Common_SetKeyedFloat1C searches

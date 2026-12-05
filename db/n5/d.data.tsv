@@ -1,0 +1,10 @@
+name	zettai_addr	note
+AxlSinCoefs	2eb540	Axl_Sin/Cos polynomial: the four coefficients of the odd sine polynomial (one quadword, x = t^9 .. w = t^3)
+ProjCenterX	2cf1a0	float read and stored by C04737/C04739/C04740 (C04740 divides by it and rereads it)
+ProjCenterY	2cf1a4	float read by C04740
+ProjNear	2cf1a8	float written by C04740 (its argument f19)
+ProjFar	2cf1ac	float written by C04740 (its ninth argument, stack)
+DefaultVecA	2ec440	constant vector (two doublewords at +0 and +8) read by C04902 into a local
+DefaultVecB	2ec450	constant vector read by C04903
+DefaultVecC	2ec460	constant vector read by C04904
+Block_2d3f98	2d3f98	40-byte data object whose address is stored at +0xc8 by C00445

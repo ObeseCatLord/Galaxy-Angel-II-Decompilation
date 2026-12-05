@@ -1,0 +1,10 @@
+name	cluster	signature	src	notes	flags
+DIntr	C05959	i32()	sdk/n5k_intr.cpp	libkernel DIntr: SDK symbol database match (analysis/<disc>/analyzer.toml)	
+EIntr	C05960	i32()	sdk/n5k_intr.cpp	libkernel EIntr: not matched by the symbol database; the body (EI, previous EIE) is EIntr's and it follows DIntr in the library	
+Timer_ReadTicks	C04567	u64(gptr<void> timer)	common/n5k_timer.cpp	descriptive: 64-bit tick count of the game timer object (Tn_COUNT plus software overflow count, Tn_MODE OVFF)	
+Timer_ElapsedSince	C00311	u32(gptr<void> stamp)	common/n5k_timer.cpp	descriptive: Timer_ConvertTicks(now - stamp+0x10) as unsigned	
+receiveDataFromIPU	C05316	i32(u32 dst, i32 size)	sdk/n5k_mpeg.cpp	libmpeg: SDK symbol database match	
+_sceMpegStopIpuDma	C05286	i32()	sdk/n5k_mpeg.cpp	libmpeg: SDK symbol database match	
+dmaRefImage	C05311	i32(gptr<void> dec)	sdk/n5k_mpeg.cpp	libmpeg: SDK symbol database match	
+Dma_WriteFromIpuChcr	C05077	i32(u32 value)	sdk/n5k_dma.cpp	descriptive: D3_CHCR write with DMA suspended	
+Dma_WriteToIpuChcr	C05078	i32(u32 value)	sdk/n5k_dma.cpp	descriptive: D4_CHCR write with DMA suspended	

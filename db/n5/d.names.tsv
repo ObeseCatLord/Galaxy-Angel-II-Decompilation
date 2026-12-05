@@ -1,0 +1,18 @@
+name	cluster	signature	src	notes	flags
+Axl_Sin	C04808	f32(f32 x)	axl/n5d_trig.cpp	descriptive name: sin(x) by range reduction + odd polynomial (4 coefficients at zettai 0x2eb540) on VU0; the result of the polynomial is the VU0 sine	
+Axl_Cos	C04809	f32(f32 x)	axl/n5d_trig.cpp	descriptive name: cos(x) = Axl_Sin of x + pi/2 (same body as C04808 after the addition)	
+Axl_EulerToQuat	C04804	void(gptr<f32> out, gptr<f32> in)	axl/n5d_trig.cpp	descriptive name: quaternion (x,y,z,w) from three Euler angles; the half-angle sines and cosines inline (6 evaluations of the C04808 body)	
+Axl_AxisAngleToQuat	C04805	void(gptr<f32> out, gptr<f32> axis, f32 angle)	axl/n5d_trig.cpp	descriptive name: quaternion of a rotation around an axis: axis * sin(angle/2), cos(angle/2) (2 evaluations of the C04808 body inline)	
+Axl_NormalizeVec4InPlace	C04812	void(gptr<f32> v)	axl/n5d_vec.cpp	descriptive name: v *= 1/sqrt(x*x+y*y+z*z+w*w) (all four lanes)	
+Axl_ConcatNodeMatrices	C04882	void(gptr<void> node, gptr<f32> parent)	axl/n5d_vec.cpp	descriptive name: world matrices (+0x70) of a node tree (sibling +0x18, child +0x20) = local (+0x30) applied to the parent matrix; recursive	
+Axl_SetupProjectionMatrices	C04740	void(gptr<void> obj, f32 p0, f32 p1, f32 p2, f32 p3, f32 p4, f32 p5, f32 p6, f32 p7, f32 p8)	axl/n5d_proj.cpp	descriptive name: three 4x4 matrices at +0/+0x40/+0x80 from nine floats (p8 on the stack) and the floats at zettai 0x2cf1a0..0x2cf1ac; meaning inferred	
+Axl_InitVecRecord_23c940	C04902	void(gptr<void> self)	axl/n5d_proj.cpp	descriptive name: record init, four vectors from +0x10 built on the stack (constant at zettai 0x2ec440)	
+Axl_InitVecRecord_23c9d0	C04903	void(gptr<void> self)	axl/n5d_proj.cpp	descriptive name: copies the constant vector at zettai 0x2ec450 to +0, clears +0x10/+0x14	
+Axl_InitVecRecord_23ca18	C04904	void(gptr<void> self)	axl/n5d_proj.cpp	descriptive name: like C04902 (constant at zettai 0x2ec460) but a unit matrix at +0x40	
+Common_TestSixPlanes	C00072	i32(gptr<f32> planes, gptr<f32> vec, f32 limit)	common/n5d_planes.cpp	descriptive name: 1 when the dot products of vec with six 4-float vectors are all <= limit	
+CSpaceSoundSourceControlKeepBase::vfn_4	C00846	void(gptr<void> self, f32 dt)	common/n5d_planes.cpp	vtable slot 4 of CSpaceSoundSourceControlKeepBase (RTTI, db/vtables.tsv): (current - previous position) / dt	
+Common_InitViewParams	C00445	void(gptr<void> self)	common/n5d_planes.cpp	descriptive name: initialises a view-parameter object (60 degree fov at +0xa0, ...), calls C00449, unit matrix at +0x20	
+Common_UpdateFocalScale	C00449	void(gptr<void> self)	common/n5d_planes.cpp	descriptive name: +0xbc = (state word +0x1c * 0.5) / tanf(fov * 0.5)	
+Game_UpdateTimedState_14a1e0	C01274	void(gptr<void> self, f32 dt)	game/n5d_misc.cpp	descriptive name: timer (+0x30, limit 0.325) and pending-value update, sin of the timer ratio, two wrapped angles	
+Game_InitRecord_1e5c28	C03688	void(gptr<void> self)	game/n5d_misc.cpp	descriptive name: record init with two memsets and a quadword store of vf0	
+Axl_SetupViewScreenMatrices	C04739	void(gptr<void> obj, f32 p0, f32 p1, f32 p2, f32 p3, f32 p4, f32 p5, f32 p6, f32 p7, f32 p8)	axl/n5d_proj.cpp	descriptive name: three unit matrices, sceVu0ViewScreenMatrix at +0, then elements from nine floats (p8 on the stack) and the floats at zettai 0x2cf1a0..0x2cf1ac; sibling of C04740	

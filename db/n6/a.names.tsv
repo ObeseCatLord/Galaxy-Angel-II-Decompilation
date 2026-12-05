@@ -1,0 +1,41 @@
+name	cluster	signature	src	notes	flags
+Mpeg_getRef0	C05293	void(gptr<void> ctx, gptr<void> pic, i32 p3, i32 p4, i32 p5, i32 p6, i32 p7, i32 p8, i32 p9, i32 p10, i32 p11, i32 p12)	sdk/n6a_mpeg.cpp	SDK symbol database match: _getRef0 (libmpeg internal)	
+CCamera::vfn_3	C00455	void(gptr<void> self)	common/n6a_xform.cpp	name from RTTI class CCamera (db/vtables.tsv slot 3): builds the view matrix at +0x20 and its inverse at +0x60	
+Common_UpdateMatrixSource	C00860	void(gptr<void> self, f32 dt)	common/n6a_xform.cpp	descriptive name: sets the position at +0 to the inverse translation of the matrix at +0x20 and the velocity at +0x10	
+Common_SetMatrixSource	C00913	void(gptr<void> self, gptr<void> matrix, u32 mode)	common/n6a_xform.cpp	descriptive name: stores the matrix pointer and mode; for mode 0 sets position and clears velocity	
+Gs_StartGifChain	C05059	i32(u32 tag)	axl/n6a_gs.cpp	descriptive name: starts the DMA channel 2 (GIF) chain at tag; stores TADR, QWC, CHCR (hardware registers 0x1000a030/a020/a000); v0 = 0x105 incidental	
+Gs_UploadBlitImage	C05027	i32(u32 dbp)	axl/n6a_gs.cpp	descriptive name: builds the image upload packets of the blit state (BlitState_2cfa28 +0x5c/+0x60 on eigou-1) with Gs_EmitImageUploadPackets and starts the GIF chain when +0x1a8 == 1; v0 incidental	
+Libc_strcat	C05669	gptr<char>(gptr<char> dst, gptr<const char> src)	lib/n6a_string.cpp	SDK symbol database match: strcat; scans for the terminator then calls strcpy	
+Common_UpdateStateFromPackedBit	C00821	i32(u32 value, gptr<void> entry)	common/n6a_list.cpp	descriptive name: clears flag bits and sets the state word to 3/4/5; v0 = the state	
+Common_PoolAcquireEntry	C00803	i32(gptr<void> mgr, gptr<void> out, u32 v, u32 a3, u32 t0, u32 t1, u32 t2)	common/n6a_list.cpp	descriptive name: moves a node between two pool lists (global 0x2ba178) and initialises its record	
+Common_AcquireEntryAngle	C00826	i32(gptr<void> out, i32 a1, u32 a2, i32 angle, u32 t0, u32 t1)	common/n6a_list.cpp	descriptive name: wraps the angle into 0..359 and calls C00803; -1 when a1 is -1	
+Common_SetPairIfStateBelow2	C00607	i32(gptr<void> self, gptr<void> obj, f32 a, f32 b)	common/n6a_list.cpp	descriptive name: stores two floats at +0x44/+0x48 when the state is 0 or 1	
+Common_GetU16At2Div60	C00682	f32(gptr<void> obj)	common/n6a_list.cpp	descriptive name: the halfword at +2 divided by 60.0	
+Common_GetWord20	C00914	u32(gptr<void> obj)	common/n6a_list.cpp	descriptive name: the word at +0x20	
+Common_QueuePathEntry	C00156	i32(gptr<const char> path, u32 p1, u32 p2, u32 p3, u32 p4, u32 p5)	common/n6a_queue.cpp	descriptive name: takes a node from the free list kData_NodeListFree_4e8898, fills it for the normalised path and appends it to the used list; returns its flags word or -1	
+Common_FindEntryByName	C00185	gptr<void>(gptr<const char> name)	common/n6a_queue.cpp	descriptive name: binary search of a case-insensitively sorted table of entry pointers (global 0x2b6518/0x2b651c)	
+Game_GetBit2	C03320	u32(gptr<void> obj)	game/n6a_small.cpp	descriptive name: bit 2 of the word at +0	
+Game_AddressOf14	C03233	gptr<void>(gptr<void> obj)	game/n6a_small.cpp	descriptive name: obj + 0x14	
+Game_AddressOf6C	C03637	gptr<void>(gptr<void> obj)	game/n6a_small.cpp	descriptive name: obj + 0x6c	
+Game_AddressOfB0	C03726	gptr<void>(gptr<void> obj)	game/n6a_small.cpp	descriptive name: obj + 0xb0	
+CTaskBase::vfn_3	C06096	void(gptr<void> self)	game/n6a_small.cpp	name from RTTI class CTaskBase (db/vtables.tsv slot 3): empty	
+CEnemyUnitModel::vfn_16	C06478	gptr<void>(gptr<void> self)	game/n6a_small.cpp	name from RTTI class CEnemyUnitModel (db/vtables.tsv slot 16): address 0xdc into the object named at +0x14 -> +8	
+CEnemyUnitModel::vfn_17	C06479	gptr<void>(gptr<void> self)	game/n6a_small.cpp	name from RTTI class CEnemyUnitModel (db/vtables.tsv slot 17): as slot 16 with 0xf8	
+Game_AddressOfRecord38	C03234	gptr<void>(gptr<void> obj, u32 idx)	game/n6a_small.cpp	descriptive name: address of the idx-th 0x38 byte record from +0x14, 0 when idx >= 5	
+Game_ClearWords4	C01792	void(gptr<void> obj)	game/n6a_small.cpp	descriptive name: clears the words +0xc, +0, +4, +8	
+Game_InitFields6C7C	C02549	void(gptr<void> obj)	game/n6a_small.cpp	descriptive name: +0x6c = 6, +0x7c = 1	
+Game_TestBit100	C01609	i32(gptr<void> obj, i32 bit)	game/n6a_small.cpp	descriptive name: bit of the bit set at +0x100	
+Game_FindRingEntry	C01827	gptr<void>(gptr<void> obj, i32 key)	game/n6a_small.cpp	descriptive name: backwards search of a ring of 16 eight byte records	
+Game_FindKeyIndexSorted	C01809	i32(gptr<void> vec, i32 key)	game/n6a_small.cpp	descriptive name: binary search of a vector of 0x14 byte records by their first word	
+Game_ResetTextEntries	C03276	void(gptr<void> obj)	game/n6a_small.cpp	descriptive name: re-arms the glyph entries of the text block (count +0x1c08, scale +0x1c10)	
+Game_SetupTextEntries	C03273	void(gptr<void> obj, gptr<const u8> src, u32 attr, u32 color, u32 t0, u32 t1)	game/n6a_small.cpp	descriptive name: parses text into the glyph entries and sets the block's fields	
+Game_ParseTextToScratch	C03284	i32(gptr<const u8> src)	game/n6a_small.cpp	descriptive name: parses text into a discarded local buffer, returns the entry count	
+Game_InitFixStrings8	C03215	void(gptr<void> obj)	game/n6a_small.cpp	descriptive name: constructs eight FixString30 members and clears six words	
+Game_AlignedSizeOfNonNullPair	C03401	u32(gptr<void> obj)	game/n6a_small.cpp	descriptive name: aligned size for the non-null words of the pair at +0x94	
+Game_AlignedSizeOfActiveEntries	C03553	u32(gptr<void> obj)	game/n6a_small.cpp	descriptive name: aligned size for the active records (+0xa8, stride 0x18)	
+Game_HideCgObjects	C03328	u32(gptr<void> obj, u32 flag)	game/n6a_small.cpp	descriptive name: hides three Cg objects, optionally after fading the first; v0 = last Cg_SetVisible	
+Common_ClearActiveEntry	C04529	void(gptr<void> list)	game/n6a_small.cpp	descriptive name: advances the current entry (+0x20) of a circular list, clearing bit 0 of its halfword +8	
+Axl_ClearSlotEntry	C05000	void(u32 a, u32 b)	axl/n6a_slots.cpp	descriptive name: clears entry (a, b) of the slot tables (a < 2, b < 4)	
+Common_CopyRange38	C06428	gptr<void>(gptr<void> first, gptr<void> last, gptr<void> dst)	lib/n6a_copy.cpp	descriptive name: copies 0x38 byte elements [first, last) to dst, returns the end of the destination	
+Common_GetWord10OfWord0OrMinus1	C00834	i32(gptr<void> obj)	common/n6a_list.cpp	descriptive name: sibling of Common_GetWord10OfWord0 (C00506) with a null check, -1 when null	
+Game_AllListedNodesStateOnePair	C03249	u32(gptr<void> obj, i32 key)	game/n6a_small.cpp	descriptive name: Common_AllListedNodesStateOne (C00739) for the two owners at +0 and +4; returns 0 or 1	

@@ -1,0 +1,58 @@
+{
+ "hidden_clusters": 310,
+ "hidden_functions": 1550,
+ "seed": 1,
+ "note": "full = all features; blind = call graph, link order and tables only. Hidden bodies are identical across discs, so full is optimistic.",
+ "full": [
+  {
+   "thresh": 0.5,
+   "margin": 0.06,
+   "ctx": 0.4,
+   "blind": false,
+   "links_touching_hidden": 1240,
+   "correct": 1240,
+   "wrong": 0,
+   "precision": 1.0,
+   "pair_recall": 1.0,
+   "clusters_fully_recovered": 1.0
+  },
+  {
+   "thresh": 0.6,
+   "margin": 0.06,
+   "ctx": 0.4,
+   "blind": false,
+   "links_touching_hidden": 1237,
+   "correct": 1237,
+   "wrong": 0,
+   "precision": 1.0,
+   "pair_recall": 0.9955,
+   "clusters_fully_recovered": 0.9903
+  }
+ ],
+ "blind": [
+  {
+   "thresh": 0.5,
+   "margin": 0.06,
+   "ctx": 0.4,
+   "blind": true,
+   "links_touching_hidden": 1220,
+   "correct": 1220,
+   "wrong": 0,
+   "precision": 1.0,
+   "pair_recall": 0.9739,
+   "clusters_fully_recovered": 0.9613
+  },
+  {
+   "thresh": 0.6,
+   "margin": 0.06,
+   "ctx": 0.4,
+   "blind": true,
+   "links_touching_hidden": 1116,
+   "correct": 1116,
+   "wrong": 0,
+   "precision": 1.0,
+   "pair_recall": 0.859,
+   "clusters_fully_recovered": 0.8097
+  }
+ ]
+}

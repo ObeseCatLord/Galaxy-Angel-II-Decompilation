@@ -1,0 +1,6 @@
+name	zettai_addr	note	override
+FpNan	4e4f20	the soft-float library constant NaN part (class, sign, exp, fraction): returned by the add, multiply and divide parts for inf-inf, 0*inf and 0/0	
+AtanTable	4e4940	atanf constants: atanhi[4] at +0, atanlo[4] at +0x10, the 11 polynomial coefficients at +0x20 (newlib/fdlibm s_atanf.c)	eigou-1=510950
+TickScaleInt	2ceeec	int word read by the timer-tick conversions C04561/C04562 (converted with cvt.s.w)	
+TickScaleFloat	2ceef0	float word read by C04561	
+DoubleConst_2e4648	2e4648	double constant (u64 bits) multiplied into the step table value by C03265	

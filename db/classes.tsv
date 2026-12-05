@@ -1,0 +1,195 @@
+class	display	bases	owner	zettai.typeinfo	zettai.vtable	mugen-1.typeinfo	mugen-1.vtable	mugen-2.typeinfo	mugen-2.vtable	eigou-1.typeinfo	eigou-1.vtable	eigou-2.typeinfo	eigou-2.vtable	tf_function(zettai-first)	ndiscs	nvtables	status
+10CAtomicObj	CAtomicObj	8CDrawObj	common	837a00	2d3f60	555540	2f0560	839680	2d5a60	563dc0	2fe660	5569c0	2f1620	283a78	5	5	vtable
+10CFramework	CFramework	t10CSingleton1Z10CFramework	common	837990	2d3d68	5554d0	2f0368	839610	2d5868	563d50	2fe468	556950	2f1428	280550	5	5	vtable
+10CGameFrame	CGameFrame		common	4e64b8	2d3d88	504038	2f0388	4e8138	2d5888	5128b8	2fe488	5054b8	2f1448	280620	5	5	vtable
+10CObj3dBase	CObj3dBase	8CObjBase	game	838ca8	2d4c10;2d4c38;2d4c50	556818	2f12f0;2f1318;2f1330	83a938	2d6758;2d6780;2d6798	5650b8	2ff480;2ff4a8;2ff4c0	557c98	2f23b0;2f23d8;2f23f0	286e80	5	15	vtable
+10CSLGCamera	CSLGCamera	7CCamera	game	838d68	2d50a0	5568d8	2f1798	83a9f8	2d6be8	565178	2ff928	557d58	2f2858	28dd00	5	5	vtable
+10CScene_Adv	CScene_Adv	6CScene	game	838be8	2d4880	556738	2f0ed0	83a868	2d6380	564fd8	2ff060	557bb8	2f1f90	2864b0	5	5	vtable
+10CScene_Slg	CScene_Slg	6CScene	game	838bc8	2d47c8	556718	2f0e18	83a848	2d62c8	564fb8	2fefa8	557b98	2f1ed8	286460	5	5	vtable
+10CSysDialog	CSysDialog	9CTaskBase	game	838cd8	2d4d18;2d4d40;2d4d58	556848	2f13f8;2f1420;2f1438	83a968	2d6860;2d6888;2d68a0	5650e8	2ff588;2ff5b0;2ff5c8	557cc8	2f24b8;2f24e0;2f24f8	286fa8	5	15	vtable
+10CUnitCrest	CUnitCrest	5CUnit	game	838da8	2d51e8;2d5248;2d5260	556918	2f1900;2f1970;2f1988	83aa38	2d6d30;2d6d90;2d6da8	5651b8	2ffaa0;2ffb20;2ffb38	557d98	2f29c0;2f2a30;2f2a48	28e718	5	15	vtable
+10CUnitEnemy	CUnitEnemy	5CUnit	game	838e48	2d5730;2d5770;2d5788	5569b8	2f1ee8;2f1f48;2f1f60	83aad8	2d7278;2d72b8;2d72d0	565258	300118;300188;3001a0	557e38	2f2fa8;2f3008;2f3020	28f160	5	15	vtable
+10bad_typeid	bad_typeid	9exception		839850	2d6710	557410	2f2f28	83b4e0	2d8258	565cb0	301168	558890	2f3fe8	298478	5	5	vtable
+11CConfigWin0	CConfigWin0	14CConfigWinBase	game	838b18	2d44d8	556658	2f0b28	83a798	2d5fd8	564ed8	2fec28	557ad8	2f1be8	285bb8	5	5	vtable
+11CConfigWin1	CConfigWin1	14CConfigWinBase	game	838b28	2d4488	556678	2f0ad8	83a7a8	2d5f88	564ef8	2febd8	557af8	2f1b98	285c08	5	5	vtable
+11CConfigWin2	CConfigWin2	14CConfigWinBase	game	838b58	2d4438	5566a8	2f0a88	83a7d8	2d5f38	564f28	2feb88	557b28	2f1b48	285c58	5	5	vtable
+11CConfigWin3	CConfigWin3	14CConfigWinBase	game	-	-	556668	2f0a38	-	-	564ee8	2feb38	557ae8	2f1af8	2a1ab8	3	3	vtable
+11CController	CController		common	4e64c0	2d3e18	504040	2f0418	4e8140	2d5918	5128c0	2fe518	5054c0	2f14d8	2806e8	5	5	vtable
+11CHGObjAnime	CHGObjAnime		game	4e65b0	2d5bb0	5040f8	2f1450	4e8230	2d76f8	512978	2ff5e0	505578	2f2510	290810	5	5	vtable
+11CIdxReadObj	CIdxReadObj	8CIdxRead		838d18	2d4e78	556888	2f1570	83a9a8	2d69c0	565128	2ff700	557d08	2f2630	289b28	5	5	vtable
+11CSLGManager	CSLGManager	8CObjBase	game	838cf8	2d4df0;2d4e18;2d4e30	556868	2f14e8;2f1510;2f1528	83a988	2d6938;2d6960;2d6978	565108	2ff678;2ff6a0;2ff6b8	557ce8	2f25a8;2f25d0;2f25e8	289c18	5	15	vtable
+11CUnitFriend	CUnitFriend	5CUnit	game	838e38	2d56c0;2d5700;2d5718	5569a8	2f1e58;2f1eb8;2f1ed0	83aac8	2d7208;2d7248;2d7260	565248	300078;3000e8;300100	557e28	2f2f18;2f2f78;2f2f90	28f108	5	15	vtable
+12CScene_Movie	CScene_Movie	6CScene	game	838c58	2d4a98	5567a8	2f10e8	83a8d8	2d6598	565048	2ff278	557c28	2f21a8	286c80	5	5	vtable
+12CScene_Omake	CScene_Omake	6CScene	game	838bb8	2d4738	556708	2f0d88	83a838	2d6238	564fa8	2fef18	557b88	2f1e48	285e58	5	5	vtable
+12CScene_Title	CScene_Title	6CScene	game	838b08	2d4398	556648	2f0998	83a788	2d5e98	564ec8	2fea98	557ac8	2f1a58	285a80	5	5	vtable
+12CSlgAdvanced	CSlgAdvanced	9CTaskBase	game	-	-	556ab8	2f2388;2f23b0;2f23c8	-	-	565358	3005c8;3005f0;300608	557f38	2f3448;2f3470;2f3488	2acd38	3	9	vtable
+12CUnitCrestPC	CUnitCrestPC	10CUnitCrest	game	838db8	2d5278;2d52d8;2d52f0	556928	2f19a0;2f1a10;2f1a28	83aa48	2d6dc0;2d6e20;2d6e38	5651c8	2ffb50;2ffbd0;2ffbe8	557da8	2f2a60;2f2ad0;2f2ae8	28e800	5	15	vtable
+12CUnitOCHappy	CUnitOCHappy	13CUnitOldCrest	game	838e08	2d5510;2d5570;2d5588	556978	2f1c78;2f1ce8;2f1d00	83aa98	2d7058;2d70b8;2d70d0	565218	2ffe68;2ffee8;2fff00	557df8	2f2d38;2f2da8;2f2dc0	28ed50	5	15	vtable
+12CUnitOCLucky	CUnitOCLucky	13CUnitOldCrest	game	838e28	2d5630;2d5690;2d56a8	556998	2f1db8;2f1e28;2f1e40	83aab8	2d7178;2d71d8;2d71f0	565238	2fffc8;300048;300060	557e18	2f2e78;2f2ee8;2f2f00	28f0a8	5	15	vtable
+12CUnitOCSharp	CUnitOCSharp	13CUnitOldCrest	game	838e18	2d55a0;2d5600;2d5618	556988	2f1d18;2f1d88;2f1da0	83aaa8	2d70e8;2d7148;2d7160	565228	2fff18;2fff98;2fffb0	557e08	2f2dd8;2f2e48;2f2e60	28f038	5	15	vtable
+12CUnitOCTrick	CUnitOCTrick	13CUnitOldCrest	game	838de8	2d53f0;2d5450;2d5468	556958	2f1b38;2f1ba8;2f1bc0	83aa78	2d6f38;2d6f98;2d6fb0	5651f8	2ffd08;2ffd88;2ffda0	557dd8	2f2bf8;2f2c68;2f2c80	28ec38	5	15	vtable
+13CGalaxyAngel2	CGalaxyAngel2	10CGameFrame;t10CSingleton1Z13CGalaxyAngel2	game	838ad8	2d42e0;2d4308	556618	2f08e0;2f0908	83a758	2d5de0;2d5e08	564e98	2fe9e0;2fea08	557a98	2f19a0;2f19c8	2858e8	5	10	vtable
+13CModelManager	CModelManager		common	4e64d0	2d3ee0	504050	2f04e0	4e8150	2d59e0	5128d0	2fe5e0	5054d0	2f15a0	281970	5	5	vtable
+13CMovieManager	CMovieManager	t10CSingleton1Z13CMovieManager	common	837a10	2d3fc0	555550	2f05c0	839690	2d5ac0	563dd0	2fe6c0	5569d0	2f1680	283bb8	5	5	vtable
+13COCKungFuClaw	COCKungFuClaw	9CTaskBase	game	838f58	2d5b58;2d5b80;2d5b98	556aa8	2f2330;2f2358;2f2370	83abe8	2d76a0;2d76c8;2d76e0	565348	300570;300598;3005b0	557f28	2f33f0;2f3418;2f3430	2907b0	5	15	vtable
+13COCTrickFlyer	COCTrickFlyer	9CTaskBase	game	838dd8	2d5398;2d53c0;2d53d8	556948	2f1ae0;2f1b08;2f1b20	83aa68	2d6ee0;2d6f08;2d6f20	5651e8	2ffcb0;2ffcd8;2ffcf0	557dc8	2f2ba0;2f2bc8;2f2be0	28e968	5	15	vtable
+13COmakeTopPage	COmakeTopPage	14COmakePageBase	game	838ba8	2d46f0	5566f8	2f0d40	83a828	2d61f0	564f98	2feed0	557b78	2f1e00	285eb0	5	5	vtable
+13CSLGCGManTask	CSLGCGManTask	8CObjBase		838ce8	2d4d70;2d4d98;2d4db0	556858	2f1468;2f1490;2f14a8	83a978	2d68b8;2d68e0;2d68f8	5650f8	2ff5f8;2ff620;2ff638	557cd8	2f2528;2f2550;2f2568	28a108	5	15	vtable
+13CSceneControl	CSceneControl		common	4e6480	2d3bf0	504000	2f01f0	4e8100	2d56f0	512880	2fe2f0	505480	2f12b0	27da58	5	5	vtable
+13CSceneFactory	CSceneFactory			4e6560	-	5040e0	-	4e81e0	-	512960	-	505560	-	2859f0	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+13CScene_Config	CScene_Config	6CScene	game	838b48	2d4528	556698	2f0b78	83a7c8	2d6028	564f18	2fec78	557b18	2f1c38	285b68	5	5	vtable
+13CScene_Result	CScene_Result	6CScene	game	838c38	2d4a08	556788	2f1058	83a8b8	2d6508	565028	2ff1e8	557c08	2f2118	286980	5	5	vtable
+13CUnitOCKungFu	CUnitOCKungFu	13CUnitOldCrest	game	838df8	2d5480;2d54e0;2d54f8	556968	2f1bd8;2f1c48;2f1c60	83aa88	2d6fc8;2d7028;2d7040	565208	2ffdb8;2ffe38;2ffe50	557de8	2f2c98;2f2d08;2f2d20	28ecf8	5	15	vtable
+13CUnitOldCrest	CUnitOldCrest	10CUnitCrest	game	838dc8	2d5308;2d5368;2d5380	556938	2f1a40;2f1ab0;2f1ac8	83aa58	2d6e50;2d6eb0;2d6ec8	5651d8	2ffc00;2ffc80;2ffc98	557db8	2f2b00;2f2b70;2f2b88	28e910	5	15	vtable
+13bad_exception	bad_exception	9exception	libc	8398a0	2d6768	557460	2f2f80	83b530	2d82b0	565d00	3011c0	5588e0	2f4040	2988c8	5	5	vtable
+14CAngelSelector	CAngelSelector	9CTaskBase	game	838c08	2d4920;2d4948;2d4960	556758	2f0f70;2f0f98;2f0fb0	83a888	2d6420;2d6448;2d6460	564ff8	2ff100;2ff128;2ff140	557bd8	2f2030;2f2058;2f2070	286670	5	15	vtable
+14CAsmSeqManager	CAsmSeqManager		common	4e6510	2d3ff0	504090	2f05f0	4e8190	2d5af0	512910	2fe6f0	505510	2f16b0	283cd8	5	5	vtable
+14CConfigWinBase	CConfigWinBase		common	4e6568	2d4570	5040e8	2f0bc0	4e81e8	2d6070	512968	2fecc0	505568	2f1c80	285d00	5	5	vtable
+14CHierarchyBase	CHierarchyBase	t13CListItemBase1Z12tagHIERARCHY		837980	2d3d38	5554c0	2f0338	839600	2d5838	563d40	2fe438	556940	2f13f8	27e200	5	5	vtable
+14CMapViewCamera	CMapViewCamera	10CSLGCamera	game	838eb8	2d5948	556a08	2f2120	83ab48	2d7490	5652a8	300360	557e88	2f31e0	2901d0	5	5	vtable
+14COmakePageBase	COmakePageBase		common	4e6570	2d4780	5040f0	2f0dd0	4e81f0	2d6280	512970	2fef60	505570	2f1e90	286300	5	5	vtable
+14CSLGEffectFlip	CSLGEffectFlip	8CObjBase	game	838d58	2d5048;2d5070;2d5088	5568c8	2f1740;2f1768;2f1780	83a9e8	2d6b90;2d6bb8;2d6bd0	565168	2ff8d0;2ff8f8;2ff910	557d48	2f2800;2f2828;2f2840	28d620	5	15	vtable
+14CScene_MatTest	CScene_MatTest	6CScene	game	838c78	2d4b28	5567c8	2f1178	83a8f8	2d6628	565068	2ff308	557c48	2f2238	286d20	5	5	vtable
+14CScene_Skelton	CScene_Skelton	6CScene	game	838af8	2d4350	556638	2f0950	83a778	2d5e50	564eb8	2fea50	557ab8	2f1a10	285a30	5	5	vtable
+14__si_type_info	__si_type_info	16__user_type_info	libc	839880	2d66b0	557440	2f2ec8	83b510	2d81f8	565ce0	301108	5588c0	2f3f88	298700	5	5	vtable
+15CDemoViewCamera	CDemoViewCamera	10CSLGCamera	game	838f48	2d5b30	556a98	2f2308	83abd8	2d7678	565338	300548	557f18	2f33c8	290758	5	5	vtable
+15CDisplaylistObj	CDisplaylistObj	8CDrawObj	common	8379c0	2d3ec0	555500	2f04c0	839640	2d59c0	563d80	2fe5c0	556980	2f1580	2811e0	5	5	vtable
+15CEnemyUnitModel	CEnemyUnitModel	9ISLGModel	game	838e88	2d57b8	5569d8	2f1f90	83ab18	2d7300	565278	3001d0	557e58	2f3050	28f578	5	5	vtable
+15COmakeBgmPlayer	COmakeBgmPlayer	14COmakePageBase	game	838b88	2d4660	5566d8	2f0cb0	83a808	2d6160	-	-	557b58	2f1d70	285f50	4	4	vtable
+15COmakeSoundTest	COmakeSoundTest	14COmakePageBase	game	-	-	-	-	-	-	564f78	2fedb0	-	-	2aebd0	1	1	vtable
+15CRearViewCamera	CRearViewCamera	10CSLGCamera	game	838ed8	2d59b8	556a28	2f2190	83ab68	2d7500	5652c8	3003d0	557ea8	2f3250	290310	5	5	vtable
+15CSLGTBoxManager	CSLGTBoxManager	8CObjBase	game	838d78	2d50c8;2d50f0;2d5108	5568e8	2f17c0;2f17e8;2f1800	83aa08	2d6c10;2d6c38;2d6c50	565188	2ff950;2ff978;2ff990	557d68	2f2880;2f28a8;2f28c0	28df68	5	15	vtable
+15CScene_GameOver	CScene_GameOver	6CScene	game	838c28	2d49c0	556778	2f1010	83a8a8	2d64c0	565018	2ff1a0	557bf8	2f20d0	286930	5	5	vtable
+15CScene_SaveLoad	CScene_SaveLoad	6CScene	game	838c48	2d4a50	556798	2f10a0	83a8c8	2d6550	565038	2ff230	557c18	2f2160	286b00	5	5	vtable
+15CScene_Tutorial	CScene_Tutorial	6CScene	game	-	-	5567f8	2f1250	-	-	565098	2ff3e0	557c78	2f2310	2a2de8	3	3	vtable
+15CSlgParticleObj	CSlgParticleObj			4e6578	2d4dc8	504100	2f14c0	4e81f8	2d6910	512980	2ff650	505580	2f2580	289f68	5	5	vtable
+16CCallbackDrawObj	CCallbackDrawObj	8CDrawObj		8379f0	2d3f28	555530	2f0528	839670	2d5a28	563db0	2fe628	5569b0	2f15e8	281848	5	5	vtable
+16__attr_type_info	__attr_type_info	9type_info	libc	8398c0	2d6820	557480	2f3038	83b550	2d8368	565d20	301278	558900	2f40f8	298a80	5	5	vtable
+16__func_type_info	__func_type_info	9type_info	libc	8398b0	2d67f0	557470	2f3008	83b540	2d8338	565d10	301248	5588f0	2f40c8	298bf0	5	5	vtable
+16__ptmd_type_info	__ptmd_type_info	9type_info	libc	839900	2d67c0	5574c0	2f2fd8	83b590	2d8308	565d60	301218	558940	2f4098	298d60	5	5	vtable
+16__ptmf_type_info	__ptmf_type_info	9type_info	libc	8398d0	2d67d8	557490	2f2ff0	83b560	2d8320	565d30	301230	558910	2f40b0	298ca8	5	5	vtable
+16__user_type_info	__user_type_info	9type_info	libc	839870	2d66e0	557430	2f2ef8	83b500	2d8228	565cd0	301138	5588b0	2f3fb8	298578	5	5	vtable
+17CCameraViewCamera	CCameraViewCamera	10CSLGCamera	game	838f18	2d5a98	556a68	2f2270	83aba8	2d75e0	565308	3004b0	557ee8	2f3330	290560	5	5	vtable
+17CDeviceController	CDeviceController	11CController	common	8379a0	2d3db0	5554e0	2f03b0	839620	2d58b0	563d60	2fe4b0	556960	2f1470	280728	5	5	vtable
+17COmakeGalleryPage	COmakeGalleryPage	14COmakePageBase	game	838b78	2d46a8	5566c8	2f0cf8	83a7f8	2d61a8	564f48	2fedf8	557b48	2f1db8	285f00	5	5	vtable
+17CScene_DiscChange	CScene_DiscChange	6CScene	game	-	-	5567e8	2f1208	83a918	2d66b8	565088	2ff398	557c68	2f22c8	2a2d98	4	4	vtable
+17CSpaceSoundSource	CSpaceSoundSource	19CScreamSoundService;26CSpaceSoundSourceParamater		838a80	-	5565c0	-	83a700	-	564e40	-	557a40	-	285008	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+17__array_type_info	__array_type_info	9type_info	libc	8398e0	2d67a8	5574a0	2f2fc0	83b570	2d82f0	565d40	301200	558920	2f4080	298e18	5	5	vtable
+17__class_type_info	__class_type_info	16__user_type_info	libc	839890	2d6680	557450	2f2e98	83b520	2d81c8	565cf0	3010d8	5588d0	2f3f58	2987d0	5	5	vtable
+18CCockpitViewCamera	CCockpitViewCamera	10CSLGCamera	game	838ef8	2d5a28	556a48	2f2200	83ab88	2d7570	5652e8	300440	557ec8	2f32c0	290440	5	5	vtable
+18CHyperWeaponCamera	CHyperWeaponCamera	10CSLGCamera	game	838f28	2d5ac0	556a78	2f2298	83abb8	2d7608	565318	3004d8	557ef8	2f3358	290618	5	5	vtable
+18CPadVibrateManager	CPadVibrateManager	t10CSingleton1Z18CPadVibrateManager	common	838a20	2d3fd8	556560	2f05d8	83a6a0	2d5ad8	564de0	2fe6d8	5579e0	2f1698	283c48	5	5	vtable
+18CSLGMapViewManager	CSLGMapViewManager	Q211CSLGManager11IModeUpdate	game	838ea8	2d58b8	5569f8	2f2090	83ab38	2d7400	565298	3002d0	557e78	2f3150	290010	5	5	vtable
+18CScene_AngelSelect	CScene_AngelSelect	6CScene	game	838bf8	2d4978	556748	2f0fc8	83a878	2d6478	564fe8	2ff158	557bc8	2f2088	286620	5	5	vtable
+18CSpaceSoundSource2	CSpaceSoundSource2			4e6530	-	5040b0	-	4e81b0	-	512930	-	505530	-	285068	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+19CSLGRearViewManager	CSLGRearViewManager	Q211CSLGManager11IModeUpdate	game	838ec8	2d5970	556a18	2f2148	83ab58	2d74b8	5652b8	300388	557e98	2f3208	290240	5	5	vtable
+19CScene_3DEffectTest	CScene_3DEffectTest	6CScene	game	838c68	2d4ae0	5567b8	2f1130	83a8e8	2d65e0	565058	2ff2c0	557c38	2f21f0	286cd0	5	5	vtable
+19CScreamSoundService	CScreamSoundService			4e6548	-	5040c8	-	4e81c8	-	512948	-	505548	-	2850a8	5	0	no-vtable: base of 2 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+19__builtin_type_info	__builtin_type_info	9type_info	libc	839910	2d6808	5574d0	2f3020	83b5a0	2d8350	565d70	301260	558950	2f40e0	298b38	5	5	vtable
+19__pointer_type_info	__pointer_type_info	9type_info	libc	8398f0	2d6838	5574b0	2f3050	83b580	2d8380	565d50	301290	558930	2f4110	2989c8	5	5	vtable
+20COmakeGalleryTopPage	COmakeGalleryTopPage	14COmakePageBase	game	-	-	-	-	-	-	564f58	2fee40	-	-	2aeb30	1	1	vtable
+20CScene_SlgNowLoading	CScene_SlgNowLoading	6CScene	game	838c88	2d4b70	5567d8	2f11c0	83a908	2d6670	565078	2ff350	557c58	2f2280	286d70	5	5	vtable
+20CScreamSoundService2	CScreamSoundService2			4e6538	-	5040b8	-	4e81b8	-	512938	-	505538	-	2850e8	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+21COmakeScoreAttackPage	COmakeScoreAttackPage	14COmakePageBase	game	838b68	2d4618	5566b8	2f0c68	83a7e8	2d6118	564f38	2fed68	557b38	2f1d28	285fa0	5	5	vtable
+21CSLGCameraViewManager	CSLGCameraViewManager	Q211CSLGManager11IModeUpdate	game	838f08	2d5a50	556a58	2f2228	83ab98	2d7598	5652f8	300468	557ed8	2f32e8	290490	5	5	vtable
+22CSLGCockpitViewManager	CSLGCockpitViewManager	Q211CSLGManager11IModeUpdate	game	838ee8	2d59e0	556a38	2f21b8	83ab78	2d7528	5652d8	3003f8	557eb8	2f3278	290370	5	5	vtable
+22CSLGVoiceReportManager	CSLGVoiceReportManager	8CObjBase	game	838e98	2d5860;2d5888;2d58a0	5569e8	2f2038;2f2060;2f2078	83ab28	2d73a8;2d73d0;2d73e8	565288	300278;3002a0;3002b8	557e68	2f30f8;2f3120;2f3138	28fed8	5	15	vtable
+22CScreamSoundServiceMng	CScreamSoundServiceMng		common	4e6528	2d4080	5040a8	2f0680	4e81a8	2d5b80	512928	2fe780	505528	2f1740	2846d0	5	5	vtable
+23COmakeChapterSelectPage	COmakeChapterSelectPage	14COmakePageBase	game	-	-	-	-	-	-	564f68	2fee88	-	-	2aeae0	1	1	vtable
+24CSpaceSoundSourceControl	CSpaceSoundSourceControl		common	4e6540	2d42c0	5040c0	2f08c0	4e81c0	2d5dc0	512940	2fe9c0	505540	2f1980	284748	5	5	vtable
+25CGalaxyAngel2SceneFactory	CGalaxyAngel2SceneFactory	13CSceneFactory	game	838ae8	2d4338	556628	2f0938	83a768	2d5e38	564ea8	2fea38	557aa8	2f19f8	2859a0	5	5	vtable
+25CScreamSoundServiceMngImp	CScreamSoundServiceMngImp	22CScreamSoundServiceMng	common	838a30	2d4038	556570	2f0638	83a6b0	2d5b38	564df0	2fe738	5579f0	2f16f8	284680	5	5	vtable
+26CSpaceSoundSourceParamater	CSpaceSoundSourceParamater			4e6550	-	5040d0	-	4e81d0	-	512950	-	505550	-	285128	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+27CSpaceSoundSourceControlImp	CSpaceSoundSourceControlImp	24CSpaceSoundSourceControl	common	838a90	2d4278	5565d0	2f0878	83a710	2d5d78	564e50	2fe978	557a50	2f1938	284788	5	5	vtable
+28CSLGHyperWeaponCameraManager	CSLGHyperWeaponCameraManager	Q211CSLGManager11IModeUpdate	game	838f38	2d5ae8	556a88	2f22c0	83abc8	2d7630	565328	300500	557f08	2f3380	290688	5	5	vtable
+29CSpaceSoundSourceControlKeep1	CSpaceSoundSourceControlKeep1	17CSpaceSoundSource;32CSpaceSoundSourceControlKeepBase	common	838a70	2d41e8	5565b0	2f07e8	83a6f0	2d5ce8	564e30	2fe8e8	557a30	2f18a8	284a18	5	5	vtable
+29CSpaceSoundSourceControlKeep2	CSpaceSoundSourceControlKeep2	18CSpaceSoundSource2;32CSpaceSoundSourceControlKeepBase	common	838a60	2d41a0	5565a0	2f07a0	83a6e0	2d5ca0	564e20	2fe8a0	557a20	2f1860	284b78	5	5	vtable
+29CSpaceSoundSourceControlShot1	CSpaceSoundSourceControlShot1	19CScreamSoundService;32CSpaceSoundSourceControlShotBase	common	838a50	2d4110	556590	2f0710	83a6d0	2d5c10	564e10	2fe810	557a10	2f17d0	284dc0	5	5	vtable
+29CSpaceSoundSourceControlShot2	CSpaceSoundSourceControlShot2	20CScreamSoundService2;32CSpaceSoundSourceControlShotBase	common	838ac8	2d40c8	556608	2f06c8	83a748	2d5bc8	564e88	2fe7c8	557a88	2f1788	284f30	5	5	vtable
+32CSpaceSoundSourceControlKeepBase	CSpaceSoundSourceControlKeepBase	27CSpaceSoundSourceControlImp	common	838ab8	2d4230	5565f8	2f0830	83a738	2d5d30	564e78	2fe930	557a78	2f18f0	2848f0	5	5	vtable
+32CSpaceSoundSourceControlShotBase	CSpaceSoundSourceControlShotBase	27CSpaceSoundSourceControlImp		838a40	2d4158	556580	2f0758	83a6c0	2d5c58	564e00	2fe858	557a00	2f1818	284c98	5	5	vtable
+4CAmt	CAmt		common	4e6520	2d4020	5040a0	2f0620	4e81a0	2d5b20	512920	2fe720	505520	2f16e0	283d60	5	5	vtable
+4CAxo	CAxo		common	4e6518	2d4008	504098	2f0608	4e8198	2d5b08	512918	2fe708	505518	2f16c8	283d18	5	5	vtable
+5CUnit	CUnit	8CObjBase	game	838d98	2d5178;2d51b8;2d51d0	556908	2f1870;2f18d0;2f18e8	83aa28	2d6cc0;2d6d00;2d6d18	5651a8	2ffa00;2ffa70;2ffa88	557d88	2f2930;2f2990;2f29a8	28e078	5	15	vtable
+6CLight	CLight		common	4e64f0	2d3f80	504070	2f0580	4e8170	2d5a80	5128f0	2fe680	5054f0	2f1640	283ad8	5	5	vtable
+6CModel	CModel	8CDrawObj	common	8379b0	2d3e80	5554f0	2f0480	839630	2d5980	563d70	2fe580	556970	2f1540	2810b8	5	5	vtable
+6CScene	CScene		common	4e6488	2d3c68	504008	2f0268	4e8108	2d5768	512888	2fe368	505488	2f1328	27d9a8	5	5	vtable
+7CCamera	CCamera		common	4e64f8	2d3f98	504078	2f0598	4e8178	2d5a98	5128f8	2fe698	5054f8	2f1658	283b40	5	5	vtable
+7CSlgObj	CSlgObj	8CObjBase		838d38	2d4e90;2d4eb8;2d4ed0	5568a8	2f1588;2f15b0;2f15c8	83a9c8	2d69d8;2d6a00;2d6a18	565148	2ff718;2ff740;2ff758	557d28	2f2648;2f2670;2f2688	28b288	5	15	vtable
+8CDrawObj	CDrawObj		common	4e64c8	2d3ea0	504048	2f04a0	4e8148	2d59a0	5128c8	2fe5a0	5054c8	2f1560	281040	5	5	vtable
+8CIdxRead	CIdxRead		common	4e64a8	2d3d50	504028	2f0350	4e8128	2d5850	5128a8	2fe450	5054a8	2f1410	2804c0	5	5	vtable
+8CObjBase	CObjBase	9CTaskBase	game	838c98	2d4bb8;2d4be0;2d4bf8	556808	2f1298;2f12c0;2f12d8	83a928	2d6700;2d6728;2d6740	5650a8	2ff428;2ff450;2ff468	557c88	2f2358;2f2380;2f2398	286e08	5	15	vtable
+8CSysMenu	CSysMenu	9CTaskBase	game	838cc8	2d4cc0;2d4ce8;2d4d00	556838	2f13a0;2f13c8;2f13e0	83a958	2d6808;2d6830;2d6848	5650d8	2ff530;2ff558;2ff570	557cb8	2f2460;2f2488;2f24a0	286f50	5	15	vtable
+8bad_cast	bad_cast	9exception		839860	2d6730	557420	2f2f48	83b4f0	2d8278	565cc0	301188	5588a0	2f4008	2983e0	5	5	vtable
+9CLODModel	CLODModel	9ISLGModel	game	838d48	2d4ee8	5568b8	2f15e0	83a9d8	2d6a30	565158	2ff770	557d38	2f26a0	28b3f0	5	5	vtable
+9CSnapMenu	CSnapMenu	9CTaskBase	game	838cb8	2d4c68;2d4c90;2d4ca8	556828	2f1348;2f1370;2f1388	83a948	2d67b0;2d67d8;2d67f0	5650c8	2ff4d8;2ff500;2ff518	557ca8	2f2408;2f2430;2f2448	286ef8	5	15	vtable
+9CTaskBase	CTaskBase	14CHierarchyBase;t13CListItemBase1Z11tagPRI_EXEC;t14CSListItemBase1Z12tagDELAYTASK	common	837970	2d3cb0;2d3cd8;2d3cf0	5554b0	2f02b0;2f02d8;2f02f0	8395f0	2d57b0;2d57d8;2d57f0	563d30	2fe3b0;2fe3d8;2fe3f0	556930	2f1370;2f1398;2f13b0	27e310	5	15	vtable
+9CThruster	CThruster	8CObjBase	game	838d88	2d5120;2d5148;2d5160	5568f8	2f1818;2f1840;2f1858	83aa18	2d6c68;2d6c90;2d6ca8	565198	2ff9a8;2ff9d0;2ff9e8	557d78	2f28d8;2f2900;2f2918	28e018	5	15	vtable
+9CUnitData	CUnitData	t10CSingleton1Z9CUnitData	game	838e58	2d57a0	5569c8	2f1f78	83aae8	2d72e8	565268	3001b8	557e48	2f3038	28f378	5	5	vtable
+9ISLGModel	ISLGModel		common	4e6590	2d4fa0	504118	2f1698	4e8210	2d6ae8	512998	2ff828	505598	2f2758	28b5c8	5	5	vtable
+9exception	exception		libc	4e65f8	2d6788	504178	2f2fa0	4e8278	2d82d0	5129f8	3011e0	5055f8	2f4060	298840	5	5	vtable
+9type_info	type_info			4e65f0	2d6750	504170	2f2f68	4e8270	2d8298	5129f0	3011a8	5055f0	2f4028	298360	5	5	vtable
+Q211CSLGManager11IModeUpdate	CSLGManager::IModeUpdate		common	4e65a8	2d5900	504130	2f20d8	4e8228	2d7448	5129b0	300318	5055b0	2f3198	2900f0	5	5	vtable
+Q27AdvMode10CEndingMgr	AdvMode::CEndingMgr	9CTaskBase	game	839440	2d6628;2d6650;2d6668	557000	2f2e40;2f2e68;2f2e80	83b0d0	2d8170;2d8198;2d81b0	5658a0	301080;3010a8;3010c0	558480	2f3f00;2f3f28;2f3f40	298280	5	15	vtable
+Q27AdvMode10CEventMode	AdvMode::CEventMode	t10CSingleton1ZQ27AdvMode10CEventMode	game	839088	2d61c0	556be8	2f29d8	83ad18	2d7d08	565488	300c18	558068	2f3a98	294758	5	5	vtable
+Q27AdvMode10CMatEffect	AdvMode::CMatEffect	Q27AdvMode14CAdvEffectBase	game	838fe8	2d5e40	556b48	2f2658	83ac78	2d7988	5653e8	300898	557fc8	2f3718	294158	5	5	vtable
+Q27AdvMode10CSimViewer	AdvMode::CSimViewer	9CTaskBase	game	8393d0	2d6390;2d63b8;2d63d0	556f90	2f2ba8;2f2bd0;2f2be8	83b060	2d7ed8;2d7f00;2d7f18	565830	300de8;300e10;300e28	558410	2f3c68;2f3c90;2f3ca8	295a88	5	15	vtable
+Q27AdvMode11CBalloonWin	AdvMode::CBalloonWin	9CTaskBase	game	838f78	2d5bf8;2d5c20;2d5c38	556ad8	2f2410;2f2438;2f2450	83ac08	2d7740;2d7768;2d7780	565378	300650;300678;300690	557f58	2f34d0;2f34f8;2f3510	2936c8	5	15	vtable
+Q27AdvMode11CMatPlayMgr	AdvMode::CMatPlayMgr	9CTaskBase	game	839410	2d6520;2d6548;2d6560	556fd0	2f2d38;2f2d60;2f2d78	83b0a0	2d8068;2d8090;2d80a8	565870	300f78;300fa0;300fb8	558450	2f3df8;2f3e20;2f3e38	296f70	5	15	vtable
+Q27AdvMode11CPlaceBoard	AdvMode::CPlaceBoard	9CTaskBase	game	838f98	2d5ca8;2d5cd0;2d5ce8	556af8	2f24c0;2f24e8;2f2500	83ac28	2d77f0;2d7818;2d7830	565398	300700;300728;300740	557f78	2f3580;2f35a8;2f35c0	293778	5	15	vtable
+Q27AdvMode11CResourceDB	AdvMode::CResourceDB	t10CSingleton1ZQ27AdvMode11CResourceDB	game	838f68	2d5bc8	556ac8	2f23e0	83abf8	2d7710	565368	300620	557f48	2f34a0	2918e8	5	5	vtable
+Q27AdvMode11CRmbInfoWin	AdvMode::CRmbInfoWin	9CTaskBase	game	839058	2d60a0;2d60c8;2d60e0	556bb8	2f28b8;2f28e0;2f28f8	83ace8	2d7be8;2d7c10;2d7c28	565458	300af8;300b20;300b38	558038	2f3978;2f39a0;2f39b8	2945e8	5	15	vtable
+Q27AdvMode12CIntefaceMgr	AdvMode::CIntefaceMgr	t10CSingleton1ZQ27AdvMode12CIntefaceMgr	game	839078	2d6150	556bd8	2f2968	83ad08	2d7c98	565478	300ba8	558058	2f3a28	2946c8	5	5	vtable
+Q27AdvMode12CRamblingObj	AdvMode::CRamblingObj	9CTaskBase		8390b8	2d6230;2d6258;2d6270	556c18	2f2a48;2f2a70;2f2a88	83ad48	2d7d78;2d7da0;2d7db8	5654b8	300c88;300cb0;300cc8	558098	2f3b08;2f3b30;2f3b48	294908	5	15	vtable
+Q27AdvMode13CAdvEffectMgr	AdvMode::CAdvEffectMgr	9CTaskBase	game	838fc8	2d5db0;2d5dd8;2d5df0	556b28	2f25c8;2f25f0;2f2608	83ac58	2d78f8;2d7920;2d7938	5653c8	300808;300830;300848	557fa8	2f3688;2f36b0;2f36c8	293f58	5	15	vtable
+Q27AdvMode13CRamblingMode	AdvMode::CRamblingMode	t10CSingleton1ZQ27AdvMode13CRamblingMode	game	8393a0	2d6308	556f60	2f2b20	83b030	2d7e50	565800	300d60	5583e0	2f3be0	295738	5	5	vtable
+Q27AdvMode14CAdvEffectBase	AdvMode::CAdvEffectBase		common	4e65c8	2d5e78	504148	2f2690	4e8248	2d79c0	5129c8	3008d0	5055c8	2f3750	2941f8	5	5	vtable
+Q27AdvMode14CAdvHistoryMgr	AdvMode::CAdvHistoryMgr	t10CSingleton1ZQ27AdvMode14CAdvHistoryMgr	game	8393b0	2d6320	556f70	2f2b38	83b040	2d7e68	565810	300d78	5583f0	2f3bf8	295908	5	5	vtable
+Q27AdvMode14CDebugMenuBase	AdvMode::CDebugMenuBase	9CTaskBase	common	8393f0	2d6458;2d6498;2d64b0	556fb0	2f2c70;2f2cb0;2f2cc8	83b080	2d7fa0;2d7fe0;2d7ff8	565850	300eb0;300ef0;300f08	558430	2f3d30;2f3d70;2f3d88	296140	5	15	vtable
+Q27AdvMode14CEventCharaMgr	AdvMode::CEventCharaMgr	9CTaskBase	game	838fb8	2d5d58;2d5d80;2d5d98	556b18	2f2570;2f2598;2f25b0	83ac48	2d78a0;2d78c8;2d78e0	5653b8	3007b0;3007d8;3007f0	557f98	2f3630;2f3658;2f3670	293990	5	15	vtable
+Q27AdvMode15CAdvTextDispMgr	AdvMode::CAdvTextDispMgr	9CTaskBase	game	839018	2d5f40;2d5f68;2d5f80	556b78	2f2758;2f2780;2f2798	83aca8	2d7a88;2d7ab0;2d7ac8	565418	300998;3009c0;3009d8	557ff8	2f3818;2f3840;2f3858	294410	5	15	vtable
+Q27AdvMode15CParticleEffect	AdvMode::CParticleEffect	Q27AdvMode14CAdvEffectBase	game	838fd8	2d5e08	556b38	2f2620	83ac68	2d7950	5653d8	300860	557fb8	2f36e0	2941a8	5	5	vtable
+Q27AdvMode15CRamblingCamera	AdvMode::CRamblingCamera	7CCamera	game	8390c8	2d6288	556c28	2f2aa0	83ad58	2d7dd0	5654c8	300ce0	5580a8	2f3b60	294af8	5	5	vtable
+Q27AdvMode15CThumbnailMaker	AdvMode::CThumbnailMaker	9CTaskBase	game	839430	2d65d0;2d65f8;2d6610	556ff0	2f2de8;2f2e10;2f2e28	83b0c0	2d8118;2d8140;2d8158	565890	301028;301050;301068	558470	2f3ea8;2f3ed0;2f3ee8	297020	5	15	vtable
+Q27AdvMode16CRamblingPointer	AdvMode::CRamblingPointer	Q27AdvMode12CRamblingObj	game	8390a8	2d61d8;2d6200;2d6218	556c08	2f29f0;2f2a18;2f2a30	83ad38	2d7d20;2d7d48;2d7d60	5654a8	300c30;300c58;300c70	558088	2f3ab0;2f3ad8;2f3af0	294a60	5	15	vtable
+Q27AdvMode6CBgMgr	AdvMode::CBgMgr	9CTaskBase	game	838fa8	2d5d00;2d5d28;2d5d40	556b08	2f2518;2f2540;2f2558	83ac38	2d7848;2d7870;2d7888	5653a8	300758;300780;300798	557f88	2f35d8;2f3600;2f3618	293848	5	15	vtable
+Q27AdvMode7CLogWin	AdvMode::CLogWin	9CTaskBase	game	839048	2d6048;2d6070;2d6088	556ba8	2f2860;2f2888;2f28a0	83acd8	2d7b90;2d7bb8;2d7bd0	565448	300aa0;300ac8;300ae0	558028	2f3920;2f3948;2f3960	294590	5	15	vtable
+Q27AdvMode7CMsgWin	AdvMode::CMsgWin	9CTaskBase	game	839038	2d5ff0;2d6018;2d6030	556b98	2f2808;2f2830;2f2848	83acc8	2d7b38;2d7b60;2d7b78	565438	300a48;300a70;300a88	558018	2f38c8;2f38f0;2f3908	294538	5	15	vtable
+Q27AdvMode8CAdvCtrl	AdvMode::CAdvCtrl	9CTaskBase	game	8393c0	2d6338;2d6360;2d6378	556f80	2f2b50;2f2b78;2f2b90	83b050	2d7e80;2d7ea8;2d7ec0	565820	300d90;300db8;300dd0	558400	2f3c10;2f3c38;2f3c50	295998	5	15	vtable
+Q27AdvMode8CFaceWin	AdvMode::CFaceWin	9CTaskBase	game	839028	2d5f98;2d5fc0;2d5fd8	556b88	2f27b0;2f27d8;2f27f0	83acb8	2d7ae0;2d7b08;2d7b20	565428	3009f0;300a18;300a30	558008	2f3870;2f3898;2f38b0	2944e0	5	15	vtable
+Q27AdvMode8CVarMenu	AdvMode::CVarMenu	Q27AdvMode14CDebugMenuBase	game	8393e0	2d63e8;2d6428;2d6440	556fa0	2f2c00;2f2c40;2f2c58	83b070	2d7f30;2d7f70;2d7f88	565840	300e40;300e80;300e98	558420	2f3cc0;2f3d00;2f3d18	296198	5	15	vtable
+Q27AdvMode9CAdvSeMgr	AdvMode::CAdvSeMgr	9CTaskBase	game	839008	2d5ee8;2d5f10;2d5f28	556b68	2f2700;2f2728;2f2740	83ac98	2d7a30;2d7a58;2d7a70	565408	300940;300968;300980	557fe8	2f37c0;2f37e8;2f3800	2943b8	5	15	vtable
+Q27AdvMode9CEyeCatch	AdvMode::CEyeCatch	9CTaskBase	game	839068	2d60f8;2d6120;2d6138	556bc8	2f2910;2f2938;2f2950	83acf8	2d7c40;2d7c68;2d7c80	565468	300b50;300b78;300b90	558048	2f39d0;2f39f8;2f3a10	294660	5	15	vtable
+Q27AdvMode9CGuideWin	AdvMode::CGuideWin	9CTaskBase	game	838f88	2d5c50;2d5c78;2d5c90	556ae8	2f2468;2f2490;2f24a8	83ac18	2d7798;2d77c0;2d77d8	565388	3006a8;3006d0;3006e8	557f68	2f3528;2f3550;2f3568	293720	5	15	vtable
+Q27AdvMode9CRmbChara	AdvMode::CRmbChara	Q27AdvMode12CRamblingObj	game	839400	2d64c8;2d64f0;2d6508	556fc0	2f2ce0;2f2d08;2f2d20	83b090	2d8010;2d8038;2d8050	565860	300f20;300f48;300f60	558440	2f3da0;2f3dc8;2f3de0	296f00	5	15	vtable
+Q27AdvMode9CRmbPhase	AdvMode::CRmbPhase	9CTaskBase	game	839420	2d6578;2d65a0;2d65b8	556fe0	2f2d90;2f2db8;2f2dd0	83b0b0	2d80c0;2d80e8;2d8100	565880	300fd0;300ff8;301010	558460	2f3e50;2f3e78;2f3e90	296fc8	5	15	vtable
+Q27AdvMode9CTvEffect	AdvMode::CTvEffect	Q27AdvMode14CAdvEffectBase	game	838ff8	2d5eb0	556b58	2f26c8	83ac88	2d79f8	5653f8	300908	557fd8	2f3788	2942f0	5	5	vtable
+t10CFixString2ZScSc_64_	t10CFixString2ZScSc_64_			4e64e8	2d3f48	504068	2f0548	4e8168	2d5a48	5128e8	2fe648	5054e8	2f1608	283a38	5	5	vtable
+t10CFixString2ZUsUs_30_	t10CFixString2ZUsUs_30_			4e65c0	2d5be0	504140	2f23f8	4e8240	2d7728	5129c0	300638	5055c0	2f34b8	291eb0	5	5	vtable
+t10CSingleton1Z10CFramework	CSingleton<CFramework>			4e64b0	-	504030	-	4e8130	-	5128b0	-	5054b0	-	2805e0	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+t10CSingleton1Z13CGalaxyAngel2	CSingleton<CGalaxyAngel2>			4e6558	2d4320	5040d8	2f0920	4e81d8	2d5e20	512958	2fea20	505558	2f19e0	2858a8	5	5	vtable
+t10CSingleton1Z13CMovieManager	CSingleton<CMovieManager>			4e6500	-	504080	-	4e8180	-	512900	-	505500	-	283c08	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+t10CSingleton1Z18CPadVibrateManager	CSingleton<CPadVibrateManager>			4e6508	-	504088	-	4e8188	-	512908	-	505508	-	283c98	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+t10CSingleton1Z9CUnitData	CSingleton<CUnitData>			4e65a0	-	504128	-	4e8220	-	5129a8	-	5055a8	-	28f3c8	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+t10CSingleton1ZQ27AdvMode10CEventMode	CSingleton<AdvMode::CEventMode>			4e65d8	-	504158	-	4e8258	-	5129d8	-	5055d8	-	294800	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+t10CSingleton1ZQ27AdvMode11CResourceDB	CSingleton<AdvMode::CResourceDB>			4e65b8	-	504138	-	4e8238	-	5129b8	-	5055b8	-	291ef0	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+t10CSingleton1ZQ27AdvMode12CIntefaceMgr	CSingleton<AdvMode::CIntefaceMgr>			4e65d0	-	504150	-	4e8250	-	5129d0	-	5055d0	-	294718	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+t10CSingleton1ZQ27AdvMode13CRamblingMode	CSingleton<AdvMode::CRamblingMode>			4e65e0	-	504160	-	4e8260	-	5129e0	-	5055e0	-	295800	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+t10CSingleton1ZQ27AdvMode14CAdvHistoryMgr	CSingleton<AdvMode::CAdvHistoryMgr>			4e65e8	-	504168	-	4e8268	-	5129e8	-	5055e8	-	295958	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+t10CSingleton1Zt13CReferManager1Z11CIdxReadObj	CSingleton<CReferManager<CIdxReadObj>>			4e6580	-	504108	-	4e8200	-	512988	-	505588	-	28b208	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+t10CSingleton1Zt13CReferManager1Z4CAmt	CSingleton<CReferManager<CAmt>>			4e64e0	-	504060	-	4e8160	-	5128e0	-	5054e0	-	283958	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+t10CSingleton1Zt13CReferManager1Z4CAxo	CSingleton<CReferManager<CAxo>>			4e64d8	-	504058	-	4e8158	-	5128d8	-	5054d8	-	283918	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+t10CSingleton1Zt13CReferManager1ZQ218CSLGModelCollision16CSLGModelColData	CSingleton<CReferManager<CSLGModelCollision::CSLGModelColData>>			4e6588	-	504110	-	4e8208	-	512990	-	505590	-	28b248	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+t13CDelegateTask1Z10CScene_Adv	CDelegateTask<CScene_Adv>	9CTaskBase		838bd8	2d4828;2d4850;2d4868	556728	2f0e78;2f0ea0;2f0eb8	83a858	2d6328;2d6350;2d6368	564fc8	2ff008;2ff030;2ff048	557ba8	2f1f38;2f1f60;2f1f78	286500	5	15	vtable
+t13CDelegateTask1Z12CScene_Omake	CDelegateTask<CScene_Omake>	9CTaskBase		838b98	2d45c0;2d45e8;2d4600	5566e8	2f0c10;2f0c38;2f0c50	83a818	2d60c0;2d60e8;2d6100	564f88	2fed10;2fed38;2fed50	557b68	2f1cd0;2f1cf8;2f1d10	285ff0	5	15	vtable
+t13CDelegateTask1Z13CScene_Config	CDelegateTask<CScene_Config>	9CTaskBase		838b38	2d43e0;2d4408;2d4420	556688	2f09e0;2f0a08;2f0a20	83a7b8	2d5ee0;2d5f08;2d5f20	564f08	2feae0;2feb08;2feb20	557b08	2f1aa0;2f1ac8;2f1ae0	285ca8	5	15	vtable
+t13CDelegateTask1Z18CScene_AngelSelect	CDelegateTask<CScene_AngelSelect>	9CTaskBase		838c18	2d48c8;2d48f0;2d4908	556768	2f0f18;2f0f40;2f0f58	83a898	2d63c8;2d63f0;2d6408	565008	2ff0a8;2ff0d0;2ff0e8	557be8	2f1fd8;2f2000;2f2018	286700	5	15	vtable
+t13CDelegateTask1ZQ27AdvMode10CEventMode	CDelegateTask<AdvMode::CEventMode>	9CTaskBase		839098	2d6168;2d6190;2d61a8	556bf8	2f2980;2f29a8;2f29c0	83ad28	2d7cb0;2d7cd8;2d7cf0	565498	300bc0;300be8;300c00	558078	2f3a40;2f3a68;2f3a80	2947a8	5	15	vtable
+t13CDelegateTask1ZQ27AdvMode13CRamblingMode	CDelegateTask<AdvMode::CRamblingMode>	9CTaskBase		839390	2d62b0;2d62d8;2d62f0	556f50	2f2ac8;2f2af0;2f2b08	83b020	2d7df8;2d7e20;2d7e38	5657f0	300d08;300d30;300d48	5583d0	2f3b88;2f3bb0;2f3bc8	2957a8	5	15	vtable
+t13CListItemBase1Z11tagPRI_EXEC	CListItemBase<tagPRI_EXEC>			4e6498	2d3d20	504018	2f0320	4e8118	2d5820	512898	2fe420	505498	2f13e0	27e290	5	5	vtable
+t13CListItemBase1Z12tagHIERARCHY	CListItemBase<tagHIERARCHY>			4e6490	-	504010	-	4e8110	-	512890	-	505490	-	27e828	5	0	no-vtable: base of 1 classes; type_info built in code, no vtable emitted (non-polymorphic or abstract with no instantiation)
+t13CReferManager1Z11CIdxReadObj	CReferManager<CIdxReadObj>	t10CSingleton1Zt13CReferManager1Z11CIdxReadObj		838d08	2d4e60	556878	2f1558	83a998	2d69a8	565118	2ff6e8	557cf8	2f2618	289b78	5	5	vtable
+t13CReferManager1Z4CAmt	CReferManager<CAmt>	t10CSingleton1Zt13CReferManager1Z4CAmt		8379d0	2d3ef8	555510	2f04f8	839650	2d59f8	563d90	2fe5f8	556990	2f15b8	281920	5	5	vtable
+t13CReferManager1Z4CAxo	CReferManager<CAxo>	t10CSingleton1Zt13CReferManager1Z4CAxo		8379e0	2d3f10	555520	2f0510	839660	2d5a10	563da0	2fe610	5569a0	2f15d0	2818d0	5	5	vtable
+t13CReferManager1ZQ218CSLGModelCollision16CSLGModelColData	CReferManager<CSLGModelCollision::CSLGModelColData>	t10CSingleton1Zt13CReferManager1ZQ218CSLGModelCollision16CSLGModelColData		838d28	2d4e48	556898	2f1540	83a9b8	2d6990	565138	2ff6d0	557d18	2f2600	289bc8	5	5	vtable
+t14CSListItemBase1Z12tagDELAYTASK	CSListItemBase<tagDELAYTASK>			4e64a0	2d3d08	504020	2f0308	4e8120	2d5808	5128a0	2fe408	5054a0	2f13c8	27e2d0	5	5	vtable

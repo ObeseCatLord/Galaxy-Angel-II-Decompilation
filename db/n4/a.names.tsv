@@ -1,0 +1,36 @@
+name	cluster	signature	src	notes	flags
+Axl_GetGlobalWord_2cdc5c	C04385	u32()	axl/n4a_state.cpp	descriptive: the word at zettai 0x2cdc5c (kData_Word_2cdc5c)	
+Axl_GetGlobalWord_2cdc18	C04394	u32()	axl/n4a_state.cpp	descriptive: the word at zettai 0x2cdc18 (kData_Word_2cdc18)	
+Axl_GetWord_38	C04535	u32(gptr<void> self)	axl/n4a_state.cpp	descriptive: the word at +0x38	
+Axl_GetWord_2C	C04536	u32(gptr<void> self)	axl/n4a_state.cpp	descriptive: the word at +0x2c	
+Axl_GetLow2BitsOfIndirectWord	C04570	u32(gptr<void> self)	axl/n4a_state.cpp	descriptive: low two bits of the word that the pointer stored at +0 points to	
+Axl_GetStateMember98OrNull	C04582	gptr<void>()	axl/n4a_state.cpp	descriptive: address of the member at +0x98 of the state block (zettai 0x7f8d20), 0 when the signed word at +0x94 is negative	
+Axl_GetSelectedEntryWord18	C04593	u32()	axl/n4a_state.cpp	descriptive: word +0x18 of the 16-byte entry that the signed index at +0x34 of the state block selects, 0 when the index is negative	
+Axl_GetSelectedSpanAndWord	C04598	i32(gptr<i32> outSpan, gptr<i32> outWord)	axl/n4a_state.cpp	descriptive: two values read from the state block (zettai 0x7f8d20) through the selected entry; returns the span (the value stored through outSpan); calls Axl_TestStateBit0 (C04601)	
+Axl_SetLow9BitsOfSlotWords	C04641	void(u32 value)	axl/n4a_state.cpp	descriptive: replaces bits 0-8 of the two 64-bit words at +0x20 and +0x70 of the block at zettai 0x7f8df0	
+Axl_ReleaseBlockEntries	C04685	void(i32 bits)	axl/n4a_list.cpp	descriptive: frees the table entries of the block that starts at entry bits/32 (clears them) and lowers the upper bound at +0x2008 of the table at zettai 0x7f96e8	
+Axl_ReleaseBlockRange	C04686	void(i32 start, i32 count)	axl/n4a_list.cpp	descriptive: clears the table entries start..start+count (all entries when count is negative) of the table at zettai 0x7f96e8, clamped to the shorts at +0x2008 and +0x200a	
+Axl_FindNodeByName	C04707	gptr<void>(gptr<const char> name)	axl/n4a_list.cpp	descriptive: walks the circular list at zettai 0x7fb700 (node = link - 0x1c) and returns the first node whose name (Axl_AddrOf_34 of the node) strcmp-equals name, else 0	
+Axl_SetFloatBlock_2cf690	C04787	void(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8)	axl/n4a_state.cpp	descriptive: stores nine floats (the ninth passed on the stack) into the block at zettai 0x2cf690	
+Axl_AddrOf_10	C04869	gptr<void>(gptr<void> self)	axl/n4a_state.cpp	descriptive: the address of the member at +0x10	
+Axl_GetFirstListElementAddr	C04921	u32(gptr<void> self)	axl/n4a_list.cpp	descriptive: the first link of the circular list at +0x24 plus the word at +0x10, 0 when the list is empty	
+Axl_BuildVifBatchPacket	C04923	void(gptr<u32> cursorVar, gptr<void> src, u32 flag)	axl/n4a_gs.cpp	descriptive: appends VIF/DMA packets (STCYCL 0x01000404, UNPACK 0x6c.., MSCAL 0x14000000 / MSCNT 0x17000000 codes) for the vertex records of src in batches of 63 at the cursor stored in *cursorVar	
+Axl_MapInputCodeToIndex	C04927	u32(u32 code)	axl/n4a_input.cpp	descriptive: maps an input code (bit mask / key code) to a small index 0-13, 0 when unknown	
+Axl_SetInputCodeAndIndex	C04944	i32(u32 code)	axl/n4a_input.cpp	descriptive: stores the code and Axl_MapInputCodeToIndex(code) at +4/+8 of the block at zettai 0x2cf7c0; returns 0	
+Axl_AdvanceAccumSlot	C04998	void()	axl/n4a_state.cpp	descriptive: moves the counter at zettai 0x2cf958 to the other of two 12-byte accumulator slots (zettai 0x2cf940) and clears that slot	
+Axl_AddToAccumSlot	C04999	void(i32 a, i32 b)	axl/n4a_state.cpp	descriptive: adds a and b to the words +4 and +8 of the current accumulator slot	
+Axl_TestSlotValuePositive	C05002	u32(u32 a, u32 b)	axl/n4a_state.cpp	descriptive: 1 when a<2, b<4, the word of the flag table (zettai 0x7fea00) at index a*4+b is not 0 and the word of the value table (zettai 0x2cf9d0) is greater than 0 (signed)	
+Gs_EmitImageUploadPackets	C05055	void(u32 dst, u32 dbp, u32 srcAddr, i32 stride, i32 x0, i32 y0, i32 rows16, i32 cols16)	axl/n4a_gs.cpp	descriptive: writes DMA/GIF packets (BITBLTBUF 0x50, TRXPOS 0x51, TRXREG 0x52, TRXDIR 0x53 image uploads of 16x16 tiles) at the uncached address dst; clip state at zettai 0x2cfa28; calls Dma_PackTag, Gif_PackTag, Gif_PackAdQuad	
+Dma_PackTag	C05056	void(gptr<u64> tag, u32 spr, u32 addr, u32 irq, u32 id, u32 pce, u32 qwc)	axl/n4a_gs.cpp	descriptive: packs an EE DMA tag (QWC 0-15, PCE 26, ID 28-30, IRQ 31, ADDR 32-62, SPR 63)	
+Gif_PackTag	C05057	void(gptr<u32> tag, u64 regs, u32 nreg, u32 flg, u32 prim, u32 pre, u32 eop, u32 nloop)	axl/n4a_gs.cpp	descriptive: packs a GS GIF tag (NLOOP, EOP, PRE, PRIM, FLG, NREG, REGS)	
+Gif_PackAdQuad	C05058	void(gptr<u32> quad, u32 reg, u64 data)	axl/n4a_gs.cpp	descriptive: writes a GIF A+D quadword (64-bit data, register address)	
+Dma_PackTagAddrIdQwc	C05079	void(gptr<u64> tag, u32 addr, u32 id, u32 qwc)	axl/n4a_gs.cpp	descriptive: packs a DMA tag from address (high word), id (bits 28-30) and quadword count (low word)	
+Axl_SetupGsContextRegisters	C04628	void(gptr<void> table, u32 ctx, u32 fbp, u32 width, u32 height, u32 fbPsm, u32 zbp, u32 zPsm, f32 xOffset, f32 yOffset)	axl/n4a_gs.cpp	descriptive: fills the GS register (data, address) entries FRAME_n 0x4c, ZBUF_n 0x4e, XYOFFSET_n 0x18, SCISSOR_n 0x40, TEST_n 0x47, DTHE 0x45, DIMX 0x44 of context ctx (0 or 1) in the table	
+Axl_GetRingBufferSegments	C05066	void(gptr<void> self, gptr<u32> outStart1, gptr<i32> outLen1, gptr<u32> outStart2, gptr<i32> outLen2)	axl/n4a_list.cpp	descriptive: splits the used part of a ring buffer (members +0, +0x30-+0x40) into two segments (start, length)	
+Axl_GetSpanLengthAndStart	C05093	i32(gptr<void> self, gptr<u32> outStart)	axl/n4a_list.cpp	descriptive: returns word +0xc minus word +8; when not 0 stores word +0 plus word +4 through outStart	
+Axl_ConsumeFromSpan	C05096	i32(gptr<void> self, i32 n)	axl/n4a_list.cpp	descriptive: takes min(n, word +8) from the signed counter at +8 and returns the amount taken	
+Axl_InitFreeListArray	C05380	void(gptr<u32> array, i32 count)	axl/n4a_list.cpp	descriptive: remembers array and count in two globals (kData_FreeListHead_4e6400 / kData_FreeListCount_4e6404) and clears array[0] and array[count+1]	
+Libc_sqrtf	C05493	f32(f32 x)	axl/n4a_math.cpp	descriptive: float square root (integer digit-by-digit algorithm); neighbours in the program are the libm functions Libc_fabsf (C05479) / Libc_modff (C05480); returns x for zero/denormal, 0/0 of the FPU for negative	
+Libc_ascii_mbtowc	C05705	i32(u32 unk_a0, gptr<u32> out, gptr<u8> src, u32 enable)	axl/n4a_list.cpp	behaves as newlib __ascii_mbtowc(reent, pwc, s, n): 0 when s is 0, -1 when n is 0, else stores the byte as a word through pwc (if not 0) and returns whether it is not 0; first argument unused	
+Libc_Bfree	C05708	void(gptr<void> self, gptr<u32> node)	axl/n4a_list.cpp	behaves as newlib dtoa _Bfree(reent, bigint): pushes the bigint on the free list heads[k] (heads = word +0x4c of the reent, k = word +4 of the bigint)	
+Libc_mcmp	C05718	i32(gptr<void> a, gptr<void> b)	axl/n4a_list.cpp	behaves as newlib dtoa __mcmp(a, b): compares bigints (_wds at +0x10, words from +0x14): length difference, then the words from the top; -1/0/1	

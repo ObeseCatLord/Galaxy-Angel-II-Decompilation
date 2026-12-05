@@ -1,0 +1,16 @@
+name	zettai_addr	note
+Word_2cdc5c	2cdc5c	word read by C04385 (lui 0x2d / lw -0x23a4)
+Word_2cdc18	2cdc18	word read by C04394 (lui 0x2d / addiu -0x23e8)
+StateBlock_7f8d20	7f8d20	Axl state block (kData_AxlBss - 0x2dd0): C04582 C04593 C04598 (lui 0x80 / addiu -0x72e0)
+SlotWords_7f8df0	7f8df0	two 64-bit words at +0x20 and +0x70 written by C04641 (lui 0x80 / addiu -0x7210)
+BlockTable_7f96e8	7f96e8	16-byte entry table with the shorts at +0x2004 +0x2008 +0x200a read by C04685 C04686 (lui 0x80 / addiu -0x6918)
+NodeList_7fb700	7fb700	list head (circular, first link at +0) searched by C04707 (lui 0x80 / addiu -0x4900)
+FloatBlock_2cf690	2cf690	float block written by C04787 (lui 0x2d / addiu -0x970)
+InputCode_2cf7c0	2cf7c0	pair of words (code, mapped index) written by C04944 (lui 0x2d / addiu -0x840)
+AccumCounter_2cf958	2cf958	current slot number of the two-slot accumulator C04998 C04999 (lui 0x2d / addiu -0x6a8)
+AccumTable_2cf940	2cf940	two 12-byte accumulator slots C04998 C04999 (lui 0x2d / addiu -0x6c0)
+SlotFlags_7fea00	7fea00	table of 8 words tested by C05002 (lui 0x80 / lw -0x1600)
+SlotValues_2cf9d0	2cf9d0	table of 8 words tested by C05002 (lui 0x2d / lw -0x630)
+BlitState_2cfa28	2cfa28	blit clip rectangle state read by C05055 at +0x1cc +0x1d0 +0x1d4 +0x1d8 (lui 0x2d / addiu -0x5d8)
+FreeListHead_4e6400	4e6400	gp-relative word (gp - 0x7ff0) written by C05380
+FreeListCount_4e6404	4e6404	gp-relative word (gp - 0x7fec) written by C05380

@@ -1,0 +1,45 @@
+name	cluster	signature	src	notes	flags
+CLODModel::GetAddrD4	C06395	gptr<void>(gptr<void> self)	game/n5c_small.cpp	class from RTTI (db/classes.tsv, db/vtables.tsv key 9CLODModel@0:13), vtable slot 13; descriptive: word at +4 plus 0xd4	
+CEnemyUnitModel::GetAddrD4	C06475	gptr<void>(gptr<void> self)	game/n5c_small.cpp	class from RTTI (db/vtables.tsv key 15CEnemyUnitModel@0:13), vtable slot 13; descriptive: word at +8 of the object at +0x14 plus 0xd4	
+Game_IsBit4ClearOrWord4CZero	C03632	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: 0 when bit 4 of word +0x48 is set and word +0x4c is not 0, else 1	
+Game_GetBit8OfWord48	C03629	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: bit 8 of the word at +0x48	
+Game_LastEntryHighByteIs80	C03277	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: count at +0x1c08 of 8 byte entries; 1 when count <= 0 else top byte of the word at +count*8-4 == 0x80	
+Game_GetWord8C	C02323	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: word at +0x8c	
+Game_GetWord164	C02174	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: word at +0x164	
+Game_GetWord170	C02534	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: word at +0x170	
+Game_GetWord90	C02551	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: word at +0x90	
+Game_SetFloat6CToOne	C02288	void(gptr<void> self)	game/n5c_small.cpp	descriptive: stores 1.0f at +0x6c	
+Game_SetFloat70FromInt	C02291	void(gptr<void> self, i32 value)	game/n5c_small.cpp	descriptive: stores (float)value at +0x70	
+Game_SetFloat68	C02293	void(gptr<void> self, f32 value)	game/n5c_small.cpp	descriptive: stores the float at +0x68	
+Game_GetFloat68	C02294	f32(gptr<void> self)	game/n5c_small.cpp	descriptive: the float at +0x68	
+Game_SetWord84	C02600	void(gptr<void> self, u32 value)	game/n5c_small.cpp	descriptive: stores the word at +0x84	
+Game_SetFloats88And8C	C02601	void(gptr<void> self, f32 x, f32 y)	game/n5c_small.cpp	descriptive: stores two floats at +0x88 and +0x8c	
+Game_SetWord94	C02602	void(gptr<void> self, u32 value)	game/n5c_small.cpp	descriptive: stores the word at +0x94	
+Game_FindEntryWord4ByKey	C01822	u32(gptr<void> self, u32 key)	game/n5c_small.cpp	descriptive: three 56 byte entries from +0x10 indexed by key & 0xff; word +4 when entry word +0xc == key, else 0	
+Game_AnyListNodeKeyInTable	C02539	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: list at +0x10; 1 when Game_FindEntryWord4ByKey(global table, node word +0x90) is non-zero for some node	
+Game_Copy6WordsViaLink0	C01797	void(gptr<void> self, gptr<void> dst)	game/n5c_small.cpp	descriptive: copies 6 words from the block at word +4 of the object at word +0	
+Game_SeekStreamToTableWord0	C02838	u32(gptr<u32> self)	game/n5c_small.cpp	descriptive: Common_SeekStream(self, Common_GetTableWord(self, 0)); returns 0	
+Game_SetFloat1C18IfNotNegative	C03272	void(gptr<void> self, f32 value)	game/n5c_small.cpp	descriptive: stores the float at +0x1c18 unless it is < 0	
+Game_Word0CSetAndFloat18Below14	C03744	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: word +0xc != 0 and float +0x18 < float +0x14	
+CLODModel::CLODModel	C01776	void(gptr<void> self)	game/n5c_small.cpp	class from RTTI: stores the 9CLODModel vtable (db/classes.tsv) at +0; the vtable slot 1 is the next cluster (C01777); constructor by that evidence	
+Game_ClearWords0And4	C01794	void(gptr<void> self)	game/n5c_small.cpp	descriptive: clears the words at +0 and +4	
+Game_IsWord1C08Zero	C03278	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: word +0x1c08 == 0	
+CHGObjAnime::CHGObjAnime	C01630	void(gptr<void> self)	game/n5c_small.cpp	class from RTTI: stores the 11CHGObjAnime vtable (db/classes.tsv) at +0x20 (cf. CAxo::CAxo of group B, vtable at +8); vtable slot 1 is the next cluster (C01626); constructor by that evidence	
+Game_InitRecordWithDataPointers	C01621	void(gptr<void> self)	game/n5c_small.cpp	descriptive: fills a record with constants and three data object addresses	
+Game_TestVisibleOfSlot	C04145	u32(gptr<void> self, u32 idx)	game/n5c_small.cpp	descriptive: slot idx < 8 of the 16 byte records at +0x40; Cg_TestVisible(word +0x48, record word +0x18) when record word +0x10 >= 0	
+Game_StartCgAndHideParts	C03333	u32(gptr<void> self)	game/n5c_small.cpp	descriptive: once (word +0x58): Cg_Start on obj +0x4c, Cg_SetVisible(off) on objs +0x50 and +0x54	
+Game_ParseTextToGlyphEntries	C03264	i32(gptr<void> dst, gptr<const u8> src, i32 maxCount, u32 attr, u32 color, gptr<u16> speeds)	game/n5c_text.cpp	descriptive: backslash command text parser (\s \c \v) producing 8 byte glyph entries; uses Sjis_IsLeadByte	
+Game_IsSlotNotKind4WithBit8	C04144	u32(gptr<void> self, u32 idx)	game/n5c_slotvis.cpp	descriptive: as Game_TestVisibleOfSlot with Cg_TestKind4Bit8 (group B, C00596), result inverted	
+Axl_InitGlobalBlock_2cf7c0	C04934	u32()	axl/n5c_small.cpp	descriptive: initialises the global block at zettai 0x2cf7c0 (+0x10 = 1, +4 = 0, +0xc = 0), returns 1	
+Axl_FindEntryByFirstWord	C04729	gptr<void>(i32 key)	axl/n5c_small.cpp	descriptive: searches the pointer table at zettai 0x7fb780 (count +4, entries from +8) for an entry whose first word is key	
+Axl_NextRandomFromGlobalState	C04817	u32()	axl/n5c_small.cpp	descriptive: Rng_Next on the generator state at zettai 0x7fd890 (= AxlBss + 0x1da0 on all five discs, the state Rng_NextGlobal uses)	
+Axl_SetOrClearBit34	C04719	void(gptr<void> p, i32 set)	axl/n5c_small.cpp	descriptive: sets or clears bit 34 of the 64 bit word at p	
+Axl_ClearRecordFields	C04905	void(gptr<void> self)	axl/n5c_small.cpp	descriptive: clears a 0x20 byte record	
+Axl_SetRecordHalf8	C04906	void(gptr<void> self, u32 value)	axl/n5c_small.cpp	descriptive: halfword at +8	
+Axl_SetRecordWord14	C04907	void(gptr<void> self, u32 value)	axl/n5c_small.cpp	descriptive: word at +0x14	
+Axl_SetRecordHalfA	C04908	void(gptr<void> self, u32 value)	axl/n5c_small.cpp	descriptive: halfword at +0xa	
+Axl_SetRecordWord18	C04909	void(gptr<void> self, u32 value)	axl/n5c_small.cpp	descriptive: word at +0x18	
+Axl_AllocTextureEntry	C04691	gptr<void>(gptr<const char> name, i32 kind)	axl/n5c_tex.cpp	file hint axl_tex.c (Ghidra export, anchored); descriptive: allocates a texture entry from a fixed pool and links it into a list	
+Axl_BuildDiscPath	C04819	u32(gptr<char> dst, gptr<const char> src, i32 size)	axl/n5c_path.cpp	file hint axl_pathutil.c (Ghidra export, anchored); string "cdrom0:" in rodata; builds an upper case backslash path with ;1	
+Axl_EmitVifVertexBatches	C04925	void(gptr<u32> cursorPtr, gptr<void> mesh, i32 flag)	axl/n5c_vif.cpp	descriptive (gap file axl_axo_to_plg_default_01 in the export is only a guess): VIF UNPACK batches of a vertex array	
+Axl_EmitVifVertexFanBatches	C04926	void(gptr<u32> cursorPtr, gptr<void> mesh, i32 flag)	axl/n5c_vif.cpp	descriptive: as Axl_EmitVifVertexBatches with the two leading vertices of a fan	

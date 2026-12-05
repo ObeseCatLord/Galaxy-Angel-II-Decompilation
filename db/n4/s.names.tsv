@@ -1,0 +1,24 @@
+name	cluster	signature	src	notes	flags
+Libgcc_pack_d	C05604	u64(gptr<void> p)	lib/softfloat.cpp	libgcc fp-bit.c pack_d (class/sign/exp/fraction structure, fraction cut without rounding); name by structure and behaviour, the program has no symbols	
+Libgcc_unpack_d	C05605	void(gptr<const u64> src, gptr<void> out)	lib/softfloat.cpp	libgcc fp-bit.c unpack_d	
+Libgcc_unpack_f	C05602	void(gptr<const u32> src, gptr<void> out)	lib/softfloat.cpp	libgcc fp-bit.c unpack_f	
+Libgcc_pack_f	C05614	f32(gptr<void> p)	lib/softfloat.cpp	libgcc fp-bit.c pack_f; result in f0	
+Libgcc_pack_f_parts	C05603	f32(u32 cls, u32 sign, i32 exp, u32 frac)	lib/softfloat.cpp	pack_f of the four fields as arguments (the structure built on the stack)	
+Libgcc_pack_d_parts	C05550	u64(u32 cls, u32 sign, i32 exp, u64 frac)	lib/softfloat.cpp	pack_d of the four fields as arguments	
+Libgcc_extendsfdf2	C05541	u64(f32 a)	lib/softfloat.cpp	libgcc __extendsfdf2	
+Libgcc_truncdfsf2	C05551	f32(u64 a)	lib/softfloat.cpp	libgcc __truncdfsf2; result in f0	
+Libgcc_floatsidf	C05548	u64(u64 a0)	lib/softfloat.cpp	libgcc __floatsidf; reads the whole register (zero test)	
+Libgcc_floatdisf	C05509	f32(u64 x)	lib/softfloat.cpp	libgcc __floatdisf computed through the double routines; result in f0	
+Libgcc_adddf3	C05543	u64(u64 a, u64 b)	lib/softfloat.cpp	libgcc __adddf3	
+Libgcc_subdf3	C05544	u64(u64 a, u64 b)	lib/softfloat.cpp	libgcc __subdf3	
+Libgcc_muldf3	C05545	u64(u64 a, u64 b)	lib/softfloat.cpp	libgcc __muldf3	
+Libgcc_divdf3	C05546	u64(u64 a, u64 b)	lib/softfloat.cpp	libgcc __divdf3	
+Libgcc_cmpdf2	C05547	i32(u64 a, u64 b)	lib/softfloat.cpp	libgcc __cmpdf2 family (one compare routine)	
+Libgcc_fpcmp_parts	C05606	i32(gptr<void> a, gptr<void> b)	lib/softfloat.cpp	libgcc fp-bit.c fpcmp_parts	
+Libgcc_fpadd_parts	C05542	gptr<void>(gptr<void> a, gptr<void> b, gptr<void> tmp)	lib/softfloat.cpp	libgcc fp-bit.c _fpadd_parts; returns one of a, b, tmp or the constant NaN part	
+Libc_atanf	C05477	f32(f32 x)	lib/atanf.cpp	newlib s_atanf.c (atanhi/atanlo/aT tables, same structure)	
+Timer_ConvertTicks	C04562	f32(u64 ticks, u64 mode)	common/n4s_time.cpp	descriptive: tick count to float units; mode names are an inference from the constants 16, 256, 147456000 (EE timer prescalers and bus clock)	
+Timer_ConvertTicksScaled	C04561	f32(u64 ticks, u64 mode)	common/n4s_time.cpp	descriptive: the same, times 100 and a float scale word	
+Game_StepFadeAlphas	C03280	void(f32 dt, gptr<void> self)	game/n4s_fade.cpp	descriptive: staged fade, per-layer alpha step	
+Game_StepFadeOut	C03281	void(f32 dt, gptr<void> self)	game/n4s_fade.cpp	descriptive: staged fade, fade-out	
+Game_StepStagedFade	C03265	void(f32 dt, gptr<void> self)	game/n4s_fade.cpp	descriptive: staged fade per-frame update (uses the soft double library)	

@@ -1,0 +1,13 @@
+name	zettai_addr	note
+FindTablePtr	2cca70	word holding the pointer to the entry table object read by C02539 (lui 0x2d / lw -0x3590)
+CLODModelVtable	2d4ee8	vtable of 9CLODModel (db/classes.tsv), stored by C01776
+CHGObjAnimeVtable	2d5bb0	vtable of 11CHGObjAnime (db/classes.tsv), stored at +0x20 by C01630
+InitRecordSrcA	2bcfc8	data object whose address C01621 stores at +0xc
+InitRecordSrcB	2bcff8	data object whose address C01621 stores at +0x14
+InitRecordSrcC	2bd008	data object whose address C01621 stores at +0x18
+GlobalBlock_2cf7c0	2cf7c0	block initialised by C04934 (+4, +0xc, +0x10)
+TexPool	7fb730	fixed memory pool of texture entries (C04691 passes it to AxlFixedMemPool_Alloc)
+TexList	7fb700	list head of texture entries (next at +0, prev at +4), C04691
+EntryTable_7fb780	7fb780	pointer table searched by C04729 (count at +4, pointers from +8)
+RngState_7fd890	7fd890	generator state passed to Rng_Next by C04817 (= kData_AxlBss + 0x1da0 on every disc)
+CdromPrefix	2eb5b0	rodata string "cdrom0:" (8 bytes with the zero), copied by C04819

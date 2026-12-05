@@ -1,0 +1,7 @@
+name	zettai_addr	note
+ElemVecPtr_2b694c	2b694c	pointer word read by C00833 and C00823 (lui 0x2b / lw 0x694c): the vector of 0x11c byte elements C00800 indexes
+ObjPtr_2b6640	2b6640	pointer word read by C02569 (lui 0x2b / lw 0x6640): its word +0xc points to the object passed to C02584
+FixedPool_2b6690	2b6690	fixed-size memory pool (280 bytes) passed to AxlFixedMemPool_Alloc by C00551 (lui 0x2b / addiu 0x6690)
+Vtbl_CAmt	2d4020	virtual table of CAmt (db/classes.tsv zettai.vtable); stored by C00516
+DefaultEntry_2e43e8	2e43e8	data object whose address C03231 returns for an index of 8 or more (lui 0x2e / addiu 0x43e8)
+ByteTable_2cf630	2cf630	table of bytes written by C04784 at +0x18..+0x1b, +0x28..+0x2b, +0x38..+0x3b, +0x48..+0x4b (lui 0x2d / addiu -0x9d0)

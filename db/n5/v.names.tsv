@@ -1,0 +1,22 @@
+name	cluster	signature	src	notes	flags
+sceVu0ApplyMatrix	C05144	void(gptr<f32> out, gptr<f32> m, gptr<f32> v)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0MulMatrix	C05145	void(gptr<f32> out, gptr<f32> a, gptr<f32> b)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+Vu0_OuterProduct	C05146	void(gptr<f32> out, gptr<f32> a, gptr<f32> b)	sdk/n5v_vu0.cpp	descriptive (libvu0 sceVu0OuterProduct by its body; not matched by the symbol database)	
+sceVu0InnerProduct	C05147	f32(gptr<f32> a, gptr<f32> b)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0Normalize	C05148	void(gptr<f32> out, gptr<f32> v)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0TransposeMatrix	C05149	void(gptr<f32> out, gptr<f32> m)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0InversMatrix	C05150	void(gptr<f32> out, gptr<f32> m)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+Vu0_AddVector	C05151	void(gptr<f32> out, gptr<f32> a, gptr<f32> b)	sdk/n5v_vu0.cpp	descriptive (sceVu0AddVector by its body; not matched)	
+Vu0_MulVector	C05152	void(gptr<f32> out, gptr<f32> a, gptr<f32> b)	sdk/n5v_vu0.cpp	descriptive (sceVu0MulVector by its body; not matched)	
+Vu0_ScaleVector	C05153	void(gptr<f32> out, gptr<f32> v, f32 s)	sdk/n5v_vu0.cpp	descriptive (sceVu0ScaleVector by its body; not matched)	
+sceVu0TransMatrix	C05154	void(gptr<f32> out, gptr<f32> m, gptr<f32> v)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+Vu0_CopyVector	C05155	void(gptr<f32> out, gptr<f32> v)	sdk/n5v_vu0.cpp	descriptive (sceVu0CopyVector by its body; not matched)	
+sceVu0UnitMatrix	C05157	void(gptr<f32> out)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0RotMatrixZ	C05159	void(gptr<f32> out, gptr<f32> m, f32 angle)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0RotMatrixX	C05160	void(gptr<f32> out, gptr<f32> m, f32 angle)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0RotMatrixY	C05161	void(gptr<f32> out, gptr<f32> m, f32 angle)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0RotMatrix	C05162	void(gptr<f32> out, gptr<f32> m, gptr<f32> rot)	sdk/n5v_vu0.cpp	libvu0: SDK symbol database match	
+sceVu0CameraMatrix	C05163	void(gptr<f32> out, gptr<f32> p, gptr<f32> zd, gptr<f32> yd)	sdk/n5v_vu0mat.cpp	libvu0: SDK symbol database match	
+sceVu0NormalLightMatrix	C05164	void(gptr<f32> out, gptr<f32> l0, gptr<f32> l1, gptr<f32> l2)	sdk/n5v_vu0mat.cpp	libvu0: SDK symbol database match	
+sceVu0LightColorMatrix	C05165	void(gptr<f32> out, gptr<f32> c0, gptr<f32> c1, gptr<f32> c2, gptr<f32> a)	sdk/n5v_vu0mat.cpp	libvu0: SDK symbol database match	
+sceVu0ViewScreenMatrix	C05166	void(gptr<f32> out, f32 scrz, f32 ax, f32 ay, f32 cx, f32 cy, f32 zmin, f32 zmax, f32 nearz, f32 farz)	sdk/n5v_vu0mat.cpp	libvu0: SDK symbol database match	

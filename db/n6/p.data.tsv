@@ -1,0 +1,17 @@
+name	zettai_addr	note
+SubmitBlock_7f8c20	7f8c20	packet block of C04547 (lui 0x80 / addiu -0x73d0 = +0x10): the header quadword (halfword count) submitted by C04609; the 64 bytes at +0x10 are copied in by C04547
+QueueHeader_7fbac0	7fbac0	packet header (halfword count) submitted by C04732 through C04609 (lui 0x80 / addiu -0x4530 = the payload at +0x10, which is the word pair of Axl_GetPair)
+QueueFlag_7fb7c8	7fb7c8	word cleared by C04732 after the submit (lui 0x80 / sw -0x4838)
+InputWord_2cf7c8	2cf7c8	row selector of the table in C04930 (lui 0x2d / addiu -0x840 +8)
+InputWord_2cf7d0	2cf7d0	column selector (0..3) of the table in C04930 (+0x10)
+FloatBlock_2cf4e0	2cf4e0	float block copied into the packet by C04803 (lui 0x2d / addiu -0xb20), 3 quadwords
+BeamStart_2cedb8	2cedb8	float (the integer part of the beam's start time, cvt.w.s / cvt.s.w) of C04544 (lui 0x2d / swc1 -0x1248)
+BeamPacket_2cedbc	2cedbc	pointer to the Sce packet structure (+0 write pointer, +4 base, +8 open tag) the beam functions C04542 C04543 C04544 build into (lui 0x2d / lw -0x1244)
+BeamTagStart_2cedc0	2cedc0	word: the write pointer at the start of the beam header (C04542 writes it, C04543 reads it) (lui 0x2d / sw -0x1240)
+BeamPointCount_2cedc4	2cedc4	word: the number of points of the open beam (C04542 clears it) (lui 0x2d / lw -0x123c)
+BeamSegmentCount_2cedc8	2cedc8	word: the number of beams written (C04543 counts it; C04545 clears it) (lui 0x2d / lw -0x1238)
+BeamParamA_2cedcc	2cedcc	word set by C04545 (its first argument): the mode value the last point is compared with (lui 0x2d / lw -0x1234)
+BeamActive_2cedd0	2cedd0	word: 1 while a beam is open (C04542 sets it, C04543 clears it) (lui 0x2d / lw -0x1230)
+BeamFlagD4_2cedd4	2cedd4	word set by C04545 (its second argument) (lui 0x2d / lw -0x122c)
+BeamFlagD8_2cedd8	2cedd8	word set by C04545 (its third argument) (lui 0x2d / lw -0x1228)
+BeamObject_2cede0	2cede0	the object address the plug-in check of C04542 C04543 C04544 compares Axl_GetObjectPtr with (lui 0x2d / addiu -0x1220)

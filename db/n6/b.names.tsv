@@ -1,0 +1,44 @@
+name	cluster	signature	src	notes	flags
+Common_SetViewScreenFromObject	C00450	void(gptr<void> self)	common/n6b_small.cpp	descriptive name: Axl_SetTablePair(1856.0, 1856.0), then Axl_SetupViewScreenMatrices on a stack block from nine floats of the object and Axl_SetTableBlock of that block	
+Common_SetAngleA0AndScaleBC	C00453	void(gptr<void> self, f32 angle)	common/n6b_small.cpp	descriptive name: stores the angle at +0xa0, +0xbc = (unsigned word +0x1c of the Axl state member * 0.5) / tanf(angle * 0.5)	
+Common_GetNodeState90	C00746	u32(gptr<void> node)	common/n6b_small.cpp	descriptive name: 2 when bit 0 of word +0x90 is set, else 3 when bit 2 is set, else 1	
+Common_AllListedNodesStateOne	C00739	u32(gptr<void> self, i32 key)	common/n6b_small.cpp	descriptive name: walks the link list at +0x78 (the list of Common_SetListedMask2ByKey) and requires Common_GetNodeState90 == 1 for the nodes with the key	
+Common_GetElem284	C00800	gptr<void>(gptr<void> vec, i32 idx)	common/n6b_small.cpp	descriptive name: element idx (0x11c bytes) of a vector with begin at +4 and end at +8, 0 when out of range	
+Common_TestBitSet	C00796	u32(gptr<void> obj, i32 bit)	common/n6b_small.cpp	descriptive name: bit test in the bit array at +0x14, bounded by the count at +0xc	
+Common_TestFlagByPackedIndex	C00833	u32(i32 packed)	common/n6b_small.cpp	descriptive name: element index packed value >> 16 of the vector at kData_ElemVecPtr_2b694c, bit packed & 0xffff (-1: none); tail call of Common_TestBitSet	
+CScreamSoundServiceMngImp::GetEntryWord4	C00823	u32(gptr<void> self, i32 idx)	common/n6b_small.cpp	class from RTTI (db/vtables.tsv key 25CScreamSoundServiceMngImp@0:4), vtable slot 4; descriptive: word +4 of Common_GetElem284 of the vector at kData_ElemVecPtr_2b694c	
+Common_SetVtblCAmtAt4	C00516	void(gptr<void> self)	common/n6b_small.cpp	descriptive name: word +0 = 0, word +4 = the virtual table of CAmt (db/classes.tsv)	
+Common_TestFlagBits3C	C00125	u32(gptr<void> self)	common/n6b_small.cpp	descriptive name: 1 when bit 1 or bit 2 of word +0x3c is set	
+Common_SetWordInArray48	C00359	void(gptr<void> self, i32 idx, u32 value)	common/n6b_small.cpp	descriptive name: stores a word in the array the pointer at +0x48 holds	
+Common_GetWord18OfWord0	C00835	u32(gptr<void> self)	common/n6b_small.cpp	descriptive name: word +0x18 of the object at +0, 0 when that is null	
+Common_ReinsertSortedNode	C00537	void(gptr<void> head, gptr<void> node, u32 key, u32 unk_a3)	common/n6b_small.cpp	descriptive name: moves a node of a sorted circular doubly linked list (next +0, prev +4, key +0xc) to the place of its new key; the fourth argument is whatever a3 holds (read only for an equal key)	
+Common_ReinsertSortedNodeIfAny	C00615	u32(gptr<void> head, gptr<void> node, u32 key, u32 unk_a3)	common/n6b_small.cpp	descriptive name: Common_ReinsertSortedNode when the node is not null (result 1), else 0	
+Common_AllocSortedNode	C00551	gptr<void>(gptr<void> head, u32 p1, u32 p2, u32 flag, u32 key)	common/n6b_small.cpp	descriptive name: allocates a node from the fixed pool at kData_FixedPool_2b6690 (AxlFixedMemPool_Alloc), initialises it and links it into the sorted circular list	
+Common_NamedTableHasWord24	C00218	u32(u32 idx)	common/n6b_small.cpp	descriptive name: record idx (< 8) of the named table (kData_NamedTables, C00213) has a non-zero first word and a non-zero word +0x24	
+Common_NamedTableHasWord24OfWord0	C00228	u32(gptr<i32> p)	common/n6b_small.cpp	descriptive name: 1 when the word at p is negative, else Common_NamedTableHasWord24 of it (tail call)	
+Common_GetNamedEntryInfo	C00222	u32(gptr<const char> name, gptr<u32> out)	common/n6b_small.cpp	descriptive name: Common_FindNamedEntry, then four output words from the entry	
+Common_FixString30_CopyElems	C06536	gptr<void>(gptr<void> first, gptr<void> last, gptr<void> dst)	common/n6b_small.cpp	RTTI class t10CFixString2ZUsUs_30_ (db/classes.tsv; vtable kData_VtblFixString30): uninitialised copy of the 0x28 byte strings of [first, last) to dst; sibling of Common_FixString30_CopyRange (0x2c byte records)	
+Common_GetIndexedPtrBounded	C04457	u32(gptr<void> self, i32 idx)	common/n6b_small.cpp	descriptive name: word +0x34 plus idx when 0 <= idx < unsigned word +0x38, else 0	
+Common_GetIndexedPtrOfWord1C	C04509	u32(gptr<void> self, i32 idx)	common/n6b_small.cpp	descriptive name: 0 when word +0x1c is null, else Common_GetIndexedPtrBounded of the object at its +0x24 (tail call)	
+Common_BuildSixRowsMulTransposed	C00071	void(gptr<f32> out, gptr<const f32> m, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16)	common/n6b_vu0.cpp	descriptive name: writes six rows (0x60 bytes) from five floats (RSQRT.S of squared sums) and multiplies each by the transposed matrix m on VU0 (vmulax/vmadday/vmaddaz/vmaddw)	
+Game_GetBit9OfWord48	C03631	u32(gptr<void> self)	game/n6b_small.cpp	descriptive name: bit 9 of word +0x48 (sibling of Game_GetBit8OfWord48)	
+Game_GetBit0OfWord48	C03480	u32(gptr<void> self)	game/n6b_small.cpp	descriptive name: bit 0 of word +0x48	
+Game_GetWord228	C03551	u32(gptr<void> self)	game/n6b_small.cpp	descriptive name: word +0x228	
+Game_GetFloats70And74	C03388	void(gptr<void> self, gptr<f32> outA, gptr<f32> outB)	game/n6b_small.cpp	descriptive name: copies the floats at +0x70 and +0x74 to the two outputs	
+Game_GetEntry40OrDefault	C03231	gptr<void>(gptr<void> self, u32 idx)	game/n6b_small.cpp	descriptive name: entry idx (< 8, 0x28 bytes each) of an array, else the address of kData_DefaultEntry_2e43e8	
+Game_StepCountdown	C02842	u32(gptr<u32> self, gptr<void> state, f32 dt)	game/n6b_small.cpp	descriptive name: countdown float at +8 and flag at +0xc of the state; uses Common_GetTableFloat and Common_SetStreamWord10	
+Game_SumStringSlotSizes	C03569	u32(gptr<void> self)	game/n6b_small.cpp	descriptive name: four slots of 0xa0 bytes (object +0x50, string +0x70); total of the padded string lengths of the slots whose object does not have Game_IsWord1C08Zero set	
+Game_CountReadyEntriesSize	C04147	u32(gptr<void> self)	game/n6b_small.cpp	descriptive name: counts ready entries of eight (stride 0x10) and returns the 16 byte rounded size 8 * count + 0x13	
+Game_SetEntryValueByKey	C03902	u32(gptr<void> base, u32 key, u32 value)	game/n6b_small.cpp	descriptive name: four groups of 0x58 byte entries with counts at +0..+0xc; stores value at +0x14 of the first entry whose word +4 is key	
+Game_GetCgWord0COfMembers64And68	C03362	u32(gptr<void> self)	game/n6b_small.cpp	descriptive name: Cg_GetWord0C of the objects at +0x64 and +0x68 (tail call)	
+Game_SetObjState150	C02584	void(gptr<void> obj, u32 p1, u32 p2, u32 p3, f32 f)	game/n6b_small.cpp	descriptive name: sets state 2 (word +0x150) with p1, p2 and the float when the object is not busy; copies the quadword at +0 to +0x180	
+Game_BeginObjState24	C02569	u32(gptr<void> self, u32 p1, u32 p2, u32 p3, f32 f)	game/n6b_small.cpp	descriptive name: Game_SetObjState150 on the object behind kData_ObjPtr_2b6640, then +0x20 = p1, +0x24 = 1	
+CEnemyUnitModel::GetAddrFC	C06480	gptr<void>(gptr<void> self)	game/n6b_small.cpp	class from RTTI (db/vtables.tsv key 15CEnemyUnitModel@0:18), vtable slot 18; descriptive: word at +8 of the object at +0x14 plus 0xfc	
+Libc_memchr	C05706	gptr<void>(gptr<const void> s, i32 c, u32 n)	lib/n6b_mem.cpp	SDK symbol database match: memchr (newlib; quadword MMI steps when 16 byte aligned and n >= 16)	
+Libc_memcmp	C06063	i32(gptr<const void> a, gptr<const void> b, u32 n)	lib/n6b_mem.cpp	SDK symbol database match: memcmp (newlib; quadword MMI steps when both 16 byte aligned and n >= 16)	
+Axl_GetWordOfWord40	C05253	u32(gptr<void> self)	axl/n6b_axl.cpp	descriptive name: the word the pointer at +0x40 points to	
+Axl_GetBlitModeResult	C05037	u32()	axl/n6b_axl.cpp	descriptive name: status from the blit state block kData_BlitState_2cfa28 (mode word at +0: 1 -> word +0x110 == 3, 2 -> Axl_GetWordOfWord40 of the block + 8, else 1)	
+Axl_IsWord58NotBelow4C	C05068	u32(gptr<void> p)	axl/n6b_axl.cpp	descriptive name: 1 unless the signed word +0x58 is below the signed word +0x4c	
+Axl_IsBlitRangeValid	C05047	u32()	axl/n6b_axl.cpp	descriptive name: 1 when the word +0x19c of kData_BlitState_2cfa28 is 0, else Axl_IsWord58NotBelow4C of the sub-block at +0x118	
+Axl_SetByteTable	C04784	void(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2, u32 t3, u32 s0, u32 s1, u32 s2, u32 s3, u32 s4, u32 s5, u32 s6, u32 s7)	axl/n6b_axl.cpp	descriptive name: sixteen word arguments (eight in registers, eight on the stack) stored as bytes into the table kData_ByteTable_2cf630	
+Axl_BuildRectSpritePacket	C04659	i32(u32 pkt, i32 x, i32 y, i32 w, i32 h, u32 r, u32 g, u32 b, u32 a, u32 unk_s8, u32 flagA, u32 flagB)	axl/n6b_axl.cpp	descriptive name: writes a GIF packet that fills a rectangle with a colour as sprites cut at 64 pixel columns; returns the quadword count	
