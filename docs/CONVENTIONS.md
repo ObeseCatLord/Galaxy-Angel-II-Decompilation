@@ -90,6 +90,18 @@ calling rule, and `thunkgen` rejects them. The rule it implements (measured on t
   The message names the function and the call-outs. Leaf functions and functions that only call other natives are fine.
 - A direct native-to-native call charges no cycles; the call-in thunk charges the recorded mean for its own function.
 
+### Fast-path natives (N6)
+
+A native may hand a call back to its recompiled original with `ga2::decline("<reason>")` (flag `fastpath` in
+names.tsv; thunk `abi::callinFast`). Before it declines it must have changed nothing (no guest write, register,
+COP0/VU0 change or charge); device registers it needs for the decision are read with `ga2::peek<T>`, and the original is
+handed those values instead of reading the device again. Every function in a file that calls `ga2::decline` is
+`fastpath`; no other file may name a fast-path native (callers use side-effect-free predicates and non-declining bodies,
+see `include/ga2/axl_packet.h`). Every decline has a reason string: declines are counted per function and reason and
+summarised at exit (`GA2_FALLBACK_LOG=1|<file>` logs each one), the lockstep harness checks sampled declines are clean,
+and `GA2_NATIVE_FORCE_DECLINE=<name>:<n>[:peek]` forces them as a control. Declines are debt: docs/N6.md lists the
+sites, db/declines.tsv the measured counts, STATUS.md the totals.
+
 ## 5. Selecting what runs
 
 `GA2_NATIVE` (read when the program loads):
