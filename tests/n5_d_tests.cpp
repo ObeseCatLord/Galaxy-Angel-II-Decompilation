@@ -152,6 +152,10 @@ namespace tests
             const uint32_t signExt = (fb(t) & 0x80000000u) ? 0xffffffffu : 0u;
             GA2T_CHECK(vecIs(c.vu0_vf[6], fb(m.t2), signExt, t0z, fb(t)));
             GA2T_CHECK(vecIsF(c.vu0_vf[7], m.v7[0], m.v7[1], m.v7[2], m.v7[3]));
+            // t0 = vf4, all 128 bits (`qmfc2 $t0, $vf4`)
+            GA2T_CHECK(vecIs(c.vu0_vf[4], static_cast<uint32_t>(_mm_cvtsi128_si32(c.r[8])),
+                             static_cast<uint32_t>(_mm_extract_epi32(c.r[8], 1)), static_cast<uint32_t>(_mm_extract_epi32(c.r[8], 2)),
+                             static_cast<uint32_t>(_mm_extract_epi32(c.r[8], 3))));
             // untouched
             GA2T_CHECK(vecIs(c.vu0_vf[8], fb(sentinelLane(8, 0)), fb(sentinelLane(8, 1)), fb(sentinelLane(8, 2)), fb(sentinelLane(8, 3))));
             GA2T_CHECK(c.vu0_q == 1.0f);
@@ -175,6 +179,15 @@ namespace tests
                 GA2T_CHECK(fb(co) == fb(modelCos(x)));
                 GA2T_CHECK(std::fabs(co - std::cos(x)) < 2e-3f);
                 checkSinRegs(c2, modelReduce(x + kHalfPi), kT0z, "cos");
+            }
+            // back to back with nothing in between (Game_BuildRingVertices): the sine's vf6.z is the cosine's vf4.z via t0
+            for (const float x : kAngles)
+            {
+                R5900Context &c = begin();
+                (void)Axl_Cos(x);
+                const float s = Axl_Sin(x);
+                GA2T_CHECK(fb(s) == fb(modelSin(x)));
+                checkSinRegs(c, modelReduce(x), fb(sentinelLane(4, 2)), "cos+sin");
             }
             // a negative zero argument: 0 + t makes the first term +0 (vaddx.x of vf0.x = 0)
             begin();

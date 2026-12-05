@@ -1,0 +1,13 @@
+name	zettai_addr	note
+Word_2bca84	2bca84	cleared by C00965 (lui 0x2c / sw -0x357c)
+Word_2bca88	2bca88	cleared by C00965 (lui 0x2c / sw -0x3578)
+NamedTableCount_2bcaa4	2bcaa4	word count of the 0x84-byte entries C00966 searches (lui 0x2c / lw -0x355c)
+NamedTableEntries_7ea410	7ea410	entry array of C00966 (0x40 bytes per entry: word at +0, name at +0x10; lui 0x7f / addiu -0x5be0 addresses the first name)
+CrcTableReady_2bcea4	2bcea4	flag word: the CRC table of C00974 is built (lui 0x2c / lw -0x315c)
+CrcTable_7eaf70	7eaf70	256 words, the reflected CRC-32 table (poly 0xedb88320) C00974 builds (lui 0x7f / addiu -0x5090)
+CtlResetWords_7e9360	7e9360	word table of 4 entries, set to -1 by C00628 (lui 0x7f / sw -0x6ca0)
+CtlResetWords_7e9370	7e9370	word table set to -1 by C00628 (-0x6c90)
+CtlResetWords_7e9380	7e9380	word table set to -1 by C00628 (-0x6c80)
+CtlResetTripleA_7e9388	7e9388	first of three 12-byte-row tables cleared by C00628 (addiu -0x6c78)
+CtlResetTripleB_7e93a0	7e93a0	second table (addiu -0x6c60)
+CtlResetTripleC_7e93b8	7e93b8	third table (addiu -0x6c48)

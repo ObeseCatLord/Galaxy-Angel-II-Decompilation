@@ -75,4 +75,11 @@ namespace ga2
     // The full 128-bit GPR of the call being served (LQ/SQ/QMTC2/QMFC2 move all of it; a 32/64-bit write such as
     // MFC1 or LUI leaves the upper 64 bits as they were).
     inline __m128i gpr128(unsigned reg) { return reg == 0u ? _mm_setzero_si128() : g_env.ctx->r[reg]; }
+    // Leaves a GPR as the original leaves it when a later callee reads it (e.g. t0 after QMFC2 in the Axl VU0 trig bodies,
+    // which the next trig call folds into vf6's upper lanes); never for $zero.
+    inline void setGpr128(unsigned reg, __m128i value)
+    {
+        if (reg != 0u)
+            g_env.ctx->r[reg] = value;
+    }
 } // namespace ga2

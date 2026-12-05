@@ -1,0 +1,2 @@
+name	zettai_addr	note
+AdvTextSlotFlags_2b68e0	2b68e0	word passed as the slot table object to Common_IsSlotFlagSet by C03562 (lui 0x2b / lw 0x68e0 on zettai; 0x2d/0x2de0 on mugen-1, 0x2c/-0x7c20 on mugen-2, 0x2e/0xe60 on eigou-1, 0x2d/0x3e60 on eigou-2)

@@ -61,8 +61,10 @@ def main(argv=None):
     impl = [r for r in rows if r.implemented]
     out.append('- Names in the database: %d (%d implemented in source, %d declared and still recompiled)' %
                (len(rows), len(impl), len(declared)))
-    out.append('- Implemented functions with call-outs (refused while EE threads are not fibers): %d' %
-               sum(1 for r in impl if r.callouts))
+    out.append('- Implemented functions with call-outs or indirect calls (EE fibers start by themselves for them, N7): %d '
+               '(%d with an indirect call, ga2::call)' %
+               (sum(1 for r in impl if r.callouts),
+                sum(1 for r in impl if any(c.startswith('<indirect call') for c in r.callouts))))
     miss = [r for r in impl if not any((r.cluster, d) in cycles for d in discs if on(r, d))]
     out.append('- Implemented functions without a recorded cycle count (charged a default): %d' % len(miss))
     # Decline debt (N6): fast-path natives can hand a call back to their original; db/declines.tsv has the declined calls

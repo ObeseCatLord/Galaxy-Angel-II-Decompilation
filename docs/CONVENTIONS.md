@@ -84,10 +84,20 @@ calling rule, and `thunkgen` rejects them. The rule it implements (measured on t
   until the return address is reached, and it catches `EeDispatcherTransfer` as a boundary (the handler only records).
   A due scheduler checkpoint (another thread or an event must run) is served through `ga2::abi::g_checkpointService`,
   which the EE fibers provide; without it the stub stops with a fatal message.
-- Natives that reach recompiled code (a call-out, an indirect call, or a native that does) are therefore **still refused
-  at start-up** while EE threads do not run on fibers: the re-entry loop alone is not safe, because a blocking kernel
-  call or a thread switch inside the callee needs the dispatcher to run other threads, and a native frame cannot let it.
-  The message names the function and the call-outs. Leaf functions and functions that only call other natives are fine.
+- Natives that reach recompiled code (a call-out, an indirect call, or a native that does) run their frame on an EE fiber
+  (N7): the registry asks for fibers by itself when such a native is selected (`GA2_EE_FIBERS` unset; `=0` refuses the
+  native, `=1` forces them for everything). A due scheduler checkpoint or a blocking call inside the callee parks the whole
+  frame (the native's C++ stack included) and the thread's turn comes back to it. The native-call environment (`g_env`) is
+  saved and restored with the fiber. A native loop that waits for a device or another thread calls `ga2::abi::spin()` once
+  per turn (32 cycles and a checkpoint, the recompiled loop's back edge); it is how `_sceMpegWaitIpuIdle64` waits.
+- Indirect calls need no registration and no signature database: `ga2::call<Sig>(address, args...)` is a direct C++ call to
+  a native target and a call-out to a recompiled one. A callee that needs its own `gp` is called under
+  `ga2::GpScope gp(value);`. The lockstep harness logs the indirect calls the original makes (target, a0-a3/t0-t3, f12-f19
+  and stack slots as the callee sees them, the memory it wrote, its result) and serves the native's replay from that log:
+  same target, same claimed arguments, same order among the other effects; the callee runs once. A native target that is
+  called directly (an installed native with a function pointer) is part of both runs and is not logged.
+- Cycles: a native's thunk charges the original's inclusive mean minus the cycles its recompiled callees charged live
+  (never below 0), so a call-out is not charged twice; natives called directly charge nothing of their own.
 - A direct native-to-native call charges no cycles; the call-in thunk charges the recorded mean for its own function.
 
 ### Fast-path natives (N6)

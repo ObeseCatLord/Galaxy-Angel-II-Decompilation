@@ -1,0 +1,19 @@
+name	zettai_addr	note
+Obj_7f8e10	7f8e10	address returned by C04639 (lui 0x80 / addiu -0x71f0 on zettai)
+Word_7fb7c8	7fb7c8	word cleared by C04730
+Block_2cf380	2cf380	block of 0x3e8 bytes of packet records initialised by C04771
+Word_2cf360	2cf360	word halved by C04801
+Word_2cf364	2cf364	word halved by C04801
+Half_2cf368	2cf368	halfword added by the C04782/C04785/C04789/C04797 coordinate setters
+Half_2cf36c	2cf36c	halfword added by the C04782/C04785/C04789/C04797 coordinate setters
+Pkt_2cf4a0	2cf4a0	record written by C04795/C04797
+Pkt_2cf4e0	2cf4e0	record written by C04800/C04801
+Pkt_2cf5f0	2cf5f0	record written by C04781/C04782, copied by C04783
+Pkt_2cf630	2cf630	record written by C04785, copied by C04786
+Pkt_2cf690	2cf690	record written by C04788/C04789
+Word_2cf784	2cf784	owner word of C04843
+Word_2cf788	2cf788	owner word of C04844
+Word_2cf78c	2cf78c	word read by C04851
+Word_2cf7a4	2cf7a4	word read by C04852
+Float_2ceef0	2ceef0	float read by C04836
+Table_2ea480	2ea480	byte tables (0xc0 bytes: six 0x20 byte tables at +0, +0x20, +0x40, +0x60, +0x80, +0xa0) read by C04681; the jump table of its switch follows at 0x2ea540

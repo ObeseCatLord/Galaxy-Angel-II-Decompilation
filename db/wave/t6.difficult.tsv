@@ -1,0 +1,4 @@
+C04643	the function reads its own stack frame slots at sp+0x10/0x20/0x30/0x40 (ld before any store, and bytes 0x43..0x47) and ors the stale bits into the globals it writes (DAT_007f9640..7f9688 on zettai); a native cannot reproduce the recompiled stack garbage
+C04783	tail-calls C04596 Axl_CopyToPacket, which is a fast-path native (declines); naming it from another native is refused by thunkgen and a decline path is forbidden by the brief (cf. Axl_CopyFloatBlock6ToPacket, which is itself fastpath)
+C04786	tail-calls C04596 Axl_CopyToPacket, a fast-path native (declines); same reason as C04783
+C04689	calls C04620 Gs_WriteRegisterList, a fast-path native (declines); a caller would need a decline path (cf. Common_DrawSprite); forbidden by the brief

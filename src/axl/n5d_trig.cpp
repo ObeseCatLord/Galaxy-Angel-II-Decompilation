@@ -110,6 +110,9 @@ namespace
             vu0::set(5, p.vf5);
             vu0::set(6, p.vf6);
             vu0::set(7, p.vf7);
+            // the original's last `qmfc2 $t0, $vf4` leaves t0 = vf4 (128 bits) for the caller; the next trig call reads it
+            // (found by L0 replay: Game_BuildRingVertices calls Axl_Cos then Axl_Sin with nothing in between)
+            ::ga2::setGpr128(8, t0);
         }
     };
 } // namespace

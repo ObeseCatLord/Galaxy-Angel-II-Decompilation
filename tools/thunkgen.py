@@ -280,6 +280,8 @@ def strip_comments(text):
     return text
 
 
+# N7: these are informational. A native with call-outs or indirect calls is accepted: the registry starts EE fibers by
+# themselves for it (unless GA2_EE_FIBERS=0), and the thunk charges the original's mean minus what the callees charged live.
 INDIRECT_MARKERS = (('ga2::call<', '<indirect call: ga2::call>'), ('abi::callout', '<explicit abi::callout>'),
                     ('GA2_CALLOUT', '<explicit GA2_CALLOUT>'))
 
@@ -507,7 +509,7 @@ def cmd_check(a):
     if not errors:
         for r in rows:
             if r.implemented and r.callouts:
-                print('%s: call-outs: %s' % (r.name, ', '.join(r.callouts)))
+                print('%s: call-outs (served on EE fibers, which start by themselves): %s' % (r.name, ', '.join(r.callouts)))
         print('thunkgen: %d names OK' % len(rows))
     return 1 if errors else 0
 

@@ -1,0 +1,1 @@
+C02209	the byte table it reads (data object D07035: 0x2fe718 on mugen-1, 0x30cc58 eigou-1, 0x2ffb48 eigou-2) has no zettai address, so tools/gen_data_addr.py cannot map it (needs an override for an object absent on zettai); the function itself is simple (index-table fill of two loops, global game pointer word +0x464 (+0x504 on eigou-1))

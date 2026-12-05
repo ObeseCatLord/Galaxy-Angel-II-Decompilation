@@ -1,0 +1,2 @@
+C00028	callee C00006 Common_HeapFindBlockA is a fastpath native (declines when align == 0); a non-fastpath caller cannot decline and no other file may name a fastpath native (same finding as t2)
+C00148	callee C04422 AxlMsFileGetStatus is a fastpath native (declines on an unknown state), and the found-name path with a non-zero a1 reads the uninitialised stack word at sp+4 (the free-slot index is only stored when no entry matches), which a native cannot reproduce

@@ -1,0 +1,2 @@
+name	zettai_addr	note
+GamePtr_2cca6c	2cca6c	global pointer to the game object (the same global as the wave t1 natives use; lui 0x2d / lw -0x3594 on zettai, lui 0x2f / lw -0x7044 on mugen-1)

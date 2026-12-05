@@ -1,11 +1,11 @@
 {
   "functions_total": 7380,
-  "functions_native": 610,
-  "functions_native_pct": 8.27,
+  "functions_native": 704,
+  "functions_native_pct": 9.54,
   "bytes_total": 2112176,
-  "bytes_native": 114372,
-  "bytes_native_pct": 5.41,
-  "functions_verified_all_discs": 314,
-  "bytes_verified_all_discs": 55624,
-  "bytes_verified_all_discs_pct": 2.63
+  "bytes_native": 127048,
+  "bytes_native_pct": 6.02,
+  "functions_verified_all_discs": 353,
+  "bytes_verified_all_discs": 60596,
+  "bytes_verified_all_discs_pct": 2.87
 }

@@ -2,5 +2,5 @@ scenario	disc	cluster	name	reason	declined	calls
 zA	zettai	-	-	(no decline)	0	
 m1A	mugen-1	-	-	(no decline)	0	
 e2A	eigou-2	-	-	(no decline)	0	
-e1A	eigou-1	C05302	_sceMpegWaitIpuIdle64	IPU busy: wait loop with jalr C05258	96	13964960
-m2A	mugen-2	C05302	_sceMpegWaitIpuIdle64	IPU busy: wait loop with jalr C05258	27	3414308
+e1A	eigou-1	-	-	(no decline)	0	
+m2A	mugen-2	-	-	(no decline)	0	

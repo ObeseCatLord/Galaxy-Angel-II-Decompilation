@@ -1,6 +1,6 @@
 cluster	disc	mean_accepted	note
-C05302	zettai	0	accepted path has no back edge and no call (listing); recorded mean 0.000 on mugen-2 and eigou-1
-C05302	mugen-1	0	accepted path has no back edge and no call (listing); recorded mean 0.000 on mugen-2 and eigou-1
-C05302	mugen-2	0	accepted path has no back edge and no call (listing); recorded mean 0.000 on mugen-2 and eigou-1
-C05302	eigou-1	0	accepted path has no back edge and no call (listing); recorded mean 0.000 on mugen-2 and eigou-1
-C05302	eigou-2	0	accepted path has no back edge and no call (listing); recorded mean 0.000 on mugen-2 and eigou-1
+C05302	zettai	0	N7: not a fast path any more; the fixed charge is the idle path (no back edge, no call: 0); the wait loop charges its own back edges (ga2::abi::spin), its callee its own cycles
+C05302	mugen-1	0	N7: not a fast path any more; the fixed charge is the idle path (no back edge, no call: 0); the wait loop charges its own back edges (ga2::abi::spin), its callee its own cycles
+C05302	mugen-2	0	N7: not a fast path any more; the fixed charge is the idle path (no back edge, no call: 0); the wait loop charges its own back edges (ga2::abi::spin), its callee its own cycles
+C05302	eigou-1	0	N7: not a fast path any more; the fixed charge is the idle path (no back edge, no call: 0); the wait loop charges its own back edges (ga2::abi::spin), its callee its own cycles
+C05302	eigou-2	0	N7: not a fast path any more; the fixed charge is the idle path (no back edge, no call: 0); the wait loop charges its own back edges (ga2::abi::spin), its callee its own cycles
