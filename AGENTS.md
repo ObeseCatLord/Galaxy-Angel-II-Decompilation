@@ -14,7 +14,8 @@ not a reviewer.
    to copy the style of, the instruction listing (**the truth**) and Ghidra's output (a guide only - often wrong
    about types, signedness, void vs value returns, argument counts, 32 vs 64 bit).
 2. Write it in one file per related group under `src/<area>/`, with the `// orig <disc> 0x<addr>, ...; cluster <n>`
-   header and a one-line description. Add its row to your slice's names file, never to `db/names.tsv`.
+   header and a one-line description. Append its row to `db/names.tsv` in your own branch (append only: never edit,
+   remove or reorder existing rows; the coordinator merges).
 3. Write unit tests (art-free, synthetic guest memory, independent expected values) for every branch you can reach.
 4. Build and run the unit tests with the build script you were given. Fix, retry. **At most 5 attempts per
    function**: then stop, add it to your slice's `difficult.tsv` (cluster, reason) and move on.
@@ -28,7 +29,7 @@ not a reviewer.
   is not native yet - report it (the claim tool should not have given it to you).
 - Invent names, fields or semantics. Unknown fields are `unk_<offset>`; names come from program strings, SDK symbol
   matches, RTTI or the port's hook tables, cited in a comment.
-- Edit shared files: `db/names.tsv`, `db/verified.tsv`, `db/cycles*.tsv`, `docs/STATUS.md`, `cmake/`, `tools/`,
+- Edit shared files (other than appending your `db/names.tsv` rows): `db/verified.tsv`, `db/cycles*.tsv`, `docs/STATUS.md`, `cmake/`, `tools/`,
   shared struct headers, test `main.cpp`, gate scripts, fixtures or snapshots. Ask the coordinator.
 - Use `bool`/`size_t`/`double` in signatures or structs; tidy, merge or reorder what the original does; use
   `std::sqrt` etc. where the original uses a hardware instruction (use the `ga2::` helpers).

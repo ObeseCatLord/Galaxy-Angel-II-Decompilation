@@ -560,3 +560,52 @@ l_BeamEnd	C04543	void(u32 arg)	axl/n6p_beam.cpp	name from the string l_BeamEnd (
 AxlBeamAddPoint	C04544	void(gptr<void> point, i32 mode, f32 t)	axl/n6p_beam.cpp	name from the string AxlBeamAddPoint; appends a point (0x40 byte matrix) to the open beam, blending with the previous point (VU0 distance, libgcc double routines for the weights); closes and reopens the beam when it is full; declines as l_BeamBegin/l_BeamEnd for the flips it may make	fastpath
 Axl_BeamBegin	C04545	u32(i32 paramA, i32 flagD4, i32 flagD8)	axl/n6p_beam.cpp	descriptive name: stores the three beam parameter words (0x2cedcc, 0x2cedd4, 0x2cedd8), clears the beam count and tail-calls l_BeamBegin; declines as l_BeamBegin	fastpath
 Axl_BeamEnd	C04546	void()	axl/n6p_beam.cpp	descriptive name: tail call of l_BeamEnd(1); declines as l_BeamEnd	fastpath
+Game_GetTableWord174	C01689	u32(gptr<void> self, i32 idx)	game/w_t1_small.cpp	literal; descriptive name: word idx of the table at +0x174 (+0x178 on eigou-1)	
+Game_GetTableWord178	C07294	u32(gptr<void> self, i32 idx)	game/w_t1_small.cpp	literal; descriptive name: word idx of the table at +0x178	
+Game_RangeBaseOfWord168	C06846	i32(gptr<void> self)	game/w_t1_small.cpp	cleaned; descriptive name: maps the word at +0x168 to the first value of its range (0, 1, 10, 50, 51, 60, 70) or -1	
+Game_GetWord458	C06823	u32(gptr<void> self)	game/w_t1_small.cpp	literal; descriptive name	
+Game_GetWord448	C06822	u32(gptr<void> self)	game/w_t1_small.cpp	literal; descriptive name	
+Game_FieldAddr500	C01737	gptr<void>(gptr<void> self)	game/w_t1_small.cpp	literal; descriptive name: self + 0x500 (0x510 mugen-1/eigou-2, 0x5b0 eigou-1)	
+Game_FieldAddr4C0	C01738	gptr<void>(gptr<void> self)	game/w_t1_small.cpp	literal; descriptive name: self + 0x4c0 (0x4d0 mugen-1/eigou-2, 0x570 eigou-1)	
+Game_AnyLowFlagBelowIndex	C01488	u32(gptr<void> self)	game/w_t1_small.cpp	literal; descriptive name: any of the low n bits (n = word at +0x50, mod 32) of the flag word at +0xac (+0x19c on mugen-1/eigou-1/eigou-2)	
+Game_GetBit0OfWord1E8	C01537	u32(gptr<void> self)	game/w_t1_small.cpp	literal; descriptive name: bit 0 of the word at +0x1e8 (+0x1ec mugen-1/eigou-2, +0x24c eigou-1)	
+Game_GetBit0OfWord48B	C03627	u32(gptr<void> self)	game/w_t1_small.cpp	literal; descriptive name	
+Game_IsWord16COneOrConst	C01931	u32(gptr<void> self)	game/w_t1_small.cpp	literal; descriptive name: the word at +0x16c is 1 or 0x33 (0x3d on eigou-1)	
+Game_GetTableWord4OrDefault	C03704	u32(gptr<void> self, u32 idx)	game/w_t1_small.cpp	literal; descriptive name: word idx + 1 when idx < 0x10 (0x11 on eigou-1), else the shared default word at the zettai address 0x7eb958	
+Game_SetWord268To1	C01912	u32(gptr<void> self)	game/w_t1_small.cpp	literal; descriptive name: stores 1 at +0x268, returns 1 (v0 is left 1)	
+Game_EmptyFn1460	C01460	void()	game/w_t1_small.cpp	literal; descriptive name: empty function (jr ra)	
+Game_EmptyFn1542	C01542	void()	game/w_t1_small.cpp	literal; descriptive name: empty function (jr ra)	
+Game_EmptyFn1876	C01876	void()	game/w_t1_small.cpp	literal; descriptive name: empty function (jr ra)	
+Game_StepFloat228	C01913	u32(f32 delta, gptr<void> self, i32 down)	game/w_t1_small.cpp	literal; descriptive name: steps the float at +0x228 by delta / 1.5, up clamped to 1.0 (down == 0, returns 1) or down clamped to 0.0 (returns 0 when the result is <= 0)	
+Game_SetCgListVisible	C01633	void(gptr<void> self, i32 flag)	game/w_t1_cglist.cpp	literal; descriptive name: sets/clears bit 0 of +0x1c, calls Cg_SetVisible per list entry (list begin +4, end +8; the object is selected by the index word at +0x10 on every pass)	
+Game_SetCgListPositions	C01634	void(gptr<void> self, f32 x, f32 y)	game/w_t1_cglist.cpp	literal; descriptive name: Cg_SetPosition(x - f(+0x14), y - f(+0x18)) per list entry	
+Game_SetCgListFloats54	C01635	void(gptr<void> self, f32 value)	game/w_t1_cglist.cpp	literal; descriptive name: Cg_SetFloats54(0, 0, value) per list entry	
+Game_GetCgListColor	C01637	u32(gptr<void> self, gptr<u8> out)	game/w_t1_cglist.cpp	literal; descriptive name: Cg_GetColor of the entry the index word at +0x10 selects	
+Game_SetCgListColor	C01638	void(gptr<void> self, u32 rgba)	game/w_t1_cglist.cpp	literal; descriptive name: Cg_SetColorBytes(rgba) per list entry	
+Game_GetFloatByState16C	C02220	f32(gptr<void> self)	game/w_t1_cglist.cpp	literal; descriptive name: the float at +0x6e0 when the word at +0x16c is 10 (0x14 eigou-1), else the float at +0x24 of the object reached through Common_CurrentRecordWord4	
+Game_ComputeWorldPoint	C02346	void(gptr<void> self, gptr<void> out)	game/w_t1_matrix.cpp	literal; descriptive name: out = point (+0x40) combined with the record at +0x58 (VU0), out.w = 1.0; family A adds a translation, others multiply by a matrix first	
+Game_SetMatrixWithParent	C01907	void(gptr<void> self, gptr<void> src, f32 value)	game/w_t1_matrix.cpp	literal; descriptive name: copies a 4x4 matrix into the object, optionally multiplies it by the parent's matrix on VU0 and restores the translation	
+CDeviceController::vfn_1	C00333	u32(gptr<void> self, u32 mask)	common/w_t2_devctl.cpp	literal; name from RTTI class CDeviceController (db/vtables.tsv slot 1): (mask & ~tableB[self[1]]) != 0, tableB the word table of slot 2	
+CDeviceController::vfn_4	C00336	u32(gptr<void> self, u32 mask)	common/w_t2_devctl.cpp	literal; name from RTTI class CDeviceController (db/vtables.tsv slot 4): (mask & ~wordBuffer[self[1]]) != 0	
+CDeviceController::vfn_8	C00340	u32(gptr<void> self, u32 index)	common/w_t2_devctl.cpp	literal; name from RTTI class CDeviceController (db/vtables.tsv slot 8): byte [self[1]*32 + index] of the byte buffer; mugen-1/eigou-1/eigou-2 return 0x80 first when the flag word is zero (the listing differs from zettai/mugen-2)	
+Common_GetWord94	C00747	u32(gptr<void> self)	common/w_t2_small.cpp	literal; descriptive name: the word at +0x94	
+Common_GetWordA8	C00673	u32(gptr<void> self)	common/w_t2_small.cpp	literal; descriptive name: the word at +0xa8 (eigou-1 only)	
+CSpaceSoundSourceControlKeep1::vfn_5	C00868	u32(gptr<void> self)	common/w_t2_small.cpp	literal; name from RTTI class CSpaceSoundSourceControlKeep1 (db/vtables.tsv slot 5): returns 0	
+Common_ReturnArg0	C00915	u64(u64 value)	common/w_t2_small.cpp	literal; descriptive name: returns its argument (daddu v0, a0, zero: the whole 64-bit register)	
+CCamera::vfn_2	C00447	void(gptr<void> self)	common/w_t2_small.cpp	literal; name from RTTI class CCamera (db/vtables.tsv slot 2): does nothing	
+Common_GetIndexedByte2	C06694	i32(gptr<void> self, u32 index)	common/w_t2_small.cpp	literal; descriptive name: signed byte at +2 of ((*(u32*)self)->word +8) + index	
+Common_GetIndexedByte2B	C00502	i32(gptr<void> self, u32 index)	common/w_t2_small.cpp	literal; descriptive name: the same code as C06694 (eigou-1 only copy)	
+Common_WordTailNonNegative	C00703	u32(gptr<void> self)	common/w_t2_small.cpp	literal; descriptive name: 1 when the sign bit of the word at the disc-specific object offset 0xab80/0x8380/0xd880 is clear; not on zettai	
+Common_SelectTailWord	C00704	u32(gptr<void> self)	common/w_t2_small.cpp	literal; descriptive name: word at tail+0x24 when bit 0 of the word at tail+0x38 is set, else the word at tail (tail = disc-specific offset 0xab80/0x8380/0xd880); not on zettai	
+Common_SetMatrixSourceOfGlobal	C00893	void(gptr<void> unused, gptr<void> matrix, u32 mode)	common/w_t2_small.cpp	literal; descriptive name: Common_SetMatrixSource on the object at +4 of the object the pointer variable KeyedEntryTablePtr (n4 data) points to; a0 is replaced, a1/a2 pass through	
+Common_AllocFromFixedPool_838aa0	C00919	gptr<void>()	common/w_t2_small.cpp	literal; descriptive name: AxlFixedMemPool_Alloc on the pool at 0x838aa0 (zettai address; tail call in the original)	
+Common_SetWordAndFloats5	C00908	void(gptr<void> self, u32 word, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16)	common/w_t2_small.cpp	literal; descriptive name: word at +0, floats at +0x10 +0x14 +0x18 +0x1c +0x20; mugen-1, eigou-1, eigou-2	
+Common_SetWordAndFloats4	C06715	void(gptr<void> self, u32 word, f32 f12, f32 f13, f32 f14, f32 f15)	common/w_t2_small.cpp	literal; descriptive name: word at +0, floats at +0x10 +0x14 +0x18 +0x1c; zettai and mugen-2	
+Common_ResetModelFields	C00395	void(gptr<void> self)	common/w_t2_model.cpp	literal; descriptive name: clears +0x50 +0x64 +0x68 +0x70..0x8c, unit matrix at +0x90 (VU0), flag/scale words +0xd0..+0x108, word +0xf8 from the 0x2b6640 pointer variable chain; mugen-1, eigou-1, eigou-2	
+Common_InitModelFields	C06689	void(gptr<void> self)	common/w_t2_model.cpp	literal; descriptive name: the complete variant (also clears +0..+0x8c and stores the CModel vtable at +0x1c, db/classes.tsv) of Common_ResetModelFields; zettai and mugen-2	
+Common_ActivateSlot	C00666	void(gptr<void> self, i32 id)	common/w_t2_slots.cpp	literal; descriptive name: sets flag bit 1 and the float 0.125f of the slot (4 slots of 0x48 bytes at +0xa0; eigou-1 +0xd0) the id names when it holds the id and has bit 0 set	
+Common_ActivateAllSlots	C00667	void(gptr<void> self)	common/w_t2_slots.cpp	literal; descriptive name: the same activation for all four slots (float stored before the flags)	
+Common_IsSlotFlagSet	C00668	u32(gptr<void> self, i32 id)	common/w_t2_slots.cpp	literal; descriptive name: 1 when the slot the id names holds the id and has flag bit 0 set	
+Common_GetRecordTarget	C00679	gptr<void>(gptr<void> self, i32 index)	common/w_t2_slots.cpp	literal; descriptive name: record table lookup (base +4, limit +8, size +0xc; count +0 clamps the index except on zettai); base + word at +0x14 of the record, or the address record+0x10	
+Common_SetBlend	C00718	void(gptr<void> self, i32 mode, u32 a2, u32 restart, f32 t)	common/w_t2_slots.cpp	cleaned; descriptive name: blend setup with EE float division and mode 1/2 weights (see the function comment); v0 is not meaningful	
+Common_FindSectionName	C00230	gptr<const char>(gptr<const char> text, gptr<i32> outLength)	common/w_t2_text.cpp	cleaned; descriptive name: finds a [name] section header (blanks skipped, ']' scan with Sjis_IsLeadByte), *outLength = name length, 0 on a line end/comment or empty name	

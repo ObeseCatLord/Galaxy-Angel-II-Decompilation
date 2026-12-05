@@ -1,0 +1,3 @@
+name	zettai_addr	note
+GamePtr_2cca6c	2cca6c	global pointer to the game object (473 users; lui 0x2f / lw -0x7044 on mugen-1): its +0x460 (+0x500 on eigou-1) word is the Cg manager passed to the Cg_ functions
+DefaultTableWord_7eb958	7eb958	word returned by C03704 for an index out of range (lui 0x7f / lw -0x46a8)

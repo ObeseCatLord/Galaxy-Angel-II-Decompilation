@@ -91,6 +91,13 @@ int main()
     failed += ga2d_eigou_2::tests::runN6B();
     failed += ga2d_eigou_2::tests::runN6F();
     failed += ga2d_eigou_2::tests::runN6P();
+    for (const auto &t : ga2test::registered())
+    {
+        const int f = t.fn();
+        if (f)
+            std::fprintf(stderr, "FAIL [%s] %s: %d\n", t.disc, t.name, f);
+        failed += f;
+    }
     std::printf("ga2d_tests: %d checks, %d failed\n", ga2test::counters().checks, ga2test::counters().failures);
     return failed ? 1 : 0;
 }

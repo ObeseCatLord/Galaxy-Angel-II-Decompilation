@@ -1,0 +1,6 @@
+name	zettai_addr	note
+DeviceControllerWordBuffer	7e9350	word table indexed by the word at +4 of the controller (lui 0x7f / lw -0x6cb0 in C00336): the mask of CDeviceController::vfn_4 is tested against its complement
+DeviceControllerByteBuffer	7e92d0	byte buffer of 32 bytes per controller index (lui 0x7f / lbu -0x6d30 in C00340): CDeviceController::vfn_8 reads byte [index*32 + arg]; the word table above follows it at +0x80
+DeviceControllerFlagWords	2b68d8	word array indexed by the controller index (lui 0x2d / lw 0x2dd8 on mugen-1 in C00340): a zero word makes the mugen-1/eigou versions of CDeviceController::vfn_8 return 0x80 (zettai and mugen-2 do not read it)
+Vtbl_CModel	2d3e80	virtual table of CModel (db/classes.tsv zettai.vtable); stored at +0x1c by C06689
+FixedPool_838aa0	838aa0	fixed-size memory pool passed to AxlFixedMemPool_Alloc by C00919 (lui 0x84 / addiu -0x7560)

@@ -183,3 +183,67 @@ the clock. `GA2_DIFF_EXACT_CHARGE=1` makes that a guarantee instead of a side ef
 The run is then comparable with a `GA2_NATIVE=none` run of the same build and input: `none` and `all` traces with the same
 `GA2_STATE_TRACE_*` settings must be equal (records `I` and `V`; `compare_prefix.py`, `compare_iter.py`). The report prints the
 original's mean cycles per function (`exact charge: original cycles ...`), which is also the input `import-cycles` would give.
+
+## 9. L0: isolated replay of snapshots (reach beyond the scenarios)
+
+L1 checks a native function only where a scenario calls it. L0 records the call states during any L1 run and replays them
+later, with no scenario, against the recompiled original and the native function. A snapshot is a fixture file (format 3,
+section 7) with the pages that the original **and** the native function read or wrote, so one snapshot serves both
+runs.
+
+**Capture** (any `GA2_DIFF=1` run; the call must be a checked, completed sample):
+
+| variable | meaning |
+|---|---|
+| `GA2_DIFF_L0=<dir>` | write snapshots under `<dir>/<disc>/visible\|heldout/<name>_<id>.ga2fx` (game memory: keep it under the private root, never in a worktree) |
+| `GA2_DIFF_L0_CAP=n` | snapshots per function and run (default 16); the first n/2 candidates are taken in order |
+| `GA2_DIFF_L0_EVERY=k` | after that, every k-th candidate (candidates are the sampled calls, so `GA2_DIFF_SAMPLE` spaces them too) |
+| `GA2_DIFF_L0_INDEX=<file>` | at exit append one line per function offered: cluster, disc, name, candidates, new snapshots, duplicates (coverage per run) |
+
+A native function that other natives call is entered through its thunk only from recompiled code, so
+`GA2_NATIVE=all` never samples (never captures) it: capture such functions in a run that selects only them
+(`GA2_NATIVE=@file`, N6's 19 are in `run/i1/never19.txt`).
+
+The id is a 64-bit hash of the argument registers, the effect log and the pages read outside the stack, so identical inputs
+are written once (also across runs: an existing file is a duplicate). **Held-out split:** a snapshot is held out when
+`id % 4 == 0` (about a quarter), which is a pure function of its inputs: it does not move when snapshots are added. Held-out
+files go into `heldout/`, the rest into `visible/`; `run/i1/l0rebalance.py <root>` afterwards moves the held-out snapshot
+with the smallest id of a function that has none visible (a translator must see at least one case). Translators replay `GA2_L0_SET=visible` only; the gate replays `all`.
+Capturing re-runs the original and the native function twice with every page inaccessible (to learn what they read), so
+it costs time only for the few calls it keeps.
+A function whose pages exceed 6 MB is not captured (counted as `too large`).
+
+**Replay** is a mode of the game's own executable (it holds the recompiled originals); the game does not run:
+`GA2_L0_REPLAY=<dir> GA2_NATIVE=<what to replay>` and the usual headless run chain (`run/i1/l0replay.sh <tag> <scenario>`
+picks the executable of a disc). For each snapshot of an installed native function, in a forked child with a timeout:
+the arena is zeroed and the snapshot's pages are loaded; the **original** runs from them against the recorded effect log
+(syscalls and `opaque` functions answered from the log; every native it calls runs as its original) and must reproduce the
+recorded result and memory, else the snapshot is `INVALID` (counted, never a pass; the recorded post-state was made with
+the natives that the call chain entered running live, the replayed original runs them as originals, so an INVALID can be a
+difference between a nested native and its original: mugen-2 `Game_BuildRingVertices_f150343ef26ebdcc` leaves vf6.z = 0xbecfad81
+(the upper half of t0 at entry) with its natives and 0 with the originals of `Axl_Cos`/`Axl_Sin`; not localized: either those two
+natives or the native `Game_BuildRingVertices`, which calls them directly and cannot carry t0's upper half from one call to the next); the state is put back and the
+**native** function runs against the same log; both are compared by the L1 rules (section 7). The first divergence is
+printed with the snapshot id:
+`[l0] FAIL zettai Axl_Foo 0123456789abcdef visible: memory at 0x00f1c4d0: original 00, native 01 (before the call 00)`.
+
+| variable | meaning |
+|---|---|
+| `GA2_L0_SET=visible\|heldout\|all` | which half (default all) |
+| `GA2_L0_FUNCS=Name,Cnnnnn,...` | only these functions or clusters |
+| `GA2_L0_MAXPER=n` | at most n snapshots per function (smallest ids first) |
+| `GA2_L0_MUTATE=n`, `GA2_L0_SEED=s` | n mutated cases per snapshot (below) |
+| `GA2_L0_TIMEOUT=s` | per case (default 30) |
+| `GA2_L0_VERIFIED=<file>` | append rows `Cnnnnn disc L0 pass\|fail note` (never written to `db/verified.tsv` by the tool) |
+| `GA2_DIFF_CORRUPT=<name>` | the control: a bit of that native's result is flipped; the replay must fail |
+
+**Mutation.** A mutant starts from a seeded perturbation of one or two inputs: a scalar argument register (a0-a3 that does
+not look like a pointer), a float argument (f12-f15), or a word within 96 bytes after a pointer argument (only inside
+pages the snapshot has). The original runs first; if it faults, loops (timeout), calls something the log does not have
+or leaves the log unfinished, the mutant is **discarded** and not counted. A value that was inside RAM stays below 32 MB
+(the original reaches a pointer such as 0x80000000 or twice a pointer only by masking its address; the natives use a flat
+arena and are not required to follow it: the first mutation run found `CIdxRead::GetStrPtrFromKey` segfaulting after `self->section` (the word at self + 8, an unsigned
+32-bit index) was set from 0 to 0x80000000: `sections[self->section]` through `gptr[]` is 64-bit host arithmetic, the original wraps
+modulo 2^32. A valid reader never has such a section; whether natives must follow the wrap is the coordinator's decision.
+Repro on runtime commit c917b0a, before the clamp: seed 7, MAXPER 6, mutant 1 of snapshot `4ba312111bbd71d9`). Otherwise native and original are compared
+as above (the effect log must match, so mutants mostly exercise effect-free paths).

@@ -93,7 +93,7 @@ endif()
 
 # The art-free tests of this tree (tests/*.cpp): disc_tests.cpp is compiled once per disc, with that disc's data addresses
 # and its own copy of every native function; main.cpp runs them all. Built on request:  ninja ga2d_tests
-file(GLOB _ga2d_test_sources CONFIGURE_DEPENDS "${GA2D_ROOT}/tests/disc_tests.cpp" "${GA2D_ROOT}/tests/n1_tests.cpp" "${GA2D_ROOT}/tests/n4_*.cpp" "${GA2D_ROOT}/tests/n5_*.cpp" "${GA2D_ROOT}/tests/n6_*.cpp")
+file(GLOB _ga2d_test_sources CONFIGURE_DEPENDS "${GA2D_ROOT}/tests/disc_tests.cpp" "${GA2D_ROOT}/tests/n1_tests.cpp" "${GA2D_ROOT}/tests/n4_*.cpp" "${GA2D_ROOT}/tests/n5_*.cpp" "${GA2D_ROOT}/tests/n6_*.cpp" "${GA2D_ROOT}/tests/w_*.cpp")
 if(_ga2d_test_sources AND _ga2d_discs AND TARGET ps2_runtime)
     set(_ga2d_test_objs "")
     foreach(_d IN LISTS _ga2d_discs)

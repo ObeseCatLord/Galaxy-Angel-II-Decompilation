@@ -34,6 +34,27 @@ namespace ga2test
     }
 #define GA2T_CHECK(cond) ::ga2test::check((cond), #cond, GA2_DISC_NAME, __LINE__)
 
+    // Self-registering test functions (wave tests, tests/w_*.cpp): a file defines `int runSomething()` inside its disc
+    // namespace and adds `GA2T_REGISTER(runSomething)` after it; main.cpp runs every registered function after the
+    // hand-listed ones. No shared file needs editing to add a test file.
+    using TestFn = int (*)();
+    struct Registered
+    {
+        const char *disc;
+        const char *name;
+        TestFn fn;
+    };
+    inline std::vector<Registered> &registered()
+    {
+        static std::vector<Registered> r;
+        return r;
+    }
+    struct Registrar
+    {
+        Registrar(const char *disc, const char *name, TestFn fn) { registered().push_back({disc, name, fn}); }
+    };
+#define GA2T_REGISTER(fn) static ::ga2test::Registrar ga2t_registrar_##fn(GA2_DISC_NAME, #fn, &fn)
+
     // The arena the natives read and write: the whole 32 MB, zero filled.
     inline void installArena()
     {
