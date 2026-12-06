@@ -189,17 +189,21 @@ namespace tests
         constexpr int32_t kLow = 6, kBias = 0x2D;
         constexpr uint32_t kBase = 0x89E4;
 #endif
-        using FlagFn = void (*)(gptr<void>, int32_t, int64_t);
+        using FlagFn = void (*)(gptr<void>, int64_t, int64_t);
 
         void checkFlagFn(FlagFn fn, uint8_t bit)
         {
-            struct Case { int32_t idx; int64_t on; int32_t rec; }; // rec = record written, -99 = none
+            struct Case { int64_t idx; int64_t on; int32_t rec; }; // rec = record written, -99 = none
             const Case cases[] = {
                 {0, 1, 0}, {0, 0, 0}, {3, 5, 3}, {kLow - 1, -1, kLow - 1}, {kLow - 1, 0x100000000ll, kLow - 1},
                 {kLow - 1, 0x80000000ll, kLow - 1}, {2, 0x100000000ll, 2},
                 {kLow, 1, -99}, {0x32, 1, -99}, {0x33, 1, 0x33 - kBias}, {0x35, 0, 0x35 - kBias}, {0x38, 1, 0x38 - kBias},
                 {0x38, 0, 0x38 - kBias}, {0x39, 1, -99}, {0x7FFFFFFF, 1, -99},
                 {-1, 1, -99}, {-2, 1, -2}, {-2, 0, -2},
+                // whole-register cases: negative with a non-all-ones top half is below the limit and not -1, so the low
+                // word is the record (-1 here); positive with a top half uses the low word for the 0x33..0x38 test
+                {static_cast<int64_t>(0x80000000FFFFFFFFull), 1, -1}, {static_cast<int64_t>(0xFFFFFFFF00000002ull), 1, 2},
+                {0x100000033ll, 1, 0x33 - kBias}, {0x100000002ll, 1, -99}, {0xFFFFFFFFll, 1, -99},
             };
             for (const Case &c : cases)
             {

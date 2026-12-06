@@ -1,0 +1,2 @@
+name	zettai_addr	note	override
+VtblCScene_SaveLoad_2d4a50	2d4a50	vtable of CScene_SaveLoad (symbol vtbl_CScene_SaveLoad) stored at +4 by C01383 (lui 0x2d / addiu 0x4a50 on zettai)	

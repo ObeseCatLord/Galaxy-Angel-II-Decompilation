@@ -231,8 +231,11 @@ the arena is zeroed and the snapshot's pages are loaded; the **original** runs f
 recorded result and memory, else the snapshot is `INVALID` (counted, never a pass; the recorded post-state was made with
 the natives that the call chain entered running live, the replayed original runs them as originals, so an INVALID can be a
 difference between a nested native and its original: mugen-2 `Game_BuildRingVertices_f150343ef26ebdcc` leaves vf6.z = 0xbecfad81
-(the upper half of t0 at entry) with its natives and 0 with the originals of `Axl_Cos`/`Axl_Sin`; not localized: either those two
-natives or the native `Game_BuildRingVertices`, which calls them directly and cannot carry t0's upper half from one call to the next); the state is put back and the
+(the upper half of t0 at entry) with its natives and 0 with the originals of `Axl_Cos`/`Axl_Sin`: the trig natives did not leave
+t0 = vf4 as the original's last `qmfc2` does, so the next trig call folded a stale t0 into vf6 (fixed 9312a29; the snapshot above was
+recorded with the old natives and stays INVALID). Recaptured on the fixed build (2026-12-05, mugen-2): `Game_BuildRingVertices` 1
+held-out snapshot valid and passing, 3 seed-7 mutants passing, `Axl_Cos`/`Axl_Sin` 16 + 16 snapshots and 32 mutants passing; thin
+evidence for the ring function, which the L1 gates also sample); the state is put back and the
 **native** function runs against the same log; both are compared by the L1 rules (section 7). The first divergence is
 printed with the snapshot id:
 `[l0] FAIL zettai Axl_Foo 0123456789abcdef visible: memory at 0x00f1c4d0: original 00, native 01 (before the call 00)`.

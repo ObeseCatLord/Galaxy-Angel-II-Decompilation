@@ -1,0 +1,8 @@
+name	zettai_addr	note	override
+Block_2b650c	2b650c	five consecutive words read and written by C00181: +0 pointer read (the base of the loaded image), +4 .. +0x10 written (lui 0x2b / lw 0x650c, sw 0x6510 .. 0x651c on zettai)	
+Word_2bcac0	2bcac0	word stored by C00961 (the argument) and C00963 (6) (lui 0x2c / sw -0x3540)	
+Vtbl_CPadVibrateManager	2d3fd8	virtual table pointer stored at +0 by C06691 (db/classes.tsv 18CPadVibrateManager; lui 0x2d / addiu 0x3fd8 on zettai)	
+Block_2be580	-	words stored by C07342 (+0 .. +0x3c; mugen-2 lui 0x2c / sw -0x1a80 ..)	mugen-2=2be580,eigou-2=2da000
+Block_7ec9c4	-	three words stored by C07342 (mugen-2 lui 0x7f / sw -0x363c, -0x3638, -0x3634)	mugen-2=7ec9c4,eigou-2=509d08
+Word_7ec5c0	-	word cleared at the end of C07342 (mugen-2 lui 0x7f / sw -0x3a40)	mugen-2=7ec5c0,eigou-2=509900
+Block_2be7a0	-	block whose +0x1f0 count and +0x1f4 table (0x24-byte entries, word +0x20 cleared) C07342 reads (mugen-2 lui 0x2c / addiu -0x1860)	mugen-2=2be7a0,eigou-2=2da248

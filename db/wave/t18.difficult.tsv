@@ -1,0 +1,1 @@
+C04591	spin loop on memory: with a0 == 0 the code re-reads the word at base + 0xc + (signed index at +0x34) * 16 (lw, nops, bnez back to the lw) until another thread or device clears it, then returns 0

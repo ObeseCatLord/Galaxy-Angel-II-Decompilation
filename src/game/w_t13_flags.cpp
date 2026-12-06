@@ -23,13 +23,16 @@ namespace
     constexpr uint32_t kRecBase = 0x89E4;
 #endif
 
-    // The record index the four setters share: idx itself below the limit, idx - bias for 0x33..0x38, else -1.
-    int32_t recordIndex(int32_t idx)
+    // The record index the four setters share. slti tests the whole 64-bit register: below the limit the register itself is
+    // the index (and only an all-ones register equals -1); otherwise the low word decides (addiu/sltiu): low - bias for
+    // 0x33..0x38, else -1. The record address uses the low word (sll/addu).
+    int64_t recordIndex(int64_t idx)
     {
         if (idx < kLowLimit)
             return idx;
-        if (static_cast<uint32_t>(idx) - 0x33u < 6u)
-            return idx - kBias;
+        const uint32_t lo = static_cast<uint32_t>(idx);
+        if (lo - 0x33u < 6u)
+            return static_cast<int32_t>(lo - static_cast<uint32_t>(kBias));
         return -1;
     }
 
@@ -43,12 +46,12 @@ namespace
 // orig zettai 0x0015a058, mugen-1 0x00160a10, mugen-2 0x0015baf8, eigou-2 0x00161488; cluster C06789
 // Sets (on != 0, the whole 64-bit register as the listing tests it) or clears bit 0 of the flag byte of the three-byte record
 // idx (see recordIndex); nothing for an index that maps to -1.
-void Game_SetRecordFlag1(gptr<void> self, int32_t idx, int64_t on)
+void Game_SetRecordFlag1(gptr<void> self, int64_t idx, int64_t on)
 {
-    const int32_t i = recordIndex(idx);
+    const int64_t i = recordIndex(idx);
     if (i == -1)
         return;
-    uint8_t &b = recordByte(self, i);
+    uint8_t &b = recordByte(self, static_cast<int32_t>(i));
     if (on != 0)
         b = static_cast<uint8_t>(b | 0x01u);
     else
@@ -57,12 +60,12 @@ void Game_SetRecordFlag1(gptr<void> self, int32_t idx, int64_t on)
 
 // orig zettai 0x0015a0d0, mugen-1 0x00160a88, mugen-2 0x0015bb70, eigou-2 0x00161500; cluster C06790
 // As Game_SetRecordFlag1 for bit 1.
-void Game_SetRecordFlag2(gptr<void> self, int32_t idx, int64_t on)
+void Game_SetRecordFlag2(gptr<void> self, int64_t idx, int64_t on)
 {
-    const int32_t i = recordIndex(idx);
+    const int64_t i = recordIndex(idx);
     if (i == -1)
         return;
-    uint8_t &b = recordByte(self, i);
+    uint8_t &b = recordByte(self, static_cast<int32_t>(i));
     if (on != 0)
         b = static_cast<uint8_t>(b | 0x02u);
     else
@@ -71,12 +74,12 @@ void Game_SetRecordFlag2(gptr<void> self, int32_t idx, int64_t on)
 
 // orig zettai 0x0015a148, mugen-1 0x00160b00, mugen-2 0x0015bbe8, eigou-2 0x00161578; cluster C06791
 // As Game_SetRecordFlag1 for bit 2.
-void Game_SetRecordFlag4(gptr<void> self, int32_t idx, int64_t on)
+void Game_SetRecordFlag4(gptr<void> self, int64_t idx, int64_t on)
 {
-    const int32_t i = recordIndex(idx);
+    const int64_t i = recordIndex(idx);
     if (i == -1)
         return;
-    uint8_t &b = recordByte(self, i);
+    uint8_t &b = recordByte(self, static_cast<int32_t>(i));
     if (on != 0)
         b = static_cast<uint8_t>(b | 0x04u);
     else
@@ -85,12 +88,12 @@ void Game_SetRecordFlag4(gptr<void> self, int32_t idx, int64_t on)
 
 // orig zettai 0x0015a1c0, mugen-1 0x00160b78, mugen-2 0x0015bc60, eigou-2 0x001615f0; cluster C06792
 // As Game_SetRecordFlag1 for bit 3.
-void Game_SetRecordFlag8(gptr<void> self, int32_t idx, int64_t on)
+void Game_SetRecordFlag8(gptr<void> self, int64_t idx, int64_t on)
 {
-    const int32_t i = recordIndex(idx);
+    const int64_t i = recordIndex(idx);
     if (i == -1)
         return;
-    uint8_t &b = recordByte(self, i);
+    uint8_t &b = recordByte(self, static_cast<int32_t>(i));
     if (on != 0)
         b = static_cast<uint8_t>(b | 0x08u);
     else

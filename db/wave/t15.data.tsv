@@ -1,0 +1,9 @@
+name	zettai_addr	note	override
+GamePtr_2cca6c	2cca6c	global pointer to the game object (zettai lui 0x2d / lw -0x3594; mugen-1 lui 0x2f / lw -0x7044 = 0x2e8fbc, eigou-1 0x2f7070, eigou-2 0x2ea06c, mugen-2 0x2ce58c); read by C02861, C07135, C02765, C02774, C07301	
+Float_2e9af0	-	float advanced by C02765 (mugen-1 lui 0x2f / addiu -0x6510 = 0x2e9af0; eigou-1 lui 0x2f / 0x7ba0 = 0x2f7ba0, eigou-2 lui 0x2f / -0x5460 = 0x2eaba0)	mugen-1=2e9af0
+Float_2cd5f8	2cd5f8	float stepped between 0 and 255 by C07135 (zettai lui 0x2d / -0x2a08; mugen-2 lui 0x2d / -0xee8 = 0x2cf118)	mugen-1=0,eigou-1=0,eigou-2=0
+Word_2cd5fc	2cd5fc	direction word of Float_2cd5f8 (C07135; zettai lui 0x2d / -0x2a04; mugen-2 -0xee4 = 0x2cf11c)	mugen-1=0,eigou-1=0,eigou-2=0
+RecordMgr_2b68ec	2b68ec	pointer read by C03473 for the Common_GetRecordTarget call (zettai lui 0x2b / 0x68ec; mugen-1 lui 0x2d / 0x2dec = 0x2d2dec, mugen-2 lui 0x2c / -0x7c14 = 0x2b83ec, eigou-1 lui 0x2e / 0xe6c = 0x2e0e6c, eigou-2 lui 0x2d / 0x3e6c = 0x2d3e6c)	
+Table6_2e0260	2e0260	six signed thresholds (0, 1, 1, 1, 2, 2) copied to the stack by C06825 (zettai lui 0x2e / addiu 0x260; mugen-1 lui 0x30 / -0x2ab0, mugen-2 lui 0x2e / 0x1f00, eigou-2 lui 0x30 / -0x1680; the table words are equal on the four discs)	eigou-1=0
+Floats4_2cd9f8	-	four floats loaded by C03413 (zettai lui 0x2d / -0x2608 .. -0x25fc; mugen-2 lui 0x2d / 0xae8 .. 0xadc, mugen-1 lui 0x2f / -0x5fd8, eigou-2 lui 0x2f / -0x4f28, eigou-1 lui 0x30 / -0x7ed8)	zettai=2cd9f8,mugen-1=2ea028,mugen-2=2cf518,eigou-1=2f8128,eigou-2=2eb0d8
+Word_2e74c0	-	word read at +0x10 of the table at 0x2e74b0 by C01280 (eigou-1 only; lui 0x2e / addiu 0x74b0 + 0x10)	eigou-1=2e74c0
