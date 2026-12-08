@@ -1,0 +1,24 @@
+name	zettai_addr	note	override
+Word_7eb380	7eb380	word cleared by C00987	
+Word_7eb388	7eb388	word cleared by C00993	
+Word_7eb390	7eb390	word cleared by C01014	
+Word_7eb398	7eb398	word cleared by C01048	
+Word_7eb3a0	7eb3a0	word cleared by C01156	
+Word_7eb3b0	7eb3b0	word cleared by C01257	
+Word_7eb3b8	7eb3b8	word cleared by C01288	
+Word_7eb3c0	7eb3c0	word cleared by C01325	
+Word_7eb3c8	7eb3c8	word cleared by C01357	
+Word_7eb3d0	7eb3d0	word cleared by C01420	
+Word_7eb3d8	7eb3d8	word cleared by C01459	
+Word_7eb3e0	7eb3e0	word cleared by C01466	
+Word_7eb3e8	7eb3e8	word cleared by C01476	
+Word_7eb3f0	7eb3f0	word cleared by C01512	
+Word_7eb3f8	7eb3f8	word cleared by C01532	
+Word_7eb7b8	7eb7b8	word cleared by C02739	
+Word_2bcf18	2bcf18	word cleared by C01257	
+Word_2bcf1c	2bcf1c	word cleared by C01257	
+Word_2bcf20	2bcf20	word cleared by C01257	
+Word_2bcf24	2bcf24	word cleared by C01257	
+Word_7eb978	7eb978	word read by C03869 (read into +0x120)	
+Vtbl_CRamblingCamera_2d6288	2d6288	vtable of AdvMode::CRamblingCamera (db/vtables.tsv Q27AdvMode15CRamblingCamera) stored at +0xc8 by C03869	
+Vtbl_CIntefaceMgr_2d6150	2d6150	vtable of AdvMode::CIntefaceMgr (db/vtables.tsv Q27AdvMode12CIntefaceMgr) stored at +0 by C03701	

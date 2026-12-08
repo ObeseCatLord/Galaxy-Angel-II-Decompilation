@@ -1,0 +1,17 @@
+# Translation waves
+
+One row per merged wave (the merge script appends rows). A wave is one or more translator slices gated together on all
+five discs; "natives" counts the functions it added, "total" the native functions after the merge.
+
+| Wave | Date | Slices (owner) | Natives | Gate | Total | Notes |
+|---|---|---|---|---|---|---|
+| t1+t2 | 2026-12-04 | t1 game, t2 common | 49 | L1 five discs, 0 mismatches | 610 | first Sonnet translator wave |
+| I1, I2 | 2026-12-05 | infrastructure | - | full five-disc L1 + corrupt control | 610 | L0 replay; native indirect calls, C05302 without declines |
+| t6 | 2026-12-05 | axl | 21 | L1 five discs, 0 mismatches | 632 | |
+| t5 | 2026-12-05 | common | 23 | L1 five discs, 0 mismatches | 655 | |
+| t4 | 2026-12-05 | game | 25 | L1 five discs, 0 mismatches (after per-disc offset fixes) | 680 | first gate: Game_AddressOf5C54 offset differs per disc |
+| t3 | 2026-12-05 | game | 24 | L1 five discs, 0 mismatches (after per-disc offset fixes) | 704 | C02209 skipped (data absent on zettai) |
+| w2 | 2026-12-05 | t7-t14 (game x5, common x2, axl) | 184 | L1 five discs, 2889 pass, 0 mismatches | 888 | first integration-tree gate; Common_SetWord4 name clash fixed |
+| w3 | 2026-12-05 | t15-t18 (game x2, common, unknown) + fix | 96 | L1 five discs, 3118 pass, 0 mismatches | 984 | Game_SetRecordFlag* index made 64-bit |
+| w4 | 2026-12-08 | t19-t22 (game, game, sce, unknown) | 98 | L1 five discs, 385 rows pass, 0 mismatches | 1082 | Five completed scenario receipts; wave coverage counts sampled entries. |
+| w5 | 2026-12-08 | t23 and t24 (game handlers) | 50 | L1 five discs, 250 rows pass, 0 mismatches | 1132 | Five completed gameplay scenarios and unit suites; per-cluster L1 coverage records completed samples. |

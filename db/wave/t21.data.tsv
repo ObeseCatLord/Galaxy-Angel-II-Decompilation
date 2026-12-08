@@ -1,0 +1,16 @@
+name	zettai_addr	note	override
+Word_2d2518	2d2518	word compared by C05939 (and cleared at +4 by C05793)	
+Word_2d251c	2d251c	word cleared by C05793 (the word after Word_2d2518)	
+Word_2d25bc	2d25bc	word cleared by C05896 (sceFsReset)	
+Word_2d25d8	2d25d8	word set to -1 by C05940 (sceSifLoadFileReset)	
+Word_2d25dc	2d25dc	pointer-sized word read by C05939 (the word after Word_2d25d8)	
+Word_833ba8	833ba8	4-byte area cleared by C05896	
+Word_834068	834068	4-byte area cleared by C05940 and compared by C05939	
+Table_2edef0	2edef0	first of three 16-byte tables C05134 indexes with env bytes 0-2	
+Table_2edf00	2edf00	second byte table of C05134 (indexed by env byte 1)	
+Table_2edf10	2edf10	third byte table of C05134 (indexed by env byte 2)	
+Buf_825710	825710	0x14-byte copy of the env made by C05134	
+Table_2d19c8	2d19c8	10-entry table of 16-byte records read by C05284	
+Obj_832400	832400	static object whose word +0x28 is the head of the RPC queue list (C05877)	
+Node_836100	836100	64 16-byte nodes linked by C06023 (the head word follows at +0x400)	
+Word_836500	836500	head word of the list built by C06023 (= Node_836100 + 0x400)	

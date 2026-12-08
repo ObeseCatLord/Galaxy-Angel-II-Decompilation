@@ -1,6 +1,8 @@
 # Agents working on this decompilation
 
 Re-read this file before each function. The full rules are `docs/CONVENTIONS.md`; this is the short form.
+A session that coordinates the work (claims, gates, merges) starts from `HANDOFF.md` instead and rewrites it before it
+stops; `docs/WAVES.md` logs every merged wave.
 
 ## What you are doing
 Replacing one function of the Galaxy Angel II PS2 programs (a cluster `Cnnnnn`, shared by up to five discs) with

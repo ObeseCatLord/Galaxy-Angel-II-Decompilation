@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+SlotTable_2cf990	2cf990	word table of 8 entries indexed (a*4+b)*4 next to the slot tables of C05000, exchanged by C05006 (lui 0x2d / addiu -0x670 on zettai)	
+VtblClassTypeInfo_2d6680	2d6680	virtual table stored at +4 by C05572 (__class_type_info constructor; lui 0x2d / addiu 0x6680 on zettai)	
+VtblUserTypeInfo_2d66e0	2d66e0	virtual table stored at +4 by C05574 (__user_type_info constructor; lui 0x2d / addiu 0x66e0 on zettai)	

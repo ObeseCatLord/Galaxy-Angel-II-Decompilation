@@ -1,0 +1,2 @@
+C05810	sceIDC (_sceIDC): CACHE instructions and mfc0 TagLo (COP0 access), tagged by the cache-line loop; not translatable as a native
+C05812	mfc0 Status (COP0 access): the function returns the inverted Status.EIE-style bit; skipped per the COP0 rule (a one-liner with ga2::cop0::status() if the coordinator wants it)

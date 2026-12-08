@@ -1,0 +1,26 @@
+name	zettai_addr	note
+Word_C01563	007eb400	program word cleared by C01563 when both whole-register arguments match
+Word_C01629	007eb8d8	program word cleared by C01629 when both whole-register arguments match
+Word_C01760	007eb410	program word cleared by C01760 when both whole-register arguments match
+Word_C01775	007eb418	program word cleared by C01775 when both whole-register arguments match
+Word_C01790	007eb420	program word cleared by C01790 when both whole-register arguments match
+Word_C01829	007eb428	program word cleared by C01829 when both whole-register arguments match
+Word_C01841	007eb430	program word cleared by C01841 when both whole-register arguments match
+Word_C01854	007eb438	program word cleared by C01854 when both whole-register arguments match
+Word_C01862	007eb440	program word cleared by C01862 when both whole-register arguments match
+Word_C01868	007eb448	program word cleared by C01868 when both whole-register arguments match
+Word_C01884	007eb450	program word cleared by C01884 when both whole-register arguments match
+Word_C01963	007eb4c8	program word cleared by C01963 when both whole-register arguments match
+Word_C01979	007eb4d8	program word cleared by C01979 when both whole-register arguments match
+Word_C02005	007eb4e0	program word cleared by C02005 when both whole-register arguments match
+Word_C02049	007eb4f0	program word cleared by C02049 when both whole-register arguments match
+Word_C02057	007eb4f8	program word cleared by C02057 when both whole-register arguments match
+Word_C02072	007eb500	program word cleared by C02072 when both whole-register arguments match
+Word_C02087	007eb508	program word cleared by C02087 when both whole-register arguments match
+Word_C02101	007eb510	program word cleared by C02101 when both whole-register arguments match
+Word_C02115	007eb518	program word cleared by C02115 when both whole-register arguments match
+Word_C02130	007eb520	program word cleared by C02130 when both whole-register arguments match
+Word_C02201	007eb530	program word cleared by C02201 when both whole-register arguments match
+Word_C02215	007eb580	program word cleared by C02215 when both whole-register arguments match
+Word_C02233	007eb540	program word cleared by C02233 when both whole-register arguments match
+Word_C02249	007eb550	program word cleared by C02249 when both whole-register arguments match
