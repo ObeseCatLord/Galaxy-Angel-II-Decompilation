@@ -35,38 +35,36 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 1132 of 7380 (15.34%) |
-| Native code bytes | 8.16% |
-| Verified on all five discs (L1) | 613 functions, 4.03% of bytes |
-| Last merged wave | w5 (t23 and t24 (game handlers)), 2026-12-08 |
+| Native functions | 1182 of 7380 (16.02%) |
+| Native code bytes | 8.23% |
+| Verified on all five discs (L1) | 663 functions, 4.10% of bytes |
+| Last merged wave | w6 (t25 and t26 (game handlers)), 2026-12-08 |
 <!-- progress:end -->
 
 ## State (2026-12-08)
-- The decomp goal is paused as requested on December 8. The accepted source
-  ends at Wave 5. The gameplay, replay and finalization supervisors have
-  stopped. Resume them in dependency order at the recorded pins. Wave 6
-  was partway through Mugen 2 and needs a fresh capture for that disc.
-  The MPEG lane retains an unfinished merge of `2a28332` into `2bd9535`,
-  with a conflict in the IPU stock fixture. The separate C05822 lane
-  at `0ff573c` retains uncommitted fixture work. Neither has a receipt.
-- **Accepted wave:** w5 at `849502b` adds 50 game handlers from t23 and
+- The decomp goal resumed on December 8. Wave 6 is the latest accepted
+  wave at source merge `963164f` and receipt commit `2a0be75`. All five
+  endpoints and binary hashes passed. The 50 handlers have 250 L1 rows
+  with zero mismatches. Eigou 1 reached 26,000 vsyncs and checked 968
+  clusters, including all 50 of the new handlers. Independent Wave 6
+  L0 and the remaining Wave 5 L0 replays are running. Wave 7–9
+  supervisors continue in dependency order.
+  The C05822 proof at `b7ae465` reached setup on all five discs. Its
+  synthetic halt address lay outside the generated dense table. The
+  fixture and the C05822 CreateSema delay slot are being corrected.
+- Wave 5 at `849502b` adds 50 game handlers from t23 and
   t24. All five binary hashes and scenario endpoints passed. Each disc
   covered all 50 handlers, for 250 L1 passing rows with zero mismatches.
   Eigou 1 reached 26,000 vsyncs and checked 918 clusters, including all of
   Wave 5. The merge is `4fda214` and the receipt update is `c6c90be`.
-  Independent L0 replay restarted as `ga2-decomp-w5-l0-resume`.
-  Zettai and Mugen 1 each replayed all 50 candidate functions with zero
-  failed or invalid snapshots. Across the two discs, 23 function/disc
-  pairs had held-out passes and 77 had visible passes only. The remaining
-  three discs are in the replay queue.
+  The independent L0 replay has passed all 50 candidate functions on
+  Zettai, Mugen 1 and Mugen 2 with zero failed or invalid snapshots.
+  Across those discs, 41 function/disc pairs had held-out passes and 109
+  had visible passes only. The two Eigou replays are pending.
 - Wave 6 `1313774` and Wave 7 `3a93470` passed their unit suites.
-  Wave 6 passed its post-Wave-5 static scan again. Zettai and Mugen 1
-  each reached 5,200 vsyncs and checked all 50 candidates with zero
-  mismatches. Both binary hashes passed revalidation. The remaining
-  three discs run under `ga2-decomp-w6-l1-resume`. The previous
-  partial Mugen 2 snapshots are kept outside the new replay manifest.
-  Wave 6 and 7 finalizers require passing coverage for every candidate
-  on every disc where it exists.
+  The previous partial Wave 6 Mugen 2 snapshots remain outside the
+  accepted replay manifest. Wave 7's finalizer requires passing
+  coverage for every candidate on each disc where it exists.
   The Wave 6–8 finalizers and replays wait on their matching supervisors.
   Wave 7 follows Wave 6 acceptance. Wave 8 `0c0c6d9` integrates 49 functions
   from Luna slices t29 and t30. The link audit found the same two missing symbols across all five discs.
@@ -555,8 +553,10 @@ Wave 9 candidate pairs for the eventual capture and replay receipts.
   C05801 sbrk and its EndOfHeap and errno dependencies. All five
   discs passed the generated blocked-wait, startup semaphore,
   syscall table and sbrk comparisons at runtime `85f1de0`.
-  The combined unit suite passed 6,222,305 checks. Gameplay
-  acceptance remains open.
+  The combined unit suite passed 6,222,305 checks.
+  All five gameplay binaries match the SHA-256 manifest after build
+  cleanup. The runtime suite passed 770 tests and the host sound suite
+  passed. Gameplay acceptance remains open.
 - The profiled SDK candidate `b6502a0` composes C04431/C04433/C04435
   and repairs the registered memclr dependency C05131. Its source,
   directed tests and expanded private generated proof passed syntax
@@ -595,10 +595,18 @@ Wave 9 candidate pairs for the eventual capture and replay receipts.
   C05341 IPU init passes on all five discs, including forced checkpoints.
   All 1,272 comparisons for 159 default event wrappers also pass after
   correcting the fixture's synthetic guest stack pointer.
-- The isolated C05247 MPEG initializer is staged at `72e0af0` with a
-  generated stock comparison at `2bd9535`. Source and fixture passed
-  syntax checks on all five discs. The five-disc comparison remains
-  pending after combining the corrected IPU fixture.
+- C05247 MPEG initializer candidate `5042933` combines the corrected IPU
+  fixture with epoch-aware nested calls. The generated stock comparison
+  passed on all five discs at runtime `85f1de0`, with three COP0 states
+  and two forced checkpoint locations per disc. The linked proof binaries
+  and receipts remain available after compiler object cleanup. The 13
+  special event wrappers at `1397888` passed all 130 comparisons on
+  the same runtime. The fixture now sign-extends the stock store offsets.
+  All 65 decoded addresses were checked against the generated stores.
+  Linked binaries and both sets of receipts remain after object cleanup.
+  Wave 11 candidate `ac15ac6` stages those 13 wrappers on the same
+  native callees. All 65 bindings and five-disc syntax passed. Its
+  revalidation runs under `ga2-decomp-special-event-wave11-stock`.
   The five-disc C05827 StartThread comparison for `9016b45` reached
   the same successful nonpreempting case on every disc and confirmed
   equal 56 EE cycles. It failed on t0, which stock fills with the
@@ -625,8 +633,9 @@ Wave 9 candidate pairs for the eventual capture and replay receipts.
   timing and the C05366 negative-thread-ID path still need runtime
   verification. InitThread `0ff573c` preserves the stock positive-ID
   return of -1, adds the raw frame and delay slots and passes syntax
-  on all five discs. It still needs its CreateSema/CreateThread failure
-  cases and the successful scheduler handoff compared against stock.
+  on all five discs. Fixture `232b9eb` covers that return, injected
+  CreateSema failure, real thread-ID exhaustion and successful preemption
+  by the new kernel-top thread.
   C04409 is under separate ABI review.
 
 - The original 80-byte guarded derived RTTI shape matched 64
@@ -641,11 +650,20 @@ Wave 9 candidate pairs for the eventual capture and replay receipts.
   In all 282 failures a checkpoint within the parent left the
   native path eight cycles short. `d59a4b3` restores the separate
   dispatcher return across that boundary. The pinned retry with runtime
-  `7338761` passed all 1,692 comparisons. Integration into
-  the newer wave tree remains open. Four additional wrappers use C06188 or C06669
-  from separate candidate branches. The fifth uses C06427, whose
-  registered stock body is 80 bytes with a separately registered
-  second return, while the historical cluster extent is 364 bytes.
+  `7338761` passed all 1,692 comparisons. Wave 11 integration
+  `729a30e` stages the 59 wrappers, 24 parents, and C05573 over
+  `bf8c5c2`. All 282 stock bindings, the thunk check, and five-disc
+  syntax passed. Revalidation at runtime `85f1de0` is queued under
+  `ga2-decomp-rtti-wave11-stock`.
+- The separate exception RTTI candidate `74b51db` adds the existing
+  C06669 parent and C06656, C06659 and C06671. All 15 new physical
+  bindings passed the generated audit and five-disc syntax checks.
+  Its 1,782 comparisons are queued at runtime `7338761`.
+  C06597 uses C06188. C06505 uses C06427, whose actual 80-byte body
+  has JAL continuations at +0x24 and +0x3c. The separately registered
+  +0x3c symbol is the second return, and the old 364-byte extent includes
+  other registered entries. C06427 work proceeds with C06188 in an
+  isolated candidate.
 
 - Runtime `762dc74` admits StartThread (0x22) to the native-owned
   scheduler continuation path. A regression test distinguishes
@@ -657,8 +675,12 @@ Wave 9 candidate pairs for the eventual capture and replay receipts.
   with zero failures. `559fc86` combines the C05827 review source
   with those pins and preserves packed lanes, ordered guest
   effects and the dispatcher return. Its five-disc wrapper comparison
-  passed. C05822 InitThread still needs its own
-  success, failure and preemption comparisons.
+  passed, including in the initial C05822 composition `b7ae465`
+  at runtime `762dc74`. The C05822 fixture stopped before executing
+  its first case because synthetic PC 0x007a0b00 was outside the dense
+  table. Static review also found the CreateSema JAL delay slot must
+  set r18 (s2) with the signed-low-adjusted LUI base. The source
+  currently sets r19 and truncates the high half on three discs.
 
 1. Verify the independent Wave 5 L0 replay against the accepted L1 merge.
 2. Track Wave 6 through Wave 8 acceptance and the queued Wave 9 gameplay capture.

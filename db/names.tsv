@@ -1131,3 +1131,53 @@ Game_ClearWordOnEvent1FFFF_C02504	C02504	i32(i64 a0, i64 a1)	game/w_t24_event_wo
 Game_ClearWordOnEvent1FFFF_C02510	C02510	i32(i64 a0, i64 a1)	game/w_t24_event_words.cpp	literal; exact full-width comparisons, original LUI or addiu result, and one word store	
 Game_ClearWordOnEvent1FFFF_C02516	C02516	i32(i64 a0, i64 a1)	game/w_t24_event_words.cpp	literal; exact full-width comparisons, original LUI or addiu result, and one word store	
 Game_ClearWordOnEvent1FFFF_C02531	C02531	i32(i64 a0, i64 a1)	game/w_t24_event_words.cpp	literal; exact full-width comparisons, original LUI or addiu result, and one word store	
+Game_ClearWordOnEvent1FFFF_7eb668	C02547	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb670	C02564	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb678	C02574	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb680	C02581	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb688	C02591	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb690	C02598	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb698	C02608	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb6a0	C02617	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb6a8	C02624	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb6b0	C02634	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb6c0	C02657	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb6c8	C02667	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb7a0	C02699	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb7a8	C02710	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb7c0	C02749	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb7c8	C02755	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb860	C02828	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb868	C02942	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb870	C02951	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb878	C02960	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb880	C02986	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb888	C02995	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb890	C03002	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb898	C03010	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_7eb8a0	C03016	i32(i64 a0, i64 a1)	game/w_t25_events.cpp	literal: clears word on exact event args and preserves v0 delay-slot result	
+Game_ClearWordOnEvent1FFFF_C03023	C03023	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03029	C03029	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03035	C03035	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03047	C03047	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03291	C03291	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03329	C03329	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03340	C03340	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03381	C03381	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03427	C03427	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03499	C03499	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03532	C03532	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03548	C03548	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03559	C03559	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03574	C03574	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03599	C03599	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03651	C03651	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03666	C03666	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03676	C03676	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03700	C03700	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03715	C03715	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03781	C03781	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03868	C03868	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03919	C03919	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03948	C03948	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_ClearWordOnEvent1FFFF_C03987	C03987	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	

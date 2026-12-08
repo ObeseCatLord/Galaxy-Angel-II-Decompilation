@@ -15,3 +15,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w3 | 2026-12-05 | t15-t18 (game x2, common, unknown) + fix | 96 | L1 five discs, 3118 pass, 0 mismatches | 984 | Game_SetRecordFlag* index made 64-bit |
 | w4 | 2026-12-08 | t19-t22 (game, game, sce, unknown) | 98 | L1 five discs, 385 rows pass, 0 mismatches | 1082 | Five completed scenario receipts; wave coverage counts sampled entries. |
 | w5 | 2026-12-08 | t23 and t24 (game handlers) | 50 | L1 five discs, 250 rows pass, 0 mismatches | 1132 | Five completed gameplay scenarios and unit suites; per-cluster L1 coverage records completed samples. |
+| w6 | 2026-12-08 | t25 and t26 (game handlers) | 50 | L1 five discs, 250 rows pass, 0 mismatches | 1182 | Five completed gameplay scenarios and unit suites; per-cluster L1 coverage records completed samples. |
