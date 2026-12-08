@@ -17,6 +17,10 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   build at a time via the build lock); game runs only through `gamerun.sh` (game lock, 6 GB scope), silent and private
   (hidden display, null-sink audio, WAYLAND_DISPLAY unset, scratch memory cards). Never GCC, never an uncapped build,
   never the user's own settings or saves.
+- **Build cleanup:** the local maintenance job runs `python3 -I run/coord/prune-build-objects.py --apply`
+  from the private native-decomp area every four hours. It takes the build lock without waiting and
+  prunes compiler objects from idle CMake/Ninja trees after 24 hours. Keep linked binaries for
+  receipt hash checks and replay, and retain source, capture manifests, logs and test evidence.
 - **Processes:** kill exact PIDs only (no `pkill -f`); no `bash -c` with spliced variables; no sleep loops (wait on a
   PID or a background-task notification).
 - **Pipeline scripts** (`gate.sh`, `mkwork.sh`, `build.sh`, `gamerun.sh`, `n5t6run.sh`, ...) are never edited while a
@@ -36,16 +40,26 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 <!-- progress:end -->
 
 ## State (2026-12-08)
-- The current coordinator is using Luna agents at the user's request. Work and receipts remain local this session.
+- The user paused work on December 8. The Luna agents, gameplay runs and proof builds were stopped.
+  Completed receipts and candidate commits are retained locally. Status below records completed checks and the
+  order of the paused queues.
 - **Accepted wave:** w5 at `849502b` adds 50 game handlers from t23 and
   t24. All five binary hashes and scenario endpoints passed. Each disc
   covered all 50 handlers, for 250 L1 passing rows with zero mismatches.
   Eigou 1 reached 26,000 vsyncs and checked 918 clusters, including all of
   Wave 5. The merge is `4fda214` and the receipt update is `c6c90be`.
-  Independent L0 replay is active under PID 1303407.
+  Independent L0 replay restarted as `ga2-decomp-w5-l0-resume`.
+  Zettai and Mugen 1 each replayed all 50 candidate functions with zero
+  failed or invalid snapshots. Across the two discs, 23 function/disc
+  pairs had held-out passes and 77 had visible passes only. The remaining
+  three discs are in the replay queue.
 - Wave 6 `1313774` and Wave 7 `3a93470` passed their unit suites.
-  Wave 6 passed its post-Wave-5 static scan and is waiting on the game
-  lock for its first scenario. Wave 7 follows Wave 6 acceptance. Wave 8 `0c0c6d9` integrates 49 functions
+  Wave 6 passed its post-Wave-5 static scan again. Zettai and Mugen 1
+  each reached 5,200 vsyncs and checked all 50 candidates with zero
+  mismatches. Both runs passed the binary hash check. The other
+  three discs remain under `ga2-decomp-w6-l1-resume`.
+  The Wave 6–8 finalizers and replays wait on their matching supervisors.
+  Wave 7 follows Wave 6 acceptance. Wave 8 `0c0c6d9` integrates 49 functions
   from Luna slices t29 and t30. The link audit found the same two missing symbols across all five discs.
   The pinned revision restores C01583, fixes the C04062 declaration match, and sizes the C01583 fixture
   through the last valid record on each disc. All 762 runtime checks passed after linking. The
@@ -324,9 +338,16 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   None is installed in master, Wave 9, or Wave 10. C05755 and C05759
   have both physical entries translated at `28a9105`. The isolated
   `e949b6c` differential binds and checks all four entry addresses
-  individually. Its five-disc build is queued. Production registration
-  and receipts need explicit entry identity because thunk generation
-  and capture accounting currently key on the cluster anchor.
+  individually. Its five-disc build resumed. The isolated production
+  update `418b36b` emits a separate native thunk per physical entry.
+  All ten per-disc secondary addresses matched stock registration.
+  Runtime `c419f93` carries the guest address in L1 and L0 receipts,
+  and `e7522a7` requires every address before granting an L1 pass.
+  An isolated build of those pins and the focused proofs is queued.
+  The standalone physical entry gate passed synthetic positive and
+  negative capture tests. It rejects repeated anchor entries, wrong
+  addresses and binary hash changes. Runtime child `7b63a2d` adds a
+  two-address shared-cluster L1 regression and still needs execution.
 - Luna staged C05496 `a648d21` with directed bit-pattern and call-timing checks.
   It is syntax-checked. Audit the stock temporary-register effects of
   C05543/C05544/C05545 before integration. Luna's C05496 stock proof
@@ -372,7 +393,9 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   `85f1de0` the exact 15-function composition passed 6,221,935 unit
   checks plus all five generated Timer 2 and blocked heap-lock proofs.
   Its cluster manifest matches the 15 additions and preserves every
-  prior Wave 9 metadata row. Gameplay acceptance remains pending.
+  prior Wave 9 metadata row. The five gameplay binaries and runtime
+  and sound tests are building under `ga2-decomp-w10-game-binaries`.
+  Gameplay acceptance remains pending.
   C05801 sbrk is implemented at `b3e36a4`.
   The focused runner initially rejected three inherited zero-cycle metadata
   rows. `d6ce33d` adds the existing generator support. The rebuilt Zettai
@@ -500,10 +523,14 @@ mismatches (e.g. `Game_AddressOf5C54` on m2A: 80).
 
 ## Next steps
 
-The user paused the project on December 8. The active captures, replay
-supervisors, and pending proof sessions were stopped. Recheck the retained
-logs and sealed pins before restarting. A partial Wave 6 Zettai run is
-present and still needs a completed capture.
+Resume Waves 6–9 from their sealed pins. Wave 6 has completed Zettai and
+Mugen 1 receipts and a partial Mugen 2 capture. The Wave 9 replay requires
+its completed capture and private snapshot manifest. Recheck the retained
+logs before restarting the syscall initializer, four thread entries and
+C06074 wrong-target proofs.
+The private coverage audit tracks L1 and L0 separately by cluster and disc.
+It confirms all 250 Wave 5 L1 pairs and enumerates the 1,466 required
+Wave 9 candidate pairs for the eventual capture and replay receipts.
 
 - C05801 `609c6aa` passed the sealed generated comparison on all five
   discs after `b22d03b` corrected the saved EIE mask.
@@ -511,6 +538,46 @@ present and still needs a completed capture.
   warm path on all five discs at 40, 24 and 16 EE cycles respectively.
 - C05508 `c0910d1` passed 359 scoped assertions in each of Mugen 1,
   Eigou 1 and Eigou 2. The C05496 polynomial dependency closure remains open.
+- Wave 11 `bf8c5c2` composes six functions over Wave 10. It brings
+  together the CRT startup semaphore and syscall table leaves with
+  C05801 sbrk and its EndOfHeap and errno dependencies. Its combined
+  five-disc generated comparisons and unit suite are queued at
+  runtime `85f1de0`.
+- The profiled SDK candidate `b6502a0` composes C04431/C04433/C04435
+  and repairs the registered memclr dependency C05131. Its source,
+  directed tests and expanded private generated proof passed syntax
+  on all five discs. One focused build follows Wave 11 to verify all
+  four.
+- The isolated DMA/IPU tree at `e288b8a` adds C05133 sceDmaReset
+  (`5603ae5`) and C05341 sceIpuInit (`485b474`). Raw instruction
+  counts and all differing operands were checked across five discs.
+  The stock fixtures bind three DMA continuations and all eight IPU
+  read checkpoints. They compare DMA register state, the environment
+  and stack, IPU state and complete guest return contexts. C05134
+  also has four distinct validation-return cases and a success case.
+  All five source and generated proof syntax checks passed. Both Luna
+  guest-entry dependencies are integrated. C05134 `c4cd9e7` preserves
+  the five pre-validation reads and distinct return slots. C05340
+  `631faac` is integrated with `aeb442d`, which preserves MMIO PCs
+  and applies self-timing only to the moved helper.
+- The default event wrapper family adds 159 profiled wrappers
+  (`c8fafac`) and binds all 636 physical entries and return
+  continuations to generated stock (`de216b2`). The selected callees
+  share the audited one-word store shape and an i32 return. Each
+  fixture compares the stock and native result, neighboring words,
+  stack frame, full CPU context and cycles, with and without a forced
+  preemption at the JAL. Both source and proof pass syntax on all five
+  discs. The combined `76b13d3` device and event suite waits for the
+  profiled SDK supervisor before allocating a single capped build.
+  It stages 161 new functions over the profiled SDK base and updates
+  one timing row. Runtime and gameplay acceptance remain open.
+
+- The isolated C05247 MPEG initializer is staged at `72e0af0` with a
+  generated stock comparison at `2bd9535`. Source and fixture passed
+  syntax checks on all five discs. Run the comparison after the
+  combined device and event proof. C05827 StartThread has a separate
+  source and proof candidate at `9016b45`. The next exposed callers
+  include C05366 and C05822, whose work was paused.
 
 1. Verify the independent Wave 5 L0 replay against the accepted L1 merge.
 2. Track Wave 6 through Wave 8 acceptance and the queued Wave 9 gameplay capture.
