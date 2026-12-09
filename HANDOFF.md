@@ -2279,9 +2279,13 @@ directive table. Using the C05686 base corrected it. All 4,405
 directed stock comparisons, 105 exact-charge lockstep samples
 and 105 isolated fixture replays passed across five discs.
 The receipts verified after cleanup reclaimed 208 MiB.
-The pinned Zettai gameplay executable build is running. It
-will retain its binaries and hashes and prune compiler objects
-before the gameplay pilot.
+The pinned Zettai executable and runtime library linked and
+verified after pruning 637 MiB of compiler objects. A Zettai
+pilot is queued behind the existing Wave 7 gameplay chain.
+It selects C05685 and will collect a 5,200-frame exact-charge
+lockstep run, isolated replay and a corrupt-result control.
+Baseline profiles already record C05685 entries on all five
+discs, supporting a wider gate after the Zettai pilot.
 
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
