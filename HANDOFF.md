@@ -1562,6 +1562,24 @@ and freeing 193 MiB. The proof checkout returned to
 allocator wrapper, C05621 record table and C05653 buffer
 initialization. C05640 still awaits gameplay verification.
 
+Wave 11 caller candidate `f7bd3dc` adds C05637
+default-reent allocation and C05653 lazy buffer initialization.
+Forty generated-stock comparisons passed on five discs at
+runtime `85f1de0`. They cover recursive locking, semaphore
+acquire and release, growth and exhaustion, and all three
+buffer outcomes. The failure fixture checks that C05801
+writes the error into the default reentrant record when
+D01233 points there, while the shared errno word stays zero.
+The buffer test checks the 32 zeroed words and guard words.
+Gameplay verification remains open.
+
+The 45 allocator proof receipts and five baseline sbrk
+executables verified before and after freeing 194 MiB of
+compiler objects. The proof checkout returned to `609c6aa`.
+The next private dossiers describe the C05638 free wrapper
+and C05654 signal-handler slot exchange. ELF comparison
+confirmed they differ only by relocations across five discs.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
