@@ -130,8 +130,12 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   Eigou 1 45/47, and Eigou 2 48/50. The new Zettai and Eigou receipts and snapshot hashes
   verified. Mugen 1's replacement run passed the opening movie and reached
   21,600 vsyncs with zero mismatches. It added C01573 and brought Mugen 1 to
-  31/50, raising Wave 7 to 186/230 pairs. The receipt and all 1,647 snapshot
-  hashes verified, including 380 held out. A separate Mugen 1 capture uses a
+  31/50. The receipt and all 1,647 snapshot hashes verified, including
+  380 held out. The composed Zettai map route reached 6,500 vsyncs with
+  zero mismatches and added C01501. Zettai now covers 24/40 pairs and
+  Wave 7 covers 187/230. The receipt and all 1,229 map snapshots
+  verified, including 299 held out. The prebattle route is queued next
+  for Zettai. A separate Mugen 1 capture uses a
   guest-clocked version of the archived title-to-tutorial button sequence to
   seek battle coverage. That route passed pin and input preflight as `m1F`.
   The primary isolated replay is queued under `ga2-decomp-w7-composed-primary-l0`.
@@ -198,6 +202,17 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   The five-disc Wave 11, 12 and 13 suites are queued in that order
   behind the verified Wave 10 receipt. They cover startup and sbrk,
   RTTI wrappers, event handlers, and RPC packet allocation.
+  The post-Wave 13 frontier audit compared stock route profiles on each
+  applicable disc and excluded existing staged work. Of the resulting ten
+  candidates with full profile coverage, all still need a staged callee.
+  The three common to all discs are C04666, C01376, and C05556. The private
+  dossiers distinguish dependencies on accepted source from the staged
+  implementations. C04666 has at least 48 observed calls on every disc
+  and depends on Wave 9's C04665. Its 52 original words agree across
+  all five discs after resolving the manager address and three JAL
+  relocations. The private dossier records the current-range, alternate-range,
+  and exhaustion paths and the required register, frame, and cycle checks.
+  The profile ranking guides route selection for the gameplay gate.
   The older Wave 8 revision `0c0c6d9` integrates 49 functions
   from Luna slices t29 and t30. The link audit found the same two missing symbols across all five discs.
   The pinned revision restores C01583, fixes the C04062 declaration match, and sizes the C01583 fixture
