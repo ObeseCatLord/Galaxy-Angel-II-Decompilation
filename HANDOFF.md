@@ -2930,9 +2930,19 @@ per-disc binding addresses match their original owners.
 The registry checks and all 30 registered wake regressions
 passed on all five discs in
 `w11-diagnostic-fragment-registry-4caf6f8.6dX2HD`.
-The generated game tables still need the provider hookup
-and scoped arithmetic and float dispatch before gameplay
-activation.
+Runtime candidate `4aa2ede` and decomp candidate `75a908c`
+select the native arithmetic and nested float handlers at
+the formatter's original call sites. The registered proof
+leaves all eight shared helper bindings on their original
+functions. The registry checks and 30 registered wake
+comparisons passed on all five discs, with identical
+dispatcher PCs and timestamps. The sealed receipts are
+`w11-diagnostic-fragment-registry-75a908c.0HcDrQ` and
+`w11-formatter-scoped-call-match.u4nzpj8_`. These are
+regressions of existing ledger cases.
+The generated game tables still need the provider hookup.
+Wakes inside calls require native resumption at the
+aggregate return links, and effect replay remains open.
 
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
