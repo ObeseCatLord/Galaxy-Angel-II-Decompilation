@@ -2663,9 +2663,18 @@ return accumulation, complete context, stack, emission
 sequence and elapsed cycles match stock. Receipt
 `w11-diagnostic-emission-stock-8a5bc2d.QOxGc4` includes
 the earlier diagnostic regressions on runtime `01a60a5`.
-The runs finish at the next formatter iteration. The
-outer loop, null-string emission, and the final
-terminator still await full native integration.
+The field-only runs finish at the next formatter iteration.
+
+Candidate `49595e3` composes the shared diagnostic formatter
+from guest entry through the next directive and final return.
+All 55 full-call comparisons passed across five discs on runtime
+`01a60a5`. The cases cover empty input, literals, mixed directives,
+escaped percent, padding, precision, a null string, and incomplete
+directives. The callback sequence includes the trailing zero.
+Guest registers, stack, cycle counts, and accumulation match stock.
+The earlier directed checks and isolated fixtures also pass in
+receipt `w11-diagnostic-complete-stock-49595e3.O1wQKf`. Decimal and
+floating-point conversions and gameplay verification remain open.
 
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.

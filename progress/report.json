@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 10,
-    "checks_passed": 695,
+    "batches": 11,
+    "checks_passed": 750,
     "latest_batch": {
-      "id": "diagnostic-field-emission",
-      "summary": "Diagnostic prefix, padding, and payload emission",
-      "checks_passed": 90
+      "id": "diagnostic-formatter-outer",
+      "summary": "Diagnostic formatter entry, iteration, and return",
+      "checks_passed": 55
     }
   }
 }
