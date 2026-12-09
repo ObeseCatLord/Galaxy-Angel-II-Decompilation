@@ -2140,6 +2140,19 @@ Floating-point conversion integration, vector output and gameplay
 verification remain open. Cleanup reclaimed 200 MiB of build
 objects and preserved the proof logs and current executables.
 
+C05686 now composes the floating-point helpers through measured
+length at candidate `d4e8d46` on runtime `85f1de0`. All 3,655
+directed comparisons passed across five discs, including 155 new
+cases. They verify exponent selection and bytes, sign handling,
+alternate form, and the original formatting of finite values,
+zero, infinities, and NaNs. The first run matched guest state but
+expected the smallest subnormal to retain its magnitude. The
+original formats it as zero. The corrected suite verifies both
+ends of the subnormal range and the smallest normal value. Vector
+assembly, stream output and gameplay verification remain open.
+Cleanup reclaimed 200 MiB and preserved the proof logs and current
+executables.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
