@@ -2165,6 +2165,18 @@ resumption after a drain still need integration and gameplay
 verification. Cleanup reclaimed 201 MiB and preserved the proof
 logs and current executables.
 
+C05686 at candidate `7bcd63f` on runtime `85f1de0` also
+assembles fixed and scientific floating-point output vectors
+through the first drain. All 3,990 directed comparisons passed
+across five discs, including 170 new cases for digit, decimal
+marker, zero-padding and exponent spans, infinities and NaNs,
+and eight-entry drain boundaries. Checks include the retail
+difference between the locale decimal marker and the literal dot
+in different output paths. The writer callbacks, continuation
+after a drain, the temporary unbuffered stream and gameplay
+verification remain open. Cleanup reclaimed 201 MiB and
+preserved the proof logs and current executables.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
