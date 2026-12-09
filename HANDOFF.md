@@ -1687,6 +1687,25 @@ before and after freeing 200 MiB of compiler objects. The proof
 checkout returned to `609c6aa`. The next private dossier maps the
 reentrant file open, seek and close stubs and their callbacks.
 
+Wave 11 candidate `991b8b8` covers seven shared stdio routines.
+It adds the reentrant open, seek and close wrappers, two leaf
+stubs, and the stream seek and close callbacks. The 50 directed
+comparisons with generated stock passed across all five discs
+at runtime `85f1de0`. They cover three errno pointer relationships,
+signed descriptors, cache invalidation and close tail transfer.
+The first run isolated a wrong return PC in the seek callback.
+The final run matches the JR address, full register state, stack,
+memory and cycles. All seven original bodies match across the discs
+after masking only address relocations. Stock seek always fails,
+so the success branch has no reachable stock fixture. Gameplay
+verification remains open.
+
+The lane reclaimed 184 MiB of build objects. All 100 proof
+receipts and five baseline sbrk executables verified before and
+after cleanup. The proof checkout returned to `609c6aa`.
+The next private dossier maps the two remaining stream callbacks,
+their deeper I/O dependencies and the call-free C05831 ring pop.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
