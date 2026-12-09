@@ -2578,6 +2578,22 @@ also covers the buffered, fractional and serial regressions
 at runtime `01a60a5`. This emitter is within the existing
 C05841 inventory range and awaits full formatter integration.
 
+Candidate `d904201` verifies the native memory and buffered
+emitters through the four retail wrappers C05845–C05848.
+Their formatter and emitter pointers agree across the five
+discs. All 35 end-to-end stock comparisons and 190 nested
+exact-cycle emitter checks passed. Cases cover literal text,
+variadic and list arguments, truncation, zero capacity,
+empty output, buffered line flush and interrupt restoration.
+The native memory entry preserves the original fragment
+returns under the retail formatter so its caller is
+redispatched at the same guest PC. The composed entry used
+by the isolated proof shares the same instruction effects.
+Receipt `w11-diagnostic-output-wrappers-stock-d904201.7ZMjbW`
+includes the earlier emitter replays and altered-return
+controls. C05841 and its four wrappers remain stock in
+these integration comparisons. Gameplay is pending.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
