@@ -2838,8 +2838,23 @@ to supply the field. The sealed receipt is
 `w11-diagnostic-mixed-fragment-stock-2e61ebf.8M6FpP`.
 The dispatch PCs and timestamps match for all 30 cases in
 `w11-formatter-left-match.gld7lduv`.
-The split right-aligned emitters and production registration
-still require integration and gameplay verification.
+Production registration and gameplay verification remain open.
+
+Candidate `0e62ebc` verifies the right-aligned output
+fragments through the surrounding literals after a wake.
+All 80 comparisons across the five discs match the stock
+emitter calls, register state, stack and exact cycles.
+The first fixture expected zeros for `%05.2s`. Both
+implementations correctly emitted spaces for the bounded
+string. The passing rerun checks that case and verifies
+that `%05s` does emit zeros without explicit precision.
+The string scans use native fragments while the character
+and hexadecimal conversions provide stock field input.
+The sealed receipt is
+`w11-diagnostic-mixed-fragment-stock-0e62ebc.MTg10H`.
+All 22 right-aligned owners are visited on each disc.
+Stock and native dispatcher entry PCs and timestamps match
+in the 80 pairs in `w11-formatter-right-match.ec97q0m9`.
 
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
