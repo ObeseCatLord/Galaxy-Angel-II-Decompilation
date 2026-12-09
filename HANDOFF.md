@@ -2911,6 +2911,21 @@ The proof selects the bindings and arithmetic helpers
 explicitly. Automatic gameplay selection and lockstep replay
 of wakes remain open.
 
+Runtime candidate `905b854` lets one selected entry install
+its continuation owners as a group and restores their stock
+bindings when the test entry is removed. Decomp candidate
+`4caf6f8` uses that registry path for the registered
+formatter proof instead of preinstalling its owner map.
+It tests deselection and rejects missing or overlapping
+entries before changing the function table. All 615 of the
+per-disc binding addresses match their original owners.
+The registry checks and all 30 registered wake regressions
+passed on all five discs in
+`w11-diagnostic-fragment-registry-4caf6f8.6dX2HD`.
+The generated game tables still need the provider hookup
+and scoped arithmetic and float dispatch before gameplay
+activation.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
