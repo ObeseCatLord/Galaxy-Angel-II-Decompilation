@@ -1826,6 +1826,19 @@ sbrk executables verified after cleanup. The proof checkout
 returned to `609c6aa`. The private Bigint product and shift
 dossier maps the C05715 and C05717 paths.
 
+The directed stock proof for C05715 (_multiply) and C05717 (_lshift)
+passed at candidate `8ed1902` on runtime `85f1de0`. It ran 385
+comparisons across five discs, including 65 new cases. Both retail
+bodies match across all five discs after normalizing the three
+checked call targets. The comparisons cover both multiply units,
+carry and trim loops, zero fill, capacity growth, and the shift
+operand's return to the free list. The first run matched retail
+guest state but needed a fixture correction for a no-carry shift.
+The candidate awaits gameplay verification. C05716 (_pow5mult) is
+the next Bigint dependency. Cleanup reclaimed 168 MiB of build
+objects. All 130 proof receipts and the five baseline binaries
+verified after cleanup.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
