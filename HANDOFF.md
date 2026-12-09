@@ -2437,6 +2437,21 @@ uses runtime `7e702fa`. The write tests use real Deci2
 sessions with a synthetic callback. The original callback,
 isolated send replay and gameplay verification remain open.
 
+Candidate `3231b4a` adds native C06039 ExSend and
+runs the FILE writer through the original C05832 WRITE
+and WRITE_DONE callback. The tests compare the outgoing
+pointer, residual count and busy word after real packet
+delivery. All 20 callback comparisons and 120 directed
+regressions across five discs passed. Runtime `c2bf3e0`
+serves the recorded ExSend result during the shadow run
+so the host packet is appended once. All 20 exact-cycle
+ExSend samples, five isolated ExSend replays, five corrupt
+controls and 771 runtime tests passed. Receipt
+`w11-terminal-exsend-replay-stock-3231b4a.lrCg5l` covers
+the binaries, fixtures and runtime. C05832 translation,
+isolated replay of the entire send and gameplay verification
+remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
