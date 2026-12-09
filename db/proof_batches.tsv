@@ -28,3 +28,4 @@ diagnostic-radix-character-resume	Diagnostic radix and character conversion cont
 diagnostic-decimal-resume	Diagnostic signed and unsigned decimal continuations	80
 diagnostic-float-resume	Diagnostic floating-point dispatch continuations	55
 diagnostic-registered-resume	Registered formatter resumption after a literal wake	30
+diagnostic-helper-return-wake	Registered formatter wakes at helper returns	25

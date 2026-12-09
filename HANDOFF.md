@@ -2944,9 +2944,18 @@ dispatcher PCs and timestamps. The sealed receipts are
 `w11-diagnostic-fragment-registry-75a908c.0HcDrQ` and
 `w11-formatter-scoped-call-match.u4nzpj8_`. These are
 regressions of existing ledger cases.
-The generated game tables still need the provider hookup.
-Wakes inside calls require native resumption at the
-aggregate return links, and effect replay remains open.
+Candidate `2c0e367` on runtime `4aa2ede` registers the formatter
+and nested float return links. The directed fixture includes
+the stock aliases from the generated game registration tables.
+All 25 new comparisons passed across five discs, including
+wakes around signed and unsigned remainder calls and
+floating-point narrowing and widening. Dispatcher PCs and
+cycles matched at every observed entry. Build, fixture and
+trace hashes verified after object cleanup. Receipts are
+`w11-diagnostic-fragment-registry-2c0e367.Vd6UXR` and
+`w11-formatter-helper-wake-match.95js2k2w`.
+The generated game tables still need the provider hookup and
+gameplay effect replay remains open.
 
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
