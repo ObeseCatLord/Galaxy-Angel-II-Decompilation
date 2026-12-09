@@ -1598,6 +1598,23 @@ dossier records the guest register and checkpoint effects needed
 to compose memset with the C05621 record-table caller. Its 192
 stock bytes match across all five discs.
 
+Wave 11 candidate `523885a` adds C05621 record-table
+allocation and a guest-register implementation of the C05643
+memset it calls. It preserves the existing typed memset entry
+used elsewhere. The five-disc suite passed all 145 generated-stock
+comparisons at runtime `85f1de0`. The standalone fills cover 12
+lengths with aligned and unaligned destinations, guard bytes and
+both halves of the guest registers. The table cases cover empty
+tables, populated tables, 32-bit count wraparound and exhaustion.
+They match the stock return, guest memory and cycle counts.
+Gameplay verification remains open.
+
+The 55 allocator proof receipts and five baseline sbrk executables
+verified after freeing 162 MiB of compiler objects. The proof lane
+returned to `609c6aa`. The private C05622 dossier maps how its
+caller reserves a record and uses C05624 for initial stdio setup.
+The five C05622 ELF bodies differ only at the two JAL targets.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
