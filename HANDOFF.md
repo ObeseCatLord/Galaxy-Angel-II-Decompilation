@@ -1935,6 +1935,19 @@ multiply callee is byte-identical across the five discs. Cleanup
 reclaimed 173 MiB and preserved 160 proof receipts and the five
 baseline binaries.
 
+C05508 (__muldi3) and C05545 (__muldf3) passed their nested guest
+proof at candidate `9e2c495` on runtime `85f1de0`. All 1,220
+comparisons across five discs passed, including 145 new cases.
+They cover both multiply units, 64-bit product truncation, carries,
+binary64 classes and both normalization directions, including
+results that distinguish retail truncation from host rounding.
+The typed entries remain available, and the shared unpack helper
+now also serves the multiplication frame. The candidate awaits
+gameplay verification. All four original integer conversion bodies
+C06057, C06058, C06059 and C06061 have been checked across the five
+discs and their dispatch maps agree. Cleanup reclaimed 174 MiB and
+preserved 165 proof receipts and five baseline binaries.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
