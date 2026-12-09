@@ -76,7 +76,11 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   title initializer C07284. C01450, C01604, C03657 and C03738
   still lack samples on Mugen 2. All 2,282 snapshot hashes
   verified, including 594 held out. The composed Mugen 1
-  capture has started after the Mugen 2 recovery.
+  primary route reached 5,200 vsyncs with zero mismatches.
+  Its receipt passed the binary identity check and covered
+  30 of 50 Wave 7 candidates. All 1,298 snapshot hashes
+  verified, including 297 held out. The supplemental
+  Circle-input route is running for the remaining 20.
   Proof branch `1cbcb37` leaves the Wave 7 source and production
   thunks intact and binds 13 of the unsampled Zettai routines on
   all five discs. All 65 entry bindings and five-disc fixture syntax
