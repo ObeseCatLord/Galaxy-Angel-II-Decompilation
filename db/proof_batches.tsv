@@ -20,3 +20,4 @@ diagnostic-registered-formatter	Registered diagnostic formatter and emitter chec
 diagnostic-literal-resume	Diagnostic literal continuations after a scheduler wake	15
 diagnostic-directive-resume	Diagnostic directive parser continuation fragments	115
 diagnostic-mixed-resume	Diagnostic literal, directive, and null-string resumption	20
+diagnostic-string-scan-resume	Diagnostic non-null string scan continuation fragments	45

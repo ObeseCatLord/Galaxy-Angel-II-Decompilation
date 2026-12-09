@@ -1926,7 +1926,10 @@ The Zettai prebattle replay supervisor is queued after the active
 Wave 7 gameplay chain. Its preflight selected all 14 new passing
 pairs from the sealed zD capture against the zA and zC baselines
 and checked the snapshot manifest. The replay and its corrupt
-controls still need to run. The Zettai battle capture is active.
+controls still need to run. The supplemental Zettai battle route
+zE reached 25,200 vsyncs and sealed 2,485 snapshots, including 622
+held out. All snapshot hashes verified. This route produced no
+lockstep sample for its targeted pair C03657.
 
 The composed Wave 7 revision `65b3853` now has Zettai
 supplemental captures queued behind its primary runs. The
@@ -1936,8 +1939,7 @@ source, runtime, executable and input hashes, verifies
 each endpoint and seals the replay snapshots. It stops when
 all 40 Zettai pairs have passed on the composed revision.
 Preflight passed, and a missing primary receipt stopped the
-supervisor before it created any capture artifacts. The old
-Zettai battle route continues on its original pin.
+supervisor before it created any capture artifacts.
 
 The corrected Wave 7 isolated replay now waits for the
 composed captures to finish. It requires full checked L1
@@ -2798,6 +2800,18 @@ verified with the binary, fixture and runtime manifests.
 The dispatcher entry PCs and timestamps match for all 20
 stock and native traces in `w11-formatter-mixed-match.8fma9u8p`.
 Production integration and gameplay verification remain open.
+
+Candidate `f907d8a` follows the retail non-null string
+fragments through the padding entry at `+0x800`. All 45
+directed comparisons across the five discs passed. They
+cover bounded and unbounded scans, empty and high-bit
+strings, and an externally forced wake on the unbounded
+scan back edge. The archive
+`w11-diagnostic-mixed-fragment-stock-f907d8a.vVaVjU`
+includes the exact-cycle results and fixture manifests.
+The dispatcher traces in `w11-formatter-string-match.q32uyi4f`
+match entry PCs and timestamps for all 45 cases, including
+both visits to the unbounded scan loop after the forced wake.
 
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
