@@ -1987,6 +1987,22 @@ still stop at +0x400. The Bigint correction, wrapper, and gameplay
 gate remain open. Cleanup reclaimed 180 MiB and preserved 180
 proof receipts and five baseline binaries.
 
+C05677 (_strtod_r) now has a shared first Bigint correction
+comparison at private candidate `dc7a492` on runtime `85f1de0`.
+All five discs passed 1,775 directed stock comparisons, including
+125 new invocations of the correction suite. At +0xe54 the proof
+compares the live guest registers, stack, heap, reentrant state and
+cycles after constructing and scaling the Bigints, computing the
+signed difference, and comparing its magnitude with the rounding
+unit. Terminal overflow and underflow cases also compare the
+return. The first attempt added cycles at forward branches. The
+second matched guest state and timing but imposed an unsupported
+zero-difference expectation on one fixture. The final run passed.
+The tie and ratio decisions, repeat and final cleanup, wrapper, and
+gameplay gate remain open. Cleanup reclaimed 180 MiB and preserved
+185 passing proof receipts, both failed-run log sets and five
+baseline binaries.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
