@@ -2357,6 +2357,17 @@ replays passed with runtime `c359eae`. All hashes in
 212 MiB of compiler objects. Gameplay qualification and the
 retail C05664 read transport remain pending.
 
+C05834 at candidate `2b1fa68` translates the terminal
+read loop and preserves its scheduler wait and dispatcher passes.
+After an empty-ring resume, the stock split fragments account
+for the 24-cycle difference seen in the initial proof. All
+85 comparisons across the five discs passed in stock, hybrid
+and native arms, covering delayed input, CR/LF, ring wrap and
+the ring-pop and outer-loop checkpoints. The hash-verified
+receipt is `w11-io-read-native-stock-2b1fa68.e7AJP1`. Cleanup
+reclaimed 159 MiB of compiler objects. The retail read wrappers
+and gameplay qualification remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
