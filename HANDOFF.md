@@ -2723,6 +2723,18 @@ routines for the recursive decimal directives. Receipt
 earlier formatter regressions on runtime `01a60a5`.
 Native signed division and gameplay verification remain open.
 
+Candidate `d5aa747` translates the C06053/C06054 divisor-ten
+paths that C05841 uses. All 150 new direct comparisons passed
+on five discs, including both normalization branches, negative
+remainders, and the signed 64-bit minimum. The proof compares
+the result, all guest registers, stack and cycles. The complete
+integer and recursive float cases also pass with the candidate
+division callees in `w11-diagnostic-signed-arithmetic-stock-d5aa747.qKTxTG`
+on runtime `01a60a5`. The specialized paths are exercised by
+the directed harness. Production formatter registration,
+live scheduler verification, and the general signed division
+entries remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
