@@ -13,6 +13,9 @@ the three games are built on the same engine, so one native function usually rep
 it appears on. "Verified" means the function's lockstep check (below) passed on every disc that has it. The meter
 and `progress/report.json` are written by `tools/progress.py`.
 
+The meter updates when a wave passes gameplay verification and its source lands in this repository.
+The [handoff log](HANDOFF.md) records new candidates and directed test results between merges.
+
 The sound system (the IOP side) is tracked separately: SCREAM and MultiStream run as host code and are the default
 sound path; see `docs/snd/`.
 
