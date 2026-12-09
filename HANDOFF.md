@@ -1961,6 +1961,20 @@ resume sites. Its table reads and call offsets can guide one shared
 parser translation. Cleanup reclaimed 175 MiB and preserved all
 170 proof receipts and five baseline binaries.
 
+C05677 (_strtod_r) has a shared decimal scanner at private candidate
+`b3794eb` on runtime `85f1de0`. Its directed proof passed 1,525
+comparisons across five discs, including 135 new scanner cases.
+For significant digits the proof compares the live frame and
+registers at the +0x400 arithmetic handoff. Zero and empty inputs
+exercise the original return boundary. Coverage includes signs,
+leading and trailing zeroes, exponent rollback and clamping, and
+the two digit accumulators. The initial proof adapter restored the
+outer stack too early and a fixture expected one extra significant
+digit. The corrected proof matched retail. The scanner has no
+registered native entry yet. Arithmetic scaling, Bigint correction,
+the wrapper, and gameplay verification remain. Cleanup reclaimed
+179 MiB and preserved 175 proof receipts and five baseline binaries.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
