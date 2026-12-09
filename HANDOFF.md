@@ -2130,6 +2130,16 @@ point conversion integration, vector output and gameplay
 verification remain open. Cleanup reclaimed 199 MiB and preserved
 the proof logs and current executables.
 
+The C05686 candidate at `927b987` now handles string conversion
+through measured length on runtime `85f1de0`. All 3,500 directed
+comparisons passed across five discs, including 100 new formatter
+inputs and 120 standalone C05673/C05706 inputs. Tests verify null
+substitution, precision bounds, emitted byte spans and the guest
+register and cycle effects of byte, doubleword and quadword scans.
+Floating-point conversion integration, vector output and gameplay
+verification remain open. Cleanup reclaimed 200 MiB of build
+objects and preserved the proof logs and current executables.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
