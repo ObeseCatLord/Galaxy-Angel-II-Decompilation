@@ -2189,6 +2189,17 @@ callbacks and flush execution, formatter continuation and gameplay
 verification remain open. Cleanup reclaimed 203 MiB and preserved
 the proof logs and current executables.
 
+Candidate `8dceaf2` on runtime `85f1de0` passed 4,250 directed
+comparisons across the five discs. The 90 new comparisons
+exercise C05699 and C05683 through short writes, failed writes
+and newline flushes, plus C05619 and the C05631 stream walk.
+Injected guest callbacks execute at the original call sites and
+return to the original links. A failed flush takes the stock
+32-cycle back-edge checkpoint. The five logs and executables
+verified after cleanup reclaimed 204 MiB. Formatter continuation
+and playback of callback scratch-register effects still need
+implementation and gameplay verification.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
