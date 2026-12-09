@@ -1407,6 +1407,19 @@ after build-object cleanup. The private parser dossier records
 the remaining quotient, remainder and guest strtol work.
 The gameplay gate is still pending.
 
+Candidate `f340504` replaces the C06055 unsigned quotient
+fastpath with the stock guest register effects and the
+divide-by-zero breakpoint. Candidate `e94c2cb` adds narrow
+and wide divisor cases that require two corrections to a
+trial digit, and a case requiring the final wide-product
+correction. All 250 directed comparisons passed across
+five discs with zero cycle mismatches, including 140
+C06055 cases and 110 dependency controls. All 40 proof
+receipts verified before and after build-object cleanup.
+The private parser dossier maps the remaining C06056
+remainder and guest strtol work. Gameplay verification
+is still pending.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
