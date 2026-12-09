@@ -1420,6 +1420,19 @@ The private parser dossier maps the remaining C06056
 remainder and guest strtol work. Gameplay verification
 is still pending.
 
+Candidate `8645268` replaces the C06056 remainder
+fastpath with the original guest stack and breakpoint
+effects and shares trial-digit correction with C06055.
+All 365 directed comparisons passed on five discs.
+Candidate `34dfab1` adds the guest C05679 numeric parser
+and C05680 wrapper. Its 505 comparisons passed on five
+discs with zero cycle mismatches, including 140 parser and
+wrapper cases for signed bounds, overflow, errno, end
+pointers and base prefixes. All 50 binary/log receipts
+verified before and after cleanup. The private C01803
+dossier maps its next C00241/C00263 callers. Gameplay
+verification is still pending.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
