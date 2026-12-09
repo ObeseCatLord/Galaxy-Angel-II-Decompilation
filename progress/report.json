@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 30,
-    "checks_passed": 6205,
+    "batches": 31,
+    "checks_passed": 7286,
     "latest_batch": {
-      "id": "diagnostic-helper-return-wake",
-      "summary": "Registered formatter wakes at helper returns",
-      "checks_passed": 25
+      "id": "wave9-generated-return-leaves",
+      "summary": "Generated return leaf comparisons across five discs",
+      "checks_passed": 1081
     }
   }
 }

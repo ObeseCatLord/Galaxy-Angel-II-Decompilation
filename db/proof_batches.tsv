@@ -29,3 +29,4 @@ diagnostic-decimal-resume	Diagnostic signed and unsigned decimal continuations	8
 diagnostic-float-resume	Diagnostic floating-point dispatch continuations	55
 diagnostic-registered-resume	Registered formatter resumption after a literal wake	30
 diagnostic-helper-return-wake	Registered formatter wakes at helper returns	25
+wave9-generated-return-leaves	Generated return leaf comparisons across five discs	1081

@@ -179,9 +179,20 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   Wave 8 baseline. The existing frontier audit passed against the composed
   sources. It confirmed the 402 additions and eight timing or ABI changes,
   matched all 410 claims, and found no change to verification data or
-  inherited call-outs. The Wave 9 unit supervisor verified the passing Wave 8
-  receipt and started the five-disc build with generated leaf checks enabled.
-  Wave 9 gameplay remains behind Wave 8 acceptance.
+  inherited call-outs. The composed Wave 9 suite passed all 6,224,967 decomp
+  checks, including 1,081 generated-versus-native leaf comparisons across the
+  five discs, plus 767 runtime tests and the host sound suite. The linked
+  executables and log hashes verified after cleanup reclaimed 481,460,224
+  bytes. Count the directed leaf comparisons as one batch across the earlier
+  leaf candidate and the composed revision. Wave 9 gameplay remains behind
+  Wave 8 acceptance.
+  Wave 10 through Wave 13 are composed on the corrected stack at `8d1f548`,
+  `d595aaf`, `d03e977`, and `53a807e`. Each composition preserves the
+  corresponding historical source changes and the inherited corrections.
+  Thunkgen passed at each step. The four batches add 15, 94, 13, and 5
+  native functions respectively. The Wave 10 unit job checked the passing
+  Wave 9 receipt and started preparing the five-disc timer and blocked
+  heap-lock proofs. Its cleanup runs outside the build lane.
   The older Wave 8 revision `0c0c6d9` integrates 49 functions
   from Luna slices t29 and t30. The link audit found the same two missing symbols across all five discs.
   The pinned revision restores C01583, fixes the C04062 declaration match, and sizes the C01583 fixture
