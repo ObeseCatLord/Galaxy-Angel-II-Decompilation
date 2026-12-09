@@ -1901,6 +1901,26 @@ original-pin audit still reports incomplete at 162 of 230. Fixed the
 preview auditor's exit status on a report with valid receipts and
 remaining coverage gaps.
 
+C05547 (__cmpdf2), C05606 (fpcmp_parts) and C05548 (__floatsidf)
+passed exact nested guest checks at candidate `d7ecff4` on runtime
+`85f1de0`. All 935 comparisons across five discs passed, including
+140 new cases. They exercise IEEE class ordering, signed zeros,
+exponents and fractions, signed-word conversion, the direct minimum
+integer return, and full-register input edge cases. Division and
+comparison share the same guest unpack frame. The existing typed
+entries are available to their callers. Gameplay verification is
+pending. The next shared decimal dependency is C05542 with C05543
+and C05544. Their retail bodies and call targets match across five
+discs after normalizing the NaN record address and the calls.
+Cleanup reclaimed 172 MiB and preserved 155 proof receipts plus five
+baseline binaries.
+
+The Zettai prebattle replay supervisor is queued after the active
+Wave 7 gameplay chain. Its preflight selected all 14 new passing
+pairs from the sealed zD capture against the zA and zC baselines
+and checked the snapshot manifest. The replay and its corrupt
+controls still need to run. The Zettai battle capture is active.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
