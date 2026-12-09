@@ -145,11 +145,50 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   and waits for the game lock. It keeps the archived prebattle route and
   Down taps, and adds Start presses in the predicted movie window.
   It must reach 25,200 vsyncs and produce a passing receipt and sealed
-  fixture manifest before the finalizer can use it. The existing
-  finalizer needs the `zF` route registered before any merge using it.
+  fixture manifest before the finalizer can use it. The preflight for
+  `ga2-decomp-w7-composed-finalize-with-zettai-replacement` passed.
+  It registers `zF` for seal checks and isolated replay, waits for the
+  known capture supervisors and the previous finalizer, and publishes
+  only after the existing 230-pair gameplay and replay checks pass.
   A separate Mugen 1 capture uses a
   guest-clocked version of the archived title-to-tutorial button sequence to
   seek battle coverage. That route passed pin and input preflight as `m1F`.
+  The live route reached battle at vsync 3,578. Before the endpoint,
+  14 previously unobserved candidate names appeared in its provisional
+  snapshots, including C02906 and C06491. These are observations for
+  route planning. The completed receipt and manifest still decide coverage.
+  The captured C02906 entry points back to C00497's indirect call at
+  0x11ae0c. Its recorded table base and slot identify opcode 0x6f, and the
+  adjacent stock slot gives opcode 0x6e for C02905. The first stock battle
+  opener in the archive with 0x6e is stage 020100, started by
+  `b020_0006_0z.asb`. Chapter 1's `b010_0004_0z.asb` uses builtin 0x44,
+  which can reach C04057 through C03804 and C03930. Chapter 4's
+  `b040_0012_0z.asb` has builtin 0x24, which can reach C03738 through
+  C07225. These are supplemental route targets, with no passing
+  comparisons added. The private `w7-mugen1-route-evidence.tsv` and seal
+  record the bytecode offsets and hashes.
+  Mugen 1's stock title menu maps its last cursor slot to action 5 in
+  both menu layouts. That action requests scene 12 at 0x13c1e0. The
+  disc-change scene initializes state 0, whose update calls C01449
+  at 0x15a5c0. C01449 calls C01450 at 0x15b3c0. The scratch-card
+  route `m1G` uses Right and Circle at guest seconds 44 and 48. It
+  passed preflight and is queued under
+  `ga2-decomp-w7-composed-mugen1-disc-change` behind the existing
+  capture and replay jobs. The route requires a passing C01450 receipt
+  and sealed fixtures at 3,600 vsyncs. The title selection awaits runtime
+  confirmation.
+  C01728 supplies the randomized interval for battle chatter. In Mugen 1,
+  CUnit::vfn_2 calls C02139, whose chatter path checks that this is the
+  map manager's focused unit, that the battle mode allows chatter, and
+  that any enabled HP and EP thresholds pass. The two calls at 0x188980
+  and 0x1889ac initialize or renew the interval stored at unit offset
+  0x2b0. The config loader names the base and random span
+  `CHATTING_INTERVAL_TIME` and `CHATTING_RANDOM_TIME`. Eigou 2's
+  sealed `e2A` fixture entered the matching initial-interval branch
+  with 0.5 HP and EP thresholds and 7.0 for both the base and span.
+  The next Mugen 1 route can target a focused healthy unit in a
+  story battle that permits chatter. The private
+  `w7-c01728-chatter-route.tsv` records the stock offsets and fixture hash.
   The primary isolated replay is queued under `ga2-decomp-w7-composed-primary-l0`.
   Staging validated all 185 sealed primary snapshots across the five discs.
   Replay will exercise two seeded corrupt controls per snapshot.
@@ -297,6 +336,23 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   all five discs after resolving the manager address and three JAL
   relocations. The private dossier records the current-range, alternate-range,
   and exhaustion paths and the required register, frame, and cycle checks.
+  Candidate `51f6c19` implements C04666 on a separate branch based on
+  composed Wave 13. It preserves the two release call sites, signed
+  starts, unsigned requested length, frame saves and the final field
+  writes. Synthetic tests cover exact capacity, wrapping, a negative
+  lower bound and exhaustion. Thunkgen passed with 1,811 names. The
+  aggregate five-disc unit job passed 6,222,905 checks and its receipt
+  hashes verified. The private
+  `c04666-stock-registry.tsv` pins 50 stock entries and continuations
+  across the five discs and checks each original call target. The
+  first stock run stalled at Zettai's generated continuation 0x22c448.
+  Its partial log was sealed. The corrected harness registers every
+  generated entry within the audited bodies, including 0x22c448.
+  It regenerated 23 entries on each of four discs and 30 on Eigou 2.
+  The rerun passed all 40 generated-stock comparisons on the pinned
+  runtime. The receipt hashes verified. Its eight cases per disc compare
+  caller state, guest RAM and EE cycles and include three forced checkpoint
+  placements. The gameplay gate is still pending.
   The profile ranking guides route selection for the gameplay gate.
   The older Wave 8 revision `0c0c6d9` integrates 49 functions
   from Luna slices t29 and t30. The link audit found the same two missing symbols across all five discs.

@@ -8,13 +8,13 @@ A function-by-function decompilation of the three Galaxy Angel II PlayStation 2 
 
 <!-- BEGIN GENERATED PROGRESS -->
 
-**9,963 directed proof checks** across 35 published batches
+**10,003 directed proof checks** across 36 published batches
 
-Latest proof batch · Generated camera RTTI and RPC packet allocator comparisons (+165 checks)
+Latest proof batch · Generated AXL range reservation comparisons across five discs (+40 checks)
 
 **16.02% merged** (1,182 of 7,380 native functions)
 
-<p align="center"><a href="progress/progress-f72aec83751ce9e0.svg"><img src="progress/progress-f72aec83751ce9e0.svg" alt="Decompilation progress" width="600"></a></p>
+<p align="center"><a href="progress/progress-1632479476e03c99.svg"><img src="progress/progress-1632479476e03c99.svg" alt="Decompilation progress" width="600"></a></p>
 
 <!-- END GENERATED PROGRESS -->
 

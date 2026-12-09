@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 35,
-    "checks_passed": 9963,
+    "batches": 36,
+    "checks_passed": 10003,
     "latest_batch": {
-      "id": "wave13-camera-rtti-rpc",
-      "summary": "Generated camera RTTI and RPC packet allocator comparisons",
-      "checks_passed": 165
+      "id": "axl-range-reservation",
+      "summary": "Generated AXL range reservation comparisons across five discs",
+      "checks_passed": 40
     }
   }
 }
