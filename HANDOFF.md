@@ -1878,6 +1878,29 @@ canonical NaN record addresses have been checked across all five
 discs. Cleanup reclaimed 170 MiB of build objects and preserved 145
 proof receipts and five baseline binaries.
 
+C05546 (__divdf3), C05604 (pack_d) and C05723 (_ratio) passed their
+nested guest effects proof at candidate `8407f3c` on runtime `85f1de0`.
+The 795 comparisons across five discs include 150 new cases. They
+cover both signed zeros, overflow and underflow, finite quotient
+checkpoints, NaN payloads, and either Bigint exponent-scaling path.
+The typed entries remain available to their existing callers. The
+candidate awaits gameplay verification. The remaining softfloat call
+map for the decimal parser is checked across the five discs, with
+C05548 and C05547 next after their exact guest dependencies. Cleanup
+reclaimed 171 MiB of build objects and preserved 150 proof receipts
+and five baseline binaries.
+
+Wave 7 Zettai prebattle lockstep reached 21,600 vsyncs and verified
+all 14 profiled gaps. Combined with the earlier Zettai routes, 38 of
+40 candidate pairs pass; C03657 and C03738 remain. The prebattle
+snapshot manifest verified all 2,264 original dumps, including 570
+held out. Isolated replay is still pending for this capture. The
+queued Zettai battle route started on the Wave 7 pin. The mixed-source
+coverage preview now reports 201 of 230 passing pairs. The strict
+original-pin audit still reports incomplete at 162 of 230. Fixed the
+preview auditor's exit status on a report with valid receipts and
+remaining coverage gaps.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
