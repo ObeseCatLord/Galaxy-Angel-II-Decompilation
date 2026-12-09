@@ -2422,6 +2422,21 @@ callback. The hash-verified receipt is
 write wrappers, original callback coverage, isolated send
 replay and gameplay verification remain open.
 
+Candidate `5f9c5f3` connects the retail FILE write
+callback C05665, reentrant wrapper C05693 and descriptor
+writer C05796 to the native terminal sender. The five
+retail copies of each wrapper match after resolving
+relocated addresses. All 35 FILE-write comparisons matched
+stock memory, registers and cycle counts across five discs.
+They cover stdout, stderr, append seek, rejected descriptors
+and cold open success and failure. The 85 packet and Deci2
+regressions and 70 read and initializer regressions passed,
+including 15 isolated read and initialization replays.
+Receipt `w11-terminal-file-write-stock-5f9c5f3.0PNx3M`
+uses runtime `7e702fa`. The write tests use real Deci2
+sessions with a synthetic callback. The original callback,
+isolated send replay and gameplay verification remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
