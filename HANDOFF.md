@@ -1580,6 +1580,24 @@ The next private dossiers describe the C05638 free wrapper
 and C05654 signal-handler slot exchange. ELF comparison
 confirmed they differ only by relocations across five discs.
 
+Wave 11 candidate `1b3784c` adds C05638 default-reent
+free and C05654 signal-handler slot exchange. The five-disc
+directed suite passed all 90 generated-stock comparisons
+at runtime `85f1de0`, including 50 for the two new functions.
+It covers null free, retained and released locks, free-bin
+insertion and top coalescing. It also covers existing table
+updates at indices 0 and 31, invalid numbers, lazy allocation
+and exhaustion. The signal fixture checks neighboring words
+and the previous handler return. Gameplay verification remains
+open.
+
+All 50 allocator proof receipts and five baseline sbrk binaries
+verified after removing 283 compiler objects and freeing 162 MiB.
+The proof checkout returned to `609c6aa`. The private C05643
+dossier records the guest register and checkpoint effects needed
+to compose memset with the C05621 record-table caller. Its 192
+stock bytes match across all five discs.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
