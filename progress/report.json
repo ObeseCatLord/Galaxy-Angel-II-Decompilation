@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 36,
-    "checks_passed": 10003,
+    "batches": 37,
+    "checks_passed": 10053,
     "latest_batch": {
-      "id": "axl-range-reservation",
-      "summary": "Generated AXL range reservation comparisons across five discs",
-      "checks_passed": 40
+      "id": "conditional-word-update",
+      "summary": "Generated conditional word update comparisons across five discs",
+      "checks_passed": 50
     }
   }
 }

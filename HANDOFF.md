@@ -176,7 +176,10 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   `ga2-decomp-w7-composed-mugen1-disc-change` behind the existing
   capture and replay jobs. The route requires a passing C01450 receipt
   and sealed fixtures at 3,600 vsyncs. The title selection awaits runtime
-  confirmation.
+  confirmation on the exact build. The older `re-m1c` capture confirms
+  that Right highlights the separate disc-transfer option from New Game.
+  Its key script and before/after screenshots are hash-pinned in
+  `w7-m1g-title-navigation.sha256`.
   C01728 supplies the randomized interval for battle chatter. In Mugen 1,
   CUnit::vfn_2 calls C02139, whose chatter path checks that this is the
   map manager's focused unit, that the battle mode allows chatter, and
@@ -189,6 +192,13 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   The next Mugen 1 route can target a focused healthy unit in a
   story battle that permits chatter. The private
   `w7-c01728-chatter-route.tsv` records the stock offsets and fixture hash.
+  The headless job `ga2-decomp-w7-mugen1-story-probe` is queued behind
+  existing gameplay and replay supervisors. Its preflight authenticated
+  the completed `m1E` capture. It keeps that route's title and movie inputs
+  through guest second 126 and tries denser Circle taps through 30,000
+  vsyncs with the stock functions enabled. It records first scene transitions
+  and exact call counts for C01728, C02905, C03738 and C04057. This run
+  selects routes for the full lockstep capture and adds no accepted pairs.
   The primary isolated replay is queued under `ga2-decomp-w7-composed-primary-l0`.
   Staging validated all 185 sealed primary snapshots across the five discs.
   Replay will exercise two seeded corrupt controls per snapshot.
@@ -215,6 +225,16 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   hashes, bytecode offsets and capture marker. The disc's original
   `b_op_0004_0x.asb` also calls builtin 0x35 twice, so continuing past
   the opening battle offers an earlier route to test for C01573.
+  The archive-wide scan parsed 451 Mugen 1 scripts and 45 Eigou 2 scripts.
+  Outside `test.asb`, Eigou 2 has both flash (0x24) calls in
+  `b090_0008_5z.asb`. Mugen 1 has a distinct copy reached by the same
+  named direct jump, plus earlier flash calls beginning in chapter 4.
+  The Eigou 2 prologue uses battle forms (3, 4) through (3, 8), and
+  all five corresponding packs are on that disc. `b_op_0004_0x.asb`
+  calls 0x35 twice and then calls game-end. The transition from battle
+  into that epilogue still needs runtime confirmation. The private
+  `w7-shared-flash-and-prologue-evidence.tsv` seals the relevant
+  bytecode, direct script jumps and stage opener hashes.
   The `e2A` trace reaches scene 11 at vsync 19,180 and scene 3 at
   19,374, then stops in scene 3 at 21,500. The timing matches the
   archived first battle route. Its log
@@ -353,7 +373,61 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   runtime. The receipt hashes verified. Its eight cases per disc compare
   caller state, guest RAM and EE cycles and include three forced checkpoint
   placements. The gameplay gate is still pending.
-  The profile ranking guides route selection for the gameplay gate.
+  The private `c04666-gameplay-routes.tsv` pins the five previously
+  profiled stock runs, including Mugen 2's original 16,000-vsync
+  endpoint. Those routes recorded 48, 1,061, 22,737, 95,209 and 13,544
+  C04666 calls in Zettai, Mugen 1, Mugen 2, Eigou 1 and Eigou 2.
+  The runner `run_c04666_gameplay.py` passed preflight against the
+  candidate, runtime, unit and stock receipts, pads and scratch-card
+  sources. The live run requires accepted Wave 13 source. It checks
+  gameplay coverage and replays the sealed snapshots with two corrupt
+  controls per original on each disc.
+  C01376 candidate `9e4c3d4` is on `decomp-c01376-conditional-word`,
+  based on composed Wave 13. The five stock bodies match after masking
+  the four word displacements and the getter JAL. Zettai and Mugen 2 use
+  C01540. Mugen 1 and both Eigou discs use C01539. The private
+  `c01376-cross-disc-stock.tsv` seals the exact offsets and targets.
+  The translation retains the 16-byte guest frame and the signed 64-bit
+  mode rules, including the getter checkpoint for mode 0. The source and
+  eight synthetic cases compile for all five variants. The first unit
+  run stopped at a checkpoint requested by the unit fixture. The fix
+  removes the fixture's scheduler stop and checks the getter call's
+  cycle charge directly. The corrected suite is queued as
+  `ga2-decomp-c01376-conditional-word-unit-v2`. The separate stock
+  harness passed all 50 comparisons, including one scheduled wake per
+  disc, with matching guest context, full RAM and EE cycles. Its hashes
+  verified and the native implementation is unchanged from the proof's
+  `9e7ad3d` source. Gameplay evidence is still pending.
+  C05556 candidate `adf2241` is on `decomp-c05556-frame-registration`,
+  based on composed Wave 13. The SDK identifies it as
+  `__register_frame_info`. All five stock bodies match after resolving
+  the semaphore and list-head addresses and the two JAL targets.
+  The translation initializes the node before waiting, links it while
+  holding the semaphore, and signals after publishing the new list head.
+  It retains the saved guest registers and both scheduler checkpoints.
+  The private `c05556-cross-disc-stock.tsv` records the exact addresses
+  and body hashes. The source and tests pass syntax checks on all five
+  discs. The unit job `ga2-decomp-c05556-frame-registration-unit` is
+  queued behind C01376 and prunes its compiler objects on exit. The tests
+  cover empty and populated lists and the stock writes after an invalid
+  semaphore result. The private `c05556-stock-proof` harness checked
+  the stock JALs and both semaphore leaves against each disc's ELF.
+  It resolves nine original entry and continuation PCs per disc, and
+  the Zettai comparison driver passed syntax checking. The comparison
+  checks the list before a blocked wait is released and after a signal
+  wakes a higher-priority waiter. The job
+  `ga2-decomp-c05556-generated-stock` is queued behind the unit build
+  for five cases on each disc. Stock results and gameplay remain pending.
+  The private combined branch `decomp-w14-shared-engine` at `13d2646`
+  composes C01376, C04666 and C05556 on the exact Wave 13 baseline.
+  It preserves each component's current implementation and tests byte
+  for byte and generates all 1,813 thunks. The sealed
+  `w14-shared-engine-routes.tsv` confirms all 15 function/disc pairs in
+  the same five archived routes. Each profile has one startup call to
+  C05556 and three or more calls to C01376. The combined batch can use
+  a single gameplay capture per disc after the remaining stock proofs
+  and Wave 13 acceptance. It still needs its own unit, gameplay and
+  isolated replay receipts.
   The older Wave 8 revision `0c0c6d9` integrates 49 functions
   from Luna slices t29 and t30. The link audit found the same two missing symbols across all five discs.
   The pinned revision restores C01583, fixes the C04062 declaration match, and sizes the C01583 fixture
