@@ -2200,6 +2200,18 @@ verified after cleanup reclaimed 204 MiB. Formatter continuation
 and playback of callback scratch-register effects still need
 implementation and gameplay verification.
 
+C05686 candidate `6ca943a` on runtime `85f1de0` resumes
+literal scanning after conversion drains and restores the
+original frame after final output and drain errors. All 4,285
+directed comparisons passed across five discs. The 35 new cases
+cover empty output, a final literal, successive conversions,
+short newline writes, and failures in conversion or final drains.
+All 33 stock drain sites share their post-call instruction words
+across the five discs. Drains in the middle of padding and payload
+assembly, the temporary unbuffered stream and gameplay integration
+remain open. Cleanup reclaimed 204 MiB and preserved the verified
+logs and executables.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
