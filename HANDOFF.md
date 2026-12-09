@@ -2052,6 +2052,19 @@ the integer shortcut or general Bigint path. Those paths and
 gameplay verification remain open. Cleanup reclaimed 186 MiB and
 preserved 205 passing proof receipts and five baseline binaries.
 
+C05697 (_dtoa_r) has a complete registered candidate at
+`0b85896` on runtime `85f1de0`. All 2,480 directed stock
+comparisons passed across the five discs, including 230 new
+cases for integer formatting, Bigint normalization, and complete
+typed returns. The tested paths cover shortest and fixed
+generation, exact halfway rounding, carry, asymmetric margins,
+the smallest normal and largest finite values, and final cleanup.
+The first complete run matched retail state but expected the same
+digits from modes 7 and 9 at a fixed-position boundary. The rerun
+checks their distinct outputs. Gameplay verification remains open.
+Cleanup reclaimed 189 MiB and preserved 210 passing proof receipts
+and five baseline binaries.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
