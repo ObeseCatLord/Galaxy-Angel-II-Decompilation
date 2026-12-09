@@ -1948,6 +1948,19 @@ C06057, C06058, C06059 and C06061 have been checked across the five
 discs and their dispatch maps agree. Cleanup reclaimed 174 MiB and
 preserved 165 proof receipts and five baseline binaries.
 
+C06057 (__floatdidf), C06058 (__fixunsdfdi), C06059 (__fixdfdi)
+and C06061 (dptoul) passed their nested guest effects proof at
+candidate `2c91ef5` on runtime `85f1de0`. All 1,390 comparisons
+across five discs passed, including 170 new cases. They cover the
+signed conversion's tail jump, 32- and 64-bit boundaries, fraction
+truncation, saturation, NaNs, and signed zeros. The typed entries
+remain available. The candidate awaits gameplay verification.
+For C05677 (_strtod_r), all five copies now have checked retail
+table addresses, five leading-byte switch destinations, and 17
+resume sites. Its table reads and call offsets can guide one shared
+parser translation. Cleanup reclaimed 175 MiB and preserved all
+170 proof receipts and five baseline binaries.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
