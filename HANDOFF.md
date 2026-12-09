@@ -2813,6 +2813,18 @@ The dispatcher traces in `w11-formatter-string-match.q32uyi4f`
 match entry PCs and timestamps for all 45 cases, including
 both visits to the unbounded scan loop after the forced wake.
 
+Candidate `6ddff46` translates the padding calculation and
+the dispatcher branches that select a left-aligned or
+right-aligned emission path. All 60 comparisons across the
+five discs passed, covering precision zeros, signed field
+width, the text zero flag and empty payloads. The archived
+receipt `w11-diagnostic-mixed-fragment-stock-6ddff46.6R9XPv`
+includes the binary and fixture manifests and the earlier
+formatter regressions. Each comparison stops at the selected
+emission entry before any callback. The stock and native
+dispatcher traces match entry PCs and timestamps in all 60
+cases in `w11-formatter-padding-match.gebilusk`.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 

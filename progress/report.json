@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 22,
-    "checks_passed": 5775,
+    "batches": 23,
+    "checks_passed": 5835,
     "latest_batch": {
-      "id": "diagnostic-string-scan-resume",
-      "summary": "Diagnostic non-null string scan continuation fragments",
-      "checks_passed": 45
+      "id": "diagnostic-padding-routing",
+      "summary": "Diagnostic field padding and emission routing fragments",
+      "checks_passed": 60
     }
   }
 }
