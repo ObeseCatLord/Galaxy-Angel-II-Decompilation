@@ -1792,6 +1792,22 @@ before and after cleanup. The proof checkout returned to
 `609c6aa`. The next private dossier maps the _i2b, _multadd
 and _s2b call sites and remaining dependencies.
 
+Wave 11 candidate `71786c3` adds C05714 one-word bigint
+construction and C05709 multiply-add. The stock bodies share
+their instructions across the five discs after masking direct
+call relocations. The growth path uses exact C05641 memcpy
+and C05708 freelist effects. The 250 directed comparisons
+passed at runtime `85f1de0`, including 35 new cases for
+construction, limb carry, growth through fresh allocation
+and growth through a reused node. The other 215 repeat the
+prior allocation and memset checks. Gameplay verification
+remains open.
+
+The lane reclaimed 165 MiB of build objects. All 120 proof
+receipts and five baseline sbrk executables verified before
+and after cleanup. The proof checkout returned to `609c6aa`.
+The private Bigint builder dossier maps the next _s2b calls.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
