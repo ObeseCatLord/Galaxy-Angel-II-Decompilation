@@ -2153,6 +2153,18 @@ assembly, stream output and gameplay verification remain open.
 Cleanup reclaimed 200 MiB and preserved the proof logs and current
 executables.
 
+C05686 at candidate `e668f72` on runtime `85f1de0` assembles
+literal, character, string and integral output vectors through the
+first drain. All 3,820 directed comparisons passed across five discs,
+including 165 new cases for padding, signs, hexadecimal prefixes,
+eight-entry capacity, the output count, and float setup before
+payload assembly. An initial proof run found that most drain sites
+set a1 in the JAL delay slot. The rerun checks the corrected pre-call
+register state. Float payload vectors, execution of the writer and
+resumption after a drain still need integration and gameplay
+verification. Cleanup reclaimed 201 MiB and preserved the proof
+logs and current executables.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
