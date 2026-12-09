@@ -2003,6 +2003,18 @@ gameplay gate remain open. Cleanup reclaimed 180 MiB and preserved
 185 passing proof receipts, both failed-run log sets and five
 baseline binaries.
 
+C05677 (_strtod_r) and C05678 (strtod) have complete candidate
+implementations at `48f875f` on runtime `85f1de0`. Both entries
+passed through the native ABI in 1,930 directed stock comparisons
+across five discs. The suite adds 125 full reentrant parses and
+30 default-reentrancy calls. It covers halfway rounding, neighboring
+decimal values, very large and very small exponents, endpoint
+writes, and null endpoints. The first full run exposed a missing
+powers-of-five table in the composed fixture. Seeding the retail table
+corrected both the full-return and earlier correction-boundary cases.
+Gameplay verification remains open. Cleanup reclaimed 192 MiB and
+preserved 190 passing proof receipts and five baseline binaries.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
