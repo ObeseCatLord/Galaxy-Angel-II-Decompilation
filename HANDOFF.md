@@ -2309,6 +2309,18 @@ isolated replays passed across all five discs. The logs,
 fixtures and executables verified after cleanup reclaimed
 209 MiB. The original C05685 Zettai pilot remains queued.
 
+C05647 and C05648 at candidate `1da5483` preserve stdout
+selection, the guest argument spills and the formatter return
+on all five discs. Six new cases per disc exercise stack
+arguments, stdout reentrancy selection, short terminal writes,
+terminal errno and fixed-point output. All 4,520 direct
+comparisons, 220 exact-charge lockstep checks and 220 isolated
+replays passed with runtime `c359eae`. The receipt
+`w11-printf-stdout-stock-1da5483.DKSTRl` and the pinned
+C05685 gameplay binary verified after pruning 210 MiB of
+compiler objects. Gameplay qualification for both stdout
+wrappers remains pending.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
