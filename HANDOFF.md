@@ -1267,6 +1267,22 @@ and source file operands differ within each disc. All 560
 comparisons passed, including 360 across the 18 insertion
 entries, and all 110 receipt checksums matched. The gameplay
 gate is pending.
+
+Candidate `af193dd` composes five conditional deletion wrappers,
+the C00063 allocation-direction selector, and the C00235
+reference cleanup with the shared heap. All 210 directed
+comparisons passed on five discs, including 25 for reference
+cleanup. C00235 covers live references, final release of the
+record and its three buffers, and missing buffers.
+
+Candidate `9fa9437` adds stock timing and register behavior
+to C05641 memcpy and translates C00017 pool expansion. All
+275 directed comparisons passed, including 65 memcpy cases
+and 15 pool cases across five discs. The pool checks cover
+all 103 entries, the splice to the previous head, and exhaustion.
+The checksums for both batches passed. Gameplay acceptance
+remains pending. The C06172/C06174/C06343 dossier records
+the shared tree insertion callers for the verified copy routine.
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
