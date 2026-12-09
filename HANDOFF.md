@@ -2104,6 +2104,19 @@ output, and gameplay verification remain open. Cleanup reclaimed
 197 MiB of build objects and preserved the proof logs and current
 executables.
 
+C05686's shared character and integral formatter candidate at
+`2a015fe` on runtime `85f1de0` passed 3,110 directed comparisons,
+including 140 new cases across five discs. It covers character and
+literal percent conversion, count stores of three widths, octal and
+hexadecimal digit generation, pointer formatting, and single-digit
+decimal conversion through size calculation. The larger decimal
+path matches state at its division loop entry. The first run found a
+missing 32-cycle checkpoint at that boundary; the rerun verifies
+the corrected cycle count. Multi-digit decimal generation, string
+and floating-point conversion integration, vector output and
+gameplay verification remain open. Cleanup reclaimed 198 MiB and
+preserved the proof logs and current executables.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
