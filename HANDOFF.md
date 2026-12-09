@@ -1921,6 +1921,20 @@ pairs from the sealed zD capture against the zA and zC baselines
 and checked the snapshot manifest. The replay and its corrupt
 controls still need to run. The Zettai battle capture is active.
 
+C05542 (_fpadd_parts), C05543 (__adddf3) and C05544 (__subdf3)
+passed their nested guest proof at candidate `b173768` on runtime
+`85f1de0`. All 1,075 comparisons across five discs passed, including
+140 new ones for NaN payloads, signed zeros, infinity, cancellation,
+carry, underflow, and alignment across the 63- and 64-bit boundary.
+The exact unpack helper serves division, comparison, addition and
+subtraction. The typed entries remain available. The candidate
+awaits gameplay verification. The next decimal dependency is
+C05545 (__muldf3), whose seven call sites and NaN address have been
+verified against all five retail bodies. Its C05508 integer
+multiply callee is byte-identical across the five discs. Cleanup
+reclaimed 173 MiB and preserved 160 proof receipts and the five
+baseline binaries.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
