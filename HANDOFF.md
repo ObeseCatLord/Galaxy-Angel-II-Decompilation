@@ -2269,6 +2269,20 @@ through its callers, mostly with memory-backed output.
 C05685 tail-calls the formatter in generated code. Use that
 entry to qualify the memory-backed route in gameplay.
 
+Candidate `7fc4db2` at runtime `c359eae` exposes the C05685
+entry through the generated thunk with explicit guest timing
+and fiber checkpoints. The seven new cases per disc exercise
+bounded and zero-capacity output, truncation across conversions,
+decimal and fractional output, and default reentrancy. The
+first fixture used the wrapper address to seed the formatter
+directive table. Using the C05686 base corrected it. All 4,405
+directed stock comparisons, 105 exact-charge lockstep samples
+and 105 isolated fixture replays passed across five discs.
+The receipts verified after cleanup reclaimed 208 MiB.
+The pinned Zettai gameplay executable build is running. It
+will retain its binaries and hashes and prune compiler objects
+before the gameplay pilot.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
