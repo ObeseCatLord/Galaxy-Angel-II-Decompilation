@@ -2242,6 +2242,19 @@ logs, runtime library and test executable verified after cleanup
 reclaimed 230 MiB. Connect the formatter to this replay path
 and qualify its actual callbacks through the gameplay gate.
 
+Formatter candidate `3f6b76f` at runtime `c359eae` passed
+4,345 directed stock comparisons, 45 exact-charge lockstep
+samples and 45 isolated fixture replays across all five discs.
+Synthetic callbacks execute once in the stock run. The native
+run replays their register and memory effects. The first
+isolated run lost writes through the live tracker's arena. The
+rerun applies the writes to the executing fixture's arena.
+All 771 runtime tests passed on the corrected library. The
+logs, fixtures and executables verified after reclaiming
+208 MiB. Both stock FILE initializers point to C05665 for
+writes on every disc. Actual game callbacks still need
+gameplay verification.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
