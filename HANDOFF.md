@@ -1482,6 +1482,21 @@ The private C05652 dossier maps the next allocator
 wrapper over Wave 11's sbrk closure. The candidate
 awaits gameplay verification.
 
+Wave 11 candidate `6462b3d` composes C05652, the
+reentrant sbrk wrapper, with C05801 and the guest
+kernel at runtime `85f1de0`. All 90 generated-stock
+comparisons passed on five discs, including 60
+wrapper cases. The cases verify both EIE states,
+exact heap end, overflow, shared and separate
+errno state, equal guest paths and cycle counts.
+Five binary/log receipts verified before and after
+removing 157 MiB of build objects. The existing
+C05801 proof binaries retained their hashes, and
+the proof lane was restored to `609c6aa`. The private
+C05628 dossier maps top-chunk trimming through the
+new wrapper and allocator lock. The candidate awaits
+gameplay verification.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
