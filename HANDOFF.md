@@ -2552,6 +2552,19 @@ covers the five linked binaries, logs and fixtures. The
 and C05841 were mapped across the five discs. The two
 formatter bodies still await translation and gameplay.
 
+Candidate `28c2ba7` translates buffered diagnostic output
+through C05842, C05837 and C06042. The three retail bodies
+match across all five discs after resolving data and call
+addresses. At capacity the writer sends the old text before
+handling the new byte. If that byte is a full-register LF,
+it sends the new line too. All 35 stock comparisons,
+exact-cycle checks and isolated replays passed, including
+20 checked Deci2 command-16 effects. All 35 altered returns
+were rejected. Receipt `w11-buffered-diagnostic-stock-28c2ba7.Hnoma4`
+includes the fractional rounding, emitter and wrapper
+regressions on runtime `01a60a5`. The buffered emitter
+still needs integration with the full formatter and gameplay.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
