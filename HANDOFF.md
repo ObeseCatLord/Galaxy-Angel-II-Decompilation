@@ -2346,6 +2346,17 @@ Its binary and symbol receipts verified after pruning 1.79 GiB.
 The exact-charge gameplay matrix is queued behind the existing
 captures, and both flush entries still await gameplay qualification.
 
+C05651 at candidate `e39b03c` restores saved input, switches
+update streams from writing to reading, and refills through the
+guest read callback. Thirteen new cases per disc cover EOF and
+read errors, heap and inline pushback, embedded buffer setup
+and raw callback writes into guest memory. All 4,650 stock
+comparisons, 360 exact-charge lockstep checks and 360 isolated
+replays passed with runtime `c359eae`. All hashes in
+`w11-printf-refill-stock-e39b03c.ZkCGzi` verified after pruning
+212 MiB of compiler objects. Gameplay qualification and the
+retail C05664 read transport remain pending.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
