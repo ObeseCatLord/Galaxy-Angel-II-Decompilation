@@ -1444,6 +1444,18 @@ C01803 dossier maps the loader's calls and record layouts,
 including the 36-byte Eigou 1 variant. The candidate awaits
 gameplay verification.
 
+Candidate `1d1e3a9` translates C01803, the indexed record
+loader. Its shared body handles both the 32-byte layout and
+Eigou 1's 36-byte layout. All 235 stock comparisons passed
+on five discs with zero cycle mismatches. The 35 direct
+loader cases exercise range shrink, in-place growth and
+reallocation, negative, found and missing tree keys, and
+empty, absent and multiple strings. All 30 binary/log
+receipts verified before and after removing 173 MiB of
+build objects. The private C01805 dossier maps the numbered
+section caller and its remaining guest stdio dependencies.
+The candidate awaits gameplay verification.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
