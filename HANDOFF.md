@@ -2762,6 +2762,15 @@ private dossier records those owners and the dispatcher traces
 for a per-disc continuation implementation. This diagnosis
 adds no passing comparisons.
 
+Candidate `c7c8940` implements the six native literal
+fragments for this wake path and adds the cycle-20 comparison
+to the directed harness. It uses the ordinary EE dispatcher
+for each fragment transition. The proof is queued after the
+pinned Zettai executable build, using the existing lane with
+checkout restoration and object cleanup on exit. The
+production formatter remains on the aggregate path pending
+the continuation proof and broader mixed-directive coverage.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
