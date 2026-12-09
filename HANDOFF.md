@@ -2177,6 +2177,18 @@ after a drain, the temporary unbuffered stream and gameplay
 verification remain open. Cleanup reclaimed 201 MiB and
 preserved the proof logs and current executables.
 
+The stream writer candidate at `958f5ca` on runtime `85f1de0`
+passed 4,160 directed comparisons across five discs. The 170 new
+cases cover C05642 guest copy effects, C05683 drain bookkeeping
+and C05699 stream modes. These exercise writable setup, aligned
+and overlapping copies, bounded strings, unbuffered callback
+sizes and newline flushes. The first run matched retail state at
+the newline flush but expected its FILE argument before the JAL
+delay slot. The rerun verifies state before that slot. Actual
+callbacks and flush execution, formatter continuation and gameplay
+verification remain open. Cleanup reclaimed 203 MiB and preserved
+the proof logs and current executables.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
