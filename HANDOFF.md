@@ -1632,6 +1632,23 @@ map the next C05634 stream-buffer path and its C05630 status helper.
 The C05802 and C05803 stock leaves match byte for byte across
 all five discs.
 
+Wave 11 candidate `5780ccd` adds C05634 stream-buffer setup
+and its guest-register descriptor status path through C05630.
+The five-disc suite passed all 205 generated-stock comparisons
+at runtime `85f1de0`. The 25 new cases cover the embedded buffer,
+a negative descriptor, the normal character-device status path,
+the tty flag, and allocation refusal with and without a descriptor
+query. That query clears the same shared errno word used by sbrk.
+The other 180 comparisons repeat the stream-reservation, table
+allocator and memset proof. The typed SDK entries retain their
+current callers. Gameplay verification remains open.
+
+All 70 proof receipts and five baseline sbrk binaries verified
+after freeing 199 MiB of compiler objects. The proof checkout
+returned to `609c6aa`. The private C06056 dossier maps the
+unsigned-remainder path needed by aligned allocation, including
+its normalization table addresses and values on all five discs.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
