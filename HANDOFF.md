@@ -1497,6 +1497,20 @@ C05628 dossier maps top-chunk trimming through the
 new wrapper and allocator lock. The candidate awaits
 gameplay verification.
 
+Wave 11 candidate `dea0b44` composes C05628 top-chunk
+trimming with the reentrant sbrk and heap-lock closures.
+All 30 generated-stock comparisons passed on five
+discs. They matched guest state, allocator metadata,
+errno, semaphore state and cycle counts on skip,
+disjoint break, release and both failure paths. A
+guest TLB mapping gives the wraparound repair fixture
+a real RAM page. All 15 relevant proof receipts
+verified after removing 187 MiB of compiler objects.
+The existing sbrk proof binaries retained their hashes
+and their source lane was restored to `609c6aa`.
+The private C05627 dossier maps the free/coalescing
+caller. The trim candidate awaits gameplay verification.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
