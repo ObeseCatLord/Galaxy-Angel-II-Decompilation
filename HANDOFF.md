@@ -75,7 +75,18 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   39 of 43 Wave 7 pairs, including the previously failing
   title initializer C07284. C01450, C01604, C03657 and C03738
   still lack samples on Mugen 2. All 2,282 snapshot hashes
-  verified, including 594 held out. The composed Mugen 1
+  verified, including 594 held out. The composed Mugen 2
+  battle supplement is queued behind the remaining primary
+  and Zettai runs. The primary trace enters battle at vsync
+  12,972. The supplemental pad keeps the primary inputs and
+  adds Down taps from 220.5 to 328.5 seconds to exercise
+  C03657. The 20,400-vsync run records the inputs received
+  by the game and audits all four missing candidates.
+  Preflight verified the candidate pins, primary executable
+  and receipt, and both input scripts. If the new route
+  adds coverage, include its sealed receipt and snapshots
+  in the strict coverage audit and isolated replay.
+  The composed Mugen 1
   primary route reached 5,200 vsyncs with zero mismatches.
   Its receipt passed the binary identity check and covered
   30 of 50 Wave 7 candidates. All 1,298 snapshot hashes
