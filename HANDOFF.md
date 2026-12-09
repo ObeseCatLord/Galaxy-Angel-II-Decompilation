@@ -2750,6 +2750,18 @@ gameplay executable build is running with cleanup on exit.
 Gameplay acceptance and the general signed division entries
 remain open.
 
+The cycle-20 back-edge case has now been traced on all five
+discs. Both paths reach the same continuation at cycle 56.
+Retail then enters separate generated fragments and runs
+the repeated literal sequence in 48 cycles per byte. The
+native frame keeps the aggregate's 72-cycle literal sequence.
+The five receipts reproduce the same 520/720 totals.
+The retail registration map shares the literal continuations
+across discs and varies at 39 other instruction PCs. The
+private dossier records those owners and the dispatcher traces
+for a per-disc continuation implementation. This diagnosis
+adds no passing comparisons.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
