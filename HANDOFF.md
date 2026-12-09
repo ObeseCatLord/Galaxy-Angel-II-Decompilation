@@ -1396,6 +1396,17 @@ The private C01803 dossier records its configuration keys,
 the remaining parser ABI work and the caller's two record
 layouts. The gameplay gate is still pending.
 
+Candidate `a22b725` preserves the guest call state for
+C00238 named-key lookup and the C05508 64-bit multiply used
+by numeric parsing. All 215 stock comparisons passed across
+five discs without cycle mismatches. The 65 cases for those
+two routines cover a deliberate hash collision, missing and
+empty sections, and products that exercise both HI/LO register
+pairs. All 30 binary/log proof receipts verified before and
+after build-object cleanup. The private parser dossier records
+the remaining quotient, remainder and guest strtol work.
+The gameplay gate is still pending.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
