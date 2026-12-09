@@ -2486,6 +2486,21 @@ runtime `ad4b230`. Native diagnostic formatting, native
 C05832, whole-send replay and gameplay verification
 remain open.
 
+Candidate `2247fc3` translates diagnostic wrapper
+C05849. The five retail bodies agree after relocating the
+emitter and three calls. It preserves the seven argument
+spills, the guest formatter's real return address and the
+interrupt state. Runtime `01a60a5` preserves that continuation
+across scheduler checkpoints and suppresses repeated cycle
+charges when the stock formatter runs in lockstep replay.
+Ten wrapper comparisons passed exact-cycle lockstep and
+five forced-checkpoint comparisons matched live stock.
+The 25 emitter regressions and 771 runtime tests passed.
+Receipt `w11-terminal-diagnostic-stock-2247fc3.P1zeVh`
+covers the binaries, fixtures and runtime hash. C05841
+still supplies the formatter. Native C05832, isolated
+wrapper and whole-send replay, and gameplay remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
