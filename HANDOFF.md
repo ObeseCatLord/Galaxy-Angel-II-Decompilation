@@ -2452,6 +2452,24 @@ the binaries, fixtures and runtime. C05832 translation,
 isolated replay of the entire send and gameplay verification
 remain open.
 
+Candidate `4cb54b7` adds native C06038 ExReceive
+and verifies the retail C05832 receive callback with
+the native request and ring writer. The five discs agree
+on the ExReceive instructions after resolving the Deci2
+call. All 45 stock comparisons and 20 exact-cycle
+ExReceive samples passed. The cases include a staged packet
+wrapping the ring, a header-only packet, oversize and
+invalid-buffer requests, and low-sixteen-bit receive lengths.
+Runtime `ad4b230` serves the recorded result in isolated
+ExReceive fixtures, which have no live host socket. All five
+isolated replays and five corrupt controls passed, along
+with the ExSend suite and 771 runtime tests. Receipts are
+`w11-terminal-receive-stock-4cb54b7.2ujZEN` and
+`w11-terminal-exsend-replay-stock-4cb54b7.XpAWcg`.
+C05832 remains stock. Its diagnostic calls are observed
+at C05849 entry in the receive proof. Native callback
+translation, whole-send replay and gameplay remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
