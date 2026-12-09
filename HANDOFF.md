@@ -1469,6 +1469,19 @@ from the three runs verified before and after removing
 records the remaining formatting and stdio dependencies.
 The candidate awaits gameplay verification.
 
+Candidate `21ec61d` composes C05549 and C06061 with the
+guest C05605 unpacker, aligns C05549 and C06062 with the
+later Wave 11 bindings, and makes C05718's bigint compare
+guest-exact. All 465 stock comparisons passed on five
+discs with zero cycle mismatches, including 325 direct
+cases. The five ELFs confirm the NOP delay slots that
+leave the unequal-length register and return metadata
+unchanged. All 115 receipts from the three runs verified
+before and after removing 270 MiB of build objects.
+The private C05652 dossier maps the next allocator
+wrapper over Wave 11's sbrk closure. The candidate
+awaits gameplay verification.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
