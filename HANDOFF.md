@@ -1706,6 +1706,23 @@ after cleanup. The proof checkout returned to `609c6aa`.
 The next private dossier maps the two remaining stream callbacks,
 their deeper I/O dependencies and the call-free C05831 ring pop.
 
+Wave 11 candidate `b510e07` adds C05830 and C05831, the shared
+byte ring's write and read cursor routines. Each stock body
+matches byte for byte through its return delay slot on all five
+discs. On runtime `85f1de0`, all 120 directed stock comparisons
+passed. The 70 new comparisons cover cursor advance and exact
+wrap, signed count transitions, 32-bit address wrap, and the
+other cursor and payload staying intact. The other 50 repeat
+the stdio file-wrapper and callback cases. Gameplay verification
+remains open.
+
+The lane reclaimed 158 MiB of build objects. All 105 proof
+receipts and five baseline sbrk executables verified before and
+after cleanup. The proof checkout returned to `609c6aa`.
+The private transport dossier maps C05835's initialization,
+all five sets of packet and control addresses, the runtime's
+Deci2 call boundary, and the two pending read-loop checkpoints.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
