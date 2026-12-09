@@ -1774,6 +1774,24 @@ after cleanup. The proof checkout returned to `609c6aa`.
 The private read-resume dossier records the forced wait fixture
 and the separately registered continuation addresses.
 
+Wave 11 candidate `ea4617f` adds C05728 reentrant calloc and
+C05707 bigint allocation. Both original bodies match across
+the five discs after masking the relocated call targets.
+All 215 directed comparisons passed at runtime `85f1de0`.
+The 70 new comparisons cover the real allocator's short
+spans and larger memset path, freelist reuse, new table and
+node allocation, and failure at each allocation site. They
+compare guest registers, HI/LO, stack, heap, errno and cycle
+counts. The other 145 comparisons repeat the earlier table
+allocation and memset checks. Gameplay verification remains
+open.
+
+The proof lane reclaimed 163 MiB of build objects. All 115
+receipts and the five baseline sbrk executables verified
+before and after cleanup. The proof checkout returned to
+`609c6aa`. The next private dossier maps the _i2b, _multadd
+and _s2b call sites and remaining dependencies.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
