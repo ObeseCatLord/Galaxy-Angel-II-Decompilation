@@ -2222,6 +2222,17 @@ fixed-point fractions and a write error mid-padding. The temporary
 unbuffered stream and gameplay integration remain open. The logs
 and executables verified after cleanup reclaimed 204 MiB.
 
+C05684 and C05685 at `c16aa43` on runtime `85f1de0` now run
+the temporary 1,024-byte stream, recursive formatting and final
+flush. The same two bodies apply to all five discs after resolving
+the local call targets and reentrancy pointer. All 4,345 directed
+comparisons passed. The 30 new cases cover empty output, short
+writes, a full temporary buffer, default reentrancy and failures
+both during formatting and during final flush. Cleanup reclaimed
+204 MiB and the five proof logs and executables verified afterward.
+Runtime replay of guest callback effects and gameplay acceptance
+remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
