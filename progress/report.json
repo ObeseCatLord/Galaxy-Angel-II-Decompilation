@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 23,
-    "checks_passed": 5835,
+    "batches": 24,
+    "checks_passed": 5865,
     "latest_batch": {
-      "id": "diagnostic-padding-routing",
-      "summary": "Diagnostic field padding and emission routing fragments",
-      "checks_passed": 60
+      "id": "diagnostic-left-field-resume",
+      "summary": "Diagnostic left-aligned field emission continuations",
+      "checks_passed": 30
     }
   }
 }

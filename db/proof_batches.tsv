@@ -22,3 +22,4 @@ diagnostic-directive-resume	Diagnostic directive parser continuation fragments	1
 diagnostic-mixed-resume	Diagnostic literal, directive, and null-string resumption	20
 diagnostic-string-scan-resume	Diagnostic non-null string scan continuation fragments	45
 diagnostic-padding-routing	Diagnostic field padding and emission routing fragments	60
+diagnostic-left-field-resume	Diagnostic left-aligned field emission continuations	30

@@ -2825,6 +2825,22 @@ emission entry before any callback. The stock and native
 dispatcher traces match entry PCs and timestamps in all 60
 cases in `w11-formatter-padding-match.gebilusk`.
 
+Candidate `2e61ebf` continues through the left-aligned
+prefix, precision-zero, payload and trailing-space
+emitters. Its proof starts from the formatter entry,
+forces a wake at the first literal's back edge and
+returns through the surrounding literals. All 30
+comparisons passed across the five discs with matching
+emitter calls, context, frame, cycle count and scheduler
+parks. The string cases use the native scan fragments.
+The hexadecimal cases still use stock radix conversion
+to supply the field. The sealed receipt is
+`w11-diagnostic-mixed-fragment-stock-2e61ebf.8M6FpP`.
+The dispatch PCs and timestamps match for all 30 cases in
+`w11-formatter-left-match.gld7lduv`.
+The split right-aligned emitters and production registration
+still require integration and gameplay verification.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
