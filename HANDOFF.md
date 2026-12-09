@@ -2029,6 +2029,18 @@ boundary, including prior-result release, sign and special-value
 returns. Gameplay verification is open. Cleanup reclaimed 170 MiB
 and preserved 195 passing proof receipts and five baseline binaries.
 
+C05697 (_dtoa_r) has a shared entry and allocation candidate at
+`f12e017` on runtime `85f1de0`. All 2,145 directed comparisons
+passed on the five discs, including 155 new _dtoa_r cases.
+The suite covers prior-result release, sign and special-value
+returns, the decimal exponent estimate at +0x3c0, and all modes
+0 through 9 plus out-of-range modes through result allocation at
++0x4d8. The two subnormal fixtures take the retail zero return.
+The corrected fixtures preserve the cold allocation layout and
+deferred exponent correction. Fast scaling, digit generation,
+and gameplay verification remain open. Cleanup reclaimed 186 MiB
+and preserved 200 passing proof receipts and five baseline binaries.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
