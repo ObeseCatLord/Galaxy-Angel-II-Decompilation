@@ -2408,6 +2408,20 @@ passed. The proof is in `w11-terminal-send-stock-5445238.3YijiK`.
 C05833 packet packing and interrupt handling, isolated
 send replay, and gameplay verification remain open.
 
+Candidate `53afd4e` translates C05833, including CR/LF
+packing, interrupt state, and the Deci2 request and poll.
+All five retail copies match after resolving relocated
+addresses. All 45 packet comparisons and 40 send-wrapper
+regression comparisons matched stock frames, registers and
+cycle counts at runtime `7e702fa`. The packet cases cover
+busy state, a failed send, zero and high-bit data, and both
+ways a CR/LF expansion can meet the payload limit. The
+tests use the real Deci2 session with a synthetic guest
+callback. The hash-verified receipt is
+`w11-terminal-write-stock-53afd4e.FieZ9g`. The retail
+write wrappers, original callback coverage, isolated send
+replay and gameplay verification remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
