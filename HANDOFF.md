@@ -2470,6 +2470,22 @@ C05832 remains stock. Its diagnostic calls are observed
 at C05849 entry in the receive proof. Native callback
 translation, whole-send replay and gameplay remain open.
 
+Candidate `141cd15` translates the diagnostic serial
+output chain C05836, C05838 and C05843. All three bodies
+agree across the five retail discs after resolving the
+call and tail-jump targets. All 25 directed comparisons,
+25 exact-cycle checks and 25 isolated replays passed.
+The fixtures also exercised 20 busy-then-ready sequences
+and rejected 20 corrupted transmitted bytes. Ten
+integrations through the original C05849 and C05841
+verified 65 exact-cycle emitter calls and their ordered
+serial effects, including literal text, line feeds, string
+and character arguments, and null termination. Receipt
+`w11-terminal-diagnostic-stock-141cd15.qfuSOQ` uses
+runtime `ad4b230`. Native diagnostic formatting, native
+C05832, whole-send replay and gameplay verification
+remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
