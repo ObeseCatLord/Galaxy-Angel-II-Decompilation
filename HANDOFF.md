@@ -1370,6 +1370,19 @@ verified before and after cleanup. The gameplay gate is still
 pending. The private insertion dossier maps the remaining
 C06418/C06404 and tree insertion dependencies.
 
+Candidate `0359957` adds C06404 plain-record insertion and
+C06418 range fill across all five discs. C06419 and C06422
+share a body after their instruction words matched on every
+disc. C06420 preserves stock register state and checkpoints
+for nested callers. All 220 directed comparisons passed
+without cycle mismatches, including 55 cases for the two
+new entries and 60 for C06419, C06420 and C06422. The
+remaining cases cover dependent insertion and release.
+All 40 proof receipts verified before and after build-object
+cleanup. The gameplay gate is still pending. The private
+plain-record dossier maps C01803, whose missing direct
+callee was C06404.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
