@@ -1,0 +1,8 @@
+id	summary	checks_passed
+terminal-callback	Terminal callback and FILE write integration	75
+diagnostic-fraction	Diagnostic fractional rounding	50
+diagnostic-buffered-output	Buffered Deci2 diagnostic output	35
+diagnostic-memory-output	Diagnostic memory emitter	40
+diagnostic-output-wrappers	Diagnostic output wrapper integration	35
+diagnostic-directive-parser	Diagnostic directive parsing	115
+diagnostic-radix-conversion	Diagnostic octal, hex, and pointer conversion	80

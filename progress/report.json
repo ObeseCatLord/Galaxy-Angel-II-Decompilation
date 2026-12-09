@@ -7,5 +7,14 @@
   "bytes_native_pct": 8.23,
   "functions_verified_all_discs": 663,
   "bytes_verified_all_discs": 86572,
-  "bytes_verified_all_discs_pct": 4.1
+  "bytes_verified_all_discs_pct": 4.1,
+  "directed_proofs": {
+    "batches": 7,
+    "checks_passed": 430,
+    "latest_batch": {
+      "id": "diagnostic-radix-conversion",
+      "summary": "Diagnostic octal, hex, and pointer conversion",
+      "checks_passed": 80
+    }
+  }
 }

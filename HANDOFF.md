@@ -36,6 +36,9 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   Commits use the user's Git noreply address. Omit AI author and co-author credit from commits and public snapshots.
 - **Push regularly (user, 2026-12-08):** sync the public repo after a merged wave or a completed proof batch with
   a committed handoff update. Export the committed main checkout so source changes follow the gameplay gate.
+  After a directed proof passes, append a row to `db/proof_batches.tsv` with the number of newly covered stock
+  comparisons. Count each comparison once and leave reruns and regressions out of the tally. The snapshot exporter
+  regenerates the progress display and JSON from this ledger and the merged database.
 
 ## Progress
 <!-- progress:begin -->

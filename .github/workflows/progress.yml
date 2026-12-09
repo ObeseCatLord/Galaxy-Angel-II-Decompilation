@@ -22,11 +22,17 @@ jobs:
           python3 -I tools/status.py --out /tmp/STATUS.md
           python3 -I tools/progress.py --out /tmp/progress
           cat /tmp/progress/report.json
-      - name: Check the committed meter is current
+      - name: Check the committed reports are current
         run: |
-          if ! cmp -s /tmp/progress/progress.svg progress/progress.svg; then
-            echo "::warning::progress/progress.svg is stale; run python3 -I tools/progress.py and commit it"
-          fi
+          result=0
+          for report in progress.svg report.json; do
+            if ! cmp -s "/tmp/progress/$report" "progress/$report"; then
+              echo "::error file=progress/$report::Report is stale. Run python3 -I tools/progress.py and commit the output."
+              result=1
+            fi
+          done
           if ! cmp -s /tmp/STATUS.md docs/STATUS.md; then
-            echo "::warning::docs/STATUS.md is stale; run python3 -I tools/status.py and commit it"
+            echo "::error file=docs/STATUS.md::Status is stale. Run python3 -I tools/status.py --out docs/STATUS.md and commit it."
+            result=1
           fi
+          exit "$result"

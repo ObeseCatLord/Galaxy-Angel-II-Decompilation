@@ -10,11 +10,15 @@ five discs have in common counts once. Functions with no code (size 0) are left 
     Code native (bytes)   their size (largest copy on any disc) / all code
     Verified on all discs native clusters whose L1 lockstep result is `pass` on every disc they exist on
                           (db/verified.tsv), by size
+    Directed proof checks newly covered comparisons in the recorded candidate proof batches (db/proof_batches.tsv)
 """
 import argparse
+import csv
 import json
 import os
+import re
 import sys
+from xml.sax.saxutils import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.dirname(HERE)
@@ -37,6 +41,29 @@ def bar(y, label, done, total, detail, colour):
         f'<rect x="20" y="{y + 8}" width="{fill:.1f}" height="16" rx="8" fill="{colour}"/>'
         f'<text x="20" y="{y + 42}" class="d">{detail}</text>'
     ), pct
+
+
+def proof_batches(db):
+    path = os.path.join(db, 'proof_batches.tsv')
+    if not os.path.exists(path):
+        return []
+    batches = []
+    seen = set()
+    with open(path, encoding='utf-8', newline='') as file:
+        reader = csv.reader(file, delimiter='\t')
+        if next(reader, None) != ['id', 'summary', 'checks_passed']:
+            raise ValueError('proof_batches.tsv needs id, summary and checks_passed columns')
+        for row in reader:
+            if len(row) != 3:
+                raise ValueError(f'proof_batches.tsv:{reader.line_num}: expected three columns')
+            batch, summary, checks = row
+            if (not re.fullmatch(r'[a-z0-9][a-z0-9-]*', batch) or batch in seen or
+                    not summary.strip() or not summary.isprintable() or len(summary) > 64 or
+                    not re.fullmatch(r'[1-9][0-9]*', checks)):
+                raise ValueError(f'proof_batches.tsv:{reader.line_num}: invalid or duplicate proof batch')
+            seen.add(batch)
+            batches.append({'id': batch, 'summary': summary, 'checks_passed': int(checks)})
+    return batches
 
 
 def main(argv=None):
@@ -71,23 +98,36 @@ def main(argv=None):
 
     ver = [c for c in native if all_pass(c)]
     ver_b = sum(size_of(real[c]) for c in ver)
+    try:
+        batches = proof_batches(a.db)
+    except (OSError, ValueError) as e:
+        print('progress: ' + str(e), file=sys.stderr)
+        return 1
+    proof_checks = sum(b['checks_passed'] for b in batches)
+    latest = batches[-1] if batches else None
 
     parts = []
-    b1, p1 = bar(34, 'Functions native', len(native), total_n,
+    b1, p1 = bar(34, 'Native functions merged', len(native), total_n,
                  f'{len(native):,} / {total_n:,} functions', '#4c9be8')
     b2, p2 = bar(100, 'Code native (bytes)', native_b, total_b,
                  f'{native_b:,} / {total_b:,} bytes', '#3fb37f')
     b3, p3 = bar(166, 'Verified on every disc (bytes)', ver_b, total_b,
                  f'{len(ver):,} functions, lockstep-checked against the original on all five discs', '#e0a43c')
     parts += [b1, b2, b3]
+    parts.append('<line x1="20" x2="580" y1="226" y2="226" stroke="#30363d"/>')
+    parts.append(f'<text x="20" y="252" class="l">Directed proof checks recorded</text>'
+                 f'<text x="580" y="252" class="r">{proof_checks:,}</text>')
+    if latest:
+        parts.append(f'<text x="20" y="276" class="d">'
+                     f'Latest batch · {escape(latest["summary"])} ({latest["checks_passed"]:,} checks)</text>')
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="230" viewBox="0 0 600 230">'
+        '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">'
         '<style>'
         'text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#8b949e}'
         '.l{font-size:15px;font-weight:600;fill:#c9d1d9}.r{font-size:15px;font-weight:600;text-anchor:end;fill:#c9d1d9}'
         '.d{font-size:12px}.bg{fill:#30363d}'
         '</style>'
-        '<rect width="600" height="230" rx="10" fill="#0d1117"/>'
+        '<rect width="600" height="300" rx="10" fill="#0d1117"/>'
         + ''.join(parts) + '</svg>\n'
     )
     os.makedirs(a.out, exist_ok=True)
@@ -98,6 +138,7 @@ def main(argv=None):
         'bytes_total': total_b, 'bytes_native': native_b, 'bytes_native_pct': round(p2, 2),
         'functions_verified_all_discs': len(ver), 'bytes_verified_all_discs': ver_b,
         'bytes_verified_all_discs_pct': round(p3, 2),
+        'directed_proofs': {'batches': len(batches), 'checks_passed': proof_checks, 'latest_batch': latest},
     }
     with open(os.path.join(a.out, 'report.json'), 'w') as f:
         json.dump(report, f, indent=2)
