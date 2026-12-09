@@ -6,7 +6,15 @@ A function-by-function decompilation of the three Galaxy Angel II PlayStation 2 
 
 ## Progress
 
-<p align="center"><a href="progress/progress.svg"><img src="progress/progress.svg" alt="Decompilation progress" width="600"></a></p>
+<!-- BEGIN GENERATED PROGRESS -->
+
+**16.02% merged** (1,182 of 7,380 native functions) · **695 directed proof checks** across 10 published batches
+
+Latest proof batch · Diagnostic prefix, padding, and payload emission (+90 checks)
+
+<p align="center"><a href="progress/progress.svg"><img src="progress/progress.svg?v=5f825a2933dbe807" alt="Decompilation progress" width="600"></a></p>
+
+<!-- END GENERATED PROGRESS -->
 
 Counted over the 7,380 functions of the five discs' game programs (the EE side). Code the discs share counts once:
 the three games are built on the same engine, so one native function usually replaces the same code on every disc

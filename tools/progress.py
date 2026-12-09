@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """progress.py: writes progress/progress.svg and progress/report.json (the README's progress meter).
 
-    python3 -I tools/progress.py [--db D/db] [--src D/src] [--out D/progress]
+    python3 -I tools/progress.py [--db D/db] [--src D/src] [--out D/progress] [--readme README.md]
 
 Counts are per cluster: one cluster is one function of the game, shared by every disc it appears on, so code the
 five discs have in common counts once. Functions with no code (size 0) are left out of the totals.
@@ -14,8 +14,10 @@ five discs have in common counts once. Functions with no code (size 0) are left 
 """
 import argparse
 import csv
+import hashlib
 import json
 import os
+from pathlib import Path
 import re
 import sys
 from xml.sax.saxutils import escape
@@ -66,11 +68,41 @@ def proof_batches(db):
     return batches
 
 
+def update_readme(path, native, total, pct, proof_checks, batches, latest, svg):
+    start = '<!-- BEGIN GENERATED PROGRESS -->'
+    end = '<!-- END GENERATED PROGRESS -->'
+    readme = path.read_text(encoding='utf-8')
+    before, found_start, block = readme.partition(start)
+    _, found_end, after = block.partition(end)
+    if not found_start or not found_end or readme.count(start) != 1 or readme.count(end) != 1:
+        raise ValueError('README needs exactly one generated progress block')
+
+    revision = hashlib.sha256(svg.encode('utf-8')).hexdigest()[:16]
+    lines = [
+        '',
+        f'**{pct:.2f}% merged** ({native:,} of {total:,} native functions) · '
+        f'**{proof_checks:,} directed proof checks** across {batches:,} published batches',
+        '',
+    ]
+    if latest:
+        lines.extend([
+            f'Latest proof batch · {escape(latest["summary"])} (+{latest["checks_passed"]:,} checks)',
+            '',
+        ])
+    lines.extend([
+        '<p align="center"><a href="progress/progress.svg">'
+        f'<img src="progress/progress.svg?v={revision}" alt="Decompilation progress" width="600"></a></p>',
+        '',
+    ])
+    path.write_text(before + start + '\n' + '\n'.join(lines) + '\n' + end + after, encoding='utf-8')
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--db', default=os.path.join(D, 'db'))
     ap.add_argument('--src', default=os.path.join(D, 'src'))
     ap.add_argument('--out', default=os.path.join(D, 'progress'))
+    ap.add_argument('--readme', type=Path, help='replace the generated progress block in this README')
     a = ap.parse_args(argv)
 
     errors = []
@@ -130,6 +162,13 @@ def main(argv=None):
         '<rect width="600" height="300" rx="10" fill="#0d1117"/>'
         + ''.join(parts) + '</svg>\n'
     )
+    if a.readme:
+        try:
+            update_readme(a.readme, len(native), total_n, p1, proof_checks, len(batches), latest, svg)
+        except (OSError, ValueError) as e:
+            print('progress: ' + str(e), file=sys.stderr)
+            return 1
+
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'progress.svg'), 'w') as f:
         f.write(svg)

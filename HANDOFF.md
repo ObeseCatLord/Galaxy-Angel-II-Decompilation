@@ -38,7 +38,8 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   a committed handoff update. Export the committed main checkout so source changes follow the gameplay gate.
   After a directed proof passes, append a row to `db/proof_batches.tsv` with the number of newly covered stock
   comparisons. Count each comparison once and leave reruns and regressions out of the tally. The snapshot exporter
-  regenerates the progress display and JSON from this ledger and the merged database.
+  regenerates the README summary, SVG and JSON from this ledger and the merged database. GitHub Actions checks
+  all three against fresh output. The README chart URL changes when the SVG changes to avoid reusing a cached image.
 
 ## Progress
 <!-- progress:begin -->
