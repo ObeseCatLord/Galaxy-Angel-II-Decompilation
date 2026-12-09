@@ -2958,7 +2958,8 @@ Candidate `1b13425` opts C05841 into generated continuation
 registration through its thunkgen metadata. The generator
 emits one provider on each of the five discs and enables the
 fiber requirement for that entry. The generator suite passed
-15 cases with one optional cross-compiler case skipped. The
+all 16 cases with the pinned runtime headers, including
+syntax checks of the generated glue on all five discs. The
 five-disc directed registry and wake regressions passed again
 at runtime `4aa2ede`; the archived fixture and binary hashes
 verified in `w11-diagnostic-fragment-registry-1b13425.VmYw1a`.
