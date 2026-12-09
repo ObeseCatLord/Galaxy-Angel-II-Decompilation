@@ -2698,6 +2698,18 @@ Receipt `w11-diagnostic-signed-stock-e2e2656.mGuLdz` also contains the
 earlier formatter regressions. The signed division routines themselves,
 floating-point conversion, and gameplay verification remain open.
 
+Candidate `c2d88f3` implements the guest state for C05541
+and C05551, then composes both conversions in C05841's float
+path. All 130 new comparisons passed across five discs on
+runtime `01a60a5`. These include 90 direct conversion calls,
+20 complete zero-output calls, and 20 nonzero calls ending
+at the C05840 boundary. The proof checks bit results, stack,
+guest context and cycles. The earlier formatter and replay
+checks also pass in `w11-diagnostic-float-stock-c2d88f3.zGVopX`.
+C05840's code and constant area match across the five discs
+after relocation. Its nonzero output, native signed division,
+and gameplay verification remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 

@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 13,
-    "checks_passed": 885,
+    "batches": 14,
+    "checks_passed": 1015,
     "latest_batch": {
-      "id": "diagnostic-signed-decimal",
-      "summary": "Diagnostic signed decimal caller and output stages",
-      "checks_passed": 75
+      "id": "diagnostic-float-conversion",
+      "summary": "Diagnostic float conversion and dispatch",
+      "checks_passed": 130
     }
   }
 }
