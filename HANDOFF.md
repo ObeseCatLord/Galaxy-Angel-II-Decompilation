@@ -2255,6 +2255,20 @@ logs, fixtures and executables verified after reclaiming
 writes on every disc. Actual game callbacks still need
 gameplay verification.
 
+Formatter proof `fbc81a7` at runtime `c359eae` ran the stock
+C05665 callback and its write and seek wrappers on all five
+discs. The fixture replaces terminal initialization and
+output with in-memory test endpoints. The 25 new cases
+cover short writes, append, errno propagation, invalid file
+descriptors and terminal initialization. In total 4,370
+directed stock comparisons, 70 exact-charge lockstep checks
+and 70 isolated fixture replays passed. Cleanup reclaimed
+208 MiB and the proof artifacts verified afterward.
+The Zettai prebattle profile reaches C05685 24,066 times
+through its callers, mostly with memory-backed output.
+C05685 tail-calls the formatter in generated code. Use that
+entry to qualify the memory-backed route in gameplay.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
