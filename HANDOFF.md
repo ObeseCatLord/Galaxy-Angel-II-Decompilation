@@ -2609,6 +2609,20 @@ runtime `01a60a5`. The comparisons stop at conversion
 entry. Conversion and output still need the full native
 formatter integration.
 
+Candidate `43bbaa0` composes the diagnostic directive
+parser with native octal, hexadecimal and pointer digit
+generation. The five retail ELFs agree on 154 normalized
+instructions and both digit alphabets. All 80 comparisons
+matched guest registers, stack, scratch digits and cycles
+at the common padding entry. The cases cover signed-word
+boundaries in the inputs, 16-, 32- and 64-bit arguments,
+alternate prefixes, precision-zero suppression and the
+pointer conversion's 32-bit load. The 115 parser cases
+and earlier diagnostic regressions also passed. Receipt
+`w11-diagnostic-radix-stock-43bbaa0.NkKe9X` pins runtime
+`01a60a5`. Decimal, floating-point and padding/output
+still need integration into the complete native formatter.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
