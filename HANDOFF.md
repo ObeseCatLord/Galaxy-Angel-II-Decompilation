@@ -1723,6 +1723,24 @@ The private transport dossier maps C05835's initialization,
 all five sets of packet and control addresses, the runtime's
 Deci2 call boundary, and the two pending read-loop checkpoints.
 
+Wave 11 candidate `95b0189` brings C05829 ring initialization
+into exact guest register and return state and exercises native
+C05831 from the stock C05834 read loop. The 50 directed
+comparisons passed on five discs at runtime `85f1de0`: ten for
+initialization and forty for reading. Those checks cover signed
+lengths, CR/LF termination, cursor wrap, and an initially empty
+ring that receives a byte after the real +0x48 scheduler resume.
+Stock and hybrid runs agree on output, ring state, registers,
+stack bytes and cycles. The rerun includes the split stock
+blocks beyond that resume. C05834 itself still uses stock code
+and the gameplay gate remains open.
+
+The lane reclaimed 187 MiB of build objects. All 110 proof
+receipts and five baseline sbrk executables verified before and
+after cleanup. The proof checkout returned to `609c6aa`.
+The private read-resume dossier records the forced wait fixture
+and the separately registered continuation addresses.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
