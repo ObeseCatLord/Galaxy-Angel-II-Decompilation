@@ -2065,6 +2065,19 @@ checks their distinct outputs. Gameplay verification remains open.
 Cleanup reclaimed 189 MiB and preserved 210 passing proof receipts
 and five baseline binaries.
 
+C05687, C05688, C05726 and C05727 have shared registered
+printf candidates at `4c213e9` on runtime `85f1de0`. The five
+discs passed 2,710 directed comparisons, including 230 new
+cases for float digit spans, exponent spelling, and infinity
+and NaN classification. The conversion composes _dtoa_r through
+the guest ABI. The suite checks virtual zero spans, alternate
+form, repeated padding, signed zero, and binary64 payloads in
+either fraction word. The remaining vfprintf dependencies
+include the locale pair, vector drain, and unbuffered temporary
+stream route. Gameplay verification remains open. Cleanup
+reclaimed 191 MiB and preserved 215 passing proof receipts
+and five baseline binaries.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
