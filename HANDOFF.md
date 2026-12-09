@@ -2298,6 +2298,17 @@ replays passed across five discs. The proof artifacts verified
 after cleanup reclaimed 209 MiB. The existing C05685 Zettai
 pilot remains queued behind the Wave 7 gameplay chain.
 
+C05661 and C05663 at candidate `fdb4e43` preserve the guest
+integer and floating-point argument spills for bounded and
+unbounded variadic formatting. The new cases exercise the
+transition from register arguments to stack arguments,
+fractional and signed output, embedded NULs, and a null
+zero-size buffer. At runtime `c359eae`, 4,490 directed stock
+comparisons, 190 exact-charge lockstep checks and 190
+isolated replays passed across all five discs. The logs,
+fixtures and executables verified after cleanup reclaimed
+209 MiB. The original C05685 Zettai pilot remains queued.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
