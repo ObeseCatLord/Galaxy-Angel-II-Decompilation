@@ -79,7 +79,6 @@ def update_readme(path, native, total, pct, proof_checks, batches, latest, chart
 
     lines = [
         '',
-        f'**{pct:.2f}% merged** ({native:,} of {total:,} native functions) · '
         f'**{proof_checks:,} directed proof checks** across {batches:,} published batches',
         '',
     ]
@@ -89,6 +88,8 @@ def update_readme(path, native, total, pct, proof_checks, batches, latest, chart
             '',
         ])
     lines.extend([
+        f'**{pct:.2f}% merged** ({native:,} of {total:,} native functions)',
+        '',
         f'<p align="center"><a href="progress/{chart_name}">'
         f'<img src="progress/{chart_name}" alt="Decompilation progress" width="600"></a></p>',
         '',
@@ -137,20 +138,20 @@ def main(argv=None):
     proof_checks = sum(b['checks_passed'] for b in batches)
     latest = batches[-1] if batches else None
 
-    parts = []
-    b1, p1 = bar(34, 'Native functions merged', len(native), total_n,
+    b1, p1 = bar(113, 'Native functions merged', len(native), total_n,
                  f'{len(native):,} / {total_n:,} functions', '#4c9be8')
-    b2, p2 = bar(100, 'Code native (bytes)', native_b, total_b,
+    b2, p2 = bar(179, 'Native code merged (bytes)', native_b, total_b,
                  f'{native_b:,} / {total_b:,} bytes', '#3fb37f')
-    b3, p3 = bar(166, 'Verified on every disc (bytes)', ver_b, total_b,
-                 f'{len(ver):,} functions, lockstep-checked against the original on all five discs', '#e0a43c')
-    parts += [b1, b2, b3]
-    parts.append('<line x1="20" x2="580" y1="226" y2="226" stroke="#30363d"/>')
-    parts.append(f'<text x="20" y="252" class="l">Directed proof checks recorded</text>'
-                 f'<text x="580" y="252" class="r">{proof_checks:,}</text>')
+    b3, p3 = bar(245, 'Merged code verified on every applicable disc (bytes)', ver_b, total_b,
+                 f'{len(ver):,} functions with lockstep passes on every disc they appear on', '#e0a43c')
+    parts = [
+        '<text x="20" y="36" class="l">Directed proof checks passed</text>',
+        f'<text x="580" y="36" class="r">{proof_checks:,}</text>',
+    ]
     if latest:
-        parts.append(f'<text x="20" y="276" class="d">'
-                     f'Latest batch · {escape(latest["summary"])} ({latest["checks_passed"]:,} checks)</text>')
+        parts.append(f'<text x="20" y="60" class="d">'
+                     f'Latest batch · {escape(latest["summary"])} (+{latest["checks_passed"]:,} checks)</text>')
+    parts.extend(['<line x1="20" x2="580" y1="83" y2="83" stroke="#30363d"/>', b1, b2, b3])
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">'
         '<style>'

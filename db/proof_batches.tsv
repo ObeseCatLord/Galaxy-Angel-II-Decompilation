@@ -1,4 +1,5 @@
 id	summary	checks_passed
+libc-printf-stream-suite	Libc allocation, conversion, and printf stream suite	4345
 terminal-callback	Terminal callback and FILE write integration	75
 diagnostic-fraction	Diagnostic fractional rounding	50
 diagnostic-buffered-output	Buffered Deci2 diagnostic output	35

@@ -41,6 +41,8 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   regenerates the README summary, SVG and JSON from this ledger and the merged database. GitHub Actions checks
   all three against fresh output. The README chart filename includes a content hash so GitHub's raw asset cache
   fetches the new SVG after each progress change. The fixed progress/progress.svg path remains available.
+  The ledger includes the earlier libc suite as one historical batch. Its final archived run passed 869
+  comparisons per disc on all five discs. Use that total once for this series, including its earlier cases.
 
 ## Progress
 <!-- progress:begin -->

@@ -9,8 +9,8 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 17,
-    "checks_passed": 1235,
+    "batches": 18,
+    "checks_passed": 5580,
     "latest_batch": {
       "id": "diagnostic-registered-formatter",
       "summary": "Registered diagnostic formatter and emitter checkpoint",
