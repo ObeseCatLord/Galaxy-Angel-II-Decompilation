@@ -1450,6 +1450,22 @@ verified against their original logs and executables before and
 after cleanup. The private decimal-parser dossier maps the next
 bigint dependencies, including the two call-free bit scans.
 
+Candidate `e2b3637` adds the exact guest scratch register and
+return state to the existing C05711/C05712 bit scans. Both
+stock routines match byte for byte across the five discs.
+All 1,125 comparisons passed at runtime `7602a17`, including
+400 direct bit-scan comparisons and 725 bigint comparison,
+parser and arithmetic regressions. The direct cases exercise
+every bit position, zero, mixed words and the guard words
+around the trailing-zero routine's in-place update. The typed
+callers retain their established interface. Gameplay validation
+of the changed guest entries remains open.
+
+The lane reclaimed 178 MiB of build objects. All 235 receipts
+verified against their logs and linked executables before and
+after cleanup. The private bigint allocation dossier maps
+C05728's payload clearing and the C05707 freelist paths.
+
 Candidate `377e5c4` composes C00241 and C00263 with the
 guest parser and named lookup. Across the five discs, all
 295 stock comparisons passed without cycle mismatches.
