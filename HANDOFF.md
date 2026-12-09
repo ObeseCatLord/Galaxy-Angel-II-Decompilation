@@ -1852,6 +1852,18 @@ have been checked across all five discs. Cleanup reclaimed 168 MiB
 of build objects and preserved 135 proof receipts and the five
 baseline binaries.
 
+C05719 (__mdiff) passed its directed stock proof at candidate
+`e52adda` on runtime `85f1de0`. The 475 comparisons across five discs
+include 45 new cases. They cover equality, unsigned ordering, operand
+swaps, halfword and multiple-limb borrow, leading-zero trimming, and
+cached allocation. The candidate preserves the existing typed C05718
+entry and reproduces the nested guest comparison effects for C05719.
+It awaits gameplay verification. The retail _strtod_r and _dtoa_r call
+maps now agree across the five discs at 73 and 101 direct call sites
+respectively. The next exact nested dependency is C05720 (_ulp).
+Cleanup reclaimed 169 MiB of build objects. All 140 proof receipts and
+the five baseline binaries verified after cleanup.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
