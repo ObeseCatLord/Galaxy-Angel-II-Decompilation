@@ -1511,6 +1511,22 @@ and their source lane was restored to `609c6aa`.
 The private C05627 dossier maps the free/coalescing
 caller. The trim candidate awaits gameplay verification.
 
+Wave 11 candidate `7141258` composes C05627 free
+and coalescing with the heap lock and top-chunk trim
+closures. All 90 generated-stock comparisons passed
+across five discs with equal register state, guest
+memory and cycle counts. The fixtures cover null free,
+top merges and trim, both directions of coalescing,
+sentinel links, and empty and sorted bin insertion.
+The five source ELFs differ only at relocated words
+in this routine. All 15 receipts from the free, trim
+and reentrant sbrk proofs verified before and after
+removing 159 MiB of compiler objects. The previous
+sbrk proof binaries retained their hashes and their
+source lane was restored to `609c6aa`. The private
+C05639 dossier maps the heap-growth caller. This
+candidate awaits gameplay verification.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
