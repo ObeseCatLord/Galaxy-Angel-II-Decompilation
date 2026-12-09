@@ -1433,6 +1433,23 @@ verified before and after cleanup. The private C01803
 dossier maps its next C00241/C00263 callers. Gameplay
 verification is still pending.
 
+Candidate `e7fcad6` adds the shared unsigned C05681 parser and
+C05682 reentrant tail wrapper. The stock bodies match across all
+five discs after masking address relocations. The 180 unsigned
+comparisons cover the exact maximum, one above it, continued
+digit consumption after overflow, negative modulo results, radix
+prefixes and null end pointers. The 505 signed parser and helper
+regressions also pass at runtime `7602a17`, for 685 comparisons
+total. The shared source retains the unsigned quotient-first
+call order, stack sign flag and raw guest register effects.
+Gameplay verification remains open.
+
+The proof lane reclaimed 177 MiB of build objects. All 180
+manifest receipts from this batch and five predecessor suites
+verified against their original logs and executables before and
+after cleanup. The private decimal-parser dossier maps the next
+bigint dependencies, including the two call-free bit scans.
+
 Candidate `377e5c4` composes C00241 and C00263 with the
 guest parser and named lookup. Across the five discs, all
 295 stock comparisons passed without cycle mismatches.
