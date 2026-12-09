@@ -2368,6 +2368,17 @@ receipt is `w11-io-read-native-stock-2b1fa68.e7AJP1`. Cleanup
 reclaimed 159 MiB of compiler objects. The retail read wrappers
 and gameplay qualification remain open.
 
+C06032 and C05835 at candidate `595e36b` implement
+the Deci2 open request and terminal packet and ring setup.
+The runtime change at `7c6389e` reuses the stock open result
+during lockstep comparison so it preserves the live session.
+Across five discs, 30 stock comparisons, five exact-charge
+checks and five isolated replays passed. All 771 runtime tests
+also passed. The hash-verified receipt is
+`w11-terminal-init-stock-595e36b.YEfD2F`. Cleanup reclaimed
+262 MiB of build objects. The retail input wrappers C05797,
+C05725 and C05664 and gameplay qualification remain pending.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
