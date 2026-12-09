@@ -2771,6 +2771,14 @@ checkout restoration and object cleanup on exit. The
 production formatter remains on the aggregate path pending
 the continuation proof and broader mixed-directive coverage.
 
+Candidate `f890810` adds the directive parser fragments,
+including the indirect table jump, flag branches, width
+and precision loops. Its five-disc proof queues after the
+literal proof and compares the guest state through the
+conversion entry, including a forced width-loop wake. The
+registered production path and proof totals await those
+results. The pinned Zettai build remains active.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
