@@ -2895,6 +2895,22 @@ The production entry still needs fragment registration and
 verification when wakes occur inside nested calls. The
 registered gameplay gate remains open.
 
+Candidate `3c59f78` moves the split owner mappings and
+dispatcher adapters into the formatter's native source.
+All five proof suites passed again using the shared binder.
+Candidate `95c8239` then verifies the actual native thunk
+with those fragments bound. On a forced literal back-edge
+wake it hands the live guest frame to the EE dispatcher,
+which continues at the split entry. All 30 comparisons
+across five discs passed, including mixed signed and unsigned
+fields and nested float output. The sealed receipt is
+`w11-diagnostic-mixed-fragment-stock-95c8239.kyM9R8`.
+The dispatcher entry PCs and timestamps match for all 30
+pairs in `w11-formatter-registered-match.f44psbh5`.
+The proof selects the bindings and arithmetic helpers
+explicitly. Automatic gameplay selection and lockstep replay
+of wakes remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 

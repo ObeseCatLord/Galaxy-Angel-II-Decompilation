@@ -27,3 +27,4 @@ diagnostic-right-field-resume	Diagnostic right-aligned field emission continuati
 diagnostic-radix-character-resume	Diagnostic radix and character conversion continuations	70
 diagnostic-decimal-resume	Diagnostic signed and unsigned decimal continuations	80
 diagnostic-float-resume	Diagnostic floating-point dispatch continuations	55
+diagnostic-registered-resume	Registered formatter resumption after a literal wake	30

@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 28,
-    "checks_passed": 6150,
+    "batches": 29,
+    "checks_passed": 6180,
     "latest_batch": {
-      "id": "diagnostic-float-resume",
-      "summary": "Diagnostic floating-point dispatch continuations",
-      "checks_passed": 55
+      "id": "diagnostic-registered-resume",
+      "summary": "Registered formatter resumption after a literal wake",
+      "checks_passed": 30
     }
   }
 }
