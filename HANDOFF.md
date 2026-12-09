@@ -2784,10 +2784,20 @@ case `A%24` on all five discs. The three mixed null-string
 cases match emitted bytes, guest registers and the formatter
 stack frame, but cycles and scheduler parks still diverge.
 The receipt is `w11-diagnostic-mixed-fragment-stock-c2c3526.oA18Fr`.
-The mixed batch remains open. The registered production
-formatter still needs continuation integration and its gameplay
-gate. The three proof supervisors restored the pinned checkout
+The three proof supervisors restored the pinned checkout
 and pruned their compiler objects.
+
+The five-disc trace shows the divergence at the first null
+branch. The fragment entered at `+0x5a4` owns `+0x5b4` on
+all five discs. Candidate `87cdac7` prepares and dispatches
+the first callback inside that fragment instead of yielding
+between them. All 20 mixed stock comparisons now pass,
+including exact cycles and scheduler park counts. The receipt
+`w11-diagnostic-mixed-fragment-stock-87cdac7.f3SXHj`
+verified with the binary, fixture and runtime manifests.
+The dispatcher entry PCs and timestamps match for all 20
+stock and native traces in `w11-formatter-mixed-match.8fma9u8p`.
+Production integration and gameplay verification remain open.
 
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.

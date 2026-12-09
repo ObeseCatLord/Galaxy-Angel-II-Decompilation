@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 20,
-    "checks_passed": 5710,
+    "batches": 21,
+    "checks_passed": 5730,
     "latest_batch": {
-      "id": "diagnostic-directive-resume",
-      "summary": "Diagnostic directive parser continuation fragments",
-      "checks_passed": 115
+      "id": "diagnostic-mixed-resume",
+      "summary": "Diagnostic literal, directive, and null-string resumption",
+      "checks_passed": 20
     }
   }
 }
