@@ -1383,6 +1383,19 @@ cleanup. The gameplay gate is still pending. The private
 plain-record dossier maps C01803, whose missing direct
 callee was C06404.
 
+Candidate `d42c13b` verifies guest state and scheduler
+checkpoints for C01803 dependencies C00262, C05673 and
+C06405, including the C06541 duplicate map-lookup entry.
+The first run isolated 15 timing differences to C00262's
+successful backward edge. After charging that checkpoint,
+all 285 directed comparisons passed on five discs with zero
+cycle mismatches. This includes 140 cases for the lookup and
+string-length routines and 145 dependency controls. All 70
+proof receipts verified before and after build-object cleanup.
+The private C01803 dossier records its configuration keys,
+the remaining parser ABI work and the caller's two record
+layouts. The gameplay gate is still pending.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
