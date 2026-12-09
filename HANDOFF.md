@@ -2764,31 +2764,30 @@ private dossier records those owners and the dispatcher traces
 for a per-disc continuation implementation. This diagnosis
 adds no passing comparisons.
 
-Candidate `c7c8940` implements the six native literal
-fragments for this wake path and adds the cycle-20 comparison
-to the directed harness. It uses the ordinary EE dispatcher
-for each fragment transition. The proof is queued after the
-pinned Zettai executable build, using the existing lane with
-checkout restoration and object cleanup on exit. The
-production formatter remains on the aggregate path pending
-the continuation proof and broader mixed-directive coverage.
+Candidate `c7c8940` passed all 15 literal-fragment
+comparisons after a forced cycle-20 wake, using the ordinary
+EE dispatcher for each fragment transition. The Zettai build
+finished on the pinned registered formatter, and its binary
+and runtime hashes verified after compiler object cleanup.
+The literal proof receipt is
+`w11-diagnostic-literal-fragment-stock-c7c8940.whaKYY`.
 
-Candidate `f890810` adds the directive parser fragments,
-including the indirect table jump, flag branches, width
-and precision loops. Its five-disc proof queues after the
-literal proof and compares the guest state through the
-conversion entry, including a forced width-loop wake. The
-registered production path and proof totals await those
-results. The pinned Zettai build remains active.
+Candidate `f890810` passed all 115 directive-fragment
+comparisons. The cases cover the indirect table jump, flag
+branches, width and precision loops, and a forced width-loop
+wake through the conversion entry. The five-disc receipt
+`w11-diagnostic-directive-fragment-stock-f890810.H9zRZd`
+verified along with its fixture and runtime manifests.
 
-Candidate `c2c3526` composes the staged literal and
-directive fragments with the six null-string callbacks.
-The proof accounts for the different callback return
-owners on Zettai and Eigou 2. Four mixed cases per disc
-are queued after the directive proof. This stage only
-changes the directed harness and candidate fragment code.
-The production binding and verified count remain pending
-the gated results.
+Candidate `c2c3526` passes the incomplete directive
+case `A%24` on all five discs. The three mixed null-string
+cases match emitted bytes, guest registers and the formatter
+stack frame, but cycles and scheduler parks still diverge.
+The receipt is `w11-diagnostic-mixed-fragment-stock-c2c3526.oA18Fr`.
+The mixed batch remains open. The registered production
+formatter still needs continuation integration and its gameplay
+gate. The three proof supervisors restored the pinned checkout
+and pruned their compiler objects.
 
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
