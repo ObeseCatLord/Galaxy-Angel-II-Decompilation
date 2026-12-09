@@ -2078,6 +2078,19 @@ stream route. Gameplay verification remains open. Cleanup
 reclaimed 191 MiB and preserved 215 passing proof receipts
 and five baseline binaries.
 
+C05701 and C05703 have shared locale candidates at `1c393d8`
+on runtime `85f1de0`. All 2,810 directed comparisons passed
+across the five discs, including 100 new cases for locale lookup,
+ASCII byte conversion, stream write setup, and the first formatted
+literal. C05686 matches stock through its write setup error return,
+the unbuffered dispatch at +0xa4, and the first literal or conversion
+boundary at +0x174. The formatter remains a partial candidate.
+All 89 directive table entries match across the discs after
+relocation. Directive parsing, the vector drain and its writer
+callbacks, the buffered temporary-stream route, and gameplay
+verification remain open. Cleanup reclaimed 197 MiB and preserved
+220 passing proof receipts and five baseline binaries.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
