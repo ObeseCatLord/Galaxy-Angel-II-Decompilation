@@ -2677,6 +2677,16 @@ The earlier directed checks and isolated fixtures also pass in
 receipt `w11-diagnostic-complete-stock-49595e3.O1wQKf`. Decimal and
 floating-point conversions and gameplay verification remain open.
 
+Candidate `09e76a3` adds unsigned decimal conversion using the
+existing guest-state quotient and remainder implementations.
+All 60 new comparisons passed across five discs on runtime
+`01a60a5`. They cover 16-, 32-, and 64-bit arguments, zero
+with precision zero, width and precision padding, and decimal
+mixed with other directives. Output callbacks, guest context,
+stack and cycle counts match stock. The current receipt is
+`w11-diagnostic-unsigned-stock-09e76a3.upAOZa`. Signed decimal and
+floating-point conversions and gameplay verification remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 

@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 11,
-    "checks_passed": 750,
+    "batches": 12,
+    "checks_passed": 810,
     "latest_batch": {
-      "id": "diagnostic-formatter-outer",
-      "summary": "Diagnostic formatter entry, iteration, and return",
-      "checks_passed": 55
+      "id": "diagnostic-unsigned-decimal",
+      "summary": "Diagnostic unsigned decimal conversion and output",
+      "checks_passed": 60
     }
   }
 }
