@@ -1327,9 +1327,11 @@ verification. The assignments cover self-assignment,
 capacity reuse, reallocation and allocator exhaustion. An
 instruction review identified an earlier s2 update at the
 shortening-path loop checkpoint on the four 32-byte discs.
-The private C06422/C06407 dossier records that follow-up and
-maps C06406, C06409, C06410 and C06423. The gameplay gate
-is still pending.
+Candidate `d537e9d` moves that update into stock order, and
+its follow-up passed all 160 directed cases again. All 105
+receipt checks passed before and after retiring the build objects.
+The private C06410/C06423 dossier maps the next shared
+assignment callers. The gameplay gate is still pending.
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
