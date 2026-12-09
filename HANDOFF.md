@@ -5,6 +5,9 @@ file at the end of every session and after every merged wave: state, not history
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
 ## Standing instructions (keep this section when rewriting the file)
+- **Current priority (user, 2026-12-09):** the full decompilation goal is active. Finish Wave 7 verification
+  and publish its updated progress bar. Keep the queued formatter gameplay jobs deferred until the Wave 7
+  captures finish. Preserve their builds and receipts.
 - **Decomp first (user, 2026-12-04):** finish the decompilation; the PC port will be rewritten from it, so port-side
   features wait.
 - **Shared engine (user, 2026-12-08):** Zettai, Mugen and Eigou use the same engine. Work by cross-disc cluster
@@ -90,8 +93,13 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   primary route reached 5,200 vsyncs with zero mismatches.
   Its receipt passed the binary identity check and covered
   30 of 50 Wave 7 candidates. All 1,298 snapshot hashes
-  verified, including 297 held out. The supplemental
-  Circle-input route is running for the remaining 20.
+  verified, including 297 held out. The first supplemental
+  route slowed below 0.2 vsyncs per second in the opening
+  movie around vsync 6,811. It was stopped and its partial
+  artifacts retained. The replacement route preserves the
+  Circle inputs and presses Start during the opening movie
+  through the game's own pad input path. The original build
+  and primary receipt passed replacement-route preflight.
   Proof branch `1cbcb37` leaves the Wave 7 source and production
   thunks intact and binds 13 of the unsampled Zettai routines on
   all five discs. All 65 entry bindings and five-disc fixture syntax
@@ -112,6 +120,21 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   trace. Fix `26b571d` restores the outer dispatcher pass after the
   nested StartThread return. All 20 comparisons passed at `762dc74`,
   including the injected-priority success path at 128 cycles.
+- Wave 7's composed finalizer waits for the outstanding captures, including the Mugen 1
+  replacement route. It audits all 230 candidate pairs and checks isolated replay and corrupt controls
+  before merging. Preflight checked source and unit pins. A disposable merge confirmed that accepting
+  all 50 functions would update the bar to 1,232 of 7,380 (16.69%). The canonical branch remains at
+  1,182 until the real receipts pass. The live supervisor is `ga2-decomp-w7-composed-finalize-with-handoff`.
+- All five composed Wave 7 primary routes reached their endpoints with zero mismatches.
+  Verified coverage totals 185 of 230 pairs: Zettai 23/40, Mugen 1 30/50, Mugen 2 39/43,
+  Eigou 1 45/47, and Eigou 2 48/50. The new Zettai and Eigou receipts and snapshot hashes
+  verified. Mugen 1's replacement run passed the opening movie and is advancing.
+  A blank-card Mugen 2 supplement uses the archived handoff pad, whose prior trace reached
+  the disc-change scene at vsync 117. It targets C01450 through the disc-change update,
+  and the finalizer checks its seal before using any new coverage.
+- The generated formatter registration build linked Zettai and compiled the registry tables
+  for all five discs. The binary and generated source hashes verified after cleanup reclaimed
+  778,485,760 allocated bytes in compiler objects. The gameplay pilot remains deferred.
 - Wave 5 at `849502b` adds 50 game handlers from t23 and
   t24. All five binary hashes and scenario endpoints passed. Each disc
   covered all 50 handlers, for 250 L1 passing rows with zero mismatches.
