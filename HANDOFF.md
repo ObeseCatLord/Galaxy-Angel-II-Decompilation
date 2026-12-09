@@ -1316,8 +1316,20 @@ both descriptor levels and every copied byte, with coverage
 of empty ranges, null destinations and exhausted allocation.
 All 65 receipt files from both batches passed checksum
 verification. These candidates still need the gameplay gate.
-The private C06422/C06407 dossier maps the next assignment
-dependency chain.
+Candidate `59bad54` composes C06407 and C06421 with the
+C06422 copy, C01802 teardown and C00062 release entry.
+The first run isolated 20 C06422 failures to its final branch
+address. After the fix, all 160 directed comparisons passed
+on five discs with zero cycle mismatches. This includes 100
+cases for those five entries and 60 for previously tested
+copies. All 70 receipts from the two runs passed checksum
+verification. The assignments cover self-assignment,
+capacity reuse, reallocation and allocator exhaustion. An
+instruction review identified an earlier s2 update at the
+shortening-path loop checkpoint on the four 32-byte discs.
+The private C06422/C06407 dossier records that follow-up and
+maps C06406, C06409, C06410 and C06423. The gameplay gate
+is still pending.
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
