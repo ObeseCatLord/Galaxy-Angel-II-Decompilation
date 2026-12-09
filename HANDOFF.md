@@ -2117,6 +2117,19 @@ and floating-point conversion integration, vector output and
 gameplay verification remain open. Cleanup reclaimed 198 MiB and
 preserved the proof logs and current executables.
 
+The C05686 candidate at `226f6c6` now runs multi-digit decimal
+conversion to the measured-length boundary on runtime `85f1de0`.
+All 3,280 directed comparisons passed across five discs, including
+100 new formatter inputs and 70 standalone C06055 quotient inputs.
+The tests cover both quotient paths for nonzero word divisors,
+full 64-bit integer limits, decimal digit bytes, and guest register,
+memory, and cycle effects. The wider-divisor C06055 path was outside
+this proof. The retail string and floating-point integration blocks
+match across all five discs after relocation. String and floating-
+point conversion integration, vector output and gameplay
+verification remain open. Cleanup reclaimed 199 MiB and preserved
+the proof logs and current executables.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
