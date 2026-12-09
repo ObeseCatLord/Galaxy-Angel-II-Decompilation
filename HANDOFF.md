@@ -2334,6 +2334,18 @@ pruning 211 MiB of compiler objects. Gameplay qualification
 remains pending. C00392 calls C05691 on all five discs through
 the filesystem statistics display.
 
+C05619 and C05650 at candidate `ceb8373` expose the shared
+stream flush and the writable line-buffered flush entries. Five
+new cases per disc cover skipped flushes, empty buffering, short
+writes and writer errors. All 4,585 stock comparisons, 295
+exact-charge checks and 295 isolated replays passed at runtime
+`c359eae`. All hashes in `w11-printf-flush-stock-ceb8373.a4lb1F`
+verified after removing 211 MiB of build objects. The separate
+C05685 gameplay build at source `eca4f12` linked on all five discs.
+Its binary and symbol receipts verified after pruning 1.79 GiB.
+The exact-charge gameplay matrix is queued behind the existing
+captures, and both flush entries still await gameplay qualification.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
