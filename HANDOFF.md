@@ -2594,6 +2594,21 @@ includes the earlier emitter replays and altered-return
 controls. C05841 and its four wrappers remain stock in
 these integration comparisons. Gameplay is pending.
 
+Candidate `e535ad8` translates the C05841 percent-directive
+parser. Its 81 instruction words match across the five
+retail discs after relocating the table, and all 89 table
+entries resolve to the same conversion offsets. The native
+stage preserves the guest frame, registers, HI and LO, and
+back-edge timing through conversion dispatch. All 115
+stock comparisons passed. The cases cover each conversion
+target, all flags, wrapped width, numeric precision,
+precision-star arguments and incomplete directives.
+Receipt `w11-diagnostic-directive-stock-e535ad8.MnKacn`
+includes the earlier formatter and emitter regressions at
+runtime `01a60a5`. The comparisons stop at conversion
+entry. Conversion and output still need the full native
+formatter integration.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
