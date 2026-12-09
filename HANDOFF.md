@@ -1808,6 +1808,24 @@ receipts and five baseline sbrk executables verified before
 and after cleanup. The proof checkout returned to `609c6aa`.
 The private Bigint builder dossier maps the next _s2b calls.
 
+Wave 11 candidate `f6d5387` adds C05710 decimal-digit Bigint
+construction and C05722 binary64-to-Bigint conversion. The
+original routines match across all five discs after masking
+the verified relocated call targets. All 320 comparisons
+passed at runtime `85f1de0`. The 70 new comparisons cover the
+decimal-point transition, the capacity-search and digit-loop
+checkpoints, cached-node reuse, and normalized and subnormal
+binary64 values. They check both output exponent and bit width
+as well as limbs, memory, guest registers and cycles. The other
+250 comparisons repeat the allocator and Bigint builder proofs.
+Gameplay verification remains open.
+
+The proof lane's compiler objects and temporary worktree
+were removed. All 125 proof receipts and the five baseline
+sbrk executables verified after cleanup. The proof checkout
+returned to `609c6aa`. The private Bigint product and shift
+dossier maps the C05715 and C05717 paths.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
