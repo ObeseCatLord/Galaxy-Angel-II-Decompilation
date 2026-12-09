@@ -2015,6 +2015,20 @@ corrected both the full-return and earlier correction-boundary cases.
 Gameplay verification remains open. Cleanup reclaimed 192 MiB and
 preserved 190 passing proof receipts and five baseline binaries.
 
+C05696 (quorem), the quotient-digit and in-place remainder
+helper used by _dtoa_r, has a shared candidate at `6644509` on
+runtime `85f1de0`. All 535 directed stock comparisons passed
+across the five discs, including 60 new quotient cases. The
+suite checks the initial estimate, a one-digit correction,
+halfword borrow, zero-limb trimming, the untouched divisor,
+guest registers, stack and cycles. The rerun corrected the fixture's
+used-word count for an exact single-word division from one to zero.
+With this candidate, all direct _dtoa_r callees have implementations.
+The _dtoa_r entry is mapped through its finite normalization
+boundary, including prior-result release, sign and special-value
+returns. Gameplay verification is open. Cleanup reclaimed 170 MiB
+and preserved 195 passing proof receipts and five baseline binaries.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
