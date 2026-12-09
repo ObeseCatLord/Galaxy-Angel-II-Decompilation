@@ -1433,6 +1433,17 @@ verified before and after cleanup. The private C01803
 dossier maps its next C00241/C00263 callers. Gameplay
 verification is still pending.
 
+Candidate `377e5c4` composes C00241 and C00263 with the
+guest parser and named lookup. Across the five discs, all
+295 stock comparisons passed without cycle mismatches.
+The 90 direct reader comparisons cover missing and empty
+keys, list limits and malformed values, signed bounds, and
+overflow. All 30 binary/log receipts verified before and
+after removing 171 MiB of build objects. The private
+C01803 dossier maps the loader's calls and record layouts,
+including the 36-byte Eigou 1 variant. The candidate awaits
+gameplay verification.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
