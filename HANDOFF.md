@@ -1527,6 +1527,23 @@ source lane was restored to `609c6aa`. The private
 C05639 dossier maps the heap-growth caller. This
 candidate awaits gameplay verification.
 
+Wave 11 heap-growth candidate `9eb6c6f` passed all 40
+C05639 generated-stock comparisons at runtime `85f1de0`.
+The tests compare register state, guest memory and cycle counts
+across five discs. They cover contiguous and noncontiguous
+growth, initial and correction failures, first allocation and
+old-top fencing. The first run found that a tiny old top
+returns before updating the high-water marks. The corrected
+implementation matches that early return on all five discs.
+The five original executables differ only at relocated words
+in C05639 and its C05640 caller. The private C05640 dossier
+maps the allocator paths, call sites and loop checkpoints.
+
+All 25 receipts from the allocator proof lane and five baseline
+sbrk executables verified before and after removing 328 compiler
+objects, freeing 190 MiB. The reusable source checkout returned
+to `609c6aa`. Gameplay verification remains open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
