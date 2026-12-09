@@ -1283,6 +1283,23 @@ all 103 entries, the splice to the previous head, and exhaustion.
 The checksums for both batches passed. Gameplay acceptance
 remains pending. The C06172/C06174/C06343 dossier records
 the shared tree insertion callers for the verified copy routine.
+
+Candidate `6302663` adds list node insertion C00422, counted
+record initialization C03500, owned-pointer cleanup C00797
+and indexed release C00219. All 195 directed comparisons
+passed across five discs, including 60 for the new entries.
+The exhausted allocation fixtures compare the original writes
+to low guest RAM. The indexed fixtures check the per-disc
+record table, reference count and wide out-of-range argument.
+
+Candidate `0f249e6` adds C00662 embedded record teardown
+and C03209 range teardown. The 160-case follow-up passed on
+five discs, including 30 cases for the two new entries. It
+covers the empty range, multiple elements, and release of the
+owner after the buffer. The 85 receipt files from both batches
+passed checksum verification. The gameplay gate is pending.
+The C06411/C06412/C06414 dossier records the common range
+copy body and the 36-byte Eigou 1 variant.
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
