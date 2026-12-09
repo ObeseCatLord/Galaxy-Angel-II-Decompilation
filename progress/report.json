@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 31,
-    "checks_passed": 7286,
+    "batches": 32,
+    "checks_passed": 7516,
     "latest_batch": {
-      "id": "wave9-generated-return-leaves",
-      "summary": "Generated return leaf comparisons across five discs",
-      "checks_passed": 1081
+      "id": "wave10-timer-heap-lock",
+      "summary": "Generated timer controls and blocked heap-lock comparisons",
+      "checks_passed": 230
     }
   }
 }

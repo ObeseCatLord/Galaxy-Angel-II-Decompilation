@@ -190,9 +190,14 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   `d595aaf`, `d03e977`, and `53a807e`. Each composition preserves the
   corresponding historical source changes and the inherited corrections.
   Thunkgen passed at each step. The four batches add 15, 94, 13, and 5
-  native functions respectively. The Wave 10 unit job checked the passing
-  Wave 9 receipt and started preparing the five-disc timer and blocked
-  heap-lock proofs. Its cleanup runs outside the build lane.
+  native functions respectively. The composed Wave 10 suite passed all
+  6,226,422 decomp checks, 770 runtime tests and the host sound suite at
+  `85f1de0`. Its timer proof checks 45 stock/native pairs per disc, and
+  its blocked heap-lock proof adds one per disc. All 230 passed. Logs
+  and binaries verified after reclaiming 515,760,128 allocated bytes.
+  The five-disc Wave 11, 12 and 13 suites are queued in that order
+  behind the verified Wave 10 receipt. They cover startup and sbrk,
+  RTTI wrappers, event handlers, and RPC packet allocation.
   The older Wave 8 revision `0c0c6d9` integrates 49 functions
   from Luna slices t29 and t30. The link audit found the same two missing symbols across all five discs.
   The pinned revision restores C01583, fixes the C04062 declaration match, and sizes the C01583 fixture
