@@ -2565,6 +2565,19 @@ includes the fractional rounding, emitter and wrapper
 regressions on runtime `01a60a5`. The buffered emitter
 still needs integration with the full formatter and gameplay.
 
+Candidate `9cd2dc4` translates the diagnostic memory
+emitter that C05845 and C05846 pass to C05841. Its 22
+instructions match across all five discs. The native
+preserves the eight-cycle dispatches for both original
+continuation entries. All 40 stock comparisons, exact-cycle
+checks and isolated replays passed, covering exhausted
+capacity, the last writable byte, explicit termination
+and signed-byte handling. Each replay rejected an altered
+return value. Receipt `w11-diagnostic-memory-stock-9cd2dc4.awTiGk`
+also covers the buffered, fractional and serial regressions
+at runtime `01a60a5`. This emitter is within the existing
+C05841 inventory range and awaits full formatter integration.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
