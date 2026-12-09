@@ -11,3 +11,4 @@ diagnostic-padding-setup	Diagnostic field padding and first callback setup	90
 diagnostic-field-emission	Diagnostic prefix, padding, and payload emission	90
 diagnostic-formatter-outer	Diagnostic formatter entry, iteration, and return	55
 diagnostic-unsigned-decimal	Diagnostic unsigned decimal conversion and output	60
+diagnostic-signed-decimal	Diagnostic signed decimal caller and output stages	75

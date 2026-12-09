@@ -2687,6 +2687,17 @@ stack and cycle counts match stock. The current receipt is
 `w11-diagnostic-unsigned-stock-09e76a3.upAOZa`. Signed decimal and
 floating-point conversions and gameplay verification remain open.
 
+Candidate `e2e2656` implements the signed decimal formatter stages
+through sign and width handling, quotient and remainder call boundaries,
+digit output, and the next directive. All 75 new complete-call
+comparisons passed across the five discs on runtime `01a60a5`.
+Both proof arms use the original signed division routines and compare
+the entire guest context at their entries. The minimum 64-bit signed
+value reproduces the original's wrapped magnitude and output.
+Receipt `w11-diagnostic-signed-stock-e2e2656.mGuLdz` also contains the
+earlier formatter regressions. The signed division routines themselves,
+floating-point conversion, and gameplay verification remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
