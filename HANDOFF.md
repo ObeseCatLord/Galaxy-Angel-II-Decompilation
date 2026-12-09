@@ -1864,6 +1864,20 @@ respectively. The next exact nested dependency is C05720 (_ulp).
 Cleanup reclaimed 169 MiB of build objects. All 140 proof receipts and
 the five baseline binaries verified after cleanup.
 
+C05720 (_ulp) and C05721 (_b2d) passed their nested guest effects
+proof at candidate `3c1ac93` on runtime `85f1de0`. The 645 comparisons
+across five discs include 170 new cases. They cover both input signs,
+normal and subnormal spacing, and Bigint normalization across one to
+three limbs. The first run exposed a scratch-mask mismatch on six
+_ulp cases per disc; the corrected run matches the returned bits,
+registers, memory, and cycles in every case. The typed entries remain
+available to their existing callers. The candidate awaits gameplay
+verification. The next exact dependency for _ratio is the binary64
+division path. Its three retail call sites, pack/unpack bodies and
+canonical NaN record addresses have been checked across all five
+discs. Cleanup reclaimed 170 MiB of build objects and preserved 145
+proof receipts and five baseline binaries.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
