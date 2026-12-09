@@ -2379,6 +2379,22 @@ also passed. The hash-verified receipt is
 262 MiB of build objects. The retail input wrappers C05797,
 C05725 and C05664 and gameplay qualification remain pending.
 
+Candidate `8d64bd4` connects the native C05664 FILE reader,
+C05725 reentrant wrapper and C05797 descriptor reader to the
+existing terminal initializer and byte ring. All five retail
+copies of the three wrappers match after resolving relocated
+addresses. The five-disc test matched all 40 reads against
+stock with exact-cycle lockstep, including ring wraparound,
+signed limits and descriptors, offset overflow, and cold open
+success and failure. Ten isolated warm and cold replays passed
+and all ten corrupted return expectations were rejected. The
+30 terminal initialization regression comparisons and five
+initialization replays also passed at runtime `7c6389e`. The
+private receipt `w11-terminal-file-read-stock-8d64bd4.ZdBaXM`
+covers the five executables, logs, fixtures and runtime hash.
+Gameplay verification remains open. The corresponding FILE
+writer still depends on C05833's Deci2 send path.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
