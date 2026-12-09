@@ -2626,6 +2626,18 @@ and earlier diagnostic regressions also passed. Receipt
 `01a60a5`. Decimal, floating-point and padding/output
 still need integration into the complete native formatter.
 
+Candidate `6979e26` translates the C05841 string, character
+and literal preparation paths. All five retail discs agree
+on the 75 instruction words. The 85 comparisons matched
+the prepared byte spans, full registers, stack and cycles.
+The cases cover string precision, high bytes, embedded
+NUL from `%c`, a literal percent, unknown directives and
+the continuation entries for null strings and trailing
+percent. Receipt `w11-diagnostic-text-stock-6979e26.vxT6iz`
+includes the earlier parser, radix and output regressions
+at runtime `01a60a5`. Null-string emission and final
+termination still need the native emission stage.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 

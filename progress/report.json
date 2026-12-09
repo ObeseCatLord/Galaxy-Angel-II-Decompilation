@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 7,
-    "checks_passed": 430,
+    "batches": 8,
+    "checks_passed": 515,
     "latest_batch": {
-      "id": "diagnostic-radix-conversion",
-      "summary": "Diagnostic octal, hex, and pointer conversion",
-      "checks_passed": 80
+      "id": "diagnostic-text-conversion",
+      "summary": "Diagnostic string, character, and literal conversion",
+      "checks_passed": 85
     }
   }
 }

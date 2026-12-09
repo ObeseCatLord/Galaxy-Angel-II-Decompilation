@@ -6,3 +6,4 @@ diagnostic-memory-output	Diagnostic memory emitter	40
 diagnostic-output-wrappers	Diagnostic output wrapper integration	35
 diagnostic-directive-parser	Diagnostic directive parsing	115
 diagnostic-radix-conversion	Diagnostic octal, hex, and pointer conversion	80
+diagnostic-text-conversion	Diagnostic string, character, and literal conversion	85
