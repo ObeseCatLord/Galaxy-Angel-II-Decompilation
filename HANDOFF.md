@@ -2212,6 +2212,16 @@ assembly, the temporary unbuffered stream and gameplay integration
 remain open. Cleanup reclaimed 204 MiB and preserved the verified
 logs and executables.
 
+C05686 candidate `e0cba82` on runtime `85f1de0` also resumes
+through full eight-entry output vectors inside padding and payload
+assembly. Its 30 in-vector drain continuations follow the shared
+stock register spills, return branches and vector resets. All
+4,315 directed comparisons passed across five discs, with 30 new
+comparisons for leading, trailing, zero and precision padding,
+fixed-point fractions and a write error mid-padding. The temporary
+unbuffered stream and gameplay integration remain open. The logs
+and executables verified after cleanup reclaimed 204 MiB.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
