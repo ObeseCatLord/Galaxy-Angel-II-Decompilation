@@ -1250,6 +1250,15 @@ registers and charges the stock copy-loop checkpoints. Its
 60 comparisons cover backward and forward overlap, zero bytes,
 alignment and mixed-width copies on all five discs. All 160
 cases in the proof batch passed and its checksums matched.
+
+Candidate `cbd5456` shares one insertion body for C06134
+through C06138, with each entry selecting its allocation label.
+The 100 insertion comparisons cover spare capacity, empty
+descriptors, a middle insert that reallocates and frees the
+old buffer, and append to a full buffer. The composed
+300-case proof passed across five discs with matching
+registers, memory and cycles. All 45 receipts passed checksum.
+The gameplay gate is pending for these candidates.
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
