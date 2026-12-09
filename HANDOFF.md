@@ -7,6 +7,10 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 ## Standing instructions (keep this section when rewriting the file)
 - **Decomp first (user, 2026-12-04):** finish the decompilation; the PC port will be rewritten from it, so port-side
   features wait.
+- **Shared engine (user, 2026-12-08):** Zettai, Mugen and Eigou use the same engine. Work by cross-disc cluster
+  and keep one implementation for proven shared behavior. Use disc-specific addresses, layouts and branches where
+  the stock programs differ. The static inventory has 5,752 nonempty clusters represented in all three releases,
+  including 5,668 on all five discs. Static matches guide deduplication. The five-disc gate verifies behavior.
 - **Roles:** one coordinator session (Opus) plans waves, claims slices, audits, gates, merges and makes small reported
   fixes itself. Translators are Sonnet subagents, one slice each. No Astra or other ocx-routed agents.
 - **Correctness is decided by the gate, not by review:** five-disc lockstep (L1), isolated replay (L0), corrupt
@@ -30,6 +34,8 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 - **Public repo** (Galaxy-Angel-II-Decompilation): synced by `public/export.sh --push` after each merged wave; it may
   say plainly that the reference is recompiled code; it never names or links private repositories or local paths.
   Commits use the noreply address and end with the Co-Authored-By line of the model that wrote them.
+- **Push regularly (user, 2026-12-08):** sync the public repo after a merged wave or a completed proof batch with
+  a committed handoff update. Export the committed main checkout so source changes follow the gameplay gate.
 
 ## Progress
 <!-- progress:begin -->
@@ -47,20 +53,42 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   endpoints and binary hashes passed. The 50 handlers have 250 L1 rows
   with zero mismatches. Eigou 1 reached 26,000 vsyncs and checked 968
   clusters, including all 50 of the new handlers. Independent Wave 6
-  L0 and the remaining Wave 5 L0 replays are running. Wave 7–9
-  supervisors continue in dependency order.
-  The C05822 proof at `b7ae465` reached setup on all five discs. Its
-  synthetic halt address lay outside the generated dense table. The
-  fixture and the C05822 CreateSema delay slot are being corrected.
+  L0 passed all 250 function/disc pairs, with 57 held-out and 193
+  visible-only passes. Wave 7 capture is running and Waves 8–9
+  wait in dependency order. Wave 7 Zettai reached 5,200 vsyncs with
+  zero mismatches. Its primary scenario covers 23 of the 40
+  candidates present on the disc. A supplementary sealed Zettai
+  map run is queued after primary capture to measure the 17 gaps.
+  Mugen 1 also reached 5,200 with zero mismatches, but its main
+  scenario covers 30 of 50 candidates. A separate 8,000-vsync
+  Mugen 1 Circle-input run is queued after the Zettai map run.
+  Proof branch `1cbcb37` leaves the Wave 7 source and production
+  thunks intact and binds 13 of the unsampled Zettai routines on
+  all five discs. All 65 entry bindings and five-disc fixture syntax
+  checks passed. The 195 comparisons check guest context, memory
+  and cycles. They are queued under `ga2-decomp-w7-leaf-stock`.
+  C05822 candidate `ae612d5` uses an in-table halt, the production
+  24-cycle thunk, and the corrected CreateSema LUI and delay slot.
+  On all five discs its first case returns -1 and preserves the
+  existing thread and semaphore IDs as expected. Diagnostic `94b08d0`
+  reports 16 stock versus 40 native cycles on that path and 24 versus
+  40 on injected CreateSema failure. Thread exhaustion matches at
+  40 cycles. The success fixture still needs a valid CreateThread
+  setup for preemption. Retry `4a00c45` makes the three early paths exact
+  on all discs. The test supplies valid worker priority at the
+  CreateThread boundary on both sides because the raw value is zero
+  and the current runtime returns -403. Both sides preempted before
+  StartThread returned, with matching guest state, handles and call
+  trace. Fix `26b571d` restores the outer dispatcher pass after the
+  nested StartThread return. All 20 comparisons passed at `762dc74`,
+  including the injected-priority success path at 128 cycles.
 - Wave 5 at `849502b` adds 50 game handlers from t23 and
   t24. All five binary hashes and scenario endpoints passed. Each disc
   covered all 50 handlers, for 250 L1 passing rows with zero mismatches.
   Eigou 1 reached 26,000 vsyncs and checked 918 clusters, including all of
   Wave 5. The merge is `4fda214` and the receipt update is `c6c90be`.
-  The independent L0 replay has passed all 50 candidate functions on
-  Zettai, Mugen 1 and Mugen 2 with zero failed or invalid snapshots.
-  Across those discs, 41 function/disc pairs had held-out passes and 109
-  had visible passes only. The two Eigou replays are pending.
+  Independent L0 replay passed all 250 function/disc pairs, with 71
+  held-out and 179 visible-only passes and zero failures.
 - Wave 6 `1313774` and Wave 7 `3a93470` passed their unit suites.
   The previous partial Wave 6 Mugen 2 snapshots remain outside the
   accepted replay manifest. Wave 7's finalizer requires passing
@@ -539,8 +567,9 @@ and private snapshot manifest. Recheck the retained logs before
 restarting the syscall initializer, four thread entries and C06074
 wrong-target proofs.
 The private coverage audit tracks L1 and L0 separately by cluster and disc.
-It confirms all 250 Wave 5 L1 pairs and enumerates the 1,466 required
-Wave 9 candidate pairs for the eventual capture and replay receipts.
+It confirms all 250 pairs at both levels for Waves 5 and 6. After the
+Wave 9 replay, `ga2-decomp-w9-replay-audit` will write the coverage report
+and check the 1,466 required pairs and exact binary hashes.
 
 - C05801 `609c6aa` passed the sealed generated comparison on all five
   discs after `b22d03b` corrected the saved EIE mask.
@@ -605,8 +634,8 @@ Wave 9 candidate pairs for the eventual capture and replay receipts.
   All 65 decoded addresses were checked against the generated stores.
   Linked binaries and both sets of receipts remain after object cleanup.
   Wave 11 candidate `ac15ac6` stages those 13 wrappers on the same
-  native callees. All 65 bindings and five-disc syntax passed. Its
-  revalidation runs under `ga2-decomp-special-event-wave11-stock`.
+  native callees. All 130 stock comparisons passed at runtime
+  `85f1de0`. The five linked proof binaries remain after cleanup.
   The five-disc C05827 StartThread comparison for `9016b45` reached
   the same successful nonpreempting case on every disc and confirmed
   equal 56 EE cycles. It failed on t0, which stock fills with the
@@ -636,7 +665,51 @@ Wave 9 candidate pairs for the eventual capture and replay receipts.
   on all five discs. Fixture `232b9eb` covers that return, injected
   CreateSema failure, real thread-ID exhaustion and successful preemption
   by the new kernel-top thread.
-  C04409 is under separate ABI review.
+  C04409's five-case-per-disc generated proof at `4ac7990` covers empty,
+  valid and invalid queue entries, with forced checkpoints for the
+  nonempty cases. Fix `19925fd` sets the fixture's guest arena and
+  `ef34c23` binds the three generated return continuations. The empty
+  case passed and the native nonempty paths escaped at the first
+  continuation. Candidate `a0fa59f` corrects the native DIntr/EIntr
+  return PC check and keeps native ownership. All 25 comparisons
+  passed at `7338761`; linked binaries are retained after cleanup.
+  The C05084/C05090 proof at `0c85ed9` covers the inactive C05084
+  path and six C05090 signed rounding cases. The checks match frame,
+  memory and cycles. The first full comparison isolated a v1 clobber:
+  the generated C05090 tail uses the SDK adapter that preserves v1.
+  Retry `03e492f` models that adapter. All 35 comparisons passed at
+  `85f1de0`, with the five binaries and logs archived. The expanded
+  C05084 proof at `17cda6a` exercised active short, one-block, three-block
+  and initial BREAK runs on each disc. All 20 matched object, tags, DMA,
+  returned values and cycles, and all 20 exposed register clobber gaps.
+  Candidate `9a4b3b9` models the DMA wrapper's nested JAL, frame and
+  register writes, corrects the loop comparison register and extends
+  the paired comparison to both frames. All 55 cases passed at
+  `85f1de0`, including the active short, one-block, three-block and
+  initial BREAK paths. Later BREAK sites and valid semaphore blocking
+  are outside this comparison's scope.
+
+  Fixture `827f62b` adds ready and blocking valid-semaphore cases
+  for both callers. The wake worker must observe the main thread
+  queued on the same semaphore before it signals. Both paths must
+  agree on cycles, full registers, memory, DMA and final semaphore count.
+  All five syntax checks passed and 75 comparisons are queued. The
+  55-case binaries and receipts remain verified under `v7-receipts`.
+
+  Valid-ID retry `827f62b` reached and observed the wait queue on
+  every blocking case. Both callers were eight cycles short after
+  a real wake on all discs. C05090's ready case matched timing
+  and guest state but differed in DMA state after fixture reuse.
+  Retry `29b9073` charges one virtual dispatcher pass when WaitSema
+  changes the active fiber epoch, and initializes each comparison
+  in a fresh runtime to test the device-state discrepancy. The
+  production source and fixture passed five-disc syntax. Runtime
+  comparisons are queued.
+  Candidate `9dabc4a` over Wave 11 implements SDK RPC packet allocation
+  C05865/C05866. The raw opcode and registration audits, thunkgen, and
+  per-disc source and fixture syntax passed. The 55 stock comparisons
+  include full-width indexing, signed division, BREAK and a forced
+  nested checkpoint. All 55 comparisons passed at `85f1de0`.
 
 - The original 80-byte guarded derived RTTI shape matched 64
   unclaimed functions across 307 physical entries. The
@@ -653,17 +726,167 @@ Wave 9 candidate pairs for the eventual capture and replay receipts.
   `7338761` passed all 1,692 comparisons. Wave 11 integration
   `729a30e` stages the 59 wrappers, 24 parents, and C05573 over
   `bf8c5c2`. All 282 stock bindings, the thunk check, and five-disc
-  syntax passed. Revalidation at runtime `85f1de0` is queued under
-  `ga2-decomp-rtti-wave11-stock`.
+  syntax passed. All 1,692 stock comparisons passed again at runtime
+  `85f1de0` on the Wave 11 composition. The linked binaries and receipts
+  remain after cleanup.
 - The separate exception RTTI candidate `74b51db` adds the existing
   C06669 parent and C06656, C06659 and C06671. All 15 new physical
   bindings passed the generated audit and five-disc syntax checks.
-  Its 1,782 comparisons are queued at runtime `7338761`.
+  All 1,782 comparisons passed at runtime `7338761`. Integration
+  `5b26c4a` carries those three wrappers and C06669 into the Wave 11
+  RTTI tree. All 1,782 comparisons passed on that composition at
+  runtime `85f1de0`. The proof binaries and logs remain after cleanup.
+  Wave 12 candidate `3c1a396` combines this RTTI tree with the verified
+  13 special-event wrappers. Its 101 added rows cover 492 physical
+  entries. All five stock binders and thunkgen passed. Its aggregate
+  unit suite and both stock oracles are queued at `85f1de0`.
   C06597 uses C06188. C06505 uses C06427, whose actual 80-byte body
   has JAL continuations at +0x24 and +0x3c. The separately registered
   +0x3c symbol is the second return, and the old 364-byte extent includes
-  other registered entries. C06427 work proceeds with C06188 in an
-  isolated candidate.
+  other registered entries. Candidate `3f8d956` adds C06188, C06427,
+  C06505 and C06597 in an isolated tree. The five-disc test found an
+  eight-cycle shortfall when C06188 parked inside a nested checkpoint,
+  alongside incorrect fixture timing expectations. Retry `f7734f3`
+  matches the dispatcher boundary, compares all three guest frames,
+  and checks a standalone forced C06188 case. All 1,802 comparisons
+  passed at `7338761`; the linked proof binaries remain after cleanup.
+  Wave 13 candidate `b97bf7f` updates the existing C06188 and adds
+  the three camera-derived wrappers plus the two RPC allocators on
+  `3c1a396`. Both sets of stock bindings and thunkgen passed.
+  Wave 12 `3c1a396` passed 1,782 RTTI and 130 event comparisons at
+  `85f1de0`. The aggregate runner's forced fiber settings aborted the
+  soft-float checkpoint fixture. The same executable passed 6,222,305
+  checks at the normal settings. All eleven binaries and hashed receipts
+  remain after pruning 385,978,368 bytes of compiler objects.
+  Wave 13 `b97bf7f` passed 1,892 RTTI comparisons, 55 RPC comparisons
+  and 6,222,305 aggregate checks at `85f1de0`. The pass released the
+  slot, projection, hash and thread verification queue. Both the Wave
+  13 and expanded semaphore binaries and receipts remain hash-verified
+  after pruning 570,683,392 bytes of compiler objects.
+- Frontier composition `ae64ad0` includes C00371, C00386, C00387 and C02026,
+  plus projection C02356/C02225/C06926 and hash tables C00975–C00977.
+  Thunk generation and syntax checks passed across all five discs at
+  `85f1de0`. Its aggregate suite is queued after Wave 13. The new routines
+  still need stock parity. The private C02022 dossier now checks all 93 words
+  per disc against the extracted ELFs, maps eleven call boundaries and
+  records the FPU, VU and guest-frame effects. Candidate `3f7febf`
+  reloads the normalized quadword from the guest frame, converts the
+  fourth draw into f12, and aligns the spill and VU instruction PCs.
+  Thunkgen validated 1,830 names and the source passed syntax checks
+  on all five discs. Binder `ffe59d5` verified C02022's eleven outer
+  JALs and the reachable generated closure. Its emitted bindings
+  compiled for all five discs, covering 338 entry and continuation PCs.
+  Directed fixture `348d68a` uses the generated closure and the
+  ordinary native objects. It covers both floor and getter scaling
+  with direct and nested selection. The five fixture variants passed
+  syntax checks. At `762dc74`, both Zettai cases matched the checked
+  output and state but charged 104 native cycles versus 432 and 464
+  stock cycles. Nested timing and forced checkpoints remain open.
+  Fixture `96762a7` records the stock dispatch sites, targets and EE
+  cycle counters when timing differs. It passed the Zettai compiler
+  syntax check with the pinned runtime flags. The timing rerun
+  isolated nested costs in the selector, range getter, conversions
+  and arithmetic. Both traces share a cycle-320 multiply helper
+  dispatch. Their next observed dispatches are at 408 and 440.
+  Fixture `c1fd5a9` identifies outer calls by target and return
+  address so NOP delay slots do not omit them from the trace.
+  The Zettai rerun observed all eleven calls in both cases.
+  Candidate `245f858` models C06921's guest frame and child JALs
+  and adds isolated fast and record-backed getter comparisons.
+  Zettai syntax and thunkgen passed. The capped retry is queued.
+  Separate selector candidate `51a62a6` models C02026's guest
+  frame and conditional predicate JAL. All five syntax checks
+  passed. The called C06895/C02181 timing and runtime parity
+  remain open. The branch is retained in Git.
+  Follow-up `2c0ac88` models C06895's frame and 21 possible
+  child JAL sites in the Zettai and Mugen 2 layouts. It also guards
+  the range getter's addresses on the other three discs. Both
+  source files passed syntax checks for all five discs. A supervisor
+  is queued behind the getter proof to preserve its log, advance
+  the existing checkout and run the Zettai comparisons.
+  Candidate `7e4d2e2` models C02181's table-reader dispatch and
+  saved guest frame on Mugen 1 and both Eigou discs. It passed
+  the five-disc syntax check and is retained in Git for runtime
+  comparison after the range proof.
+  Candidate `c79fef4` models the three child JALs in float-to-double
+  extension and adds isolated stock cases for normal values and
+  signed zero. The sources passed syntax checks on all five discs,
+  and the Zettai fixture passed syntax checks. The capped proof is
+  queued behind the range-transition run.
+  Candidate `da36a80` models the three child JALs and saved
+  guest frames in C05551/C05603. Stock wrapper instructions
+  match across all five discs after resolving the call addresses.
+  The source and generated thunks passed five-disc syntax checks,
+  and the Zettai fixture passed syntax checks. Its four isolated
+  cases cover a negative fraction, signed zero, a rounding tie
+  and one bit above the tie. The Zettai proof is queued after the
+  extension run in the existing build tree.
+  Candidate `87160c5` models the four C05543 calls and three
+  C05542 scheduler backedges. Five-disc source syntax and the
+  Zettai fixture syntax passed. The 17 directed stock comparisons
+  are queued after truncation.
+  Candidate `7cea76a` models C05545's 0xb0-byte frame, seven
+  possible JAL sites, four partial products and two scheduler
+  backedges. The sequence and partial-product checkpoint layout
+  are shared across the five discs. Thunk generation, source
+  syntax on all five discs and Zettai fixture syntax passed.
+  Eleven isolated Zettai multiplication cases and the full
+  C02022 fixture are queued after addition. Runtime parity is
+  pending for the timing candidates.
+  The complete C02022 fixture and stock closure now pass syntax
+  checks on all five discs. The four remaining runtime suites
+  are queued on the same pins and in the existing build tree.
+  Their supervisor proceeds only after all six Zettai comparison
+  summaries report zero failures. It records per-disc logs and
+  binary hashes and restores the Zettai configure setting.
+  Zettai `7cea76a` passed all three complete C02022 comparisons.
+  The getter and extension checks passed. The truncation,
+  addition and multiplication isolated tests agreed on return
+  bits and EE cycles, with failures in expected test values.
+  Fix `396a439` accounts for the two harness dispatches and
+  expects truncation above the float midpoint. The Zettai
+  rerun passed all 40 comparisons. The four-disc continuation
+  passed the corrected receipt guard and all 160 comparisons.
+  The `396a439` source and `762dc74` runtime receipts cover all
+  200 comparisons across the five discs. The four-disc job
+  restored the Zettai configuration. The receipt hashes passed
+  again after retiring the build objects.
+  The earlier four-disc runner incorrectly continued after a
+  failed isolated Zettai summary because the shell used the
+  status of the final summary check. Its active build still
+  provides diagnostic comparisons at `7cea76a`. The corrected
+  guard explicitly requires every summary. A regression check
+  rejects a failed isolated summary even when the final one passes.
+  Candidate `ec3ba6f` collects the two opt-in projection and link-order
+  stock harnesses on the composed frontier. Both binders passed on all
+  five discs. The ten targets are queued at `762dc74`. The projection
+  proof requires complete context and cycle parity. The link-order
+  proof checks declared returns, callee-saved registers, PC and
+  live RAM, with volatile state and unprofiled cycles reported separately.
+
+  The first aggregate run on `ae64ad0` had 40 failing fixture
+  assertions. Revisions `ea304e5`, `b68a537` and `b3af13e`
+  made the fixtures match the candidate's inline-key assumption.
+  The aggregate passed 6,222,620 checks against that assumption.
+  Generated-stock execution subsequently confirmed that the field
+  holds a pointer and that stock returns 1 after the first match.
+  The candidate and fixtures now follow those stock observations.
+  All 15 initial projection cases reached halt. C02356 measured
+  24 stock versus 32 native cycles, and C06926 measured 40 versus 32.
+  C02225 matched 32 cycles with a remaining strict state mismatch.
+  The production sources are unchanged while diagnostics are added.
+
+  C00975–C00977 have an isolated generated-stock fixture at `e40c112`.
+  All five binders resolve 12 entry and continuation PCs per disc,
+  and syntax checks passed on all five. The 35-case proof covers empty
+  tables, duplicates, collisions and triplet input. Corrected
+  candidate `5ef7427` subsequently passed all 35 cases at `85f1de0`.
+- Follow-on candidate `fbe5f17` composes `845835f` (event queue and WakeupThread)
+  and `d916154` (InitThread, StartThread and their syscall closure) on
+  `ae64ad0`. It keeps Wave 12's existing CRT and syscall-table proofs.
+  Thunkgen validated 1,829 names and both newly combined stock binders
+  passed on all five discs. Its aggregate suite and ten per-disc proof
+  targets are queued at runtime `762dc74` after the `ae64ad0` unit receipt.
 
 - Runtime `762dc74` admits StartThread (0x22) to the native-owned
   scheduler continuation path. A regression test distinguishes
@@ -676,15 +899,470 @@ Wave 9 candidate pairs for the eventual capture and replay receipts.
   with those pins and preserves packed lanes, ordered guest
   effects and the dispatcher return. Its five-disc wrapper comparison
   passed, including in the initial C05822 composition `b7ae465`
-  at runtime `762dc74`. The C05822 fixture stopped before executing
-  its first case because synthetic PC 0x007a0b00 was outside the dense
-  table. Static review also found the CreateSema JAL delay slot must
-  set r18 (s2) with the signed-low-adjusted LUI base. The source
-  currently sets r19 and truncates the high half on three discs.
+  at runtime `762dc74`. The initial C05822 fixture hit an out-of-range
+  synthetic PC, and static review found an incorrect CreateSema delay slot.
+  The corrected isolated candidate `26b571d` passed 20 stock comparisons
+  at `762dc74`. Its successful worker setup uses the same test-only priority
+  normalization on both sides, and compares the preempting path at 128 cycles.
 
-1. Verify the independent Wave 5 L0 replay against the accepted L1 merge.
-2. Track Wave 6 through Wave 8 acceptance and the queued Wave 9 gameplay capture.
+Wave 5's five replay logs, executable hashes, and 8,503-file snapshot
+manifest revalidated against the accepted merge. It retains 250 passing
+L1 and 250 passing L0 pairs, including 71 with held-out replay. The
+accepted database records 4,249 L1 passes among 5,542 physical
+cluster/disc pairs for the 1,182 implemented clusters. Of those, 663
+clusters have L1 rows on every disc where they exist.
+
+The current verification backlog ties 55 of the remaining pairs to the
+original sealed snapshot archive: 23 Zettai and 32 Mugen 2. The revised
+ranker follows the runtime's sanitized filenames, counts repeated IDs
+once and avoids attributing ambiguous filenames. All 8,135 archived
+snapshot hashes passed. Replay against the accepted Wave 6 binaries is
+queued after the Wave 7 primary preview, with separate L0 receipts.
+
+1. Finish Wave 7 capture, then validate the primary and supplemental receipts.
+2. Track Wave 8 acceptance and the queued Wave 9 gameplay capture.
 3. Complete the C06074 and scheduler gameplay controls before promoting those pilots.
+
+The Wave 7 leaf proof returned on all 195 cases at `7602a17` and all
+object, stack and global snapshots matched. GPR state matched in 45,
+cycle totals in 114, and branch PCs differed in every case. The strict
+fixture passed zero cases. Confirm which r2 differences affect the
+declared return before changing a native or its acceptance evidence.
+Hashed the five diagnostic logs and their linked binaries, then removed
+138,698,752 bytes of compiler objects. The hashes verified after cleanup.
+
+Proof revision `a13454b` reports typed returns, callee-saved registers and
+the return PC separately from full guest state and exact timing. It keeps
+the strict check and the production thunks. Bindings and Clang syntax
+checks passed on five discs. All 195 rerun cases matched declared
+returns, callee-saved registers, return PC and memory. The strict
+suite still failed all 195 because of full-state differences, and
+81 cases differed in cycle totals. The new receipt and binaries
+are hash-verified; the first run remains under `initial-receipts`.
+Pruned 515,215,360 bytes of compiler objects from the aggregate and
+leaf proof lanes, then revalidated the executable and receipt hashes.
+
+The private `check_w7_l1_union.py --require-all` audit combines primary
+gameplay receipts with the Zettai map and Mugen 1 circle supplements.
+It verifies each receipt's disc executable path, hash, endpoint and
+lockstep results, checks the exact clean source and runtime checkouts,
+counts each cluster/disc pair once, and requires all five primary runs.
+Four clean primary receipts and both supplements cover 148 of
+230 physical pairs. Zettai's supplemental map run reached 6,500
+frames with zero mismatches and added C01501. The two Zettai captures
+cover 24 of the 40 required pairs. Receipt and snapshot hashes
+verified, including all 1,230 captured fixtures. Mugen 1's Circle
+route reached 8,000 frames with zero mismatches. It added C01573,
+bringing Mugen 1 to 31/50. Its receipt and 1,515 snapshot hashes
+verified.
+The entry audit reconciles 270 candidate and scenario rows with the
+lockstep logs. In the clean captures each missing routine had zero
+observed entries. The failed original Mugen 2 capture has the single
+invoked failure, C07284. The lockstep sampler always checks the first
+call. Zettai's missing C01743, C01747, C01751 and C02565 share
+C01641 and the scene-factory branch of the caller graph. A stock
+profile using the existing Zettai prebattle fixture and pad is queued
+after the Mugen 2 recapture to identify which gaps a later route
+actually reaches. It uses the pinned Wave 7 executable and records
+pad input and per-entry counts without differential sampling.
+Original ELF jump tables confirm that scene-factory case 2 reaches
+`C01233 -> C01641` on both Zettai and Mugen 1. The twelve direct
+call edges to the initializers are in
+`w7-scene-factory-coverage-targets.tsv`. They provide exact entry and
+callsite addresses for checking the alternate route.
+Eigou 1 reached 26,000 frames with zero mismatches and covered 45 of
+47 pairs. C01450 and C01604 remain unobserved. Its receipt, run log,
+binary hash and trace verified. The original primary supervisor and
+finalizer exited unsuccessfully because strict Wave 7 coverage is
+still incomplete and the original Mugen 2 capture failed.
+Eigou 1's archived stock profile also misses both callers. C01450 is
+called at 0x15d3b8 through C01449. One route to C01449 uses case 0
+in C01436, whose entry was absent from the profile. C01604 is called
+at 0x213670 through C03811. C03748 ran 10,179 times, but its case 39
+at 0x20c828 did not reach C03811. Both case indices were read from
+the original ELF jump tables. See `w7-eigou1-coverage-gaps.tsv`.
+The other stock dispatch tables give cross-disc targets for the
+same recovery routes. Case 39 leads to C01604 on both Eigou 1 and
+Mugen 2. Case 36 with nonzero C07225 a2 leads to C03738 on Mugen 2
+and Eigou 2. Eigou 2 case 53 leads through C03776 to C01573.
+The four case indices were checked against the original ELF words
+and are recorded in `w7-mugen2-eigou2-dispatch-gaps.tsv`.
+Eigou 2 reached 21,500 frames with no mismatches and covered 48 of
+50 pairs. C01573 and C03738 remain unobserved. Its C07284 sample
+passed with the original Eigou 2 store order and +0x14 result.
+The Eigou 2 receipt and trace hashes verified.
+
+The archived stock profile of the same 21,500-frame route also
+misses both entries and their direct callers. In Eigou 2, C01573
+is called at 0x14fb38 from CAngelSelector::vfn_2 and at 0x206450
+from C03776. C03738 is called at 0x2079c8 when C07225 receives a
+nonzero a2. The enclosing C07215 dispatcher ran 19,466 times in
+the archive, without reaching C07225. These callsites distinguish a
+different input route from a repeat of the current capture.
+
+Mugen 2 reached frame 16,500 and exited 3 on one mismatch. C07284
+returned 0x008f7dd4 instead of 0x008f7ddc. The raw receipt has 38
+passing candidate pairs, one failure and four unobserved pairs.
+The strict union excludes this run. The failing fixture, binary run
+record, trace and receipt are hash-verified. Isolated fix `bbe9291`
+preserves Mugen 2's swapped store order and +0x1c result while keeping
+the other physical discs at +0x14. Read back all 57 instruction
+words from the three original disc executables, matching the
+stock listing and confirming the store order and return offsets.
+Source and unit test syntax passed
+on all three. The directed runtime comparison is being prepared and
+the unmodified Wave 7 capture supervisor proceeded to Eigou 2.
+
+The `w7-title-recapture` lane holds the exact corrected source and
+queues only the Mugen 2 build. The supervisor verifies and replays
+the single failing fixture before attempting the original 16,500-frame
+route. Both new receipts are separate from the original capture. The
+build waits for the slot/link unit supervisor, and gameplay waits for
+the Mugen 1 recovery run. No merge was attempted.
+
+The corrected Mugen 2 executable linked successfully and its hash is
+recorded. The title patch applies cleanly to the pinned Wave 8 through
+Wave 13 candidates and three frontier lanes.
+
+The independent C07284 fixture `8b7658c` generated all three disc
+bindings. The full build exposed a register helper missing from the
+Wave 7 pin. Correction `24424a2` uses the pin's register representation
+and puts the synthetic return PC inside its dense dispatch table.
+All three directed comparisons passed with 48 cycles on each side.
+The typed return, object memory, stack and saved registers matched.
+The logs and executables are hash-verified in `w7-title-stock-v2.sha256`.
+The corrected executable passed the archived gameplay mismatch
+replay and reached 16,500 vsyncs with zero mismatches. It covered
+39 of 43 Mugen 2 candidate pairs, including C07284. The four gaps
+had zero observed entries in the capture. Independent L0 replay
+passed those same 39 covered pairs, including eight held-out
+snapshots. The source pins, game run and receipt hashes are recorded.
+The coverage auditor's `--preview-title-recapture` mode combines
+verified measurements for planning after the Mugen 2 recapture.
+It checks the exact corrected source and runtime revisions, the
+single C07284 replay receipt and the recapture executable, endpoint
+and C07284 comparison. Strict acceptance still requires its own
+single-revision coverage. The current preview reports 187/230.
+The pinned Zettai stock prebattle profile reached 21600 vsyncs
+and entered 14 of the 16 remaining Zettai gaps. The matching
+lockstep route is running under `ga2-decomp-w7-zettai-prebattle-lockstep`.
+For one of the two gaps left by the stock profile, C03657,
+Zettai and Mugen 2 both reach C03591 from C03594 when C00361
+returns nonzero for action 14. The original initialization
+tables map it to the D-pad Down bit `0x40` on both discs.
+A separate Zettai battle route adds Down taps and waits for
+the current Zettai run's verified receipt. It skips when that
+receipt already covers C03657. The other gap, C03738, uses
+C07215 case 36 and nonzero C07225 a2 on Zettai, matching the
+Mugen 2 and Eigou 2 condition. The Mugen 2 C01450 route uses
+C01436 case 1 at the matching early call site. The original
+ELF table for Eigou 1 uses case 0 at its corresponding site.
+The new addresses and conditions are recorded in
+`w7-zettai-mugen2-extra-routes.tsv`.
+
+Candidate `1c4aa14` adds C03738's two conditional dispatches
+and saved guest frame. The C03738 and C00618 instruction
+sequences match across all five discs after resolving local
+call targets. The Wave 7 generator predates the selftimed
+flag, so the candidate uses the existing zero fixed-charge
+mechanism and accounts for each executed JAL from the body.
+The expanded stock binder and source and fixture syntax
+passed on all five discs. The capped `ga2-decomp-w7-c03738-stock`
+job reuses the existing leaf proof tree and has five cases per
+disc: positive count, first flag, second flag, neither flag,
+and null drawable. These are isolated comparisons. Gameplay
+coverage for this routine still needs a route through case 36.
+The first 25 comparisons matched the declared return, guest
+frame and cycles. Full register comparison differed only in
+the upper half of v0. The Wave 7 typed-return thunk clears
+that lane. Fixture revision `b9c3012` checks the pinned thunk's
+result explicitly and queues the same cases for a rerun.
+
+The C01450 inspection found a translation error shared by Mugen 1,
+Mugen 2, Eigou 1 and Eigou 2. The first taken branch-likely
+stores the marker and jumps directly to the key stores. The
+fallback-key match skips all three writes. The previous native
+could suppress the key writes or write the marker on the fallback
+match. Candidate `2059ce6` corrects both paths and updates the
+directed fixture expectation. The four original ELF bodies are
+word-identical. A local instruction evaluator matched the
+modeled guest words, volatile results and branch state on 30,625
+inputs. Five-disc binding and syntax checks passed, with C01450
+bound on its four physical discs. All 28 independent stock
+comparisons passed, and the logs and executables verified
+against their hashes.
+
+The original C05643 memset body is word-identical on all five
+discs. C01603 and C01604 share the same original two-call
+sequence on each disc. Candidate `8db0c4f` models C01604's
+frame and dispatches, and C05643's 32-byte, 8-byte, and byte
+fill paths and backedges. Five-disc bindings and syntax passed.
+A combined isolated run at `b9c3012` is queued under
+`ga2-decomp-w7-memory-gap-stock-v2`. It covers 15 two-block
+clears, 45 memset cases and 25 C03738 cases. All 85 passed and
+the logs and executable hashes verified after object cleanup.
+
+The composed Wave 7 recovery source at `65b3853` combines the
+C07284, C01450, C03738, C01604 and C05643 corrections and the
+matching C01450 and C07284 unit expectations. Thunkgen passed.
+The dedicated five-disc unit build at runtime `7602a17` passed
+6,186,791 decomp checks and 761 runtime tests. Both receipt
+hashes and both executable hashes verified. The composed
+Mugen 2 executable linked and waits for the earlier Zettai
+route. It first replays the archived C07284
+failure, then captures the 16,500-vsync primary route against
+the composed source. The Mugen 1 supervisor waits for that
+receipt, repeats the 5,200-vsync primary route and then
+extends the Circle-input route to 21,600 vsyncs. The strict
+recovery auditor requires all
+primary and candidate-pair receipts from that same lane and
+exact source pin. It currently reports 0/230. The earlier
+187/230 comes from the mixed-revision recovery preview.
+
+Frontier candidate `27a77ef` translates C01449, the caller
+that passes marker 1 to C01450. The body and call offset
+match on all four physical discs. The disc-specific t0
+immediates and call targets verified against the original
+ELFs. Five-disc binder and source syntax passed. All 28
+isolated stock comparisons passed, and log and executable
+hashes verified.
+
+Frontier candidate `f6eb226` translates the case 36 handler
+C07225 and its color setup callee C03736. The original ELF
+instruction bodies match after resolving the calls on their
+four and five physical discs, respectively. The four-disc
+case handler covers the whole-register query flag and the
+signed duration conversion. The five-disc color setup covers
+the doubled count and all four packed color bytes. The
+stock binder and syntax passed across five discs. All 53
+isolated runtime cases passed, with verified log and binary
+hashes.
+The Zettai prebattle lockstep is still advancing through the
+movie decoder past 15,100 vsyncs. The next gameplay supervisors
+remain chained behind it.
+
+C03811's indirect construction chain is documented in the
+private `C03811.md` dossier. The existing-slot and allocating
+paths use the same slot layout and call sequence on all five
+discs after resolving addresses. Its two remaining direct
+dependencies are C00059 and C00986. Candidate `1dc3e45`
+translates C06787, the Zettai and Mugen 2 initializer in the
+C00986 dependency chain. It preserves the three fill calls,
+the two 32-halfword arrays and the taken loop checkpoints.
+Five-disc syntax and both physical stock bindings passed.
+All six isolated runtime comparisons passed for Zettai and
+Mugen 2, with verified log and binary hashes.
+
+Candidate `21d5763` translates C03984 and C03994 with one body
+per cluster, two disc-dependent size immediates and a guest
+kind table selected by disc. All 100 isolated stock comparisons
+passed on the pinned runtime with matching ABI, memory and
+cycles. The proof includes every valid kind, out-of-range kinds
+and alternate guest kind tables.
+
+The save-state setup chain is now composed in candidate
+`327b3fc`. C01603 and C01604 share the timed block clear,
+and C01562 carries the reset checkpoints. C01579 initializes
+the per-disc defaults and calls the reset and sizing routines.
+C01545 composes C06787 on Zettai and Mugen 2 and the existing
+C01560 on the other discs with C01579. The reset candidate
+passed 45 stock comparisons, the defaults candidate passed
+160, and the final wrapper candidate passed 45 with matching
+ABI, memory and cycles. Hashes were verified. The integration
+gate is pending. The private C00986 dossier records its 29
+direct call sites. Its allocator path reaches the mapped
+C00044 leaf through C00059, C00022 and C00013.
+
+The allocator and file sound candidate `2be1236` passed all
+125 isolated cases across five discs. It verifies C00044,
+C06078 and C04431–C04433 with full register, memory and cycle
+comparisons. C06078 includes unaligned and overlapping copy
+ranges. The first run exposed a default C00044 cycle charge
+and an Eigou 2 C04433 address error. Both are corrected.
+
+Candidate `2649b9f` composes the scheduler pilot's C00005 fill
+and C05810/C05811 cache-range code with the frontier. C00044
+uses the pilot's existing implementation and a single exact
+binding. The candidate uses explicit cycle rows on the pinned
+Wave 7 runtime. All 100 isolated stock comparisons passed
+across five discs, including both interrupt paths and the
+unaligned and bulk fills. Integration still needs checkpoint
+fiber coverage on the paired runtime.
+
+C00013's two heap searches have regular native bindings in
+candidate `4eaf064`. They share the body with the two stock
+child-link loads selected by entry. The five-disc proof passed
+305 comparisons for C00006, C00007, C00008, C00009, C00020
+and C00021. Covered behavior includes division BREAK slots
+with continued execution, raw wide a2 inputs, scratchpad
+heaps, and the two split-tree update primitives. The ordinary
+unit suite at that revision passed 6,186,791 checks.
+
+The shared allocator and wrappers at `a9289c4` passed 510
+directed stock comparisons across all five discs at runtime
+`7602a17`. The receipts cover C00013, C00022, C00059, C00061,
+C05671 and the heap dependencies. Both split directions,
+parent-heap redirects, aligned and unaligned labels, optional
+fills and statistics matched in the directed cases. All 60
+receipt files passed checksum verification. The gameplay gate
+is pending.
+
+The shared C00011 coalescing candidate `1ef2db3` passed 45
+directed comparisons across five discs, plus 90 for C00008
+and C00005 on the same runtime. The fixtures cover both
+neighbors, either neighbor, neither neighbor, and debug fills.
+The rerun fixed a build dependency that kept timing edits to
+`cycles_accepted.tsv` from regenerating the ABI wrappers.
+The 15 receipt files passed checksum verification. The
+gameplay gate is pending.
+
+Candidate `6b84206` composes the C00014 release routine and
+C00024 wrapper. All 255 directed comparisons passed across
+the five discs, including 50 for C00014 and 30 for C00024.
+The fixtures cover padded headers, sibling traversal, allocation
+accounting, the timer return, and the secondary-heap tail.
+The first run found a missing COP1 peak comparison on the
+zero-usage branch. The corrected proof matches the guest
+registers, memory and cycles. The gameplay gate is pending.
+
+The C00048 repalloc initializer at `5048728` passed the
+200-case follow-up across five discs. Its ten cases cover
+allocation success and exhaustion. The retry uses the stock
+32-bit spill and preserves the neighboring stack word. Existing
+range cleanup after a call checkpoint remains unexercised.
+Both sets of proof checksums passed. The private wrapper dossier
+records that C00026 and C00024 match instruction for instruction
+within each disc and that C00023 changes only t2 in C00022.
+
+Candidate `ff20155` adds C00023, C00025, C00026, C00060 and
+C04484. The two allocation tails share one body, and C00024
+and C00026 share their release body. All 265 directed
+comparisons passed at runtime `7602a17`, including 85 cases
+for the five new entries. The counted allocation cases cover
+success, exhaustion and 32-bit wraparound. All 45 receipt
+files passed checksum verification. The gameplay gate is pending.
+The private C05642 and C06134–C06138 dossiers record the
+remaining memmove register and timing work for the shared
+insertion family.
+
+The C05642 memmove candidate `8d658fe` matches guest
+registers and charges the stock copy-loop checkpoints. Its
+60 comparisons cover backward and forward overlap, zero bytes,
+alignment and mixed-width copies on all five discs. All 160
+cases in the proof batch passed and its checksums matched.
+C00620's indirect allocation and remaining Axl and Scream
+callees are mapped in its private dossier.
+
+The primary preview replay verified 23 Zettai pairs, including
+five held-out snapshots. A changed auditor signature stopped its
+Mugen 1 step. The restarted supervisor reused the verified Zettai
+receipt and passed all 30 Mugen 1 snapshots, including eight held out.
+
+The C05084/C05090 proof at `29b9073` passed all 75 directed comparisons
+at runtime `85f1de0`, with 15 cases on each disc. The proof includes
+valid ready and blocking semaphore paths, device state, and a DMA
+delay-slot exception. The five logs and linked executables are covered
+by `sema-caller-stock-valid-v2-receipts.sha256`.
+
+The C00371/C00386/C00387 proof at `b3af13e` linked and ran on all five
+discs. Its matching-key cases exposed a bad inline-key assumption.
+All five stock strcmp call delay slots use `lw a0, 4(s1)` (word
+`0x8e240004`). Candidate `8e5e85e` loads the guest key pointer and
+updates both fixtures to use separate key storage. The rerun matched
+guest RAM and exposed one remaining typed result difference on all
+20 matching-key cases. All five stock copies return 1 after the first
+match. Candidate `7eac78a` makes that return and tests that a second
+matching entry stays intact. The previous logs are archived and the
+capped rerun is queued. Link-order cycle comparisons remain diagnostic.
+The 45 link-order comparisons subsequently passed on `6322959`.
+Projection case timing matched and three discs passed. Zettai and
+Mugen 2 exposed ranged wrapper argument registers sourced from spill
+slots rather than the live saved registers. Candidate `9ac6e77`
+corrects that data flow and preserves the range predicate on a miss.
+The retry passed all 20 projection cases across five discs, along
+with all 45 link-order comparisons. The ten logs and executables
+are covered by `frontier-projection-ranged-registers.sha256`.
+Projection source `d7e7529` models the guest frames, final branch PCs
+and eight-cycle charges at the stock JAL boundaries. It adds wrapper
+gate-miss cases and checks helper call counts. All 25 syntax commands
+passed across the five discs. Composition `6322959` combines that
+change with the current link-order candidate and the verified hash
+correction. All five hash binders and thunkgen passed. The projection
+and link-order stock rerun at runtime `762dc74` waits for the preceding
+link-order supervisor and saves its logs before advancing the checkout.
+
+Hash-table candidate `5ef7427` treats C00976's input as contiguous
+four-byte keys. All five discs pass the current element address
+directly to C00975. The leaf now preserves the last delay-slot branch
+PC and uses its explicit back-edge charge. Thunk generation validated
+1,707 names, and all 35 directed comparisons passed at runtime
+`85f1de0`. The five logs and executables are hash-verified in
+`hash-table-stock-key-array.sha256`.
+
+The long thread-events build was interrupted through its Ninja PID
+so the short proof builds could use the lock. The same pinned build
+resumed under `ga2-decomp-frontier-thread-events-unit-resumed` using
+its existing outputs.
+That retry reached the combined fixture and found an extra anonymous
+namespace close. Candidate `f85eaeb` corrects the fixture and the
+capped retry reached linking. Candidate `3c3ceda` removes a duplicate
+InitThread object from the directed target, which already compiles
+the instrumented body through its shim. That retry passed all
+C04409 and heap-lock/thread fixture targets on the five discs and
+6,222,800 aggregate checks. The eleven logs and executables are hash
+verified in `frontier-thread-events-shim.sha256`.
+
+Composition `97cfe1e` combines the verified projection and hash
+changes, the thread proof repairs and both semaphore callers from
+`29b9073`. All five semaphore binders and 1,831 thunk rows passed.
+The ten capped proof targets passed at `762dc74`, with 35 hash and
+75 semaphore comparisons. Their logs and executable hashes verified.
+The aggregate suite has started. Gameplay verification remains open.
+
+The supplemental L0 runner waits for both recovery captures, then
+replays newly covered pairs from hash-verified snapshot manifests.
+It emits separate receipts for zC and m1C against the pinned Wave 7
+executables. The synthetic orchestration check verified that it skips
+a scene with no gains, preserves existing receipts and refuses changed
+snapshots. The live runner is queued after the Mugen 1 circle capture.
+
+The private `w7-missing-stock-profile.tsv` maps the 37 unobserved
+Zettai and Mugen 1 pairs to exact entry PCs and recorded stock
+caller counts. None was entered in the archived stock profiles of
+the same 5,200-frame routes. The leaf proof exercises 25 of those
+pairs. C04057 is the only missing routine with a recorded direct
+caller on either disc. C03708 can call its source-null path only when
+the two helper results are 1 and 0 and the manager word at +0x54 is
+zero. The archived profiles confirm caller execution, without
+showing those branch inputs.
+
+The completed Zettai and Mugen 1 capture directories contain 53
+Wave 7 candidate snapshots. Their headers match the disc and entry
+PC for every covered pair. Thirteen pairs have a held-out snapshot.
+No snapshot was found for the 37 missing pairs in those directories.
+The private `w7-completed-primary-snapshots.sha256` manifest verified
+all 53 files. The inventory is input evidence for replay.
+
+A separate replay is queued for those sealed inputs after the primary
+capture exits. It stages only the 53 manifested snapshots, verifies
+their hashes and original gameplay receipts, and writes new
+`w7-l0-primary-preview-*.tsv` receipts. This pair of output files is
+independent of the full Wave 7 acceptance sweep. Synthetic staging
+checks passed, and the scratch tree is removed on exit.
+
+The private `check_ga2_l0.py` validates replay receipts against the
+run's binary hash, exit record, full emitted rows and replay totals.
+It passed all five retired Wave 6 replays (250 snapshots, 57 held out)
+and rejected a receipt with the visible and held-out counts altered.
+Wave 7 preview and supplemental receipts can use the same check
+when their jobs complete.
+
+
+The four-hour automatic build cleanup retries after 15 minutes when
+the project build or cleanup lock is held. The service was observed
+in its retry state during Wave 13's build. Retired Wave 6 compiler
+objects freed 2,076,336,128 allocated bytes. The five gameplay
+executables passed hash checks after cleanup.
 
 ## Continuation prompt
 "Continue the Galaxy Angel II decompilation as coordinator. Read `HANDOFF.md` (standing instructions, state, workflow,
