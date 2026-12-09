@@ -2395,6 +2395,19 @@ covers the five executables, logs, fixtures and runtime hash.
 Gameplay verification remains open. The corresponding FILE
 writer still depends on C05833's Deci2 send path.
 
+Candidate `5445238` translates C06034 and C06035, the
+Deci2 send request and poll used by C05833. Runtime `7e702fa`
+retains the native continuation across the send callbacks.
+The five retail copies of both wrappers match after resolving
+the relocated Deci2 call. All 40 directed stock comparisons
+matched the guest frames, registers and cycle counts. They
+include real Deci2 session handling with a synthetic guest
+callback, covering successful WRITE and WRITE_DONE delivery
+and return after a rejected packet. All 771 runtime tests
+passed. The proof is in `w11-terminal-send-stock-5445238.3YijiK`.
+C05833 packet packing and interrupt handling, isolated
+send replay, and gameplay verification remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
