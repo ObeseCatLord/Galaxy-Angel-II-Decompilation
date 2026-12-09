@@ -2779,6 +2779,15 @@ conversion entry, including a forced width-loop wake. The
 registered production path and proof totals await those
 results. The pinned Zettai build remains active.
 
+Candidate `c2c3526` composes the staged literal and
+directive fragments with the six null-string callbacks.
+The proof accounts for the different callback return
+owners on Zettai and Eigou 2. Four mixed cases per disc
+are queued after the directive proof. This stage only
+changes the directed harness and candidate fragment code.
+The production binding and verified count remain pending
+the gated results.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
