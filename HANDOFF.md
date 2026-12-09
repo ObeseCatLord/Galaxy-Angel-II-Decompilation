@@ -128,11 +128,15 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 - All five composed Wave 7 primary routes reached their endpoints with zero mismatches.
   Verified coverage totals 185 of 230 pairs: Zettai 23/40, Mugen 1 30/50, Mugen 2 39/43,
   Eigou 1 45/47, and Eigou 2 48/50. The new Zettai and Eigou receipts and snapshot hashes
-  verified. Mugen 1's replacement run passed the opening movie and is advancing.
-  Its trace remains in the opening ADV scene beyond vsync 17,000. A separate Mugen 1
-  capture uses a guest-clocked version of the archived title-to-tutorial button sequence
-  to seek battle-only coverage. This route passed pin and input preflight and is queued
-  as `m1F`. Gameplay coverage is pending for that adapted input schedule.
+  verified. Mugen 1's replacement run passed the opening movie and reached
+  21,600 vsyncs with zero mismatches. It added C01573 and brought Mugen 1 to
+  31/50, raising Wave 7 to 186/230 pairs. The receipt and all 1,647 snapshot
+  hashes verified, including 380 held out. A separate Mugen 1 capture uses a
+  guest-clocked version of the archived title-to-tutorial button sequence to
+  seek battle coverage. That route passed pin and input preflight as `m1F`.
+  The primary isolated replay is queued under `ga2-decomp-w7-composed-primary-l0`.
+  Staging validated all 185 sealed primary snapshots across the five discs.
+  Replay will exercise two seeded corrupt controls per snapshot.
   A blank-card Mugen 2 supplement uses the archived handoff pad, whose prior trace reached
   the disc-change scene at vsync 117. It targets C01450 through the disc-change update,
   and the finalizer checks its seal before using any new coverage.
