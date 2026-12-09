@@ -2954,8 +2954,20 @@ cycles matched at every observed entry. Build, fixture and
 trace hashes verified after object cleanup. Receipts are
 `w11-diagnostic-fragment-registry-2c0e367.Vd6UXR` and
 `w11-formatter-helper-wake-match.95js2k2w`.
-The generated game tables still need the provider hookup and
-gameplay effect replay remains open.
+Candidate `1b13425` opts C05841 into generated continuation
+registration through its thunkgen metadata. The generator
+emits one provider on each of the five discs and enables the
+fiber requirement for that entry. The generator suite passed
+15 cases with one optional cross-compiler case skipped. The
+five-disc directed registry and wake regressions passed again
+at runtime `4aa2ede`; the archived fixture and binary hashes
+verified in `w11-diagnostic-fragment-registry-1b13425.VmYw1a`.
+The Zettai game link and five generated table objects are
+building under `ga2-decomp-diagnostic-generated-game`. Its
+exit cleanup retires the lane's compiler objects. The
+C05841 gameplay pilot waits for that build and the queued
+Wave 7 captures before taking the game lock. Gameplay effects
+and replay remain open.
 
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
