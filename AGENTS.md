@@ -4,6 +4,8 @@ Re-read this file before each function. The full rules are `docs/CONVENTIONS.md`
 A session that coordinates the work (claims, gates, merges) starts from `HANDOFF.md` instead and rewrites it before it
 stops; `docs/WAVES.md` logs every merged wave.
 
+Use the user's Git identity for commits. Omit AI author and co-author credit from commit metadata and messages.
+
 ## What you are doing
 Replacing one function of the Galaxy Angel II PS2 programs (a cluster `Cnnnnn`, shared by up to five discs) with
 hand-written C++ that is **observably equal** to the recompiled original: same return value, same guest-memory

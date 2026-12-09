@@ -33,7 +33,7 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   gate or translator job runs; edits are atomic (temp file + rename) and are followed by `gate.sh seal`.
 - **Public repo** (Galaxy-Angel-II-Decompilation): synced by `public/export.sh --push` after each merged wave; it may
   say plainly that the reference is recompiled code; it never names or links private repositories or local paths.
-  Commits use the noreply address and end with the Co-Authored-By line of the model that wrote them.
+  Commits use the user's Git noreply address. Omit AI author and co-author credit from commits and public snapshots.
 - **Push regularly (user, 2026-12-08):** sync the public repo after a merged wave or a completed proof batch with
   a committed handoff update. Export the committed main checkout so source changes follow the gameplay gate.
 
@@ -1259,6 +1259,14 @@ old buffer, and append to a full buffer. The composed
 300-case proof passed across five discs with matching
 registers, memory and cycles. All 45 receipts passed checksum.
 The gameplay gate is pending for these candidates.
+
+Candidate `7a29c06` brings the shared four-byte insertion
+body to 18 clusters. The stock proof resolves the registered
+entry on each disc and verifies that only the allocation label
+and source file operands differ within each disc. All 560
+comparisons passed, including 360 across the 18 insertion
+entries, and all 110 receipt checksums matched. The gameplay
+gate is pending.
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
