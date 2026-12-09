@@ -141,8 +141,14 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   calls to the dispatcher whose case 39 reaches C01604. Six original
   opening scripts contain builtin 0x27 (`game_init`), the case to exercise.
   A blank-card New Game run using the archived pad passed preflight and
-  is queued as `e1B`. It validates both missing Eigou 1 pairs and seals
+  is queued as `e1B`. It checks both missing Eigou 1 pairs and seals
   any new gameplay snapshots on the composed build.
+  The original disc script audit locates both Eigou 2 story-script calls
+  to the C03738 dispatcher case in `b090_0008_5z.asb`, reached by a script
+  jump from `b090_0008_0z.asb`. The cross-disc index records opcodes,
+  offsets, argument counts, and script references for the missing VM
+  paths. The existing Eigou 2 receipt covers the opening route only.
+  A gameplay run still needs to reach the identified sequence.
 - The generated formatter registration build linked Zettai and compiled the registry tables
   for all five discs. The binary and generated source hashes verified after cleanup reclaimed
   778,485,760 allocated bytes in compiler objects. The gameplay pilot remains deferred.
