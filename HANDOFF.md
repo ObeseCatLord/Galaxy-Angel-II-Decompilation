@@ -2287,6 +2287,17 @@ lockstep run, isolated replay and a corrupt-result control.
 Baseline profiles already record C05685 entries on all five
 discs, supporting a wider gate after the Zettai pilot.
 
+C05689 candidate `41c9722` builds the stock bounded FILE and
+returns the full formatted length while writing at most the buffer
+limit, including the terminator. Its nine new cases per disc cover
+exact fit, truncation, size zero with null and valid pointers,
+size one, empty output, an embedded zero byte and fractional
+output. At runtime `c359eae`, all 4,450 directed stock
+comparisons, 150 exact-charge lockstep checks and 150 isolated
+replays passed across five discs. The proof artifacts verified
+after cleanup reclaimed 209 MiB. The existing C05685 Zettai
+pilot remains queued behind the Wave 7 gameplay chain.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
