@@ -141,9 +141,11 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   The primary isolated replay is queued under `ga2-decomp-w7-composed-primary-l0`.
   Staging validated all 185 sealed primary snapshots across the five discs.
   Replay will exercise two seeded corrupt controls per snapshot.
-  A blank-card Mugen 2 supplement uses the archived handoff pad, whose prior trace reached
-  the disc-change scene at vsync 117. It targets C01450 through the disc-change update,
-  and the finalizer checks its seal before using any new coverage.
+  The blank-card Mugen 2 handoff route reached 5,200 vsyncs with zero mismatches.
+  It added C01450 with 119 matching calls, bringing Mugen 2 to 40/43 and Wave 7
+  to 188/230 gameplay pairs. The receipt and all 648 snapshot hashes verified,
+  including 166 held out. Zettai's 23 primary samples passed isolated replay
+  with two corrupt controls per sample, including five held out.
   Every passing primary pair has a hash-verified snapshot for replay.
   On Eigou 1, archived runtime traces connect the ASN VM's indirect
   calls to the dispatcher whose case 39 reaches C01604. Six original
