@@ -1300,6 +1300,24 @@ owner after the buffer. The 85 receipt files from both batches
 passed checksum verification. The gameplay gate is pending.
 The C06411/C06412/C06414 dossier records the common range
 copy body and the 36-byte Eigou 1 variant.
+
+Candidate `d404811` adds C06411, C06412 and C06414.
+All 240 directed comparisons passed on the five discs,
+including 90 for the three copies. The fixtures exercise
+unaligned elements, repeated copies, empty ranges, and
+the original low-RAM writes during exhaustion. Eigou 1
+preserves the multiply result and copies the extra word
+in its 36-byte elements.
+
+Candidate `f65a63a` composes C06415 and C06416 with the
+verified inner copy. All 235 follow-up comparisons passed on
+five discs, including 60 for nested copies. The fixtures check
+both descriptor levels and every copied byte, with coverage
+of empty ranges, null destinations and exhausted allocation.
+All 65 receipt files from both batches passed checksum
+verification. These candidates still need the gameplay gate.
+The private C06422/C06407 dossier maps the next assignment
+dependency chain.
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
