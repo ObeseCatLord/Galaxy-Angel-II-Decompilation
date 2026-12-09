@@ -15,3 +15,4 @@ diagnostic-signed-decimal	Diagnostic signed decimal caller and output stages	75
 diagnostic-float-conversion	Diagnostic float conversion and dispatch	130
 diagnostic-float-output	Diagnostic nonzero float formatting and output	40
 diagnostic-signed-arithmetic	Diagnostic signed quotient and remainder by ten	150
+diagnostic-registered-formatter	Registered diagnostic formatter and emitter checkpoint	30

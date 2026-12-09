@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 16,
-    "checks_passed": 1205,
+    "batches": 17,
+    "checks_passed": 1235,
     "latest_batch": {
-      "id": "diagnostic-signed-arithmetic",
-      "summary": "Diagnostic signed quotient and remainder by ten",
-      "checks_passed": 150
+      "id": "diagnostic-registered-formatter",
+      "summary": "Registered diagnostic formatter and emitter checkpoint",
+      "checks_passed": 30
     }
   }
 }

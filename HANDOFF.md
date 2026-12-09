@@ -2735,6 +2735,21 @@ the directed harness. Production formatter registration,
 live scheduler verification, and the general signed division
 entries remain open.
 
+Candidate `f20d081` registers C05841 through the generated
+self-timed thunk and composes the formatter's native stages
+with the runtime guest-frame emitter calls and raw lockstep
+replay. All 30 new registered-entry comparisons passed on
+five discs at runtime `01a60a5`, including five exact-charge
+lockstep inputs and an emitter-dispatch checkpoint per disc.
+The earlier proof at `952e780` forced a wake during the
+literal loop back edge and reproduced the bytes, registers
+and stack with different timing. Keep that checkpoint open
+for the live scheduler gate. The passed receipt is
+`w11-diagnostic-registered-stock-f20d081.iBe6nB`. A pinned Zettai
+gameplay executable build is running with cleanup on exit.
+Gameplay acceptance and the general signed division entries
+remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
