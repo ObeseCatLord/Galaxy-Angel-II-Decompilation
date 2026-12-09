@@ -2041,6 +2041,17 @@ deferred exponent correction. Fast scaling, digit generation,
 and gameplay verification remain open. Cleanup reclaimed 186 MiB
 and preserved 200 passing proof receipts and five baseline binaries.
 
+C05697 (_dtoa_r) now has a complete fast-path candidate at
+`3565937` on runtime `85f1de0`. All 2,250 directed comparisons
+passed across the five discs, including 105 new fast-path cases.
+They cover positive and negative decimal scaling, fixed and
+shortest digit generation, rounding through nines, the zero-digit
+limit, and release of the temporary significand. Ambiguous and
+fast-path-ineligible values match the live state at +0x92c before
+the integer shortcut or general Bigint path. Those paths and
+gameplay verification remain open. Cleanup reclaimed 186 MiB and
+preserved 205 passing proof receipts and five baseline binaries.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
