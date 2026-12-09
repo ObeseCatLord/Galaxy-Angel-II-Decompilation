@@ -1975,6 +1975,18 @@ registered native entry yet. Arithmetic scaling, Bigint correction,
 the wrapper, and gameplay verification remain. Cleanup reclaimed
 179 MiB and preserved 175 proof receipts and five baseline binaries.
 
+C05677 (_strtod_r) now has a shared initial decimal approximation
+and scaling path at private candidate `3c4d6e3` on runtime
+`85f1de0`. The directed proof passed 1,650 comparisons across the
+five discs, including 125 new scaling cases. It compares the live
+registers and frame at +0x7a0, including the approximation passed
+to Bigint correction. The overflow and underflow fixtures compare
+the final return, endpoint, and guest errno; they cover the last
+tiny-factor retry and the smallest subnormal. The scanner cases
+still stop at +0x400. The Bigint correction, wrapper, and gameplay
+gate remain open. Cleanup reclaimed 180 MiB and preserved 180
+proof receipts and five baseline binaries.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
