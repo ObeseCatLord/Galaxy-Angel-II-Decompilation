@@ -1615,6 +1615,23 @@ returned to `609c6aa`. The private C05622 dossier maps how its
 caller reserves a record and uses C05624 for initial stdio setup.
 The five C05622 ELF bodies differ only at the two JAL targets.
 
+Wave 11 candidate `c62fd33` adds C05622 stream-record
+reservation with guest-register paths for C05624 stdio setup and
+C05620 record initialization. The existing typed entries retain
+their current callers. All 180 directed comparisons passed at
+runtime `85f1de0` across five discs. The 35 stream-specific cases
+cover first-use stdio setup, inline and linked reuse, allocation
+after the linked table is full, an empty header and heap exhaustion.
+The other 145 comparisons repeat the record-table and memset proof.
+Gameplay verification remains open.
+
+All 60 proof receipts and the five baseline sbrk executables
+verified after freeing 163 MiB of compiler objects. The reusable
+proof checkout returned to `609c6aa`. Private disassembly notes
+map the next C05634 stream-buffer path and its C05630 status helper.
+The C05802 and C05803 stock leaves match byte for byte across
+all five discs.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
