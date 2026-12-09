@@ -1671,6 +1671,22 @@ verified after freeing 164 MiB of compiler objects. The proof
 checkout returned to `609c6aa`. The next private dossiers map
 C05694 stream write setup and C05698 mode parsing.
 
+Wave 11 candidate `b7ebb36` adds C05694 stream write setup and
+C05698 stream mode parsing. All 295 directed comparisons with
+generated stock passed across five discs at runtime `85f1de0`.
+The 90 new comparisons cover the read-only failure, pushback
+release, all three buffering modes, descriptor fallback, and the
+mode flags and invalid-mode error branch. The final run captures
+the full nested stack on failure and checks a third-position
+plus after an unrecognized modifier. The other 205 comparisons
+repeat earlier stdio and allocation cases. Gameplay verification
+remains open.
+
+All 90 proof receipts and five baseline sbrk binaries verified
+before and after freeing 200 MiB of compiler objects. The proof
+checkout returned to `609c6aa`. The next private dossier maps the
+reentrant file open, seek and close stubs and their callbacks.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
