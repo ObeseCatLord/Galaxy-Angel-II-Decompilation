@@ -2867,8 +2867,22 @@ native padding and the emitters. The archived proof is
 `w11-diagnostic-mixed-fragment-stock-bcbb492.9Fy7YX`.
 Paired traces match through the final return in every case
 in `w11-formatter-radix-character-match.7curvnak`.
-Signed and unsigned decimal and floating-point split paths
-still need integration before the registered gameplay gate.
+Floating-point split paths still need integration before the
+registered gameplay gate.
+
+Candidate `48f1b45` verifies signed and unsigned decimal
+continuations with the native divisor-ten effects at the
+original call sites. All 80 complete formatter comparisons
+across the five discs match the stock bytes, register state,
+stack and exact cycles after a forced literal wake. The
+signed-minimum fixture now checks the original punctuation
+output caused by negative remainders. The replay also covers
+both integer widths, precision and padding, and the switch
+between signed and unsigned conversions in one call.
+The sealed receipt is
+`w11-diagnostic-mixed-fragment-stock-48f1b45.cCHPAP`.
+All dispatcher PCs and timestamps match in the 80 stock and
+native pairs in `w11-formatter-decimal-match.srfmxbxl`.
 
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.

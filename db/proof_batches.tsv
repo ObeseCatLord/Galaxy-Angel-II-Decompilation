@@ -25,3 +25,4 @@ diagnostic-padding-routing	Diagnostic field padding and emission routing fragmen
 diagnostic-left-field-resume	Diagnostic left-aligned field emission continuations	30
 diagnostic-right-field-resume	Diagnostic right-aligned field emission continuations	80
 diagnostic-radix-character-resume	Diagnostic radix and character conversion continuations	70
+diagnostic-decimal-resume	Diagnostic signed and unsigned decimal continuations	80
