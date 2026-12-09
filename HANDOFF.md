@@ -1332,6 +1332,20 @@ its follow-up passed all 160 directed cases again. All 105
 receipt checks passed before and after retiring the build objects.
 The private C06410/C06423 dossier maps the next shared
 assignment callers. The gameplay gate is still pending.
+
+Candidate `4af038f` adds C06410 owned-range assignment and
+C06423 repeated nested assignment. All 195 directed
+comparisons passed on five discs with zero cycle mismatches.
+The 50 cases for the new entries include self-assignment,
+empty and shortened ranges, growth within capacity with
+a nonempty child payload, reallocation, exhausted
+allocation and repeated assignment to separate buffers.
+The other 145 cases cover the shared copy, release and
+assignment dependencies. All 40 proof receipts passed
+checksum verification before and after build-object cleanup.
+The gameplay gate is still pending. The private C06406/C06409
+dossier maps their insertion paths and scheduler checkpoints.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
