@@ -2638,6 +2638,19 @@ includes the earlier parser, radix and output regressions
 at runtime `01a60a5`. Null-string emission and final
 termination still need the native emission stage.
 
+Candidate `171d770` translates the shared C05841 padding
+setup through the first emitter call. All 90 comparisons
+passed across the five discs. The proof composes the
+parser and native conversions and checks the callback PC,
+argument byte, remaining width and precision, full guest
+context, stack and cycles. It exercises all 14 first-call
+sites and both empty-field continuations. The rerun
+matched the stock decrement before the first leading-zero
+call. Receipt `w11-diagnostic-padding-stock-171d770.xSAM9L`
+includes the earlier diagnostic regressions at runtime
+`01a60a5`. Emission after these first-call boundaries
+remains to be translated.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 

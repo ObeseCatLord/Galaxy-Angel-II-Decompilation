@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 8,
-    "checks_passed": 515,
+    "batches": 9,
+    "checks_passed": 605,
     "latest_batch": {
-      "id": "diagnostic-text-conversion",
-      "summary": "Diagnostic string, character, and literal conversion",
-      "checks_passed": 85
+      "id": "diagnostic-padding-setup",
+      "summary": "Diagnostic field padding and first callback setup",
+      "checks_passed": 90
     }
   }
 }
