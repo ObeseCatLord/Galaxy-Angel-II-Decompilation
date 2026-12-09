@@ -1839,6 +1839,19 @@ the next Bigint dependency. Cleanup reclaimed 168 MiB of build
 objects. All 130 proof receipts and the five baseline binaries
 verified after cleanup.
 
+The directed stock proof for C05716 (_pow5mult) passed at candidate
+`bdbb5e1` on runtime `85f1de0`. It ran 430 comparisons across the five
+discs, including 45 new cases. The retail instruction bodies match
+after normalizing five resolved call targets and the factor-table
+address. The cases cover all three small factors, zero exponent,
+allocation and reuse of cached powers, and release of replaced
+accumulators. The candidate awaits gameplay verification. The next
+Bigint dependency is C05719 (__mdiff), which needs the exact guest
+effects of the established C05718 comparison. Both original bodies
+have been checked across all five discs. Cleanup reclaimed 168 MiB
+of build objects and preserved 135 proof receipts and the five
+baseline binaries.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
