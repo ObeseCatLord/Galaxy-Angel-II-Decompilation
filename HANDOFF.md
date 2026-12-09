@@ -135,8 +135,19 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   380 held out. The composed Zettai map route reached 6,500 vsyncs with
   zero mismatches and added C01501. Zettai now covers 24/40 pairs and
   Wave 7 covers 187/230. The receipt and all 1,229 map snapshots
-  verified, including 299 held out. The prebattle route is queued next
-  for Zettai. A separate Mugen 1 capture uses a
+  verified, including 299 held out. The composed Zettai prebattle run
+  `zD` reached the same movie path as the archived run and slowed to
+  about 0.2 vsyncs per second around frame 14,850. The archived capture
+  spent roughly 4,900 guest frames in the two slow movie sections.
+  The coordinator stopped the exact `zD` harness, verified its audio
+  cleanup, and sealed the partial log, trace and run record. It adds
+  no gameplay coverage. Replacement `zF` passed pin and input preflight
+  and waits for the game lock. It keeps the archived prebattle route and
+  Down taps, and adds Start presses in the predicted movie window.
+  It must reach 25,200 vsyncs and produce a passing receipt and sealed
+  fixture manifest before the finalizer can use it. The existing
+  finalizer needs the `zF` route registered before any merge using it.
+  A separate Mugen 1 capture uses a
   guest-clocked version of the archived title-to-tutorial button sequence to
   seek battle coverage. That route passed pin and input preflight as `m1F`.
   The primary isolated replay is queued under `ga2-decomp-w7-composed-primary-l0`.
@@ -255,7 +266,12 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   Count those 130 once across the earlier candidates and the composition.
   The RTTI reruns are in the Wave 11 batch. Wave 12 executable and
   receipt hashes verified after cleanup reclaimed 506,429,440 allocated
-  bytes. The Wave 13 build has started in the same serial job.
+  bytes. Composed Wave 13 passed all 6,226,792 unit checks, 770 runtime
+  tests and the host sound suite. It adds 110 camera RTTI comparisons
+  and 55 RPC packet allocator comparisons. The other 1,782 RTTI cases
+  are already in the Wave 11 batch. The five-disc receipts and linked
+  executables verified after cleanup reclaimed 505,565,184 allocated
+  bytes. The serial Wave 11–13 unit job exited successfully.
   Use the sealed corrected wave claims for gameplay and replay. The
   original Wave 11 list covers only six functions. Its composed revision
   introduces 94 and needs 457 function-and-disc pairs. The next wave

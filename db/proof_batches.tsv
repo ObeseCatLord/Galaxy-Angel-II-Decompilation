@@ -33,3 +33,4 @@ wave9-generated-return-leaves	Generated return leaf comparisons across five disc
 wave10-timer-heap-lock	Generated timer controls and blocked heap-lock comparisons	230
 wave11-rtti-crt-sbrk	Generated RTTI, CRT startup, syscall table, and sbrk comparisons	1847
 wave12-special-event-wrappers	Generated special-event wrapper comparisons across five discs	130
+wave13-camera-rtti-rpc	Generated camera RTTI and RPC packet allocator comparisons	165
