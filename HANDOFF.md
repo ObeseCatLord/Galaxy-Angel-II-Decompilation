@@ -1359,6 +1359,17 @@ gate remains pending. The private insertion dossier maps
 C06409's nested destruction and the remaining direct-call
 dependencies of C01805 and C01808.
 
+Candidate `4815c6c` adds C06409 counted insertion of nested
+owned descriptors. All 265 directed stock comparisons passed
+on five discs with zero cycle mismatches. The 40 C06409 cases
+cover aliased input, in-place moves, allocator exhaustion, an
+owned child with a payload, and old child destruction during
+reallocation. The other 225 checks exercise insertion, copy,
+assignment and teardown dependencies. All 45 proof receipts
+verified before and after cleanup. The gameplay gate is still
+pending. The private insertion dossier maps the remaining
+C06418/C06404 and tree insertion dependencies.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
