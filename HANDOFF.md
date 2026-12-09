@@ -1544,6 +1544,24 @@ sbrk executables verified before and after removing 328 compiler
 objects, freeing 190 MiB. The reusable source checkout returned
 to `609c6aa`. Gameplay verification remains open.
 
+Wave 11 allocator candidate `afea846` implements C05640
+over the same heap lock, growth and free closures. Its 80
+generated-stock comparisons passed at runtime `85f1de0`.
+The five-disc proof compares raw registers, guest stack,
+heap memory, allocator words and cycle counts. It covers
+exact bin hits, ordered residual insertion, bitmap skips
+and stale bits, top splitting, growth, exhaustion and a
+full lock release. The first fixture batch incorrectly
+expected shared errno to clear without a call to sbrk.
+The corrected expectations preserve the seed on those paths.
+
+All 35 allocator proof receipts and the five baseline sbrk
+executables verified after removing 338 compiler objects
+and freeing 193 MiB. The proof checkout returned to
+`609c6aa`. The private dossiers map the C05637 default-reent
+allocator wrapper, C05621 record table and C05653 buffer
+initialization. C05640 still awaits gameplay verification.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
