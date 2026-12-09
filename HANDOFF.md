@@ -2867,8 +2867,6 @@ native padding and the emitters. The archived proof is
 `w11-diagnostic-mixed-fragment-stock-bcbb492.9Fy7YX`.
 Paired traces match through the final return in every case
 in `w11-formatter-radix-character-match.7curvnak`.
-Floating-point split paths still need integration before the
-registered gameplay gate.
 
 Candidate `48f1b45` verifies signed and unsigned decimal
 continuations with the native divisor-ten effects at the
@@ -2883,6 +2881,19 @@ The sealed receipt is
 `w11-diagnostic-mixed-fragment-stock-48f1b45.cCHPAP`.
 All dispatcher PCs and timestamps match in the 80 stock and
 native pairs in `w11-formatter-decimal-match.srfmxbxl`.
+
+Candidate `48c130e` composes the split float dispatch with
+the native narrowing and widening calls, the literal zero
+path, and the nested C05840 and C05844 output calls. All 55
+complete comparisons across five discs passed after a first
+literal wake. Each proof compares emitted bytes, nested
+signed arithmetic inputs, final registers, stack and cycles.
+The paired dispatcher entry PCs and timestamps match in
+`w11-formatter-float-match.7payhsxg`, with binary and fixture
+manifests in `w11-diagnostic-mixed-fragment-stock-48c130e.ipmGMU`.
+The production entry still needs fragment registration and
+verification when wakes occur inside nested calls. The
+registered gameplay gate remains open.
 
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.

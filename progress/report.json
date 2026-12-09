@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 27,
-    "checks_passed": 6095,
+    "batches": 28,
+    "checks_passed": 6150,
     "latest_batch": {
-      "id": "diagnostic-decimal-resume",
-      "summary": "Diagnostic signed and unsigned decimal continuations",
-      "checks_passed": 80
+      "id": "diagnostic-float-resume",
+      "summary": "Diagnostic floating-point dispatch continuations",
+      "checks_passed": 55
     }
   }
 }
