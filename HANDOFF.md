@@ -171,16 +171,17 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   Wave 7 follows Wave 6 acceptance. Wave 8 candidate `6817cb1` composes the
   corrected Wave 7 source with the 49 staged Wave 8 functions. Each side's
   changed files matched its pinned source, and thunkgen validated all 1,281
-  names. The combined five-disc unit, runtime and sound test build runs in a
-  separate lane under `ga2-decomp-w8-composed-unit`, with compiler object
-  cleanup on exit. Wave 8 gameplay remains behind Wave 7 acceptance.
+  names. The combined five-disc suite passed 6,189,149 decomp checks,
+  762 runtime tests and the host sound suite on runtime `605abe5`.
+  The pinned receipt and executables verified after cleanup reclaimed
+  429,645,824 allocated bytes. Wave 8 gameplay remains behind Wave 7 acceptance.
   Wave 9 candidate `a3ed5ec` composes the pinned frontier with this corrected
   Wave 8 baseline. The existing frontier audit passed against the composed
   sources. It confirmed the 402 additions and eight timing or ABI changes,
   matched all 410 claims, and found no change to verification data or
-  inherited call-outs. Its five-disc unit and generated leaf checks are queued
-  behind the composed Wave 8 unit receipt, with compiler object cleanup on
-  exit. Wave 9 gameplay remains behind Wave 8 acceptance.
+  inherited call-outs. The Wave 9 unit supervisor verified the passing Wave 8
+  receipt and started the five-disc build with generated leaf checks enabled.
+  Wave 9 gameplay remains behind Wave 8 acceptance.
   The older Wave 8 revision `0c0c6d9` integrates 49 functions
   from Luna slices t29 and t30. The link audit found the same two missing symbols across all five discs.
   The pinned revision restores C01583, fixes the C04062 declaration match, and sizes the C01583 fixture
