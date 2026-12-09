@@ -124,7 +124,7 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   replacement route. It audits all 230 candidate pairs and checks isolated replay and corrupt controls
   before merging. Preflight checked source and unit pins. A disposable merge confirmed that accepting
   all 50 functions would update the bar to 1,232 of 7,380 (16.69%). The canonical branch remains at
-  1,182 until the real receipts pass. The live supervisor is `ga2-decomp-w7-composed-finalize-with-handoff`.
+  1,182 until the real receipts pass. The live supervisor is `ga2-decomp-w7-composed-finalize-with-newgame`.
 - All five composed Wave 7 primary routes reached their endpoints with zero mismatches.
   Verified coverage totals 185 of 230 pairs: Zettai 23/40, Mugen 1 30/50, Mugen 2 39/43,
   Eigou 1 45/47, and Eigou 2 48/50. The new Zettai and Eigou receipts and snapshot hashes
@@ -132,6 +132,13 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   A blank-card Mugen 2 supplement uses the archived handoff pad, whose prior trace reached
   the disc-change scene at vsync 117. It targets C01450 through the disc-change update,
   and the finalizer checks its seal before using any new coverage.
+  Every passing primary pair has a hash-verified snapshot for replay.
+  On Eigou 1, archived runtime traces connect the ASN VM's indirect
+  calls to the dispatcher whose case 39 reaches C01604. Six original
+  opening scripts contain builtin 0x27 (`game_init`), the case to exercise.
+  A blank-card New Game run using the archived pad passed preflight and
+  is queued as `e1B`. It validates both missing Eigou 1 pairs and seals
+  any new gameplay snapshots on the composed build.
 - The generated formatter registration build linked Zettai and compiled the registry tables
   for all five discs. The binary and generated source hashes verified after cleanup reclaimed
   778,485,760 allocated bytes in compiler objects. The gameplay pilot remains deferred.
