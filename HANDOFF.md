@@ -204,6 +204,13 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   The five-disc Wave 11, 12 and 13 suites are queued in that order
   behind the verified Wave 10 receipt. They cover startup and sbrk,
   RTTI wrappers, event handlers, and RPC packet allocation.
+  Use the sealed corrected wave claims for gameplay and replay. The
+  original Wave 11 list covers only six functions. Its composed revision
+  introduces 94 and needs 457 function-and-disc pairs. The next wave
+  introduces 13 and needs 65 pairs. Its historical list also contains
+  88 functions already introduced by composed Wave 11. The new manifests
+  assign those functions to Wave 11 and retain the reviewed Wave 9 ABI
+  changes and the Wave 13 C06188 revision.
   The post-Wave 13 frontier audit compared stock route profiles on each
   applicable disc and excluded existing staged work. Of the resulting ten
   candidates with full profile coverage, all still need a staged callee.
