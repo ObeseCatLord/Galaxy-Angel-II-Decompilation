@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 14,
-    "checks_passed": 1015,
+    "batches": 15,
+    "checks_passed": 1055,
     "latest_batch": {
-      "id": "diagnostic-float-conversion",
-      "summary": "Diagnostic float conversion and dispatch",
-      "checks_passed": 130
+      "id": "diagnostic-float-output",
+      "summary": "Diagnostic nonzero float formatting and output",
+      "checks_passed": 40
     }
   }
 }

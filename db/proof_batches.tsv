@@ -13,3 +13,4 @@ diagnostic-formatter-outer	Diagnostic formatter entry, iteration, and return	55
 diagnostic-unsigned-decimal	Diagnostic unsigned decimal conversion and output	60
 diagnostic-signed-decimal	Diagnostic signed decimal caller and output stages	75
 diagnostic-float-conversion	Diagnostic float conversion and dispatch	130
+diagnostic-float-output	Diagnostic nonzero float formatting and output	40

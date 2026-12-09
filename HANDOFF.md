@@ -2710,6 +2710,19 @@ C05840's code and constant area match across the five discs
 after relocation. Its nonzero output, native signed division,
 and gameplay verification remain open.
 
+Candidate `5a2efb4` composes the nonzero floating-point
+formatter with the existing guest-state arithmetic and the
+C05844 nested argument wrapper. All 40 new full-call
+comparisons passed on five discs, including the negative
+sign callback, both exponent-scaling loops, literal text
+after the float, and a zero output budget. Output and
+nested terminators, guest context, stack, and cycles match.
+Both proof arms still use the original signed division
+routines for the recursive decimal directives. Receipt
+`w11-diagnostic-float-output-stock-5a2efb4.7Nac5I` includes the
+earlier formatter regressions on runtime `01a60a5`.
+Native signed division and gameplay verification remain open.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
