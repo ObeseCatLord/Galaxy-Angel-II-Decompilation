@@ -1346,6 +1346,19 @@ checksum verification before and after build-object cleanup.
 The gameplay gate is still pending. The private C06406/C06409
 dossier maps their insertion paths and scheduler checkpoints.
 
+Candidate `3772773` adds counted insertion C06406 across
+all five discs. Its seven cases per disc cover zero count,
+end insertion, an aliased source, both in-place shifting
+paths, reallocation, exhaustion and a nonempty child payload.
+The first run isolated a caller-visible t1 mismatch to Eigou 1
+on the empty temporary-copy path. The follow-up passed all
+210 comparisons with zero cycle mismatches, including 35
+for C06406 and 175 dependency checks. All 80 proof receipts
+verified before and after build-object cleanup. The gameplay
+gate remains pending. The private insertion dossier maps
+C06409's nested destruction and the remaining direct-call
+dependencies of C01805 and C01808.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
