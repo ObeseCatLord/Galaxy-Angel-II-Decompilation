@@ -2233,6 +2233,15 @@ both during formatting and during final flush. Cleanup reclaimed
 Runtime replay of guest callback effects and gameplay acceptance
 remain open.
 
+Runtime candidate `01d9864` records changed GPR lanes and FPRs,
+the observed return branch and elapsed callee cycles for raw
+indirect calls. An isolated L0 fixture restored those effects
+without another callback execution and caught a corrupt link.
+All 771 runtime tests passed with the CPU GS backend. The proof
+logs, runtime library and test executable verified after cleanup
+reclaimed 230 MiB. Connect the formatter to this replay path
+and qualify its actual callbacks through the gameplay gate.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
