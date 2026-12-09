@@ -1921,6 +1921,17 @@ pairs from the sealed zD capture against the zA and zC baselines
 and checked the snapshot manifest. The replay and its corrupt
 controls still need to run. The Zettai battle capture is active.
 
+The composed Wave 7 revision `65b3853` now has Zettai
+supplemental captures queued behind its primary runs. The
+supervisor checks the primary receipt before running the
+map, prebattle and battle routes as needed. It checks the
+source, runtime, executable and input hashes, verifies
+each endpoint and seals the replay snapshots. It stops when
+all 40 Zettai pairs have passed on the composed revision.
+Preflight passed, and a missing primary receipt stopped the
+supervisor before it created any capture artifacts. The old
+Zettai battle route continues on its original pin.
+
 C05542 (_fpadd_parts), C05543 (__adddf3) and C05544 (__subdf3)
 passed their nested guest proof at candidate `b173768` on runtime
 `85f1de0`. All 1,075 comparisons across five discs passed, including
