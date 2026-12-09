@@ -1649,6 +1649,28 @@ returned to `609c6aa`. The private C06056 dossier maps the
 unsigned-remainder path needed by aligned allocation, including
 its normalization table addresses and values on all five discs.
 
+Wave 11 candidate `192bd82` reproduces C06056 unsigned
+remainder for nonzero divisors at guest-register boundaries.
+All 920 generated-stock comparisons passed across five discs
+at runtime `85f1de0`, including 32-bit and 64-bit divisors.
+They match the arithmetic result, guest stack, raw GPRs, HI/LO
+and cycle counts. The registered fast path still handles its
+existing callers and divide-trap policy.
+
+Composition `8100b79` adds C05636 reentrant aligned allocation
+and its C05635 default-reent wrapper. All 40 directed comparisons
+passed across five discs. The tests cover the malloc tail, an
+already aligned payload, leading and trailing splits, the extra
+advance past a short leading fragment, larger alignment and
+failure with lock release. The five original bodies differ only
+in address and transfer relocations. Gameplay verification
+remains open.
+
+All 80 proof receipts and the five baseline sbrk binaries
+verified after freeing 164 MiB of compiler objects. The proof
+checkout returned to `609c6aa`. The next private dossiers map
+C05694 stream write setup and C05698 mode parsing.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
