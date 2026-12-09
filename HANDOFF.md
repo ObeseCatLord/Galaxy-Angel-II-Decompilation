@@ -241,9 +241,14 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   `85f1de0`. Its timer proof checks 45 stock/native pairs per disc, and
   its blocked heap-lock proof adds one per disc. All 230 passed. Logs
   and binaries verified after reclaiming 515,760,128 allocated bytes.
-  The five-disc Wave 11, 12 and 13 suites are queued in that order
-  behind the verified Wave 10 receipt. They cover startup and sbrk,
-  RTTI wrappers, event handlers, and RPC packet allocation.
+  Composed Wave 11 passed 6,226,792 unit checks, 770 runtime tests and the
+  host sound suite. Its five-disc stock proofs contribute 1,782 RTTI,
+  10 CRT startup, 25 syscall table and 30 direct sbrk comparisons.
+  Count those 1,847 once across the earlier candidates and the composition.
+  The five blocked heap-lock reruns are already in the Wave 10 batch.
+  The linked executables and receipt hashes passed again after cleanup
+  reclaimed 558,034,944 allocated bytes. The Wave 12 build has begun in
+  the same serial job, with Wave 13 queued after it.
   Use the sealed corrected wave claims for gameplay and replay. The
   original Wave 11 list covers only six functions. Its composed revision
   introduces 94 and needs 457 function-and-disc pairs. The next wave
@@ -251,6 +256,14 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   88 functions already introduced by composed Wave 11. The new manifests
   assign those functions to Wave 11 and retain the reviewed Wave 9 ABI
   changes and the Wave 13 C06188 revision.
+  The private `staged-wave-stock-route-projection.tsv` maps all 2,304
+  physical pairs in Waves 8–13 to the retained stock profiles. These
+  historical entry counts guide route selection. Wave 8's Zettai opening
+  profile enters 4 of 40 candidates. Adding the prebattle profile brings
+  that to 30 of 40, so carry the prebattle route into Wave 8 after Wave 7
+  acceptance. The Mugen and Eigou 2 archive profiles use shorter boot
+  routes. Their counts cannot predict coverage for the planned longer
+  captures.
   The post-Wave 13 frontier audit compared stock route profiles on each
   applicable disc and excluded existing staged work. Of the resulting ten
   candidates with full profile coverage, all still need a staged callee.

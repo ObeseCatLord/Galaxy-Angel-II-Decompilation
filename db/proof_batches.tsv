@@ -31,3 +31,4 @@ diagnostic-registered-resume	Registered formatter resumption after a literal wak
 diagnostic-helper-return-wake	Registered formatter wakes at helper returns	25
 wave9-generated-return-leaves	Generated return leaf comparisons across five discs	1081
 wave10-timer-heap-lock	Generated timer controls and blocked heap-lock comparisons	230
+wave11-rtti-crt-sbrk	Generated RTTI, CRT startup, syscall table, and sbrk comparisons	1847
