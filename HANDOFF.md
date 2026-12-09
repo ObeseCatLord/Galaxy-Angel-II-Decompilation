@@ -2091,6 +2091,19 @@ callbacks, the buffered temporary-stream route, and gameplay
 verification remain open. Cleanup reclaimed 197 MiB and preserved
 220 passing proof receipts and five baseline binaries.
 
+C05686 now has a shared directive parser candidate at `09c251e`
+on runtime `85f1de0`. All 2,970 directed comparisons passed,
+including 160 new cases across the five discs. The proof checks
+flags and sign precedence, numeric and argument-supplied width and
+precision, signed bounds and overflow, length modifiers, and
+dispatch to conversion, unknown-directive and end-of-format paths.
+It checks guest state at those boundaries. The vector writer and
+flush bodies also match across the five discs after normalizing
+relocations. Conversion body integration, buffered and unbuffered
+output, and gameplay verification remain open. Cleanup reclaimed
+197 MiB of build objects and preserved the proof logs and current
+executables.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
