@@ -44,8 +44,9 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   regenerates the README summary, SVG and JSON from this ledger and the merged database. GitHub Actions checks
   all three against fresh output. The README chart filename includes a content hash so GitHub's raw asset cache
   fetches the new SVG after each progress change. The fixed progress/progress.svg path remains available.
-  The ledger includes the earlier libc suite as one historical batch. Its final archived run passed 869
-  comparisons per disc on all five discs. Use that total once for this series, including its earlier cases.
+  The ledger includes the libc suite as one historical batch. The sealed stream-refill run passed 930
+  comparisons per disc on all five discs, including the earlier 869 per disc. Use that total once for
+  this series. Its lockstep and isolated replays exercise the same cases and add no comparisons to the ledger.
 
 ## Progress
 <!-- progress:begin -->
@@ -153,12 +154,40 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   A blank-card New Game run using the archived pad passed preflight and
   is queued as `e1B`. It checks both missing Eigou 1 pairs and seals
   any new gameplay snapshots on the composed build.
-  The original disc script audit locates both Eigou 2 story-script calls
-  to the C03738 dispatcher case in `b090_0008_5z.asb`, reached by a script
-  jump from `b090_0008_0z.asb`. The cross-disc index records opcodes,
-  offsets, argument counts, and script references for the missing VM
-  paths. The existing Eigou 2 receipt covers the opening route only.
-  A gameplay run still needs to reach the identified sequence.
+  The original Eigou 2 script bytes confirm builtin 0x35 in chapter 8's
+  `b080_0001_0z.asb` as a route to C01573 and builtin 0x24 in chapter 9's
+  `b090_0008_5z.asb` as a route to C03738. The corresponding entry scripts
+  are `b080_0000_0x.asb` and `b090_0008_0z.asb`. The sealed `e2A`
+  opening capture reached 21,500 vsyncs and observed neither pair.
+  An audit of 1,068 project save-slot copies found only four distinct
+  contents: three occupied chapter 1 slots and one empty slot.
+  The local `w7-eigou2-route-evidence.tsv` and its seal record the slot
+  hashes, bytecode offsets and capture marker. The disc's original
+  `b_op_0004_0x.asb` also calls builtin 0x35 twice, so continuing past
+  the opening battle offers an earlier route to test for C01573.
+  The `e2A` trace reaches scene 11 at vsync 19,180 and scene 3 at
+  19,374, then stops in scene 3 at 21,500. The timing matches the
+  archived first battle route. Its log
+  confirms the harness already performed the cold-boot disc exchange
+  with Mugen disc 1. Broccoli identifies the extra scenario as the
+  Natsume route in Mugen, so the chapter 9 script belongs to that
+  route on Eigou disc 2. C03738 still needs an original gameplay run
+  into that sequence. The current Wave 7 staging audit verified all
+  snapshots listed by the eight completed route manifests and staged
+  197 distinct candidate snapshots across 188 pairs. See the private
+  `w7-composed-replay-input-audit.txt` and its hash. The Mugen primary
+  manifests and binary hashes were checked directly because those two
+  primary runs did not write separate route seals.
+  The stock Eigou 2 exploration job `ga2-decomp-w7-eigou2-postbattle-probe`
+  waits on the existing Wave 7 capture and primary replay supervisors.
+  Its private driver passed pin and receipt preflight and a simulated
+  trace transition. It uses the graphical harness and a blank scratch
+  card, advances the opening by guest vsync, and stops automatic input at
+  the first tactical map. The job then accepts commands through
+  `w7-eigou2-postbattle-probe.control/keys.txt` and records pad input.
+  Use the task-owned display to finish the battle and test the earlier
+  script path. A later deterministic lockstep capture must establish
+  coverage before these cases can be counted.
 - The generated formatter registration build linked Zettai and compiled the registry tables
   for all five discs. The binary and generated source hashes verified after cleanup reclaimed
   778,485,760 allocated bytes in compiler objects. The gameplay pilot remains deferred.
@@ -180,7 +209,18 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   names. The combined five-disc suite passed 6,189,149 decomp checks,
   762 runtime tests and the host sound suite on runtime `605abe5`.
   The pinned receipt and executables verified after cleanup reclaimed
-  429,645,824 allocated bytes. Wave 8 gameplay remains behind Wave 7 acceptance.
+  429,645,824 allocated bytes. The corrected Wave 8 capture runner passed
+  preflight for the five routes and refused to start before Wave 7 acceptance.
+  It uses the 211-pair manifest, requires all pairs before reporting gameplay
+  coverage complete, and checks seals before reusing completed captures.
+  The separate private replay runner passed preflight against all 211 pairs.
+  It checks the hashes and exact file lists for the build and every route,
+  verifies the fixture manifests, and uses the shared isolated replay
+  checks with two corrupt controls per snapshot. Synthetic evidence across
+  all five routes passed staging. Missing seal entries and an altered
+  fixture were rejected. Actual capture validation stopped at the missing
+  Wave 8 gameplay build receipt. The runner's hash is recorded in
+  `replay-w8-recovery-composed.sha256` beside the existing capture seal.
   Wave 9 candidate `a3ed5ec` composes the pinned frontier with this corrected
   Wave 8 baseline. The existing frontier audit passed against the composed
   sources. It confirmed the 402 additions and eight timing or ABI changes,

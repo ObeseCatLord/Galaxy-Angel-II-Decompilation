@@ -10,7 +10,7 @@
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
     "batches": 32,
-    "checks_passed": 7516,
+    "checks_passed": 7821,
     "latest_batch": {
       "id": "wave10-timer-heap-lock",
       "summary": "Generated timer controls and blocked heap-lock comparisons",
