@@ -2321,6 +2321,19 @@ C05685 gameplay binary verified after pruning 210 MiB of
 compiler objects. Gameplay qualification for both stdout
 wrappers remains pending.
 
+C05662, C05690, C05691 and C05692 at candidate `eca4f12`
+complete the directed proofs for the adjacent formatter wrappers.
+The five original executables confirm the guest argument layouts,
+reentrancy selection and terminator paths. Eight new cases per
+disc cover stack arguments, truncation, empty output, a null
+zero-capacity destination and signed and floating-point values.
+All 4,560 stock comparisons, 260 exact-charge lockstep checks and
+260 isolated replays passed with runtime `c359eae`. The proof
+receipt `w11-printf-list-stock-eca4f12.tekTJs` verified after
+pruning 211 MiB of compiler objects. Gameplay qualification
+remains pending. C00392 calls C05691 on all five discs through
+the filesystem statistics display.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
