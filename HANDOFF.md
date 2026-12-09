@@ -2498,8 +2498,22 @@ five forced-checkpoint comparisons matched live stock.
 The 25 emitter regressions and 771 runtime tests passed.
 Receipt `w11-terminal-diagnostic-stock-2247fc3.P1zeVh`
 covers the binaries, fixtures and runtime hash. C05841
-still supplies the formatter. Native C05832, isolated
-wrapper and whole-send replay, and gameplay remain open.
+still supplies the formatter. Isolated diagnostic wrapper
+replay remains open.
+
+Candidate `f2fa6ab` translates the shared terminal callback
+C05832 on all five discs. A negative ExSend result logs a
+diagnostic and clears the busy flag, following the same
+cleanup path as WRITE_DONE. The callback passed 55 stock
+comparisons and 55 exact-cycle lockstep checks. One complete
+receive packet per disc passed isolated replay, and all five
+modified-register controls were rejected. The FILE-write
+suite passed 140 stock comparisons, including 20 with the
+native callback handling actual Deci2 events. Receipts
+`w11-terminal-native-callback-stock-f2fa6ab.ueH17N` and
+`w11-terminal-native-send-stock-f2fa6ab.ZxCk5x` pin runtime
+`01a60a5`. Whole-send isolated replay across outer scheduler
+checkpoints and gameplay verification remain open.
 
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
