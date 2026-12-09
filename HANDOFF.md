@@ -69,6 +69,14 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   Mugen 1 also reached 5,200 with zero mismatches, but its main
   scenario covers 30 of 50 candidates. A separate 8,000-vsync
   Mugen 1 Circle-input run is queued after the Zettai map run.
+  The composed Mugen 2 recovery on `65b3853` and runtime
+  `7602a17` reached 16,500 vsyncs with zero mismatches.
+  The receipt passed the binary identity check and verifies
+  39 of 43 Wave 7 pairs, including the previously failing
+  title initializer C07284. C01450, C01604, C03657 and C03738
+  still lack samples on Mugen 2. All 2,282 snapshot hashes
+  verified, including 594 held out. The composed Mugen 1
+  capture has started after the Mugen 2 recovery.
   Proof branch `1cbcb37` leaves the Wave 7 source and production
   thunks intact and binds 13 of the unsampled Zettai routines on
   all five discs. All 65 entry bindings and five-disc fixture syntax
