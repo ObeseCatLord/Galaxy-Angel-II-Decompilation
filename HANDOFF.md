@@ -2538,6 +2538,20 @@ native callback handling actual Deci2 events. Receipts
 `01a60a5`. Whole-send isolated replay across outer scheduler
 checkpoints and gameplay verification remain open.
 
+Candidate `c003a42` translates C05839, the fractional-digit
+rounding helper used by the diagnostic float printer. Its
+36 instruction words match on all five retail discs. All
+50 stock comparisons, 50 exact-cycle lockstep checks and
+50 isolated replays passed. Each replay rejected a changed
+return value. The tests cover rounding, saturation, signed
+low-word results and masked variable shifts. The emitter
+and wrapper regressions also passed at runtime `01a60a5`.
+Receipt `w11-diagnostic-fraction-stock-c003a42.cZnIar`
+covers the five linked binaries, logs and fixtures. The
+89 formatter dispatch entries and the call sites of C05840
+and C05841 were mapped across the five discs. The two
+formatter bodies still await translation and gameplay.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
