@@ -39,7 +39,8 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   After a directed proof passes, append a row to `db/proof_batches.tsv` with the number of newly covered stock
   comparisons. Count each comparison once and leave reruns and regressions out of the tally. The snapshot exporter
   regenerates the README summary, SVG and JSON from this ledger and the merged database. GitHub Actions checks
-  all three against fresh output. The README chart URL changes when the SVG changes to avoid reusing a cached image.
+  all three against fresh output. The README chart filename includes a content hash so GitHub's raw asset cache
+  fetches the new SVG after each progress change. The fixed progress/progress.svg path remains available.
 
 ## Progress
 <!-- progress:begin -->

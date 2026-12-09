@@ -68,7 +68,7 @@ def proof_batches(db):
     return batches
 
 
-def update_readme(path, native, total, pct, proof_checks, batches, latest, svg):
+def update_readme(path, native, total, pct, proof_checks, batches, latest, chart_name):
     start = '<!-- BEGIN GENERATED PROGRESS -->'
     end = '<!-- END GENERATED PROGRESS -->'
     readme = path.read_text(encoding='utf-8')
@@ -77,7 +77,6 @@ def update_readme(path, native, total, pct, proof_checks, batches, latest, svg):
     if not found_start or not found_end or readme.count(start) != 1 or readme.count(end) != 1:
         raise ValueError('README needs exactly one generated progress block')
 
-    revision = hashlib.sha256(svg.encode('utf-8')).hexdigest()[:16]
     lines = [
         '',
         f'**{pct:.2f}% merged** ({native:,} of {total:,} native functions) · '
@@ -90,8 +89,8 @@ def update_readme(path, native, total, pct, proof_checks, batches, latest, svg):
             '',
         ])
     lines.extend([
-        '<p align="center"><a href="progress/progress.svg">'
-        f'<img src="progress/progress.svg?v={revision}" alt="Decompilation progress" width="600"></a></p>',
+        f'<p align="center"><a href="progress/{chart_name}">'
+        f'<img src="progress/{chart_name}" alt="Decompilation progress" width="600"></a></p>',
         '',
     ])
     path.write_text(before + start + '\n' + '\n'.join(lines) + '\n' + end + after, encoding='utf-8')
@@ -162,9 +161,17 @@ def main(argv=None):
         '<rect width="600" height="300" rx="10" fill="#0d1117"/>'
         + ''.join(parts) + '</svg>\n'
     )
+    out = Path(a.out)
     if a.readme:
+        revision = hashlib.sha256(svg.encode('utf-8')).hexdigest()[:16]
+        chart_name = f'progress-{revision}.svg'
         try:
-            update_readme(a.readme, len(native), total_n, p1, proof_checks, len(batches), latest, svg)
+            update_readme(a.readme, len(native), total_n, p1, proof_checks, len(batches), latest, chart_name)
+            out.mkdir(parents=True, exist_ok=True)
+            (out / chart_name).write_text(svg, encoding='utf-8')
+            for chart in out.glob('progress-*.svg'):
+                if chart.name != chart_name and re.fullmatch(r'progress-[0-9a-f]{16}\.svg', chart.name):
+                    chart.unlink()
         except (OSError, ValueError) as e:
             print('progress: ' + str(e), file=sys.stderr)
             return 1

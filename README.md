@@ -12,7 +12,7 @@ A function-by-function decompilation of the three Galaxy Angel II PlayStation 2 
 
 Latest proof batch · Diagnostic formatter entry, iteration, and return (+55 checks)
 
-<p align="center"><a href="progress/progress.svg"><img src="progress/progress.svg?v=be31de28f0a92940" alt="Decompilation progress" width="600"></a></p>
+<p align="center"><a href="progress/progress-be31de28f0a92940.svg"><img src="progress/progress-be31de28f0a92940.svg" alt="Decompilation progress" width="600"></a></p>
 
 <!-- END GENERATED PROGRESS -->
 

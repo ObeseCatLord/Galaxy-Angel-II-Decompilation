@@ -26,12 +26,10 @@ jobs:
       - name: Check the committed reports are current
         run: |
           result=0
-          for report in progress.svg report.json; do
-            if ! cmp -s "/tmp/progress/$report" "progress/$report"; then
-              echo "::error file=progress/$report::Report is stale. Regenerate the progress reports and commit the output."
-              result=1
-            fi
-          done
+          if ! diff -qr /tmp/progress progress; then
+            echo "::error file=progress/report.json::Progress files are stale. Run python3 -I tools/progress.py --readme README.md and commit the output."
+            result=1
+          fi
           if ! cmp -s /tmp/README.md README.md; then
             echo "::error file=README.md::Progress in the README is stale. Run python3 -I tools/progress.py --readme README.md and commit the output."
             result=1
