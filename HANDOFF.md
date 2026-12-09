@@ -2856,6 +2856,20 @@ All 22 right-aligned owners are visited on each disc.
 Stock and native dispatcher entry PCs and timestamps match
 in the 80 pairs in `w11-formatter-right-match.ec97q0m9`.
 
+Candidate `bcbb492` translates the split octal, hexadecimal,
+pointer, character and default directive paths. All 70 new
+comparisons across five discs passed after a forced literal
+wake. The cases cover narrow and wide arguments, prefix rules
+for zero, empty precision, high-bit and NUL characters, and
+a trailing percent. The earlier left- and right-aligned proofs
+now pass with native character and radix conversion feeding
+native padding and the emitters. The archived proof is
+`w11-diagnostic-mixed-fragment-stock-bcbb492.9Fy7YX`.
+Paired traces match through the final return in every case
+in `w11-formatter-radix-character-match.7curvnak`.
+Signed and unsigned decimal and floating-point split paths
+still need integration before the registered gameplay gate.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 

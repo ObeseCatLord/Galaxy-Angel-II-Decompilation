@@ -24,3 +24,4 @@ diagnostic-string-scan-resume	Diagnostic non-null string scan continuation fragm
 diagnostic-padding-routing	Diagnostic field padding and emission routing fragments	60
 diagnostic-left-field-resume	Diagnostic left-aligned field emission continuations	30
 diagnostic-right-field-resume	Diagnostic right-aligned field emission continuations	80
+diagnostic-radix-character-resume	Diagnostic radix and character conversion continuations	70

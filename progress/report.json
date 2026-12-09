@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 25,
-    "checks_passed": 5945,
+    "batches": 26,
+    "checks_passed": 6015,
     "latest_batch": {
-      "id": "diagnostic-right-field-resume",
-      "summary": "Diagnostic right-aligned field emission continuations",
-      "checks_passed": 80
+      "id": "diagnostic-radix-character-resume",
+      "summary": "Diagnostic radix and character conversion continuations",
+      "checks_passed": 70
     }
   }
 }
