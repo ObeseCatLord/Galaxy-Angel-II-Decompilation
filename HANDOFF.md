@@ -1456,6 +1456,19 @@ build objects. The private C01805 dossier maps the numbered
 section caller and its remaining guest stdio dependencies.
 The candidate awaits gameplay verification.
 
+Candidate `3197e77` supplies guest section open/close,
+reentrant stdio initialization, locale table access,
+binary64 classification and exponent output. Earlier
+comparisons exposed a table cursor lost on a section
+hash mismatch and a missing NaN scratch register write.
+The corrected build passed all 320 stock comparisons
+on five discs with zero cycle mismatches, including 240
+direct cases for the nine routines. All 140 receipts
+from the three runs verified before and after removing
+264 MiB of build objects. The private C01805 dossier
+records the remaining formatting and stdio dependencies.
+The candidate awaits gameplay verification.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 
