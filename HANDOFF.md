@@ -2651,6 +2651,21 @@ includes the earlier diagnostic regressions at runtime
 `01a60a5`. Emission after these first-call boundaries
 remains to be translated.
 
+Candidate `8a5bc2d` translates the field emission after
+padding setup. It implements the 14 JALR delay slots and
+the post-call prefix, padding and payload continuations.
+All 90 full-field comparisons passed across five discs.
+The proof checks each emitted byte and call frame with a
+synthetic guest callback that alternates return values
+2 and -1 and overwrites volatile quad registers. The
+return accumulation, complete context, stack, emission
+sequence and elapsed cycles match stock. Receipt
+`w11-diagnostic-emission-stock-8a5bc2d.QOxGc4` includes
+the earlier diagnostic regressions on runtime `01a60a5`.
+The runs finish at the next formatter iteration. The
+outer loop, null-string emission, and the final
+terminator still await full native integration.
+
 C00620's indirect allocation and remaining Axl and Scream
 callees are mapped in its private dossier.
 

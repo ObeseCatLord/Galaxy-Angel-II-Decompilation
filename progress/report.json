@@ -9,11 +9,11 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 9,
-    "checks_passed": 605,
+    "batches": 10,
+    "checks_passed": 695,
     "latest_batch": {
-      "id": "diagnostic-padding-setup",
-      "summary": "Diagnostic field padding and first callback setup",
+      "id": "diagnostic-field-emission",
+      "summary": "Diagnostic prefix, padding, and payload emission",
       "checks_passed": 90
     }
   }

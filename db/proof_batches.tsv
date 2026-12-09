@@ -8,3 +8,4 @@ diagnostic-directive-parser	Diagnostic directive parsing	115
 diagnostic-radix-conversion	Diagnostic octal, hex, and pointer conversion	80
 diagnostic-text-conversion	Diagnostic string, character, and literal conversion	85
 diagnostic-padding-setup	Diagnostic field padding and first callback setup	90
+diagnostic-field-emission	Diagnostic prefix, padding, and payload emission	90
