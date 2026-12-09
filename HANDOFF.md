@@ -1932,6 +1932,18 @@ Preflight passed, and a missing primary receipt stopped the
 supervisor before it created any capture artifacts. The old
 Zettai battle route continues on its original pin.
 
+The corrected Wave 7 isolated replay now waits for the
+composed captures to finish. It requires full checked L1
+coverage on a disc before replaying that disc. It stages
+only manifested candidate snapshots, checks their hashes,
+and runs two corrupt controls per replayed snapshot. The
+receipt must account for both controls and match the
+visible and held-out counts for every candidate. Preflight
+confirmed all 230 pairs and staging verified 37 archived
+Zettai snapshots. Negative tests rejected an altered
+snapshot, a wrong-disc manifest and missing composed
+captures. The corrected binaries still await live replay.
+
 C05542 (_fpadd_parts), C05543 (__adddf3) and C05544 (__subdf3)
 passed their nested guest proof at candidate `b173768` on runtime
 `85f1de0`. All 1,075 comparisons across five discs passed, including
