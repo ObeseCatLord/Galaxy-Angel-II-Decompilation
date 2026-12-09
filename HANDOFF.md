@@ -210,16 +210,18 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   762 runtime tests and the host sound suite on runtime `605abe5`.
   The pinned receipt and executables verified after cleanup reclaimed
   429,645,824 allocated bytes. The corrected Wave 8 capture runner passed
-  preflight for the five routes and refused to start before Wave 7 acceptance.
-  It uses the 211-pair manifest, requires all pairs before reporting gameplay
-  coverage complete, and checks seals before reusing completed captures.
+  preflight for six routes, including the 21,600-vsync Zettai prebattle
+  route, and refused to start before Wave 7 acceptance. The route inputs
+  seal hashes the pad scripts and the stock scratch-card templates.
+  The gate combines the two Zettai receipts and requires all 211 pairs
+  across the five discs before isolated replay.
   The separate private replay runner passed preflight against all 211 pairs.
   It checks the hashes and exact file lists for the build and every route,
   verifies the fixture manifests, and uses the shared isolated replay
-  checks with two corrupt controls per snapshot. Synthetic evidence across
-  all five routes passed staging. Missing seal entries and an altered
-  fixture were rejected. Actual capture validation stopped at the missing
-  Wave 8 gameplay build receipt. The runner's hash is recorded in
+  checks with two corrupt controls per snapshot. Synthetic evidence
+  passed staging with distinct Zettai pairs from both routes. The audit
+  rejected an unobserved pair and an altered supplemental fixture. Wave 8
+  gameplay and the resulting replay are still pending. The runner's hash is recorded in
   `replay-w8-recovery-composed.sha256` beside the existing capture seal.
   Wave 9 candidate `a3ed5ec` composes the pinned frontier with this corrected
   Wave 8 baseline. The existing frontier audit passed against the composed
@@ -247,8 +249,13 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   Count those 1,847 once across the earlier candidates and the composition.
   The five blocked heap-lock reruns are already in the Wave 10 batch.
   The linked executables and receipt hashes passed again after cleanup
-  reclaimed 558,034,944 allocated bytes. The Wave 12 build has begun in
-  the same serial job, with Wave 13 queued after it.
+  reclaimed 558,034,944 allocated bytes. Composed Wave 12 passed all
+  6,226,792 unit checks, 770 runtime tests and the host sound suite.
+  The special-event wrappers passed 26 stock comparisons per disc.
+  Count those 130 once across the earlier candidates and the composition.
+  The RTTI reruns are in the Wave 11 batch. Wave 12 executable and
+  receipt hashes verified after cleanup reclaimed 506,429,440 allocated
+  bytes. The Wave 13 build has started in the same serial job.
   Use the sealed corrected wave claims for gameplay and replay. The
   original Wave 11 list covers only six functions. Its composed revision
   introduces 94 and needs 457 function-and-disc pairs. The next wave
