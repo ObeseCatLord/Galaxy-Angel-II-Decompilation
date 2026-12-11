@@ -9,11 +9,11 @@
   "bytes_verified_all_discs": 87680,
   "bytes_verified_all_discs_pct": 4.15,
   "directed_proofs": {
-    "batches": 51,
-    "checks_passed": 10545,
+    "batches": 53,
+    "checks_passed": 10590,
     "latest_batch": {
-      "id": "wave7-flag-array",
-      "summary": "Flag-array register comparisons across five discs",
+      "id": "wave7-converted-stores",
+      "summary": "Converted store guest-state comparisons across five discs",
       "checks_passed": 15
     }
   }

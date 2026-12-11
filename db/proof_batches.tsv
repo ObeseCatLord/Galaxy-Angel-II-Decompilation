@@ -50,3 +50,5 @@ wave7-save-defaults	Save defaults stock comparisons across five discs	15
 wave7-save-sizing	Save sizing and total stock comparisons across five discs	100
 wave7-initializer-loops	Initializer loop checkpoint comparisons across five discs	30
 wave7-flag-array	Flag-array register comparisons across five discs	15
+wave7-backward-loops	Backward range loop comparisons across five discs	30
+wave7-converted-stores	Converted store guest-state comparisons across five discs	15

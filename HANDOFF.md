@@ -190,6 +190,20 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   All ten proof logs and executables verified. The ledger adds 30
   initializer-loop cases and 15 flag-array cases, excluding regressions.
   The live gameplay runs remain on their existing pins.
+- Follow-up `89315fc` addresses the timing and register failures
+  recorded for C01743 and C01825. All ten original instruction
+  sequences confirm the descending cursors, loop branches and
+  final stores. The candidate adds the original scheduler checkpoints
+  and preserves the guest register lanes. The linked proof passed
+  all 180 checks with verified logs and binaries. Follow-up `6d01dc6`
+  corrects C02280's a0, f0, f1 and return-branch state. The five
+  original bodies match instruction for instruction. The expanded
+  proof passed all 195 comparisons for the original 13-function
+  failing suite. Its five logs and executables verified. The ledger
+  adds 30 backward-loop and 15 converted-store cases, excluding the
+  reruns. `ga2-decomp-w7-full-leaf-build` is building the five
+  gameplay executables and unit suite at that pin. The existing
+  capture builds remain unchanged.
 - Wave 8 candidate `267e272` retains the 49 staged translations on
   the repaired Wave 7 baseline. Runtime `605abe5` passed all
   6,189,139 native checks, 762 runtime tests and the host sound suite.
