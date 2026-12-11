@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 37,
-    "checks_passed": 10053,
+    "batches": 38,
+    "checks_passed": 10078,
     "latest_batch": {
-      "id": "conditional-word-update",
-      "summary": "Generated conditional word update comparisons across five discs",
-      "checks_passed": 50
+      "id": "frame-registration",
+      "summary": "Generated frame registration comparisons across five discs",
+      "checks_passed": 25
     }
   }
 }

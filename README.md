@@ -8,13 +8,13 @@ A function-by-function decompilation of the three Galaxy Angel II PlayStation 2 
 
 <!-- BEGIN GENERATED PROGRESS -->
 
-**10,053 directed proof checks** across 37 published batches
+**10,078 directed proof checks** across 38 published batches
 
-Latest proof batch · Generated conditional word update comparisons across five discs (+50 checks)
+Latest proof batch · Generated frame registration comparisons across five discs (+25 checks)
 
 **16.02% merged** (1,182 of 7,380 native functions)
 
-<p align="center"><a href="progress/progress-29e984836acbaa5c.svg"><img src="progress/progress-29e984836acbaa5c.svg" alt="Decompilation progress" width="600"></a></p>
+<p align="center"><a href="progress/progress-e7009ad66a74b54c.svg"><img src="progress/progress-e7009ad66a74b54c.svg" alt="Decompilation progress" width="600"></a></p>
 
 <!-- END GENERATED PROGRESS -->
 

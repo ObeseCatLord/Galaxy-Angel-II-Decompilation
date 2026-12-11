@@ -36,3 +36,4 @@ wave12-special-event-wrappers	Generated special-event wrapper comparisons across
 wave13-camera-rtti-rpc	Generated camera RTTI and RPC packet allocator comparisons	165
 axl-range-reservation	Generated AXL range reservation comparisons across five discs	40
 conditional-word-update	Generated conditional word update comparisons across five discs	50
+frame-registration	Generated frame registration comparisons across five discs	25

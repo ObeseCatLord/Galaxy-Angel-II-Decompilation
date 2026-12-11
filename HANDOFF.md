@@ -58,6 +58,26 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 | Last merged wave | w6 (t25 and t26 (game handlers)), 2026-12-08 |
 <!-- progress:end -->
 
+## Active verification (2026-12-10)
+
+- The composed Wave 7 pin passed preflight for all 230 pairs. Ten
+  completed gameplay receipts establish 202 passing pairs. The remaining
+  gaps are 16 on Zettai, five on Mugen 1, three on Mugen 2, and two on
+  each Eigou disc. The interrupted m2B run has no completed receipt.
+  The original Mugen 2 and Eigou 2 primary replay attempts have no
+  RESULT line.
+- The pinned captures zG, m2D, m1G and zF were restarted under
+  `ga2-decomp-w7-resume-*` with the shared game lock. The
+  `ga2-decomp-w7-resume-finalize` service waits for all four, then checks
+  the sealed gameplay receipts and isolated replay with corrupt controls
+  before merging and exporting. Any remaining coverage gaps stop it
+  before merge. Read its journal for the per-disc gaps.
+- C05556 passed all 25 directed stock comparisons on source `adf2241`
+  and runtime `85f1de0`. Its unit suite passed 6,222,590 checks.
+  The unit and stock hash manifests both verified. The directed
+  comparisons are recorded once in the proof ledger. Gameplay
+  acceptance remains part of the combined Wave 14 batch.
+
 ## State (2026-12-08)
 - The decomp goal resumed on December 8. Wave 6 is the latest accepted
   wave at source merge `963164f` and receipt commit `2a0be75`. All five
@@ -150,6 +170,22 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   It registers `zF` for seal checks and isolated replay, waits for the
   known capture supervisors and the previous finalizer, and publishes
   only after the existing 230-pair gameplay and replay checks pass.
+  C03657 is reached through the story message window on both Zettai
+  and Mugen 2. The original ELF call sites connect
+  `AdvMode::CMsgWin::vfn_2` to the action-14 Down checks in states 2
+  and 3. The old Zettai taps landed after the transition to battle.
+  New captures `zG` and `m2D` retain the original opening inputs and
+  add Down during the earlier story window. Their exact-build
+  preflights passed at 5,200 and 7,800 target vsyncs respectively.
+  They are queued behind the existing captures and primary replay.
+  The private `w7-dialogue-down.inputs.sha256` binds the input
+  sequences, primary traces and original call-site evidence.
+  The `ga2-decomp-w7-verify-with-dialogue-routes` supervisor waits for
+  the existing finalizer and the `zG`, `m2D` and `m1G` capture
+  supervisors. It registers only sealed routes, then applies the same
+  230-pair gameplay and isolated replay gates. This job verifies without
+  publishing. Its runner and inputs are pinned by the private
+  `w7-dialogue-finalizer.sha256`.
   A separate Mugen 1 capture uses a
   guest-clocked version of the archived title-to-tutorial button sequence to
   seek battle coverage. That route passed pin and input preflight as `m1F`.
@@ -426,8 +462,15 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   the same five archived routes. Each profile has one startup call to
   C05556 and three or more calls to C01376. The combined batch can use
   a single gameplay capture per disc after the remaining stock proofs
-  and Wave 13 acceptance. It still needs its own unit, gameplay and
-  isolated replay receipts.
+  and Wave 13 acceptance. The private `run_w14_shared_engine.py`
+  preflight checked all 15 entries against the pinned profiles and
+  verified the candidate implementation blobs. The shared gameplay
+  runner requires all three targets at L1 and an L0 snapshot for each.
+  A simulated missing snapshot correctly stops replay.
+  `ga2-decomp-w14-shared-engine-unit` waits for the C05556 stock job and
+  validates all three stock receipts before starting the combined
+  unit suites. The live gameplay command additionally requires
+  accepted Wave 13 source and passing combined unit receipts.
   The older Wave 8 revision `0c0c6d9` integrates 49 functions
   from Luna slices t29 and t30. The link audit found the same two missing symbols across all five discs.
   The pinned revision restores C01583, fixes the C04062 declaration match, and sizes the C01583 fixture
