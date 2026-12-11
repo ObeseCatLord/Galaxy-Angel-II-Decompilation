@@ -45,3 +45,6 @@ wave7-object-word-return-state	Generated object-word update comparisons across f
 wave7-flag-float-return-state	Generated flag and float state comparisons across five discs	30
 wave7-posteffect-stock	Post-effect initialization comparisons across three discs	9
 wave7-save-wrapper-stock	Generated save-state setup wrapper comparisons across five discs	15
+wave7-save-reset	Save reset and two-block clear stock comparisons	30
+wave7-save-defaults	Save defaults stock comparisons across five discs	15
+wave7-save-sizing	Save sizing and total stock comparisons across five discs	100

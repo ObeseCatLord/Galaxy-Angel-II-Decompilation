@@ -78,8 +78,14 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   five discs. Mugen 1 m1G added C01450 coverage. Mugen 2 m2D
   reached 7,800 and sealed its snapshots, but did not reach C03657.
   The full-wave audit therefore still had 203/230 L1 pairs.
-  `ga2-decomp-w7-zf-after-replays` is running for further Zettai
-  coverage. The old full-wave finalizer's master baseline is
+  Zettai zF repeated the prebattle movie slowdown near frame
+  14,850 at roughly 0.2 vsync/s. Scripted Return means Start,
+  distinct from the host binding. The observed guest input stopped
+  before the scheduled Start presses reached the game. The exact
+  game PID was stopped to free the lock and its audio cleanup passed.
+  The partial log, trace, observed pad and record are sealed in
+  `w7-recovery-composed-zF-partial.sha256`. It adds no L1 coverage.
+  The old full-wave finalizer's master baseline is
   superseded by the subset merge. Candidate `0c881dd` stages the
   21 unmerged clusters and 100 applicable pairs on the merged master.
   Its source, headers, test bodies and charge table match the
@@ -92,9 +98,20 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   from Mugen 1 and 2. `ga2-decomp-w7-remaining-replay` waits for zF,
   refreshes the coverage against its sealed receipt if complete,
   then runs the residual samples with the existing corrupt controls.
-  It emits disc receipts under `w7-remaining-receipts-v1`.
-  Unobserved gameplay pairs remain open. The active zF run is
-  advancing through its opening movie.
+  All 14 residual replays passed after zF stopped, giving 73/100
+  both live and isolated passes on the earlier pin. The reconciled
+  table `w7-remaining-coverage-after-replay.tsv` verified. The fresh
+  build also passed isolated replay on all 27 previously sampled
+  repairs, with separate sealed receipts. Unobserved gameplay pairs
+  remain open.
+- Eigou 1 e1C extends the verified blank-card boot with Circle
+  inputs through 15,000 vsyncs to look for C01604's script route.
+  The Eigou 1 title update lacks Mugen 1's direct scene-12 request.
+  Its disc-change caller therefore needs separate route evidence.
+  e1C passed input and prior-route preflight and waits under
+  `ga2-decomp-w7-e1c`. The corrected Zettai map capture has started.
+  `ga2-decomp-w7-repaired-captures` waits for these pending runs,
+  then checks the other five archived routes on the corrected build.
 - The seven-function linked stock run at `b5fc642` failed only the
   30 C02905 and C02906 cases. The logs identify only v0 and show
   matching stores, branch PCs and timing. Follow-up `00f901d`
@@ -106,10 +123,12 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   integrates those seven repaired functions into the 21-function
   residual tree. Its source, headers, tests, CMake and charge table
   match the stock-proven pin, with master names ordering preserved.
-  `ga2-decomp-w7-repaired-build` builds the five gameplay binaries and
-  linked unit suite at runtime `7602a17` in a separate worktree.
-  It must produce a clean linked receipt before gameplay verification
-  of the repairs. The existing Zettai capture and residual replay
+  The corrected build linked all five gameplay binaries at runtime
+  `7602a17` and passed 6,186,781 linked unit checks. Receipt
+  `build-receipt.GF1lTG` verifies the binaries and tests. All five
+  binaries resolve the same local runtime, whose hash is recorded in
+  `runtime-link.sha256`. The corrected replay still waits behind the
+  active Zettai capture and the prior-pin residual replay. The existing Zettai capture and residual replay
   continue to use the earlier pin and keep their original evidence.
   `ga2-decomp-w7-repaired-replay` waits for the corrected build and
   that residual replay, then checks hash-verified gameplay snapshots
@@ -129,6 +148,12 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   counts against the current sealed gameplay audit. On success it
   writes a new hashed 100-pair coverage table without modifying
   the earlier measurement.
+- Reverified all seals for the save reset, defaults and sizing stock
+  suites. The ledger adds 145 distinct comparisons: 15 each for
+  C01562, C01603 and C01579, 85 for C03984 and 15 for C03994.
+  C01604 and repeated checks in the composed defaults suite were
+  already covered and are excluded from the new total. Gameplay
+  acceptance remains open for these candidates.
 - C01560 has passing gameplay and snapshot receipts on all
   three physical discs. The composed memset change is guarded
   by the memset entry PC. C01560 calls it directly, and the
@@ -150,6 +175,19 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   executable hash verifies. The snapshot is hash-recorded as an
   input for potential replay. Since the archive has no completed
   gameplay receipt, it adds no L1 coverage.
+- Follow-up `a297231` addresses the archived C01747 and C01751
+  failures. The five-disc instruction check confirmed the same
+  four-store loop with three taken backedges, the final a0 cursor
+  and preserved upper register lanes. The candidate preserves those
+  checkpoints and state. `ga2-decomp-w7-init-loop-stock` runs 30 new
+  stock comparisons and 105 regressions without changing the live
+  gameplay or replay binaries.
+- Follow-up `98a4b8e` models C01573's volatile integer state
+  and final branch PC, including the disc-specific status result.
+  The stock comparison seeds bit 31, bit 32 and a 64-bit
+  out-of-range index. `ga2-decomp-w7-flag-array-stock` waits for
+  the capped build lock and runs 15 new comparisons plus 135
+  regressions. The live captures continue on their existing pins.
 - Wave 8 candidate `267e272` reapplies the same 49 staged
   translations over the seven repaired Wave 7 functions. The
   Wave 8 files and claim inventory match its earlier candidate.
