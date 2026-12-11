@@ -1181,3 +1181,32 @@ Game_ClearWordOnEvent1FFFF_C03868	C03868	i32(i64 a0, i64 a1)	game/w_t26_event_wo
 Game_ClearWordOnEvent1FFFF_C03919	C03919	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
 Game_ClearWordOnEvent1FFFF_C03948	C03948	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
 Game_ClearWordOnEvent1FFFF_C03987	C03987	i32(i64 a0, i64 a1)	game/w_t26_event_words.cpp	literal; exact full-width comparisons, original LUI result, and one word store	
+Game_SetScaledWordAt3D0_C01503	C01503	void(gptr<void> self, i32 idx, u32 value)	game/w_t27_handlers.cpp	literal; word at 0x3d0 + (idx << 2) with 32-bit address arithmetic	
+Game_ReturnArg0_C01605	C01605	u64(u64 value)	game/w_t27_handlers.cpp	literal; returns the full 64-bit input	
+Game_Add100_C01608	C01608	i32(i32 value)	game/w_t27_handlers.cpp	literal; signed 32-bit addiu result from the return delay slot	
+Game_ClearThreeWords_C03262	C03262	void(gptr<void> self)	game/w_t27_handlers.cpp	literal; clears words at +0x0c, +0x04, and +0x08 in listing order	
+Game_Return32_C03402	C03402	i32()	game/w_t27_handlers.cpp	literal; returns the sign-extended addiu immediate	
+Game_Return32_C03494	C03494	i32()	game/w_t27_handlers.cpp	literal; returns the sign-extended addiu immediate	
+Game_Return32_C03554	C03554	i32()	game/w_t27_handlers.cpp	literal; returns the sign-extended addiu immediate	
+Game_Return32_C03570	C03570	i32()	game/w_t27_handlers.cpp	literal; returns the sign-extended addiu immediate	
+Game_StoreLowWord64_C03782	C03782	void(gptr<void> dest, u64 value)	game/w_t27_handlers.cpp	literal; zero-extends the low argument word into the destination doubleword	
+Game_StoreWord120_C03874	C03874	void(gptr<void> dest, u32 value)	game/w_t27_handlers.cpp	literal; stores at +0x120	
+Game_ClearWordByArgs_C04009	C04009	i32(i64 a0, i64 a1)	game/w_t27_handlers.cpp	literal; full-width argument comparisons gate the per-disc zero store and preserve the LUI return	
+Game_ClearWordByArgs_C04054	C04054	i32(i64 a0, i64 a1)	game/w_t27_handlers.cpp	literal; full-width argument comparisons gate the per-disc zero store and preserve the LUI return	
+Game_ClearWordByArgs_C04070	C04070	i32(i64 a0, i64 a1)	game/w_t27_handlers.cpp	literal; full-width argument comparisons gate the per-disc zero store and preserve the LUI return	
+Game_ClearWordByArgs_C04078	C04078	i32(i64 a0, i64 a1)	game/w_t27_handlers.cpp	literal; full-width argument comparisons gate the per-disc zero store and preserve the LUI return	
+Game_ClearWordByArgs_C04080	C04080	i32(i64 a0, i64 a1)	game/w_t27_handlers.cpp	literal; full-width argument comparisons gate the per-disc zero store and preserve the LUI return	
+Game_ClearWordByArgs_C04094	C04094	i32(i64 a0, i64 a1)	game/w_t27_handlers.cpp	literal; full-width argument comparisons gate the per-disc zero store and preserve the LUI return	
+Game_ClearWordByArgs_C04117	C04117	i32(i64 a0, i64 a1)	game/w_t27_handlers.cpp	literal; full-width argument comparisons gate the per-disc zero store and preserve the LUI return	
+Game_ClearWordByArgs_C04132	C04132	i32(i64 a0, i64 a1)	game/w_t27_handlers.cpp	literal; full-width argument comparisons gate the per-disc zero store and preserve the LUI return	
+Game_ClearWordByArgs_C04154	C04154	i32(i64 a0, i64 a1)	game/w_t27_handlers.cpp	literal; full-width argument comparisons gate the per-disc zero store and preserve the LUI return	
+Game_ClearWordByArgs_C04167	C04167	i32(i64 a0, i64 a1)	game/w_t27_handlers.cpp	literal; full-width argument comparisons gate the per-disc zero store and preserve the LUI return	
+Game_Return32_C04148	C04148	i32()	game/w_t27_handlers.cpp	literal; returns the sign-extended addiu immediate	
+Game_StoreWordAndMaybeClear_C03197	C03197	void(gptr<void> self, i64 value)	game/w_t28_small.cpp	literal; whole 64-bit a1 branch and unconditional delay-slot store	
+Game_InitializeAdvObject_C06761	C06761	u32(gptr<void> self)	game/w_t28_init.cpp	literal; stores the CScene_Adv vtable object address (db/vtables.tsv)	
+Game_InitializeSceneTitle_C07284	C07284	gptr<void>(gptr<void> self)	game/w_t28_init.cpp	literal; stores per-disc CScene_Title vtable object address (dossier cross-disc map)	
+Game_InitializeStaticBlendData_C02729	C02729	u32(i64 event, i64 kind)	game/w_t28_small.cpp	literal; full-width dispatch checks and raw stack-built float words	
+Game_ClearEventWord_C01439	C01439	u32(i64 event, i64 kind)	game/w_t28_small.cpp	literal; 64-bit comparisons and LUI result preserved	
+Game_ClearEventWord_C06918	C06918	u32(i64 event, i64 kind)	game/w_t28_small.cpp	literal; 64-bit comparisons and LUI result preserved	
+Game_ClearEventWord_C02777	C02777	u32(i64 event, i64 kind)	game/w_t28_small.cpp	literal; 64-bit comparisons and LUI result preserved	
+Game_ClearEventWords_C03074	C03074	u32(i64 event, i64 kind)	game/w_t28_small.cpp	literal; two separate event-global stores and raw return register value	

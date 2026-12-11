@@ -1,0 +1,12 @@
+name	zettai_addr	note	override
+SceneAdvVtable_C06761	2d4880	CScene_Adv vtable object used by C06761	eigou-1=0
+SceneTitleVtable_C07284	-	CScene_Title vtable object used by C07284	mugen-1=2f0998
+GlobalEventClear_C01439	-	C01439 event-clear word from signed lui/addiu listing	mugen-1=508f20
+GlobalEventClear_C06918	7eb538	C06918 event-clear word from signed lui/addiu listing	eigou-1=0
+GlobalEventClear_C02777	-	C02777 event-clear word from signed lui/addiu listing	mugen-1=5092e0
+GlobalEventClear_C03074_First	-	C03074 first clear word from signed lui/addiu listing	mugen-1=509360
+GlobalEventClear_C03074_Second	-	C03074 second clear word from signed lui/addiu listing	mugen-1=509368
+GlobalColorObject_C02885	2b68f4	global pointer word loaded by C02885; per-disc immediates in its listing	
+MapViewVtable_C02565_Zettai	2d58b8	C02565 static object address on zettai and mugen-2	mugen-1=0,eigou-1=0,eigou-2=0
+MapViewVtable_C02565_Other	-	C02565 static object address on mugen-1/eigou discs	mugen-1=2f2090,zettai=0,mugen-2=0,eigou-1=3002d0,eigou-2=2f3150
+GlobalData_C02729	-	C02729 contiguous global data block from effective signed lui/addiu targets	mugen-1=509268

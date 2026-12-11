@@ -52,13 +52,43 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 1182 of 7380 (16.02%) |
-| Native code bytes | 8.23% |
-| Verified on all five discs (L1) | 663 functions, 4.10% of bytes |
-| Last merged wave | w6 (t25 and t26 (game handlers)), 2026-12-08 |
+| Native functions | 1211 of 7380 (16.41%) |
+| Native code bytes | 8.28% |
+| Verified on all five discs (L1) | 692 functions, 4.15% of bytes |
+| Last merged wave | w7-covered (t27 and t28 subset), 2026-12-10 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
+
+- Priority is verification and merge of existing translations. The
+  sealed Wave 7 receipts currently cover 31 entire clusters and 138
+  applicable function/disc pairs with staged replay snapshots.
+  `ga2-decomp-w7-covered-replay` checks that subset independently with
+  the production binary and two corrupt controls per snapshot. The
+  runner hash is recorded in `w7-covered-subset-runner.sha256`; the
+  run writes a fixed selection and per-disc seals to
+  `w7-covered-receipts-v1`. It writes no canonical source or progress.
+  Before a subset merge, verify its dependency closure and source
+  equivalence, and exclude any independently demonstrated mismatch.
+  Candidate `9d5ce1d` contains 29 of those clusters and 130 applicable
+  pairs. It holds C01501 for the demonstrated return-state gap and
+  C01560 for the changed memset dependency. The selected source bodies
+  come unchanged from the capture pin and all 130 generated registry
+  entries are identical. The five-disc 25-command syntax check passed.
+  `ga2-decomp-w7-covered-unit` builds the exact subset unit target.
+  `check_w7_covered_for_merge.py` checks the retained L1 and L0 receipts
+  and linked unit evidence before emitting rows for a merge.
+  Mugen 1 m1G reached 3,600, sealed 798 snapshots, and added C01450
+  coverage. Zettai zF had not started when its lock waiter was
+  rescheduled behind the primary and subset replays. The active
+  Mugen 2 capture continued through the change. The successor service
+  is `ga2-decomp-w7-zf-after-replays`.
+  `ga2-decomp-w7-covered-publish` waits for the subset replay and its
+  linked unit run, revalidates all 130 selected pairs and exact pins,
+  then merges and publishes only on success. If it merges, the
+  original full-wave finalizer's baseline check will reject the
+  now-changed master. Follow up with a candidate for the remaining
+  Wave 7 source and its independently verified receipts.
 
 - The composed Wave 7 pin passed preflight for all 230 pairs. Ten
   completed gameplay receipts establish 202 passing pairs. The remaining
@@ -71,9 +101,14 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   Zettai and Mugen 1 receipts and queues Mugen 2 and both Eigou discs
   under the shared game lock. Interrupted replay logs were archived.
   These primary receipts cover a subset of the acceptance sweep.
-- The pinned captures zG, m2D, m1G and zF were restarted under
-  `ga2-decomp-w7-resume-*` with the shared game lock. The
-  `ga2-decomp-w7-resume-finalize` service waits for all four, then checks
+- The pinned Zettai dialogue capture zG reached 5,200 vsyncs and
+  sealed 1,247 snapshots. The recorded pad confirms Down taps,
+  but C03657 remained unobserved. The seal verified, and a fresh
+  coverage audit still reports 202/230. Repeating that dialogue
+  sequence has no demonstrated benefit.
+- The remaining m2D, m1G and zF captures are queued through the shared
+  game lock under `ga2-decomp-w7-resume-*`. The
+  `ga2-decomp-w7-resume-finalize` service waits for them, then checks
   the sealed gameplay receipts and isolated replay with corrupt controls
   before merging and exporting. Any remaining coverage gaps stop it
   before merge. Read its journal for the per-disc gaps.
@@ -98,7 +133,18 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   instruction forms across the five discs. All five syntax checks and
   fixture bindings passed. `ga2-decomp-w7-object-word-stock` is
   building the expanded proof with 30 new comparisons and 45 setter
-  regressions. Linked results remain open.
+  regressions. The linked run matched memory, branch state and cycles,
+  but all 30 new cases failed the v0 register comparison. The typed
+  return clears the original upper lane. Its 45 setter regressions
+  passed again and add no ledger checks.
+- Follow-up `b5fc642` adds C03657's branch-dependent v1/return
+  state and C02717's floating-point and integer scratch state. The
+  instructions match on all five discs. C03657 leaves its sign-extended
+  result directly in v0 so the thunk preserves the original high lane.
+  All ten production and unit-source syntax checks and five binder
+  runs passed. The `ga2-decomp-w7-flag-float-stock` service is building
+  the seven-function suite. It covers 30 new linked comparisons and
+  75 regressions. The existing gameplay runs use `65b3853`.
 - Reverified the sealed directed proofs for the Wave 7 keyed update
   (28 comparisons on four discs) and for the two-block clear, selector
   flags and memset (85 on five discs). The shared hash-table proof

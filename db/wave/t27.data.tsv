@@ -1,0 +1,12 @@
+name	zettai_addr	note
+GamePtr_2cca6c_t27	002cca6c	game object pointer loaded by C02905/C02906
+Word_C04009_t27	007eb998	unknown word cleared by C04009
+Word_C04054_t27	007eb9a0	unknown word cleared by C04054
+Word_C04070_t27	007eb9a8	unknown word cleared by C04070
+Word_C04078_t27	007eb9b0	unknown word cleared by C04078
+Word_C04080_t27	007eb9b8	unknown word cleared by C04080
+Word_C04094_t27	007eb9c0	unknown word cleared by C04094
+Word_C04117_t27	007eb9c8	unknown word cleared by C04117
+Word_C04132_t27	007eb9d0	unknown word cleared by C04132
+Word_C04154_t27	007eb9d8	unknown word cleared by C04154
+Word_C04167_t27	007eb9e0	unknown word cleared by C04167

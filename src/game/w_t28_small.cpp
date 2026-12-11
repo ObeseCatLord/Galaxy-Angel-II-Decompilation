@@ -1,0 +1,91 @@
+// Small literal setters and flag/float updates from Wave 7.
+#include "ga2gen.h"
+#include "ga2/field.h"
+#include "ga2/bits.h"
+#include "ga2/fpu.h"
+#include "ga2/data_addr_wave_t28.h"
+
+GA2_BEGIN_DISC_NS
+namespace { using ::ga2::field; using ::ga2::gptr; }
+
+// orig mugen-1 0x1e1e00, eigou-1 0x1ebd40, eigou-2 0x1e29e0; cluster C03197
+// The branch tests all 64 bits of a1; the delay-slot store always occurs.
+void Game_StoreWordAndMaybeClear_C03197(gptr<void> self, int64_t value)
+{
+    field<uint32_t>(self, 0x16B0) = static_cast<uint32_t>(value);
+    if (value == 0)
+        field<uint32_t>(self, 0x16A8) = 0;
+}
+
+// orig mugen-1 0x15b128, mugen-2 0x1579b8, eigou-1 0x15d120, eigou-2 0x15bb58; cluster C01439
+// On a1 == 0xffff returns the LUI base and clears the global only when a0 == 1; otherwise returns one.
+uint32_t Game_ClearEventWord_C01439(int64_t event, int64_t kind)
+{
+    if (kind != 0xFFFF) return 1;
+    if (event == 1) field<uint32_t>(gptr<void>(kData_GlobalEventClear_C01439), 0) = 0;
+#if GA2_DISC_IS(MUGEN_2)
+    return 0x007F0000u;
+#else
+    return 0x00510000u;
+#endif
+}
+
+// orig zettai 0x185938, mugen-1 0x192780, mugen-2 0x1873d8, eigou-2 0x1932e0; cluster C06918
+// Same event dispatch pattern with this cluster's own global word.
+uint32_t Game_ClearEventWord_C06918(int64_t event, int64_t kind)
+{
+    if (kind != 0xFFFF) return 1;
+    if (event == 1) field<uint32_t>(gptr<void>(kData_GlobalEventClear_C06918), 0) = 0;
+#if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+    return 0x007F0000u;
+#else
+    return 0x00510000u;
+#endif
+}
+
+// orig mugen-1 0x1bda00, eigou-1 0x1c3528, eigou-2 0x1be598; cluster C02777
+// Same event dispatch pattern with a distinct global word.
+uint32_t Game_ClearEventWord_C02777(int64_t event, int64_t kind)
+{
+    if (kind != 0xFFFF) return 1;
+    if (event == 1) field<uint32_t>(gptr<void>(kData_GlobalEventClear_C02777), 0) = 0;
+#if GA2_DISC_IS(EIGOU_1)
+    return 0x00510000u;
+#else
+    return 0x00510000u;
+#endif
+}
+
+// orig mugen-1 0x1d0630, eigou-1 0x1d7d78, eigou-2 0x1d11c8; cluster C03074
+// When kind matches, always clears the first word and clears the second only for event == 1.
+uint32_t Game_ClearEventWords_C03074(int64_t event, int64_t kind)
+{
+    if (kind != 0xFFFF) return 0xFFFFu;
+    field<uint32_t>(gptr<void>(kData_GlobalEventClear_C03074_First), 0) = 0;
+    if (event == 1) field<uint32_t>(gptr<void>(kData_GlobalEventClear_C03074_Second), 0) = 0;
+    return 0x00510000u;
+}
+
+// orig mugen-1 0x1bb2c8, eigou-1 0x1c0d30, eigou-2 0x1bbe60; cluster C02729
+// Under the two full-width predicates, stores the raw floating-point table words from the stack-built constants.
+uint32_t Game_InitializeStaticBlendData_C02729(int64_t event, int64_t kind)
+{
+    if (kind != 0xFFFF) return 0xFFFFu;
+    if (event != 1) return 0x00510000u;
+
+    field<uint32_t>(gptr<void>(kData_GlobalData_C02729), 0) = 0;
+    constexpr uint32_t first[] = {
+        0x00000000, 0x3E4104F8, 0x3EB2B8C1, 0xBDC104F8,
+        0x3FC90FD9, 0x3E4104F8, 0xBEB2B8C1, 0x3DC104F8,
+        0xBFC90FD9, 0xBE4104F8, 0x3EB2B8C1, 0xBDC104F8,
+        0x40490FD9, 0xBE4104F8, 0xBEB2B8C1, 0x3DC104F8,
+    };
+    for (uint32_t i = 0; i < 16; ++i)
+        field<uint32_t>(gptr<void>(kData_GlobalData_C02729), 8 + i * 4) = first[i];
+    constexpr uint32_t second[] = {0x3D0EFA34, 0xBC8EFA34, 0xBD0EFA34, 0x3C8EFA34};
+    for (uint32_t i = 0; i < 4; ++i)
+        field<uint32_t>(gptr<void>(kData_GlobalData_C02729), 0x48 + i * 4) = second[i];
+    return kData_GlobalData_C02729 + 0x48;
+}
+
+GA2_END_DISC_NS
