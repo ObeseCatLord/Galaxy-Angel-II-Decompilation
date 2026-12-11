@@ -212,6 +212,18 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   The sealed input audit identifies 12 missing Zettai pairs and
   three other gaps: Eigou 2 C01573, Mugen 1 C02905, and Mugen 2
   C03657. Zettai still drives most of the missing coverage.
+- The repaired Zettai zC capture completed at 6,500 vsyncs and
+  C01501 passed gameplay lockstep on the corrected build. The
+  capture and snapshot seals verified, along with corrected-build
+  C01501 replay passes on all five discs. Fresh gameplay checks on
+  the other four discs are covered by the queued capture routes.
+- Revalidated four original Wave 7 gameplay routes against their
+  binaries and matched target source files and generated registry
+  rows to master. This closed 37 final-disc L1 gaps in accepted
+  functions, adding 7,044 verified code bytes. Canonical `35d5f87`
+  was published as `a45faa9`. The other 37 archive leads use the
+  composed build with a different memset implementation and still
+  need a dependency audit or a fresh capture before promotion.
 - Wave 8 candidate `267e272` retains the 49 staged translations on
   the repaired Wave 7 baseline. Runtime `605abe5` passed all
   6,189,139 native checks, 762 runtime tests and the host sound suite.
