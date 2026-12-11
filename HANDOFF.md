@@ -77,6 +77,28 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   the sealed gameplay receipts and isolated replay with corrupt controls
   before merging and exporting. Any remaining coverage gaps stop it
   before merge. Read its journal for the per-disc gaps.
+- Prepared follow-up branch `decomp-w7-setter-return-state` at
+  `8e13a95` from the composed Wave 7 pin. Archive replay showed that
+  C01501, C01697 and C06491 matched stores but lost the return branch
+  PC on every disc and added 16 surplus cycles on Zettai and Mugen 1.
+  All 15 original ELF bodies are straight-line stores and JR RA,
+  with the delay-slot store preserved. The candidate records JR's
+  branch PC and uses the zero charge for bodies without calls or
+  backedges. Generated glue and syntax passed on all five discs.
+  The opt-in proof at `efb2dc6` binds the generated original and
+  production thunk for each of the three setters. It compares memory,
+  full guest state and scheduler cycles in three cases per setter on
+  each disc (45 total). The separate worktree uses runtime `7602a17`.
+  All 45 linked comparisons passed. The manifest verified the five
+  logs and executables, and this batch is counted once in the proof
+  ledger. The running captures still use the original pin.
+- Follow-up `5e0fbb4` preserves C02905 and C02906's sign-extended
+  object pointer and a0 values, final JR branch PC and zero body
+  cycle charge. The ten original ELF bodies confirm the same
+  instruction forms across the five discs. All five syntax checks and
+  fixture bindings passed. `ga2-decomp-w7-object-word-stock` is
+  building the expanded proof with 30 new comparisons and 45 setter
+  regressions. Linked results remain open.
 - Reverified the sealed directed proofs for the Wave 7 keyed update
   (28 comparisons on four discs) and for the two-block clear, selector
   flags and memset (85 on five discs). The shared hash-table proof
