@@ -60,36 +60,55 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Active verification (2026-12-10)
 
-- Priority is verification and merge of existing translations. The
-  sealed Wave 7 receipts currently cover 31 entire clusters and 138
-  applicable function/disc pairs with staged replay snapshots.
-  `ga2-decomp-w7-covered-replay` checks that subset independently with
-  the production binary and two corrupt controls per snapshot. The
-  runner hash is recorded in `w7-covered-subset-runner.sha256`; the
-  run writes a fixed selection and per-disc seals to
-  `w7-covered-receipts-v1`. It writes no canonical source or progress.
-  Before a subset merge, verify its dependency closure and source
-  equivalence, and exclude any independently demonstrated mismatch.
-  Candidate `9d5ce1d` contains 29 of those clusters and 130 applicable
-  pairs. It holds C01501 for the demonstrated return-state gap and
-  C01560 for the changed memset dependency. The selected source bodies
-  come unchanged from the capture pin and all 130 generated registry
-  entries are identical. The five-disc 25-command syntax check passed.
-  `ga2-decomp-w7-covered-unit` builds the exact subset unit target.
-  `check_w7_covered_for_merge.py` checks the retained L1 and L0 receipts
-  and linked unit evidence before emitting rows for a merge.
-  Mugen 1 m1G reached 3,600, sealed 798 snapshots, and added C01450
-  coverage. Zettai zF had not started when its lock waiter was
-  rescheduled behind the primary and subset replays. The active
-  Mugen 2 capture continued through the change. The successor service
-  is `ga2-decomp-w7-zf-after-replays`.
-  `ga2-decomp-w7-covered-publish` waits for the subset replay and its
-  linked unit run, revalidates all 130 selected pairs and exact pins,
-  then merges and publishes only on success. If it merges, the
-  original full-wave finalizer's baseline check will reject the
-  now-changed master. Follow up with a candidate for the remaining
-  Wave 7 source and its independently verified receipts.
-
+- Priority is verification and merge of existing translations. Wave
+  7's 29-function subset is accepted at `986fb0c` and published at
+  `0def4b9`. All 130 applicable pairs passed L1 gameplay and L0
+  replay. The linked unit suite passed 6,186,127 checks, and the
+  regenerated public reports match the published snapshot.
+- The isolated subset run passed 138 pairs across the five discs.
+  Eight passing pairs were outside the merge: C01501 needs its
+  return-state correction verified on the accepted build, while
+  C01560 needs the same memset dependency as the tested build.
+  The 29 accepted source bodies and all 130 generated registrations
+  match the capture pin. The sealed evidence is in
+  `w7-covered-receipts-v1`, with the linked unit receipt in the
+  subset worktree. The publish checker now writes audit messages
+  to stderr so the acceptance receipt contains only TSV rows.
+- The primary replay completed all 185 sampled pairs across the
+  five discs. Mugen 1 m1G added C01450 coverage. Mugen 2 m2D
+  reached 7,800 and sealed its snapshots, but did not reach C03657.
+  The full-wave audit therefore still had 203/230 L1 pairs.
+  `ga2-decomp-w7-zf-after-replays` is running for further Zettai
+  coverage. The old full-wave finalizer's master baseline is
+  superseded by the subset merge. Candidate `0c881dd` stages the
+  21 unmerged clusters and 100 applicable pairs on the merged master.
+  Its source, headers, test bodies and charge table match the
+  composed capture pin. All 5,772 generated registry records match
+  across the five discs, with the names kept append-only in master
+  order. The candidate retains the recorded behavior gaps until
+  their fixes and evidence are integrated.
+- The sealed residual audit found 73/100 L1 and 59/100 L0 pairs.
+  The other 14 sampled pairs have 20 hash-verified inputs available
+  from Mugen 1 and 2. `ga2-decomp-w7-remaining-replay` waits for zF,
+  refreshes the coverage against its sealed receipt if complete,
+  then runs the residual samples with the existing corrupt controls.
+  It emits disc receipts under `w7-remaining-receipts-v1`.
+  Unobserved gameplay pairs remain open. The active zF run is
+  advancing through its opening movie.
+- The seven-function linked stock run at `b5fc642` failed only the
+  30 C02905 and C02906 cases. The logs identify only v0 and show
+  matching stores, branch PCs and timing. Follow-up `00f901d`
+  writes the original zero low lane without discarding the upper
+  lane. All 105 linked comparisons now pass on the five discs.
+  The receipt seal verifies the logs and binaries. The ledger counts
+  the 60 object-word, flag and float cases once and excludes the 45
+  previously counted setter regressions. Gameplay evidence for
+  these source changes is still pending.
+- `ga2-decomp-w7-remaining-reconcile` waits for the residual replay
+  and checks the new disc seals, binary hashes and corrupt control
+  counts against the current sealed gameplay audit. On success it
+  writes a new hashed 100-pair coverage table without modifying
+  the earlier measurement.
 - The composed Wave 7 pin passed preflight for all 230 pairs. Ten
   completed gameplay receipts establish 202 passing pairs. The remaining
   gaps are 16 on Zettai, five on Mugen 1, three on Mugen 2, and two on

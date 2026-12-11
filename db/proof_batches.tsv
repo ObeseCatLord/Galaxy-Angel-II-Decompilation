@@ -41,3 +41,5 @@ wave7-keyed-update	Generated keyed update comparisons across four discs	28
 wave7-memory-and-selector	Generated memory and selector comparisons across five discs	85
 hash-table-key-array	Generated hash-table comparisons across five discs	35
 wave7-setter-return-state	Generated setter return-state comparisons across five discs	45
+wave7-object-word-return-state	Generated object-word update comparisons across five discs	30
+wave7-flag-float-return-state	Generated flag and float state comparisons across five discs	30
