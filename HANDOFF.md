@@ -85,6 +85,13 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   game PID was stopped to free the lock and its audio cleanup passed.
   The partial log, trace, observed pad and record are sealed in
   `w7-recovery-composed-zF-partial.sha256`. It adds no L1 coverage.
+  The runtime disables the FFmpeg movie player in headless mode.
+  Exploratory route zH uses the existing native movie player in
+  a private Xvfb window with the same archived pad, scratch card
+  and binaries. It passed preflight and waits under
+  `ga2-decomp-w7-zettai-native-movie` for the current capture queue.
+  Results remain separate until the route reaches gameplay and its
+  exact receipts can be audited.
   The old full-wave finalizer's master baseline is
   superseded by the subset merge. Candidate `0c881dd` stages the
   21 unmerged clusters and 100 applicable pairs on the merged master.
@@ -175,28 +182,21 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   executable hash verifies. The snapshot is hash-recorded as an
   input for potential replay. Since the archive has no completed
   gameplay receipt, it adds no L1 coverage.
-- Follow-up `a297231` addresses the archived C01747 and C01751
-  failures. The five-disc instruction check confirmed the same
-  four-store loop with three taken backedges, the final a0 cursor
-  and preserved upper register lanes. The candidate preserves those
-  checkpoints and state. `ga2-decomp-w7-init-loop-stock` runs 30 new
-  stock comparisons and 105 regressions without changing the live
-  gameplay or replay binaries.
-- Follow-up `98a4b8e` models C01573's volatile integer state
-  and final branch PC, including the disc-specific status result.
-  The stock comparison seeds bit 31, bit 32 and a 64-bit
-  out-of-range index. `ga2-decomp-w7-flag-array-stock` waits for
-  the capped build lock and runs 15 new comparisons plus 135
-  regressions. The live captures continue on their existing pins.
-- Wave 8 candidate `267e272` reapplies the same 49 staged
-  translations over the seven repaired Wave 7 functions. The
-  Wave 8 files and claim inventory match its earlier candidate.
-  Thunk generation validates all 1,281 names.
-  `ga2-decomp-w8-unit-after-w7-repairs` waits for the Wave 7 binary
-  build, then runs the same capped native, runtime and sound suites
-  on Wave 8 runtime `605abe5`. This prepares exact unit evidence for
-  the revised baseline. Wave 8 gameplay still follows Wave 7
-  acceptance.
+- The linked C01747/C01751 suite at `eb60ed7` passed all 135
+  comparisons across five discs. The expanded C01573 suite at
+  `65f8a40` passed all 150. The first builds failed because the
+  transferred C01560 definition lacked its three-disc compile guard.
+  The retries restored the guard without changing the timed body.
+  All ten proof logs and executables verified. The ledger adds 30
+  initializer-loop cases and 15 flag-array cases, excluding regressions.
+  The live gameplay runs remain on their existing pins.
+- Wave 8 candidate `267e272` retains the 49 staged translations on
+  the repaired Wave 7 baseline. Runtime `605abe5` passed all
+  6,189,139 native checks, 762 runtime tests and the host sound suite.
+  The linked hashes verified. The private revised gameplay and replay
+  runners passed preflight for all 211 applicable pairs and the six
+  archived routes. Gameplay still waits for the accepted Wave 7
+  baseline.
 - The composed Wave 7 pin passed preflight for all 230 pairs. Ten
   completed gameplay receipts establish 202 passing pairs. The remaining
   gaps are 16 on Zettai, five on Mugen 1, three on Mugen 2, and two on

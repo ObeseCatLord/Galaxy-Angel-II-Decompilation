@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 87680,
   "bytes_verified_all_discs_pct": 4.15,
   "directed_proofs": {
-    "batches": 49,
-    "checks_passed": 10500,
+    "batches": 51,
+    "checks_passed": 10545,
     "latest_batch": {
-      "id": "wave7-save-sizing",
-      "summary": "Save sizing and total stock comparisons across five discs",
-      "checks_passed": 100
+      "id": "wave7-flag-array",
+      "summary": "Flag-array register comparisons across five discs",
+      "checks_passed": 15
     }
   }
 }

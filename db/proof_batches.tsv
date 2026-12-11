@@ -48,3 +48,5 @@ wave7-save-wrapper-stock	Generated save-state setup wrapper comparisons across f
 wave7-save-reset	Save reset and two-block clear stock comparisons	30
 wave7-save-defaults	Save defaults stock comparisons across five discs	15
 wave7-save-sizing	Save sizing and total stock comparisons across five discs	100
+wave7-initializer-loops	Initializer loop checkpoint comparisons across five discs	30
+wave7-flag-array	Flag-array register comparisons across five discs	15
