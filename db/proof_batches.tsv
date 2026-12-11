@@ -37,3 +37,6 @@ wave13-camera-rtti-rpc	Generated camera RTTI and RPC packet allocator comparison
 axl-range-reservation	Generated AXL range reservation comparisons across five discs	40
 conditional-word-update	Generated conditional word update comparisons across five discs	50
 frame-registration	Generated frame registration comparisons across five discs	25
+wave7-keyed-update	Generated keyed update comparisons across four discs	28
+wave7-memory-and-selector	Generated memory and selector comparisons across five discs	85
+hash-table-key-array	Generated hash-table comparisons across five discs	35

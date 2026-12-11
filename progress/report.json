@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 86572,
   "bytes_verified_all_discs_pct": 4.1,
   "directed_proofs": {
-    "batches": 38,
-    "checks_passed": 10078,
+    "batches": 41,
+    "checks_passed": 10226,
     "latest_batch": {
-      "id": "frame-registration",
-      "summary": "Generated frame registration comparisons across five discs",
-      "checks_passed": 25
+      "id": "hash-table-key-array",
+      "summary": "Generated hash-table comparisons across five discs",
+      "checks_passed": 35
     }
   }
 }

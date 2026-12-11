@@ -65,13 +65,24 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   gaps are 16 on Zettai, five on Mugen 1, three on Mugen 2, and two on
   each Eigou disc. The interrupted m2B run has no completed receipt.
   The original Mugen 2 and Eigou 2 primary replay attempts have no
-  RESULT line.
+  RESULT line. A fresh primary replay preflight verified 185 staged
+  inputs across the five discs. The
+  `ga2-decomp-w7-resume-primary-replay` service reuses the verified
+  Zettai and Mugen 1 receipts and queues Mugen 2 and both Eigou discs
+  under the shared game lock. Interrupted replay logs were archived.
+  These primary receipts cover a subset of the acceptance sweep.
 - The pinned captures zG, m2D, m1G and zF were restarted under
   `ga2-decomp-w7-resume-*` with the shared game lock. The
   `ga2-decomp-w7-resume-finalize` service waits for all four, then checks
   the sealed gameplay receipts and isolated replay with corrupt controls
   before merging and exporting. Any remaining coverage gaps stop it
   before merge. Read its journal for the per-disc gaps.
+- Reverified the sealed directed proofs for the Wave 7 keyed update
+  (28 comparisons on four discs) and for the two-block clear, selector
+  flags and memset (85 on five discs). The shared hash-table proof
+  also verified (35 on five discs). Each batch is recorded once in the
+  public proof ledger. These comparisons are separate from gameplay
+  sampling and isolated replay.
 - C05556 passed all 25 directed stock comparisons on source `adf2241`
   and runtime `85f1de0`. Its unit suite passed 6,222,590 checks.
   The unit and stock hash manifests both verified. The directed
