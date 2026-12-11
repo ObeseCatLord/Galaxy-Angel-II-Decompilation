@@ -9,12 +9,12 @@
   "bytes_verified_all_discs": 87680,
   "bytes_verified_all_discs_pct": 4.15,
   "directed_proofs": {
-    "batches": 44,
-    "checks_passed": 10331,
+    "batches": 46,
+    "checks_passed": 10355,
     "latest_batch": {
-      "id": "wave7-flag-float-return-state",
-      "summary": "Generated flag and float state comparisons across five discs",
-      "checks_passed": 30
+      "id": "wave7-save-wrapper-stock",
+      "summary": "Generated save-state setup wrapper comparisons across five discs",
+      "checks_passed": 15
     }
   }
 }

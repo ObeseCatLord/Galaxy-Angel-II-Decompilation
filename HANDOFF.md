@@ -102,13 +102,63 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   lane. All 105 linked comparisons now pass on the five discs.
   The receipt seal verifies the logs and binaries. The ledger counts
   the 60 object-word, flag and float cases once and excludes the 45
-  previously counted setter regressions. Gameplay evidence for
-  these source changes is still pending.
+  previously counted setter regressions. Candidate `a4e71ae`
+  integrates those seven repaired functions into the 21-function
+  residual tree. Its source, headers, tests, CMake and charge table
+  match the stock-proven pin, with master names ordering preserved.
+  `ga2-decomp-w7-repaired-build` builds the five gameplay binaries and
+  linked unit suite at runtime `7602a17` in a separate worktree.
+  It must produce a clean linked receipt before gameplay verification
+  of the repairs. The existing Zettai capture and residual replay
+  continue to use the earlier pin and keep their original evidence.
+  `ga2-decomp-w7-repaired-replay` waits for the corrected build and
+  that residual replay, then checks hash-verified gameplay snapshots
+  for the seven repairs against the new executable hashes.
+  Corrected replay receipts will be separate under
+  `w7-repaired-receipts-v1`; they do not replace the live captures
+  or certify any still-unobserved pair. The private
+  `w7-repaired-route-preflight.tsv` identifies six archived routes
+  covering every sampled repair. The preflight staged 28
+  hash-verified snapshots for 27 of the 35 applicable pairs.
+  All six routes passed pad and scratch-card preflight.
+  `ga2-decomp-w7-repaired-zc` waits for the corrected replay's
+  seal, then reruns the Zettai map on the exact repaired build
+  and records fresh L1 and replay inputs for C01501.
 - `ga2-decomp-w7-remaining-reconcile` waits for the residual replay
   and checks the new disc seals, binary hashes and corrupt control
   counts against the current sealed gameplay audit. On success it
   writes a new hashed 100-pair coverage table without modifying
   the earlier measurement.
+- C01560 has passing gameplay and snapshot receipts on all
+  three physical discs. The composed memset change is guarded
+  by the memset entry PC. C01560 calls it directly, and the
+  fallback stores are unchanged. The three original snapshots
+  verified in preflight. `ga2-decomp-w7-posteffect-replay` waits
+  for corrected replay and then checks C01560 on the corrected
+  executable for each disc, storing its own sealed receipts
+  under `w7-posteffect-receipts-v1`.
+  The sealed stock proof at `327b3fc` also verifies the timed
+  initializer on its three discs and its save-state wrapper on
+  all five. Rechecked all eight proof seals. The ledger adds nine
+  C01560 and fifteen C01545 comparisons. Candidate `d1a962a`
+  carries forward the exact timed C01560 body and charge rows
+  over the repaired Wave 7 tree. Its memset implementation is
+  byte-identical to the one used by that stock proof. The
+  current linked build and queued replay still use `a4e71ae`.
+- The terminated Zettai zD archive contains one C01573 snapshot.
+  Its header matches the original entry and the capture's
+  executable hash verifies. The snapshot is hash-recorded as an
+  input for potential replay. Since the archive has no completed
+  gameplay receipt, it adds no L1 coverage.
+- Wave 8 candidate `267e272` reapplies the same 49 staged
+  translations over the seven repaired Wave 7 functions. The
+  Wave 8 files and claim inventory match its earlier candidate.
+  Thunk generation validates all 1,281 names.
+  `ga2-decomp-w8-unit-after-w7-repairs` waits for the Wave 7 binary
+  build, then runs the same capped native, runtime and sound suites
+  on Wave 8 runtime `605abe5`. This prepares exact unit evidence for
+  the revised baseline. Wave 8 gameplay still follows Wave 7
+  acceptance.
 - The composed Wave 7 pin passed preflight for all 230 pairs. Ten
   completed gameplay receipts establish 202 passing pairs. The remaining
   gaps are 16 on Zettai, five on Mugen 1, three on Mugen 2, and two on
