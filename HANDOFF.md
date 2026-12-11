@@ -202,8 +202,16 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   failing suite. Its five logs and executables verified. The ledger
   adds 30 backward-loop and 15 converted-store cases, excluding the
   reruns. `ga2-decomp-w7-full-leaf-build` is building the five
-  gameplay executables and unit suite at that pin. The existing
-  capture builds remain unchanged.
+  gameplay executables and unit suite at that pin.
+  `ga2-decomp-w7-full-leaf-replay` waits for that build and verifies
+  the sealed executables before replaying the archived gameplay
+  inputs. Sealed L1 and L0 inputs are available for 53 of 68
+  applicable pairs across the 13 leaves and timed C01560. The
+  runner hash manifest is `w7-full-leaf-replay-runner.sha256` and
+  replay receipts will land in `w7-full-leaf-receipts-v1`.
+  The sealed input audit identifies 12 missing Zettai pairs and
+  three other gaps: Eigou 2 C01573, Mugen 1 C02905, and Mugen 2
+  C03657. Zettai still drives most of the missing coverage.
 - Wave 8 candidate `267e272` retains the 49 staged translations on
   the repaired Wave 7 baseline. Runtime `605abe5` passed all
   6,189,139 native checks, 762 runtime tests and the host sound suite.

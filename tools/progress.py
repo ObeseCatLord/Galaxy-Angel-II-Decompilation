@@ -9,7 +9,7 @@ five discs have in common counts once. Functions with no code (size 0) are left 
     Functions native      clusters with a native C++ implementation / all clusters
     Code native (bytes)   their size (largest copy on any disc) / all code
     Verified on all discs native clusters whose L1 lockstep result is `pass` on every disc they exist on
-                          (db/verified.tsv), by size
+                          (db/verified.tsv), by count and size
     Directed proof checks newly covered comparisons in the recorded candidate proof batches (db/proof_batches.tsv)
 """
 import argparse
@@ -68,7 +68,8 @@ def proof_batches(db):
     return batches
 
 
-def update_readme(path, native, total, pct, proof_checks, batches, latest, chart_name):
+def update_readme(path, report, latest, chart_name):
+    proof = report["directed_proofs"]
     start = '<!-- BEGIN GENERATED PROGRESS -->'
     end = '<!-- END GENERATED PROGRESS -->'
     readme = path.read_text(encoding='utf-8')
@@ -79,7 +80,15 @@ def update_readme(path, native, total, pct, proof_checks, batches, latest, chart
 
     lines = [
         '',
-        f'**{proof_checks:,} directed proof checks** across {batches:,} published batches',
+        f'**{report["functions_verified_all_discs_pct"]:.2f}% of functions verified** '
+        f'({report["functions_verified_all_discs"]:,} of {report["functions_total"]:,}) · '
+        f'**{report["bytes_verified_all_discs_pct"]:.2f}% of code bytes verified**',
+        '',
+        'Verified means the native implementation passed gameplay lockstep on every disc where it appears.',
+        '',
+        f'**{report["functions_native_pct"]:.2f}% merged** '
+        f'({report["functions_native"]:,} native functions) · '
+        f'**{proof["checks_passed"]:,} directed proof checks** across {proof["batches"]:,} batches',
         '',
     ]
     if latest:
@@ -88,8 +97,6 @@ def update_readme(path, native, total, pct, proof_checks, batches, latest, chart
             '',
         ])
     lines.extend([
-        f'**{pct:.2f}% merged** ({native:,} of {total:,} native functions)',
-        '',
         f'<p align="center"><a href="progress/{chart_name}">'
         f'<img src="progress/{chart_name}" alt="Decompilation progress" width="600"></a></p>',
         '',
@@ -138,20 +145,14 @@ def main(argv=None):
     proof_checks = sum(b['checks_passed'] for b in batches)
     latest = batches[-1] if batches else None
 
-    b1, p1 = bar(113, 'Native functions merged', len(native), total_n,
+    b1, p1 = bar(36, 'Functions verified on every applicable disc', len(ver), total_n,
+                 f'{len(ver):,} / {total_n:,} functions', '#e0a43c')
+    b2, p2 = bar(102, 'Code verified on every applicable disc (bytes)', ver_b, total_b,
+                 f'{ver_b:,} / {total_b:,} bytes', '#e0a43c')
+    b3, p3 = bar(168, 'Native functions merged', len(native), total_n,
                  f'{len(native):,} / {total_n:,} functions', '#4c9be8')
-    b2, p2 = bar(179, 'Native code merged (bytes)', native_b, total_b,
+    b4, p4 = bar(234, 'Native code merged (bytes)', native_b, total_b,
                  f'{native_b:,} / {total_b:,} bytes', '#3fb37f')
-    b3, p3 = bar(245, 'Merged code verified on every applicable disc (bytes)', ver_b, total_b,
-                 f'{len(ver):,} functions with lockstep passes on every disc they appear on', '#e0a43c')
-    parts = [
-        '<text x="20" y="36" class="l">Directed proof checks passed</text>',
-        f'<text x="580" y="36" class="r">{proof_checks:,}</text>',
-    ]
-    if latest:
-        parts.append(f'<text x="20" y="60" class="d">'
-                     f'Latest batch · {escape(latest["summary"])} (+{latest["checks_passed"]:,} checks)</text>')
-    parts.extend(['<line x1="20" x2="580" y1="83" y2="83" stroke="#30363d"/>', b1, b2, b3])
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">'
         '<style>'
@@ -160,14 +161,22 @@ def main(argv=None):
         '.d{font-size:12px}.bg{fill:#30363d}'
         '</style>'
         '<rect width="600" height="300" rx="10" fill="#0d1117"/>'
-        + ''.join(parts) + '</svg>\n'
+        + b1 + b2 + b3 + b4 + '</svg>\n'
     )
+    report = {
+        'functions_total': total_n, 'functions_native': len(native), 'functions_native_pct': round(p3, 2),
+        'bytes_total': total_b, 'bytes_native': native_b, 'bytes_native_pct': round(p4, 2),
+        'functions_verified_all_discs': len(ver), 'functions_verified_all_discs_pct': round(p1, 2),
+        'bytes_verified_all_discs': ver_b,
+        'bytes_verified_all_discs_pct': round(p2, 2),
+        'directed_proofs': {'batches': len(batches), 'checks_passed': proof_checks, 'latest_batch': latest},
+    }
     out = Path(a.out)
     if a.readme:
         revision = hashlib.sha256(svg.encode('utf-8')).hexdigest()[:16]
         chart_name = f'progress-{revision}.svg'
         try:
-            update_readme(a.readme, len(native), total_n, p1, proof_checks, len(batches), latest, chart_name)
+            update_readme(a.readme, report, latest, chart_name)
             out.mkdir(parents=True, exist_ok=True)
             (out / chart_name).write_text(svg, encoding='utf-8')
             for chart in out.glob('progress-*.svg'):
@@ -180,13 +189,6 @@ def main(argv=None):
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'progress.svg'), 'w') as f:
         f.write(svg)
-    report = {
-        'functions_total': total_n, 'functions_native': len(native), 'functions_native_pct': round(p1, 2),
-        'bytes_total': total_b, 'bytes_native': native_b, 'bytes_native_pct': round(p2, 2),
-        'functions_verified_all_discs': len(ver), 'bytes_verified_all_discs': ver_b,
-        'bytes_verified_all_discs_pct': round(p3, 2),
-        'directed_proofs': {'batches': len(batches), 'checks_passed': proof_checks, 'latest_batch': latest},
-    }
     with open(os.path.join(a.out, 'report.json'), 'w') as f:
         json.dump(report, f, indent=2)
         f.write('\n')
