@@ -6,6 +6,12 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+C05642 reproduced twelve memmove inputs on all five discs
+at 8d658fe, cbd5456, 7a29c06 and 9fa9437. Count 60 once.
+The nine Wave 11 stream memmove triples per disc at e39b03c
+are distinct. C05641 is the separate memcpy batch. See
+recheck-memmove.lTkbfy for the 20 sealed reruns and case sets.
+
 C01449 at 27a77ef and C01450 at 2059ce6 each reproduced
 seven cases on both Mugen and both Eigou discs. Their entry
 addresses differ by 40 bytes. The single 28-case keyed row

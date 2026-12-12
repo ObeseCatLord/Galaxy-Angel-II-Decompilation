@@ -122,3 +122,4 @@ wave7-save-init-c06787	Save record initialization on Zettai and Mugen 2	6
 wave9-seek-range	Stream selection, seeking and AXL range updates on five discs	208
 wave9-mugen-split-return	Mugen 2 model state with the recovered return delay store	10
 wave7-keyed-caller	Keyed update caller C01449 on four discs	28
+w7-memmove-c05642	Guest memmove overlap and alignment on five discs	60
