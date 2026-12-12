@@ -6,30 +6,27 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-Wave 9 work/w9-streams b7471cb on 3ceefe4 is the current
+Wave 9 work/w9-align c49a8cd on 3ceefe4 is the current
 linked candidate. Both runs passed 6,250,092 checks, all five
 links, 772 runtime tests and host sound passed. See
-unit-proof.z2MVVr, linked.1m8NMh and stock.KQEfqt/stock.sha256.
-All 55 stock targets passed twice. Gameplay validation remains
-pending. Continue with 5780ccd..b7ebb36 for aligned allocation,
-unsigned remainder, stream write setup and mode parsing.
+unit-proof.QYjEDV, linked.pwP4w4 and stock.MbYVhU/stock.sha256.
+All 70 stock targets passed twice. Gameplay validation remains
+pending. Next review b7ebb36..991b8b8 for stdio file callbacks.
 
-The stream candidate extends w9-heap 5bf8293 with C05622 and
-C05634 from 5780ccd. C05621 still calls the shared C05643.
-Keep the timed C05624 helper with its stream caller to avoid
-changing checkpoint flags for C05624 and C06104. Full table
-comparison preserved every old entry. The mutation audit
-rejected 100 invalid bindings. The retail audit checked 22
-functions per disc and 26,700 bytes across the five discs.
-See full.sha256, mutations.sha256 and retail.sha256.
+This extends w9-streams b7471cb with C05635/36 and C05694/98
+from b7ebb36. The C06056 guest helper preserves HI/LO and
+register effects in aligned allocation. Its typed entry is
+unchanged. Full table comparison preserved all prior entries.
+The audit rejected 150 invalid bindings. Retail verification
+checked 24 functions per disc and 35,860 bytes across the five
+discs. See full.sha256, mutations.sha256 and retail.sha256.
 
-Per disc the 210 record checks include 169 previous checks
-and seven historical records. Count 32 table split cases and
-two recursive lock cases. The 471 buffer checks include all
-210 record checks and five historical buffers. Count 256 new
-cases covering all 16 individual flags, four signed descriptor
-boundaries, two lock states and two heap sizes. The repeated
-runs and all other regression checks add no credit.
+Per disc the 222 remainder comparisons include 38 new pairs.
+The 255 aligned allocations add 235 split and 12 exhaustion
+inputs. The 842 stream comparisons include 471 regressions
+and 18 previously credited write and mode cases. Count one
+new write case, 251 invalid prefixes and 101 valid prefix and
+modifier combinations. No reruns are credited.
 
 Eigou 1 e1A reached 26,000 on 6d01dc6. All 14 targeted
 functions passed. C01501 now has sealed gameplay and replay
