@@ -6,6 +6,24 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+a1e7e55 passed three counter allocations and seven usage queries
+per disc. ad44a6f passed the aligned and unaligned C01583 record
+copies with eight checkpoints each, plus two early returns per
+disc. All ten logs reproduced on 7338761. Count 50 and 20 cases.
+
+e19c6b9 composes that copy on 267e272 with the tested fiber metadata
+and zero entry charge. The old entry charge was 16 on Mugen 2 and
+both Eigou discs. The composed stock and unit tests follow the
+Wave 7 integration tests. Require the fresh linked receipts before
+using the candidate. Keep the older gameplay checkouts intact.
+
+af0fb21 adds the isolated setter after map and blend. 63758b5 adds
+the post-effect initializer and timed memset on top. All 60 syntax
+checks and 15 plus 23 registration comparisons passed. Linked tests
+are running in order. Previous isolated receipts alone cannot prove
+these combined builds. C03414 at 8648599 checks both gap backedges
+and measures cycles from guest entry. No C03414 credit yet.
+
 Timer getters C06015 and C06017 at 45ccefc passed six cases each
 on all five discs. C05121 at 6bfe98b compares machine state and GIF
 callbacks directly, one case per disc. All ten logs reproduced

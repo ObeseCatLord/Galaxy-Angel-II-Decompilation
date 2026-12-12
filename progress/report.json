@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 119220,
   "bytes_verified_all_discs_pct": 5.64,
   "directed_proofs": {
-    "batches": 95,
-    "checks_passed": 16320,
+    "batches": 97,
+    "checks_passed": 16390,
     "latest_batch": {
-      "id": "gs-reset-c05121",
-      "summary": "Graphics reset state and ordered callbacks on five discs",
-      "checks_passed": 5
+      "id": "record-copy-c01583",
+      "summary": "Aligned and unaligned record copies and early returns",
+      "checks_passed": 20
     }
   }
 }

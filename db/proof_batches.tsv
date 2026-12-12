@@ -94,3 +94,5 @@ w7-unpack	Double unpacking and global state reads	105
 w7-memcpy	Guest memory copy effects on five discs	65
 timer-c06015-c06017	Timer base time and count getters on five discs	60
 gs-reset-c05121	Graphics reset state and ordered callbacks on five discs	5
+timer-c06003-c06007	Counter allocation and usage queries on five discs	50
+record-copy-c01583	Aligned and unaligned record copies and early returns	20
