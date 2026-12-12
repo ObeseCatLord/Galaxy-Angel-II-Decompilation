@@ -6,6 +6,17 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+The eight Wave 7 heap and lookup batches add 2,010 comparisons.
+The private audit_heap_f3.py checks 380 original executable and log
+pairs and reproduces the logs exactly. Count each entry once per
+disc across the selected builds. Skip C05673 because the libc suite
+also exercises strlen. No gameplay credit comes from this audit.
+
+Geometry b5d1d74 passed 6,186,620 linked checks. The Zettai zD
+replay job has twelve hash-checked inputs for 6d01dc6. It follows
+the coverage checker. Those archived inputs still need fresh
+gameplay evidence wherever the function changed.
+
 Map view C02565 and blend C02885 passed on every disc. The Zettai
 zD receipt uses 3a93470. The m1F, m2A, e1A and e2A receipts use
 65b3853. Both functions, all three common helpers and their generated

@@ -76,3 +76,11 @@ sdk-dma-ipu-mpeg	DMA reset, environment, IPU and MPEG init across five discs	135
 default-event-wrappers	159 default event wrappers with normal and interrupted calls	1272
 sdk-intc-mask-leaves	Interrupt mask wrappers and syscall leaves across five discs	110
 sdk-endtimer-c05994	Timer shutdown with four states and both interrupt settings	40
+w7-record-copy	Record and nested range copies on five discs	150
+w7-record-assignment	Range assignment and release on five discs	150
+w7-record-insertion	Owned and plain record insertion on five discs	170
+w7-record-teardown	Indexed release and record teardown on five discs	90
+w7-insert-family	Container insertion helpers on five discs	360
+w7-heap-refs	Heap references and cleanup on five discs	125
+w7-heap-tree	Heap searches, allocation and coalescing on five discs	740
+w7-index-loader	Lookup and indexed loading on five discs	225

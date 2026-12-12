@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 119220,
   "bytes_verified_all_discs_pct": 5.64,
   "directed_proofs": {
-    "batches": 77,
-    "checks_passed": 13002,
+    "batches": 85,
+    "checks_passed": 15012,
     "latest_batch": {
-      "id": "sdk-endtimer-c05994",
-      "summary": "Timer shutdown with four states and both interrupt settings",
-      "checks_passed": 40
+      "id": "w7-index-loader",
+      "summary": "Lookup and indexed loading on five discs",
+      "checks_passed": 225
     }
   }
 }
