@@ -165,10 +165,12 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   three physical discs. The composed memset change is guarded
   by the memset entry PC. C01560 calls it directly, and the
   fallback stores are unchanged. The three original snapshots
-  verified in preflight. `ga2-decomp-w7-posteffect-replay` waits
-  for corrected replay and then checks C01560 on the corrected
-  executable for each disc, storing its own sealed receipts
-  under `w7-posteffect-receipts-v1`.
+  verified in preflight. The corrected-build C01560 replay
+  finished on Eigou 1, Eigou 2 and Mugen 1 with one passing
+  visible snapshot on each. The aggregate and all three disc
+  manifests under `w7-posteffect-receipts-v1` verified. This
+  covers the repaired seven-function build. The timed C01560
+  on the full leaf candidate has a separate replay queued.
   The sealed stock proof at `327b3fc` also verifies the timed
   initializer on its three discs and its save-state wrapper on
   all five. Rechecked all eight proof seals. The ledger adds nine
@@ -201,8 +203,10 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   proof passed all 195 comparisons for the original 13-function
   failing suite. Its five logs and executables verified. The ledger
   adds 30 backward-loop and 15 converted-store cases, excluding the
-  reruns. `ga2-decomp-w7-full-leaf-build` is building the five
-  gameplay executables and unit suite at that pin.
+  reruns. The full leaf candidate linked all five gameplay
+  executables at `6d01dc6` with runtime `7602a17` and passed all
+  6,186,726 unit checks. The binaries and test log verified
+  against `build-receipt.luMb1h/linked.sha256`.
   `ga2-decomp-w7-full-leaf-replay` waits for that build and verifies
   the sealed executables before replaying the archived gameplay
   inputs. Sealed L1 and L0 inputs are available for 53 of 68
@@ -224,6 +228,30 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
   was published as `a45faa9`. The other 37 archive leads use the
   composed build with a different memset implementation and still
   need a dependency audit or a fresh capture before promotion.
+  A second audit of the four original routes accepted 323 further
+  matching implementation and registry pairs. Ten functions gained
+  their final missing disc, adding 860 verified bytes. Canonical
+  `b7a8103` was published as `8b11638` (10.01% functions and 4.53%
+  code bytes verified). The private selection and seal are
+  `merged-archive-additional-60b2f56.tsv` and its SHA-256 manifest.
+  `ga2-decomp-merged-mugen1-archive` queues the Mugen 1 executable
+  from `w7-covered` at `9d5ce1d` and runtime `7602a17`, then runs
+  the original 9,000-frame tutorial route with lockstep enabled.
+  The lane's source and generator match master. On success its
+  sealed receipt will be under `gate-w7-covered/m1F.sha256`.
+  The Mugen 1 executable linked successfully and its input
+  manifest verifies the executable and tutorial pad. The capture
+  is waiting on the shared game lock during the Eigou 1 story run.
+  After a receipt seals, `audit_merged_mugen1_capture.py` compares
+  the tested checkout and registry inputs to master and emits only
+  previously unrecorded positive lockstep comparisons.
+  `ga2-decomp-merged-mugen1-movie-skip` checks that seal before
+  running the same binary through route m1E. Of the 229 remaining
+  archive pairs on merged functions, the two Mugen 1 routes contain
+  226, including all 37 archive candidates still one disc short.
+  The others are Eigou 1 C04457 and C04492 on e1B, and Mugen 2
+  C01448 on m2C. Check incoming gameplay receipts for those three
+  before scheduling dedicated reruns.
 - Wave 8 candidate `267e272` retains the 49 staged translations on
   the repaired Wave 7 baseline. Runtime `605abe5` passed all
   6,189,139 native checks, 762 runtime tests and the host sound suite.
