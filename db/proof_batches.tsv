@@ -109,3 +109,4 @@ conversion-c05549-resume	Signed double conversion across unpack checkpoints and 
 timer-alarm-release	Timer alarm release and nested counter calls on five discs	120
 init-event-wrappers	Event initializer wrappers with normal and interrupted calls	210
 init-event-handlers	Direct initializer handlers with five argument pairs per entry	525
+event-direct-t27	Ten direct event handlers with five argument pairs per disc	250

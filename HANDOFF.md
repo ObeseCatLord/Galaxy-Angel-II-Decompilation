@@ -6,6 +6,31 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+c3cf8af on runtime 7338761 passed 5,652 comparisons in 25
+binaries, 6,187,075 linked checks, 767 host tests and the sound
+suite. All seals rehashed. Count only 250 direct calls to ten
+t27 handlers on five discs with five argument pairs. Their
+direct entries now preserve the final BNE. A second generator
+matched all 50 entries, all 25 altered registrations failed,
+and all five logs reproduced. The other 5,402 checks also passed
+on 65f7114 and were previously recorded.
+
+The combined gameplay job replaces the waiting 820ee4a job
+behind the same Wave 7 zD run. It covers 193 wrappers and 193
+handlers across 1,614 profiled entries. All 1,289 earlier
+entries are unchanged in the selection. The additions comprise
+210 initializer entries, 65 special wrappers and 50 t27 direct
+entries. Require complete separate wrapper and handler gameplay
+receipts, snapshot replay and corrupt controls on all five discs
+before promoting the candidate. Preserve the current map baseline.
+
+3ebd4b1 passed 6,220,728 linked checks. All 18 geometry and gap
+logs match 52f4369. Its twelve unit failures came from asserting
+intermediate branches after C03414 returned. Each of the three
+stock listings sets branch_pc at the shared JR at offset 0xd0.
+Intermediate call checks are unchanged. Exclude these regressions
+and the 6,220,485 linked checks on a0ee197 from directed totals.
+
 84414f1 on 820ee4a preserves 21 initializer wrappers and
 the register effects of 21 t19 and t20 handlers. Separate
 stock evaluation confirmed 315 dispatch bindings and the
@@ -47,8 +72,8 @@ Do not count its missing-target logs or the 6deaa8e timing failures.
 
 820ee4a reproduced all 4,537 comparisons across 15 binaries,
 passed 6,187,075 linked checks, 767 host tests and the sound suite.
-All build receipts rehashed. Its sealed 321-function gameplay
-job replaces the waiting 85737ef job after the same zD run.
+All build receipts rehashed. Its 321-function selection is now
+included in the combined gameplay job.
 The 1,289 profiled entries comprise 636 wrapper entries and
 653 direct handlers. Verify both selections on all five discs
 and replay with corrupt controls before promoting changed code.
