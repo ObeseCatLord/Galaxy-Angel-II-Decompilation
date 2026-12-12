@@ -133,3 +133,4 @@ wave9-word-blocks	Resumed word blocks, flags, object fields and conversions	560
 wave9-effect	Post-effect initialization through four nested memory fills	48
 wave9-fill	Direct memset alignment, tails and live register changes	1340
 wave9-clears	Both block clear calls with live fill parameters	320
+wave9-reset-state	Save and load reset through nested block clears	40

@@ -6,8 +6,30 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-Wave 9 work/w9-clears 0ae88e1 on 673f52b is the current
-linked candidate. Both runs passed 6,248,227 checks, all five
+Wave 9 work/w9-reset-state 6bd279a on 673f52b is the current
+linked candidate. Both runs passed 6,248,267 checks, all five
+links, 769 runtime tests and host sound passed. See
+unit-proof.eJsZvq, linked.rGmgj2 and mutations.sha256.
+Gameplay validation remains pending.
+
+C01562 performs one initial clear and 36, 40 or 48 record
+clears. Each calls C01603 and two C05643 fills. All five
+reset listings matched 980 original bytes. The audit rejected
+75 bad bindings. Four word alignments and four cases with
+changed loop counts and data per disc add 40 comparisons.
+The 193,988 checkpoints include both outer loops, all three
+dispatches per clear and each taken memset loop edge once.
+The fixture compares both stack frames, save state and live
+registers at every checkpoint and all RAM on return.
+
+The separate word-stage.BMquLu check waits on the chart
+verifier for five sealed C01501 gameplay rows. It can only
+stage the additive change in work/w7-word-validated. Preserve
+the current master sources while map coverage still uses
+the exact 90107f6 source delta.
+
+The previous candidate was w9-clears 0ae88e1 on 673f52b.
+Both runs passed 6,248,227 checks, all five
 links, 769 runtime tests and host sound passed. See
 unit-proof.OhEvZM, linked.YHDBh1 and mutations.sha256.
 Gameplay validation remains pending.
@@ -19,9 +41,7 @@ bindings were rejected. New tests cover all 16 alignments with
 ordinary inputs and 16 more per entry with changed lengths,
 data and destinations after dispatch. The 320 comparisons
 include 55,240 checkpoints. The older Wave 7 trials at
-0x900000 were excluded. The next caller is C01562, which
-clears the save/load records and flag table. Require fresh
-gameplay for this composition.
+0x900000 were excluded. Require fresh gameplay for this composition.
 
 The previous candidate was w9-fill 88449c0 on 673f52b.
 Both runs passed 6,247,907 checks, all five
