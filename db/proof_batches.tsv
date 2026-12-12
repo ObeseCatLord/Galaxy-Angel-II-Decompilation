@@ -71,3 +71,6 @@ lod-c01782	LOD selection and child state across five discs	30
 scalar-c01725-c03633	Mode and nested word predicates on three discs	24
 event-c04409	Event queue and forced checkpoints across five discs	25
 sdk-thread-startup	Thread startup, status, queries and preemption across five discs	125
+sdk-clear-stream	Memory clear and multistream calls across five discs	50
+sdk-dma-ipu-mpeg	DMA reset, environment, IPU and MPEG init across five discs	135
+default-event-wrappers	159 default event wrappers with normal and interrupted calls	1272

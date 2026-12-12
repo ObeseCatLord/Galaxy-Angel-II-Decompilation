@@ -6,6 +6,20 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+Ten event and device logs reproduced byte for byte at runtime
+85f1de0. Default event candidate 2a28332 covers 636 unique entries
+across 159 wrappers twice each, with no overlap with Wave 12.
+Device candidate 5042933 adds 37 comparisons on each disc. These
+cover four clears, six multistream cases, four DMA resets, five DMA
+environments, nine IPU and nine MPEG calls. Excluded blocked waits,
+startup semaphores and syscall table checks already in Waves 10–11.
+
+Luna shared callers a752b7f passed 6,186,227 unit checks. The
+361b033 directed suite failed all four variants of both C00139 and
+C03363 on every disc. Typed returns clear the upper half of v0.
+Keep the nonzero register seeds. No credit for that suite. Separate
+record-copy and string proof repairs ad44a6f and a25e9d0 are queued.
+
 All 18 archived disc logs for four directed suites reproduced
 exactly. C01782/C00401 (3c83b2d) adds six LOD cases per disc and
 C04409 (a0fa59f) adds five event queue cases per disc. C01725

@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 118996,
   "bytes_verified_all_discs_pct": 5.63,
   "directed_proofs": {
-    "batches": 72,
-    "checks_passed": 11395,
+    "batches": 75,
+    "checks_passed": 12852,
     "latest_batch": {
-      "id": "sdk-thread-startup",
-      "summary": "Thread startup, status, queries and preemption across five discs",
-      "checks_passed": 125
+      "id": "default-event-wrappers",
+      "summary": "159 default event wrappers with normal and interrupted calls",
+      "checks_passed": 1272
     }
   }
 }
