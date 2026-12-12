@@ -37,7 +37,7 @@ wave13-camera-rtti-rpc	Generated camera RTTI and RPC packet allocator comparison
 axl-range-reservation	Generated AXL range reservation comparisons across five discs	40
 conditional-word-update	Generated conditional word update comparisons across five discs	50
 frame-registration	Generated frame registration comparisons across five discs	25
-wave7-keyed-update	Generated keyed update comparisons across four discs	28
+wave7-keyed-update	Keyed update C01450 on both Mugen and both Eigou discs	28
 wave7-memory-and-selector	Generated memory and selector comparisons across five discs	85
 hash-table-key-array	Generated hash-table comparisons across five discs	35
 wave7-setter-return-state	Generated setter return-state comparisons across five discs	45
@@ -121,3 +121,4 @@ wave9-axl-sdk-dispatch	AXL slot selection and SDK record clearing across five di
 wave7-save-init-c06787	Save record initialization on Zettai and Mugen 2	6
 wave9-seek-range	Stream selection, seeking and AXL range updates on five discs	208
 wave9-mugen-split-return	Mugen 2 model state with the recovered return delay store	10
+wave7-keyed-caller	Keyed update caller C01449 on four discs	28

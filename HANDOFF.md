@@ -6,6 +6,23 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+C01449 at 27a77ef and C01450 at 2059ce6 each reproduced
+seven cases on both Mugen and both Eigou discs. Their entry
+addresses differ by 40 bytes. The single 28-case keyed row
+now names C01450. Credit the other 28 for its caller C01449.
+All eight logs match their sealed originals. See the private
+recheck-keyed.UjOfQw runtime and replay manifests.
+
+The original post-map C01501 checker expects no changes in
+tools. The chart change f7a8729 now differs. Its companion
+check_postmap_word_chart.py pins the exact generator in both
+trees and otherwise retains the same tests. Partial verification
+passed four pairs and ten mutation controls. The separate
+ga2-decomp-word-after-map-chart job waits for both previous
+jobs and requires the five verified.tsv rows to agree before
+writing after-map-chart.tsv in word-pair-check.eEM8sZ.
+The e1A gameplay receipt is still required.
+
 Rechecked C06787 on Zettai and Mugen 2. The original
 1dc3e45 initializer and 327b3fc setup binaries reproduced
 the same three cases per disc at offsets 0, 8 and 12. Both
