@@ -6,6 +6,20 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+Replayed C02022 (396a439, runtime 762dc74). All 200 comparisons
+reproduced the sealed logs. Credit 145 new comparisons. Each disc
+adds three point cases, two getters, two extensions, two truncations,
+11 additions and nine multiplies. Excluded the negative zero casts
+and the truncation midpoint from c2d88f3. Against e39b03c, excluded
+addition cases equal exponents, single shift, copy signed zero,
+right zero, right infinity and opposite infinities, plus multiply
+cases three backedges and infinity times zero. Compare ordered
+input bits so signed zeros and NaN payloads remain distinct.
+
+The follow-up geometry checkout 9b48a83 preserves C02338 range
+rejection registers and adds tests for all three geometry functions.
+Its separate linked build follows b5d1d74. Neither is credited yet.
+
 Rechecked both original manifests for the projection and semaphore
 composition (97cfe1e, runtime 762dc74). All 15 rerun logs matched.
 Counted four C02356 projection cases and 15 C05084/C05090 semaphore
