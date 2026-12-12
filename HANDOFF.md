@@ -6,6 +6,17 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+The historical-umod.Awmwop audit recovered 920 distinct
+C06056 comparisons. For each disc it matched 24 explicit
+inputs and 160 seeded inputs against 192bd82 and c49a8cd.
+Only the additional 38 pairs per disc were in wave9-align.
+See verified.sha256 and audit.log for the full partition.
+
+The C01501 qualification on 9659805 is in word-recovered.GFdcmU.
+The recheck passed all five gameplay rows, five isolated
+replays and ten corrupt controls. The branch at 6594720
+predates the remainder batch. Preserve the current ledger.
+
 The historical-terminal.LV6n53 audit recovered 475 stock
 comparisons missing from the ledger. Re-run verify.py against
 checked.log and check verified.sha256. Per disc the original
@@ -35,6 +46,9 @@ separately from their callers. The first layer targets 145
 pairs. All three layers together could complete 30 functions.
 These are projections. The Zettai pilot selects 19 entries.
 ga2-decomp-w7-focused-pilot waits for the shared game lock.
+ga2-decomp-w7-focus-lock-recovery retries only on the exact
+lock timeout before any capture. It waits for the running
+game, repaired zD and the previous sweep to exit first.
 ga2-decomp-w7-focused-sweep waits for the pilot and repaired
 Zettai zD, then checks the pilot seal before starting. Use
 python3 -IB review.py inside the dossier to check paired
