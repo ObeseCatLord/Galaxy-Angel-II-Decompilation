@@ -138,3 +138,4 @@ wave9-heap	Record table allocation, recursive locks and exhausted heaps	700
 wave9-streams	Stream records, buffer flags and heap split boundaries	1450
 wave9-align	Aligned allocation, unsigned remainder and stream modes	3190
 wave9-files	File callbacks, ring cursors and delayed reads	1745
+wave9-terminal	Native terminal reads, signed limits and FILE wrappers	1345

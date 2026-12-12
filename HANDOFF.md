@@ -6,30 +6,41 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-Wave 9 work/w9-files c6b854c on 3ceefe4 is the current
+Wave 9 work/w9-terminal e20e4b4 on feba6a6 is the current
 linked candidate. Both runs passed 6,250,092 checks, all five
-links, 772 runtime tests and host sound passed. See
-unit-proof.NvG8l2, linked.1s8pdK and stock.aSShAx/stock.sha256.
-All 80 stock targets passed twice. Gameplay validation remains
-pending. Next port C05834 from 2b1fa68 and check the changes
-at 7a05ecc. Preserve the existing 81 inputs and compare stock,
-native ring substitution and full native terminal input.
+links, 773 runtime tests and host sound passed. See
+unit-proof.Vw7crT, linked.Yj5d3F and stock.B3JITl/stock.sha256.
+All 85 stock targets passed twice. Gameplay validation remains
+pending. Next inspect 8d64bd4..5445238 and runtime 7e702fa
+for send request, poll and terminal callback behavior.
 
-This extends w9-align c49a8cd with seven file routines and
-two ring cursors from 95b0189. The W9 initializer is retained.
-Full table comparison preserved all old entries. The audit
-rejected 225 invalid bindings and 1,120 mutations of the
-C05667 tail jump, frame and delay slot. Retail verification
-checked 13 functions per disc and 4,160 bytes in total.
-See full.sha256, mutations.sha256, tail.sha256 and retail.sha256.
+The candidate extends w9-files c6b854c with C05834, C06032,
+C05835, C05797, C05725 and C05664 from 8d64bd4. Runtime
+feba6a6 preserves the split emitter and matches 7c6389e in
+ps2xRuntime. The audit preserved all prior entries, rejected
+150 bad bindings and verified 4,780 original bytes across
+five discs. See full.sha256, mutations.sha256 and retail.sha256.
 
-Per disc the 302 file and ring comparisons add 128 signed
-descriptor and flag combinations and 150 cursor and count
-boundaries. The 81 read checks include 64 full ring cases
-and seven new delayed reads. C05834 remains stock here.
-These cases exercise the native C05831 inside that caller.
-The original 24 file and ring checks, ten read and initializer
-checks, all other regressions and repeats are excluded.
+Each disc passed 240 stock, ring-only and native comparisons.
+Exclude the 17 historical inputs. The 71 cases previously
+checked only with the original read loop now test native
+C05834. Another 96 test signed 64-bit limits and 56 test
+refills. Of 54 exact-charge FILE checks, 46 are new. Count
+269 comparisons per disc once. Initialization, warm and cold
+isolated replays passed and incorrect warm and cold return
+values were rejected. All reruns and control tests are excluded.
+
+Zettai zI completed at 25,200 on 65b3853. The validator
+initially expected the wrong playback marker. The saved
+run passed the corrected check against ga2_movie.cpp. See
+zi-check.YaVT0L/verified.sha256, closures.sha256 and
+w7-recovery-composed-zI.sha256. This live-only route added
+13 targets over zA/zC, reaching 37/40. C02906, C03657 and
+C03738 remain unobserved here. Do not substitute this older
+source for the repaired Wave 7 runs. Two new master pairs
+C05721 and C06826 matched all seven functions in their call
+chains and are credited in 0a48eb8. 700 disc gaps remain.
+The next route e2C is running on the covered build.
 
 Eigou 1 e1A reached 26,000 on 6d01dc6. All 14 targeted
 functions passed. C01501 now has sealed gameplay and replay
