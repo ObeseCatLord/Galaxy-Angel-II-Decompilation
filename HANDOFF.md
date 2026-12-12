@@ -6,6 +6,16 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+The private audit_directed_g3.py reproduced 119 logs for 24
+entries, adding 1,243 stock comparisons. C07225 is absent on
+Eigou 1. C05718 uses the corrected 21ec61d implementation once.
+The failed 4737285 frontier attempts are superseded by 2be1236.
+Exclude the earlier heap entries, libc and diagnostic comparisons.
+
+The corrected Zettai gameplay capture follows the twelve replays
+and targets the original 21,600 vsyncs with the prebattle card.
+Verify both receipts before promoting any changed code.
+
 The eight Wave 7 heap and lookup batches add 2,010 comparisons.
 The private audit_heap_f3.py checks 380 original executable and log
 pairs and reproduces the logs exactly. Count each entry once per
