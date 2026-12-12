@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 119220,
   "bytes_verified_all_discs_pct": 5.64,
   "directed_proofs": {
-    "batches": 136,
-    "checks_passed": 28444,
+    "batches": 137,
+    "checks_passed": 29894,
     "latest_batch": {
-      "id": "wave9-heap",
-      "summary": "Record table allocation, recursive locks and exhausted heaps",
-      "checks_passed": 700
+      "id": "wave9-streams",
+      "summary": "Stream records, buffer flags and heap split boundaries",
+      "checks_passed": 1450
     }
   }
 }

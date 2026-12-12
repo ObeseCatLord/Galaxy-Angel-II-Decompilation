@@ -6,44 +6,30 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-Wave 9 work/w9-heap 5bf8293 on 3ceefe4 is the current
+Wave 9 work/w9-streams b7471cb on 3ceefe4 is the current
 linked candidate. Both runs passed 6,250,092 checks, all five
 links, 772 runtime tests and host sound passed. See
-unit-proof.AP0Kd8, linked.C8jWyY and mutations.sha256.
-Gameplay validation remains pending.
+unit-proof.z2MVVr, linked.1m8NMh and stock.KQEfqt/stock.sha256.
+All 55 stock targets passed twice. Gameplay validation remains
+pending. Continue with 5780ccd..b7ebb36 for aligned allocation,
+unsigned remainder, stream write setup and mode parsing.
 
-This isolated build adds 23 routines from 523885a. Runtime
-3ceefe4 combines the 85f1de0 scheduler with the split-delay
-emitter from 673f52b. The first compile lacked the semaphore
-API. See failed.sha256 and composed.sha256. All 45 allocator,
-semaphore and record-table targets passed twice. See
-stock.9GWRLi/stock-composed.sha256. C05621 now calls the
-shared C05643. The three roots matched 10,720 retail bytes.
-The audit rejected 600 invalid bindings and confirmed that
-all earlier registrations are unchanged.
+The stream candidate extends w9-heap 5bf8293 with C05622 and
+C05634 from 5780ccd. C05621 still calls the shared C05643.
+Keep the timed C05624 helper with its stream caller to avoid
+changing checkpoint flags for C05624 and C06104. Full table
+comparison preserved every old entry. The mutation audit
+rejected 100 invalid bindings. The retail audit checked 22
+functions per disc and 26,700 bytes across the five discs.
+See full.sha256, mutations.sha256 and retail.sha256.
 
-Only 140 new C05621 inputs per disc are credited. They cover
-44 top splits for counts 3 through 46, 47 cases with the
-heap lock already held, 46 nonempty wrapped counts and three
-exhausted allocations. The original 29 C05621/C05643 cases
-and all other regressions are excluded. The next caller to
-compose is C05622, using the shared table allocator.
-
-The previous candidate was w9-reset-state 6bd279a on 673f52b.
-Both runs passed 6,248,267 checks, all five
-links, 769 runtime tests and host sound passed. See
-unit-proof.eJsZvq, linked.rGmgj2 and mutations.sha256.
-Gameplay validation remains pending.
-
-C01562 performs one initial clear and 36, 40 or 48 record
-clears. Each calls C01603 and two C05643 fills. All five
-reset listings matched 980 original bytes. The audit rejected
-75 bad bindings. Four word alignments and four cases with
-changed loop counts and data per disc add 40 comparisons.
-The 193,988 checkpoints include both outer loops, all three
-dispatches per clear and each taken memset loop edge once.
-The fixture compares both stack frames, save state and live
-registers at every checkpoint and all RAM on return.
+Per disc the 210 record checks include 169 previous checks
+and seven historical records. Count 32 table split cases and
+two recursive lock cases. The 471 buffer checks include all
+210 record checks and five historical buffers. Count 256 new
+cases covering all 16 individual flags, four signed descriptor
+boundaries, two lock states and two heap sizes. The repeated
+runs and all other regression checks add no credit.
 
 Eigou 1 e1A reached 26,000 on 6d01dc6. All 14 targeted
 functions passed. C01501 now has sealed gameplay and replay
