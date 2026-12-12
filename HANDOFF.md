@@ -6,27 +6,30 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-Wave 9 work/w9-align c49a8cd on 3ceefe4 is the current
+Wave 9 work/w9-files c6b854c on 3ceefe4 is the current
 linked candidate. Both runs passed 6,250,092 checks, all five
 links, 772 runtime tests and host sound passed. See
-unit-proof.QYjEDV, linked.pwP4w4 and stock.MbYVhU/stock.sha256.
-All 70 stock targets passed twice. Gameplay validation remains
-pending. Next review b7ebb36..991b8b8 for stdio file callbacks.
+unit-proof.NvG8l2, linked.1s8pdK and stock.aSShAx/stock.sha256.
+All 80 stock targets passed twice. Gameplay validation remains
+pending. Next port C05834 from 2b1fa68 and check the changes
+at 7a05ecc. Preserve the existing 81 inputs and compare stock,
+native ring substitution and full native terminal input.
 
-This extends w9-streams b7471cb with C05635/36 and C05694/98
-from b7ebb36. The C06056 guest helper preserves HI/LO and
-register effects in aligned allocation. Its typed entry is
-unchanged. Full table comparison preserved all prior entries.
-The audit rejected 150 invalid bindings. Retail verification
-checked 24 functions per disc and 35,860 bytes across the five
-discs. See full.sha256, mutations.sha256 and retail.sha256.
+This extends w9-align c49a8cd with seven file routines and
+two ring cursors from 95b0189. The W9 initializer is retained.
+Full table comparison preserved all old entries. The audit
+rejected 225 invalid bindings and 1,120 mutations of the
+C05667 tail jump, frame and delay slot. Retail verification
+checked 13 functions per disc and 4,160 bytes in total.
+See full.sha256, mutations.sha256, tail.sha256 and retail.sha256.
 
-Per disc the 222 remainder comparisons include 38 new pairs.
-The 255 aligned allocations add 235 split and 12 exhaustion
-inputs. The 842 stream comparisons include 471 regressions
-and 18 previously credited write and mode cases. Count one
-new write case, 251 invalid prefixes and 101 valid prefix and
-modifier combinations. No reruns are credited.
+Per disc the 302 file and ring comparisons add 128 signed
+descriptor and flag combinations and 150 cursor and count
+boundaries. The 81 read checks include 64 full ring cases
+and seven new delayed reads. C05834 remains stock here.
+These cases exercise the native C05831 inside that caller.
+The original 24 file and ring checks, ten read and initializer
+checks, all other regressions and repeats are excluded.
 
 Eigou 1 e1A reached 26,000 on 6d01dc6. All 14 targeted
 functions passed. C01501 now has sealed gameplay and replay

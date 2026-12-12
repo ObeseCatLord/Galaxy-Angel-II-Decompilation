@@ -137,3 +137,4 @@ wave9-reset-state	Save and load reset through nested block clears	40
 wave9-heap	Record table allocation, recursive locks and exhausted heaps	700
 wave9-streams	Stream records, buffer flags and heap split boundaries	1450
 wave9-align	Aligned allocation, unsigned remainder and stream modes	3190
+wave9-files	File callbacks, ring cursors and delayed reads	1745
