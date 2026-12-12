@@ -6,6 +6,23 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+Timer getters C06015 and C06017 at 45ccefc passed six cases each
+on all five discs. C05121 at 6bfe98b compares machine state and GIF
+callbacks directly, one case per disc. All ten logs reproduced
+exactly on 7338761. Add 60 and five comparisons respectively.
+
+a0ee197 stages the C06007, C06015 and C06017 JR corrections with
+their unit tests on Wave 9. All fifteen JR and delay-slot pairs
+match the hash-checked retail executables. The patch applies to
+Waves 10 through 13. The linked Wave 9 test follows w7-posteffect-unit.
+The geometry tests at 9b48a83 passed 6,186,710 checks.
+
+The C03414 fixture cleared 0x48000 entries in a 0x1c000 array.
+a89f03f fixes the table. The first completed paths disagreed at
+return and the inline dispatch stalled. b4c698a uses the shared
+JR at +0xd0 and observes native calls inline. Require all six
+paths on Mugen 1 and both Eigou discs before crediting it.
+
 The private audit_directed_g3.py reproduced 119 logs for 24
 entries, adding 1,243 stock comparisons. C07225 is absent on
 Eigou 1. C05718 uses the corrected 21ec61d implementation once.

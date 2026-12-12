@@ -92,3 +92,5 @@ w7-bigint-bits	Big integer bit scans and limb comparisons	440
 w7-section-state	Section selection and stream initialization	70
 w7-unpack	Double unpacking and global state reads	105
 w7-memcpy	Guest memory copy effects on five discs	65
+timer-c06015-c06017	Timer base time and count getters on five discs	60
+gs-reset-c05121	Graphics reset state and ordered callbacks on five discs	5
