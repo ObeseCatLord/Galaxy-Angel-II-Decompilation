@@ -6,8 +6,27 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+Wave 9 work/w9-scenes b146282 on 7338761 is the current
+linked candidate. All five binaries linked. The two runs
+passed 6,244,620 checks each, 767 runtime tests and host sound
+passed, and all 545 changed registrations were rejected.
+See unit-proof.9OHwnK, linked.atbhHW and mutations.sha256.
+The initial fixture at 32e6f43 set bits in the guest address
+while seeding the high half of a pointer. See failed.sha256
+and diagnostic.log. The corrected fixture shifts by 32.
+
+Count 1,090 new comparisons for 22 scene and object functions,
+ten per disc entry, excluding all 410 prior cases. C02914
+stores into the manager directly, without reading a nested
+pointer. C02834 preserves the caller frame and charges eight
+cycles at C00498 dispatch. Five of ten cases per disc change
+the live input while parked. Retail instructions, data targets
+and the JAL destination are checked by verify_retail.py.
+Gameplay and replay remain outstanding before Wave 9 merge.
+Public push still requires explicit authorization.
+
 Wave 9 work/w9-statics 5154d0e on 7338761 passed two runs of
-6,243,525 checks. Use this candidate for further Wave 9 work.
+6,243,525 checks. This is the parent of w9-scenes.
 See unit-proof.q7Z6pi, mutations.sha256 and verify_layout.py.
 The retail layout multiplier is at +0x64 on Eigou 1 and +0x60
 elsewhere. C05012 shifts the first low product once by four.

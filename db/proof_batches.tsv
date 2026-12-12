@@ -115,3 +115,4 @@ profiled-startup-entries	State, record and scene initialization across five disc
 profiled-copy-loops	Copy loops at checkpoints and return across five discs	360
 wave9-copy-resume	Repeated copy and live register changes during loops	270
 wave9-layout-statics	Layout, bounds, product and scene state across five discs	410
+wave9-scene-state	Scene and object state with flag dispatch on five discs	1090
