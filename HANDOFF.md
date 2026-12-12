@@ -6,6 +6,11 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+Replayed C07284 at 24424a2 for both Mugen discs and Eigou 2.
+Each log matched w7-title-stock-v2.sha256 including 48/48
+cycles. Count three direct comparisons once, separate from
+the startup suite and gameplay. See recheck-title.GTeyeu.
+
 C05642 reproduced twelve memmove inputs on all five discs
 at 8d658fe, cbd5456, 7a29c06 and 9fa9437. Count 60 once.
 The nine Wave 11 stream memmove triples per disc at e39b03c

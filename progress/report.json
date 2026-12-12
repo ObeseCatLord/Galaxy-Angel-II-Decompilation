@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 119220,
   "bytes_verified_all_discs_pct": 5.64,
   "directed_proofs": {
-    "batches": 124,
-    "checks_passed": 24797,
+    "batches": 125,
+    "checks_passed": 24800,
     "latest_batch": {
-      "id": "w7-memmove-c05642",
-      "summary": "Guest memmove overlap and alignment on five discs",
-      "checks_passed": 60
+      "id": "wave7-title-c07284",
+      "summary": "Title initialization on both Mugen discs and Eigou 2",
+      "checks_passed": 3
     }
   }
 }
