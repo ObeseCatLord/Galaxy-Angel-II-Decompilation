@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 119220,
   "bytes_verified_all_discs_pct": 5.64,
   "directed_proofs": {
-    "batches": 105,
-    "checks_passed": 17612,
+    "batches": 106,
+    "checks_passed": 20112,
     "latest_batch": {
-      "id": "event-word-direct",
-      "summary": "Direct event word handlers with five argument pairs per entry",
-      "checks_passed": 765
+      "id": "event-direct-t23-t26",
+      "summary": "Direct calls to 100 event handlers with five argument pairs",
+      "checks_passed": 2500
     }
   }
 }

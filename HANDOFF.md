@@ -6,6 +6,22 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+bfb3951 on 7338761 passed 2,500 direct comparisons for the
+100 t23 through t26 handlers. All 500 stock entries are distinct
+from the previous 153 direct entries and 636 wrapper addresses.
+The five logs reproduced byte for byte and 25 altered registrations
+were rejected. The corrected branch state is still isolated.
+These 100 handlers already count toward the gameplay percentage.
+
+820ee4a on 862dce1 integrates both direct sets with all 159
+wrappers. Confirmed all 15 bindings match the isolated proofs.
+All 1,289 entries are in the five stock profiles. The integrated
+plan selects wrappers separately from handlers on every disc.
+Require linked receipts, L1 and L0 with corrupt controls before
+promoting the corrected source. The combined build is queued.
+85737ef passed 6,187,075 linked checks, 767 host checks, sound,
+and 1,272 wrapper regressions. Its build receipts rehashed.
+
 8c5e4b4 passed all 765 direct handler comparisons on 7338761.
 The 62 functions have 153 applicable entries. Each was checked
 on exact input, two mismatches and two high-bit aliases. All five
@@ -19,10 +35,6 @@ does not establish gameplay equivalence for 8c5e4b4.
 and regenerated bindings reproduced. Count 18 cases per disc
 including empty and duplicate lists, consecutive misses, unknown
 types, inverted bounds, wrapper calls, whole RAM and guest state.
-
-bfb3951 separately stages the 100 t23 through t26 handlers
-on 0201a09. The 500 matching registrations are on master but
-the direct branch state change is isolated. No proof credit yet.
 
 85737ef stages the 159 default event wrappers and 62 handlers
 against d44c54d. All 789 physical entries occur in the stock
