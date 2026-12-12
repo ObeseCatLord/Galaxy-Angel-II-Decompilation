@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 119220,
   "bytes_verified_all_discs_pct": 5.64,
   "directed_proofs": {
-    "batches": 113,
-    "checks_passed": 21861,
+    "batches": 114,
+    "checks_passed": 22221,
     "latest_batch": {
-      "id": "profiled-startup-entries",
-      "summary": "State, record and scene initialization across five discs",
-      "checks_passed": 160
+      "id": "profiled-copy-loops",
+      "summary": "Copy loops at checkpoints and return across five discs",
+      "checks_passed": 360
     }
   }
 }

@@ -6,6 +6,24 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+4750a2b on 7338761 passed two runs of 6,187,745 checks.
+The event-copies checkout adds 360 distinct comparisons across
+C06078, C06199, C06533, C06566, C06569 and C06605.
+Each of the 30 disc entries has 12 inputs. Compare processor
+state, timing and affected memory at 2,700 checkpoints per run
+and full RAM and processor state at return. Retail instruction
+bytes match on all discs. All 150 registration mutations failed
+as intended. The 5,652 event and 310 startup regressions,
+767 runtime tests and host sound passed. See the sealed logs
+under work/event-copies/build-receipt.wUe4bW and mutations.sha256.
+
+The event-copies gameplay job supersedes the idle event-early
+waiter behind Wave 7 zD. All ten selections include the same
+1,665 prior entries plus 30 copies for 403 functions total.
+Verify the captures, isolated replays and corrupt controls
+before merging. Use the selftimed copy bodies in place of the
+overlapping Wave 9 definitions, retaining C06232 separately.
+
 c8e8ec4 on 7338761 passed both 6,187,385-check runs,
 all 5,652 event regressions, 767 runtime tests and host sound.
 The 310 direct comparisons check complete RAM, processor state

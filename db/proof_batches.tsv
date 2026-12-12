@@ -112,3 +112,4 @@ init-event-handlers	Direct initializer handlers with five argument pairs per ent
 event-direct-t27	Ten direct event handlers with five argument pairs per disc	250
 wave9-expanded-leaves	Additional scalar, memory, vector and timed leaf entries	379
 profiled-startup-entries	State, record and scene initialization across five discs	160
+profiled-copy-loops	Copy loops at checkpoints and return across five discs	360
