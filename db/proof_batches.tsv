@@ -128,3 +128,4 @@ wave9-scene-floats	Scene selection and blend output on all five discs	160
 wave9-scene-records	Overlapping scene records and suspended merges on five discs	80
 wave9-random-slot	Random slot selection and RNG refill on both Eigou discs	48
 wave9-scene-visibility	Conditional visibility and resumed part-table reads	48
+wave9-store-integration	Wave 7 stores and live reset loops in the combined build	300
