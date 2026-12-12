@@ -52,3 +52,9 @@ wave7-initializer-loops	Initializer loop checkpoint comparisons across five disc
 wave7-flag-array	Flag-array register comparisons across five discs	15
 wave7-backward-loops	Backward range loop comparisons across five discs	30
 wave7-converted-stores	Converted store guest-state comparisons across five discs	15
+wave9-c00070	Ray-sphere intersection and aliasing across five discs	35
+wave9-c03092	Ray-sphere offset paths on Mugen 1 and both Eigou discs	12
+wave9-c03180	Ray-sphere offset checkpoints on Eigou 1	4
+wave9-c03313	Bit update and conditional clear across five discs	20
+wave9-c04259	Four-table copy and overlapping output across five discs	10
+wave9-c04684	AXL block reservation loop and register state across five discs	25

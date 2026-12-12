@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """progress.py: writes progress/progress.svg and progress/report.json (the README's progress meter).
 
-    python3 -I tools/progress.py [--db D/db] [--src D/src] [--out D/progress] [--readme README.md]
+    python3 -I tools/progress.py [--db D/db] [--src D/src] [--out D/progress] [--readme README.md] [--handoff HANDOFF.md] [--gaps gaps.tsv]
 
 Counts are per cluster: one cluster is one function of the game, shared by every disc it appears on, so code the
 five discs have in common counts once. Functions with no code (size 0) are left out of the totals.
@@ -104,11 +104,37 @@ def update_readme(path, report, latest, chart_name):
     path.write_text(before + start + '\n' + '\n'.join(lines) + '\n' + end + after, encoding='utf-8')
 
 
+def update_handoff(path, report):
+    """Refresh the generated measures without recording a new wave."""
+    text = path.read_text(encoding='utf-8')
+    start, end = '<!-- progress:begin -->', '<!-- progress:end -->'
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) >= text.index(end):
+        raise ValueError('expected one handoff progress block')
+    before, block = text.split(start)
+    block, after = block.split(end)
+    rows = [
+        ('Native functions', f"{report['functions_native']} of {report['functions_total']} "
+         f"({report['functions_native_pct']:.2f}%)"),
+        ('Native code bytes', f"{report['bytes_native_pct']:.2f}%"),
+        ('Verified on every applicable disc (L1)', f"{report['functions_verified_all_discs']} functions, "
+         f"{report['bytes_verified_all_discs_pct']:.2f}% of bytes"),
+    ]
+    block = block.replace('| Verified on all five discs (L1) |', '| Verified on every applicable disc (L1) |')
+    for label, value in rows:
+        prefix = f'| {label} |'
+        block, count = re.subn('^' + re.escape(prefix) + r'[^\n]*$', f'{prefix} {value} |', block, flags=re.M)
+        if count != 1:
+            raise ValueError(f'expected one handoff row for {label}')
+    path.write_text(before + start + block + end + after, encoding='utf-8')
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--db', default=os.path.join(D, 'db'))
     ap.add_argument('--src', default=os.path.join(D, 'src'))
     ap.add_argument('--out', default=os.path.join(D, 'progress'))
+    ap.add_argument('--gaps', type=Path, help='write outstanding L1 pairs, fewest remaining discs and largest functions first')
+    ap.add_argument('--handoff', type=Path, help='refresh the progress table without adding a wave')
     ap.add_argument('--readme', type=Path, help='replace the generated progress block in this README')
     a = ap.parse_args(argv)
 
@@ -131,11 +157,18 @@ def main(argv=None):
     native = sorted({r.cluster for r in rows if r.implemented and r.cluster in real})
     native_b = sum(size_of(real[c]) for c in native)
 
-    def all_pass(c):
-        discs = [d for d in T.DISC_ORDER if clusters[c][d] is not None]
-        return bool(discs) and all(verified.get((c, d)) == 'pass' for d in discs)
-
-    ver = [c for c in native if all_pass(c)]
+    applicable = {c: [d for d in T.DISC_ORDER if clusters[c][d] is not None] for c in native}
+    missing = {c: [d for d in applicable[c] if verified.get((c, d)) != 'pass'] for c in native}
+    ver = [c for c in native if applicable[c] and not missing[c]]
+    if a.gaps:
+        implementations = {r.cluster: r for r in rows if r.implemented}
+        with a.gaps.open('w', encoding='utf-8', newline='') as output:
+            writer = csv.writer(output, delimiter='\t', lineterminator='\n')
+            writer.writerow(('cluster', 'disc', 'entry', 'missing_discs', 'code_bytes', 'last_l1', 'name', 'source'))
+            for c in sorted(native, key=lambda k: (len(missing[k]), -size_of(real[k]), k)):
+                for d in missing[c]:
+                    writer.writerow((c, d, f'{clusters[c][d]:x}', len(missing[c]), size_of(real[c]),
+                                     verified.get((c, d), 'unobserved'), implementations[c].name, implementations[c].src))
     ver_b = sum(size_of(real[c]) for c in ver)
     try:
         batches = proof_batches(a.db)
@@ -171,6 +204,12 @@ def main(argv=None):
         'bytes_verified_all_discs_pct': round(p2, 2),
         'directed_proofs': {'batches': len(batches), 'checks_passed': proof_checks, 'latest_batch': latest},
     }
+    if a.handoff:
+        try:
+            update_handoff(a.handoff, report)
+        except (OSError, ValueError) as e:
+            print('progress: ' + str(e), file=sys.stderr)
+            return 1
     out = Path(a.out)
     if a.readme:
         revision = hashlib.sha256(svg.encode('utf-8')).hexdigest()[:16]

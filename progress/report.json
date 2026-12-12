@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 118996,
   "bytes_verified_all_discs_pct": 5.63,
   "directed_proofs": {
-    "batches": 53,
-    "checks_passed": 10590,
+    "batches": 59,
+    "checks_passed": 10696,
     "latest_batch": {
-      "id": "wave7-converted-stores",
-      "summary": "Converted store guest-state comparisons across five discs",
-      "checks_passed": 15
+      "id": "wave9-c04684",
+      "summary": "AXL block reservation loop and register state across five discs",
+      "checks_passed": 25
     }
   }
 }

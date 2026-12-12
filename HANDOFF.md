@@ -4,6 +4,58 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Current verification and Luna assignments
+
+Replayed six previously uncounted directed suites on runtime
+7338761. All 24 disc logs reproduced exactly. C00070 (a40b1a8)
+covers seven cases per disc, C03092 (df63308) four on three discs,
+and C03180 (34fcc84) four on Eigou 1. C03313 (e4665be) covers
+four cases per disc, C04259 (6f129ff) two and C04684 (cbf570c)
+five. These 106 comparisons are separate from Wave 9's generated
+return leaves and C04666's 40 checks. C05121 checked native and
+stock against the same expectations separately and is excluded.
+No gameplay rows changed.
+
+The merged gameplay ledger includes 227 new Mugen 1 gameplay
+passes and four audited Eigou 1 and Mugen 2 passes. The ledger has
+950 of 7,380 verified functions and 118,996 verified bytes. All 53
+available full-leaf archived pairs passed isolated replay. The two
+long gameplay retries use the full-leaf build, followed by the
+Zettai live-only native movie probe and Luna's e2C story route
+for 42 Eigou 2 gaps. Check the service results and seals before
+crediting any of these. The earlier zH crashed at the mouse-menu
+RAM scan at startup. zI isolates concurrent snapshot protection.
+
+Luna agents implemented C00139, C02292 and C03363 in the separate
+luna-shared-leaves checkout b7be936. All five generated registries
+preserve the existing 5,672 entries with exactly three additions
+per disc. All five linked builds and 6,186,197 checks passed. The nine receipt hashes verified.
+C00115 and C03385 are staged at a752b7f in luna-shared-callers.
+The separate luna-stock-check checkout 361b033 adds guest register
+and timing fixes and a four-case stock comparison per leaf and disc.
+Check all five logs and stock.sha256 before crediting any comparisons.
+The projection candidate af4a8f3 adds C02273 and C02295. The isolated
+luna-cg-proof candidate de95279 adds C00595 and expands the three-leaf
+fixture to five. Its 100 cases include the 60 from the earlier fixture.
+Only the 40 additional comparisons can be new if both runs pass.
+
+The caller fixture 7e71802 extends the same set to 140 comparisons.
+Use the corrected Mugen 1 C02273 pointer from a2e7dc6. The geometry
+checkout b5d1d74 includes this fix and three more staged routines,
+C01767, C02337 and C02338. Its linked build is queued.
+
+Use `python3 -IB tools/progress.py --gaps /tmp/ga2-gaps.tsv` to rank
+unverified gameplay pairs. Of 702 outstanding L1 pairs, 105 close a
+function with one more pass. Eigou 2 has 42, Mugen 1 has 39, Mugen 2
+has 14 and Zettai has 10. The first 42 match the queued e2C inventory.
+The separate verify_full_leaf_routes.py checks all 14 repaired targets
+using the same route inputs. Use verify mode on completed m2A and e1A.
+Fresh m1F and e2A captures are queued after zL.
+
+After a proof-only ledger change, run `python3 -IB tools/progress.py --handoff HANDOFF.md`
+to refresh the table without adding a wave. The verified figure requires
+a gameplay pass on every disc containing the function.
+
 ## Standing instructions (keep this section when rewriting the file)
 - **Current priority (user, 2026-12-09):** the full decompilation goal is active. Finish Wave 7 verification
   and publish its updated progress bar. Keep the queued formatter gameplay jobs deferred until the Wave 7
@@ -54,7 +106,7 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 |---|---|
 | Native functions | 1211 of 7380 (16.41%) |
 | Native code bytes | 8.28% |
-| Verified on all five discs (L1) | 692 functions, 4.15% of bytes |
+| Verified on every applicable disc (L1) | 950 functions, 5.63% of bytes |
 | Last merged wave | w7-covered (t27 and t28 subset), 2026-12-10 |
 <!-- progress:end -->
 
