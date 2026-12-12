@@ -58,3 +58,5 @@ wave9-c03180	Ray-sphere offset checkpoints on Eigou 1	4
 wave9-c03313	Bit update and conditional clear across five discs	20
 wave9-c04259	Four-table copy and overlapping output across five discs	10
 wave9-c04684	AXL block reservation loop and register state across five discs	25
+frontier-projection-c02356	Point projection and wrapper checks across five discs	20
+frontier-semaphore-callers	Semaphore callers and DMA state across five discs	75

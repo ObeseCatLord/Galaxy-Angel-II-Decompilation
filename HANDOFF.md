@@ -6,6 +6,13 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+Rechecked both original manifests for the projection and semaphore
+composition (97cfe1e, runtime 762dc74). All 15 rerun logs matched.
+Counted four C02356 projection cases and 15 C05084/C05090 semaphore
+cases per disc, including cycle equality. The 45 link-order cases
+remain uncredited because their logs show timing and volatile register
+differences. The 35 C00975 family cases were already recorded.
+
 Replayed six previously uncounted directed suites on runtime
 7338761. All 24 disc logs reproduced exactly. C00070 (a40b1a8)
 covers seven cases per disc, C03092 (df63308) four on three discs,
