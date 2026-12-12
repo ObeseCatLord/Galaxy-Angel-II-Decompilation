@@ -6,6 +6,22 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+Wave 9 work/w9-float-resume fc92904 on 673f52b is the
+current linked candidate. Both runs passed 6,245,510 checks,
+all five links, 769 runtime tests and host sound passed.
+See unit-proof.dxFI1u, linked.1UXjh5 and mutations.sha256.
+No new gameplay credit. Continue from this pin.
+
+C02794 and C02795 add 160 distinct comparisons over w9-split
+(16 per entry per disc) and 328 checkpoint visits. Count only
+the comparisons. verify_scale.py checks 2,260 retail bytes
+including callees. Negative C02794 selectors use the current
+index. The Mugen 2 result global is 0x2b8140. Both paths use
+0x3a83126e, one step below 0.001f. The earlier typed path
+failed ten checks. Both functions now share the dispatch
+source so thunkgen sees spin. Only their registrations changed
+and 50 malformed bindings were rejected.
+
 Replayed C07284 at 24424a2 for both Mugen discs and Eigou 2.
 Each log matched w7-title-stock-v2.sha256 including 48/48
 cycles. Count three direct comparisons once, separate from
@@ -42,8 +58,8 @@ recheck-save-init.GFKEHA for runtime and replay seals.
 Credit six direct comparisons once. The previous C01545
 wrapper and C01560 initializer counts are unchanged.
 
-Wave 9 work/w9-split 2340641 on 673f52b is the current
-linked candidate. Both runs passed 6,245,340 checks. All five
+The previous Wave 9 candidate was w9-split 2340641 on
+673f52b. Both runs passed 6,245,340 checks. All five
 binaries linked, 769 runtime tests and host sound passed.
 See unit-proof.2J3Qwn, linked.ctPEjo and mutations.sha256.
 
