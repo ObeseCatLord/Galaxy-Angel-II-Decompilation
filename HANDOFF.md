@@ -6,6 +6,14 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+Rechecked C06787 on Zettai and Mugen 2. The original
+1dc3e45 initializer and 327b3fc setup binaries reproduced
+the same three cases per disc at offsets 0, 8 and 12. Both
+sets of binary and log hashes verified. See the dossier
+recheck-save-init.GFKEHA for runtime and replay seals.
+Credit six direct comparisons once. The previous C01545
+wrapper and C01560 initializer counts are unchanged.
+
 Wave 9 work/w9-dispatch 968b935 on 7338761 is the current
 linked candidate. All five binaries linked. Both runs passed
 6,245,122 checks, plus 767 runtime tests and host sound.

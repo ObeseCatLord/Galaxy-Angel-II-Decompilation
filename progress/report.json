@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 119220,
   "bytes_verified_all_discs_pct": 5.64,
   "directed_proofs": {
-    "batches": 119,
-    "checks_passed": 24485,
+    "batches": 120,
+    "checks_passed": 24491,
     "latest_batch": {
-      "id": "wave9-axl-sdk-dispatch",
-      "summary": "AXL slot selection and SDK record clearing across five discs",
-      "checks_passed": 160
+      "id": "wave7-save-init-c06787",
+      "summary": "Save record initialization on Zettai and Mugen 2",
+      "checks_passed": 6
     }
   }
 }
