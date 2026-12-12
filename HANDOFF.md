@@ -6,8 +6,31 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-Wave 9 work/w9-reset-state 6bd279a on 673f52b is the current
-linked candidate. Both runs passed 6,248,267 checks, all five
+Wave 9 work/w9-heap 5bf8293 on 3ceefe4 is the current
+linked candidate. Both runs passed 6,250,092 checks, all five
+links, 772 runtime tests and host sound passed. See
+unit-proof.AP0Kd8, linked.C8jWyY and mutations.sha256.
+Gameplay validation remains pending.
+
+This isolated build adds 23 routines from 523885a. Runtime
+3ceefe4 combines the 85f1de0 scheduler with the split-delay
+emitter from 673f52b. The first compile lacked the semaphore
+API. See failed.sha256 and composed.sha256. All 45 allocator,
+semaphore and record-table targets passed twice. See
+stock.9GWRLi/stock-composed.sha256. C05621 now calls the
+shared C05643. The three roots matched 10,720 retail bytes.
+The audit rejected 600 invalid bindings and confirmed that
+all earlier registrations are unchanged.
+
+Only 140 new C05621 inputs per disc are credited. They cover
+44 top splits for counts 3 through 46, 47 cases with the
+heap lock already held, 46 nonempty wrapped counts and three
+exhausted allocations. The original 29 C05621/C05643 cases
+and all other regressions are excluded. The next caller to
+compose is C05622, using the shared table allocator.
+
+The previous candidate was w9-reset-state 6bd279a on 673f52b.
+Both runs passed 6,248,267 checks, all five
 links, 769 runtime tests and host sound passed. See
 unit-proof.eJsZvq, linked.rGmgj2 and mutations.sha256.
 Gameplay validation remains pending.
@@ -22,11 +45,23 @@ dispatches per clear and each taken memset loop edge once.
 The fixture compares both stack frames, save state and live
 registers at every checkpoint and all RAM on return.
 
-The separate word-stage.BMquLu check waits on the chart
-verifier for five sealed C01501 gameplay rows. It can only
-stage the additive change in work/w7-word-validated. Preserve
-the current master sources while map coverage still uses
-the exact 90107f6 source delta.
+Eigou 1 e1A reached 26,000 on 6d01dc6. All 14 targeted
+functions passed. C01501 now has sealed gameplay and replay
+on every disc, ten corrupt controls and a verified additive
+candidate at work/w7-word-validated (0232c2f). See the private
+word-stage.BMquLu stage.sha256 and verified.sha256. The
+independent chart check and the original five rows agree.
+This adds one native, one fully verified function and 36 bytes
+to each measure when merged. No directed cases are added.
+
+Keep master source paths at 90107f6 until ga2-decomp-map-coverage
+finishes. Its preflight still passes. Then revalidate against
+current master using check_postmap_word_chart.py, compare its
+five rows to word-stage.BMquLu/rechecked.tsv and apply just the
+four source, test and registry files from af0fb21. Merge those
+five L1 rows once and regenerate the reports and wave log on
+current master so all subsequent proof batches are retained.
+Do not replace the dashboard or handoff with an older snapshot.
 
 The previous candidate was w9-clears 0ae88e1 on 673f52b.
 Both runs passed 6,248,227 checks, all five
@@ -112,8 +147,7 @@ routine per disc add 300 comparisons and 695 checkpoint
 visits. These use ten destination offsets at 0x18000 with
 different registers and memory from the older three-case
 0x900000 fixture. Count no archived reruns. The audit checked
-860 retail bytes and rejected 150 invalid bindings. C01501
-still requires the separate sealed Wave 7 gameplay check.
+860 retail bytes and rejected 150 invalid bindings.
 
 The previous candidate was w9-visibility b5d281c on 673f52b.
 Both runs passed 6,245,724 checks, all five
@@ -189,16 +223,6 @@ addresses differ by 40 bytes. The single 28-case keyed row
 now names C01450. Credit the other 28 for its caller C01449.
 All eight logs match their sealed originals. See the private
 recheck-keyed.UjOfQw runtime and replay manifests.
-
-The original post-map C01501 checker expects no changes in
-tools. The chart change f7a8729 now differs. Its companion
-check_postmap_word_chart.py pins the exact generator in both
-trees and otherwise retains the same tests. Partial verification
-passed four pairs and ten mutation controls. The separate
-ga2-decomp-word-after-map-chart job waits for both previous
-jobs and requires the five verified.tsv rows to agree before
-writing after-map-chart.tsv in word-pair-check.eEM8sZ.
-The e1A gameplay receipt is still required.
 
 Rechecked C06787 on Zettai and Mugen 2. The original
 1dc3e45 initializer and 327b3fc setup binaries reproduced
@@ -417,11 +441,6 @@ the pending map coverage job.
 
 Mugen 2 reached 16,500 on 6d01dc6. The sealed m2A route
 verified 12 of 13 applicable targets, all 12 previously seen.
-C01501 has four paired passes, all five replays and linked units.
-Only e1A gameplay is still required for that function.
-The new Eigou 1 run targets 26,000. Recheck the full route
-and the five C01501 pairs before any merge.
-
 68251a3 passed all 140 C05549 conversions on 7338761.
 The fixture rejects redispatch while the native frame is parked.
 It observes 8 cycles before parking, 16 at resumed unpack and
@@ -498,7 +517,7 @@ Count 27 comparisons. All eight passing logs reproduced on
 af0fb21 and 63758b5 passed 6,186,172 and 6,187,045 linked checks.
 Both sets of five generated tables match preflight. Both builds
 passed C01501 replay on five discs and matching zC, m1F and e2A
-gameplay audits. The m2A and e1A receipts are still required.
+gameplay audits. The final m2A and e1A confirmations are recorded above.
 
 a1e7e55 passed three counter allocations and seven usage queries
 per disc. ad44a6f passed the aligned and unaligned C01583 record
@@ -555,12 +574,6 @@ checks the exact two-function addition before reporting old gaps.
 The corrected full-leaf build has 46 additional verified snapshot
 inputs awaiting replay, including the five timed memset pairs.
 
-C01501 is isolated at d46d4c5 on the accepted base. The source
-and all five registrations match a4e71ae and 6d01dc6. The private
-check_w7_word_pair.py --partial validated all five isolated replays
-and sealed zC, m1F and e2A gameplay checks. The d46d4c5 linked receipt passed
-6,186,142 checks and rehashed. Require e1A on 6d01dc6
-before using --out.
 The queued linked suite follows the Luna v0 repair bebefbe, whose
 ten sources and tests passed syntax checks for each disc.
 

@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 119220,
   "bytes_verified_all_discs_pct": 5.64,
   "directed_proofs": {
-    "batches": 135,
-    "checks_passed": 27744,
+    "batches": 136,
+    "checks_passed": 28444,
     "latest_batch": {
-      "id": "wave9-reset-state",
-      "summary": "Save and load reset through nested block clears",
-      "checks_passed": 40
+      "id": "wave9-heap",
+      "summary": "Record table allocation, recursive locks and exhausted heaps",
+      "checks_passed": 700
     }
   }
 }
