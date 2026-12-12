@@ -12,11 +12,11 @@ A function-by-function decompilation of the three Galaxy Angel II PlayStation 2 
 
 Verified means the native implementation passed gameplay lockstep on every disc where it appears.
 
-**16.44% merged** (1,213 native functions) · **27,384 directed proof checks** across 133 batches
+**16.44% merged** (1,213 native functions) · **27,704 directed proof checks** across 134 batches
 
-Latest proof batch · Direct memset alignment, tails and live register changes (+1,340 checks)
+Latest proof batch · Both block clear calls with live fill parameters (+320 checks)
 
-<p align="center"><a href="progress/progress-4438b0e71fd100e5.svg"><img src="progress/progress-4438b0e71fd100e5.svg" alt="Decompilation progress" width="600"></a></p>
+<p align="center"><a href="progress/progress-7d3d5752096f9e69.svg"><img src="progress/progress-7d3d5752096f9e69.svg" alt="Decompilation progress" width="600"></a></p>
 
 <!-- END GENERATED PROGRESS -->
 

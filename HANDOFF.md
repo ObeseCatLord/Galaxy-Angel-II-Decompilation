@@ -6,8 +6,25 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-Wave 9 work/w9-fill 88449c0 on 673f52b is the current
-linked candidate. Both runs passed 6,247,907 checks, all five
+Wave 9 work/w9-clears 0ae88e1 on 673f52b is the current
+linked candidate. Both runs passed 6,248,227 checks, all five
+links, 769 runtime tests and host sound passed. See
+unit-proof.OhEvZM, linked.YHDBh1 and mutations.sha256.
+Gameplay validation remains pending.
+
+C01603 and C01604 share a timed implementation. Their 60-byte
+bodies match within each disc, including both C05643 targets.
+All ten listings matched the executable bytes and 75 invalid
+bindings were rejected. New tests cover all 16 alignments with
+ordinary inputs and 16 more per entry with changed lengths,
+data and destinations after dispatch. The 320 comparisons
+include 55,240 checkpoints. The older Wave 7 trials at
+0x900000 were excluded. The next caller is C01562, which
+clears the save/load records and flag table. Require fresh
+gameplay for this composition.
+
+The previous candidate was w9-fill 88449c0 on 673f52b.
+Both runs passed 6,247,907 checks, all five
 links, 769 runtime tests and host sound passed. See
 unit-proof.Qj91c7, linked.Oh8Tn1 and mutations.sha256.
 Gameplay validation remains pending.
