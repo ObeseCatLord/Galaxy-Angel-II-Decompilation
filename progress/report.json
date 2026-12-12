@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 119220,
   "bytes_verified_all_discs_pct": 5.64,
   "directed_proofs": {
-    "batches": 120,
-    "checks_passed": 24491,
+    "batches": 121,
+    "checks_passed": 24699,
     "latest_batch": {
-      "id": "wave7-save-init-c06787",
-      "summary": "Save record initialization on Zettai and Mugen 2",
-      "checks_passed": 6
+      "id": "wave9-seek-range",
+      "summary": "Stream selection, seeking and AXL range updates on five discs",
+      "checks_passed": 208
     }
   }
 }

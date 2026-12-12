@@ -14,8 +14,25 @@ recheck-save-init.GFKEHA for runtime and replay seals.
 Credit six direct comparisons once. The previous C01545
 wrapper and C01560 initializer counts are unchanged.
 
-Wave 9 work/w9-dispatch 968b935 on 7338761 is the current
+Wave 9 work/w9-seek 6037deb on 7338761 is the current
 linked candidate. All five binaries linked. Both runs passed
+6,245,330 checks and all 767 runtime tests and host sound passed.
+See unit-proof.Vy0RTO, linked.U56Vnr and mutations.sha256.
+
+Count 208 new inputs across 13 physical entries of C02901,
+C02918 and C04665. The 498 additional checkpoints include
+changes to the seek target, byte and word indices, AXL entry,
+object, start and state. The byte comparison uses a signed LB
+and unsigned LBU. All 65 altered registrations were rejected.
+verify_retail.py checks 1,996 bytes. Exclude the previous 1,994
+inputs. Gameplay and replay remain open.
+
+The separate runtime candidate work/w9-delay 673f52b passed
+769 tests including two split delay-slot tests. Its receipt
+is receipt.cGabRA. Original generated listings are unchanged.
+Mugen 2 C02909 still needs a direct regenerated comparison.
+
+Wave 9 work/w9-dispatch 968b935 on 7338761 is the previous linked candidate. All five binaries linked. Both runs passed
 6,245,122 checks, plus 767 runtime tests and host sound.
 See unit-proof.GBKgyn, linked.CQWRzm and mutations.sha256.
 The first build f8d63ce included two headers declaring the same
