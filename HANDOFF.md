@@ -14,8 +14,22 @@ recheck-save-init.GFKEHA for runtime and replay seals.
 Credit six direct comparisons once. The previous C01545
 wrapper and C01560 initializer counts are unchanged.
 
-Wave 9 work/w9-seek 6037deb on 7338761 is the current
-linked candidate. All five binaries linked. Both runs passed
+Wave 9 work/w9-split 2340641 on 673f52b is the current
+linked candidate. Both runs passed 6,245,340 checks. All five
+binaries linked, 769 runtime tests and host sound passed.
+See unit-proof.2J3Qwn, linked.ctPEjo and mutations.sha256.
+
+Credit ten Mugen 2 C02909 inputs. verify_retail.py checks
+the 28-byte input against the hashed executable and both
+original fragments. GA2D_MUGEN2_RETURN_SLICE selects the
+private input for the opt-in proof. The emitter recovered
+the store at 0x1c0000 from executable memory. Split and
+contiguous emission matched exactly. The fixture rejected
+30 altered slices and five altered bindings. Exclude 2,202
+prior comparisons. No generated52 listings changed. This
+is a directed proof. Gameplay and replay remain outstanding.
+
+Wave 9 work/w9-seek 6037deb on 7338761 is the prior linked candidate. All five binaries linked. Both runs passed
 6,245,330 checks and all 767 runtime tests and host sound passed.
 See unit-proof.Vy0RTO, linked.U56Vnr and mutations.sha256.
 
@@ -30,7 +44,7 @@ inputs. Gameplay and replay remain open.
 The separate runtime candidate work/w9-delay 673f52b passed
 769 tests including two split delay-slot tests. Its receipt
 is receipt.cGabRA. Original generated listings are unchanged.
-Mugen 2 C02909 still needs a direct regenerated comparison.
+The new w9-split test uses this emitter for Mugen 2 C02909.
 
 Wave 9 work/w9-dispatch 968b935 on 7338761 is the previous linked candidate. All five binaries linked. Both runs passed
 6,245,122 checks, plus 767 runtime tests and host sound.
@@ -57,9 +71,8 @@ the previous 1,500 cases. C06793 now updates low slots directly.
 C03565 checks three loop edges and each nonzero handle call.
 C03736 reloads the color argument changed during dispatch.
 verify_retail.py checks 2,896 retail bytes including callees.
-Mugen 2 C02909 is uncredited. The generated JR at 0x1bfffc
-omits the SW at 0x1c0000 in the following block. Keep the
-native store and repair the reference before counting it.
+Mugen 2 C02909 was excluded from w9-slots and verified
+separately in w9-split.
 Wave 9 still needs gameplay and replay before merge.
 
 Wave 9 work/w9-scenes b146282 on 7338761 is the parent of w9-slots. All five binaries linked. The two runs
@@ -445,7 +458,7 @@ No gameplay rows changed.
 
 The merged gameplay ledger includes 227 new Mugen 1 gameplay
 passes and four audited Eigou 1 and Mugen 2 passes. The ledger has
-950 of 7,380 verified functions and 118,996 verified bytes. All 53
+952 of 7,380 verified functions and 119,220 verified bytes. All 53
 available full-leaf archived pairs passed isolated replay. The two
 long gameplay retries use the full-leaf build, followed by the
 Zettai live-only native movie probe and Luna's e2C story route
