@@ -6,11 +6,26 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-Wave 9 work/w9-float-resume fc92904 on 673f52b is the
-current linked candidate. Both runs passed 6,245,510 checks,
+Wave 9 work/w9-records 0139518 on 673f52b is the current
+linked candidate. Both runs passed 6,245,630 checks, all five
+links, 769 runtime tests and host sound passed. See
+unit-proof.zoYPQ1, linked.QeEc2j and mutations.sha256.
+Continue from this pin. Gameplay validation remains pending.
+
+C06784 on Zettai and Mugen 2 and C01561 on the other three
+discs add 80 comparisons over w9-float-resume. Count neither
+the 64,096 additional loop checkpoints nor 40 typed rechecks
+again. The first halfword precedes the overlapping key store.
+Eigou 1 starts the long OR block at +0xb0, not +0xb8.
+verify_retail.py checked 1,812 bytes and all loop bounds.
+Only the intended registrations changed, 25 mutations rejected.
+C01590 is already in the early suite. Do not recount it.
+
+The preceding candidate was w9-float-resume fc92904 on
+673f52b. Both runs passed 6,245,510 checks,
 all five links, 769 runtime tests and host sound passed.
 See unit-proof.dxFI1u, linked.1UXjh5 and mutations.sha256.
-No new gameplay credit. Continue from this pin.
+No new gameplay credit.
 
 C02794 and C02795 add 160 distinct comparisons over w9-split
 (16 per entry per disc) and 328 checkpoint visits. Count only

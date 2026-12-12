@@ -125,3 +125,4 @@ wave7-keyed-caller	Keyed update caller C01449 on four discs	28
 w7-memmove-c05642	Guest memmove overlap and alignment on five discs	60
 wave7-title-c07284	Title initialization on both Mugen discs and Eigou 2	3
 wave9-scene-floats	Scene selection and blend output on all five discs	160
+wave9-scene-records	Overlapping scene records and suspended merges on five discs	80
