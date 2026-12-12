@@ -40,4 +40,31 @@ gptr<void> Game_InitializeSceneTitle_C07284(gptr<void> self)
     return gptr<void>(self.addr + first + 4u);
 }
 
+// orig zettai 0x1a20d0, mugen-1 0x1afb50, mugen-2 0x1a3b70, eigou-1 0x1b5618, eigou-2 0x1b06e8; cluster C02565
+// Stores the disc's map-view static object address and the defaults in the listing's exact order.
+uint32_t Game_InitializeMapViewManager_C02565(gptr<void> self)
+{
+#if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
+    const uint32_t vtable = kData_MapViewVtable_C02565_Other;
+#else
+    const uint32_t vtable = kData_MapViewVtable_C02565_Zettai;
+#endif
+    field<uint32_t>(self, 0) = vtable;
+    field<uint32_t>(self, 0x30) = 1;
+#if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
+    field<uint32_t>(self, 0x38) = 0xB;
+    field<float>(self, 0x3C) = 1.0f;
+#else
+    field<float>(self, 0x38) = 1.0f;
+#endif
+    field<uint32_t>(self, 4) = 0;
+    field<uint32_t>(self, 0x28) = 0;
+#if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
+    field<uint32_t>(self, 0x34) = 0xB;
+#else
+    field<uint32_t>(self, 0x34) = 0;
+#endif
+    return vtable;
+}
+
 GA2_END_DISC_NS

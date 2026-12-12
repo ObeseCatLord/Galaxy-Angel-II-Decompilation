@@ -8,15 +8,15 @@ A function-by-function decompilation of the three Galaxy Angel II PlayStation 2 
 
 <!-- BEGIN GENERATED PROGRESS -->
 
-**12.87% of functions verified** (950 of 7,380) · **5.63% of code bytes verified**
+**12.90% of functions verified** (952 of 7,380) · **5.64% of code bytes verified**
 
 Verified means the native implementation passed gameplay lockstep on every disc where it appears.
 
-**16.41% merged** (1,211 native functions) · **13,002 directed proof checks** across 77 batches
+**16.44% merged** (1,213 native functions) · **13,002 directed proof checks** across 77 batches
 
 Latest proof batch · Timer shutdown with four states and both interrupt settings (+40 checks)
 
-<p align="center"><a href="progress/progress-a9346ec9eb10ffc7.svg"><img src="progress/progress-a9346ec9eb10ffc7.svg" alt="Decompilation progress" width="600"></a></p>
+<p align="center"><a href="progress/progress-f2ca233fbd568966.svg"><img src="progress/progress-f2ca233fbd568966.svg" alt="Decompilation progress" width="600"></a></p>
 
 <!-- END GENERATED PROGRESS -->
 

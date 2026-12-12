@@ -1210,3 +1210,5 @@ Game_ClearEventWord_C01439	C01439	u32(i64 event, i64 kind)	game/w_t28_small.cpp	
 Game_ClearEventWord_C06918	C06918	u32(i64 event, i64 kind)	game/w_t28_small.cpp	literal; 64-bit comparisons and LUI result preserved	
 Game_ClearEventWord_C02777	C02777	u32(i64 event, i64 kind)	game/w_t28_small.cpp	literal; 64-bit comparisons and LUI result preserved	
 Game_ClearEventWords_C03074	C03074	u32(i64 event, i64 kind)	game/w_t28_small.cpp	literal; two separate event-global stores and raw return register value	
+Game_InitializeMapViewManager_C02565	C02565	u32(gptr<void> self)	game/w_t28_init.cpp	literal; static-object pointer returned in v0; disc-specific defaults preserved	
+Game_SetColorBlendFromTable_C02885	C02885	u32(gptr<void> self)	game/w_t28_small.cpp	literal; invokes native halfword/table helpers and blend setter in original order	

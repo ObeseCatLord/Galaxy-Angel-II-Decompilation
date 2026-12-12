@@ -88,4 +88,18 @@ uint32_t Game_InitializeStaticBlendData_C02729(int64_t event, int64_t kind)
     return kData_GlobalData_C02729 + 0x48;
 }
 
+// orig zettai 0x1bdf60, mugen-1 0x1c1110, mugen-2 0x1bfa00, eigou-1 0x1c8388, eigou-2 0x1c1ca8; cluster C02885
+// Reads three low bytes in listing order, composes the color, reads table float 1, then calls Common_SetBlend.
+uint32_t Game_SetColorBlendFromTable_C02885(gptr<void> self)
+{
+    const uint32_t c0 = static_cast<uint16_t>(Common_GetHalfOfWord0Obj(self, 0)) & 0xFFu;
+    const uint32_t c2 = static_cast<uint16_t>(Common_GetHalfOfWord0Obj(self, 2)) & 0xFFu;
+    const uint32_t c1 = static_cast<uint16_t>(Common_GetHalfOfWord0Obj(self, 1)) & 0xFFu;
+    const uint32_t color = 0x80000000u + (c0 << 16) + (c1 << 8) + c2;
+    const float t = Common_GetTableFloat(gptr<uint32_t>(self.addr), 1);
+    const gptr<void> blend(field<uint32_t>(gptr<void>(kData_GlobalColorObject_C02885), 0));
+    Common_SetBlend(blend, 1, color, 1, t);
+    return 0;
+}
+
 GA2_END_DISC_NS

@@ -111,6 +111,41 @@ namespace tests
             GA2T_CHECK(rd(kData_GlobalData_C02729 + 0x54) == 0x3C8EFA34);
 #endif
         }
+        void mapAndBlend()
+        {
+            installArena();
+            constexpr uint32_t obj = 0x00820000, halves = 0x00830000, blend = 0x00850000;
+            wr(kObj, obj); wr(obj + 8, halves);
+            uint16_t h0 = 0x12, h1 = 0x34, h2 = 0x56;
+            std::memcpy(mem(halves + 2), &h0, 2); std::memcpy(mem(halves + 4), &h1, 2); std::memcpy(mem(halves + 6), &h2, 2);
+            // Both lookups use obj+8 as their table base: halfwords are at +2/+4/+6,
+            // and Common_GetTableFloat(self, 1) reads the float at +4+(1*4) = +8.
+            float t = 0.25f; std::memcpy(mem(halves + 8), &t, 4);
+            wr(kData_GlobalColorObject_C02885, blend);
+            GA2T_CHECK(Game_SetColorBlendFromTable_C02885(gptr<void>(kObj)) == 0);
+            GA2T_CHECK(rd(blend) == 1 && rd(blend + 4) == 1 && rd(blend + 8) == 0x80123456 && rd(blend + 0x10) == 0);
+            float actualT; std::memcpy(&actualT, mem(blend + 0xC), 4);
+            GA2T_CHECK(actualT == 0.25f);
+            const uint32_t ptr = Game_InitializeMapViewManager_C02565(gptr<void>(kObj));
+#if GA2_DISC_IS(ZETTAI)
+            constexpr uint32_t expected = 0x2D58B8;
+#elif GA2_DISC_IS(MUGEN_1)
+            constexpr uint32_t expected = 0x2F2090;
+#elif GA2_DISC_IS(MUGEN_2)
+            constexpr uint32_t expected = 0x2D7400;
+#elif GA2_DISC_IS(EIGOU_1)
+            constexpr uint32_t expected = 0x3002D0;
+#else
+            constexpr uint32_t expected = 0x2F3150;
+#endif
+            GA2T_CHECK(ptr == expected && rd(kObj) == expected);
+            GA2T_CHECK(rd(kObj + 4) == 0 && rd(kObj + 0x28) == 0 && rd(kObj + 0x30) == 1);
+#if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
+            GA2T_CHECK(rd(kObj + 0x34) == 0xB && rd(kObj + 0x38) == 0xB && rd(kObj + 0x3C) == 0x3F800000);
+#else
+            GA2T_CHECK(rd(kObj + 0x34) == 0 && rd(kObj + 0x38) == 0x3F800000);
+#endif
+        }
         void initializers()
         {
             installArena();
@@ -144,7 +179,7 @@ namespace tests
 #endif
         }
     }
-    int runW28SimpleStores() { flagStores(); eventHandlers(); staticBlendData(); initializers(); return 0; }
+    int runW28SimpleStores() { flagStores(); eventHandlers(); staticBlendData(); initializers(); mapAndBlend(); return 0; }
     GA2T_REGISTER(runW28SimpleStores);
 }
 GA2_END_DISC_NS

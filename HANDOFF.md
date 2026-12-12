@@ -6,6 +6,19 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+Map view C02565 and blend C02885 passed on every disc. The Zettai
+zD receipt uses 3a93470. The m1F, m2A, e1A and e2A receipts use
+65b3853. Both functions, all three common helpers and their generated
+registrations match the linked subset 90107f6. All ten snapshot hashes
+and replays verified, including three held-out samples. That leaves
+19 Wave 7 candidates. Reconcile future subsets with these two rows.
+
+The pending w7-covered routes use 9d5ce1d. The post-merge coverage
+checker compares that capture tree with its original master and
+checks the exact two-function addition before reporting old gaps.
+The corrected full-leaf build has 46 additional verified snapshot
+inputs awaiting replay, including the five timed memset pairs.
+
 C01501 is isolated at d46d4c5 on the accepted base. The source
 and all five registrations match a4e71ae and 6d01dc6. The private
 check_w7_word_pair.py --partial validated all five isolated replays
@@ -188,10 +201,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 1211 of 7380 (16.41%) |
-| Native code bytes | 8.28% |
-| Verified on every applicable disc (L1) | 950 functions, 5.63% of bytes |
-| Last merged wave | w7-covered (t27 and t28 subset), 2026-12-10 |
+| Native functions | 1213 of 7380 (16.44%) |
+| Native code bytes | 8.29% |
+| Verified on every applicable disc (L1) | 952 functions, 5.64% of bytes |
+| Last merged wave | w7-map-blend (map view and color blend), 2026-12-12 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

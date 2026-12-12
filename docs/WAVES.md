@@ -17,3 +17,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w5 | 2026-12-08 | t23 and t24 (game handlers) | 50 | L1 five discs, 250 rows pass, 0 mismatches | 1132 | Five completed gameplay scenarios and unit suites; per-cluster L1 coverage records completed samples. |
 | w6 | 2026-12-08 | t25 and t26 (game handlers) | 50 | L1 five discs, 250 rows pass, 0 mismatches | 1182 | Five completed gameplay scenarios and unit suites; per-cluster L1 coverage records completed samples. |
 | w7-covered | 2026-12-10 | t27 and t28 subset | 29 | 130 applicable pairs passed gameplay and isolated replay | 1211 | Functions retain the tested implementations and registry entries. Remaining Wave 7 pairs stay open. |
+| w7-map-blend | 2026-12-12 | map view and color blend | 2 | 10 gameplay checks and 10 isolated replays passed on five discs | 1213 | Original Zettai and composed Mugen and Eigou builds match the accepted functions, helpers and registrations. |
