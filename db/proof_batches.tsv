@@ -130,3 +130,4 @@ wave9-random-slot	Random slot selection and RNG refill on both Eigou discs	48
 wave9-scene-visibility	Conditional visibility and resumed part-table reads	48
 wave9-store-integration	Wave 7 stores and live reset loops in the combined build	300
 wave9-word-blocks	Resumed word blocks, flags, object fields and conversions	560
+wave9-effect	Post-effect initialization through four nested memory fills	48

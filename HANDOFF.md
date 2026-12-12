@@ -6,8 +6,27 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-Wave 9 work/w9-word-blocks eff8202 on 673f52b is the current
-linked candidate. Both runs passed 6,246,519 checks, all five
+Wave 9 work/w9-effect 05c9951 on 673f52b is the current
+linked candidate. Both runs passed 6,246,567 checks, all five
+links, 769 runtime tests and host sound passed. See
+unit-proof.CXK2db, linked.9b50dY and mutations.sha256.
+Gameplay validation remains pending.
+
+C01560 adds 48 distinct comparisons across Mugen 1 and
+both Eigou discs. The four word alignments take different
+paths through the four original C05643 calls. The fixture
+changes the fill value, record cursors, data, loop counts and
+group bases on resume. It compares 181,514 new checkpoints.
+The audit matched 1,200 retail bytes and rejected 30 invalid
+bindings. The first run at b147da7 matched final memory but
+failed intermediate state in all 48 cases. See failed.sha256.
+The byte-loop NOP delay slot must retain the last active
+branch PC. The fix in 05c9951 changes only src/lib/libc.cpp.
+See corrected.sha256. Do not reuse old gameplay receipts for
+this helper or its callers.
+
+The previous candidate was w9-word-blocks eff8202 on 673f52b.
+Both runs passed 6,246,519 checks, all five
 links, 769 runtime tests and host sound passed. See
 unit-proof.wJDp3W, linked.Tb9JpW and mutations.sha256.
 Gameplay validation remains pending.
@@ -19,8 +38,7 @@ The original 35 entries matched 1,892 retail bytes. The audit
 rejected 175 altered bindings. Sixteen new inputs per routine
 and disc add 560 comparisons and 2,985 checkpoint visits.
 These use the static fixture at 0x18000 instead of replaying
-the earlier three-case Wave 7 fixture at 0x900000. The next
-isolated initializer candidate is work/w9-effect b147da7.
+the earlier three-case Wave 7 fixture at 0x900000.
 Do not transfer gameplay credit from earlier builds.
 
 The previous candidate was w9-stores abf0351 on 673f52b.
