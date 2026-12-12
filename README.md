@@ -16,7 +16,7 @@ Verified means the native implementation passed gameplay lockstep on every disc 
 
 Latest proof batch · Mugen 2 model state with the recovered return delay store (+10 checks)
 
-<p align="center"><a href="progress/progress-f2ca233fbd568966.svg"><img src="progress/progress-f2ca233fbd568966.svg" alt="Decompilation progress" width="600"></a></p>
+<p align="center"><a href="progress/progress-2a05e51c447d70c4.svg"><img src="progress/progress-2a05e51c447d70c4.svg" alt="Decompilation progress" width="600"></a></p>
 
 <!-- END GENERATED PROGRESS -->
 

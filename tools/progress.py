@@ -45,6 +45,28 @@ def bar(y, label, done, total, detail, colour):
     ), pct
 
 
+def proof_history(batches, total):
+    """Cumulative comparisons by batch. No fixed denominator exists for directed tests."""
+    if not batches:
+        return ''
+    points = ['398,344']
+    count = 0
+    for i, batch in enumerate(batches, 1):
+        count += batch['checks_passed']
+        points.append(f'{398 + 178 * i / len(batches):.2f},{344 - 37 * count / total:.2f}')
+    latest = batches[-1]['checks_passed']
+    label = 'batch' if len(batches) == 1 else 'batches'
+    return (
+        '<path d="M20 293H580" stroke="#30363d"/>'
+        f'<text x="20" y="319" class="l">{total:,} directed proof checks</text>'
+        f'<text x="20" y="340" class="d">{len(batches):,} {label} · Latest batch +{latest:,}</text>'
+        '<g><title>Cumulative directed checks by batch</title>'
+        f'<polyline points="{" ".join(points)}" fill="none" stroke="#64c5e8" '
+        'stroke-width="2" stroke-linejoin="round"/>'
+        '<circle cx="576" cy="307" r="3" fill="#64c5e8"/></g>'
+    )
+
+
 def proof_batches(db):
     path = os.path.join(db, 'proof_batches.tsv')
     if not os.path.exists(path):
@@ -186,15 +208,16 @@ def main(argv=None):
                  f'{len(native):,} / {total_n:,} functions', '#4c9be8')
     b4, p4 = bar(234, 'Native code merged (bytes)', native_b, total_b,
                  f'{native_b:,} / {total_b:,} bytes', '#3fb37f')
+    height = 362 if batches else 300
     svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="600" height="{height}" viewBox="0 0 600 {height}">'
         '<style>'
         'text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#8b949e}'
         '.l{font-size:15px;font-weight:600;fill:#c9d1d9}.r{font-size:15px;font-weight:600;text-anchor:end;fill:#c9d1d9}'
         '.d{font-size:12px}.bg{fill:#30363d}'
         '</style>'
-        '<rect width="600" height="300" rx="10" fill="#0d1117"/>'
-        + b1 + b2 + b3 + b4 + '</svg>\n'
+        f'<rect width="600" height="{height}" rx="10" fill="#0d1117"/>'
+        + b1 + b2 + b3 + b4 + proof_history(batches, proof_checks) + '</svg>\n'
     )
     report = {
         'functions_total': total_n, 'functions_native': len(native), 'functions_native_pct': round(p3, 2),
