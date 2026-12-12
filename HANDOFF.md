@@ -6,6 +6,20 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+C01501 is isolated at d46d4c5 on the accepted base. The source
+and all five registrations match a4e71ae and 6d01dc6. The private
+check_w7_word_pair.py --partial validated all five isolated replays
+and sealed zC, m1F and e2A gameplay checks. Require m2A and e1A on
+6d01dc6 and the linked subset unit receipt before using --out.
+The queued linked suite follows the Luna v0 repair bebefbe, whose
+ten sources and tests passed syntax checks for each disc.
+
+All ten interrupt and shutdown logs reproduced at runtime 7338761.
+1661cd3 adds 18 mask wrapper cases and four direct syscall cases
+per disc. 6f12d43 adds eight EndTimer cases per disc. Exclude the
+45 timer controls per disc already in Wave 10 and the repeated mask
+wrapper calls in the shutdown fixture.
+
 Ten event and device logs reproduced byte for byte at runtime
 85f1de0. Default event candidate 2a28332 covers 636 unique entries
 across 159 wrappers twice each, with no overlap with Wave 12.

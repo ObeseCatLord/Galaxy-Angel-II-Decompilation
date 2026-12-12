@@ -74,3 +74,5 @@ sdk-thread-startup	Thread startup, status, queries and preemption across five di
 sdk-clear-stream	Memory clear and multistream calls across five discs	50
 sdk-dma-ipu-mpeg	DMA reset, environment, IPU and MPEG init across five discs	135
 default-event-wrappers	159 default event wrappers with normal and interrupted calls	1272
+sdk-intc-mask-leaves	Interrupt mask wrappers and syscall leaves across five discs	110
+sdk-endtimer-c05994	Timer shutdown with four states and both interrupt settings	40
