@@ -139,3 +139,6 @@ wave9-streams	Stream records, buffer flags and heap split boundaries	1450
 wave9-align	Aligned allocation, unsigned remainder and stream modes	3190
 wave9-files	File callbacks, ring cursors and delayed reads	1745
 wave9-terminal	Native terminal reads, signed limits and FILE wrappers	1345
+terminal-original-reads	Original ring, file stub, initialization and terminal read cases	275
+terminal-original-writes	Deci2 send, packet, FILE write and receive cases	165
+terminal-original-diagnostics	Serial emitter and diagnostic wrapper comparisons	35

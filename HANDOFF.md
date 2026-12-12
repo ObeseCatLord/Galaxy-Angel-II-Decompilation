@@ -6,13 +6,66 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-Wave 9 work/w9-terminal e20e4b4 on feba6a6 is the current
-linked candidate. Both runs passed 6,250,092 checks, all five
-links, 773 runtime tests and host sound passed. See
+The historical-terminal.LV6n53 audit recovered 475 stock
+comparisons missing from the ledger. Re-run verify.py against
+checked.log and check verified.sha256. Per disc the original
+24 ring and stub cases, 17 native reads, six initializers and
+eight FILE reads were excluded from wave9-files and wave9-terminal.
+The other suites add eight send, nine packet, seven FILE write,
+nine receive, five emitter and two wrapper cases per disc.
+The four callback integrations already counted in terminal-callback
+are excluded. Replays, forced checkpoints and lockstep subchecks
+receive no extra credit. All original inputs in the sendpoll
+suite are now accounted for. Credit only 126 new ring checks
+per disc after validating the extended callback suite.
+
+The formatter candidate in work/w9-formatter is a8daa0e on
+ccb3529. All 16 generator tests passed. The five tables retain
+every previous entry and register five more each. The verifier
+rejected 190 altered tables and checked 63 retail bodies per
+disc. See full.sha256, mutations.sha256 and retail.sha256.
+ga2-decomp-w9-formatter waits for the callback sequence before
+unit, stock and link checks. Only the 50 new string width and
+precision inputs per disc are candidates for additional credit.
+
+Focused L1 work is in the private dossier focused-l1.IcOV9K.
+The 198 missing pairs with positive original profile counts
+split into 15 selections, three per disc. Direct callees run
+separately from their callers. The first layer targets 145
+pairs. All three layers together could complete 30 functions.
+These are projections. The Zettai pilot selects 19 entries.
+ga2-decomp-w7-focused-pilot waits for the shared game lock.
+ga2-decomp-w7-focused-sweep waits for the pilot and repaired
+Zettai zD, then checks the pilot seal before starting. Use
+python3 -IB review.py inside the dossier to check paired
+evidence against logs. Reconcile source changes after 8205df0
+before exporting any new rows. Do not count archived snapshot
+indexes as L1. The older selective gameplay logs are missing.
+
+The separate w7-five-stores candidate b309b29 on 1bad7b7
+adds C01697, C02280, C02717, C02906 and C06491. All 25
+bindings match 6d01dc6 and 30 syntax checks passed. The
+audit verified 20 L0 and 18 matching L1 results. C02280 needs
+m1F and e2A on 6d01dc6. All five need Zettai replay and
+gameplay on that build. qualify.py refuses incomplete sets.
+Linked tests are in progress. Keep these changes isolated.
+
+Wave 9 w9-sendpoll 0304ee3 on 972d5ed passed 6,250,092
+checks twice. See unit-proof.8Fj9iL and send-check.HaADJ6.
+All 185 stock comparisons, 40 exact checks and ten replay
+controls passed. The 95-target regression suite is waiting
+for the build lock. Exclude repeated proofs, especially the
+earlier terminal-callback batch. The next candidate is
+w9-deci-callback c1bc9ef on a574216. It adds five routines
+and 126 new callback cases per disc. ga2-decomp-w9-deci-sequence
+checks the preceding
+results before linking and running the next suite.
+
+Wave 9 work/w9-terminal e20e4b4 on feba6a6 is the last
+fully linked candidate. Both runs passed 6,250,092 checks,
+all five links, 773 runtime tests and host sound passed. See
 unit-proof.Vw7crT, linked.Yj5d3F and stock.B3JITl/stock.sha256.
-All 85 stock targets passed twice. Gameplay validation remains
-pending. Next inspect 8d64bd4..5445238 and runtime 7e702fa
-for send request, poll and terminal callback behavior.
+All 85 stock targets passed twice. Gameplay remains pending.
 
 The candidate extends w9-files c6b854c with C05834, C06032,
 C05835, C05797, C05725 and C05664 from 8d64bd4. Runtime
