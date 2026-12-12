@@ -6,6 +6,19 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+Replayed C04932 (29016be) with the same binary in stock and native
+modes on each disc. All 80 packet records matched each other and the
+sealed originals, including register, frame, output and cycle fields.
+Count the 16 cases per disc once across fastpass modes.
+
+On runtime 7338761, 25 timer logs matched their passing originals.
+Per disc, C06001 (403ef7c) covers eight mode and overflow cases,
+C06002 (f9268a3) eight mode and interrupt cases, C06004/C06008
+(850c46a) seven allocation and query cases, C06013 (ec5e167) seven
+handle cases and C06016 (5243063) five. These 175 comparisons have
+different entry points from the 230 Wave 10 checks. No nested calls
+or repeated logs count as extra cases. Gameplay coverage is unchanged.
+
 Replayed C02022 (396a439, runtime 762dc74). All 200 comparisons
 reproduced the sealed logs. Credit 145 new comparisons. Each disc
 adds three point cases, two getters, two extensions, two truncations,

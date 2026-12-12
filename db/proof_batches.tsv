@@ -61,3 +61,9 @@ wave9-c04684	AXL block reservation loop and register state across five discs	25
 frontier-projection-c02356	Point projection and wrapper checks across five discs	20
 frontier-semaphore-callers	Semaphore callers and DMA state across five discs	75
 frontier-c02022	Point selection, getters and arithmetic across five discs	145
+axl-c04932	AXL packet selection and output across five discs	80
+timer-c06001	Timer reads, overflow and register state across five discs	40
+timer-c06002	Timer system time and interrupt state across five discs	40
+timer-c06004-c06008	Timer allocation and query wrappers across five discs	35
+timer-c06013	Timer handle and interrupt paths across five discs	35
+timer-c06016	Timer handle validation and running state across five discs	25
