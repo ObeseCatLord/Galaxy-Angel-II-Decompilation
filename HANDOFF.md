@@ -6,8 +6,22 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-Wave 9 work/w9-slots d2b73d4 on 7338761 is the current
-linked candidate. Both runs passed 6,244,962 checks. All
+Wave 9 work/w9-dispatch 968b935 on 7338761 is the current
+linked candidate. All five binaries linked. Both runs passed
+6,245,122 checks, plus 767 runtime tests and host sound.
+See unit-proof.GBKgyn, linked.CQWRzm and mutations.sha256.
+The first build f8d63ce included two headers declaring the same
+data symbol. The corrected test uses the AXL state block.
+See failed.sha256 and corrected.sha256.
+
+Count 160 new C04651 and C05630 inputs across all five discs.
+The 240 dispatch checkpoints include changes to the live
+record, slot value, state address and state argument. All 50
+altered registrations were rejected. verify_retail.py checks
+1,420 bytes in the callers and their three callees. Exclude
+the previous 1,834 inputs. Gameplay and replay remain open.
+
+Wave 9 work/w9-slots d2b73d4 on 7338761 is the parent of w9-dispatch. Both runs passed 6,244,962 checks. All
 five binaries linked, 767 runtime tests and host sound passed.
 See unit-proof.qYq6MC, linked.fOp93C and mutations.sha256.
 All 155 registration mutations were rejected.

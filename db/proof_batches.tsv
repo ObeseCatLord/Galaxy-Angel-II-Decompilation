@@ -117,3 +117,4 @@ wave9-copy-resume	Repeated copy and live register changes during loops	270
 wave9-layout-statics	Layout, bounds, product and scene state across five discs	410
 wave9-scene-state	Scene and object state with flag dispatch on five discs	1090
 wave9-scene-slots	Scene slots, model state, color and particle dispatch	334
+wave9-axl-sdk-dispatch	AXL slot selection and SDK record clearing across five discs	160
