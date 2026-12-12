@@ -6,6 +6,26 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+e534a4d passed all six C02337 cases on all five discs. The
+collector now matches full RAM, R5900 state, and cycles with
+stock counts of 2, 0, 1, 1, 0 and 0. C01767 and C02338 still
+fail. Count only the 30 collector comparisons.
+
+1682322 passed nine C03414 cases per applicable disc, including
+second span, between spans and exhausted list. The stock and
+native states agree at the forced gap-loop resumes and return.
+Count 27 comparisons. All eight passing logs reproduced on
+7338761. The linked unit suites are separate from these proofs.
+
+400d158 fixes the vector terminator and tests the self-timed
+C05671 thunk. The ten uninterrupted cases per disc pass, but
+seven scheduled cases per disc disagree on timing. No credit.
+
+af0fb21 and 63758b5 passed 6,186,172 and 6,187,045 linked checks.
+Both sets of five generated tables match preflight. Both builds
+passed C01501 replay on five discs and matching zC, m1F and e2A
+gameplay audits. The m2A and e1A receipts are still required.
+
 a1e7e55 passed three counter allocations and seven usage queries
 per disc. ad44a6f passed the aligned and unaligned C01583 record
 copies with eight checkpoints each, plus two early returns per
@@ -16,13 +36,6 @@ and zero entry charge. The old entry charge was 16 on Mugen 2 and
 both Eigou discs. The composed stock and unit tests follow the
 Wave 7 integration tests. Require the fresh linked receipts before
 using the candidate. Keep the older gameplay checkouts intact.
-
-af0fb21 adds the isolated setter after map and blend. 63758b5 adds
-the post-effect initializer and timed memset on top. All 60 syntax
-checks and 15 plus 23 registration comparisons passed. Linked tests
-are running in order. Previous isolated receipts alone cannot prove
-these combined builds. C03414 at 8648599 checks both gap backedges
-and measures cycles from guest entry. No C03414 credit yet.
 
 Timer getters C06015 and C06017 at 45ccefc passed six cases each
 on all five discs. C05121 at 6bfe98b compares machine state and GIF

@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 119220,
   "bytes_verified_all_discs_pct": 5.64,
   "directed_proofs": {
-    "batches": 97,
-    "checks_passed": 16390,
+    "batches": 99,
+    "checks_passed": 16447,
     "latest_batch": {
-      "id": "record-copy-c01583",
-      "summary": "Aligned and unaligned record copies and early returns",
-      "checks_passed": 20
+      "id": "slot-gap-c03414",
+      "summary": "Slot animation and resumed time span scans on three discs",
+      "checks_passed": 27
     }
   }
 }

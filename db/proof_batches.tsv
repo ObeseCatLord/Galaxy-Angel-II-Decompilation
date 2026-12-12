@@ -96,3 +96,5 @@ timer-c06015-c06017	Timer base time and count getters on five discs	60
 gs-reset-c05121	Graphics reset state and ordered callbacks on five discs	5
 timer-c06003-c06007	Counter allocation and usage queries on five discs	50
 record-copy-c01583	Aligned and unaligned record copies and early returns	20
+geometry-c02337	Projected item collection and clipping on five discs	30
+slot-gap-c03414	Slot animation and resumed time span scans on three discs	27
