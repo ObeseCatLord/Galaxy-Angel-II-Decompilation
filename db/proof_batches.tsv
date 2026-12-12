@@ -102,3 +102,5 @@ seven-leaves-callers	Entry lookup, field setters and candidate checks on five di
 strcmp-c05671	String comparison through scheduler interruptions on five discs	90
 geometry-c02338	Projected item filtering and duplicate handling on five discs	50
 geometry-c01767	Grid lookup and triangle checks on five discs	30
+listing-c00371-wrappers	Listing lookup and scalar and float wrappers on five discs	90
+event-word-direct	Direct event word handlers with five argument pairs per entry	765

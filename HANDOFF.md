@@ -6,18 +6,49 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-bebefbe on runtime 7602a17 passed 28 comparisons per disc for
-C00139, C02292, C03363, C00595, C02295, C00115 and C03385.
-The linked suite passed 6,186,552 checks. All five generated bindings and rerun logs matched exactly.
-The earlier subsets failed on the upper half of v0. Count the
-140 comparisons once. The isolated 7aa5d29 on the map and blend
-baseline regenerates the same five bindings. Require its linked
-tests and stock rerun on 7338761 before considering gameplay.
-It excludes C02273, whose Mugen 1 address needs a2e7dc6.
+8c5e4b4 passed all 765 direct handler comparisons on 7338761.
+The 62 functions have 153 applicable entries. Each was checked
+on exact input, two mismatches and two high-bit aliases. All five
+logs reproduced and 25 altered registrations were rejected.
+These enter the handler directly. Exclude the 1,272 previously
+counted wrapper calls. Direct entries now retain the last BNE.
+Use fresh gameplay for changed bodies. The queued 85737ef capture
+does not establish gameplay equivalence for 8c5e4b4.
 
-f12883d checks 18 listing cases per disc including unknown types,
-inverted bounds, empty lists and consecutive misses. Require all
-RAM, complete context and cycle equality. No credit yet.
+461d5de passed 90 listing comparisons on 7338761. All five logs
+and regenerated bindings reproduced. Count 18 cases per disc
+including empty and duplicate lists, consecutive misses, unknown
+types, inverted bounds, wrapper calls, whole RAM and guest state.
+
+bfb3951 separately stages the 100 t23 through t26 handlers
+on 0201a09. The 500 matching registrations are on master but
+the direct branch state change is isolated. No proof credit yet.
+
+85737ef stages the 159 default event wrappers and 62 handlers
+against d44c54d. All 789 physical entries occur in the stock
+profiles. Of the 159 distinct callees, 100 are already on master
+and 59 are in the handler set. Wave 9 through Wave 14 already
+contain those 62 handlers. Do not add the same source twice.
+The sealed event plan follows Wave 7. It selects wrappers and
+handlers separately on the standard five routes and requires
+a positive gameplay check, a replay and mutation controls for
+each applicable pair. The 1,272 wrapper comparisons already count.
+
+7aa5d29 on 7338761 passed 6,186,387 linked checks. C00139,
+C02292, C03363, C00595, C02295, C00115 and C03385 have matching
+bindings and all 140 comparisons reproduced the bebefbe logs.
+Exclude these reruns. C02273 still needs the Mugen 1 address
+from a2e7dc6 before integrating it.
+
+52f4369 brings all three geometry routines onto f003635.
+The five geometry bindings match 04d5948. The older standalone
+branches failed to compile their Wave 9 test fixtures. Use the
+combined run for the 137 geometry and time span regressions.
+
+The timed post-effect checker confirmed the C01560 source,
+registrations and three replay receipts on 63758b5. Require
+fresh gameplay on the matching build and the five C05643
+dependency replays. Older untimed gameplay cannot close it.
 
 04d5948 on 7338761 passed 110 geometry comparisons. All 15 logs
 reproduced exactly with matching bindings. C02338 contributes
@@ -102,8 +133,9 @@ inputs awaiting replay, including the five timed memset pairs.
 C01501 is isolated at d46d4c5 on the accepted base. The source
 and all five registrations match a4e71ae and 6d01dc6. The private
 check_w7_word_pair.py --partial validated all five isolated replays
-and sealed zC, m1F and e2A gameplay checks. Require m2A and e1A on
-6d01dc6 and the linked subset unit receipt before using --out.
+and sealed zC, m1F and e2A gameplay checks. The d46d4c5 linked receipt passed
+6,186,142 checks and rehashed. Require m2A and e1A on 6d01dc6
+before using --out.
 The queued linked suite follows the Luna v0 repair bebefbe, whose
 ten sources and tests passed syntax checks for each disc.
 
