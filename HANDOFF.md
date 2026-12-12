@@ -6,11 +6,25 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-Wave 9 work/w9-records 0139518 on 673f52b is the current
-linked candidate. Both runs passed 6,245,630 checks, all five
+Wave 9 work/w9-ranges 557a3e5 on 673f52b is the current
+linked candidate. Both runs passed 6,245,676 checks, all five
+links, 769 runtime tests and host sound passed. See
+unit-proof.TkySGU, linked.nz8xZU and mutations.sha256.
+Gameplay validation remains pending.
+
+C03809 adds 24 comparisons per Eigou disc. Other modes draw
+once without consulting limits. Mode 2 clamps and orders the
+bounds and consumes one draw unless the bounds coincide.
+The branch past the final JAL skips a second draw. Count 48
+inputs once. The 9,324 additional checkpoint visits include
+both RNG refill loops and resumed cursor changes. Checked
+768 retail bytes and rejected ten corrupted registrations.
+
+The previous candidate was w9-records 0139518 on 673f52b.
+Both runs passed 6,245,630 checks, all five
 links, 769 runtime tests and host sound passed. See
 unit-proof.zoYPQ1, linked.QeEc2j and mutations.sha256.
-Continue from this pin. Gameplay validation remains pending.
+Gameplay validation remains pending.
 
 C06784 on Zettai and Mugen 2 and C01561 on the other three
 discs add 80 comparisons over w9-float-resume. Count neither
