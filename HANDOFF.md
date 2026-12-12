@@ -6,6 +6,31 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+Mugen 2 reached 16,500 on 6d01dc6. The sealed m2A route
+verified 12 of 13 applicable targets, all 12 previously seen.
+C01501 has four paired passes, all five replays and linked units.
+Only e1A gameplay is still required for that function.
+The new Eigou 1 run targets 26,000. Recheck the full route
+and the five C01501 pairs before any merge.
+
+68251a3 passed all 140 C05549 conversions on 7338761.
+The fixture rejects redispatch while the native frame is parked.
+It observes 8 cycles before parking, 16 at resumed unpack and
+32 on return. Uninterrupted returns take 16. All five bindings
+and logs reproduced. Count 70 forced parks and 35 uninterrupted
+cases after excluding the seven inputs per disc shared with
+21ec61d. The old 56bb08d fixture lacked the target at resume.
+Do not count its missing-target logs or the 6deaa8e timing failures.
+
+820ee4a reproduced all 4,537 comparisons across 15 binaries,
+passed 6,187,075 linked checks, 767 host tests and the sound suite.
+All build receipts rehashed. Its sealed 321-function gameplay
+job replaces the waiting 85737ef job after the same zD run.
+The 1,289 profiled entries comprise 636 wrapper entries and
+653 direct handlers. Verify both selections on all five discs
+and replay with corrupt controls before promoting changed code.
+The 62 newer handlers are already staged on Waves 9 through 14.
+
 bfb3951 on 7338761 passed 2,500 direct comparisons for the
 100 t23 through t26 handlers. All 500 stock entries are distinct
 from the previous 153 direct entries and 636 wrapper addresses.
@@ -13,38 +38,17 @@ The five logs reproduced byte for byte and 25 altered registrations
 were rejected. The corrected branch state is still isolated.
 These 100 handlers already count toward the gameplay percentage.
 
-820ee4a on 862dce1 integrates both direct sets with all 159
-wrappers. Confirmed all 15 bindings match the isolated proofs.
-All 1,289 entries are in the five stock profiles. The integrated
-plan selects wrappers separately from handlers on every disc.
-Require linked receipts, L1 and L0 with corrupt controls before
-promoting the corrected source. The combined build is queued.
-85737ef passed 6,187,075 linked checks, 767 host checks, sound,
-and 1,272 wrapper regressions. Its build receipts rehashed.
-
 8c5e4b4 passed all 765 direct handler comparisons on 7338761.
 The 62 functions have 153 applicable entries. Each was checked
 on exact input, two mismatches and two high-bit aliases. All five
 logs reproduced and 25 altered registrations were rejected.
 These enter the handler directly. Exclude the 1,272 previously
 counted wrapper calls. Direct entries now retain the last BNE.
-Use fresh gameplay for changed bodies. The queued 85737ef capture
-does not establish gameplay equivalence for 8c5e4b4.
 
 461d5de passed 90 listing comparisons on 7338761. All five logs
 and regenerated bindings reproduced. Count 18 cases per disc
 including empty and duplicate lists, consecutive misses, unknown
 types, inverted bounds, wrapper calls, whole RAM and guest state.
-
-85737ef stages the 159 default event wrappers and 62 handlers
-against d44c54d. All 789 physical entries occur in the stock
-profiles. Of the 159 distinct callees, 100 are already on master
-and 59 are in the handler set. Wave 9 through Wave 14 already
-contain those 62 handlers. Do not add the same source twice.
-The sealed event plan follows Wave 7. It selects wrappers and
-handlers separately on the standard five routes and requires
-a positive gameplay check, a replay and mutation controls for
-each applicable pair. The 1,272 wrapper comparisons already count.
 
 7aa5d29 on 7338761 passed 6,186,387 linked checks. C00139,
 C02292, C03363, C00595, C02295, C00115 and C03385 have matching
@@ -146,7 +150,7 @@ C01501 is isolated at d46d4c5 on the accepted base. The source
 and all five registrations match a4e71ae and 6d01dc6. The private
 check_w7_word_pair.py --partial validated all five isolated replays
 and sealed zC, m1F and e2A gameplay checks. The d46d4c5 linked receipt passed
-6,186,142 checks and rehashed. Require m2A and e1A on 6d01dc6
+6,186,142 checks and rehashed. Require e1A on 6d01dc6
 before using --out.
 The queued linked suite follows the Luna v0 repair bebefbe, whose
 ten sources and tests passed syntax checks for each disc.
