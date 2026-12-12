@@ -12,11 +12,6 @@ inputs and 160 seeded inputs against 192bd82 and c49a8cd.
 Only the additional 38 pairs per disc were in wave9-align.
 See verified.sha256 and audit.log for the full partition.
 
-The C01501 qualification on 9659805 is in word-recovered.GFdcmU.
-The recheck passed all five gameplay rows, five isolated
-replays and ten corrupt controls. The branch at 6594720
-predates the remainder batch. Preserve the current ledger.
-
 The historical-terminal.LV6n53 audit recovered 475 stock
 comparisons missing from the ledger. Re-run verify.py against
 checked.log and check verified.sha256. Per disc the original
@@ -27,17 +22,29 @@ nine receive, five emitter and two wrapper cases per disc.
 The four callback integrations already counted in terminal-callback
 are excluded. Replays, forced checkpoints and lockstep subchecks
 receive no extra credit. All original inputs in the sendpoll
-suite are now accounted for. Credit only 126 new ring checks
-per disc after validating the extended callback suite.
+suite are now accounted for. See also callback-string.MRwvVq for
+the two subsequent batches. Its verify.py reproduces checked.log.
 
-The formatter candidate in work/w9-formatter is a8daa0e on
-ccb3529. All 16 generator tests passed. The five tables retain
-every previous entry and register five more each. The verifier
+Wave 9 w9-formatter 097ae4b on ccb3529 passed 6,250,092
+checks twice, all 100 stock targets twice, all five links,
+773 runtime tests and host sound. See unit-proof.s06BkC,
+stock.rLwHru and linked.fuOteK. On all five discs, 50 new
+string cases passed stock, native and exact lockstep checks.
+Retail pads "ok" to "0ok" for %.3s before field alignment.
+The independent expectation was corrected from the captured
+bytes in failed-b8a9076/probe.log. All terminal test targets
+need the formatter arithmetic sources. The table verifier
 rejected 190 altered tables and checked 63 retail bodies per
-disc. See full.sha256, mutations.sha256 and retail.sha256.
-ga2-decomp-w9-formatter waits for the callback sequence before
-unit, stock and link checks. Only the 50 new string width and
-precision inputs per disc are candidates for additional credit.
+disc. Fresh gameplay is still needed.
+
+The earlier w9-deci-callback c1bc9ef on a574216 passed
+the same unit, stock and linked tests. See unit-proof.a7OuxX,
+stock.okf5cA and linked.jErBnd. Two receive events, eight
+cursors and eight lengths give 128 combinations. Two were
+already in the 11 original cases. The 126 new comparisons
+per disc passed exact lockstep. The w9-sendpoll candidate
+0304ee3 passed 95 targets twice and all linked tests. See
+stock.eopnBw and linked.WRg6u1. Count no repeated cases.
 
 Focused L1 work is in the private dossier focused-l1.IcOV9K.
 The 198 missing pairs with positive original profile counts
@@ -45,7 +52,7 @@ split into 15 selections, three per disc. Direct callees run
 separately from their callers. The first layer targets 145
 pairs. All three layers together could complete 30 functions.
 These are projections. The Zettai pilot selects 19 entries.
-ga2-decomp-w7-focused-pilot waits for the shared game lock.
+ga2-decomp-w7-focused-pilot timed out before starting a game.
 ga2-decomp-w7-focus-lock-recovery retries only on the exact
 lock timeout before any capture. It waits for the running
 game, repaired zD and the previous sweep to exit first.
@@ -62,40 +69,9 @@ bindings match 6d01dc6 and 30 syntax checks passed. The
 audit verified 20 L0 and 18 matching L1 results. C02280 needs
 m1F and e2A on 6d01dc6. All five need Zettai replay and
 gameplay on that build. qualify.py refuses incomplete sets.
-Linked tests are in progress. Keep these changes isolated.
-
-Wave 9 w9-sendpoll 0304ee3 on 972d5ed passed 6,250,092
-checks twice. See unit-proof.8Fj9iL and send-check.HaADJ6.
-All 185 stock comparisons, 40 exact checks and ten replay
-controls passed. The 95-target regression suite is waiting
-for the build lock. Exclude repeated proofs, especially the
-earlier terminal-callback batch. The next candidate is
-w9-deci-callback c1bc9ef on a574216. It adds five routines
-and 126 new callback cases per disc. ga2-decomp-w9-deci-sequence
-checks the preceding
-results before linking and running the next suite.
-
-Wave 9 work/w9-terminal e20e4b4 on feba6a6 is the last
-fully linked candidate. Both runs passed 6,250,092 checks,
-all five links, 773 runtime tests and host sound passed. See
-unit-proof.Vw7crT, linked.Yj5d3F and stock.B3JITl/stock.sha256.
-All 85 stock targets passed twice. Gameplay remains pending.
-
-The candidate extends w9-files c6b854c with C05834, C06032,
-C05835, C05797, C05725 and C05664 from 8d64bd4. Runtime
-feba6a6 preserves the split emitter and matches 7c6389e in
-ps2xRuntime. The audit preserved all prior entries, rejected
-150 bad bindings and verified 4,780 original bytes across
-five discs. See full.sha256, mutations.sha256 and retail.sha256.
-
-Each disc passed 240 stock, ring-only and native comparisons.
-Exclude the 17 historical inputs. The 71 cases previously
-checked only with the original read loop now test native
-C05834. Another 96 test signed 64-bit limits and 56 test
-refills. Of 54 exact-charge FILE checks, 46 are new. Count
-269 comparisons per disc once. Initialization, warm and cold
-isolated replays passed and incorrect warm and cold return
-values were rejected. All reruns and control tests are excluded.
+The linked suite passed 6,186,237 checks with zero failures.
+See unit-proof.eOCBph. Its ten generated files match.
+Keep these five functions isolated until all 25 pairs pass.
 
 Zettai zI completed at 25,200 on 65b3853. The validator
 initially expected the wrong playback marker. The saved

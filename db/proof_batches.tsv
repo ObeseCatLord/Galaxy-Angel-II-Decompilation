@@ -143,3 +143,5 @@ terminal-original-reads	Original ring, file stub, initialization and terminal re
 terminal-original-writes	Deci2 send, packet, FILE write and receive cases	165
 terminal-original-diagnostics	Serial emitter and diagnostic wrapper comparisons	35
 umod-original	Unsigned remainder register, stack and cycle comparisons	920
+wave9-callback	Deci2 receive events, ring cursors and packet sizes	630
+wave9-format-string	Diagnostic string width, alignment and precision	250

@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 119220,
   "bytes_verified_all_discs_pct": 5.64,
   "directed_proofs": {
-    "batches": 144,
-    "checks_passed": 37569,
+    "batches": 146,
+    "checks_passed": 38449,
     "latest_batch": {
-      "id": "umod-original",
-      "summary": "Unsigned remainder register, stack and cycle comparisons",
-      "checks_passed": 920
+      "id": "wave9-format-string",
+      "summary": "Diagnostic string width, alignment and precision",
+      "checks_passed": 250
     }
   }
 }
