@@ -6,8 +6,28 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-Wave 9 work/w9-effect 05c9951 on 673f52b is the current
-linked candidate. Both runs passed 6,246,567 checks, all five
+Wave 9 work/w9-fill 88449c0 on 673f52b is the current
+linked candidate. Both runs passed 6,247,907 checks, all five
+links, 769 runtime tests and host sound passed. See
+unit-proof.Qj91c7, linked.Oh8Tn1 and mutations.sha256.
+Gameplay validation remains pending.
+
+C05643 uses one stock body for direct and nested comparisons.
+All five original 192-byte bodies match. The binding audit
+rejected 40 changed, missing or duplicated entries. On each
+disc the direct fixture crosses 16 lengths with 16 destination
+residues at 0x18200 and changes live cursor, fill data and
+counts in 12 further inputs. These differ from the nine Wave 7
+inputs at 0x900000 and from the nested initializer tests.
+The first run at 5fff239 failed exactly the 60 resume controls.
+See failed.sha256. Only src/lib/libc.cpp changed in 88449c0.
+The same tests now add 1,340 comparisons and 31,140 checkpoint
+visits, counting neither reruns nor the earlier initializer
+cases. See corrected.sha256. Require fresh gameplay and replay
+for this helper and its affected callers.
+
+The previous candidate was w9-effect 05c9951 on 673f52b.
+Both runs passed 6,246,567 checks, all five
 links, 769 runtime tests and host sound passed. See
 unit-proof.CXK2db, linked.9b50dY and mutations.sha256.
 Gameplay validation remains pending.
