@@ -19,20 +19,25 @@ f12883d checks 18 listing cases per disc including unknown types,
 inverted bounds, empty lists and consecutive misses. Require all
 RAM, complete context and cycle equality. No credit yet.
 
-e534a4d passed all six C02337 cases on all five discs. The
-collector now matches full RAM, R5900 state, and cycles with
-stock counts of 2, 0, 1, 1, 0 and 0. C01767 and C02338 still
-fail. Count only the 30 collector comparisons.
+04d5948 on 7338761 passed 110 geometry comparisons. All 15 logs
+reproduced exactly with matching bindings. C02338 contributes
+50 filter comparisons, including duplicate and visible entries.
+C01767 contributes 30 grid and triangle comparisons. Exclude
+the 30 C02337 repeats already recorded at e534a4d. The C02338
+and C02337 results also match the earlier 443a713 logs.
+
+2195910 on 7338761 fixes the C05671 resume timing differences.
+All five regenerated bindings and all five rerun logs matched.
+Count ten uninterrupted and eight interrupted cases per disc.
+Exclude the two scheduled zero-at-entry cases per disc as they
+never reach a checkpoint. The 90 checks cover GPRs, control
+state and timing at the loop checkpoints and return.
 
 1682322 passed nine C03414 cases per applicable disc, including
 second span, between spans and exhausted list. The stock and
 native states agree at the forced gap-loop resumes and return.
 Count 27 comparisons. All eight passing logs reproduced on
 7338761. The linked unit suites are separate from these proofs.
-
-400d158 fixes the vector terminator and tests the self-timed
-C05671 thunk. The ten uninterrupted cases per disc pass, but
-seven scheduled cases per disc disagree on timing. No credit.
 
 af0fb21 and 63758b5 passed 6,186,172 and 6,187,045 linked checks.
 Both sets of five generated tables match preflight. Both builds

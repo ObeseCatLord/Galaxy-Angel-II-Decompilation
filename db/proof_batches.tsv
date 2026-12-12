@@ -99,3 +99,6 @@ record-copy-c01583	Aligned and unaligned record copies and early returns	20
 geometry-c02337	Projected item collection and clipping on five discs	30
 slot-gap-c03414	Slot animation and resumed time span scans on three discs	27
 seven-leaves-callers	Entry lookup, field setters and candidate checks on five discs	140
+strcmp-c05671	String comparison through scheduler interruptions on five discs	90
+geometry-c02338	Projected item filtering and duplicate handling on five discs	50
+geometry-c01767	Grid lookup and triangle checks on five discs	30

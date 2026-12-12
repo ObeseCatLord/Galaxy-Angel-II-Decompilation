@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 119220,
   "bytes_verified_all_discs_pct": 5.64,
   "directed_proofs": {
-    "batches": 100,
-    "checks_passed": 16587,
+    "batches": 103,
+    "checks_passed": 16757,
     "latest_batch": {
-      "id": "seven-leaves-callers",
-      "summary": "Entry lookup, field setters and candidate checks on five discs",
-      "checks_passed": 140
+      "id": "geometry-c01767",
+      "summary": "Grid lookup and triangle checks on five discs",
+      "checks_passed": 30
     }
   }
 }
