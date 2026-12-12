@@ -6,8 +6,24 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-Wave 9 work/w9-scenes b146282 on 7338761 is the current
-linked candidate. All five binaries linked. The two runs
+Wave 9 work/w9-slots d2b73d4 on 7338761 is the current
+linked candidate. Both runs passed 6,244,962 checks. All
+five binaries linked, 767 runtime tests and host sound passed.
+See unit-proof.qYq6MC, linked.fOp93C and mutations.sha256.
+All 155 registration mutations were rejected.
+
+Count 334 new comparisons from 31 disc entries across C02899,
+C02909, C02911, C03565, C03736, C04062 and C06793. Exclude
+the previous 1,500 cases. C06793 now updates low slots directly.
+C03565 checks three loop edges and each nonzero handle call.
+C03736 reloads the color argument changed during dispatch.
+verify_retail.py checks 2,896 retail bytes including callees.
+Mugen 2 C02909 is uncredited. The generated JR at 0x1bfffc
+omits the SW at 0x1c0000 in the following block. Keep the
+native store and repair the reference before counting it.
+Wave 9 still needs gameplay and replay before merge.
+
+Wave 9 work/w9-scenes b146282 on 7338761 is the parent of w9-slots. All five binaries linked. The two runs
 passed 6,244,620 checks each, 767 runtime tests and host sound
 passed, and all 545 changed registrations were rejected.
 See unit-proof.9OHwnK, linked.atbhHW and mutations.sha256.
