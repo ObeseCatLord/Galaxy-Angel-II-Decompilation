@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 119220,
   "bytes_verified_all_discs_pct": 5.64,
   "directed_proofs": {
-    "batches": 111,
-    "checks_passed": 21322,
+    "batches": 112,
+    "checks_passed": 21701,
     "latest_batch": {
-      "id": "event-direct-t27",
-      "summary": "Ten direct event handlers with five argument pairs per disc",
-      "checks_passed": 250
+      "id": "wave9-expanded-leaves",
+      "summary": "Additional scalar, memory, vector and timed leaf entries",
+      "checks_passed": 379
     }
   }
 }

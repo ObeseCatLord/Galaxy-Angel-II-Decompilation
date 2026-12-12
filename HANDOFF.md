@@ -6,6 +6,23 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+245c76a on 7338761 carries the 86 scalar, memory and timed
+functions from 867e4fc onto 3ebd4b1. Both runs passed 6,242,169
+linked checks and all 1,460 directed entries. The production tables,
+reference bindings and both result sets rehashed. The direct suite
+now checks branch state for the scalar and global routines, the word
+selector and VU cosine routine, and includes C05573 and C06062.
+
+Count one comparison per additional disc entry, as in the original
+Wave 9 batch. The original ed6ea5e and a3ed5ec tables both match
+the same 1,081 entries. The new 379 comprise 374 entries for the
+86 additions and five for C05158. Do not count individual seeds,
+checkpoints, the second run or any of those 379 entries again.
+C05573 and C06062 are already staged in later waves. Preserve only
+one definition of each. These are directed results pending gameplay.
+The active startup candidate also includes C04432, C04527, C05120,
+C06156 and C06158. Exclude their repeats from future totals.
+
 c3cf8af on runtime 7338761 passed 5,652 comparisons in 25
 binaries, 6,187,075 linked checks, 767 host tests and the sound
 suite. All seals rehashed. Count only 250 direct calls to ten

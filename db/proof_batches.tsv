@@ -110,3 +110,4 @@ timer-alarm-release	Timer alarm release and nested counter calls on five discs	1
 init-event-wrappers	Event initializer wrappers with normal and interrupted calls	210
 init-event-handlers	Direct initializer handlers with five argument pairs per entry	525
 event-direct-t27	Ten direct event handlers with five argument pairs per disc	250
+wave9-expanded-leaves	Additional scalar, memory, vector and timed leaf entries	379
