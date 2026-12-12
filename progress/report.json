@@ -10,12 +10,12 @@
   "bytes_verified_all_discs": 119220,
   "bytes_verified_all_discs_pct": 5.64,
   "directed_proofs": {
-    "batches": 114,
-    "checks_passed": 22221,
+    "batches": 116,
+    "checks_passed": 22901,
     "latest_batch": {
-      "id": "profiled-copy-loops",
-      "summary": "Copy loops at checkpoints and return across five discs",
-      "checks_passed": 360
+      "id": "wave9-layout-statics",
+      "summary": "Layout, bounds, product and scene state across five discs",
+      "checks_passed": 410
     }
   }
 }

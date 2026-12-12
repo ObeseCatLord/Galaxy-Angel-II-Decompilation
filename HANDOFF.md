@@ -6,6 +6,27 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+Wave 9 work/w9-statics 5154d0e on 7338761 passed two runs of
+6,243,525 checks. Use this candidate for further Wave 9 work.
+See unit-proof.q7Z6pi, mutations.sha256 and verify_layout.py.
+The retail layout multiplier is at +0x64 on Eigou 1 and +0x60
+elsewhere. C05012 shifts the first low product once by four.
+C05042 and C05012 now agree on the disc-specific offset.
+All 410 comparisons passed across C04458, C05012, C05032,
+C05033, C05034, C05040, C05042, C05091 and Zettai C06725.
+The 205 changed registrations were rejected.
+
+The parent work/w9-copies ad360b1 on 7338761 passed both
+6,243,110-check runs (unit-proof.vAmmkZ). Seven copy loops
+passed 630 cases including 4,535 intermediate checkpoints.
+Credit 90 new C06232 inputs and 180 extra cases across the
+other six functions. The prior 360 cases are regressions.
+The verifier rejected all 175 changed registrations. T22 ranges
+already have gameplay receipts and their sources are unchanged.
+Both Wave 9 candidates need gameplay and replay before merge.
+Keep the event-copies job queued and avoid duplicate copy bodies.
+Public sync is pending explicit authorization.
+
 4750a2b on 7338761 passed two runs of 6,187,745 checks.
 The event-copies checkout adds 360 distinct comparisons across
 C06078, C06199, C06533, C06566, C06569 and C06605.

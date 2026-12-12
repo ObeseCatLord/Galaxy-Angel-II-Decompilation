@@ -113,3 +113,5 @@ event-direct-t27	Ten direct event handlers with five argument pairs per disc	250
 wave9-expanded-leaves	Additional scalar, memory, vector and timed leaf entries	379
 profiled-startup-entries	State, record and scene initialization across five discs	160
 profiled-copy-loops	Copy loops at checkpoints and return across five discs	360
+wave9-copy-resume	Repeated copy and live register changes during loops	270
+wave9-layout-statics	Layout, bounds, product and scene state across five discs	410
