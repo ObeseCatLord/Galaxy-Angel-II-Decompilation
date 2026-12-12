@@ -6,6 +6,30 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+c8e8ec4 on 7338761 passed both 6,187,385-check runs,
+all 5,652 event regressions, 767 runtime tests and host sound.
+The 310 direct comparisons check complete RAM, processor state
+and timing. Count 160 new inputs. C04452, C04526, C04566, C04571
+and C05829 each add six per disc. C01590 adds ten on Eigou 1.
+Exclude the 150 cases for the five previously tested functions.
+All 255 altered registrations were rejected.
+
+The first build bc7fc63 failed six C04571 cases on Zettai.
+The original mode word is at 0x2ceeec, not 0x2ceedc. Both SWs
+and the SWC1 in each hash-verified retail executable confirm
+the mode word is four bytes before its float. Regenerate the
+t32 header from the corrected data row. Wave 9 candidate
+8a934e1 carries all six fixes with a sentinel for the old
+address. It passed 6,242,480 linked checks twice including
+1,460 leaf entries and 310 startup comparisons on each run.
+Both sets of results and bindings rehashed.
+
+The waiting event-early gameplay job supersedes event-combined
+behind the same Wave 7 zD run. It preserves all 1,614 prior
+entries and adds 51 for 397 functions across 1,665 disc entries.
+Check all ten selections, snapshot replays and mutation controls
+before merging. Keep one copy of overlapping Wave 9 bodies.
+
 245c76a on 7338761 carries the 86 scalar, memory and timed
 functions from 867e4fc onto 3ebd4b1. Both runs passed 6,242,169
 linked checks and all 1,460 directed entries. The production tables,
