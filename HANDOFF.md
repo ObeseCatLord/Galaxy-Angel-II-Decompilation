@@ -6,6 +6,29 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+84414f1 on 820ee4a preserves 21 initializer wrappers and
+the register effects of 21 t19 and t20 handlers. Separate
+stock evaluation confirmed 315 dispatch bindings and the
+105 expected return and store pairs. The five logs reproduced
+exactly on 7338761. Count 210 wrapper calls and 525 direct
+handler calls. The 21 wrappers are already on the Wave 9
+branch with older bodies. Use the corrected bodies once.
+
+863bdb4 on 7338761 passed all 130 alarm release cases.
+The original 8fe20b9 omitted the separate return charge
+after a parked call. All five logs and bindings reproduced.
+Count 65 uninterrupted and 55 interrupted C06027/C06028
+calls. Exclude the two invalid leaf inputs on each disc
+from the second pass because neither reaches a checkpoint.
+
+The c8eb142 timed post-effect subset passed 6,187,015 linked
+checks. The af0fb21 post-map word subset is additive on
+7591f0a with all prior registrations unchanged. The independent
+checker confirmed all ten mutation controls and four paired
+passes. It waits for the original word-pair-check before
+writing after-map.tsv. Preserve the source baseline through
+the pending map coverage job.
+
 Mugen 2 reached 16,500 on 6d01dc6. The sealed m2A route
 verified 12 of 13 applicable targets, all 12 previously seen.
 C01501 has four paired passes, all five replays and linked units.

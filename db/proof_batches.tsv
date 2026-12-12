@@ -106,3 +106,6 @@ listing-c00371-wrappers	Listing lookup and scalar and float wrappers on five dis
 event-word-direct	Direct event word handlers with five argument pairs per entry	765
 event-direct-t23-t26	Direct calls to 100 event handlers with five argument pairs	2500
 conversion-c05549-resume	Signed double conversion across unpack checkpoints and returns	105
+timer-alarm-release	Timer alarm release and nested counter calls on five discs	120
+init-event-wrappers	Event initializer wrappers with normal and interrupted calls	210
+init-event-handlers	Direct initializer handlers with five argument pairs per entry	525
