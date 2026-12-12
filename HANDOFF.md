@@ -6,6 +6,19 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+bebefbe on runtime 7602a17 passed 28 comparisons per disc for
+C00139, C02292, C03363, C00595, C02295, C00115 and C03385.
+The linked suite passed 6,186,552 checks. All five generated bindings and rerun logs matched exactly.
+The earlier subsets failed on the upper half of v0. Count the
+140 comparisons once. The isolated 7aa5d29 on the map and blend
+baseline regenerates the same five bindings. Require its linked
+tests and stock rerun on 7338761 before considering gameplay.
+It excludes C02273, whose Mugen 1 address needs a2e7dc6.
+
+f12883d checks 18 listing cases per disc including unknown types,
+inverted bounds, empty lists and consecutive misses. Require all
+RAM, complete context and cycle equality. No credit yet.
+
 e534a4d passed all six C02337 cases on all five discs. The
 collector now matches full RAM, R5900 state, and cycles with
 stock counts of 2, 0, 1, 1, 0 and 0. C01767 and C02338 still
@@ -33,9 +46,8 @@ disc. All ten logs reproduced on 7338761. Count 50 and 20 cases.
 
 e19c6b9 composes that copy on 267e272 with the tested fiber metadata
 and zero entry charge. The old entry charge was 16 on Mugen 2 and
-both Eigou discs. The composed stock and unit tests follow the
-Wave 7 integration tests. Require the fresh linked receipts before
-using the candidate. Keep the older gameplay checkouts intact.
+both Eigou discs. The linked suite passed 6,190,459 checks and
+the stock and unit receipts rehashed. The 20 cases already count.
 
 Timer getters C06015 and C06017 at 45ccefc passed six cases each
 on all five discs. C05121 at 6bfe98b compares machine state and GIF
@@ -47,12 +59,6 @@ their unit tests on Wave 9. All fifteen JR and delay-slot pairs
 match the hash-checked retail executables. The patch applies to
 Waves 10 through 13. The linked Wave 9 test follows w7-posteffect-unit.
 The geometry tests at 9b48a83 passed 6,186,710 checks.
-
-The C03414 fixture cleared 0x48000 entries in a 0x1c000 array.
-a89f03f fixes the table. The first completed paths disagreed at
-return and the inline dispatch stalled. b4c698a uses the shared
-JR at +0xd0 and observes native calls inline. Require all six
-paths on Mugen 1 and both Eigou discs before crediting it.
 
 The private audit_directed_g3.py reproduced 119 logs for 24
 entries, adding 1,243 stock comparisons. C07225 is absent on
@@ -191,24 +197,6 @@ Zettai live-only native movie probe and Luna's e2C story route
 for 42 Eigou 2 gaps. Check the service results and seals before
 crediting any of these. The earlier zH crashed at the mouse-menu
 RAM scan at startup. zI isolates concurrent snapshot protection.
-
-Luna agents implemented C00139, C02292 and C03363 in the separate
-luna-shared-leaves checkout b7be936. All five generated registries
-preserve the existing 5,672 entries with exactly three additions
-per disc. All five linked builds and 6,186,197 checks passed. The nine receipt hashes verified.
-C00115 and C03385 are staged at a752b7f in luna-shared-callers.
-The separate luna-stock-check checkout 361b033 adds guest register
-and timing fixes and a four-case stock comparison per leaf and disc.
-Check all five logs and stock.sha256 before crediting any comparisons.
-The projection candidate af4a8f3 adds C02273 and C02295. The isolated
-luna-cg-proof candidate de95279 adds C00595 and expands the three-leaf
-fixture to five. Its 100 cases include the 60 from the earlier fixture.
-Only the 40 additional comparisons can be new if both runs pass.
-
-The caller fixture 7e71802 extends the same set to 140 comparisons.
-Use the corrected Mugen 1 C02273 pointer from a2e7dc6. The geometry
-checkout b5d1d74 includes this fix and three more staged routines,
-C01767, C02337 and C02338. Its linked build is queued.
 
 Use `python3 -IB tools/progress.py --gaps /tmp/ga2-gaps.tsv` to rank
 unverified gameplay pairs. Of 702 outstanding L1 pairs, 105 close a
