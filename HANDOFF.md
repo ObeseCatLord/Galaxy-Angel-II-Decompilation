@@ -6,8 +6,24 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
-Wave 9 work/w9-ranges 557a3e5 on 673f52b is the current
-linked candidate. Both runs passed 6,245,676 checks, all five
+Wave 9 work/w9-visibility b5d281c on 673f52b is the current
+linked candidate. Both runs passed 6,245,724 checks, all five
+links, 769 runtime tests and host sound passed. See
+unit-proof.E74CT3, linked.X0J3NM and mutations.sha256.
+Gameplay validation remains pending.
+
+C01890 adds 16 comparisons on Mugen 1 and each Eigou disc.
+Count 48 inputs once, excluding the 90 checkpoint visits.
+The test follows C00554 through both visibility paths,
+including null parts and changed part tables on resume.
+Checked 984 retail bytes and rejected 15 invalid bindings.
+Before integrating later waves, carry the C01501 return
+branch and all five zero-cycle rows from af0fb21 into the
+combined build. This Wave 9 branch still has its older body.
+The separate C01501 gameplay receipt is still required.
+
+The previous candidate was w9-ranges 557a3e5 on 673f52b.
+Both runs passed 6,245,676 checks, all five
 links, 769 runtime tests and host sound passed. See
 unit-proof.TkySGU, linked.nz8xZU and mutations.sha256.
 Gameplay validation remains pending.
