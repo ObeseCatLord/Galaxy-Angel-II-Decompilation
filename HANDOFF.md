@@ -6,6 +6,28 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## Current verification and Luna assignments
 
+All 18 archived disc logs for four directed suites reproduced
+exactly. C01782/C00401 (3c83b2d) adds six LOD cases per disc and
+C04409 (a0fa59f) adds five event queue cases per disc. C01725
+(0533914) adds seven on Mugen 1 and both Eigou discs, with three
+C03633 cases on Eigou 1. Thread proof 26b571d adds 25 per disc
+(five startup, six status, four queries, six StartThread and four
+InitThread). Excluded the repeated blocked heap-lock case per disc.
+The original 1,782 derived RTTI cases remain part of Wave 11.
+
+Pending gameplay checks now compare sealed e2C, zL, m1J and m2J
+receipts against a frozen inventory and current gaps. Only positive
+checked samples qualify. The reports do not edit the gameplay ledger.
+The old Mugen 1 capture pair reproduced all 227 original checked
+counts and yielded zero additional credit against current master.
+
+Before accepting Wave 9, carry the C06007 successful return PC fix
+fc508d7 into the composition and regenerate affected builds and
+receipts. All five original JR instructions are at +0x48. The patch
+applies cleanly to Waves 9 through 13. The independent proof a1e7e55
+checks the two dispatch charges and is queued after C05121 (6bfe98b)
+and the corrected timer getters (45ccefc). No credit for these yet.
+
 Replayed C04932 (29016be) with the same binary in stock and native
 modes on each disc. All 80 packet records matched each other and the
 sealed originals, including register, frame, output and cycle fields.

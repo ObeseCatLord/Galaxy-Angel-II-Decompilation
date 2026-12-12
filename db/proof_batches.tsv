@@ -67,3 +67,7 @@ timer-c06002	Timer system time and interrupt state across five discs	40
 timer-c06004-c06008	Timer allocation and query wrappers across five discs	35
 timer-c06013	Timer handle and interrupt paths across five discs	35
 timer-c06016	Timer handle validation and running state across five discs	25
+lod-c01782	LOD selection and child state across five discs	30
+scalar-c01725-c03633	Mode and nested word predicates on three discs	24
+event-c04409	Event queue and forced checkpoints across five discs	25
+sdk-thread-startup	Thread startup, status, queries and preemption across five discs	125
