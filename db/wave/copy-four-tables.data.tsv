@@ -1,0 +1,12 @@
+name	zettai_addr	note
+Word_C04259_Header	2ce080	C04259 initial LW source for output +0
+Byte_C04259_Header	2ce0f0	C04259 initial LBU source for output +4
+Word_C04259_Field8	7ed948	C04259 initial LW source for output +8
+Word_C04259_FieldC	7edabc	C04259 initial LW source for output +0xc
+Byte_C04259_Field10	7edab4	C04259 initial LBU source for output +0x10
+Byte_C04259_Field11	7edab0	C04259 initial LBU source for output +0x11
+Word_C04259_Field14	7edab8	C04259 initial LW source for output +0x14
+Table_C04259_0	7ed9c8	C04259 first interleaved table copied to output +0x18
+Table_C04259_1	7ed9a0	C04259 second interleaved table copied to output +0x3c
+Table_C04259_2	7ed978	C04259 third interleaved table copied to output +0x60
+Table_C04259_3	7ed950	C04259 fourth interleaved table copied to output +0x84

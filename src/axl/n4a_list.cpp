@@ -20,6 +20,19 @@ namespace
     {
         return kTable + (static_cast<uint32_t>(index) << 4);
     }
+
+    inline void publishReleaseRangeRegisters(uint64_t v0, uint64_t v1, uint64_t a0, uint64_t a1,
+                                             uint64_t a2, uint64_t a3, uint64_t t0)
+    {
+        R5900Context *const ctx = ::ga2::g_env.ctx;
+        ::ga2::abi::setScalarReg(ctx->r[2], v0);
+        ::ga2::abi::setScalarReg(ctx->r[3], v1);
+        ::ga2::abi::setScalarReg(ctx->r[4], a0);
+        ::ga2::abi::setScalarReg(ctx->r[5], a1);
+        ::ga2::abi::setScalarReg(ctx->r[6], a2);
+        ::ga2::abi::setScalarReg(ctx->r[7], a3);
+        ::ga2::abi::setScalarReg(ctx->r[8], t0);
+    }
 }
 
 // orig zettai 0x0022c248, mugen-1 0x00245ca0, mugen-2 0x0022dcf8, eigou-1 0x002529a0, eigou-2 0x00246d10; cluster 4685
@@ -91,50 +104,112 @@ void Axl_ReleaseBlockEntries(int32_t bits)
 // short +0xa. Every entry with flag 1 is cleared (a flag 2 entry also clears bit 4 of the word its word +0xc points to).
 void Axl_ReleaseBlockRange(int32_t start, int32_t count)
 {
-    int32_t lo;
-    int32_t hi;
-    if (count < 0)
+    (void)start;
+    (void)count;
+    R5900Context *const ctx = ::ga2::g_env.ctx;
+    const uint64_t entryA0 = static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[4]));
+    const uint64_t entryA1 = static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[5]));
+    auto s32 = [](uint32_t value) -> uint64_t
     {
-        hi = at<int16_t>(kTable + 0x200au);
-        lo = at<int16_t>(kTable + 0x2008u);
+        return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value)));
+    };
+    auto s16 = [](int16_t value) -> uint64_t
+    {
+        return static_cast<uint64_t>(static_cast<int64_t>(value));
+    };
+
+    uint64_t v0 = static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[2]));
+    uint64_t v1 = static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[3]));
+    uint64_t a0 = entryA0;
+    uint64_t a1 = entryA1;
+    uint64_t a2 = entryA0; // daddu in the bgez delay slot
+    uint64_t a3 = 0;
+    uint64_t t0 = static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[8]));
+    uint32_t lastBranchPc = kAddr_Axl_ReleaseBlockRange;
+
+    if (static_cast<int64_t>(entryA1) < 0)
+    {
+        const int32_t hi = at<int16_t>(kTable + 0x200au);
+        const int32_t lo = at<int16_t>(kTable + 0x2008u);
+        t0 = s32(0x00800000u); // lui $t0, 0x80
+        v0 = s32(kTable);      // addiu $v0, $t0, per-disc table displacement
+        a3 = s16(static_cast<int16_t>(hi));
+        lastBranchPc = kAddr_Axl_ReleaseBlockRange + 0x14u; // unconditional b to the common bound path
+        a2 = s16(static_cast<int16_t>(lo));                 // delay slot
     }
     else
     {
-        lo = start;
-        hi = start + count;
+        t0 = s32(kTable & 0xffff0000u); // lui $t0, per-disc upper half
+        a3 = s32(static_cast<uint32_t>(entryA0) + static_cast<uint32_t>(entryA1));
         const int32_t hiMax = at<int16_t>(kTable + 0x200au);
         const int32_t loMin = at<int16_t>(kTable + 0x2008u);
-        if (hiMax < hi)
-            hi = hiMax;
-        if (lo < loMin)
-            lo = loMin;
+        a0 = s16(static_cast<int16_t>(hiMax));
+        a1 = s16(static_cast<int16_t>(loMin));
+        v1 = static_cast<int64_t>(a0) < static_cast<int64_t>(a3) ? 1u : 0u;
+        v0 = static_cast<int64_t>(a2) < static_cast<int64_t>(a1) ? 1u : 0u;
+        if (v1 != 0u)
+            a3 = a0; // movn $a3, $a0, $v1
+        if (v0 != 0u)
+            a2 = a1; // movn $a2, $a1, $v0
     }
+
+    // Common start-bound flag check. The address additions and LUI/ADDIU results are 32-bit sign-extended.
+    a1 = s32(kTable);
+    a0 = s32(static_cast<uint32_t>(a2) << 4);
+    t0 = s32(kTable + 4u);
+    v1 = s32(static_cast<uint32_t>(a0) + static_cast<uint32_t>(t0));
+    v0 = s32(at<int32_t>(static_cast<uint32_t>(v1)));
+    v0 = static_cast<uint32_t>(v0) & 0x1u; // andi
+    lastBranchPc = kAddr_Axl_ReleaseBlockRange + 0x5cu;
+    const uint64_t startEntry = s32(static_cast<uint32_t>(a0) + static_cast<uint32_t>(a1)); // beqz delay slot
+    v0 = startEntry;
+    if ((at<uint32_t>(static_cast<uint32_t>(v1)) & 0x1u) != 0u)
+        a2 = s16(at<int16_t>(static_cast<uint32_t>(startEntry) + 8u));
+
+    // Common end-bound flag check, including the end entry's short count and first index.
+    a0 = s32((static_cast<uint32_t>(a3) << 4) - 0x10u);
+    v1 = s32(static_cast<uint32_t>(a0) + static_cast<uint32_t>(t0));
+    v0 = s32(at<int32_t>(static_cast<uint32_t>(v1)));
+    v0 = static_cast<uint32_t>(v0) & 0x1u;
+    lastBranchPc = kAddr_Axl_ReleaseBlockRange + 0x7cu;
+    const uint64_t endEntry = s32(static_cast<uint32_t>(a0) + static_cast<uint32_t>(a1)); // beqz delay slot
+    v0 = endEntry;
+    if ((at<uint32_t>(static_cast<uint32_t>(v1)) & 0x1u) != 0u)
+    {
+        a0 = s16(at<int16_t>(static_cast<uint32_t>(endEntry) + 0xau));
+        v1 = s16(at<int16_t>(static_cast<uint32_t>(endEntry) + 8u));
+        a3 = s32(static_cast<uint32_t>(v1) + static_cast<uint32_t>(a0));
+    }
+
+    // The signed 64-bit comparison and SLL delay slot decide whether the loop is entered.
+    a0 = a2;
+    v0 = static_cast<int64_t>(a0) < static_cast<int64_t>(a3) ? 1u : 0u;
+    lastBranchPc = kAddr_Axl_ReleaseBlockRange + 0x98u;
+    v0 = s32(static_cast<uint32_t>(a0) << 4); // delay slot
     const uint32_t flagsBase = kTable + 4u;
-    uint32_t a0 = static_cast<uint32_t>(lo) << 4;
-    if ((at<uint32_t>(a0 + flagsBase) & 0x1u) != 0u)
-        lo = at<int16_t>(a0 + kTable + 8u);
-    a0 = (static_cast<uint32_t>(hi) << 4) - 0x10u;
-    if ((at<uint32_t>(a0 + flagsBase) & 0x1u) != 0u)
+    if (static_cast<int64_t>(a0) < static_cast<int64_t>(a3))
     {
-        const int32_t cnt = at<int16_t>(a0 + kTable + 0xau);
-        const int32_t first = at<int16_t>(a0 + kTable + 8u);
-        hi = first + cnt;
-    }
-    int32_t cur = lo;
-    if (cur < hi)
-    {
-        int32_t n = hi - cur;
-        uint32_t p = (static_cast<uint32_t>(cur) << 4) + flagsBase;
+        int32_t n = static_cast<int32_t>(static_cast<uint32_t>(a3) - static_cast<uint32_t>(a0));
+        uint32_t p = static_cast<uint32_t>(v0) + flagsBase;
+        a0 = s32(static_cast<uint32_t>(n));
+        a1 = s32(p);
+        a2 = s32(0xffffffffu);
+        a3 = s32(0xfffffffbu);
         do
         {
             const uint32_t flags = at<uint32_t>(p);
+            v0 = flags & 0x1u;
+            v1 = flags & 0x2u;
             if ((flags & 0x1u) != 0u)
             {
                 if ((flags & 0x2u) != 0u)
                 {
                     const uint32_t target = at<uint32_t>(p + 8u);
                     const uint32_t w = at<uint32_t>(target);
-                    at<uint32_t>(target) = w & 0xfffffffbu;
+                    const uint32_t cleared = w & 0xfffffffbu;
+                    at<uint32_t>(target) = cleared;
+                    v0 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(cleared)));
+                    v1 = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(target)));
                 }
                 at<uint32_t>(p) = 0u;
                 at<int16_t>(p + 4u) = -1;
@@ -143,8 +218,25 @@ void Axl_ReleaseBlockRange(int32_t start, int32_t count)
             }
             n = n - 1;
             p += 0x10u;
+            a0 = s32(static_cast<uint32_t>(n));
+            a1 = s32(p);
+            publishReleaseRangeRegisters(v0, v1, a0, a1, a2, a3, t0);
+            if (n != 0)
+            {
+                // C04686's taken BNE at +0xf0 reaches +0xb0 after its delay-slot pointer increment.
+                R5900Context *const ctx = ::ga2::g_env.ctx;
+                ctx->pc = kAddr_Axl_ReleaseBlockRange + 0xb0u;
+                ctx->branch_pc = kAddr_Axl_ReleaseBlockRange + 0xf0u;
+                ctx->in_delay_slot = false;
+                ::ga2::abi::spin();
+            }
         } while (n != 0);
+        lastBranchPc = kAddr_Axl_ReleaseBlockRange + 0xf0u;
     }
+
+    publishReleaseRangeRegisters(v0, v1, a0, a1, a2, a3, t0);
+    ctx->branch_pc = lastBranchPc;
+    ctx->in_delay_slot = false;
 }
 
 // orig zettai 0x0022e9c0, mugen-1 0x00248418, mugen-2 0x00230470, eigou-1 0x00255118, eigou-2 0x00249488; cluster 4707

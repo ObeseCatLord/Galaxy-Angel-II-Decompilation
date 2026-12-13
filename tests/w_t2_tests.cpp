@@ -10,8 +10,10 @@
 #include "ga2/vu0.h"
 #include "test_support.h"
 
+#include <array>
 #include <cstdint>
 #include <cstring>
+#include <initializer_list>
 
 GA2_BEGIN_DISC_NS
 namespace tests
@@ -350,6 +352,32 @@ namespace tests
             GA2T_CHECK(Common_IsSlotFlagSet(gptr<void>(kObj), 3) == 1u);
             setSlot(3, 3, 0xffffffffu);
             GA2T_CHECK(Common_IsSlotFlagSet(gptr<void>(kObj), 3) == 1u);
+
+            R5900Context &ctx = installContext();
+            constexpr uint64_t lane = 0x1122334455667788ull;
+            constexpr uint32_t returnPc = 0x00123450u;
+            const auto callSlot = [&](int64_t id, uint32_t want, int64_t v1, uint32_t a2, uint32_t branchOffset) {
+                ctx.pc = kAddr_Common_IsSlotFlagSet;
+                ctx.branch_pc = 0x00123448u;
+                ctx.in_delay_slot = false;
+                ctx.r[2] = ctx.r[3] = ctx.r[6] = _mm_set_epi64x(lane, -1);
+                ctx.r[4] = _mm_set_epi64x(lane, kObj);
+                ctx.r[5] = _mm_set_epi64x(lane, id);
+                ctx.r[31] = _mm_set_epi64x(lane, returnPc);
+                GA2T_CHECK(Common_IsSlotFlagSet(gptr<void>(kObj), id) == want);
+                GA2T_CHECK(_mm_cvtsi128_si64(ctx.r[2]) == want);
+                GA2T_CHECK(_mm_cvtsi128_si64(ctx.r[3]) == v1);
+                GA2T_CHECK(_mm_cvtsi128_si64(ctx.r[6]) == a2);
+                for (unsigned reg : {2u, 3u, 4u, 5u, 6u, 31u})
+                    GA2T_CHECK(static_cast<uint64_t>(_mm_cvtsi128_si64(_mm_unpackhi_epi64(ctx.r[reg], ctx.r[reg]))) == lane);
+                GA2T_CHECK(ctx.pc == returnPc && ctx.branch_pc == kAddr_Common_IsSlotFlagSet + branchOffset &&
+                           !ctx.in_delay_slot);
+            };
+            W32(slotAt(3) + kIdO, 0x80000003u);
+            callSlot(-INT64_C(2147483645), 1u, -INT64_C(2147483645), 1u, 0x40u);
+            callSlot(INT64_C(0x80000003), 0u, -INT64_C(2147483645), 1u, 0x30u);
+            callSlot(0, 0u, 0, 1u, 0x08u);
+            callSlot(4, 0u, 4, 0u, 0x08u);
         }
 
         void testRecords()
@@ -400,6 +428,114 @@ namespace tests
             GA2T_CHECK(Common_GetRecordTarget(gptr<void>(kObj), 2).addr == base + 0x40);
             GA2T_CHECK(Common_GetRecordTarget(gptr<void>(kObj), 0).addr == base + 0x40);
 #endif
+        }
+
+        void testRecordGuestState()
+        {
+            constexpr uint32_t base = kAux + 0x100;
+            constexpr uint32_t stride = 0x28;
+#if GA2_DISC_IS(EIGOU_1)
+            constexpr uint32_t callOffset = 0xa4u;
+#else
+            constexpr uint32_t callOffset = 0x6cu;
+#endif
+            constexpr uint32_t callPc = kAddr_Game_SetSlotObjectState + callOffset;
+            constexpr uint32_t returnPc = callPc + 8u;
+            constexpr uint64_t highLane = 0x1122334455667788ull;
+            constexpr uint64_t incomingLane = 0x8877665544332211ull;
+            constexpr uint32_t returnBranch =
+#if GA2_DISC_IS(ZETTAI)
+                0x30u;
+#else
+                0x3cu;
+#endif
+            R5900Context &ctx = installContext();
+
+            const auto call = [&](int32_t index, int64_t entryIndex, uint32_t count, int32_t limit,
+                                  uint8_t value, uint32_t indirectOffset, uint32_t expectedTarget)
+            {
+                fill(kObj, 0x20, 0);
+                W32(kObj + 0x0, count);
+                W32(kObj + 0x4, base);
+                W32(kObj + 0x8, static_cast<uint32_t>(limit));
+                W32(kObj + 0xc, stride);
+#if GA2_DISC_IS(ZETTAI)
+                const int32_t effectiveIndex = index;
+#else
+                const int32_t effectiveIndex = entryIndex < static_cast<int64_t>(static_cast<int32_t>(count)) ? index : 0;
+#endif
+                const uint32_t record = base + stride * static_cast<uint32_t>(effectiveIndex);
+                const int64_t product = static_cast<int64_t>(stride) * effectiveIndex;
+                fill(base - stride, stride * 6u, 0);
+                W8(record + 0x10u, value);
+                W32(record + 0x14u, indirectOffset);
+
+                ctx = R5900Context{};
+                for (unsigned r = 1; r < 32; ++r)
+                    ctx.r[r] = _mm_set_epi64x(static_cast<int64_t>(highLane),
+                                              static_cast<int64_t>(incomingLane + r));
+                ctx.pc = kAddr_Common_GetRecordTarget;
+                ctx.branch_pc = callPc;
+                ctx.in_delay_slot = false;
+                ctx.r[4] = _mm_set_epi64x(static_cast<int64_t>(highLane), kObj);
+                ctx.r[5] = _mm_set_epi64x(static_cast<int64_t>(highLane), entryIndex);
+                ctx.r[31] = _mm_set_epi64x(static_cast<int64_t>(highLane), returnPc);
+                std::array<uint64_t, 32> expectedLow{};
+                for (unsigned r = 1; r < 32; ++r)
+                    expectedLow[r] = static_cast<uint64_t>(_mm_cvtsi128_si64(ctx.r[r]));
+
+                const uint32_t compare = limit < static_cast<int32_t>(value) ? 1u : 0u;
+                const auto signedWord = [](uint32_t word) -> uint64_t
+                { return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(word))); };
+                expectedLow[2] = signedWord(expectedTarget);
+#if GA2_DISC_IS(ZETTAI)
+                expectedLow[3] = compare;
+                expectedLow[4] = value;
+                expectedLow[5] = signedWord(record);
+                expectedLow[6] = signedWord(base);
+#else
+                expectedLow[3] = value;
+                expectedLow[4] = signedWord(record);
+                if (!(entryIndex < static_cast<int64_t>(static_cast<int32_t>(count))))
+                    expectedLow[5] = 0u;
+                expectedLow[6] = compare;
+                expectedLow[7] = signedWord(base);
+#endif
+                GA2T_CHECK(Common_GetRecordTarget(gptr<void>(kObj), index).addr == expectedTarget);
+                for (unsigned r = 1; r < 32; ++r)
+                {
+                    GA2T_CHECK(static_cast<uint64_t>(_mm_cvtsi128_si64(ctx.r[r])) == expectedLow[r]);
+                    GA2T_CHECK(static_cast<uint64_t>(_mm_cvtsi128_si64(_mm_unpackhi_epi64(ctx.r[r], ctx.r[r]))) ==
+                               highLane);
+                }
+#if GA2_DISC_IS(ZETTAI)
+                GA2T_CHECK(expectedLow[3] == compare && expectedLow[4] == value &&
+                           expectedLow[5] == signedWord(record) && expectedLow[6] == signedWord(base));
+#else
+                GA2T_CHECK(expectedLow[3] == value && expectedLow[4] == signedWord(record) &&
+                           expectedLow[5] == (entryIndex < static_cast<int64_t>(static_cast<int32_t>(count))
+                                                  ? static_cast<uint64_t>(entryIndex)
+                                                  : 0u) &&
+                           expectedLow[6] == compare && expectedLow[7] == signedWord(base));
+#endif
+                GA2T_CHECK(ctx.pc == returnPc && ctx.branch_pc == kAddr_Common_GetRecordTarget + returnBranch &&
+                           !ctx.in_delay_slot);
+                GA2T_CHECK(ctx.lo == signedWord(static_cast<uint32_t>(product)) &&
+                           ctx.hi == signedWord(static_cast<uint32_t>(static_cast<uint64_t>(product) >> 32)));
+                GA2T_CHECK(_mm_cvtsi128_si64(ctx.r[31]) == returnPc);
+            };
+
+            call(2, 2, 3, 5, 7, 0x1234u, base + 0x1234u);              // indirect target
+            call(1, 1, 3, 5, 5, 0x4321u, base + stride + 0x10u);       // inline byte target
+            call(3, 3, 3, 5, 0x80u, 0x40u, base + 0x40u);              // clamp differs on Zettai
+            call(-1, -1, 3, 5, 6, 0x99u, base + 0x99u);                // signed negative index
+            call(2, 2, 0, 5, 0x80u, 0x40u, base + 0x40u);              // zero count clamp differs on Zettai
+#if GA2_DISC_IS(ZETTAI)
+            call(2, INT64_C(0x100000002), 3, 5, 7, 0x1234u, base + 0x1234u);
+#else
+            call(2, INT64_C(0x100000002), 3, 5, 0x80u, 0x40u, base + 0x40u);
+#endif
+            call(2, -INT64_C(4294967294), 3, 5, 7, 0x1234u, base + 0x1234u);
         }
 
         float fo(uint32_t a) { return fOf(R32(a)); }
@@ -552,6 +688,7 @@ namespace tests
         const int before = counters().failures;
         testSlots();
         testRecords();
+        testRecordGuestState();
         testBlend();
         return counters().failures - before;
     }

@@ -8,6 +8,7 @@
 #include "ga2/bits.h"
 #include "ga2/field.h"
 #include "ga2/fpu.h"
+#include "runtime/ga2_abi.h"
 
 GA2_BEGIN_DISC_NS
 namespace
@@ -146,10 +147,24 @@ uint32_t Game_IsWord16COneOrConst(gptr<void> self)
 #else
     constexpr uint32_t kOther = 0x33;
 #endif
-    const uint32_t v = field<uint32_t>(self, 0x16C);
-    if (v == 1u)
-        return 1u;
-    return v == kOther ? 1u : 0u;
+    const int32_t loaded = field<int32_t>(self, 0x16C); // lw sign-extends into a0.
+    const uint32_t result = loaded == 1 || static_cast<uint32_t>(loaded) == kOther ? 1u : 0u;
+
+#if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
+    R5900Context *const ctx = ::ga2::g_env.ctx;
+    if (ctx && ctx->pc == kAddr_Game_IsWord16COneOrConst)
+    {
+        ::ga2::abi::setScalarReg(ctx->r[4], static_cast<uint64_t>(static_cast<int64_t>(loaded)));
+        ::ga2::abi::setScalarReg(ctx->r[3], kOther);
+        ::ga2::abi::setScalarReg(ctx->r[2], result);
+        // The function ends at JR, whose delay slot is outside the generated body. Preserve the last conditional
+        // branch PC: BEQ for the value 1 path, BNE for the other value and mismatch paths.
+        ctx->branch_pc = kAddr_Game_IsWord16COneOrConst + (loaded == 1 ? 0x08u : 0x10u);
+        ctx->in_delay_slot = false;
+        ctx->pc = static_cast<uint32_t>(_mm_cvtsi128_si64(ctx->r[31]));
+    }
+#endif
+    return result;
 }
 
 // orig zettai 0x001e6788, mugen-1 0x001fee68, mugen-2 0x001e8230, eigou-1 0x00209730, eigou-2 0x001ffa68; cluster 3704

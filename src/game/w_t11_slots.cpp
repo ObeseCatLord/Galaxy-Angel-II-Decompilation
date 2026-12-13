@@ -59,21 +59,89 @@ void Game_SetBit0ClearWordA0(gptr<void> self, int64_t set)
 #else
     constexpr uint32_t kOff = 0xACu;
 #endif
-    const uint32_t want = set != 0 ? 1u : 0u;
-    if (Game_GetBit0OfWord0(self) == want)
-        return;
-    uint32_t word = field<uint32_t>(self, 0);
-    if (set == 0)
+    R5900Context *const ctx = ::ga2::g_env.ctx;
+    const bool guestEntry = ctx->pc == kAddr_Game_SetBit0ClearWordA0;
+    const uint64_t entryA0 = guestEntry
+        ? static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[4]))
+        : static_cast<uint64_t>(self.addr);
+    const uint64_t entryA1 = guestEntry
+        ? static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[5]))
+        : static_cast<uint64_t>(set);
+    const uint64_t entrySp = static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[29]));
+    const uint64_t entryS0 = static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[16]));
+    const uint64_t entryS1 = static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[17]));
+    const uint64_t entryRa = static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[31]));
+    auto sign32 = [](uint32_t value) -> uint64_t
     {
-        field<uint32_t>(self, kOff) = 0u;
-        word &= 0xFFFFFFFEu;
-    }
-    else
+        return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value)));
+    };
+    // The stock words are ADDIU, so the low 32-bit result is sign-extended to the scalar lane.
+    const uint64_t frameSp = sign32(static_cast<uint32_t>(entrySp) - 0x20u);
+    const uint32_t callPc = kAddr_Game_SetBit0ClearWordA0 + 0x14u;
+    const uint32_t continuationPc = kAddr_Game_SetBit0ClearWordA0 + 0x1cu;
+
+    // The generated prologue and JAL delay slot establish the exact guest state seen at C03314.
+    ::ga2::abi::setScalarReg(ctx->r[29], frameSp);
+    ::ga2::store<uint64_t>(static_cast<uint32_t>(frameSp) + 8u, entryS1);
+    ::ga2::abi::setScalarReg(ctx->r[17], entryA1);
+    ::ga2::store<uint64_t>(static_cast<uint32_t>(frameSp), entryS0);
+    ::ga2::store<uint64_t>(static_cast<uint32_t>(frameSp) + 16u, entryRa);
+    ::ga2::abi::setScalarReg(ctx->r[31], continuationPc);
+    ::ga2::abi::setScalarReg(ctx->r[16], entryA0);
+    ::ga2::abi::setScalarReg(ctx->r[4], entryA0);
+    ::ga2::abi::setScalarReg(ctx->r[5], entryA1);
+    ctx->pc = kAddr_Game_GetBit0OfWord0;
+    ctx->branch_pc = callPc;
+    ctx->in_delay_slot = false;
+    ::ga2::abi::spin(8u);
+    // The native frame can be parked while another EE fiber runs. Resume against the
+    // restored environment's context and guest registers, not a pre-checkpoint pointer.
+    R5900Context *resumedCtx = ::ga2::g_env.ctx;
+    const uint64_t resumedA0 = static_cast<uint64_t>(_mm_cvtsi128_si64(resumedCtx->r[4]));
+    const uint64_t resumedS0 = static_cast<uint64_t>(_mm_cvtsi128_si64(resumedCtx->r[16]));
+    const uint64_t resumedS1 = static_cast<uint64_t>(_mm_cvtsi128_si64(resumedCtx->r[17]));
+    const uint64_t resumedSp = static_cast<uint64_t>(_mm_cvtsi128_si64(resumedCtx->r[29]));
+    const uint32_t resumedFrameAddress = static_cast<uint32_t>(resumedSp);
+
+    // C03314's `lw; jr ra; andi v0,1` leaves a zero-extended bit and its JR PC in branch_pc.
+    const uint32_t bit = Game_GetBit0OfWord0(gptr<void>(static_cast<uint32_t>(resumedA0)));
+    ::ga2::abi::setScalarReg(resumedCtx->r[2], bit);
+    resumedCtx->pc = continuationPc;
+    resumedCtx->branch_pc = kAddr_Game_GetBit0OfWord0 + 4u;
+    resumedCtx->in_delay_slot = false;
+
+    const uint64_t setNonzero = resumedS1 != 0u ? 1u : 0u; // sltu $v1, $zero, $s1
+    ::ga2::abi::setScalarReg(resumedCtx->r[3], setNonzero);
+    uint64_t v0 = bit;
+    uint64_t v1 = setNonzero;
+    if (v0 != v1)
     {
-        field<uint32_t>(self, kOff) = 0u;
-        word |= 1u;
+        // The `lw v0,0(s0)` in beqz's delay slot precedes either path's clear-word store.
+        const uint32_t word = at<uint32_t>(static_cast<uint32_t>(resumedS0));
+        v0 = sign32(word);
+        at<uint32_t>(static_cast<uint32_t>(resumedS0) + kOff) = 0u;
+        if (resumedS1 == 0u)
+        {
+            v1 = 0xfffffffffffffffeull; // addiu $v1, $zero, -2
+            v0 &= v1;
+        }
+        else
+        {
+            v0 |= 1u; // ori in the unconditional branch delay slot
+        }
+        at<uint32_t>(static_cast<uint32_t>(resumedS0)) = static_cast<uint32_t>(v0);
     }
-    field<uint32_t>(self, 0) = word;
+
+    ::ga2::abi::setScalarReg(resumedCtx->r[2], v0);
+    ::ga2::abi::setScalarReg(resumedCtx->r[3], v1);
+    ::ga2::abi::setScalarReg(resumedCtx->r[16], ::ga2::load<uint64_t>(resumedFrameAddress));
+    ::ga2::abi::setScalarReg(resumedCtx->r[17], ::ga2::load<uint64_t>(resumedFrameAddress + 8u));
+    const uint64_t restoredRa = ::ga2::load<uint64_t>(resumedFrameAddress + 16u);
+    ::ga2::abi::setScalarReg(resumedCtx->r[31], restoredRa);
+    ::ga2::abi::setScalarReg(resumedCtx->r[29], sign32(static_cast<uint32_t>(resumedSp) + 0x20u)); // ADDIU in jr delay slot
+    resumedCtx->pc = static_cast<uint32_t>(restoredRa);
+    resumedCtx->branch_pc = kAddr_Game_SetBit0ClearWordA0 + 0x5cu;
+    resumedCtx->in_delay_slot = false;
 }
 
 // orig zettai 0x001d81c8, mugen-1 0x001f0750, mugen-2 0x001d9c70, eigou-1 0x001fa948, eigou-2 0x001f1330; cluster C03453

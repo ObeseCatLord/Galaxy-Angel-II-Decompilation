@@ -12,28 +12,18 @@ namespace
     using ::ga2::gptr;
 #if GA2_DISC_IS(ZETTAI)
     constexpr int32_t kT27EventReturnBase = 0x007f0000;
-    constexpr uint32_t kT27InitOffset = 0x7a0u;
-    constexpr int32_t kT27InitLimit = 0x21;
     constexpr uint32_t kT27ObjectWordOffset = 0x6f8u;
 #elif GA2_DISC_IS(MUGEN_1)
     constexpr int32_t kT27EventReturnBase = 0x00510000;
-    constexpr uint32_t kT27InitOffset = 0xc58u;
-    constexpr int32_t kT27InitLimit = 0x26;
     constexpr uint32_t kT27ObjectWordOffset = 0xb9cu;
 #elif GA2_DISC_IS(MUGEN_2)
     constexpr int32_t kT27EventReturnBase = 0x007f0000;
-    constexpr uint32_t kT27InitOffset = 0x7a0u;
-    constexpr int32_t kT27InitLimit = 0x21;
     constexpr uint32_t kT27ObjectWordOffset = 0x6f8u;
 #elif GA2_DISC_IS(EIGOU_1)
     constexpr int32_t kT27EventReturnBase = 0x00510000;
-    constexpr uint32_t kT27InitOffset = 0xe44u;
-    constexpr int32_t kT27InitLimit = 0x26;
     constexpr uint32_t kT27ObjectWordOffset = 0xd88u;
 #else // EIGOU_2
     constexpr int32_t kT27EventReturnBase = 0x00510000;
-    constexpr uint32_t kT27InitOffset = 0xc58u;
-    constexpr int32_t kT27InitLimit = 0x26;
     constexpr uint32_t kT27ObjectWordOffset = 0xb9cu;
 #endif
 
@@ -53,6 +43,64 @@ namespace
             ctx->branch_pc = entry + offset;
         }
     }
+}
+
+// orig mugen-1 0x15b3d8, mugen-2 0x157c68, eigou-1 0x15d3d0, eigou-2 0x15be08; cluster C01450
+// Applies the record’s marker and two key words using the exact branch-likely store order.
+void Game_UpdateKeyedValues_C01450(gptr<void> self, int64_t keyA, int64_t keyB, uint32_t marker)
+{
+    const int32_t storedKeyA = field<int32_t>(self, 0x10);
+    const bool currentKeyMatches = storedKeyA == keyA;
+    [[maybe_unused]] uint32_t branchOffset = currentKeyMatches ? 0x10u : 0x04u;
+    int32_t scratch = 4;
+    const auto updateKey = [&] {
+        field<uint32_t>(self, 0x10) = static_cast<uint32_t>(keyA);
+        field<uint32_t>(self, 0x18) = static_cast<uint32_t>(keyB);
+    };
+
+    if (currentKeyMatches && field<int32_t>(self, 0x18) == keyB)
+        field<uint32_t>(self, 0x18) = static_cast<uint32_t>(keyB);
+    else if (storedKeyA != 4)
+    {
+        branchOffset = 0x18u;
+        // The taken likely branch stores the marker and jumps directly to the key stores.
+        field<uint32_t>(self, 0x1c) = marker;
+        updateKey();
+    }
+    else
+    {
+        scratch = field<int32_t>(self, 0x0c);
+        if (scratch != keyA)
+        {
+            branchOffset = 0x24u;
+            field<uint32_t>(self, 0x1c) = marker;
+            updateKey();
+        }
+        else
+        {
+            scratch = field<int32_t>(self, 0x14);
+            // The matching fallback key skips the marker and both key stores.
+            if (scratch != keyB)
+            {
+                field<uint32_t>(self, 0x1c) = marker;
+                updateKey();
+            }
+        }
+    }
+
+#if !GA2_DISC_IS(ZETTAI)
+    auto *ctx = ::ga2::g_env.ctx;
+    if (ctx && ctx->pc == kAddr_Game_UpdateKeyedValues_C01450)
+    {
+        const auto put = [&](unsigned reg, int32_t value) {
+            const __m128i old = ctx->r[reg];
+            ctx->r[reg] = _mm_set_epi64x(_mm_cvtsi128_si64(_mm_unpackhi_epi64(old, old)), value);
+        };
+        put(2u, scratch);
+        put(3u, storedKeyA);
+        ctx->branch_pc = kAddr_Game_UpdateKeyedValues_C01450 + branchOffset;
+    }
+#endif
 }
 
 // orig mugen-1 0x15e240, eigou-1 0x1602a0, eigou-2 0x15ec70; cluster C01503
@@ -75,6 +123,26 @@ uint64_t Game_ReturnArg0_C01605(uint64_t value)
 int32_t Game_Add100_C01608(int32_t value)
 {
     return static_cast<int32_t>(static_cast<uint32_t>(value) + 0x100u);
+}
+
+// orig zettai 0x1be4a0, mugen-1 0x1c1670, mugen-2 0x1bff40, eigou-1 0x1c88e8, eigou-2 0x1c2208; cluster C02905
+// Sets the per-disc object word selected by the original global pointer.
+void Game_SetObjectWord_C02905()
+{
+    const uint32_t object = field<uint32_t>(gptr<void>(kData_GamePtr_2cca6c_t27), 0);
+    field<uint32_t>(gptr<void>(object), kT27ObjectWordOffset) = 1u;
+    recordObjectWordReturn(kAddr_Game_SetObjectWord_C02905, 0x10u, object, 1u);
+}
+
+// orig zettai 0x1be4b8, mugen-1 0x1c1688, mugen-2 0x1bff58, eigou-1 0x1c8900, eigou-2 0x1c2220; cluster C02906
+// Clears the per-disc object word selected by the original global pointer.
+void Game_ClearObjectWord_C02906()
+{
+    const uint32_t object = field<uint32_t>(gptr<void>(kData_GamePtr_2cca6c_t27), 0);
+    field<uint32_t>(gptr<void>(object), kT27ObjectWordOffset) = 0u;
+    // The original LUI base compensates for the sign-extended LW displacement.
+    constexpr uint32_t pointerBase = (kData_GamePtr_2cca6c_t27 + 0x8000u) & 0xffff0000u;
+    recordObjectWordReturn(kAddr_Game_ClearObjectWord_C02906, 0x0cu, object, pointerBase);
 }
 
 // orig zettai 0x1cdfd0, mugen-1 0x1e5ad8, mugen-2 0x1cfa70, eigou-1 0x1efa18, eigou-2 0x1e66b8; cluster C03262
@@ -209,16 +277,5 @@ int32_t Game_ClearWordByArgs_C04167(int64_t a0, int64_t a1)
 // orig zettai 0x2030c8, mugen-1 0x21c7f8, mugen-2 0x204b70, eigou-1 0x2294b0, eigou-2 0x21d868; cluster C04148
 // Returns the literal immediate from the jr delay slot.
 int32_t Game_Return32_C04148() { return 0x50; }
-
-// orig zettai 0x1be4b8, mugen-1 0x1c1688, mugen-2 0x1bff58, eigou-1 0x1c8900, eigou-2 0x1c2220; cluster C02906
-// Clears the per-disc object word selected by the original global pointer.
-void Game_ClearObjectWord_C02906()
-{
-    const uint32_t object = field<uint32_t>(gptr<void>(kData_GamePtr_2cca6c_t27), 0);
-    field<uint32_t>(gptr<void>(object), kT27ObjectWordOffset) = 0u;
-    // The original LUI base compensates for the sign-extended LW displacement.
-    constexpr uint32_t pointerBase = (kData_GamePtr_2cca6c_t27 + 0x8000u) & 0xffff0000u;
-    recordObjectWordReturn(kAddr_Game_ClearObjectWord_C02906, 0x0cu, object, pointerBase);
-}
 
 GA2_END_DISC_NS

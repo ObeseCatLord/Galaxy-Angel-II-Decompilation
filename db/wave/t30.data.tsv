@@ -1,0 +1,12 @@
+name	zettai_addr	note	override
+GameObjPtr_2cca6c_t30	2cca6c	Global game-object pointer loaded by t30 scene/model-cache functions from their LUI/LW instructions	mugen-1=2e8fbc,mugen-2=2ce58c,eigou-1=2f7070,eigou-2=2ea06c
+PostEffectGlobalFirst_t30	2bcf34	First global word copied by C01387	mugen-1=2d9438,mugen-2=2bea34,eigou-1=2e74d4,eigou-2=2da4e0
+PostEffectGlobalSecond_t30	2bcf38	Second global word copied by C01387	mugen-1=2d943c,mugen-2=2bea38,eigou-1=2e74d8,eigou-2=2da4e4
+PostEffectGlobalReturn_t30	2bcf30	Global word loaded in C01387's JR delay slot	mugen-1=2d9434,mugen-2=2bea30,eigou-1=2e74d0,eigou-2=2da4dc
+SceneSaveLoadGlobalWord_t30	2ccfcc	Global word returned by C01970's LW in the JR delay slot	mugen-1=2e9554,mugen-2=2ceaec,eigou-1=2f7604,eigou-2=2ea604
+ParticleManagerPtr_t30	2b68e0	Manager pointer loaded in the C03565 call delay slot	mugen-1=2d2de0,mugen-2=2b83e0,eigou-1=2e0e60,eigou-2=2d3e60
+CgOutputGlobalPtr_t30	2b6640	Global output-state pointer used by C02794	mugen-1=2d2b40,mugen-2=2b8140,eigou-1=2e0bc0,eigou-2=2d3bc0
+SceneAngelSelectVtable_t30	2d4978	CScene_AngelSelect vtable pointer stored by C01303	mugen-1=2f0fc8,mugen-2=2d6478,eigou-1=2ff158,eigou-2=2f2088
+SceneMovieVtable_t30	2d4a98	CScene_Movie vtable pointer stored by C01392	mugen-1=2f10e8,mugen-2=2d6598,eigou-1=2ff278,eigou-2=2f21a8
+SceneDiscChangeVtable_t30	-	CScene_DiscChange vtable pointer stored by C01440, not present on zettai	mugen-1=2f1208,mugen-2=2d66b8,eigou-1=2ff398,eigou-2=2f22c8
+SceneTitleVtable_t30	2d4398	CScene_Title vtable pointer stored by C06725 (zettai only)	mugen-1=0,mugen-2=0,eigou-1=0,eigou-2=0

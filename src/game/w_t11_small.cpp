@@ -123,8 +123,55 @@ void Game_InitRecord_C01949(gptr<void> self)
 // it in v0).
 gptr<void> Game_ClearBlock100And20(gptr<void> self)
 {
-    Libc_memset(self, 0, 0x100u);
-    return Libc_memset(gptr<void>(self.addr + 0x100u), 0, 0x20u);
+    auto *ctx = ::ga2::g_env.ctx;
+    // C01603 and C01604 have identical bodies at distinct entry addresses.
+    if (!ctx || (ctx->pc != kAddr_Game_ClearBlock100And20 && ctx->pc != kAddr_Game_ClearBlock100And20_C01604))
+    {
+        Libc_memset(self, 0, 0x100u);
+        return Libc_memset(gptr<void>(self.addr + 0x100u), 0, 0x20u);
+    }
+    const uint32_t entry = ctx->pc;
+
+    const auto low = [&](unsigned reg) { return static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[reg])); };
+    const auto put = [&](unsigned reg, uint64_t value) {
+        const __m128i old = ctx->r[reg];
+        ctx->r[reg] = _mm_set_epi64x(_mm_cvtsi128_si64(_mm_unpackhi_epi64(old, old)), value);
+    };
+    const auto word = [](uint32_t value) { return static_cast<int64_t>(static_cast<int32_t>(value)); };
+    const uint32_t stack = static_cast<uint32_t>(low(29u)) - 0x10u;
+    put(29u, word(stack));
+    ::ga2::store<uint64_t>(stack, low(16u));
+    put(16u, low(4u));
+    ::ga2::store<uint64_t>(stack + 8u, low(31u));
+
+    const auto clear = [&](uint32_t site, uint32_t bytes) {
+        put(5u, 0u);
+        put(31u, site + 8u);
+        ctx->pc = site + 4u;
+        ctx->branch_pc = site;
+        ctx->in_delay_slot = true;
+        put(6u, bytes);
+        ctx->in_delay_slot = false;
+        ctx->pc = kAddr_Libc_memset;
+        ::ga2::abi::spin(8u);
+        ctx = ::ga2::g_env.ctx;
+        const auto result = Libc_memset(gptr<void>(static_cast<uint32_t>(low(4u))),
+                                        static_cast<int32_t>(low(5u)), static_cast<uint32_t>(low(6u)));
+        ctx = ::ga2::g_env.ctx;
+        return result;
+    };
+    clear(entry + 0x14u, 0x100u);
+    put(4u, word(static_cast<uint32_t>(low(16u)) + 0x100u));
+    const auto result = clear(entry + 0x24u, 0x20u);
+    const uint32_t frame = static_cast<uint32_t>(low(29u));
+    const uint64_t ret = ::ga2::load<uint64_t>(frame + 8u);
+    put(16u, ::ga2::load<uint64_t>(frame));
+    put(31u, ret);
+    put(29u, word(frame + 0x10u));
+    ctx->branch_pc = entry + 0x34u;
+    ctx->in_delay_slot = false;
+    ctx->pc = static_cast<uint32_t>(ret);
+    return result;
 }
 
 // orig zettai 0x001d5cc8, mugen-1 0x001edf08, mugen-2 0x001d7770, eigou-1 0x001f7fb8, eigou-2 0x001eeae8; cluster C03392

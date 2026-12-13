@@ -120,9 +120,31 @@ gptr<void> Common_ObjectOfLink(gptr<void> self, int32_t idx)
 // +0x24 and returns the word at +4 of the record it names; 0 when the record is null.
 uint32_t Common_CurrentRecordWord4(gptr<void> self)
 {
-    const uint32_t entry = ::ga2::load<uint32_t>(field<uint32_t>(self, 0x44) + field<uint32_t>(self, 0x50) * 4u);
-    const uint32_t record = ::ga2::load<uint32_t>(field<uint32_t>(self, 0x24) + ::ga2::load<uint32_t>(entry) * 4u);
-    return record != 0u ? ::ga2::load<uint32_t>(record + 4u) : 0u;
+    const uint32_t selectedIndex = field<uint32_t>(self, 0x50);
+    const uint32_t entries = field<uint32_t>(self, 0x44);
+    const uint32_t records = field<uint32_t>(self, 0x24);
+    const uint32_t selected = entries + selectedIndex * 4u;
+    const uint32_t entry = ::ga2::load<uint32_t>(selected);
+    const uint32_t record = ::ga2::load<uint32_t>(records + ::ga2::load<uint32_t>(entry) * 4u);
+    const uint32_t result = record != 0u ? ::ga2::load<uint32_t>(record + 4u) : 0u;
+    auto *const ctx = ::ga2::g_env.ctx;
+    // Guest callers of the leaf retain the table traversal registers after it returns.
+    if (ctx && ctx->pc == kAddr_Common_CurrentRecordWord4)
+    {
+        const auto putWord = [ctx](unsigned reg, uint32_t value)
+        {
+            ::ga2::abi::setScalarReg(ctx->r[reg], static_cast<int64_t>(static_cast<int32_t>(value)));
+        };
+        putWord(2, result);
+        putWord(3, selected);
+        putWord(4, entry);
+        putWord(5, record);
+        putWord(6, result);
+        ctx->branch_pc = kAddr_Common_CurrentRecordWord4 + 0x34u;
+        ctx->pc = static_cast<uint32_t>(_mm_cvtsi128_si64(ctx->r[31]));
+        ctx->in_delay_slot = false;
+    }
+    return result;
 }
 
 // orig zettai 0x0012f430, mugen-1 0x0012fca8, mugen-2 0x0012faf0, eigou-1 0x0012fe08, eigou-2 0x0012fca8; cluster 828

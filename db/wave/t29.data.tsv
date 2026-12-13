@@ -1,0 +1,9 @@
+name	zettai_addr	note	override
+GlobalWord_C02463_2cd3a8	2cd3a8	Global word cleared by C02463; address from its per-disc lui/sw instruction
+GameObjectPtr_C02874_2cca6c	2cca6c	Global game-object pointer loaded by C02874 and C02910
+Vtbl_CSLGRearViewManager	2d5970	RTTI class name in C02625 Ghidra output; pointer constant built by the listing
+Vtbl_CSLGCockpitViewManager	2d59e0	RTTI class name in C02659 Ghidra output; pointer constant built by the listing
+Vtbl_CSLGCameraViewManager	2d5a50	RTTI class name in C02700 Ghidra output; pointer constant built by the listing
+Vtbl_CSLGHyperWeaponCameraManager	2d5ae8	RTTI class name in C02756 Ghidra output; pointer constant built by the listing
+Thresholds_C01799	-	Six signed selection thresholds read from this Eigou-1-only constant table	eigou-1=30bb80
+BlendResultBufferGlobal_C02795	2b6640	Global slot leading to the three-float blend result buffer; effective addresses verified from each listing	mugen-1=2d2b40	mugen-2=2b8140	eigou-1=2ebc0	eigou-2=2d3bc0

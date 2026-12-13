@@ -39,3 +39,65 @@ C05643	mugen-1	0	The body charges the taken fill-loop backedges.
 C05643	mugen-2	0	The body charges the taken fill-loop backedges.
 C05643	eigou-1	0	The body charges the taken fill-loop backedges.
 C05643	eigou-2	0	The body charges the taken fill-loop backedges.
+C01450	mugen-1	0	All original paths have no JAL or backedge.
+C01450	mugen-2	0	All original paths have no JAL or backedge.
+C01450	eigou-1	0	All original paths have no JAL or backedge.
+C01450	eigou-2	0	All original paths have no JAL or backedge.
+C03738	zettai	0	The positive-count path has no JAL or backedge; the native charges each executed selector JAL.
+C03738	mugen-1	0	The positive-count path has no JAL or backedge; the native charges each executed selector JAL.
+C03738	mugen-2	0	The positive-count path has no JAL or backedge; the native charges each executed selector JAL.
+C03738	eigou-1	0	The positive-count path has no JAL or backedge; the native charges each executed selector JAL.
+C03738	eigou-2	0	The positive-count path has no JAL or backedge; the native charges each executed selector JAL.
+C01604	zettai	0	The body charges both memset dispatches.
+C01604	mugen-1	0	The body charges both memset dispatches.
+C01604	mugen-2	0	The body charges both memset dispatches.
+C01604	eigou-1	0	The body charges both memset dispatches.
+C01604	eigou-2	0	The body charges both memset dispatches.
+C03657	zettai	0	The body has no calls or backedges.
+C03657	mugen-1	0	The body has no calls or backedges.
+C03657	mugen-2	0	The body has no calls or backedges.
+C03657	eigou-1	0	The body has no calls or backedges.
+C03657	eigou-2	0	The body has no calls or backedges.
+C01825	zettai	0	The body charges each taken loop backedge.
+C01825	mugen-1	0	The body charges each taken loop backedge.
+C01825	mugen-2	0	The body charges each taken loop backedge.
+C01825	eigou-1	0	The body charges each taken loop backedge.
+C01825	eigou-2	0	The body charges each taken loop backedge.
+C02905	zettai	0	The object word handler has no calls or backedges.
+C02905	mugen-1	0	The object word handler has no calls or backedges.
+C02905	mugen-2	0	The object word handler has no calls or backedges.
+C02905	eigou-1	0	The object word handler has no calls or backedges.
+C02905	eigou-2	0	The object word handler has no calls or backedges.
+C01747	zettai	0	The body charges the three taken loop backedges.
+C01747	mugen-1	0	The body charges the three taken loop backedges.
+C01747	mugen-2	0	The body charges the three taken loop backedges.
+C01747	eigou-1	0	The body charges the three taken loop backedges.
+C01747	eigou-2	0	The body charges the three taken loop backedges.
+C01751	zettai	0	The body charges the three taken loop backedges.
+C01751	mugen-1	0	The body charges the three taken loop backedges.
+C01751	mugen-2	0	The body charges the three taken loop backedges.
+C01751	eigou-1	0	The body charges the three taken loop backedges.
+C01751	eigou-2	0	The body charges the three taken loop backedges.
+C01573	zettai	0	The original flag array body has no calls or backedges.
+C01573	mugen-1	0	The original flag array body has no calls or backedges.
+C01573	mugen-2	0	The original flag array body has no calls or backedges.
+C01573	eigou-1	0	The original flag array body has no calls or backedges.
+C01573	eigou-2	0	The original flag array body has no calls or backedges.
+C01743	zettai	0	The body charges each taken loop backedge.
+C01743	mugen-1	0	The body charges each taken loop backedge.
+C01743	mugen-2	0	The body charges each taken loop backedge.
+C01743	eigou-1	0	The body charges each taken loop backedge.
+C01743	eigou-2	0	The body charges each taken loop backedge.
+C01560	mugen-1	0	The body charges four fill dispatches and both taken backedges.
+C01560	eigou-1	0	The body charges four fill dispatches and both taken backedges.
+C01560	eigou-2	0	The body charges four fill dispatches and both taken backedges.
+C01603	zettai	0	The body charges both memset dispatches.
+C01603	mugen-1	0	The body charges both memset dispatches.
+C01603	mugen-2	0	The body charges both memset dispatches.
+C01603	eigou-1	0	The body charges both memset dispatches.
+C01603	eigou-2	0	The body charges both memset dispatches.
+C01562	zettai	0	The body charges each record clear and both taken loop edges.
+C01562	mugen-1	0	The body charges each record clear and both taken loop edges.
+C01562	mugen-2	0	The body charges each record clear and both taken loop edges.
+C01562	eigou-1	0	The body charges each record clear and both taken loop edges.
+C01562	eigou-2	0	The body charges each record clear and both taken loop edges.

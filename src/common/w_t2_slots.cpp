@@ -7,6 +7,7 @@
 #include "ga2/bits.h"
 #include "ga2/field.h"
 #include "ga2/fpu.h"
+#include "runtime/ga2_abi.h"
 
 GA2_BEGIN_DISC_NS
 namespace
@@ -72,17 +73,36 @@ void Common_ActivateAllSlots(gptr<void> self)
 // orig zettai 0x00127080, mugen-1 0x00127248, mugen-2 0x00127100, eigou-1 0x00127388, eigou-2 0x00127248; cluster C00668
 // 1 when the slot named by the id (as Common_ActivateSlot finds it) holds that id and has flag bit 0 set, else 0 (id 0,
 // slot number of 4 or more and an id mismatch give 0).
-uint32_t Common_IsSlotFlagSet(gptr<void> self, int32_t id)
+uint32_t Common_IsSlotFlagSet(gptr<void> self, int64_t id)
 {
-    if (id == 0)
-        return 0;
     const uint32_t n = static_cast<uint32_t>(id) & 0xffu;
-    if (!(n < 4u))
-        return 0;
-    const gptr<void> slot(self.addr + n * kSlotStride + kSlotBase);
-    if (field<int32_t>(slot, kSlotId) != id)
-        return 0;
-    return (field<uint32_t>(slot, kSlotFlags) & 1u) != 0;
+    const uint32_t inRange = n < 4u;
+    int64_t v1 = n;
+    uint32_t result = 0;
+    uint32_t branchOffset = 0x08u; // beqz a1 with a sltiu in the delay slot
+    if (id != 0 && inRange)
+    {
+        const gptr<void> slot(self.addr + n * kSlotStride + kSlotBase);
+        v1 = field<int32_t>(slot, kSlotId);
+        branchOffset = 0x30u; // bnel mismatch sets branch_pc through its active delay slot
+        if (v1 == id)
+        {
+            result = field<uint32_t>(slot, kSlotFlags) & 1u;
+            branchOffset = 0x40u; // jr ra with a sltu in the delay slot
+        }
+    }
+    // Native callers that seed a guest JAL can observe the complete return state.
+    R5900Context *const ctx = ::ga2::g_env.ctx;
+    if (ctx && ctx->pc == kAddr_Common_IsSlotFlagSet)
+    {
+        ::ga2::abi::setScalarReg(ctx->r[2], result);
+        ::ga2::abi::setScalarReg(ctx->r[3], static_cast<uint64_t>(v1));
+        ::ga2::abi::setScalarReg(ctx->r[6], inRange);
+        ctx->pc = static_cast<uint32_t>(_mm_cvtsi128_si64(ctx->r[31]));
+        ctx->branch_pc = kAddr_Common_IsSlotFlagSet + branchOffset;
+        ctx->in_delay_slot = false;
+    }
+    return result;
 }
 
 // orig zettai 0x00127578, mugen-1 0x00127768, mugen-2 0x001275f8, eigou-1 0x001278b0, eigou-2 0x00127768; cluster C00679
@@ -92,18 +112,61 @@ uint32_t Common_IsSlotFlagSet(gptr<void> self, int32_t id)
 // is below it the result is base + the word at +0x14 of the record, otherwise the address of the byte at +0x10.
 gptr<void> Common_GetRecordTarget(gptr<void> self, int32_t index)
 {
+    R5900Context *const ctx = ::ga2::g_env.ctx;
+    const bool guestEntry = ctx && ctx->pc == kAddr_Common_GetRecordTarget;
+    const int64_t guestIndex = guestEntry ? _mm_cvtsi128_si64(ctx->r[5]) : static_cast<int64_t>(index);
 #if !GA2_DISC_IS(ZETTAI)
-    if (!(index < field<int32_t>(self, 0x0)))
+    const int32_t count = field<int32_t>(self, 0x0);
+    // SLT compares the complete signed scalar register; MULT later consumes only its low word.
+    const bool clamped = !(guestEntry ? guestIndex < count : index < count);
+    if (clamped)
         index = 0;
 #endif
     const uint32_t base = field<uint32_t>(self, 0x4);
     const int32_t limit = field<int32_t>(self, 0x8);
-    const uint32_t offset = static_cast<uint32_t>(field<int32_t>(self, 0xc)) * static_cast<uint32_t>(index);
+    const int32_t size = field<int32_t>(self, 0xc);
+    const int64_t product = static_cast<int64_t>(size) * static_cast<int64_t>(index);
+    const uint32_t offset = static_cast<uint32_t>(product);
     const uint32_t record = base + offset;
     const uint32_t byte = field<uint8_t>(gptr<void>(record), 0x10);
-    if (limit < static_cast<int32_t>(byte))
-        return gptr<void>(base + field<uint32_t>(gptr<void>(record), 0x14));
-    return gptr<void>(record + 0x10u);
+    const bool redirected = limit < static_cast<int32_t>(byte);
+    const gptr<void> target = redirected
+                                  ? gptr<void>(base + field<uint32_t>(gptr<void>(record), 0x14))
+                                  : gptr<void>(record + 0x10u);
+
+    // A typed native call leaves guest state alone. When the dispatcher enters this body as a guest JAL,
+    // reproduce the listing's live temporaries and JR return state for its caller.
+    if (guestEntry)
+    {
+        const auto signedWord = [](uint32_t value) -> uint64_t
+        { return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value))); };
+        ctx->lo = signedWord(static_cast<uint32_t>(product));
+        ctx->hi = signedWord(static_cast<uint32_t>(static_cast<uint64_t>(product) >> 32));
+        const uint32_t branchOffset =
+#if GA2_DISC_IS(ZETTAI)
+            0x30u;
+#else
+            0x3cu;
+#endif
+        ::ga2::abi::setScalarReg(ctx->r[2], signedWord(target.addr)); // v0: returned address
+#if GA2_DISC_IS(ZETTAI)
+        ::ga2::abi::setScalarReg(ctx->r[3], redirected ? 1u : 0u);   // v1: signed comparison
+        ::ga2::abi::setScalarReg(ctx->r[4], byte);                   // a0: lbu result
+        ::ga2::abi::setScalarReg(ctx->r[5], signedWord(record));     // a1: record address
+        ::ga2::abi::setScalarReg(ctx->r[6], signedWord(base));       // a2: table base
+#else
+        ::ga2::abi::setScalarReg(ctx->r[3], byte);                   // v1: lbu result
+        ::ga2::abi::setScalarReg(ctx->r[4], signedWord(record));     // a0: record address
+        if (clamped)
+            ::ga2::abi::setScalarReg(ctx->r[5], 0u);                 // a1: movz on out-of-range index
+        ::ga2::abi::setScalarReg(ctx->r[6], redirected ? 1u : 0u);   // a2: signed comparison
+        ::ga2::abi::setScalarReg(ctx->r[7], signedWord(base));       // a3: table base
+#endif
+        ctx->pc = static_cast<uint32_t>(_mm_cvtsi128_si64(ctx->r[31]));
+        ctx->branch_pc = kAddr_Common_GetRecordTarget + branchOffset;
+        ctx->in_delay_slot = false;
+    }
+    return target;
 }
 
 // orig zettai 0x00128d88, mugen-1 0x00129600, mugen-2 0x00129448, eigou-1 0x00129760, eigou-2 0x00129600; cluster C00718

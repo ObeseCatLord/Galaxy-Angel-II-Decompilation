@@ -754,6 +754,7 @@ namespace tests
         void testBlockRange()
         {
             Rng rng(21);
+            PS2Runtime runtime;
             for (int iter = 0; iter < 3000; ++iter)
             {
                 std::memset(hp(kTab), 0, 0x2100);
@@ -803,7 +804,13 @@ namespace tests
                         target[(e[i].w - kS4) / 4] &= ~4u;
                     e[i].flags = 0; e[i].s8 = -1; e[i].sA = 0; e[i].w = 0;
                 }
-                Axl_ReleaseBlockRange(start, count);
+                R5900Context ctx{};
+                ctx.pc = kAddr_Axl_ReleaseBlockRange;
+                ::ga2::abi::setScalarReg(ctx.r[4], static_cast<int64_t>(start));
+                ::ga2::abi::setScalarReg(ctx.r[5], static_cast<int64_t>(count));
+                ::ga2::abi::setScalarReg(ctx.r[29], 0x01f00000u);
+                ::ga2::abi::setScalarReg(ctx.r[31], 0x00108000u);
+                ::ga2::abi::callin<&Axl_ReleaseBlockRange, 0u>(::ga2::g_arena, &ctx, &runtime);
                 GA2T_CHECK(tableMatches(e));
                 bool same = true;
                 for (int i = 0; i < kEntries; ++i)

@@ -481,14 +481,58 @@ namespace tests
     GA2T_REGISTER(runW21Sif);
 
 #if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
+    namespace
+    {
+        struct ClassifyCheckpoint
+        {
+            uint32_t pc = 0, branchPc = 0, sp = 0;
+            uint64_t v0 = 0, v1 = 0, a0 = 0, a1 = 0, a2 = 0, ra = 0, cycles = 0;
+            uint64_t highSp = 0;
+            bool inDelaySlot = true;
+        } g_classifyCheckpoint;
+
+        bool observeClassifyCheckpoint(PS2Runtime &runtime, R5900Context *ctx)
+        {
+            g_classifyCheckpoint = {ctx->pc, ctx->branch_pc, static_cast<uint32_t>(_mm_cvtsi128_si64(ctx->r[29])),
+                                   static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[2])),
+                                   static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[3])),
+                                   static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[4])),
+                                   static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[5])),
+                                   static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[6])),
+                                   static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[31])),
+                                   runtime.eeScheduler().eeCycleCount(),
+                                   static_cast<uint64_t>(_mm_cvtsi128_si64(_mm_unpackhi_epi64(ctx->r[29], ctx->r[29]))),
+                                   ctx->in_delay_slot};
+            return true;
+        }
+    }
+
     int runW21Common()
     {
-        installArena();
         const int before = counters().failures;
+        R5900Context &ctx = installContext();
+        PS2Runtime runtime;
+        const bool initialized = runtime.memory().initialize();
+        GA2T_CHECK(initialized);
+        if (!initialized)
+            return counters().failures - before;
+        struct RestoreArena
+        {
+            uint8_t *previous;
+            ~RestoreArena() { ::ga2::g_arena = previous; }
+        } restore{::ga2::g_arena};
+        ::ga2::g_arena = runtime.memory().getRDRAM();
+        runtime.eeScheduler().reset(::ga2::g_arena, ctx);
+        PS2Runtime *const oldRuntime = ::ga2::g_env.runtime;
+        auto oldCheckpoint = ::ga2::abi::g_checkpointService;
+        ::ga2::g_env.runtime = &runtime;
+        ::ga2::abi::g_checkpointService = &observeClassifyCheckpoint;
 #if GA2_DISC_IS(EIGOU_1)
         constexpr uint32_t kFlagOff = 0xd0u, kIdOff = 0xd8u, kIdxOff = 0xfcu;
+        constexpr uint32_t kDoubleBase = 0xd0u;
 #else
         constexpr uint32_t kFlagOff = 0xa8u, kIdOff = 0xb0u, kIdxOff = 0xd4u;
+        constexpr uint32_t kDoubleBase = 0xa0u;
 #endif
         // Common_LookupMaskedByte48 data (wave t18): bit 0 and bit 2 of the first mask, table[0] = 1, table[2] = 7
         const uint32_t kMask0 = kData_Word_2ce400, kTable = kData_Table_2ce130;
@@ -496,19 +540,63 @@ namespace tests
         W8(kTable + 0, 1);
         W8(kTable + 2, 7);
         const uint32_t self = 0x00a00000u;
+        const uint32_t entrySp = 0x80100000u;
+        constexpr uint64_t kSpHigh = 0x1bc00000feed0000ull;
+        ctx.r[29] = _mm_set_epi64x(static_cast<int64_t>(kSpHigh), entrySp);
+        constexpr uint64_t kGprHigh = 0x2bc00000feed0000ull;
+        for (unsigned reg = 2; reg <= 6; ++reg)
+            ctx.r[reg] = _mm_set_epi64x(static_cast<int64_t>(kGprHigh + reg), 0);
+        ctx.r[31] = _mm_set_epi64x(static_cast<int64_t>(kGprHigh + 31u), 0x00123456u);
+        ::ga2::abi::setScalarReg(ctx.r[4], self);
         auto slot = [&](uint32_t n, uint32_t flags, uint32_t id, uint32_t idx) {
             W32(self + n * 0x48 + kFlagOff, flags);
             W32(self + n * 0x48 + kIdOff, id);
             W32(self + n * 0x48 + kIdxOff, idx);
+            // Distinguish the delay-slot address self + slot*0x48 + kIdxOff from a double-added slot base.
+            W32(self + n * 0x48 + kDoubleBase + kIdxOff, idx == 0u ? 2u : 0u);
         };
         slot(0, 1, 0x100, 0);
         slot(1, 1, 0x80000001u, 2);
         slot(2, 1, 0x00000002, 1);
         slot(3, 2, 0x103, 0);
-        auto call = [&](int64_t id) { return Common_ClassifySlot(gptr<void>(self), id); };
+        auto call = [&](int64_t id) {
+            ::ga2::abi::setScalarReg(ctx.r[4], self);
+            ::ga2::abi::setScalarReg(ctx.r[5], static_cast<uint64_t>(id));
+            return Common_ClassifySlot(gptr<void>(self), id);
+        };
         GA2T_CHECK(call(0) == 0);
+        GA2T_CHECK(_mm_cvtsi128_si64(ctx.r[6]) == 1); // beqz still executes sltiu's delay slot
+        runtime.eeScheduler().requestStop();
+        const uint64_t checkpointStart = runtime.eeScheduler().eeCycleCount();
         GA2T_CHECK(call(0x100) == 2);                                  // slot 0 (low byte 0), id word 0x100, lookup returned 1
+        GA2T_CHECK(runtime.eeScheduler().eeCycleCount() == checkpointStart + ::EeScheduler::kGuestDispatchCycles);
+        GA2T_CHECK(g_classifyCheckpoint.pc == kAddr_Common_LookupMaskedByte48 &&
+                   g_classifyCheckpoint.branchPc == kAddr_Common_ClassifySlot + 0x5cu &&
+                   !g_classifyCheckpoint.inDelaySlot &&
+                   g_classifyCheckpoint.sp == entrySp - 0x10u &&
+                   g_classifyCheckpoint.highSp == kSpHigh &&
+                   g_classifyCheckpoint.v0 == self && g_classifyCheckpoint.v1 == 0u &&
+                   g_classifyCheckpoint.a0 == 0u && g_classifyCheckpoint.a1 == 1u &&
+                   g_classifyCheckpoint.a2 == 0u &&
+                   g_classifyCheckpoint.ra == kAddr_Common_ClassifySlot + 0x64u &&
+                   g_classifyCheckpoint.cycles == checkpointStart + ::EeScheduler::kGuestDispatchCycles);
+        GA2T_CHECK(_mm_cvtsi128_si64(ctx.r[2]) == 2 && _mm_cvtsi128_si64(ctx.r[3]) == 1 &&
+                   _mm_cvtsi128_si64(ctx.r[4]) == 0 && _mm_cvtsi128_si64(ctx.r[5]) == 0 &&
+                   _mm_cvtsi128_si64(ctx.r[6]) == 0 &&
+                   static_cast<uint64_t>(_mm_cvtsi128_si64(ctx.r[29])) ==
+                       static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(entrySp))) &&
+                   static_cast<uint64_t>(_mm_cvtsi128_si64(_mm_unpackhi_epi64(ctx.r[29], ctx.r[29]))) == kSpHigh &&
+                   _mm_cvtsi128_si64(ctx.r[31]) == 0x00123456u);
+        GA2T_CHECK(static_cast<uint64_t>(_mm_cvtsi128_si64(_mm_unpackhi_epi64(ctx.r[2], ctx.r[2]))) == kGprHigh + 2u &&
+                   static_cast<uint64_t>(_mm_cvtsi128_si64(_mm_unpackhi_epi64(ctx.r[3], ctx.r[3]))) == kGprHigh + 3u &&
+                   static_cast<uint64_t>(_mm_cvtsi128_si64(_mm_unpackhi_epi64(ctx.r[4], ctx.r[4]))) == kGprHigh + 4u &&
+                   static_cast<uint64_t>(_mm_cvtsi128_si64(_mm_unpackhi_epi64(ctx.r[5], ctx.r[5]))) == kGprHigh + 5u &&
+                   static_cast<uint64_t>(_mm_cvtsi128_si64(_mm_unpackhi_epi64(ctx.r[6], ctx.r[6]))) == kGprHigh + 6u &&
+                   static_cast<uint64_t>(_mm_cvtsi128_si64(_mm_unpackhi_epi64(ctx.r[31], ctx.r[31]))) == kGprHigh + 31u);
         GA2T_CHECK(call(INT64_C(0xffffffff80000001)) == 1);           // slot 1, sign-extended id word, lookup returned 7
+        GA2T_CHECK(_mm_cvtsi128_si64(ctx.r[2]) == 1 && _mm_cvtsi128_si64(ctx.r[3]) == 1 &&
+                   _mm_cvtsi128_si64(ctx.r[4]) == 6 && _mm_cvtsi128_si64(ctx.r[5]) == 2 &&
+                   _mm_cvtsi128_si64(ctx.r[6]) == 0x48);
         GA2T_CHECK(call(INT64_C(0x80000001)) == 0);                   // the id word is sign-extended: no match with the unsigned value
         GA2T_CHECK(call(INT64_C(0x100000001)) == 0);                  // upper bits set: slot 1's word differs
         GA2T_CHECK(call(2) == 1);                                      // slot 2: index 1 is masked out (-1): not 1 -> 1
@@ -521,6 +609,8 @@ namespace tests
         GA2T_CHECK(call(0x100) == 3);                                  // bit 1 wins over bit 0
         slot(0, 0x1, 0x100, 0xffffffffu);                              // index word -1: sign-extended, out of range
         GA2T_CHECK(call(0x100) == 1);
+        ::ga2::abi::g_checkpointService = oldCheckpoint;
+        ::ga2::g_env.runtime = oldRuntime;
         return counters().failures - before;
     }
     GA2T_REGISTER(runW21Common);

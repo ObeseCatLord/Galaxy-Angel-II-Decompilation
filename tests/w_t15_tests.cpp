@@ -38,6 +38,300 @@ namespace tests
         void WF(uint32_t a, float v) { std::memcpy(mem(a), &v, 4); }
         uint32_t fbits(float f) { uint32_t v; std::memcpy(&v, &f, 4); return v; }
 
+        constexpr uint32_t kSlotCallerReturnPc = 0x00100200u;
+
+        struct SlotCheckpoint
+        {
+            uint32_t pc;
+            uint32_t branchPc;
+            uint32_t sp;
+            uint64_t spUpper;
+            uint64_t ra;
+            uint64_t a0;
+            uint64_t a1;
+            uint64_t v0;
+            uint64_t v1;
+            uint64_t a2;
+            uint64_t s0;
+            uint64_t s1;
+            uint64_t s3;
+            uint64_t cycles;
+        };
+
+        std::vector<SlotCheckpoint> g_slotCheckpoints;
+        std::vector<SlotCheckpoint> g_slotLoopCheckpoints;
+        bool g_mutateRecordIndexAtCheckpoint = false;
+        uint32_t g_recordIndexAfterMutation = 0u;
+
+        uint64_t slotReg(const R5900Context &ctx, unsigned index)
+        {
+            return static_cast<uint64_t>(_mm_cvtsi128_si64(ctx.r[index]));
+        }
+
+        uint32_t slotCallerReturnValid(const R5900Context &ctx, uint32_t jrPc)
+        {
+            return ctx.pc == kSlotCallerReturnPc && ctx.branch_pc == jrPc &&
+                           slotReg(ctx, 29) == 0x00F00000u &&
+                           static_cast<uint64_t>(_mm_cvtsi128_si64(_mm_srli_si128(ctx.r[29], 8))) ==
+                               0xfeedfacecafebeefull &&
+                           slotReg(ctx, 31) == kSlotCallerReturnPc
+                       ? 1u
+                       : 0u;
+        }
+
+        bool recordSlotCallerCheckpoint(PS2Runtime &runtime, R5900Context *ctx)
+        {
+            const SlotCheckpoint checkpoint{ctx->pc,
+                                            ctx->branch_pc,
+                                            static_cast<uint32_t>(slotReg(*ctx, 29)),
+                                            static_cast<uint64_t>(_mm_cvtsi128_si64(_mm_srli_si128(ctx->r[29], 8))),
+                                            slotReg(*ctx, 31),
+                                            slotReg(*ctx, 4),
+                                            slotReg(*ctx, 5),
+                                            slotReg(*ctx, 2),
+                                            slotReg(*ctx, 3),
+                                            slotReg(*ctx, 6),
+                                            slotReg(*ctx, 16),
+                                            slotReg(*ctx, 17),
+                                            slotReg(*ctx, 19),
+                                            runtime.eeScheduler().eeCycleCount()};
+            const uint32_t resetBase = kAddr_Game_ResetSlotObjectByKey;
+            const uint32_t setBase = kAddr_Game_SetSlotObjectState;
+            if (ctx->branch_pc == resetBase + 0x34u || ctx->branch_pc == resetBase + 0x4Cu ||
+                ctx->branch_pc == setBase + 0xB4u
+#if !GA2_DISC_IS(EIGOU_1)
+                || ctx->branch_pc == setBase + 0x88u
+#endif
+            )
+                g_slotLoopCheckpoints.push_back(checkpoint);
+            else
+                g_slotCheckpoints.push_back(checkpoint);
+            if (g_mutateRecordIndexAtCheckpoint &&
+                (ctx->branch_pc == setBase + 0x6Cu || ctx->branch_pc == setBase + 0xA4u))
+            {
+                ::ga2::abi::setScalarReg(ctx->r[5], g_recordIndexAfterMutation);
+                g_mutateRecordIndexAtCheckpoint = false;
+            }
+            return true;
+        }
+
+        bool slotLoopsValid(uint32_t begin, uint32_t count, uint32_t branchPc, uint32_t resumePc,
+                            uint32_t outerSp, uint32_t frameSize, bool strictCycles = true)
+        {
+            if (g_slotLoopCheckpoints.size() != static_cast<uint64_t>(begin) + count)
+#if GA2_DISC_IS(EIGOU_1)
+            {
+                std::fprintf(stderr, "t15 E1 loop count: begin=%u expected-total=%u actual=%zu\n",
+                             begin, begin + count, g_slotLoopCheckpoints.size());
+                return false;
+            }
+#else
+                return false;
+#endif
+            for (uint32_t i = 0; i < count; ++i)
+            {
+                const SlotCheckpoint &loop = g_slotLoopCheckpoints[begin + i];
+                const bool badBasic = loop.pc != resumePc || loop.branchPc != branchPc ||
+                                      loop.sp != outerSp - frameSize || loop.spUpper != 0xfeedfacecafebeefull;
+                const uint64_t cycleDelta = i == 0u ? 0u : loop.cycles - g_slotLoopCheckpoints[begin + i - 1u].cycles;
+#if GA2_DISC_IS(EIGOU_1)
+                if (badBasic || (strictCycles && i != 0u && cycleDelta != 32u))
+                {
+                    std::fprintf(stderr,
+                                 "t15 E1 loop[%u]: pc=%08x/%08x branch=%08x/%08x sp=%08x/%08x spHi=%016llx "
+                                 "s0=%016llx s1=%016llx s3=%016llx cycles=%llu delta=%llu%s\n",
+                                 i, loop.pc, resumePc, loop.branchPc, branchPc, loop.sp, outerSp - frameSize,
+                                 static_cast<unsigned long long>(loop.spUpper),
+                                 static_cast<unsigned long long>(loop.s0), static_cast<unsigned long long>(loop.s1),
+                                 static_cast<unsigned long long>(loop.s3), static_cast<unsigned long long>(loop.cycles),
+                                 static_cast<unsigned long long>(cycleDelta), strictCycles ? " strict" : "");
+                    return false;
+                }
+#else
+                if (badBasic)
+                    return false;
+                if (strictCycles && i != 0u &&
+                    cycleDelta != 32u)
+                    return false;
+#endif
+            }
+            return true;
+        }
+
+        bool slotLoopWalkStateValid(uint32_t begin, uint32_t count, uint32_t slotCount)
+        {
+            if (g_slotLoopCheckpoints.size() < static_cast<uint64_t>(begin) + count)
+                return false;
+            for (uint32_t i = 0; i < count; ++i)
+            {
+                const SlotCheckpoint &loop = g_slotLoopCheckpoints[begin + i];
+                const uint32_t next = i + 1u;
+                const uint64_t nextTable = static_cast<uint64_t>(kSelf + 0x50u + next * 8u);
+                const uint64_t nextObject = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(R32(kSelf + 0x50u + next * 8u))));
+                if (loop.s0 != nextObject)
+                    return false;
+#if GA2_DISC_IS(EIGOU_1)
+                if (loop.s1 != static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(nextTable))) ||
+                    loop.s3 != slotCount - 1u - next)
+                    return false;
+#else
+                if (loop.a0 != static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(nextTable))) ||
+                    loop.v1 != next)
+                    return false;
+#endif
+            }
+            return true;
+        }
+
+        bool resetLoopStateValid(uint32_t begin, uint32_t count, bool nullFirst = false)
+        {
+            if (g_slotLoopCheckpoints.size() < static_cast<uint64_t>(begin) + count)
+                return false;
+            for (uint32_t i = 0; i < count; ++i)
+            {
+                const SlotCheckpoint &loop = g_slotLoopCheckpoints[begin + i];
+                const uint32_t next = i + 1u;
+                const uint64_t nextTable = static_cast<uint64_t>(kSelf + 0x50u + next * 8u);
+                const uint64_t object = nullFirst && i == 0u
+                                            ? 0u
+                                            : static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(kObjs + i * 0x100u)));
+                if (loop.a0 != nextTable || loop.a2 != next || loop.v1 != object)
+                    return false;
+            }
+            return true;
+        }
+
+        bool recordTargetEdgeValid(uint32_t begin, int64_t index, uint32_t outerSp, uint32_t frameSize,
+                                   uint64_t cyclesBefore, uint32_t loopCharges)
+        {
+#if GA2_DISC_IS(ZETTAI)
+            constexpr uint32_t targetPc = 0x00127578u;
+#elif GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_2)
+            constexpr uint32_t targetPc = 0x00127768u;
+#elif GA2_DISC_IS(MUGEN_2)
+            constexpr uint32_t targetPc = 0x001275F8u;
+#else
+            constexpr uint32_t targetPc = 0x001278B0u;
+#endif
+#if GA2_DISC_IS(EIGOU_1)
+            constexpr uint32_t callPc = kAddr_Game_SetSlotObjectState + 0xA4u;
+#else
+            constexpr uint32_t callPc = kAddr_Game_SetSlotObjectState + 0x6Cu;
+#endif
+            if (g_slotCheckpoints.size() != static_cast<uint64_t>(begin) + 1u)
+                return false;
+            const SlotCheckpoint &call = g_slotCheckpoints[begin];
+            return call.pc == targetPc && call.branchPc == callPc &&
+                   call.sp == outerSp - frameSize && call.spUpper == 0xfeedfacecafebeefull &&
+                   call.ra == callPc + 8u && call.a1 == static_cast<uint64_t>(index) &&
+                   call.a0 == static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(R32(kData_RecordMgr_2b68ec)))) &&
+                   call.cycles - cyclesBefore == static_cast<uint64_t>(loopCharges) * 32u + 8u;
+        }
+
+        uint32_t slotEdgesValid(uint32_t begin, uint32_t edges, uint32_t callerPc, uint32_t outerSp, uint32_t target,
+                                bool exactEnd = true)
+        {
+            const uint64_t end = begin + static_cast<uint64_t>(edges) * 2u;
+            if (g_slotCheckpoints.size() < end || (exactEnd && g_slotCheckpoints.size() != end))
+#if GA2_DISC_IS(EIGOU_1)
+            {
+                std::fprintf(stderr, "t15 E1 edge count: begin=%u expected-total=%llu actual=%zu\n", begin,
+                             static_cast<unsigned long long>(end),
+                             g_slotCheckpoints.size());
+                return 0u;
+            }
+#else
+                return 0u;
+#endif
+            for (uint32_t i = 0; i < edges; ++i)
+            {
+                const SlotCheckpoint &call = g_slotCheckpoints[begin + i * 2u];
+                const SlotCheckpoint &getter = g_slotCheckpoints[begin + i * 2u + 1u];
+#if GA2_DISC_IS(EIGOU_1)
+                const bool callBad = call.pc != kAddr_Game_SetBit0ClearWordA0 || call.branchPc != callerPc ||
+                                     call.sp != outerSp || call.spUpper != 0xfeedfacecafebeefull ||
+                                     call.ra != callerPc + 8u || call.a0 != target || call.a1 != 0u;
+                const bool getterBad = getter.pc != kAddr_Game_GetBit0OfWord0 ||
+                                       getter.branchPc != kAddr_Game_SetBit0ClearWordA0 + 0x14u ||
+                                       getter.sp != outerSp - 0x20u || getter.spUpper != 0xfeedfacecafebeefull ||
+                                       getter.ra != kAddr_Game_SetBit0ClearWordA0 + 0x1cu || getter.a0 != target ||
+                                       getter.a1 != 0u || getter.s0 != target || getter.s1 != 0u ||
+                                       getter.cycles - call.cycles != 8u;
+                if (callBad || getterBad)
+                {
+                    std::fprintf(stderr,
+                                 "t15 E1 edge[%u] call: pc=%08x/%08x branch=%08x/%08x sp=%08x/%08x "
+                                 "spHi=%016llx ra=%016llx/%08x a0=%016llx/%08x a1=%016llx cycles=%llu\n",
+                                 i, call.pc, kAddr_Game_SetBit0ClearWordA0, call.branchPc, callerPc, call.sp, outerSp,
+                                 static_cast<unsigned long long>(call.spUpper), static_cast<unsigned long long>(call.ra),
+                                 callerPc + 8u, static_cast<unsigned long long>(call.a0), target,
+                                 static_cast<unsigned long long>(call.a1), static_cast<unsigned long long>(call.cycles));
+                    std::fprintf(stderr,
+                                 "t15 E1 edge[%u] getter: pc=%08x/%08x branch=%08x/%08x sp=%08x/%08x "
+                                 "spHi=%016llx ra=%016llx/%08x a0=%016llx/%08x a1=%016llx s0=%016llx s1=%016llx "
+                                 "cycles=%llu delta=%llu\n",
+                                 i, getter.pc, kAddr_Game_GetBit0OfWord0, getter.branchPc,
+                                 kAddr_Game_SetBit0ClearWordA0 + 0x14u, getter.sp, outerSp - 0x20u,
+                                 static_cast<unsigned long long>(getter.spUpper), static_cast<unsigned long long>(getter.ra),
+                                 kAddr_Game_SetBit0ClearWordA0 + 0x1cu, static_cast<unsigned long long>(getter.a0), target,
+                                 static_cast<unsigned long long>(getter.a1), static_cast<unsigned long long>(getter.s0),
+                                 static_cast<unsigned long long>(getter.s1), static_cast<unsigned long long>(getter.cycles),
+                                 static_cast<unsigned long long>(getter.cycles - call.cycles));
+                    return 0u;
+                }
+#else
+                if (call.pc != kAddr_Game_SetBit0ClearWordA0 || call.branchPc != callerPc || call.sp != outerSp ||
+                    call.spUpper != 0xfeedfacecafebeefull ||
+                    call.ra != callerPc + 8u || call.a0 != target || call.a1 != 0u ||
+                    getter.pc != kAddr_Game_GetBit0OfWord0 ||
+                    getter.branchPc != kAddr_Game_SetBit0ClearWordA0 + 0x14u ||
+                    getter.sp != outerSp - 0x20u || getter.spUpper != 0xfeedfacecafebeefull ||
+                    getter.ra != kAddr_Game_SetBit0ClearWordA0 + 0x1cu ||
+                    getter.a0 != target || getter.a1 != 0u || getter.s0 != target || getter.s1 != 0u ||
+                    getter.cycles - call.cycles != 8u)
+                    return 0u;
+#endif
+            }
+            return 1u;
+        }
+
+        void runResetSlot(PS2Runtime &runtime, R5900Context &ctx, gptr<void> self, int64_t key)
+        {
+            ctx = R5900Context{};
+            ctx.pc = kAddr_Game_ResetSlotObjectByKey;
+            ctx.r[4] = _mm_cvtsi64_si128(self.addr);
+            ctx.r[5] = _mm_cvtsi64_si128(key);
+            ctx.r[29] = _mm_set_epi64x(static_cast<int64_t>(0xfeedfacecafebeefull), 0x00f00000u);
+            ctx.r[31] = _mm_cvtsi64_si128(kSlotCallerReturnPc);
+            runtime.postEeEvent(EeEvent{EeEventType::ExternalWake, 0u, 0u});
+            ::ga2::abi::callin<&Game_ResetSlotObjectByKey, 0u>(::ga2::g_arena, &ctx, &runtime);
+#if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+            GA2T_CHECK(slotCallerReturnValid(ctx, kAddr_Game_ResetSlotObjectByKey + 0x70u));
+#else
+            GA2T_CHECK(slotCallerReturnValid(ctx, kAddr_Game_ResetSlotObjectByKey + 0x74u));
+#endif
+        }
+
+        void runSetSlotState(PS2Runtime &runtime, R5900Context &ctx, gptr<void> self, int64_t key,
+                             int64_t index, uint32_t value)
+        {
+            ctx = R5900Context{};
+            ctx.pc = kAddr_Game_SetSlotObjectState;
+            ctx.r[4] = _mm_cvtsi64_si128(self.addr);
+            ctx.r[5] = _mm_cvtsi64_si128(key);
+            ctx.r[6] = _mm_cvtsi64_si128(index);
+            ctx.r[7] = _mm_cvtsi64_si128(value);
+            ctx.r[29] = _mm_set_epi64x(static_cast<int64_t>(0xfeedfacecafebeefull), 0x00f00000u);
+            ctx.r[31] = _mm_cvtsi64_si128(kSlotCallerReturnPc);
+            runtime.postEeEvent(EeEvent{EeEventType::ExternalWake, 0u, 0u});
+            ::ga2::abi::callin<&Game_SetSlotObjectState, 0u>(::ga2::g_arena, &ctx, &runtime);
+#if GA2_DISC_IS(EIGOU_1)
+            GA2T_CHECK(slotCallerReturnValid(ctx, kAddr_Game_SetSlotObjectState + 0xE0u));
+#else
+            GA2T_CHECK(slotCallerReturnValid(ctx, kAddr_Game_SetSlotObjectState + 0x98u));
+#endif
+        }
+
         std::vector<uint8_t> snap(uint32_t a, uint32_t n) { return std::vector<uint8_t>(mem(a), mem(a) + n); }
         // every byte of [a, a + n) equals the snapshot except the listed [lo, hi) ranges
         bool sameExcept(const std::vector<uint8_t> &s, uint32_t a, uint32_t lo1, uint32_t hi1, uint32_t lo2 = 0, uint32_t hi2 = 0)
@@ -691,12 +985,41 @@ namespace tests
         void testResetSlot()
         {
             const gptr<void> o(kSelf);
+            PS2Runtime runtime;
+            R5900Context &ctx = installContext();
+            g_slotCheckpoints.clear();
+            g_slotLoopCheckpoints.clear();
+            const auto oldService = ::ga2::abi::g_checkpointService;
+            ::ga2::abi::g_checkpointService = &recordSlotCallerCheckpoint;
+            struct RestoreService
+            {
+                ::ga2::abi::CheckpointService previous;
+                ~RestoreService() { ::ga2::abi::g_checkpointService = previous; }
+            } restore{oldService};
+#if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+            constexpr uint32_t kResetCallPc = kAddr_Game_ResetSlotObjectByKey + 0x64u;
+#else
+            constexpr uint32_t kResetCallPc = kAddr_Game_ResetSlotObjectByKey + 0x68u;
+#endif
             const uint32_t keys[8] = {0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80};
             // a key matching slot 1: its words are reset, the others stay
             for (uint32_t m = 0; m < kSlotN; ++m)
             {
                 slotsSetup(keys, 8);
-                Game_ResetSlotObjectByKey(o, keys[m]);
+                const uint32_t checkpointBegin = static_cast<uint32_t>(g_slotCheckpoints.size());
+                const uint32_t loopBegin = static_cast<uint32_t>(g_slotLoopCheckpoints.size());
+                runResetSlot(runtime, ctx, o, keys[m]);
+                GA2T_CHECK(slotEdgesValid(checkpointBegin, 1u, kResetCallPc, 0x00EFFFF0u,
+                                          kTarget + m * 0x100u));
+#if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+                constexpr uint32_t kMismatchPc = kAddr_Game_ResetSlotObjectByKey + 0x4Cu;
+                constexpr uint32_t kMismatchResume = kAddr_Game_ResetSlotObjectByKey + 0x1Cu;
+#else
+                constexpr uint32_t kMismatchPc = kAddr_Game_ResetSlotObjectByKey + 0x4Cu;
+                constexpr uint32_t kMismatchResume = kAddr_Game_ResetSlotObjectByKey + 0x1Cu;
+#endif
+                GA2T_CHECK(slotLoopsValid(loopBegin, m, kMismatchPc, kMismatchResume, 0x00F00000u, 0x10u));
+                GA2T_CHECK(resetLoopStateValid(loopBegin, m));
                 for (uint32_t i = 0; i < 8; ++i)
                 {
                     const uint32_t obj = kObjs + i * 0x100u;
@@ -721,30 +1044,40 @@ namespace tests
             // a key matching only a slot beyond the walked range: nothing changes
             {
                 slotsSetup(keys, 8);
-                Game_ResetSlotObjectByKey(o, keys[kSlotN]);
+                const uint32_t loopBegin = static_cast<uint32_t>(g_slotLoopCheckpoints.size());
+                runResetSlot(runtime, ctx, o, keys[kSlotN]);
+                GA2T_CHECK(slotLoopsValid(loopBegin, kSlotN,
+                                          kAddr_Game_ResetSlotObjectByKey + 0x4Cu,
+                                          kAddr_Game_ResetSlotObjectByKey + 0x1Cu,
+                                          0x00F00000u, 0x10u));
+                GA2T_CHECK(resetLoopStateValid(loopBegin, kSlotN));
                 for (uint32_t i = 0; i < 8; ++i)
                     GA2T_CHECK(R32(kObjs + i * 0x100u + 0x5C) == 0x55550000u + i && targetUntouched(i));
             }
             // an unknown key; the key compare is 64 bit against the sign-extended word
             {
                 slotsSetup(keys, 8);
-                Game_ResetSlotObjectByKey(o, 0x100000000ll + 0x10);
-                Game_ResetSlotObjectByKey(o, -1);
-                Game_ResetSlotObjectByKey(o, 0x99);
+                runResetSlot(runtime, ctx, o, 0x100000000ll + 0x10);
+                runResetSlot(runtime, ctx, o, -1);
+                runResetSlot(runtime, ctx, o, 0x99);
                 for (uint32_t i = 0; i < 8; ++i)
                     GA2T_CHECK(R32(kObjs + i * 0x100u + 0x5C) == 0x55550000u + i && targetUntouched(i));
                 const uint32_t k2[8] = {0x80000000u, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80};
                 slotsSetup(k2, 8);
-                Game_ResetSlotObjectByKey(o, 0x80000000ll); // +2^31 does not equal the sign-extended -2^31
+                runResetSlot(runtime, ctx, o, 0x80000000ll); // +2^31 does not equal the sign-extended -2^31
                 GA2T_CHECK(targetUntouched(0));
-                Game_ResetSlotObjectByKey(o, -0x80000000ll);
+                runResetSlot(runtime, ctx, o, -0x80000000ll);
                 GA2T_CHECK(targetCleared(0));
             }
             // empty slots are skipped; the first of two equal keys is the one reset (all but eigou-1 stop; eigou-1's reset stops too)
             {
                 const uint32_t k3[8] = {0xFFFFFFF0u, 0x20, 0x20, 0x40, 0x50, 0x60, 0x70, 0x80};
                 slotsSetup(k3, 8);
-                Game_ResetSlotObjectByKey(o, 0x20);
+                const uint32_t loopBegin = static_cast<uint32_t>(g_slotLoopCheckpoints.size());
+                runResetSlot(runtime, ctx, o, 0x20);
+                GA2T_CHECK(slotLoopsValid(loopBegin, 1u, kAddr_Game_ResetSlotObjectByKey + 0x34u,
+                                          kAddr_Game_ResetSlotObjectByKey + 0x18u, 0x00F00000u, 0x10u));
+                GA2T_CHECK(resetLoopStateValid(loopBegin, 1u, true));
                 GA2T_CHECK(targetUntouched(0) && targetCleared(1) && targetUntouched(2));
             }
             // a null target object: zettai and mugen-2 still call Game_SetBit0ClearWordA0 (on address 0), the others skip the call
@@ -753,7 +1086,7 @@ namespace tests
                 W32(kObjs + 0x10, 0u);
                 W32(0u, 1u);
                 W32(kClrOff, 0xABCDu);
-                Game_ResetSlotObjectByKey(o, keys[0]);
+                runResetSlot(runtime, ctx, o, keys[0]);
                 GA2T_CHECK(R32(kObjs + 0x5C) == 0xFFFFFFFFu || R32(kObjs + 0x60) == 0xFFFFFFFFu);
 #if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
                 GA2T_CHECK(R32(0u) == 0u && R32(kClrOff) == 0u);
@@ -766,6 +1099,27 @@ namespace tests
         void testSetSlotState()
         {
             const gptr<void> o(kSelf);
+            PS2Runtime runtime;
+            R5900Context &ctx = installContext();
+            g_slotCheckpoints.clear();
+            g_slotLoopCheckpoints.clear();
+            const auto oldService = ::ga2::abi::g_checkpointService;
+            ::ga2::abi::g_checkpointService = &recordSlotCallerCheckpoint;
+            struct RestoreService
+            {
+                ::ga2::abi::CheckpointService previous;
+                ~RestoreService() { ::ga2::abi::g_checkpointService = previous; }
+            } restore{oldService};
+#if GA2_DISC_IS(EIGOU_1)
+            constexpr uint32_t kStateCallPc = kAddr_Game_SetSlotObjectState + 0x88u;
+            constexpr uint32_t kStateCallerSp = 0x00EFFFB0u;
+#elif GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+            constexpr uint32_t kStateCallPc = kAddr_Game_SetSlotObjectState + 0x4Cu;
+            constexpr uint32_t kStateCallerSp = 0x00EFFFF0u;
+#else
+            constexpr uint32_t kStateCallPc = kAddr_Game_SetSlotObjectState + 0x50u;
+            constexpr uint32_t kStateCallerSp = 0x00EFFFF0u;
+#endif
             const uint32_t keys[8] = {0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80};
             // record target for index k: record = base + 0x20 k, the byte at +0x10 is below the limit 0xFF: record + 0x10
             auto target = [](uint32_t k) { return kRecs + 0x20u * k + 0x10u; };
@@ -780,11 +1134,40 @@ namespace tests
                 for (uint32_t m : {0u, 1u, kSlotN - 1})
                 {
                     slotsSetup(keys, 8);
-                    Game_SetSlotObjectState(o, keys[m], index, 0xCAFE0001u);
+                    const uint32_t loopBegin = static_cast<uint32_t>(g_slotLoopCheckpoints.size());
+                    const uint32_t callBegin = static_cast<uint32_t>(g_slotCheckpoints.size());
+                    const uint64_t cyclesBefore = runtime.eeScheduler().eeCycleCount();
+                    runSetSlotState(runtime, ctx, o, keys[m], index, 0xCAFE0001u);
+#if GA2_DISC_IS(EIGOU_1)
+                    constexpr uint32_t kExpectedLoops = kSlotN - 1u;
+                    constexpr uint32_t kLoopBranch = kAddr_Game_SetSlotObjectState + 0xB4u;
+                    constexpr uint32_t kLoopResume = kAddr_Game_SetSlotObjectState + 0x48u;
+                    constexpr uint32_t kLoopStrictCycles = 0u;
+#else
+                    const uint32_t kExpectedLoops = m;
+                    constexpr uint32_t kLoopBranch = kAddr_Game_SetSlotObjectState + 0x88u;
+                    constexpr uint32_t kLoopResume = kAddr_Game_SetSlotObjectState + 0x20u;
+                    constexpr uint32_t kLoopStrictCycles = 1u;
+#endif
+                    GA2T_CHECK(slotLoopsValid(loopBegin, kExpectedLoops, kLoopBranch, kLoopResume,
+                                              0x00F00000u, kStateCallerSp == 0x00EFFFB0u ? 0x50u : 0x10u,
+                                              kLoopStrictCycles != 0u));
+                    GA2T_CHECK(slotLoopWalkStateValid(loopBegin, kExpectedLoops, kSlotN));
+                    GA2T_CHECK(recordTargetEdgeValid(callBegin, index,
+                                                      0x00F00000u, kStateCallerSp == 0x00EFFFB0u ? 0x50u : 0x10u,
+                                                      cyclesBefore, m));
                     const uint32_t obj = kObjs + m * 0x100u;
                     const uint32_t lowIdx = static_cast<uint32_t>(index);
-                    // Common_GetRecordTarget: -1 is not below... (index < count signed: -1 < 10 holds, no clamp) -> base - 0x20 + 0x10
-                    const uint32_t expTgt = kRecs + 0x20u * lowIdx + 0x10u;
+                    // The caller's DADDU forwards full a2/a1. Non-Zettai C00679 compares that
+                    // signed 64-bit lane to count before MULT consumes the low word; Zettai has no clamp.
+                    int64_t effectiveIndex = index;
+#if !GA2_DISC_IS(ZETTAI)
+                    if (effectiveIndex >= 10)
+                        effectiveIndex = 0;
+#endif
+                    const uint32_t effectiveLowIdx = static_cast<uint32_t>(effectiveIndex);
+                    // For -1 the full signed compare succeeds, so its low word still drives MULT.
+                    const uint32_t expTgt = kRecs + 0x20u * effectiveLowIdx + 0x10u;
                     GA2T_CHECK(R32(obj + kIdxOff) == lowIdx && R32(obj + kValOff) == 0xCAFE0001u && R32(obj + kTgtOff) == expTgt);
                     GA2T_CHECK(R32(obj + kZeroOff) == 0u);
                     GA2T_CHECK(targetUntouched(m));
@@ -798,12 +1181,54 @@ namespace tests
                     }
                 }
             }
+            // The C00679 JAL checkpoint is a live guest entry: a scheduler edit to a1 changes the lookup.
+            {
+                slotsSetup(keys, 8);
+                const uint32_t callBegin = static_cast<uint32_t>(g_slotCheckpoints.size());
+                const uint32_t loopBegin = static_cast<uint32_t>(g_slotLoopCheckpoints.size());
+                const uint64_t cyclesBefore = runtime.eeScheduler().eeCycleCount();
+                g_recordIndexAfterMutation = 2u;
+                g_mutateRecordIndexAtCheckpoint = true;
+                runSetSlotState(runtime, ctx, o, keys[0], 0, 0xCAFE0002u);
+                GA2T_CHECK(!g_mutateRecordIndexAtCheckpoint);
+                GA2T_CHECK(recordTargetEdgeValid(callBegin, 0, 0x00F00000u,
+                                                  kStateCallerSp == 0x00EFFFB0u ? 0x50u : 0x10u,
+                                                  cyclesBefore, 0u));
+                GA2T_CHECK(R32(kObjs + kTgtOff) == kRecs + 0x50u);
+#if GA2_DISC_IS(EIGOU_1)
+                GA2T_CHECK(slotLoopsValid(loopBegin, kSlotN - 1u,
+                                          kAddr_Game_SetSlotObjectState + 0xB4u,
+                                          kAddr_Game_SetSlotObjectState + 0x48u,
+                                          0x00F00000u, 0x50u, false));
+                for (uint32_t i = 0; i < kSlotN - 1u; ++i)
+                    GA2T_CHECK(g_slotLoopCheckpoints[loopBegin + i].a1 == 2u);
+#endif
+            }
             (void)target;
             // negative index (sign bit of all 64 bits): the reset
             for (int64_t index : std::initializer_list<int64_t>{-1ll, -0x100000000ll, INT64_MIN, -0x7FFFFFFFll})
             {
                 slotsSetup(keys, 8);
-                Game_SetSlotObjectState(o, keys[1], index, 0xCAFE0001u);
+                const uint32_t checkpointBegin = static_cast<uint32_t>(g_slotCheckpoints.size());
+                const uint32_t loopBegin = static_cast<uint32_t>(g_slotLoopCheckpoints.size());
+                runSetSlotState(runtime, ctx, o, keys[1], index, 0xCAFE0001u);
+#if GA2_DISC_IS(EIGOU_1)
+                constexpr uint32_t kNegLoops = kSlotN - 1u;
+                constexpr uint32_t kLoopBranch = kAddr_Game_SetSlotObjectState + 0xB4u;
+                constexpr uint32_t kLoopResume = kAddr_Game_SetSlotObjectState + 0x48u;
+#else
+                constexpr uint32_t kNegLoops = 1u;
+                constexpr uint32_t kLoopBranch = kAddr_Game_SetSlotObjectState + 0x88u;
+                constexpr uint32_t kLoopResume = kAddr_Game_SetSlotObjectState + 0x20u;
+#endif
+                GA2T_CHECK(slotLoopsValid(loopBegin, kNegLoops, kLoopBranch, kLoopResume,
+                                          0x00F00000u, kStateCallerSp == 0x00EFFFB0u ? 0x50u : 0x10u,
+                                          !GA2_DISC_IS(EIGOU_1)));
+#if GA2_DISC_IS(EIGOU_1)
+                GA2T_CHECK(slotLoopWalkStateValid(loopBegin, kNegLoops, kSlotN));
+#endif
+                GA2T_CHECK(slotEdgesValid(checkpointBegin, 1u, kStateCallPc, kStateCallerSp,
+                                          kTarget + 0x100u));
                 const uint32_t obj = kObjs + 0x100u;
 #if GA2_DISC_IS(EIGOU_1)
                 GA2T_CHECK(R32(obj + 0x60) == 0xFFFFFFFFu && R32(obj + 0x64) == 0u && R32(obj + 0x68) == 0u && R32(obj + 0x6C) == 0x99990001u);
@@ -815,9 +1240,21 @@ namespace tests
             // a key that matches nothing / beyond the range / 64-bit compare
             {
                 slotsSetup(keys, 8);
-                Game_SetSlotObjectState(o, 0x100000000ll + 0x10, 2, 7u);
-                Game_SetSlotObjectState(o, keys[kSlotN], 2, 7u);
-                Game_SetSlotObjectState(o, -0x10ll, -1, 7u);
+                const uint32_t loopBegin = static_cast<uint32_t>(g_slotLoopCheckpoints.size());
+                runSetSlotState(runtime, ctx, o, 0x100000000ll + 0x10, 2, 7u);
+                runSetSlotState(runtime, ctx, o, keys[kSlotN], 2, 7u);
+                runSetSlotState(runtime, ctx, o, -0x10ll, -1, 7u);
+#if GA2_DISC_IS(EIGOU_1)
+                constexpr uint32_t kMissLoops = 3u * (kSlotN - 1u);
+                constexpr uint32_t kMissBranch = kAddr_Game_SetSlotObjectState + 0xB4u;
+                constexpr uint32_t kMissResume = kAddr_Game_SetSlotObjectState + 0x48u;
+#else
+                constexpr uint32_t kMissLoops = 3u * (kSlotN - 1u);
+                constexpr uint32_t kMissBranch = kAddr_Game_SetSlotObjectState + 0x88u;
+                constexpr uint32_t kMissResume = kAddr_Game_SetSlotObjectState + 0x20u;
+#endif
+                GA2T_CHECK(slotLoopsValid(loopBegin, kMissLoops, kMissBranch, kMissResume,
+                                          0x00F00000u, kStateCallerSp == 0x00EFFFB0u ? 0x50u : 0x10u));
                 for (uint32_t i = 0; i < 8; ++i)
                     GA2T_CHECK(R32(kObjs + i * 0x100u + 0x5C) == 0x55550000u + i && R32(kObjs + i * 0x100u + 0x60) == 0x66660000u + i && targetUntouched(i));
             }
@@ -825,7 +1262,7 @@ namespace tests
             {
                 const uint32_t k3[8] = {0xFFFFFFF0u, 0x20, 0x20, 0x40, 0x50, 0x60, 0x70, 0x80};
                 slotsSetup(k3, 8);
-                Game_SetSlotObjectState(o, 0x20, 4, 0x1111u);
+                runSetSlotState(runtime, ctx, o, 0x20, 4, 0x1111u);
                 GA2T_CHECK(R32(kObjs + 0x100 + kIdxOff) == 4u);
 #if GA2_DISC_IS(EIGOU_1)
                 GA2T_CHECK(R32(kObjs + 0x200 + kIdxOff) == 4u);
@@ -839,7 +1276,7 @@ namespace tests
                 W32(kObjs + 0x10, 0u);
                 W32(0u, 1u);
                 W32(kClrOff, 0xABCDu);
-                Game_SetSlotObjectState(o, keys[0], -5, 1u);
+                runSetSlotState(runtime, ctx, o, keys[0], -5, 1u);
 #if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
                 GA2T_CHECK(R32(0u) == 0u && R32(kClrOff) == 0u);
 #else
@@ -851,7 +1288,7 @@ namespace tests
             {
                 slotsSetup(keys, 8);
                 W32(kObjs + 2 * 0x100 + 0x70, 1u);
-                Game_SetSlotObjectState(o, keys[4], 5, 0x4321u);
+                runSetSlotState(runtime, ctx, o, keys[4], 5, 0x4321u);
                 GA2T_CHECK(R32(kObjs + 2 * 0x100 + 0x60) == 5u && R32(kObjs + 2 * 0x100 + 0x64) == 0x4321u);
                 GA2T_CHECK(R32(kObjs + 4 * 0x100 + 0x60) == 5u && R32(kObjs + 4 * 0x100 + 0x64) == 0x4321u);
                 GA2T_CHECK(R32(kObjs + 0x60) == 0x66660000u && R32(kObjs + 0x100 + 0x60) == 0x66660001u && R32(kObjs + 3 * 0x100 + 0x60) == 0x66660003u);
@@ -859,9 +1296,24 @@ namespace tests
                 slotsSetup(keys, 8);
                 W32(kObjs + 0x70, 0x80000000u);
                 W32(kObjs + 0x10, 0u);
-                Game_SetSlotObjectState(o, keys[3], -1, 0x4321u);
+                runSetSlotState(runtime, ctx, o, keys[3], -1, 0x4321u);
                 GA2T_CHECK(R32(kObjs + 0x60) == 0xFFFFFFFFu && R32(kObjs + 0x64) == 0u && R32(kObjs + 0x68) == 0u);
                 GA2T_CHECK(R32(kObjs + 3 * 0x100 + 0x60) == 0xFFFFFFFFu && targetCleared(3) && targetUntouched(1));
+            }
+            // Each eligible Eigou-1 slot takes its own C03313 JAL checkpoint on the negative-index path.
+            {
+                slotsSetup(keys, 8);
+                W32(kObjs + 0x100 + 0x70, 1u);
+                W32(kObjs + 4 * 0x100 + 0x70, 1u);
+                const uint32_t checkpointBegin = static_cast<uint32_t>(g_slotCheckpoints.size());
+                runSetSlotState(runtime, ctx, o, keys[3], -1, 0x4321u);
+                const uint32_t targets[] = {kTarget + 0x100u, kTarget + 0x300u, kTarget + 0x400u};
+                GA2T_CHECK(g_slotCheckpoints.size() == checkpointBegin + 6u);
+                for (uint32_t i = 0; i < 3u; ++i)
+                    GA2T_CHECK(slotEdgesValid(checkpointBegin + i * 2u, 1u, kStateCallPc, kStateCallerSp, targets[i], false));
+                GA2T_CHECK(R32(kObjs + 0x100 + 0x60) == 0xFFFFFFFFu && targetCleared(1));
+                GA2T_CHECK(R32(kObjs + 3 * 0x100 + 0x60) == 0xFFFFFFFFu && targetCleared(3));
+                GA2T_CHECK(R32(kObjs + 4 * 0x100 + 0x60) == 0xFFFFFFFFu && targetCleared(4));
             }
 #endif
         }

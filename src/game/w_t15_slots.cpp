@@ -22,6 +22,153 @@ namespace
 #else
     constexpr uint32_t kSlots = 3;
 #endif
+
+#if GA2_DISC_IS(ZETTAI)
+    constexpr uint32_t kRecordTargetPc = 0x00127578u;
+#elif GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_2)
+    constexpr uint32_t kRecordTargetPc = 0x00127768u;
+#elif GA2_DISC_IS(MUGEN_2)
+    constexpr uint32_t kRecordTargetPc = 0x001275F8u;
+#else
+    constexpr uint32_t kRecordTargetPc = 0x001278B0u;
+#endif
+
+    uint64_t scalarReg(const R5900Context *ctx, unsigned index)
+    {
+        return static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[index]));
+    }
+
+    uint64_t sign32(uint32_t value)
+    {
+        return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value)));
+    }
+
+    uint64_t addiuSp(uint64_t sp, uint32_t delta)
+    {
+        return sign32(static_cast<uint32_t>(sp) + delta);
+    }
+
+    void callSetBit0At(uint32_t callPc, uint32_t returnPc, uint32_t target)
+    {
+        R5900Context *ctx = ::ga2::g_env.ctx;
+        ::ga2::abi::setScalarReg(ctx->r[4], sign32(target));
+        ::ga2::abi::setScalarReg(ctx->r[5], 0u);
+        ::ga2::abi::setScalarReg(ctx->r[31], returnPc);
+        ctx->pc = kAddr_Game_SetBit0ClearWordA0;
+        ctx->branch_pc = callPc;
+        ctx->in_delay_slot = false;
+        // This is the caller's JAL edge. C03313 separately charges its own getter edge.
+        ::ga2::abi::spin(8u);
+        ctx = ::ga2::g_env.ctx;
+        const uint32_t resumedTarget = static_cast<uint32_t>(scalarReg(ctx, 4));
+        const int64_t resumedSet = static_cast<int64_t>(scalarReg(ctx, 5));
+        Game_SetBit0ClearWordA0(gptr<void>(resumedTarget), resumedSet);
+    }
+
+    gptr<void> callRecordTargetAt(uint32_t callPc, uint32_t returnPc, int64_t index)
+    {
+        R5900Context *ctx = ::ga2::g_env.ctx;
+        const gptr<void> manager(at<uint32_t>(kData_RecordMgr_2b68ec));
+        ::ga2::abi::setScalarReg(ctx->r[4], sign32(manager.addr));
+        // The stock caller copies a2 to a1 with DADDU, preserving the complete 64-bit scalar lane.
+        ::ga2::abi::setScalarReg(ctx->r[5], static_cast<uint64_t>(index));
+        ::ga2::abi::setScalarReg(ctx->r[31], returnPc);
+        ctx->pc = kRecordTargetPc;
+        ctx->branch_pc = callPc;
+        ctx->in_delay_slot = false;
+        ::ga2::abi::spin(8u);
+        ctx = ::ga2::g_env.ctx;
+        const uint32_t resumedManager = static_cast<uint32_t>(scalarReg(ctx, 4));
+        const int32_t resumedIndex = static_cast<int32_t>(static_cast<uint32_t>(scalarReg(ctx, 5)));
+        // The callback may change the call arguments while this JAL is parked. The stock callee reads a0/a1.
+        const gptr<void> result = Common_GetRecordTarget(gptr<void>(resumedManager), resumedIndex);
+        return result;
+    }
+
+    void slotBackedge(uint32_t branchPc, uint32_t resumePc)
+    {
+        R5900Context *ctx = ::ga2::g_env.ctx;
+        ctx->pc = resumePc;
+        ctx->branch_pc = branchPc;
+        ctx->in_delay_slot = false;
+        ::ga2::abi::spin(32u);
+    }
+
+    void resetSlotNullBackedge(uint32_t nextSlot, uint32_t nextIndex)
+    {
+        R5900Context *ctx = ::ga2::g_env.ctx;
+        ::ga2::abi::setScalarReg(ctx->r[2], 1u);
+        ::ga2::abi::setScalarReg(ctx->r[3], 0u);
+        ::ga2::abi::setScalarReg(ctx->r[4], sign32(nextSlot));
+        ::ga2::abi::setScalarReg(ctx->r[6], nextIndex);
+        slotBackedge(kAddr_Game_ResetSlotObjectByKey + 0x34u,
+                     kAddr_Game_ResetSlotObjectByKey + 0x18u);
+    }
+
+    void resetSlotMismatchBackedge(uint32_t object, uint32_t index)
+    {
+        R5900Context *ctx = ::ga2::g_env.ctx;
+        ::ga2::abi::setScalarReg(ctx->r[2], index < kSlots ? 1u : 0u);
+        ::ga2::abi::setScalarReg(ctx->r[3], sign32(object));
+        ::ga2::abi::setScalarReg(ctx->r[4], sign32(static_cast<uint32_t>(scalarReg(ctx, 4)) + 8u));
+        ::ga2::abi::setScalarReg(ctx->r[6], index);
+        slotBackedge(kAddr_Game_ResetSlotObjectByKey + 0x4Cu,
+                     kAddr_Game_ResetSlotObjectByKey + 0x1Cu);
+    }
+
+    bool setSlotLoopBackedge(gptr<void> self, uint32_t nextIndex, bool nullSkip = false)
+    {
+        R5900Context *ctx = ::ga2::g_env.ctx;
+#if GA2_DISC_IS(EIGOU_1)
+        (void)self;
+        (void)nullSkip;
+        (void)nextIndex;
+        const uint32_t nextSlot = static_cast<uint32_t>(scalarReg(ctx, 17));
+        const int64_t remaining = static_cast<int64_t>(scalarReg(ctx, 19)) - 1;
+        ::ga2::abi::setScalarReg(ctx->r[19], static_cast<uint64_t>(remaining));
+        if (remaining < 0)
+            return false;
+        ::ga2::abi::setScalarReg(ctx->r[16], sign32(::ga2::load<uint32_t>(nextSlot)));
+        slotBackedge(kAddr_Game_SetSlotObjectState + 0xB4u,
+                     kAddr_Game_SetSlotObjectState + 0x48u);
+        // spin resumes at +0x48, before the loop-head BEQZ and its ordinary
+        // +0x224 delay slot. Emulate that s1 increment for the native iteration.
+        ctx = ::ga2::g_env.ctx;
+        ::ga2::abi::setScalarReg(ctx->r[17], sign32(static_cast<uint32_t>(scalarReg(ctx, 17)) + 8u));
+        return true;
+#else
+        (void)self;
+        (void)nextIndex;
+        (void)nullSkip;
+        const uint32_t nextSlot = static_cast<uint32_t>(scalarReg(ctx, 4));
+        const uint32_t nextCount = static_cast<uint32_t>(scalarReg(ctx, 3)) + 1u;
+        ::ga2::abi::setScalarReg(ctx->r[16], sign32(::ga2::load<uint32_t>(nextSlot)));
+        ::ga2::abi::setScalarReg(ctx->r[3], nextCount);
+        ::ga2::abi::setScalarReg(ctx->r[2], nextCount < kSlots ? 1u : 0u);
+        if (nextCount >= kSlots)
+            return false;
+        slotBackedge(kAddr_Game_SetSlotObjectState + 0x88u,
+                     kAddr_Game_SetSlotObjectState + 0x20u);
+        ctx = ::ga2::g_env.ctx;
+        ::ga2::abi::setScalarReg(ctx->r[4], sign32(static_cast<uint32_t>(scalarReg(ctx, 4)) + 8u));
+        return true;
+#endif
+    }
+
+    void restoreOuterFrame(uint32_t frameSize, uint32_t raOffset, uint32_t jrPc,
+                           uint32_t saveS0Offset, uint32_t hasS0)
+    {
+        R5900Context *ctx = ::ga2::g_env.ctx;
+        const uint32_t frameAddress = static_cast<uint32_t>(scalarReg(ctx, 29));
+        if (hasS0 != 0u)
+            ::ga2::abi::setScalarReg(ctx->r[16], ::ga2::load<uint64_t>(frameAddress + saveS0Offset));
+        const uint64_t returnPc = ::ga2::load<uint64_t>(frameAddress + raOffset);
+        ::ga2::abi::setScalarReg(ctx->r[31], returnPc);
+        ::ga2::abi::setScalarReg(ctx->r[29], addiuSp(scalarReg(ctx, 29), frameSize));
+        ctx->pc = static_cast<uint32_t>(returnPc);
+        ctx->branch_pc = jrPc;
+        ctx->in_delay_slot = false;
+    }
 }
 
 // orig zettai 0x001d8968, mugen-1 0x001f0f88, mugen-2 0x001da410, eigou-1 0x001fb2c0, eigou-2 0x001f1b68; cluster C03474
@@ -30,36 +177,77 @@ namespace
 // Game_SetBit0ClearWordA0(word +0x10, 0) - on mugen-1, eigou-1 and eigou-2 only when that word is not 0.
 void Game_ResetSlotObjectByKey(gptr<void> self, int64_t key)
 {
-    for (uint32_t i = 0; i < kSlots; ++i)
+    R5900Context *ctx = ::ga2::g_env.ctx;
+    const uint64_t frameSp = addiuSp(scalarReg(ctx, 29), 0xFFFFFFF0u);
+    ::ga2::abi::setScalarReg(ctx->r[29], frameSp);
+    ::ga2::store<uint64_t>(static_cast<uint32_t>(frameSp), scalarReg(ctx, 31));
+    ::ga2::abi::setScalarReg(ctx->r[4], sign32(self.addr + 0x50u));
+    ::ga2::abi::setScalarReg(ctx->r[6], 0u);
+    ::ga2::abi::setScalarReg(ctx->r[7], sign32(0xFFFFFFFFu));
+    ::ga2::abi::setScalarReg(ctx->r[2], 0u);
+#if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+    constexpr uint32_t kCallOffset = 0x64u;
+    constexpr uint32_t kJrOffset = 0x70u;
+#else
+    constexpr uint32_t kCallOffset = 0x68u;
+    constexpr uint32_t kJrOffset = 0x74u;
+#endif
+    uint32_t i = 0u;
+    uint32_t slotPointer = self.addr + 0x50u;
+    while (i < kSlots)
     {
-        const uint32_t obj = field<uint32_t>(self, 0x50u + i * 8u);
+        const uint32_t obj = ::ga2::load<uint32_t>(slotPointer);
         if (obj == 0u)
+        {
+            resetSlotNullBackedge(self.addr + 0x50u + (i + 1u) * 8u, i + 1u);
+            ctx = ::ga2::g_env.ctx;
+            i = static_cast<uint32_t>(scalarReg(ctx, 6));
+            slotPointer = static_cast<uint32_t>(scalarReg(ctx, 4));
             continue;
+        }
         const gptr<void> o(obj);
         if (static_cast<int64_t>(field<int32_t>(o, 8)) != key)
+        {
+            resetSlotMismatchBackedge(obj, i + 1u);
+            ctx = ::ga2::g_env.ctx;
+            i = static_cast<uint32_t>(scalarReg(ctx, 6));
+            slotPointer = static_cast<uint32_t>(scalarReg(ctx, 4));
             continue;
+        }
 #if GA2_DISC_IS(EIGOU_1)
         const uint32_t target = field<uint32_t>(o, 0x10);
         field<uint32_t>(o, 0x60) = 0xFFFFFFFFu;
         field<uint32_t>(o, 0x64) = 0u;
         field<uint32_t>(o, 0x68) = 0u;
-        if (target != 0u)
-            Game_SetBit0ClearWordA0(gptr<void>(target), 0);
 #elif GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_2)
         const uint32_t target = field<uint32_t>(o, 0x10);
         field<uint32_t>(o, 0x5C) = 0xFFFFFFFFu;
         field<uint32_t>(o, 0x60) = 0u;
         field<uint32_t>(o, 0x64) = 0u;
-        if (target != 0u)
-            Game_SetBit0ClearWordA0(gptr<void>(target), 0);
 #else
         field<uint32_t>(o, 0x5C) = 0xFFFFFFFFu;
         field<uint32_t>(o, 0x60) = 0u;
         field<uint32_t>(o, 0x64) = 0u;
-        Game_SetBit0ClearWordA0(gptr<void>(field<uint32_t>(o, 0x10)), 0);
+        const uint32_t target = field<uint32_t>(o, 0x10);
 #endif
+        ::ga2::abi::setScalarReg(ctx->r[3], sign32(obj));
+        ::ga2::abi::setScalarReg(ctx->r[4], sign32(target));
+        ::ga2::abi::setScalarReg(ctx->r[6], i + 1u);
+        ::ga2::abi::setScalarReg(ctx->r[7], sign32(0xFFFFFFFFu));
+        ::ga2::abi::setScalarReg(ctx->r[2],
+                                 static_cast<uint64_t>(static_cast<int64_t>(field<int32_t>(o, 8))));
+#if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+        callSetBit0At(kAddr_Game_ResetSlotObjectByKey + kCallOffset,
+                      kAddr_Game_ResetSlotObjectByKey + kCallOffset + 8u, target);
+#else
+        if (target != 0u)
+            callSetBit0At(kAddr_Game_ResetSlotObjectByKey + kCallOffset,
+                          kAddr_Game_ResetSlotObjectByKey + kCallOffset + 8u, target);
+#endif
+        restoreOuterFrame(0x10u, 0u, kAddr_Game_ResetSlotObjectByKey + kJrOffset, 0u, 0u);
         return;
     }
+    restoreOuterFrame(0x10u, 0u, kAddr_Game_ResetSlotObjectByKey + kJrOffset, 0u, 0u);
 }
 
 // orig zettai 0x001d88c8, mugen-1 0x001f0ee8, mugen-2 0x001da370, eigou-1 0x001fb1d8, eigou-2 0x001f1ac8; cluster C03473
@@ -70,22 +258,109 @@ void Game_ResetSlotObjectByKey(gptr<void> self, int64_t key)
 // +0x64 for a3, +0x6c = 0 and +0x68 for the record target. The other discs stop at the first match.
 void Game_SetSlotObjectState(gptr<void> self, int64_t key, int64_t index, uint32_t value)
 {
+#if GA2_DISC_IS(EIGOU_1)
+    constexpr uint32_t kFrameSize = 0x50u;
+    constexpr uint32_t kCallOffset = 0x88u;
+    constexpr uint32_t kJrOffset = 0xE0u;
+#else
+    constexpr uint32_t kFrameSize = 0x10u;
+#if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+    constexpr uint32_t kCallOffset = 0x4Cu;
+#else
+    constexpr uint32_t kCallOffset = 0x50u;
+#endif
+    constexpr uint32_t kJrOffset = 0x98u;
+#endif
+    R5900Context *ctx = ::ga2::g_env.ctx;
+    const uint64_t frameSp = addiuSp(scalarReg(ctx, 29), 0u - kFrameSize);
+    ::ga2::abi::setScalarReg(ctx->r[29], frameSp);
+#if !GA2_DISC_IS(EIGOU_1)
+    ::ga2::abi::setScalarReg(ctx->r[4], sign32(self.addr + 0x50u));
+#endif
+    const uint32_t frameAddress = static_cast<uint32_t>(frameSp);
+#if GA2_DISC_IS(EIGOU_1)
+    ::ga2::store<uint64_t>(frameAddress + 0x00u, scalarReg(ctx, 16));
+    ::ga2::store<uint64_t>(frameAddress + 0x08u, scalarReg(ctx, 17));
+    ::ga2::store<uint64_t>(frameAddress + 0x10u, scalarReg(ctx, 18));
+    ::ga2::store<uint64_t>(frameAddress + 0x18u, scalarReg(ctx, 19));
+    ::ga2::store<uint64_t>(frameAddress + 0x20u, scalarReg(ctx, 20));
+    ::ga2::store<uint64_t>(frameAddress + 0x28u, scalarReg(ctx, 21));
+    ::ga2::store<uint64_t>(frameAddress + 0x30u, scalarReg(ctx, 22));
+    ::ga2::store<uint64_t>(frameAddress + 0x38u, scalarReg(ctx, 23));
+    ::ga2::store<uint64_t>(frameAddress + 0x40u, scalarReg(ctx, 31));
+    ::ga2::abi::setScalarReg(ctx->r[17], sign32(self.addr + 0x58u));
+    ::ga2::abi::setScalarReg(ctx->r[18], static_cast<uint64_t>(index));
+    ::ga2::abi::setScalarReg(ctx->r[19], 5u);
+    ::ga2::abi::setScalarReg(ctx->r[20], value);
+    ::ga2::abi::setScalarReg(ctx->r[21], static_cast<uint64_t>(key));
+    ::ga2::abi::setScalarReg(ctx->r[22], 0x002E0000u);
+    ::ga2::abi::setScalarReg(ctx->r[23], sign32(0xFFFFFFFFu));
+    ::ga2::abi::setScalarReg(ctx->r[16], sign32(field<uint32_t>(self, 0x50u)));
+#else
+    ::ga2::store<uint64_t>(frameAddress, scalarReg(ctx, 16));
+    ::ga2::store<uint64_t>(frameAddress + 8u, scalarReg(ctx, 31));
+    ::ga2::abi::setScalarReg(ctx->r[3], 0u);
+    ::ga2::abi::setScalarReg(ctx->r[16], sign32(field<uint32_t>(self, 0x50u)));
+    ::ga2::abi::setScalarReg(ctx->r[4], sign32(self.addr + 0x58u));
+    ::ga2::abi::setScalarReg(ctx->r[8], sign32(0xFFFFFFFFu));
+#if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+    ::ga2::abi::setScalarReg(ctx->r[9], 0x002B0000u);
+#else
+    ::ga2::abi::setScalarReg(ctx->r[9], 0x002D0000u);
+#endif
+#endif
+#if GA2_DISC_IS(EIGOU_1)
+    // Eigou-1's signed s3 decrement and branch condition determine continuation; it is not a fixed six-pass loop.
+    for (uint32_t i = 0;; ++i)
+#else
     for (uint32_t i = 0; i < kSlots; ++i)
+#endif
     {
-        const uint32_t obj = field<uint32_t>(self, 0x50u + i * 8u);
+        ctx = ::ga2::g_env.ctx;
+        const uint32_t obj = static_cast<uint32_t>(scalarReg(ctx, 16));
         if (obj == 0u)
+        {
+#if GA2_DISC_IS(EIGOU_1)
+            if (!setSlotLoopBackedge(self, i + 1u))
+                break;
+#else
+            if (!setSlotLoopBackedge(self, i + 1u, true))
+                break;
+            ctx = ::ga2::g_env.ctx;
+            i = static_cast<uint32_t>(scalarReg(ctx, 3)) - 1u;
+#endif
             continue;
+        }
         const gptr<void> o(obj);
 #if GA2_DISC_IS(EIGOU_1)
         if (static_cast<int64_t>(field<int32_t>(o, 8)) != key && field<int32_t>(o, 0x70) == 0)
+        {
+#if GA2_DISC_IS(EIGOU_1)
+            if (!setSlotLoopBackedge(self, i + 1u))
+                break;
+#else
+            if (!setSlotLoopBackedge(self, i + 1u))
+                break;
+            ctx = ::ga2::g_env.ctx;
+            i = static_cast<uint32_t>(scalarReg(ctx, 3)) - 1u;
+#endif
             continue;
+        }
         if (index >= 0)
         {
             field<uint32_t>(o, 0x60) = static_cast<uint32_t>(index);
             field<uint32_t>(o, 0x64) = value;
             field<uint32_t>(o, 0x6C) = 0u;
-            const gptr<void> target = Common_GetRecordTarget(gptr<void>(at<uint32_t>(kData_RecordMgr_2b68ec)), static_cast<int32_t>(index));
-            field<uint32_t>(o, 0x68) = target.addr;
+#if GA2_DISC_IS(EIGOU_1)
+            const gptr<void> target = callRecordTargetAt(kAddr_Game_SetSlotObjectState + 0xA4u,
+                                                         kAddr_Game_SetSlotObjectState + 0xACu,
+                                                         index);
+#else
+            const gptr<void> target = callRecordTargetAt(kAddr_Game_SetSlotObjectState + 0x6Cu,
+                                                         kAddr_Game_SetSlotObjectState + 0x74u,
+                                                         index);
+#endif
+            field<uint32_t>(gptr<void>(static_cast<uint32_t>(scalarReg(::ga2::g_env.ctx, 16))), 0x68) = target.addr;
         }
         else
         {
@@ -93,19 +368,64 @@ void Game_SetSlotObjectState(gptr<void> self, int64_t key, int64_t index, uint32
             field<uint32_t>(o, 0x60) = 0xFFFFFFFFu;
             field<uint32_t>(o, 0x64) = 0u;
             field<uint32_t>(o, 0x68) = 0u;
+#if GA2_DISC_IS(EIGOU_1)
+            ctx = ::ga2::g_env.ctx;
+            ::ga2::abi::setScalarReg(ctx->r[2], sign32(target));
+            ::ga2::abi::setScalarReg(ctx->r[16], sign32(obj));
+            ::ga2::abi::setScalarReg(ctx->r[18], static_cast<uint64_t>(index));
+            ::ga2::abi::setScalarReg(ctx->r[20], value);
+            ::ga2::abi::setScalarReg(ctx->r[21], static_cast<uint64_t>(key));
+            ::ga2::abi::setScalarReg(ctx->r[22], 0x002E0000u);
+            ::ga2::abi::setScalarReg(ctx->r[23], sign32(0xFFFFFFFFu));
+#else
+            ctx = ::ga2::g_env.ctx;
+            ::ga2::abi::setScalarReg(ctx->r[2], sign32(target));
+            ::ga2::abi::setScalarReg(ctx->r[3], i);
+            ::ga2::abi::setScalarReg(ctx->r[8], sign32(0xFFFFFFFFu));
+#if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+            ::ga2::abi::setScalarReg(ctx->r[9], 0x002B0000u);
+#else
+            ::ga2::abi::setScalarReg(ctx->r[9], 0x002D0000u);
+#endif
+            ::ga2::abi::setScalarReg(ctx->r[16], sign32(obj));
+            ::ga2::abi::setScalarReg(ctx->r[4], sign32(target));
+            ::ga2::abi::setScalarReg(ctx->r[5], 0u);
+            ::ga2::abi::setScalarReg(ctx->r[6], static_cast<uint64_t>(index));
+            ::ga2::abi::setScalarReg(ctx->r[7], value);
+#endif
             if (target != 0u)
-                Game_SetBit0ClearWordA0(gptr<void>(target), 0);
+                callSetBit0At(kAddr_Game_SetSlotObjectState + kCallOffset,
+                              kAddr_Game_SetSlotObjectState + kCallOffset + 8u, target);
+#if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+            else
+                callSetBit0At(kAddr_Game_SetSlotObjectState + kCallOffset,
+                              kAddr_Game_SetSlotObjectState + kCallOffset + 8u, target);
+#endif
         }
 #else
         if (static_cast<int64_t>(field<int32_t>(o, 8)) != key)
+        {
+            if (!setSlotLoopBackedge(self, i + 1u))
+                break;
+            ctx = ::ga2::g_env.ctx;
+            i = static_cast<uint32_t>(scalarReg(ctx, 3)) - 1u;
             continue;
+        }
         if (index >= 0)
         {
             field<uint32_t>(o, 0x60) = value;
             field<uint32_t>(o, 0x5C) = static_cast<uint32_t>(index);
             field<uint32_t>(o, 0x68) = 0u;
-            const gptr<void> target = Common_GetRecordTarget(gptr<void>(at<uint32_t>(kData_RecordMgr_2b68ec)), static_cast<int32_t>(index));
-            field<uint32_t>(o, 0x64) = target.addr;
+#if GA2_DISC_IS(EIGOU_1)
+            const gptr<void> target = callRecordTargetAt(kAddr_Game_SetSlotObjectState + 0xA4u,
+                                                         kAddr_Game_SetSlotObjectState + 0xACu,
+                                                         index);
+#else
+            const gptr<void> target = callRecordTargetAt(kAddr_Game_SetSlotObjectState + 0x6Cu,
+                                                         kAddr_Game_SetSlotObjectState + 0x74u,
+                                                         index);
+#endif
+            field<uint32_t>(gptr<void>(static_cast<uint32_t>(scalarReg(::ga2::g_env.ctx, 16))), 0x64) = target.addr;
         }
         else
         {
@@ -115,17 +435,61 @@ void Game_SetSlotObjectState(gptr<void> self, int64_t key, int64_t index, uint32
             field<uint32_t>(o, 0x60) = 0u;
             field<uint32_t>(o, 0x64) = 0u;
             if (target != 0u)
-                Game_SetBit0ClearWordA0(gptr<void>(target), 0);
+            {
+                ctx = ::ga2::g_env.ctx;
+                ::ga2::abi::setScalarReg(ctx->r[2], sign32(target));
+                ::ga2::abi::setScalarReg(ctx->r[3], i);
+                ::ga2::abi::setScalarReg(ctx->r[8], sign32(0xFFFFFFFFu));
+                ::ga2::abi::setScalarReg(ctx->r[9], 0x002D0000u);
+                ::ga2::abi::setScalarReg(ctx->r[16], sign32(obj));
+                ::ga2::abi::setScalarReg(ctx->r[4], sign32(target));
+                ::ga2::abi::setScalarReg(ctx->r[5], 0u);
+                ::ga2::abi::setScalarReg(ctx->r[6], static_cast<uint64_t>(index));
+                ::ga2::abi::setScalarReg(ctx->r[7], value);
+                callSetBit0At(kAddr_Game_SetSlotObjectState + kCallOffset,
+                              kAddr_Game_SetSlotObjectState + kCallOffset + 8u, target);
+            }
 #else
             field<uint32_t>(o, 0x5C) = 0xFFFFFFFFu;
             field<uint32_t>(o, 0x60) = 0u;
             field<uint32_t>(o, 0x64) = 0u;
-            Game_SetBit0ClearWordA0(gptr<void>(field<uint32_t>(o, 0x10)), 0);
+            const uint32_t target = field<uint32_t>(o, 0x10);
+            ctx = ::ga2::g_env.ctx;
+            ::ga2::abi::setScalarReg(ctx->r[2], sign32(target));
+            ::ga2::abi::setScalarReg(ctx->r[3], i);
+            ::ga2::abi::setScalarReg(ctx->r[8], sign32(0xFFFFFFFFu));
+            ::ga2::abi::setScalarReg(ctx->r[9], 0x002B0000u);
+            ::ga2::abi::setScalarReg(ctx->r[16], sign32(obj));
+            ::ga2::abi::setScalarReg(ctx->r[4], sign32(target));
+            ::ga2::abi::setScalarReg(ctx->r[5], 0u);
+            ::ga2::abi::setScalarReg(ctx->r[6], static_cast<uint64_t>(index));
+            ::ga2::abi::setScalarReg(ctx->r[7], value);
+            callSetBit0At(kAddr_Game_SetSlotObjectState + kCallOffset,
+                          kAddr_Game_SetSlotObjectState + kCallOffset + 8u, target);
 #endif
         }
+        restoreOuterFrame(kFrameSize, 8u, kAddr_Game_SetSlotObjectState + kJrOffset, 0u, 1u);
         return;
 #endif
+#if GA2_DISC_IS(EIGOU_1)
+        if (!setSlotLoopBackedge(self, i + 1u))
+            break;
+#endif
     }
+#if GA2_DISC_IS(EIGOU_1)
+    R5900Context *finishCtx = ::ga2::g_env.ctx;
+    const uint32_t finishFrame = static_cast<uint32_t>(scalarReg(finishCtx, 29));
+    for (uint32_t i = 0; i < 8u; ++i)
+        ::ga2::abi::setScalarReg(finishCtx->r[16u + i], ::ga2::load<uint64_t>(finishFrame + i * 8u));
+    const uint64_t finishRa = ::ga2::load<uint64_t>(finishFrame + 0x40u);
+    ::ga2::abi::setScalarReg(finishCtx->r[31], finishRa);
+    ::ga2::abi::setScalarReg(finishCtx->r[29], addiuSp(scalarReg(finishCtx, 29), kFrameSize));
+    finishCtx->pc = static_cast<uint32_t>(finishRa);
+    finishCtx->branch_pc = kAddr_Game_SetSlotObjectState + kJrOffset;
+    finishCtx->in_delay_slot = false;
+#else
+    restoreOuterFrame(kFrameSize, 8u, kAddr_Game_SetSlotObjectState + kJrOffset, 0u, 1u);
+#endif
 }
 
 // orig mugen-1 0x001efdc0, eigou-1 0x001f9ee0, eigou-2 0x001f09a0; cluster C03424

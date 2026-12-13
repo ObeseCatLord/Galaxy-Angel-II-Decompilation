@@ -2,10 +2,14 @@
 // a scaled pair of values and two walks over an object's link list. The classes are not decompiled yet, so members are
 // named by offset; names are descriptive.
 #include "ga2gen.h"
+#include "ga2/gap_scan.h"
+#include "runtime/ee_scheduler.h"
 
 #include "ga2/bits.h"
 #include "ga2/field.h"
 #include "ga2/fpu.h"
+
+#include <bit>
 
 GA2_BEGIN_DISC_NS
 namespace
@@ -23,29 +27,145 @@ namespace
 // when n is 0.
 uint32_t Common_IsTimeInGap(gptr<void> self, float t)
 {
+    bool fragmented = false;
+    return detail::scanGap(self, t, fragmented);
+}
+
+uint32_t detail::scanGap(gptr<void> self, float t, bool &fragmented)
+{
+    // This leaf has no guest stack frame. Its generated body checkpoints only on the taken backward edges at the
+    // span-end return and at the next-span start comparison. Both checkpoints happen after their branch delay slots.
     float f = t * ::ga2::floatFromBits(0x42700000u);
+    const uint32_t endBound = field<uint16_t>(self, 2);
     f = f + ::ga2::floatFromBits(0x3f000000u);
     const int32_t frame = ::ga2::cvtWS(f);
-    if (!(frame < static_cast<int32_t>(field<uint16_t>(self, 2))))
-        return 0u;
-    const int32_t count = field<uint8_t>(self, 0);
-    if (count == 0)
-        return 1u;
-    int32_t i = 0;
-    uint32_t start = field<uint16_t>(self, 4);
-    uint32_t length = field<uint16_t>(self, 6);
+    constexpr uint32_t kEntry = kAddr_Common_IsTimeInGap;
+    auto setLo64 = [](unsigned reg, uint64_t value) {
+        ::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[reg], value);
+    };
+    auto setS32 = [&](unsigned reg, int32_t value) { setLo64(reg, static_cast<uint64_t>(static_cast<int64_t>(value))); };
+    auto setZ32 = [&](unsigned reg, uint32_t value) { setLo64(reg, static_cast<uint64_t>(value)); };
+    auto setFloatWord = [](unsigned reg, int32_t value) { std::memcpy(&::ga2::g_env.ctx->f[reg], &value, sizeof(value)); };
+    fragmented = false;
+    // A full generated body checks its loop edge for 32 cycles. Once a fiber parks,
+    // the dispatcher charges the resumed entry, and each later short fragment
+    // returns directly to the dispatcher instead of testing another full loop.
+    auto edge = [&]() {
+        if (fragmented)
+        {
+            ::ga2::abi::spin(8u);
+            return;
+        }
+        auto &scheduler = ::ga2::g_env.runtime->eeScheduler();
+        const uint64_t before = scheduler.eeCycleCount();
+        ::ga2::abi::spin(32u);
+        fragmented = scheduler.eeCycleCount() - before > 32u;
+    };
+    auto finish = [&](uint32_t jrOffset, uint32_t result) {
+        setS32(2, static_cast<int32_t>(result)); // the JR delay slot writes the returned value to v0.
+        ::ga2::g_env.ctx->branch_pc = kEntry + jrOffset;
+        ::ga2::g_env.ctx->in_delay_slot = false;
+        ::ga2::g_env.ctx->pc = static_cast<uint32_t>(_mm_cvtsi128_si64(::ga2::g_env.ctx->r[31]));
+        return result;
+    };
+    auto publish = [&](uint32_t pcOffset, uint32_t branchOffset, uint32_t startBase, uint32_t lengthBase,
+                       uint32_t count, uint32_t index, uint32_t start, uint32_t v0, uint32_t v1) {
+        setS32(1, 0x3f000000); // last LUI $at
+        setS32(2, static_cast<int32_t>(v0));
+        setS32(3, static_cast<int32_t>(v1));
+        setS32(4, static_cast<int32_t>(lengthBase));
+        setZ32(5, start);
+        setS32(6, static_cast<int32_t>(index));
+        setS32(7, frame);
+        setS32(8, static_cast<int32_t>(startBase));
+        setZ32(9, count);
+        setFloatWord(0, frame);
+        ::ga2::g_env.ctx->f[1] = ::ga2::floatFromBits(0x3f000000u);
+        ::ga2::g_env.ctx->f[12] = f;
+        ::ga2::g_env.ctx->pc = kEntry + pcOffset;
+        ::ga2::g_env.ctx->branch_pc = kEntry + branchOffset;
+        ::ga2::g_env.ctx->in_delay_slot = false;
+    };
+
+    setS32(1, 0x42700000); // LUI $at, 0x4270
+    ::ga2::g_env.ctx->f[0] = ::ga2::floatFromBits(0x42700000u);
+    setS32(1, 0x3f000000); // LUI $at, 0x3f00
+    ::ga2::g_env.ctx->f[1] = ::ga2::floatFromBits(0x3f000000u);
+    ::ga2::g_env.ctx->f[12] = f;
+    setZ32(2, endBound); // LHU $v0, 2($a0)
+    setFloatWord(0, frame); // CVT.W.S writes integer bits to $f0; MFC1 sign-extends them into $a3.
+    setS32(7, frame);
+    setS32(2, frame < static_cast<int32_t>(endBound) ? 1 : 0);
+    if (!(frame < static_cast<int32_t>(endBound)))
+        return finish(0x30u, 0u);
+
+    const uint32_t count = field<uint8_t>(self, 0);
+    setZ32(9, count); // taken likely-branch delay slot: LBU $t1, 0($a0)
+    setS32(6, 0);     // BEQZ delay slot: DADDU $a2, $zero, $zero
+    if (count == 0u)
+        return finish(0x8cu, 1u);
+
+    const uint32_t startBase = self.addr + 4u;
+    const uint32_t lengthBase = self.addr + 6u;
+    setS32(4, static_cast<int32_t>(lengthBase));
+    setS32(8, static_cast<int32_t>(startBase));
+    uint32_t index = 0u;
+    uint32_t start = field<uint16_t>(self, 4u);
+    uint32_t length = field<uint16_t>(self, 6u);
+    setZ32(5, start);
+    setZ32(2, length);
+
     for (;;)
     {
-        if (frame < static_cast<int32_t>(start))
-            return 1u;
+        const bool beforeStart = frame < static_cast<int32_t>(start);
+        setS32(3, beforeStart ? 1 : 0);
+        if (beforeStart)
+        {
+            if (fragmented)
+            {
+                publish(0x8cu, 0x84u, startBase, lengthBase, count, index, start, start + length, 1u);
+                edge();
+            }
+            return finish(0x8cu, 1u);
+        }
+
+        // Taken BEQZ at the next-start test; its delay slot has formed start + length.
         const uint32_t end = start + length;
-        if (frame < static_cast<int32_t>(end))
-            return 0u;
-        i += 1;
-        if (!(i < count))
-            return 1u;
-        start = field<uint16_t>(self, 4u + static_cast<uint32_t>(i) * 4u);
-        length = field<uint16_t>(self, 6u + static_cast<uint32_t>(i) * 4u);
+        publish(0x58u, 0x84u, startBase, lengthBase, count, index, start, end, 0u);
+        edge();
+
+        const bool inside = frame < static_cast<int32_t>(end);
+        ++index; // the non-likely BNEZ delay slot runs on both outcomes.
+        if (inside)
+        {
+            // Taken BNEZ targets the early JR, after its delay slot incremented $a2.
+            publish(0x30u, 0x5cu, startBase, lengthBase, count, index, start, 1u, 0u);
+            edge();
+            return finish(0x30u, 0u);
+        }
+
+        setS32(6, static_cast<int32_t>(index));
+        if (!(index < count))
+        {
+            // The BEQZ delay slot computes a0 + index*4 before the JR; the JR delay slot then writes v0 = 1.
+            setS32(5, static_cast<int32_t>(startBase + index * 4u));
+            if (fragmented)
+            {
+                publish(0x8cu, 0x70u, startBase, lengthBase, count, index,
+                        startBase + index * 4u, lengthBase + index * 4u, 0u);
+                edge();
+            }
+            return finish(0x8cu, 1u);
+        }
+        start = field<uint16_t>(self, 4u + index * 4u);
+        length = field<uint16_t>(self, 6u + index * 4u);
+        setZ32(5, start);
+        setZ32(2, length);
+        if (fragmented)
+        {
+            publish(0x80u, 0x70u, startBase, lengthBase, count, index, start, length, 1u);
+            edge();
+        }
     }
 }
 
@@ -56,22 +176,54 @@ uint32_t Common_IsTimeInGap(gptr<void> self, float t)
 // entry's float +0xc is not 0.0 (a NaN counts as not zero). Returns 1.
 uint32_t Common_SelectEntryByIndex(gptr<void> self, int32_t idx)
 {
+    R5900Context *const ctx = ::ga2::g_env.ctx;
+    const uint32_t pc = kAddr_Common_SelectEntryByIndex;
+    const bool guestEntry = ctx && ctx->pc == pc;
+    const auto word = [](uint32_t value) { return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value))); };
     const uint32_t array = field<uint32_t>(self, 0x44);
     field<int32_t>(self, 0x50) = idx;
     field<uint32_t>(self, 0x100) = 0u;
     const uint32_t entry = at<uint32_t>(array + static_cast<uint32_t>(idx) * 4u);
-    if (at<int32_t>(entry + 4u) < 0)
+    const int32_t state = at<int32_t>(entry + 4u);
+    if (guestEntry)
+    {
+        ::ga2::abi::setScalarReg(ctx->r[6], word(array));
+        ::ga2::abi::setScalarReg(ctx->r[3], word(static_cast<uint32_t>(state)));
+        ::ga2::abi::setScalarReg(ctx->r[2], word(entry));
+    }
+    if (state < 0)
+    {
+        if (guestEntry)
+        {
+            ctx->pc = static_cast<uint32_t>(_mm_cvtsi128_si64(ctx->r[31]));
+            ctx->in_delay_slot = false;
+        }
         return entry;
-    const float f1 = at<float>(entry + 0x10u);
-    const float minusOne = ::ga2::floatFromBits(0xbf800000u);
-    const bool isMinusOne = (f1 == minusOne);
-    field<float>(self, 0x104) = f1;
-    if (isMinusOne)
-        field<float>(self, 0x104) = at<float>(entry + 0x14u);
-    const uint32_t entry2 = at<uint32_t>(array + field<uint32_t>(self, 0x50) * 4u);
-    const float f0 = at<float>(entry2 + 0xcu);
-    if (!(f0 == 0.0f))
+    }
+
+    const uint32_t value = at<uint32_t>(entry + 0x10u);
+    const bool substitute = std::bit_cast<float>(value) == -1.0f;
+    field<uint32_t>(self, 0x104) = value;
+    if (substitute)
+        field<uint32_t>(self, 0x104) = at<uint32_t>(entry + 0x14u);
+
+    const uint32_t selected = at<uint32_t>(array + field<uint32_t>(self, 0x50) * 4u);
+    const float f0 = std::bit_cast<float>(at<uint32_t>(selected + 0xcu));
+    const bool isZero = f0 == 0.0f;
+    if (!isZero)
         field<uint32_t>(self, 0x100) = 1u;
+    if (guestEntry)
+    {
+        ::ga2::abi::setScalarReg(ctx->r[1], word(0xbf800000u));
+        ::ga2::abi::setScalarReg(ctx->r[2], 1u);
+        ::ga2::abi::setScalarReg(ctx->r[3], word(selected));
+        ctx->f[0] = f0;
+        ctx->f[1] = 0.0f;
+        ctx->fcr31 = (ctx->fcr31 & ~0x800000u) | (isZero ? 0x800000u : 0u);
+        ctx->branch_pc = pc + 0x60u; // BC1T sets branch_pc; the JR has an inactive NOP delay.
+        ctx->pc = static_cast<uint32_t>(_mm_cvtsi128_si64(ctx->r[31]));
+        ctx->in_delay_slot = false;
+    }
     return 1u;
 }
 

@@ -127,6 +127,7 @@ void Game_SetCgListColor(gptr<void> self, uint32_t rgba)
 // orig mugen-1 0x00192878, eigou-1 0x00197f00, eigou-2 0x001933d8; cluster 2220
 // When the word at +0x16c is 10 (0x14 on eigou-1): the float at +0x6e0 (+0x7c0 on eigou-1). Otherwise: the float at +0x24 of
 // the object the word at +0x20 of the record Common_CurrentRecordWord4(word at +0x68c (+0x76c on eigou-1)) names.
+// The guest entry publishes the saved return address and the registers passed through the record lookup JAL.
 float Game_GetFloatByState16C(gptr<void> self)
 {
 #if GA2_DISC_IS(EIGOU_1)
@@ -134,10 +135,63 @@ float Game_GetFloatByState16C(gptr<void> self)
 #else
     constexpr uint32_t kState = 0xA, kOffA = 0x6E0, kOffB = 0x68C;
 #endif
-    if (field<uint32_t>(self, 0x16C) == kState)
-        return field<float>(self, kOffA);
-    const uint32_t rec = Common_CurrentRecordWord4(gptr<void>(field<uint32_t>(self, kOffB)));
-    const uint32_t obj = field<uint32_t>(gptr<void>(rec), 0x20);
-    return field<float>(gptr<void>(obj), 0x24);
+#if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
+    auto *ctx = ::ga2::g_env.ctx;
+    const uint32_t entry = kAddr_Game_GetFloatByState16C;
+    if (!ctx || ctx->pc != entry)
+#endif
+    {
+        if (field<uint32_t>(self, 0x16C) == kState)
+            return field<float>(self, kOffA);
+        const auto handle = field<uint32_t>(self, kOffB);
+        const uint32_t rec = Common_CurrentRecordWord4(gptr<void>(handle));
+        const uint32_t obj = field<uint32_t>(gptr<void>(rec), 0x20);
+        return field<float>(gptr<void>(obj), 0x24);
+    }
+
+#if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
+    const auto low = [&ctx](unsigned reg) { return static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[reg])); };
+    const auto put = [&ctx](unsigned reg, uint64_t value) { ::ga2::abi::setScalarReg(ctx->r[reg], value); };
+    const auto word = [](uint32_t value) { return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value))); };
+    uint32_t frame = static_cast<uint32_t>(low(29)) - 0x10u;
+    put(29, word(frame));
+    ::ga2::store<uint64_t>(frame, low(31));
+    const uint32_t state = field<uint32_t>(self, 0x16C);
+    put(2, word(state ^ kState));
+    if (state == kState)
+    {
+        ctx->pc = entry + 0x14u;
+        ctx->branch_pc = entry + 0x10u;
+        ctx->in_delay_slot = true;
+        ctx->f[0] = field<float>(self, kOffA);
+    }
+    else
+    {
+        put(31, entry + 0x20u);
+        ctx->pc = entry + 0x1cu;
+        ctx->branch_pc = entry + 0x18u;
+        ctx->in_delay_slot = true;
+        put(4, word(field<uint32_t>(self, kOffB)));
+        ctx->in_delay_slot = false;
+        ctx->pc = kAddr_Common_CurrentRecordWord4;
+        ::ga2::abi::spin(8u);
+        ctx = ::ga2::g_env.ctx;
+        const uint32_t rec = Common_CurrentRecordWord4(gptr<void>(static_cast<uint32_t>(low(4))));
+        ctx->pc = entry + 0x20u;
+        const uint32_t obj = field<uint32_t>(gptr<void>(rec), 0x20);
+        put(3, word(obj));
+        ctx->pc = entry + 0x24u;
+        ctx->f[0] = field<float>(gptr<void>(obj), 0x24);
+        frame = static_cast<uint32_t>(low(29));
+    }
+    ctx->pc = entry + 0x28u;
+    ctx->in_delay_slot = false;
+    const uint64_t savedRa = ::ga2::load<uint64_t>(frame);
+    put(31, savedRa);
+    put(29, word(frame + 0x10u));
+    ctx->branch_pc = entry + 0x2cu;
+    ctx->pc = static_cast<uint32_t>(savedRa);
+    return ctx->f[0];
+#endif
 }
 GA2_END_DISC_NS

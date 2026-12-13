@@ -145,29 +145,148 @@ void Game_ResetSaveLoadState(gptr<void> self)
 #else
     constexpr uint32_t kFirstBlock = 0x5B20, kHalves = 0x5C40, kRecords = 0x28, kPairs = 0x5D60, kFlagBase = 0x89E0, kFlagCount = 12;
 #endif
-    field<uint32_t>(self, 0) = 1u;
-    Game_ClearBlock100And20(gptr<void>(self.addr + kFirstBlock));
-    field<uint16_t>(self, kHalves) = 1;
-    field<uint16_t>(self, kHalves + 2) = 1;
-    uint32_t block = self.addr + kHalves + 4;
-    uint32_t pair = self.addr + kPairs;
-    for (uint32_t i = 0; i < kRecords; ++i)
+    auto *ctx = ::ga2::g_env.ctx;
+    constexpr uint32_t entry = kAddr_Game_ResetSaveLoadState;
+    if (!ctx || ctx->pc != entry)
     {
-        const uint32_t cur = block;
-        block += 0x124;
-        Game_ClearBlock100And20(gptr<void>(cur));
-        field<uint16_t>(gptr<void>(pair), 4) = 0xFFFF;
-        field<uint16_t>(gptr<void>(pair), 6) = 0xFFFF;
-        pair += 0x124;
+        field<uint32_t>(self, 0) = 1u;
+        Game_ClearBlock100And20(gptr<void>(self.addr + kFirstBlock));
+        field<uint16_t>(self, kHalves) = 1;
+        field<uint16_t>(self, kHalves + 2) = 1;
+        uint32_t block = self.addr + kHalves + 4;
+        uint32_t pair = self.addr + kPairs;
+        for (uint32_t i = 0; i < kRecords; ++i)
+        {
+            const uint32_t cur = block;
+            block += 0x124;
+            Game_ClearBlock100And20(gptr<void>(cur));
+            field<uint16_t>(gptr<void>(pair), 4) = 0xFFFF;
+            field<uint16_t>(gptr<void>(pair), 6) = 0xFFFF;
+            pair += 0x124;
+        }
+        uint32_t off = kFlagBase;
+        for (uint32_t i = 0; i < kFlagCount; ++i)
+        {
+            field<uint8_t>(self, off + 4) = 0;
+            field<uint8_t>(self, off + 5) = 0;
+            field<uint8_t>(self, off + 6) = 0;
+            off += 3;
+        }
+        return;
     }
-    uint32_t off = kFlagBase;
-    for (uint32_t i = 0; i < kFlagCount; ++i)
+
+    const auto low = [&](unsigned reg) { return static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[reg])); };
+    const auto put = [&](unsigned reg, uint64_t value) {
+        const __m128i oldValue = ctx->r[reg];
+        ctx->r[reg] = _mm_set_epi64x(_mm_cvtsi128_si64(_mm_unpackhi_epi64(oldValue, oldValue)), value);
+    };
+    const auto word = [](uint32_t value) { return static_cast<int64_t>(static_cast<int32_t>(value)); };
+    const auto addWord = [&](unsigned reg, uint32_t amount) {
+        put(reg, word(static_cast<uint32_t>(low(reg)) + amount));
+    };
+
+    // Save every callee-saved register exactly as the stock 0x30-byte frame does.
+    const uint32_t frame = static_cast<uint32_t>(low(29u)) - 0x30u;
+    put(29u, word(frame));
+    ::ga2::store<uint64_t>(frame + 0x00u, low(16u));
+    put(16u, 1u);
+    ::ga2::store<uint64_t>(frame + 0x10u, low(18u));
+    put(18u, low(4u));
+    ::ga2::store<uint64_t>(frame + 0x08u, low(17u));
+    put(17u, word(static_cast<uint32_t>(low(18u)) + kPairs));
+    ::ga2::store<uint64_t>(frame + 0x18u, low(19u));
+    put(19u, word(kRecords - 1u));
+    ::ga2::store<uint64_t>(frame + 0x20u, low(20u));
+    put(20u, word(0xFFFFFFFFu));
+    ::ga2::store<uint64_t>(frame + 0x28u, low(31u));
+
+    // A caller JAL's delay slot executes before its dispatch checkpoint. The
+    // shared C01603/C01604 native then handles its own two nested memset calls.
+    const auto clearBlock = [&](uint32_t callOffset, auto delaySlot) {
+        put(31u, entry + callOffset + 8u);
+        ctx->branch_pc = entry + callOffset;
+        ctx->pc = entry + callOffset + 4u;
+        ctx->in_delay_slot = true;
+        delaySlot();
+        ctx->in_delay_slot = false;
+        ctx->pc = kAddr_Game_ClearBlock100And20;
+        ::ga2::abi::spin(8u);
+        ctx = ::ga2::g_env.ctx;
+        Game_ClearBlock100And20(gptr<void>(static_cast<uint32_t>(low(4u))));
+        ctx = ::ga2::g_env.ctx;
+    };
+
+    put(4u, word(static_cast<uint32_t>(low(18u)) + kFirstBlock));
+    clearBlock(0x34u, [&] {
+        ::ga2::store<uint32_t>(static_cast<uint32_t>(low(18u)), static_cast<uint32_t>(low(16u)));
+    });
+    ::ga2::store<uint16_t>(static_cast<uint32_t>(low(18u)) + kHalves, static_cast<uint16_t>(low(16u)));
+    ::ga2::store<uint16_t>(static_cast<uint32_t>(low(18u)) + kHalves + 2u, static_cast<uint16_t>(low(16u)));
+    put(16u, word(static_cast<uint32_t>(low(18u)) + kHalves + 4u));
+
+    // s3 starts at records-1. The JAL delay slot decrements it before the
+    // child call; the bgez delay slot advances s1 whether or not taken.
+    for (;;)
     {
-        field<uint8_t>(self, off + 4) = 0;
-        field<uint8_t>(self, off + 5) = 0;
-        field<uint8_t>(self, off + 6) = 0;
-        off += 3;
+        put(4u, low(16u));
+        addWord(16u, 0x124u);
+        clearBlock(0x50u, [&] { addWord(19u, 0xFFFFFFFFu); });
+
+        ::ga2::store<uint16_t>(static_cast<uint32_t>(low(17u)) + 4u, static_cast<uint16_t>(low(20u)));
+        ::ga2::store<uint16_t>(static_cast<uint32_t>(low(17u)) + 6u, static_cast<uint16_t>(low(20u)));
+        const bool repeat = static_cast<int64_t>(low(19u)) >= 0;
+        addWord(17u, 0x124u);
+        ctx->branch_pc = entry + 0x60u;
+        ctx->in_delay_slot = false;
+        ctx->pc = entry + 0x64u;
+        if (!repeat)
+            break;
+        ctx->pc = entry + 0x48u;
+        ::ga2::abi::spin(32u);
+        ctx = ::ga2::g_env.ctx;
     }
+
+    // The final three-byte records loop uses bgez with an executed store in
+    // the delay slot; all loop-carried GPRs are read again after each yield.
+    put(9u, word(static_cast<uint32_t>(low(18u)) + 6u)); // t1 = s2 + 6
+    put(8u, word(static_cast<uint32_t>(low(18u)) + 4u)); // t0 = s2 + 4
+    put(7u, word(static_cast<uint32_t>(low(18u)) + 5u)); // a3 = s2 + 5
+    put(5u, kFlagBase);
+    put(6u, kFlagCount - 1u);
+    for (;;)
+    {
+        put(2u, word(static_cast<uint32_t>(low(8u)) + static_cast<uint32_t>(low(5u))));
+        put(3u, word(static_cast<uint32_t>(low(7u)) + static_cast<uint32_t>(low(5u))));
+        put(4u, word(static_cast<uint32_t>(low(9u)) + static_cast<uint32_t>(low(5u))));
+        addWord(5u, 3u);
+        addWord(6u, 0xFFFFFFFFu);
+        ::ga2::store<uint8_t>(static_cast<uint32_t>(low(2u)), 0u);
+        ::ga2::store<uint8_t>(static_cast<uint32_t>(low(3u)), 0u);
+        const bool repeat = static_cast<int64_t>(low(6u)) >= 0;
+        ::ga2::store<uint8_t>(static_cast<uint32_t>(low(4u)), 0u);
+        ctx->branch_pc = entry + 0x9Cu;
+        ctx->in_delay_slot = false;
+        ctx->pc = entry + 0xA0u;
+        if (!repeat)
+            break;
+        ctx->pc = entry + 0x80u;
+        ::ga2::abi::spin(32u);
+        ctx = ::ga2::g_env.ctx;
+    }
+
+    // Restore through the live stack pointer and return through the saved ra.
+    const uint32_t liveFrame = static_cast<uint32_t>(low(29u));
+    put(16u, ::ga2::load<uint64_t>(liveFrame + 0x00u));
+    put(17u, ::ga2::load<uint64_t>(liveFrame + 0x08u));
+    put(18u, ::ga2::load<uint64_t>(liveFrame + 0x10u));
+    put(19u, ::ga2::load<uint64_t>(liveFrame + 0x18u));
+    put(20u, ::ga2::load<uint64_t>(liveFrame + 0x20u));
+    const uint64_t ret = ::ga2::load<uint64_t>(liveFrame + 0x28u);
+    put(31u, ret);
+    put(29u, word(liveFrame + 0x30u));
+    ctx->branch_pc = entry + 0xBCu;
+    ctx->in_delay_slot = false;
+    ctx->pc = static_cast<uint32_t>(ret);
 }
 
 // orig eigou-1 0x00176cc0; cluster C01804

@@ -657,6 +657,17 @@ namespace tests
         {
             // 3 spans (start, length): (10, 20) (40, 5) (100, 50); the end of the covered range is 200
             const uint32_t o = kObj + 0x1000;
+            PS2Runtime runtime;
+            const auto checkGap = [&](float time) -> uint32_t {
+                R5900Context ctx{};
+                ctx.pc = kAddr_Common_IsTimeInGap;
+                ctx.f[12] = time;
+                ::ga2::abi::setScalarReg(ctx.r[4], o);
+                ::ga2::abi::setScalarReg(ctx.r[29], kStack);
+                ::ga2::abi::setScalarReg(ctx.r[31], 0x00108000u);
+                ::ga2::abi::callin<&Common_IsTimeInGap, 0u>(::ga2::g_arena, &ctx, &runtime);
+                return static_cast<uint32_t>(_mm_cvtsi128_si32(ctx.r[2]));
+            };
             std::memset(mem(o), 0, 0x40);
             W8(o, 3);
             W16(o + 2, 200);
@@ -683,24 +694,24 @@ namespace tests
             {
                 const float t = static_cast<float>(k) * 0.25f;
                 const int32_t f = k >= 0 ? 15 * k : 15 * k + 1;
-                GA2T_CHECK(Common_IsTimeInGap(gptr<void>(o), t) == model(f));
+                GA2T_CHECK(checkGap(t) == model(f));
             }
-            GA2T_CHECK(Common_IsTimeInGap(gptr<void>(o), 1e30f) == 0u);                              // saturates above the end
-            GA2T_CHECK(Common_IsTimeInGap(gptr<void>(o), ::ga2::floatFromBits(0x7fc00000u)) == 0u);  // NaN: INT_MAX
-            GA2T_CHECK(Common_IsTimeInGap(gptr<void>(o), -1e30f) == 1u);                             // INT_MIN: before the first span
+            GA2T_CHECK(checkGap(1e30f) == 0u);                              // saturates above the end
+            GA2T_CHECK(checkGap(::ga2::floatFromBits(0x7fc00000u)) == 0u);  // NaN: INT_MAX
+            GA2T_CHECK(checkGap(-1e30f) == 1u);                             // INT_MIN: before the first span
             // frame 10 (t = 10/60 as 1/6 s: 10.0 + 0.5 truncates to 10) is the first frame inside the first span
-            GA2T_CHECK(Common_IsTimeInGap(gptr<void>(o), 1.0f / 6.0f) == model(10));
+            GA2T_CHECK(checkGap(1.0f / 6.0f) == model(10));
             // no spans: gap below the end, nothing at or above it
             W8(o, 0);
-            GA2T_CHECK(Common_IsTimeInGap(gptr<void>(o), 0.0f) == 1u);
-            GA2T_CHECK(Common_IsTimeInGap(gptr<void>(o), 3.0f) == 1u);   // frame 180
-            GA2T_CHECK(Common_IsTimeInGap(gptr<void>(o), 4.0f) == 0u);   // frame 240
+            GA2T_CHECK(checkGap(0.0f) == 1u);
+            GA2T_CHECK(checkGap(3.0f) == 1u);   // frame 180
+            GA2T_CHECK(checkGap(4.0f) == 0u);   // frame 240
             // a span starting at 0 holds frame 0
             W8(o, 1);
             W16(o + 4, 0);
             W16(o + 6, 3);
-            GA2T_CHECK(Common_IsTimeInGap(gptr<void>(o), 0.0f) == 0u);
-            GA2T_CHECK(Common_IsTimeInGap(gptr<void>(o), 0.25f) == 1u); // frame 15, after the span
+            GA2T_CHECK(checkGap(0.0f) == 0u);
+            GA2T_CHECK(checkGap(0.25f) == 1u); // frame 15, after the span
         }
 
         void testSelectEntry()

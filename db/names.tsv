@@ -127,7 +127,7 @@ Axl_GetSelectedEntryWord18	C04593	u32()	axl/n4a_state.cpp	descriptive: word +0x1
 Axl_GetSelectedSpanAndWord	C04598	i32(gptr<i32> outSpan, gptr<i32> outWord)	axl/n4a_state.cpp	descriptive: two values read from the state block (zettai 0x7f8d20) through the selected entry; returns the span (the value stored through outSpan); calls Axl_TestStateBit0 (C04601)	
 Axl_SetLow9BitsOfSlotWords	C04641	void(u32 value)	axl/n4a_state.cpp	descriptive: replaces bits 0-8 of the two 64-bit words at +0x20 and +0x70 of the block at zettai 0x7f8df0	
 Axl_ReleaseBlockEntries	C04685	void(i32 bits)	axl/n4a_list.cpp	descriptive: frees the table entries of the block that starts at entry bits/32 (clears them) and lowers the upper bound at +0x2008 of the table at zettai 0x7f96e8	
-Axl_ReleaseBlockRange	C04686	void(i32 start, i32 count)	axl/n4a_list.cpp	descriptive: clears the table entries start..start+count (all entries when count is negative) of the table at zettai 0x7f96e8, clamped to the shorts at +0x2008 and +0x200a	
+Axl_ReleaseBlockRange	C04686	void(i32 start, i32 count)	axl/n4a_list.cpp	descriptive: clears the table entries start..start+count (all entries when count is negative) of the table at zettai 0x7f96e8, clamped to the shorts at +0x2008 and +0x200a	selftimed
 Axl_FindNodeByName	C04707	gptr<void>(gptr<const char> name)	axl/n4a_list.cpp	descriptive: walks the circular list at zettai 0x7fb700 (node = link - 0x1c) and returns the first node whose name (Axl_AddrOf_34 of the node) strcmp-equals name, else 0	
 Axl_SetFloatBlock_2cf690	C04787	void(f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8)	axl/n4a_state.cpp	descriptive: stores nine floats (the ninth passed on the stack) into the block at zettai 0x2cf690	
 Axl_AddrOf_10	C04869	gptr<void>(gptr<void> self)	axl/n4a_state.cpp	descriptive: the address of the member at +0x10	
@@ -300,8 +300,8 @@ Common_ScanToSlash	C00186	u32(gptr<const char> s, gptr<i32> outLen)	common/n5b_p
 Common_FindPathEntry	C00179	gptr<void>(gptr<const char> path)	common/n5b_path.cpp	descriptive name: lookup in the global path table of 24 byte entries	
 Common_GetPathEntryInfo	C00184	u32(gptr<const char> path, gptr<u32> out)	common/n5b_path.cpp	descriptive name: copies words +8..+0x14 of the path entry	
 Common_SplitPath	C00175	void(gptr<const char> path, gptr<char> dir, gptr<char> name, gptr<char> ext)	common/n5b_path.cpp	descriptive name: dir / name / extension split (strcpy, strrchr on '.', '\\' or '/')	
-Common_IsTimeInGap	C00681	u32(gptr<void> self, f32 t)	common/n5b_obj.cpp	descriptive name: frame t*60+0.5 outside the object's (start, length) spans	
-Common_SelectEntryByIndex	C00401	u32(gptr<void> self, i32 idx)	common/n5b_obj.cpp	descriptive name: sets the current entry (+0x50) and the float +0x104 from it	
+Common_IsTimeInGap	C00681	u32(gptr<void> self, f32 t)	common/n5b_obj.cpp	descriptive name: frame t*60+0.5 outside the object's (start, length) spans	selftimed
+Common_SelectEntryByIndex	C00401	u32(gptr<void> self, i32 idx)	common/n5b_obj.cpp	descriptive name: sets the current entry (+0x50) and the float +0x104 from it	zero-cycles
 Common_GetScaledPair	C00674	u32(gptr<void> self, i32 flag, gptr<i32> outA, gptr<i32> outB)	common/n5b_obj.cpp	descriptive name: two ints, scaled by the float +0xc * 8 when flag bit 1 is set	
 Common_SetListedMask2ByKey	C00737	void(gptr<void> self, i32 key, i32 set)	common/n5b_obj.cpp	descriptive name: sets or clears the mask 2 of +0x90 of the list nodes with the key	
 Common_SetListedKey	C00738	void(gptr<void> self, i32 key, i32 value)	common/n5b_obj.cpp	descriptive name: sets the key +0x94 of the list nodes with the key	
@@ -571,7 +571,7 @@ Game_FieldAddr4C0	C01738	gptr<void>(gptr<void> self)	game/w_t1_small.cpp	literal
 Game_AnyLowFlagBelowIndex	C01488	u32(gptr<void> self)	game/w_t1_small.cpp	literal; descriptive name: any of the low n bits (n = word at +0x50, mod 32) of the flag word at +0xac (+0x19c on mugen-1/eigou-1/eigou-2)	
 Game_GetBit0OfWord1E8	C01537	u32(gptr<void> self)	game/w_t1_small.cpp	literal; descriptive name: bit 0 of the word at +0x1e8 (+0x1ec mugen-1/eigou-2, +0x24c eigou-1)	
 Game_GetBit0OfWord48B	C03627	u32(gptr<void> self)	game/w_t1_small.cpp	literal; descriptive name	
-Game_IsWord16COneOrConst	C01931	u32(gptr<void> self)	game/w_t1_small.cpp	literal; descriptive name: the word at +0x16c is 1 or 0x33 (0x3d on eigou-1)	
+Game_IsWord16COneOrConst	C01931	u32(gptr<void> self)	game/w_t1_small.cpp	literal; descriptive name: the word at +0x16c is 1 or 0x33 (0x3d on eigou-1)	zero-cycles
 Game_GetTableWord4OrDefault	C03704	u32(gptr<void> self, u32 idx)	game/w_t1_small.cpp	literal; descriptive name: word idx + 1 when idx < 0x10 (0x11 on eigou-1), else the shared default word at the zettai address 0x7eb958	
 Game_SetWord268To1	C01912	u32(gptr<void> self)	game/w_t1_small.cpp	literal; descriptive name: stores 1 at +0x268, returns 1 (v0 is left 1)	
 Game_EmptyFn1460	C01460	void()	game/w_t1_small.cpp	literal; descriptive name: empty function (jr ra)	
@@ -583,7 +583,7 @@ Game_SetCgListPositions	C01634	void(gptr<void> self, f32 x, f32 y)	game/w_t1_cgl
 Game_SetCgListFloats54	C01635	void(gptr<void> self, f32 value)	game/w_t1_cglist.cpp	literal; descriptive name: Cg_SetFloats54(0, 0, value) per list entry	
 Game_GetCgListColor	C01637	u32(gptr<void> self, gptr<u8> out)	game/w_t1_cglist.cpp	literal; descriptive name: Cg_GetColor of the entry the index word at +0x10 selects	
 Game_SetCgListColor	C01638	void(gptr<void> self, u32 rgba)	game/w_t1_cglist.cpp	literal; descriptive name: Cg_SetColorBytes(rgba) per list entry	
-Game_GetFloatByState16C	C02220	f32(gptr<void> self)	game/w_t1_cglist.cpp	literal; descriptive name: the float at +0x6e0 when the word at +0x16c is 10 (0x14 eigou-1), else the float at +0x24 of the object reached through Common_CurrentRecordWord4	
+Game_GetFloatByState16C	C02220	f32(gptr<void> self)	game/w_t1_cglist.cpp	literal; descriptive name: the float at +0x6e0 when the word at +0x16c is 10 (0x14 eigou-1), else the float at +0x24 of the object reached through Common_CurrentRecordWord4	selftimed
 Game_ComputeWorldPoint	C02346	void(gptr<void> self, gptr<void> out)	game/w_t1_matrix.cpp	literal; descriptive name: out = point (+0x40) combined with the record at +0x58 (VU0), out.w = 1.0; family A adds a translation, others multiply by a matrix first	
 Game_SetMatrixWithParent	C01907	void(gptr<void> self, gptr<void> src, f32 value)	game/w_t1_matrix.cpp	literal; descriptive name: copies a 4x4 matrix into the object, optionally multiplies it by the parent's matrix on VU0 and restores the translation	
 CDeviceController::vfn_1	C00333	u32(gptr<void> self, u32 mask)	common/w_t2_devctl.cpp	literal; name from RTTI class CDeviceController (db/vtables.tsv slot 1): (mask & ~tableB[self[1]]) != 0, tableB the word table of slot 2	
@@ -606,7 +606,7 @@ Common_ResetModelFields	C00395	void(gptr<void> self)	common/w_t2_model.cpp	liter
 Common_InitModelFields	C06689	void(gptr<void> self)	common/w_t2_model.cpp	literal; descriptive name: the complete variant (also clears +0..+0x8c and stores the CModel vtable at +0x1c, db/classes.tsv) of Common_ResetModelFields; zettai and mugen-2	
 Common_ActivateSlot	C00666	void(gptr<void> self, i32 id)	common/w_t2_slots.cpp	literal; descriptive name: sets flag bit 1 and the float 0.125f of the slot (4 slots of 0x48 bytes at +0xa0; eigou-1 +0xd0) the id names when it holds the id and has bit 0 set	
 Common_ActivateAllSlots	C00667	void(gptr<void> self)	common/w_t2_slots.cpp	literal; descriptive name: the same activation for all four slots (float stored before the flags)	
-Common_IsSlotFlagSet	C00668	u32(gptr<void> self, i32 id)	common/w_t2_slots.cpp	literal; descriptive name: 1 when the slot the id names holds the id and has flag bit 0 set	
+Common_IsSlotFlagSet	C00668	u32(gptr<void> self, i64 id)	common/w_t2_slots.cpp	literal; descriptive name: 1 when the slot the id names holds the id and has flag bit 0 set	zero-cycles
 Common_GetRecordTarget	C00679	gptr<void>(gptr<void> self, i32 index)	common/w_t2_slots.cpp	literal; descriptive name: record table lookup (base +4, limit +8, size +0xc; count +0 clamps the index except on zettai); base + word at +0x14 of the record, or the address record+0x10	
 Common_SetBlend	C00718	void(gptr<void> self, i32 mode, u32 a2, u32 restart, f32 t)	common/w_t2_slots.cpp	cleaned; descriptive name: blend setup with EE float division and mode 1/2 weights (see the function comment); v0 is not meaningful	
 Common_FindSectionName	C00230	gptr<const char>(gptr<const char> text, gptr<i32> outLength)	common/w_t2_text.cpp	cleaned; descriptive name: finds a [name] section header (blanks skipped, ']' scan with Sjis_IsLeadByte), *outLength = name length, 0 on a line end/comment or empty name	
@@ -796,7 +796,7 @@ Game_InitRecord_C01949	C01949	void(gptr<void> self)	game/w_t11_small.cpp	literal
 Game_SeekStreamToTableWord1IfFloat0Le	C02872	u32(gptr<u32> self)	game/w_t11_slots.cpp	literal; descriptive name: seeks the stream to table word 1 when table float 0 is not above a float of the game object; mugen-1/eigou only	
 Game_ClearListedKeyOfTwo	C03245	void(gptr<void> arr)	game/w_t11_slots.cpp	literal; descriptive name: Common_SetListedKey(obj, -1, 0) for the two object pointers of arr	
 Game_ClearListedMask2OfTwo	C03246	void(gptr<void> arr)	game/w_t11_slots.cpp	literal; descriptive name: Common_SetListedMask2ByKey(obj, -1, 0) for the two object pointers of arr	
-Game_SetBit0ClearWordA0	C03313	void(gptr<void> self, i64 set)	game/w_t11_slots.cpp	literal; descriptive name: when bit 0 of word 0 differs from set, clears the word at +0xa0 (+0xac) and sets/clears bit 0	
+Game_SetBit0ClearWordA0	C03313	void(gptr<void> self, i64 set)	game/w_t11_slots.cpp	literal; descriptive name: when bit 0 of word 0 differs from set, clears the word at +0xa0 (+0xac) and sets/clears bit 0	selftimed
 Game_GetWordA0	C03392	u32(gptr<void> self)	game/w_t11_small.cpp	literal; descriptive name: word at +0xa0	
 Game_GetWordA8	C03395	u32(gptr<void> self)	game/w_t11_small.cpp	literal; descriptive name: word at +0xa8	
 Game_LoadSlotPairs50	C03453	void(gptr<void> self)	game/w_t11_slots.cpp	literal; descriptive name: copies words +8/+0xc of the records pointed to at +0x50+8i into the pairs at +0x80+8i (3 slots; 4 at +0x90 on mugen-1/eigou-2; 6 at +0xb0 on eigou-1), -1/0 for a null pointer	
@@ -1055,7 +1055,7 @@ sceSifGetNextRequest	C05881	gptr<void>(gptr<void> qd)	sdk/w_t21_sce_sif.cpp	lite
 sceDmaPutEnv	C05134	i32(gptr<void> env)	sdk/w_t21_sce_sif.cpp	literal; SDK symbol match sceDmaPutEnv: validates the env bytes, writes D_CTRL/D_STAT/D_PCR/D_SQWC/D_RBSR, copies the env to Buf_825710; -1..-4 on bad bytes, else 0	
 sceGsSetDefTexEnv	C05123	i32(gptr<void> env, i16 a1, i16 a2, i16 a3, i16 a4, i16 a5, i16 a6, i16 a7, i16 s0, i16 s1, i16 s2, i16 s3)	sdk/w_t21_sce_sif.cpp	literal; SDK symbol match sceGsSetDefTexEnv: packs the halfword arguments (eight in registers, four in stack slots) into the 0x40-byte record; returns 4	
 sceMpegAddStrCallback	C05284	i32(gptr<void> mpeg, u64 strType, u64 ch, u32 func, u32 data)	sdk/w_t21_sce_sif.cpp	literal; SDK symbol match sceMpegAddStrCallback: searches/extends the 32-byte string-callback table keyed by the Table_2d19c8 record; stores gp; returns the old function	
-Common_ClassifySlot	C00669	i32(gptr<void> self, i64 id)	common/w_t21_common.cpp	literal; descriptive name: classifies slot (id & 0xff) of four 0x48-byte slots (mugen-1, eigou-1, eigou-2 only): 0, 1, 2 or 3 from the slot's flag bits and Common_LookupMaskedByte48	
+Common_ClassifySlot	C00669	i32(gptr<void> self, i64 id)	common/w_t21_common.cpp	literal; descriptive name: classifies slot (id & 0xff) of four 0x48-byte slots (mugen-1, eigou-1, eigou-2 only): 0, 1, 2 or 3 from the slot's flag bits and Common_LookupMaskedByte48	selftimed
 Common_GetWord8	C04319	u32(gptr<void> self)	common/w_t22_small.cpp	literal; descriptive name: the word at +8 (neighbours C04314/C04331 are common)	
 Common_SetPairTab250Word	C04348	void(u32 idx, u32 value)	common/w_t22_small.cpp	literal; descriptive name: stores a word at index idx of the word table kData_PairTab250 (zettai 0x2ce250, the table of C04350); v0 not meaningful	
 Common_ClearWord9C	C04450	void(gptr<void> self)	common/w_t22_small.cpp	literal; descriptive name: clears the word at +0x9c (neighbour C04451 is Common_GetWord9C)	
@@ -2014,3 +2014,86 @@ Libc_RoundDiagnosticFraction_C05839	C05839	i64(u64 bits)	lib/w_terminal_init.cpp
 Libc_DeciPrintString_C06042	C06042	i64(gptr<const char> text)	lib/w_terminal_init.cpp	literal; Deci2 command 16 sends a terminated diagnostic string	selftimed
 Libc_BufferDiagnosticChar_C05837	C05837	i64(i64 value)	lib/w_terminal_init.cpp	literal; emits the buffered diagnostic text on capacity or on line feed	selftimed
 Libc_EmitBufferedDiagnosticChar_C05842	C05842	i32(u64 first, u64 second, i64 value)	lib/w_terminal_init.cpp	literal; diagnostic formatter output callback using the Deci2 buffer	selftimed
+Game_UpdateKeyedValues_C01450	C01450	void(gptr<void> self, i64 keyA, i64 keyB, u32 marker)	game/w_t27_handlers.cpp	literal; updates keyed words and preserves the branch-likely marker stores	
+Game_InitWordBlock_C01743	C01743	void(gptr<void> self)	game/w_word_blocks.cpp	literal; initializes the per-disc backward word range	
+Game_SetObjectWord_C02905	C02905	void()	game/w_t27_handlers.cpp	literal; stores one through the per-disc global object pointer	
+Game_ResetWordPairs_C01825	C01825	void(gptr<void> self)	game/w_t28_small.cpp	literal; sixteen descending -2 stores then two clears	
+Game_SetOrClearFlagBit_C01573	C01573	void(gptr<void> self, u64 index, i64 enabled)	game/w_t28_small.cpp	literal; full-width index and enabled tests; disc-specific table base and limit	
+Game_SetBit0OfWord48_C03657	C03657	void(gptr<void> self, i64 flag)	game/w_t28_small.cpp	literal; sets v0 directly to preserve the upper lane and sign-extended word	
+Game_TestTwoCgFlags_C03738	C03738	u32(gptr<void> self)	game/w_t28_small.cpp	literal; preserves selector call order and short circuit behavior	
+Game_SetMaterialName_C04057	C04057	u32(gptr<void> self, u32 a1, u32 a2, u64 source)	game/w_t28_small.cpp	literal; whole-register source null test; copies 0x3f bytes	
+Game_SetFourWordsOne_C01747	C01747	void(gptr<void> self)	game/w_word_blocks.cpp	literal; four descending word stores of 1 at disc-specific base	
+Game_SetFourWordsOne_C01751	C01751	void(gptr<void> self)	game/w_word_blocks.cpp	literal; four descending word stores of 1 at disc-specific base	
+Game_InitializePostEffectState_C01560	C01560	u32(gptr<void> self)	game/w_t28_init.cpp	literal; four ordered memset calls followed by three 32-entry initialization loops	
+Game_ClearBlock100And20_C01604	C01604	gptr<void>(gptr<void> self)	game/w_t28_init.cpp	literal; two zero-fill calls at +0 and +0x100	
+Game_AddRandomScaledFloat_C01728	C01728	f32(gptr<void> self)	game/w_t28_small.cpp	literal; CVT.S.W, MUL.S, DIV.S, ADD.S sequence and disc-specific fields	
+Game_InitSceneAngelSelect	C01303	void(gptr<void> self)	game/w_t30_game.cpp	literal; stores the per-disc CScene_AngelSelect vtable and clears +8, +c, +10	zero-cycles
+Game_CopyPostEffectGlobals	C01387	u32(gptr<void> first, gptr<void> second)	game/w_t30_game.cpp	literal; copies two global words and returns the third loaded by the JR delay slot	zero-cycles
+Game_InitSceneMovie	C01392	void(gptr<void> self)	game/w_t30_game.cpp	literal; stores the per-disc CScene_Movie vtable at +4	zero-cycles
+Game_InitSceneDiscChange	C01440	void(gptr<void> self)	game/w_t30_game.cpp	literal; stores -1 at the disc-specific state offset and the CScene_DiscChange vtable at +4	zero-cycles
+Game_MergeSceneSaveLoadRecords	C01561	void(gptr<u32> dst, gptr<const u32> src)	game/w_scene_dispatch.cpp	literal; ORs the listing's bit/word blocks and applies its three-row unsigned record swaps	selftimed
+Game_GetSceneSaveLoadGlobalWord	C01970	u32()	game/w_t30_game.cpp	literal; returns the word loaded in the JR delay slot	zero-cycles
+Game_InitSceneState4	C02554	void(gptr<void> self)	game/w_t30_game.cpp	literal; stores 4 and 1 at self+0x6c and self+0x7c	zero-cycles
+Game_InitSceneState5	C02555	void(gptr<void> self)	game/w_t30_game.cpp	literal; stores 5 and 1 at self+0x6c and self+0x7c	zero-cycles
+Game_SetFlag100	C04062	void(gptr<void> self, i64 enabled)	game/w_t30_game.cpp	literal; full-width enabled selects set/clear of bit 0x100 at +0x48	zero-cycles
+Game_ResetModelColResCache	C02899	u32()	game/w_t30_game.cpp	literal; clears the four per-disc cache words after storing 2 at +0x178	zero-cycles
+Game_SetModelColState184	C02909	u32()	game/w_t30_game.cpp	literal; stores 1 at the scene manager's per-disc +0x184 state word	zero-cycles
+Game_SetModelColState188	C02911	u32()	game/w_t30_game.cpp	literal; stores 1 at the scene manager's per-disc +0x188 state word	zero-cycles
+Game_SetModelColState6F4	C02914	u32()	game/w_t30_game.cpp	literal; stores 1 at the scene manager's per-disc +0x6f4/+0xb98 state word	zero-cycles
+Game_SeekStreamIfReady	C02918	u32(gptr<u32> stream)	game/w_scene_dispatch.cpp	literal; if the global stream-ready word is nonzero, seeks to table word zero	selftimed
+Game_ApplySceneTableFloats	C02794	u32(gptr<void> self)	game/w_scene_dispatch.cpp	literal; selects a scene table record, scales two floats by 0.001 and writes the three-word output block	selftimed
+Game_SetCgVisibleIfModeMatches	C01890	u32(gptr<void> self, i64 mode, i64 force)	game/w_scene_dispatch.cpp	literal; full-width compare and force predicate, returning the visible call result or preserved loaded word	selftimed
+Game_SeekIfSceneTableByteMatches	C02901	u32(gptr<void> self)	game/w_scene_dispatch.cpp	literal; seeks to table word zero when the scene byte matches indexed byte zero	selftimed
+Game_SetCgColorAndScale	C03736	u32(gptr<void> self, u32 color, u32 scale, f32 time)	game/w_scene_dispatch.cpp	literal; stores time and doubled scale then passes color bytes to Cg_SetColor	selftimed
+Game_SetRandomSlotInRange	C03809	u32(u64 unused0, u64 unused1, u64 unused2, u64 mode, gptr<const i32> limits, gptr<i32> result)	game/w_scene_dispatch.cpp	literal; for mode 2, clamps and orders bounds, uses signed random remainder, writes a selected value and preserves RNG call count	selftimed
+Game_SetSceneByteFlagByIndex	C01590	void(gptr<void> self, i64 index, i64 enabled)	game/w_t30_game.cpp	literal; for signed index below 8 except -1, sets/clears byte bit 0x10 at index*3 +0x9344
+Game_SetSceneByteFlagForSlot	C06793	void(gptr<void> self, i64 slot, i64 enabled)	game/w_t30_game.cpp	literal; maps slot values 51-56 to six byte entries and sets/clears bit 0x10	zero-cycles
+Game_MergeSceneRecordFlags	C06784	void(gptr<u32> dst, gptr<const u32> src)	game/w_scene_dispatch.cpp	literal; ORs fixed blocks and propagates larger unsigned record words	selftimed
+Game_InitSceneTitle	C06725	void(gptr<void> self)	game/w_scene_title.cpp	literal; stores the zettai CScene_Title vtable, initializes two words and clears three following words	selftimed
+Game_ClearActiveParticleSlots	C03565	void(gptr<void> self)	game/w_scene_dispatch.cpp	literal; activates and clears each nonzero handle in four 0xa0-byte-spaced slots	selftimed
+Game_StoreWords144And148_C01817	C01817	void(gptr<void> self, u32 a1, u32 a2)	game/w_t29_leaves.cpp	literal; stores a2 at +0x148 and a1 in the jr delay slot at +0x144	zero-cycles
+Game_ClearGlobalWord_C02463	C02463	u32()	game/w_t29_leaves.cpp	literal; clears global word and leaves the lui base in v0	zero-cycles
+Game_StoreFloatToObjectD4_C02576	C02576	u32(gptr<void> self, f32 value)	game/w_t29_leaves.cpp	literal; stores f12 at the object loaded from self+0x60 and returns that loaded word in v0	zero-cycles
+Game_StoreWord90_C02593	C02593	void(gptr<void> self, u32 value)	game/w_t29_leaves.cpp	literal; stores a1 at +0x90	zero-cycles
+Game_InitRearViewManager_C02625	C02625	void(gptr<void> self)	game/w_t29_leaves.cpp	literal; vtable identity from CSLGRearViewManager RTTI and C02625 listing	zero-cycles
+Game_InitCockpitViewManager_C02659	C02659	u32(gptr<void> self)	game/w_t29_leaves.cpp	literal; vtable identity from CSLGCockpitViewManager RTTI and C02659 listing; v0 returns the pointer	zero-cycles
+Game_InitCameraViewManager_C02700	C02700	void(gptr<void> self)	game/w_t29_leaves.cpp	literal; vtable identity from CSLGCameraViewManager RTTI and C02700 listing	zero-cycles
+Game_InitHyperWeaponCameraManager_C02756	C02756	void(gptr<void> self)	game/w_t29_leaves.cpp	literal; vtable identity from CSLGHyperWeaponCameraManager RTTI and C02756 listing	zero-cycles
+Game_SetFlagWordCIfWord4_C02834	C02834	void(gptr<void> self)	game/w_scene_flag_call.cpp	literal; forwards self to native C00498	selftimed
+Game_ClearGlobalObjectWord6F0_C02874	C02874	u32()	game/w_t29_leaves.cpp	literal; clears the per-disc global object's listed field and returns zero	zero-cycles
+Game_ClearNestedObjectWord188_C02910	C02910	u32()	game/w_t29_leaves.cpp	literal; clears nested object word +0x188 and returns zero	zero-cycles
+Game_ClearWords0And4_C02961	C02961	void(gptr<void> self)	game/w_t29_leaves.cpp	literal; clears words +4 then +0	zero-cycles
+Game_StoreWord5C_C03334	C03334	void(gptr<void> self, u32 value)	game/w_t29_leaves.cpp	literal; stores a1 at +0x5c	zero-cycles
+Game_IsWord74NonNegative_C03955	C03955	u32(gptr<void> self)	game/w_t29_leaves.cpp	literal; returns the top bit of the bitwise inverse of word +0x74	zero-cycles
+Game_CopyPostEffectRecord_C01583	C01583	u32(gptr<void> self, u32 a1, u32 a2)	game/w_t29_copy.cpp	literal; copies the selected 0x124-byte record and stores the key halfwords; out-of-range leaves the sum in v0
+Game_SelectPostEffectEntryRange_C01799	C01799	i64(gptr<void> self, u64 selection, gptr<u32> outFirst, gptr<u32> outEnd, gptr<i32> outSum, u64 ring)	game/w_t29_ring.cpp	literal; selection and ring are full-width tests; returns -1 for any kept bit-1 record, else the kept weight sum
+Game_GetWord48Bit1_C03606	C03606	u32(gptr<void> self)	game/w_t29_flag.cpp	literal; returns bit 1 of word +0x48
+Game_InitPostEffectSaveRecord_C06787	C06787	void(gptr<void> self)	game/w_t29_saveload.cpp	literal; clears the embedded buffers and initializes 32 adjacent halfword pairs
+Game_HideSavedCgEntry_C01893	C01893	u32(gptr<void> self)	game/w_t29_cg.cpp	literal; hides self+0x160 and returns Cg_SetVisible's result
+Game_UpdateCgPairAndStep_C03387	C03387	void(gptr<void> self, f32 x, f32 y, f32 target)	game/w_t29_cganim.cpp	literal; target zero clears the pair record and steps with zero delta; nonzero target copies the indexed pair
+Game_CountSelectedRangeEntries_C06827	C06827	i32(gptr<void> self, u64 selection, u64 ring)	game/w_t29_range_count.cpp	literal; counts selected range flags after the C06825 selector cleans bit 3
+Game_InitBlendRecord_C03795	C03795	i32(gptr<void> self, u64 unused1, u64 unused2, i64 index, gptr<i32> input)	game/w_t29_blend.cpp	literal; returns 4 when signed 64-bit index is below 4, otherwise initializes and clamps the blend record
+Game_CopyRamblingRenderData_C03727	C03727	void(gptr<void> self, gptr<const u8> source)	game/w_t29_copy.cpp	literal; copies the listing's unaligned 8-byte chunks to self+0xb0, with 60 bytes on Eigou-1 and 24 elsewhere
+Game_UpdateRamblingCgEntry_C03714	C03714	u32(gptr<void> self, gptr<void> state)	game/w_t29_cgflow.cpp	literal; zero state hides and clears mode; other states start the entry with their color and duration
+Game_LoadSelectedBlendFloats_C02795	C02795	i64(gptr<void> self)	game/w_scene_dispatch.cpp	literal; returns zero; reads selected float record at disc-specific offset and writes scaled values around Common_GetTableFloat	selftimed
+Game_ReorderApplyMode1B0_C01301	C01301	void(gptr<void> a0, i64 a1, gptr<void> a2)	game/w_t31_calls.cpp	literal; calls Game_ApplyMode1B0 with original a2, a0, and full-width a1
+Game_SetCgDisplayEnabled_C04162	C04162	u32(gptr<void> self, i64 request)	game/w_t31_calls.cpp	literal; branches on the full-width request and returns the C04152 result or loaded state word
+Game_UpdateSlotGapAnimation_C03414	C03414	void(gptr<void> self, f32 delta)	game/w_t31_slot_anim.cpp	literal; updates the selected slot's elapsed time and applies the gap result, resetting state when invalid	selftimed
+Axl_SetBlockRangeFields	C04665	i32(i64 start, gptr<void> object)	axl/w_t33_block_table.cpp	literal; registers block-table entries for the length at object+0x12 and returns the end or signed lower bound	selftimed
+Axl_UpdateBlockSlotState	C04651	u32()	axl/w_t33_block_table.cpp	literal; updates the selected block slot word and state word +0x44	selftimed
+Axl_ReserveBlockRange	C04684	i32(i64 count)	axl/w_t33_block_table.cpp	literal; releases then reserves a bounded block-table range and advances its counters	selftimed
+C05121_sceGsResetPath	C05121	void()	common/w_t34_c05121.cpp	literal; models VIF1 reset, the VI28 FBRST mask, two VIF1 FIFO quadwords and the GIF_CTRL delay-slot write; SDK symbol match sceGsResetPath	zero-cycles
+CLODModel::vfn_5	C01782	u32(gptr<void> self, i32 index)	game/w_lod_entry_select.cpp	literal; vtable slot 5 calls the entry selector with the child at +4 loaded in the JAL delay slot	selftimed
+C01138	C01138	void(gptr<void> self)	game/w_c01138_float_windows.cpp	literal; computes two strict normalized float windows and preserves guest FPU return state
+Common_SetTypeNibble_C00613	C00613	u32(i64 unusedA0, u64 object, u32 type)	common/w_c00613_type_nibble.cpp	cleaned; behavior-based name: for signed kind 0, 1, or 2 at object+8, writes the low type nibble into object+0x10	zero-cycles
+Game_CopyFourTables_C04259	C04259	u32(gptr<void> self)	game/w_copy_four_tables.cpp	literal; copies four nine-word global tables and scalar globals in the original interleaved order; preserves the final LW value in v0	selftimed
+Common_RaySphereNearIntersection_C00070	C00070	u32(f32 radius, gptr<void> out, gptr<const void> center, gptr<const void> origin, gptr<void> direction)	common/w_vu0_ray_sphere.cpp	literal; normalizes direction and writes the near nonnegative ray-sphere intersection	zero-cycles
+Game_UpdateRaySphereOffset_C03092	C03092	u32(gptr<void> self, gptr<void> collisionObject, gptr<const void> ray)	game/w_collision_ray_offset.cpp	literal; ray-sphere hit or scaled matrix offset in game mode 5	selftimed
+Game_UpdateRaySphereOffset_C03180	C03180	u32(gptr<void> self, gptr<void> collisionObject, gptr<const void> ray)	game/w_collision_ray_offset.cpp	literal; updates C03180 offset from its ray hit or the mode-5 matrix transform	selftimed
+Common_GetRangeEntryWord16	C00933	u32(gptr<void> self, i64 index)	common/w_ray_caller_leaves.cpp	literal; bounded indexed halfword from the range at self + 0x90	zero-cycles
+Game_FilterProjectedItems_C02338	C02338	void(f32 radius, gptr<void> self, gptr<u32> items, i32 count, gptr<f32> bounds, gptr<f32> point)	game/luna_C02338.cpp	literal; retain nearby entries and fill first empty slots in reverse candidate order	selftimed
+Game_ResolveGridTransition_C01767	C01767	u32(gptr<void> self, gptr<f32> out, gptr<f32> pointA, gptr<f32> pointB)	game/luna_C01767.cpp	literal; grid triangle search and ordered ID pair lookup	selftimed
+Game_CollectProjectedItems_C02337	C02337	i32(f32 radius, gptr<void> scene, gptr<f32> screenOut, gptr<f32> vectorOut, i32 cap, gptr<f32> clip, gptr<f32> point)	game/luna_C02338.cpp	literal; reverse scan writes packed screen coordinates and world vectors for accepted items	selftimed
+Axl_CopySelectedWord_C04624	C04624	i32(u64 selector, gptr<void> out)	axl/w_frontier_selected_word.cpp	literal; checked 15 case targets against all five read-only jump tables	zero-cycles
+Common_LoadArgumentAndReturnAddress_C05703	C05703	gptr<void>()	common/w_zero_tail.cpp	literal; frame and global LW then zero-charge direct tail jump to C05701	zero-cycles
+Game_ClearWordArray_C02355	C02355	void(u64 unused, gptr<void> output, i64 count)	game/w_timed_word_clear.cpp	literal; clears a positive count of words with the original taken backedge and delay slot	selftimed

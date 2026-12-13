@@ -14,6 +14,19 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+The milestone-scenes checkout at beb904c uses runtime ccb3529. Its 83 additions cover
+362 function and disc pairs. All 6,250,852 offline checks passed twice with identical logs.
+This includes 1,460 directed leaves, 310 early, 630 copy and 5,156 static comparisons.
+All 110 geometry comparisons and all three C03414 stock suites passed. No live gameplay
+was run and no duplicates were added to the directed proof ledger.
+
+Fourteen existing functions changed timing, register or call behavior. Their 61 earlier
+L1 passes are archived in work/milestone-scenes/superseded-scenes.tsv. Include these in
+the 50% batch with earlier gaps. See audit.py --built, offline.sha256 and gaps.tsv in that
+directory. Retain the current event, camera, C04566 and T31 wrapper implementations.
+
+## Previous offline integration
+
 The milestone-lib checkout at 4b25dcf uses runtime ccb3529. Its 88 additions cover
 440 function and disc pairs. Both scheduler modes passed 6,229,176 checks after
 five fixtures installed their callback after scheduler reset. Both passes of 100
@@ -782,10 +795,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2015 of 7380 (27.30%) |
-| Native code bytes | 9.98% |
-| Verified on every applicable disc (L1) | 976 functions, 6.03% of bytes |
-| Last merged wave | milestone-lib (Memory allocation, terminal I/O, arithmetic, timers and SDK services), 2026-12-13 |
+| Native functions | 2098 of 7380 (28.43%) |
+| Native code bytes | 10.55% |
+| Verified on every applicable disc (L1) | 965 functions, 5.96% of bytes |
+| Last merged wave | milestone-scenes (Scene changes, geometry, slot animation and block operations), 2026-12-13 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

@@ -44,6 +44,8 @@ namespace tests
             return true;
         }
 
+        bool continueNativeCheckpoint(PS2Runtime &, R5900Context *) { return true; }
+
         // addresses of the data words, from the lui/lw of each disc's listing (C03566, C03617, C02872, C07214)
 #if GA2_DISC_IS(ZETTAI)
         constexpr uint32_t kListedMgr = 0x2b68e0u, kListedGamePtr = 0x2cca6cu, kListedWord = 0x2cda28u;
@@ -323,6 +325,31 @@ namespace tests
         void testWordA0()
         {
             installArena();
+            PS2Runtime runtime;
+            R5900Context &ctx = installContext();
+            const auto oldCheckpointService = ::ga2::abi::g_checkpointService;
+            ::ga2::abi::g_checkpointService = &continueNativeCheckpoint;
+            struct RestoreCheckpointService
+            {
+                ::ga2::abi::CheckpointService previous;
+                ~RestoreCheckpointService() { ::ga2::abi::g_checkpointService = previous; }
+            } restore{oldCheckpointService};
+            auto callWordA0 = [&](int64_t set)
+            {
+                ctx.pc = kAddr_Game_SetBit0ClearWordA0;
+                ctx.branch_pc = 0u;
+                ctx.in_delay_slot = false;
+                ctx.r[4] = _mm_cvtsi64_si128(kObj);
+                ctx.r[5] = _mm_cvtsi64_si128(set);
+                ctx.r[29] = _mm_set_epi64x(static_cast<int64_t>(0xfeedfacecafebeefull),
+                                           static_cast<int64_t>(0xdeadbeef00f00000ull));
+                ctx.r[31] = _mm_cvtsi64_si128(0x00100200u);
+                runtime.postEeEvent(EeEvent{EeEventType::ExternalWake, 0u, 0u});
+                ::ga2::abi::callin<&Game_SetBit0ClearWordA0, 0u>(::ga2::g_arena, &ctx, &runtime);
+                GA2T_CHECK(static_cast<uint64_t>(_mm_cvtsi128_si64(ctx.r[29])) == 0xdeadbeef00f00000ull);
+                GA2T_CHECK(static_cast<uint64_t>(_mm_cvtsi128_si64(_mm_srli_si128(ctx.r[29], 8))) ==
+                           0xfeedfacecafebeefull);
+            };
             // C03313: +0xa0 (zettai, mugen-2) or +0xac is the word that is cleared
 #if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
             constexpr uint32_t kClr = 0xA0u, kOther = 0xACu;
@@ -350,10 +377,10 @@ namespace tests
                 // upper 32 bits set, lower 32 zero: counts as set
                 fill(kObj, 0x200, 0);
                 W32(kObj + kClr, 0x55555555u);
-                Game_SetBit0ClearWordA0(gptr<void>(kObj), INT64_C(0x100000000));
+                callWordA0(INT64_C(0x100000000));
                 GA2T_CHECK(R32(kObj + 0) == 1u && R32(kObj + kClr) == 0u);
                 W32(kObj + kClr, 0x55555555u);
-                Game_SetBit0ClearWordA0(gptr<void>(kObj), INT64_C(0x100000000)); // already set: unchanged
+                callWordA0(INT64_C(0x100000000)); // already set: unchanged
                 GA2T_CHECK(R32(kObj + 0) == 1u && R32(kObj + kClr) == 0x55555555u);
             }
             for (const Case &c : cases)
@@ -362,7 +389,7 @@ namespace tests
                 W32(kObj + 0, c.w0);
                 W32(kObj + kClr, 0x55555555u);
                 W32(kObj + kOther, 0x66666666u);
-                Game_SetBit0ClearWordA0(gptr<void>(kObj), c.set);
+                callWordA0(c.set);
                 GA2T_CHECK(R32(kObj + 0) == c.wantW0);
                 GA2T_CHECK(R32(kObj + kClr) == (c.cleared ? 0u : 0x55555555u));
                 GA2T_CHECK(R32(kObj + kOther) == 0x66666666u);
