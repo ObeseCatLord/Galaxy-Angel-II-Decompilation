@@ -5,10 +5,12 @@
 // the 0x20 or 0x24 byte record arrays (std uninitialized_copy / uninitialized_fill shapes, with the null check of placement
 // new). Names are descriptive; the per-disc differences are taken from each disc's listing.
 #include "ga2gen.h"
+#include "common/plain_record_copy.h"
 
 #include "ga2/data_addr_wave_t18.h"
 #include "ga2/field.h"
 
+#include <array>
 #include <cstdint>
 #include <cstring>
 
@@ -203,23 +205,65 @@ gptr<void> Game_IntMapFind_C06541(gptr<void> out, gptr<void> tree, gptr<const in
 // returns the end of the destination.
 gptr<void> Game_UninitCopyRecords_C06419(uint64_t first, uint64_t last, uint64_t dest)
 {
-#if GA2_DISC_IS(EIGOU_1)
-    return copyRange(first, last, dest, 0x24u, true);
-#else
-    return copyRange(first, last, dest, 0x20u, false);
-#endif
+    return ::ga2::copyPlainRecordRange(kAddr_Game_UninitCopyRecords_C06419, first, last, dest,
+                                       GA2_DISC_IS(EIGOU_1) ? 0x24u : 0x20u);
 }
 
 // orig zettai 0x0028d468, mugen-1 0x002a96f8, mugen-2 0x0028ef78, eigou-1 0x002b76a8, eigou-2 0x002aa778; cluster C06420
-// uninitialized_fill_n of 0x20-byte records (0x24 on eigou-1): count copies of the record at src to dest; a destination of
-// 0 is skipped; returns the end of the destination.
+// Constructs counted copies of a plain record, skipping placement at address zero.
 gptr<void> Game_UninitFillRecords_C06420(uint64_t dest, int64_t count, gptr<const void> src)
 {
-#if GA2_DISC_IS(EIGOU_1)
-    return fillN(dest, count, src, 0x24u, true);
-#else
-    return fillN(dest, count, src, 0x20u, false);
-#endif
+    constexpr uint32_t entry = kAddr_Game_UninitFillRecords_C06420;
+    constexpr bool extended = GA2_DISC_IS(EIGOU_1);
+    constexpr uint32_t stride = extended ? 0x24u : 0x20u;
+    auto *ctx = ::ga2::g_env.ctx;
+    if (!ctx || ctx->pc != entry)
+        return fillN(dest, count, src, stride, extended);
+
+    const auto get = [&](unsigned reg) { return static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[reg])); };
+    const auto put = [&](unsigned reg, uint64_t data) {
+        ctx->r[reg] = _mm_unpacklo_epi64(_mm_cvtsi64_si128(data), _mm_srli_si128(ctx->r[reg], 8));
+    };
+    uint64_t lastBranch = entry;
+    put(2, get(4));
+    while (get(5))
+    {
+        const auto from = static_cast<uint32_t>(get(6));
+        const auto to = static_cast<uint32_t>(get(2));
+        put(5, ::ga2::recordWord(static_cast<uint32_t>(get(5)) - 1u));
+        if (get(2))
+        {
+            constexpr unsigned lanes[]{3, 4, 7, 8};
+            std::array<uint64_t, 4> fragment{};
+            for (unsigned i = 0; i < fragment.size(); ++i)
+            {
+                fragment[i] = ::ga2::loadHeapWord(from + 8u * i);
+                put(lanes[i], fragment[i]);
+            }
+            for (unsigned i = 0; i < fragment.size(); ++i)
+                ::ga2::storeHeapWord(to + 8u * i, fragment[i]);
+            if (extended)
+            {
+                const uint32_t tail = ::ga2::load<uint32_t>(from + 32u);
+                put(3, ::ga2::recordWord(tail));
+                ::ga2::store<uint32_t>(to + 32u, tail);
+            }
+        }
+        lastBranch = entry + (extended ? 0x64u : 0x5cu);
+        put(2, ::ga2::recordWord(to + stride));
+        if (get(5))
+        {
+            ctx->branch_pc = static_cast<uint32_t>(lastBranch);
+            ctx->pc = entry + 8u;
+            ctx->in_delay_slot = false;
+            ::ga2::abi::spin(32u);
+            ctx = ::ga2::g_env.ctx;
+        }
+    }
+    ctx->branch_pc = static_cast<uint32_t>(lastBranch);
+    ctx->pc = static_cast<uint32_t>(get(31));
+    ctx->in_delay_slot = false;
+    return gptr<void>(static_cast<uint32_t>(get(2)));
 }
 
 // orig zettai 0x00293450, mugen-1 0x002af900, mugen-2 0x00294f60, eigou-1 0x002bd948, eigou-2 0x002b0980; cluster C06549

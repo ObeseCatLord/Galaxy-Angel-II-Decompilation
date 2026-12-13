@@ -755,10 +755,9 @@ namespace tests
             // an empty tree
             W32(heap + 0x28, 0);
             GA2T_CHECK(Common_HeapFindBlockA(gptr<void>(heap), 0x10, 0x10) == 0u);
-            // align 0 declines
-            W32(heap + 0x28, root);
-            GA2T_CHECK(declines([&] { Common_HeapFindBlockA(gptr<void>(heap), 0x10, 0); }));
-            GA2T_CHECK(declines([&] { Common_HeapFindBlockB(gptr<void>(heap), 0x10, 0); }));
+            // The empty tree returns before inspecting the divisor.
+            GA2T_CHECK(Common_HeapFindBlockA(gptr<void>(heap), 0x10, 0) == 0u);
+            GA2T_CHECK(Common_HeapFindBlockB(gptr<void>(heap), 0x10, 0) == 0u);
         }
 
         // ---------------------------------------------------------------------------------------- texture entries and axo

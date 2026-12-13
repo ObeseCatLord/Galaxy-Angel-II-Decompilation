@@ -10,6 +10,7 @@
 
 #include "ga2/libc_host.h"
 #include "ga2/bits.h"
+#include "ga2/ee.h"
 
 #include <cstring>
 
@@ -69,12 +70,120 @@ namespace
             return false;
         return d + n <= s || s + n <= d;
     }
+
+    gptr<void> copyWithGuestState(R5900Context *ctx, bool allowBackward)
+    {
+        const uint32_t entry = allowBackward ? kAddr_Libc_memmove : kAddr_Libc_memcpy;
+        // The forward copy's loop and epilogue are identical at these relative offsets.
+        const uint32_t forwardOffset = allowBackward ? 0x54u : 0u;
+        constexpr unsigned v0 = 2u, v1 = 3u, a0 = 4u, a1 = 5u, a2 = 6u, a3 = 7u, t0 = 8u;
+        constexpr uint64_t minusOne = UINT64_MAX;
+        const auto get = [&](unsigned reg) { return static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[reg])); };
+        const auto put = [&](unsigned reg, uint64_t value) {
+            ctx->r[reg] = _mm_unpacklo_epi64(_mm_cvtsi64_si128(value), _mm_srli_si128(ctx->r[reg], 8));
+        };
+        const auto word = [](uint32_t value) { return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value))); };
+        const auto address = [&](unsigned reg) { return static_cast<uint32_t>(get(reg)); };
+        const auto advance = [&](unsigned reg, uint32_t step) { put(reg, word(address(reg) + step)); };
+        const auto checkpoint = [&](uint32_t site, uint32_t next) {
+            ctx->branch_pc = entry + site;
+            ctx->pc = entry + next;
+            ctx->in_delay_slot = false;
+            ::ga2::abi::spin(32u);
+            ctx = ::ga2::g_env.ctx;
+        };
+        const auto finish = [&](uint32_t site) {
+            put(v0, get(t0));
+            ctx->branch_pc = entry + site;
+            ctx->pc = address(31u);
+            ctx->in_delay_slot = false;
+            return gptr<void>(address(v0));
+        };
+
+        put(t0, get(a0));
+        put(v1, get(t0));
+        if (allowBackward && get(a1) < get(t0))
+        {
+            put(a3, word(address(a1) + address(a2)));
+            if (get(t0) < get(a3))
+            {
+                put(v1, word(address(t0) + address(a2)));
+                advance(a2, -1u);
+                put(a1, get(a3));
+                if (get(a2) == minusOne)
+                    return finish(0xfcu);
+                put(a0, minusOne);
+                do
+                {
+                    advance(a1, -1u);
+                    advance(v1, -1u);
+                    put(v0, ::ga2::load<uint8_t>(address(a1)));
+                    advance(a2, -1u);
+                    ::ga2::store<uint8_t>(address(v1), static_cast<uint8_t>(get(v0)));
+                    if (get(a2) != minusOne)
+                        checkpoint(0x48u, 0x34u);
+                } while (get(a2) != minusOne);
+                return finish(0x50u);
+            }
+        }
+
+        if (get(a2) >= 0x20u && ((get(a1) | get(v1)) & 0xfu) == 0u)
+        {
+            put(a3, get(v1));
+            do
+            {
+                ctx->r[v1] = ::ga2::load128(address(a1));
+                advance(a2, -0x20u);
+                advance(a1, 0x10u);
+                put(a0, get(a2) < 0x20u);
+                ::ga2::store128(address(a3), ctx->r[v1]);
+                advance(a3, 0x10u);
+                ctx->r[v0] = ::ga2::load128(address(a1));
+                advance(a1, 0x10u);
+                ::ga2::store128(address(a3), ctx->r[v0]);
+                advance(a3, 0x10u);
+                if (!get(a0))
+                    checkpoint(forwardOffset + 0x48u, forwardOffset + 0x24u);
+            } while (!get(a0));
+            put(v1, get(a3));
+            while (get(a2) >= 8u)
+            {
+                put(v1, ::ga2::load<uint64_t>(address(a1)));
+                advance(a2, -8u);
+                advance(a1, 8u);
+                ::ga2::store<uint64_t>(address(a3), get(v1));
+                advance(a3, 8u);
+                if (get(a2) >= 8u)
+                {
+                    put(v0, 0u);
+                    checkpoint(forwardOffset + 0x70u, forwardOffset + 0x5cu);
+                }
+            }
+            put(v1, get(a3));
+        }
+        advance(a2, -1u);
+        put(a0, minusOne);
+        while (get(a2) != minusOne)
+        {
+            put(v0, ::ga2::load<uint8_t>(address(a1)));
+            advance(a2, -1u);
+            advance(a1, 1u);
+            ::ga2::store<uint8_t>(address(v1), static_cast<uint8_t>(get(v0)));
+            advance(v1, 1u);
+            if (get(a2) != minusOne)
+                checkpoint(forwardOffset + 0xa0u, forwardOffset + 0x8cu);
+        }
+        return finish(forwardOffset + 0xa8u);
+    }
 }
 
 // orig zettai 0x00267240, mugen-1 0x00282e48, mugen-2 0x00268cf0, eigou-1 0x0028fbc8, eigou-2 0x00283eb8; cluster 5641
 // memcpy: returns dst. Copies forwards in the original's steps (observable when the blocks overlap).
 gptr<void> Libc_memcpy(gptr<void> dst, gptr<const void> src, uint32_t n)
 {
+    auto *ctx = ::ga2::g_env.ctx;
+    if (ctx && ctx->pc == kAddr_Libc_memcpy)
+        return copyWithGuestState(ctx, false);
     if (disjointRam(dst.addr, src.addr, n))
     {
         // No overlap and no special address: the result of the stepwise copy is the plain copy.
@@ -93,6 +202,9 @@ gptr<void> Libc_memcpy(gptr<void> dst, gptr<const void> src, uint32_t n)
 // otherwise it is the forward copy of memcpy.
 gptr<void> Libc_memmove(gptr<void> dst, gptr<const void> src, uint32_t n)
 {
+    auto *ctx = ::ga2::g_env.ctx;
+    if (ctx && ctx->pc == kAddr_Libc_memmove)
+        return copyWithGuestState(ctx, true);
     const uint32_t d = dst.addr;
     const uint32_t s = src.addr;
     if (s < d && d < s + n)
@@ -247,6 +359,149 @@ gptr<void> Libc_memset(gptr<void> dst, int32_t c, uint32_t n)
 // strcmp: 0 when equal, else the difference of the first differing bytes (as unsigned).
 int32_t Libc_strcmp(gptr<const char> a, gptr<const char> b)
 {
+    auto *ctx = ::ga2::g_env.ctx;
+    constexpr uint32_t entry = kAddr_Libc_strcmp;
+    if (ctx && ctx->pc == entry)
+    {
+        constexpr uint64_t byteOnes = 0x0101010101010101ull;
+        constexpr uint64_t byteHighBits = 0x8080808080808080ull;
+        const auto get = [&](unsigned reg) { return static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[reg])); };
+        const auto put = [&](unsigned reg, uint64_t value) {
+            const __m128i old = ctx->r[reg];
+            ctx->r[reg] = _mm_set_epi64x(_mm_cvtsi128_si64(_mm_unpackhi_epi64(old, old)), value);
+        };
+        const auto pointer = [&](unsigned reg) { return static_cast<uint32_t>(get(reg)); };
+        const auto advance = [&](unsigned reg, uint32_t bytes) {
+            put(reg, static_cast<int64_t>(static_cast<int32_t>(pointer(reg) + bytes)));
+        };
+        const auto branch = [&](uint32_t offset) { ctx->branch_pc = entry + offset; };
+        const auto checkpoint = [&](uint32_t target) {
+            ctx->pc = entry + target;
+            ctx->in_delay_slot = false;
+            ::ga2::abi::spin(32u);
+            ctx = ::ga2::g_env.ctx;
+        };
+        const auto finish = [&](uint32_t site, int32_t result) {
+            branch(site);
+            put(2u, static_cast<int64_t>(result));
+            ctx->pc = pointer(31u);
+            ctx->in_delay_slot = false;
+            return result;
+        };
+        const auto invert = [](__m128i value) { return _mm_xor_si128(value, _mm_set1_epi32(-1)); };
+        const auto loadVector = [&](unsigned reg) { return ::ga2::load128(pointer(reg) & ~15u); };
+        const auto difference = [&](unsigned lhs, unsigned rhs, unsigned result) {
+            ctx->r[7] = _mm_sub_epi32(ctx->r[lhs], ctx->r[rhs]);
+            ctx->r[6] = _mm_unpackhi_epi64(ctx->r[7], ctx->r[4]);
+            put(result, get(6u) | get(7u));
+        };
+
+        const uint64_t addresses = get(4u) | get(5u);
+        put(8u, addresses);
+        put(2u, addresses & 7u);
+        if (addresses & 7u)
+            branch(8u);
+        else
+        {
+            put(9u, addresses & 15u);
+            put(7u, byteOnes);
+            put(6u, byteHighBits);
+            branch(0x44u);
+            put(2u, ::ga2::load<uint64_t>(pointer(5u)));
+            if (addresses & 15u)
+            {
+                put(3u, ::ga2::load<uint64_t>(pointer(4u)));
+                if (get(3u) != get(2u))
+                    branch(0xc8u);
+                else
+                {
+                    put(2u, ::ga2::load<uint64_t>(pointer(4u)));
+                    put(8u, ~get(2u));
+                    for (;;)
+                    {
+                        const uint64_t zeros = (get(2u) - get(7u)) & get(8u) & get(6u);
+                        put(2u, zeros);
+                        branch(0xe4u);
+                        advance(4u, 8u);
+                        if (zeros != 0u)
+                            return finish(0xecu, 0);
+                        advance(5u, 8u);
+                        put(2u, ::ga2::load<uint64_t>(pointer(4u)));
+                        put(3u, ::ga2::load<uint64_t>(pointer(5u)));
+                        if (get(3u) != get(2u))
+                        {
+                            branch(0x108u);
+                            break;
+                        }
+                        put(8u, ~get(2u));
+                        branch(0x100u);
+                        checkpoint(0xd8u);
+                    }
+                }
+            }
+            else
+            {
+                ctx->r[3] = loadVector(4u);
+                ctx->r[8] = _mm_unpacklo_epi64(ctx->r[7], ctx->r[7]);
+                ctx->r[2] = loadVector(5u);
+                ctx->r[10] = _mm_unpacklo_epi64(ctx->r[6], ctx->r[6]);
+                difference(2u, 3u, 3u);
+                if (get(3u) != 0u)
+                    branch(0x68u);
+                else
+                {
+                    ctx->r[2] = loadVector(4u);
+                    ctx->r[3] = invert(ctx->r[2]);
+                    for (;;)
+                    {
+                        const __m128i subtracted = _mm_sub_epi8(ctx->r[2], ctx->r[8]);
+                        ctx->r[2] = _mm_and_si128(_mm_and_si128(subtracted, ctx->r[3]), ctx->r[10]);
+                        ctx->r[3] = _mm_unpackhi_epi64(ctx->r[2], ctx->r[4]);
+                        put(6u, get(3u) | get(2u));
+                        branch(0x8cu);
+                        advance(4u, 16u);
+                        if (get(6u) != 0u)
+                            return finish(0x94u, 0);
+                        advance(5u, 16u);
+                        ctx->r[2] = loadVector(4u);
+                        ctx->r[3] = loadVector(5u);
+                        difference(2u, 3u, 9u);
+                        if (get(9u) != 0u)
+                        {
+                            branch(0xbcu);
+                            break;
+                        }
+                        ctx->r[3] = invert(ctx->r[2]);
+                        branch(0xb4u);
+                        checkpoint(0x78u);
+                    }
+                }
+            }
+        }
+
+        for (;;)
+        {
+            const uint8_t first = ::ga2::load<uint8_t>(pointer(4u));
+            put(2u, static_cast<int64_t>(static_cast<int8_t>(first)));
+            put(3u, first);
+            branch(0x130u);
+            if (first == 0u)
+                break;
+            checkpoint(0x110u);
+            put(2u, static_cast<int64_t>(static_cast<int8_t>(get(3u))));
+            put(3u, static_cast<int64_t>(::ga2::load<int8_t>(pointer(5u))));
+            if (get(2u) != get(3u))
+            {
+                branch(0x11cu);
+                put(3u, ::ga2::load<uint8_t>(pointer(4u)));
+                break;
+            }
+            advance(4u, 1u);
+            advance(5u, 1u);
+        }
+        return finish(0x13cu, static_cast<int32_t>(get(3u)) - ::ga2::load<uint8_t>(pointer(5u)));
+    }
+
     return host::strcmp(a, b);
 }
 

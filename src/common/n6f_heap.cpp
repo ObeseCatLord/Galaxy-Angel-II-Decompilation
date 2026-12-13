@@ -1,128 +1,313 @@
-// Free block search of the common heap (N6, fast-path natives, group F). The originals divide by the alignment (`divu` with a
-// `break 0, 7` check): an alignment of 0 is declined. Heap object words: +0x20 first block, +0x24 area size, +0x28 root of
-// the free block tree (block links +4 and +8, parent +0, size +0xc, type in the low nibble of +8: 1 end, 3 free).
+// The two common heap searches differ only in which child they follow at two tree descents.
 #include "ga2gen.h"
 
-#include "ga2/field.h"
+#include "ga2/guest.h"
+
+#include <array>
 
 GA2_BEGIN_DISC_NS
-using ::ga2::at;
 using ::ga2::gptr;
 
 namespace
 {
-    // A load of a heap word: a non-RAM address declines (no effect has happened yet at any load).
-    inline uint32_t rd(uint32_t address)
+    uint64_t word(uint32_t value)
     {
-        if (Ps2IsSpecialAddress(address))
-            ::ga2::decline("pointer not RAM"); // UNVERIFIED: not RAM
-        return at<uint32_t>(address);
+        return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value)));
     }
 
-    // The tree search shared by C00006 and C00007: `primary` is the link (+4 or +8) the two descents of the original read.
-    // Never called with align == 0 (the divide trap): the callers decline first.
-    template <uint32_t primary>
-    uint32_t heapFind(uint32_t heap, uint32_t size, uint32_t align)
+    uint32_t heapFind(gptr<void> heap, uint32_t size, uint32_t align, uint32_t entry, uint32_t childOffset)
     {
-        uint32_t t0 = 0, t1 = 0, a0, a3, v0;
-        a0 = rd(heap + 0x28u);
-        if (a0 == 0u)
-            return 0u;
-        a3 = rd(a0 + 0xcu);
-        v0 = ((a0 + align - 1u) / align) * align - a0 + size;
-        if (a3 < v0)
-            goto L660;
-        t0 = a0;
-        v0 = rd(t0 + primary);
-        goto L688;
-    L660:
-        if (t0 != 0u)
-            return t0 - 0x10u;
-        v0 = rd(a0 + 8u);
-        if (v0 != 0u)
-        {
-            a0 = v0;
-            goto L694;
-        }
-        if (a3 < size)
-            goto L6dc;
-        v0 = rd(a0 + 4u);
-        t1 = 1;
-    L688:
-        if (v0 == 0u)
-            goto L6dc;
-        a0 = v0;
-    L694:
-        a3 = rd(a0 + 0xcu);
-        v0 = ((a0 + align - 1u) / align) * align - a0 + size;
-        if (a3 < v0)
-            goto L660;
-        t0 = a0;
-        v0 = rd(a0 + primary);
-        if (v0 != 0u)
-        {
-            a0 = v0;
-            goto L694;
-        }
-    L6dc:
-        if (t0 != 0u)
-            return t0 - 0x10u;
-        // no tree node fits: scan the block chain for a free block (type 3) that does
-        {
-            const uint32_t first = rd(heap + 0x20u);
-            if (first == 0u)
-                return 0u;
-            uint32_t block = first;
-            for (;;)
+        auto *ctx = ::ga2::g_env.ctx;
+        if (ctx && ctx->pc != entry)
+            ctx = nullptr;
+        std::array<uint64_t, 32> local{};
+        local[4] = word(heap.addr);
+        local[5] = word(size);
+        local[6] = word(align);
+
+        const auto get = [&](unsigned reg) {
+            return ctx ? static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[reg])) : local[reg];
+        };
+        const auto put = [&](unsigned reg, uint64_t value) {
+            if (ctx)
             {
-                const uint32_t head = rd(block + 8u);
-                if ((head & 0xfu) == 1u)
-                    return 0u;
-                uint32_t blockSize = rd(block + 0xcu);
-                if ((head & 0xfu) == 3u)
+                const __m128i old = ctx->r[reg];
+                ctx->r[reg] = _mm_set_epi64x(_mm_cvtsi128_si64(_mm_unpackhi_epi64(old, old)), value);
+            }
+            else
+                local[reg] = value;
+        };
+        const auto rd = [](uint64_t address) {
+            return word(::ga2::load<uint32_t>(static_cast<uint32_t>(address)));
+        };
+        const auto branch = [&](uint32_t offset) {
+            if (ctx)
+                ctx->branch_pc = entry + offset;
+        };
+        const auto checkpoint = [&](uint32_t offset, uint32_t cycles) {
+            if (ctx)
+            {
+                ctx->pc = entry + offset;
+                ctx->in_delay_slot = false;
+                ::ga2::abi::spin(cycles);
+                ctx = ::ga2::g_env.ctx;
+            }
+        };
+        const auto dispatchCheck = [&](uint32_t offset, uint32_t target) {
+            if (ctx)
+            {
+                put(31u, entry + offset + 8u);
+                branch(offset);
+                ctx->pc = target;
+                ctx->in_delay_slot = false;
+                ::ga2::abi::spin(8u);
+                ctx = ::ga2::g_env.ctx;
+            }
+        };
+        const auto checkDivisor = [&](uint32_t offset) {
+            if (ctx && get(6u) == 0u)
+            {
+                branch(offset);
+                ctx->pc = entry + offset + 4u;
+                ctx->in_delay_slot = true;
+                ::ga2::g_env.runtime->handleBreak(::ga2::g_env.rdram, ctx);
+                ctx->in_delay_slot = false;
+                ctx->pc = entry + offset + 8u;
+            }
+        };
+        const auto requiredSize = [&](uint32_t numerator, uint64_t cursor, uint32_t header) {
+            const uint32_t divisor = static_cast<uint32_t>(get(6u));
+            const uint32_t quotient = divisor ? numerator / divisor : UINT32_MAX;
+            // The subsequent signed word multiply replaces both halves of DIVU's result.
+            const int64_t product = static_cast<int64_t>(static_cast<int32_t>(quotient)) *
+                                    static_cast<int32_t>(divisor);
+            if (ctx)
+            {
+                ctx->lo = word(static_cast<uint32_t>(product));
+                ctx->hi = word(static_cast<uint32_t>(static_cast<uint64_t>(product) >> 32u));
+            }
+            return word(static_cast<uint32_t>(product - static_cast<uint32_t>(cursor) -
+                                              header + static_cast<uint32_t>(get(5u))));
+        };
+
+        if (ctx)
+        {
+            put(29u, word(static_cast<uint32_t>(get(29u)) - 0x20u));
+            put(8u, 0u);
+            const uint32_t stack = static_cast<uint32_t>(get(29u));
+            ::ga2::store<uint64_t>(stack + 8u, get(17u));
+            put(17u, get(4u));
+            ::ga2::store<uint64_t>(stack, get(16u));
+            put(9u, 0u);
+            ::ga2::store<uint64_t>(stack + 0x10u, get(31u));
+        }
+        else
+            put(17u, word(heap.addr));
+        const auto finish = [&](uint64_t result) {
+            put(2u, result);
+            if (ctx)
+            {
+                const uint32_t stack = static_cast<uint32_t>(get(29u));
+                put(16u, ::ga2::load<uint64_t>(stack));
+                put(17u, ::ga2::load<uint64_t>(stack + 8u));
+                put(31u, ::ga2::load<uint64_t>(stack + 0x10u));
+                put(29u, word(stack + 0x20u));
+                ctx->branch_pc = entry + 0x254u;
+                ctx->in_delay_slot = false;
+                ctx->pc = static_cast<uint32_t>(get(31u));
+            }
+            return static_cast<uint32_t>(result);
+        };
+
+        const uint64_t root = rd(get(17u) + 0x28u);
+        put(3u, root);
+        branch(0x20u);
+        put(2u, 0u);
+        if (root == 0u)
+            return finish(0u);
+
+        put(4u, root);
+        checkDivisor(0x2cu);
+        put(7u, rd(root + 0xcu));
+        const uint32_t firstNumerator = static_cast<uint32_t>(root + get(6u) - 1u);
+        put(3u, word(firstNumerator));
+        bool fits = get(7u) >= requiredSize(firstNumerator, root, 0u);
+        put(2u, !fits);
+        if (fits)
+        {
+            put(8u, root);
+            branch(0x64u);
+            put(2u, rd(root + childOffset));
+        }
+
+        // Follow the tree until a fitting node has no smaller candidate, or the scan is needed.
+        bool cursorAdvanced = false;
+        for (;;)
+        {
+            if (!fits)
+            {
+                branch(0x70u);
+                put(2u, word(static_cast<uint32_t>(get(8u)) - 0x10u));
+                if (get(8u) != 0u)
+                    return finish(get(2u));
+
+                put(2u, rd(get(4u) + 8u));
+                if (get(2u) != 0u)
+                    branch(0x7cu);
+                else
                 {
-                    const uint32_t need = ((block + align + 0xfu) / align) * align - block - 0x10u + size;
-                    if (!(blockSize < need))
-                    {
-                        if (t1 != 0u)
-                            return block; // after the tree search found a node too small: no consistency check
-                        Common_CheckHeapBlocks(gptr<void>(heap));
-                        Common_CheckHeapTree(gptr<void>(heap), 1u);
-                        return block;
-                    }
+                    const bool tooSmall = get(7u) < get(5u);
+                    put(2u, tooSmall);
+                    if (tooSmall)
+                        break;
+                    put(2u, rd(get(4u) + 4u));
+                    put(9u, 1u);
                 }
-                block = block + blockSize + 0x10u;
+            }
+            const uint64_t node = cursorAdvanced && fits ? get(4u) : get(2u);
+            if (node == 0u)
+                break;
+            put(4u, node);
+            const uint32_t end = static_cast<uint32_t>(node + get(6u));
+            put(2u, word(end));
+            checkDivisor(0xa8u);
+            const uint64_t capacity = rd(node + 0xcu);
+            put(3u, capacity);
+            put(7u, capacity);
+            fits = capacity >= requiredSize(end - 1u, node, 0u);
+            put(2u, !fits);
+            if (fits)
+            {
+                put(8u, node);
+                put(2u, rd(node + childOffset));
+                branch(0xe4u);
+                put(4u, get(2u));
+                if (get(2u) != 0u)
+                {
+                    checkpoint(0xa4u, 32u);
+                    cursorAdvanced = true;
+                }
+                else
+                    break;
+            }
+            else
+                checkpoint(0x70u, 32u);
+        }
+
+        branch(0xecu);
+        put(2u, word(static_cast<uint32_t>(get(8u)) - 0x10u));
+        if (get(8u) != 0u)
+            return finish(get(2u));
+        branch(0xf4u);
+        const uint64_t head = rd(get(17u) + 0x20u);
+        put(2u, head);
+        const bool fastScan = get(9u) != 0u;
+        if (fastScan)
+        {
+            branch(0xfcu);
+            put(4u, 0u);
+        }
+        else
+        {
+            branch(0x198u);
+            put(16u, 0u);
+        }
+
+        const unsigned cursorReg = fastScan ? 4u : 7u;
+        const unsigned typeReg = fastScan ? 7u : 4u;
+        if (head != 0u)
+        {
+            put(cursorReg, head);
+            put(3u, 1u);
+            put(typeReg, rd(head + 8u));
+            put(2u, get(typeReg) & 15u);
+            if (get(2u) != 1u)
+            {
+                put(9u, 3u);
+                put(8u, 1u);
+                while (get(2u) != 1u)
+                {
+                    const uint64_t cursor = get(cursorReg);
+                    uint64_t capacity;
+                    if (get(2u) != 3u)
+                    {
+                        branch(fastScan ? 0x128u : 0x1c0u);
+                        capacity = rd(cursor + 12u);
+                        put(3u, capacity);
+                    }
+                    else
+                    {
+                        const uint32_t end = static_cast<uint32_t>(cursor + get(6u));
+                        put(2u, word(end));
+                        checkDivisor(fastScan ? 0x134u : 0x1ccu);
+                        capacity = rd(cursor + 12u);
+                        put(3u, capacity);
+                        const bool fitsBlock = capacity >= requiredSize(end + 15u, cursor, 0x10u);
+                        put(2u, !fitsBlock);
+                        if (!fastScan || !fitsBlock)
+                        {
+                            branch(fastScan ? 0x160u : 0x1f8u);
+                            put(2u, word(static_cast<uint32_t>(cursor + capacity)));
+                        }
+                        if (fitsBlock)
+                        {
+                            branch(fastScan ? 0x168u : 0x200u);
+                            if (fastScan)
+                                return finish(cursor);
+                            put(16u, cursor);
+                            break;
+                        }
+                    }
+                    put(2u, word(static_cast<uint32_t>(cursor + capacity)));
+                    put(cursorReg, word(static_cast<uint32_t>(cursor + capacity + 0x10u)));
+                    put(typeReg, rd(get(cursorReg) + 8u));
+                    put(2u, get(typeReg) & 15u);
+                    if (get(2u) != 1u)
+                        checkpoint(fastScan ? 0x128u : 0x1c0u, 32u);
+                }
             }
         }
+
+        if (fastScan)
+        {
+            put(4u, 0u);
+            branch(0x18cu);
+            return finish(0u);
+        }
+        branch(0x224u);
+        put(2u, get(16u));
+        if (get(16u) == 0u)
+            return finish(0u);
+
+        const auto selectedHeap = gptr<void>(static_cast<uint32_t>(get(17u)));
+        put(5u, -1);
+        put(4u, get(17u));
+        dispatchCheck(0x230u, kAddr_Common_CheckHeapBlocks);
+        Common_CheckHeapBlocks(selectedHeap);
+        if (ctx)
+            ctx = ::ga2::g_env.ctx;
+        put(4u, get(17u));
+        put(5u, 1u);
+        dispatchCheck(0x23cu, kAddr_Common_CheckHeapTree);
+        Common_CheckHeapTree(selectedHeap, 1u);
+        if (ctx)
+            ctx = ::ga2::g_env.ctx;
+        return finish(get(16u));
     }
 } // namespace
 
-// orig zettai 0x001005f0, mugen-1 0x00100650, mugen-2 0x00100678, eigou-1 0x00100650, eigou-2 0x00100650; cluster 6
-// Finds a free block of `size` bytes aligned to `align` in the heap: first the tree (root +0x28): a node fits when its size
-// (+0xc) is at least (align-rounded address - address) + size; the search keeps the last fitting node on its way down the
-// +4 links (and tries the +8 link when a node does not fit and no node fitted yet) and returns that node - 0x10; when
-// no node fits it scans the block chain from +0x20 for a free block (type 3) whose size is at least (align-rounded
-// (address + 0xf) - address - 0x10) + size and returns its address (0 at the end block). When the tree walk had found a node that was too small
-// (flag t1), the scan returns without further work; otherwise the heap is checked (Common_CheckHeapBlocks, then
-// Common_CheckHeapTree) before the address is returned. Descriptive name.
-// Decline condition: align == 0 (the divide trap `break 0, 7`; UNVERIFIED), tested at entry: the original has no write
-// before any of its divisions (its only effects are the two check calls at the very end, which do not write), so there is
-// nothing to hoist. A non-RAM block address also declines (before any effect).
+// orig zettai 0x1005f0, mugen-1 0x100650, mugen-2 0x100678, eigou-1 0x100650, eigou-2 0x100650; cluster C00006
+// Finds a fitting free block, preferring the +4 child during descent.
 uint32_t Common_HeapFindBlockA(gptr<void> heap, uint32_t size, uint32_t align)
 {
-    if (align == 0u || Ps2IsSpecialAddress(heap.addr + 0x28u))
-        ::ga2::decline("divide trap (break 7) or pointer not RAM"); // UNVERIFIED: the divide-by-zero trap, or not RAM
-    return heapFind<4u>(heap.addr, size, align);
+    return heapFind(heap, size, align, kAddr_Common_HeapFindBlockA, 4u);
 }
 
-// orig zettai 0x00100850, mugen-1 0x001008b0, mugen-2 0x001008d8, eigou-1 0x001008b0, eigou-2 0x001008b0; cluster 7
-// The twin of Common_HeapFindBlockA: the same search with the two descents of the original reading the +8 link where
-// the first reads +4 (its other sites are identical). Declines like it.
+// orig zettai 0x100850, mugen-1 0x1008b0, mugen-2 0x1008d8, eigou-1 0x1008b0, eigou-2 0x1008b0; cluster C00007
+// Finds a fitting free block, preferring the +8 child during descent.
 uint32_t Common_HeapFindBlockB(gptr<void> heap, uint32_t size, uint32_t align)
 {
-    if (align == 0u || Ps2IsSpecialAddress(heap.addr + 0x28u))
-        ::ga2::decline("divide trap (break 7) or pointer not RAM"); // UNVERIFIED: the divide-by-zero trap, or not RAM
-    return heapFind<8u>(heap.addr, size, align);
+    return heapFind(heap, size, align, kAddr_Common_HeapFindBlockB, 8u);
 }
 
 GA2_END_DISC_NS

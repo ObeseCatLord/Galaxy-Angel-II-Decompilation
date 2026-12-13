@@ -22,10 +22,10 @@ CIdxRead::GetStrPtrFromIdx	C00262	gptr<const char>(gptr<CIdxRead> self, i32 id, 
 CIdxRead::GetIntFromKey	C00263	i32(gptr<CIdxRead> self, gptr<const char> key, i32 def)	common/cidxread.cpp	name from BaseLib CIdxRead::GetIntFromKey	
 Idx_ParseInts	C00264	i32(gptr<const char> p, gptr<i32> out, i32 count)	common/cidxread.cpp	descriptive name; not a method	
 CIdxRead::EnumEntryInt	C00268	i32(gptr<CIdxRead> self, i32 index, gptr<i32> outId, gptr<gptr<const char>> outKey, i32 def)	common/cidxread.cpp	descriptive name	
-Libc_memcpy	C05641	gptr<void>(gptr<void> dst, gptr<const void> src, u32 n)	lib/libc.cpp	memcpy of the program's C library (newlib copy; quadword steps when both pointers are 16-byte aligned); name: the routine; copies forwards in its own steps	
-Libc_memmove	C05642	gptr<void>(gptr<void> dst, gptr<const void> src, u32 n)	lib/libc.cpp	memmove of the program's C library (backwards byte copy when dst lies inside the source block)	
+Libc_memcpy	C05641	gptr<void>(gptr<void> dst, gptr<const void> src, u32 n)	lib/libc.cpp	memcpy of the program's C library (newlib copy; quadword steps when both pointers are 16-byte aligned); name: the routine; copies forwards in its own steps	selftimed
+Libc_memmove	C05642	gptr<void>(gptr<void> dst, gptr<const void> src, u32 n)	lib/libc.cpp	memmove of the program's C library (backwards byte copy when dst lies inside the source block)	selftimed
 Libc_memset	C05643	gptr<void>(gptr<void> dst, i32 c, u32 n)	lib/libc.cpp	memset of the program's C library (quadword fill when aligned)	
-Libc_strcmp	C05671	i32(gptr<const char> a, gptr<const char> b)	lib/libc.cpp	strcmp of the program's C library (word-at-a-time); T6's host::strcmp	
+Libc_strcmp	C05671	i32(gptr<const char> a, gptr<const char> b)	lib/libc.cpp	strcmp of the program's C library (word-at-a-time); T6's host::strcmp	selftimed
 Libc_strcpy	C05672	gptr<char>(gptr<char> dst, gptr<const char> src)	lib/libc.cpp	strcpy of the program's C library; returns dst	
 Libc_strlen	C05673	u32(gptr<const char> s)	lib/libc.cpp	strlen of the program's C library; T6's host::strlen	
 Libc_strncpy	C05674	gptr<char>(gptr<char> dst, gptr<const char> src, u32 n)	lib/libc.cpp	strncpy of the program's C library (pads with zeros)	
@@ -152,8 +152,8 @@ Libc_sqrtf	C05493	f32(f32 x)	axl/n4a_math.cpp	descriptive: float square root (in
 Libc_ascii_mbtowc	C05705	i32(u32 unk_a0, gptr<u32> out, gptr<u8> src, u32 enable)	axl/n4a_list.cpp	behaves as newlib __ascii_mbtowc(reent, pwc, s, n): 0 when s is 0, -1 when n is 0, else stores the byte as a word through pwc (if not 0) and returns whether it is not 0; first argument unused	
 Libc_Bfree	C05708	void(gptr<void> self, gptr<u32> node)	axl/n4a_list.cpp	behaves as newlib dtoa _Bfree(reent, bigint): pushes the bigint on the free list heads[k] (heads = word +0x4c of the reent, k = word +4 of the bigint)	
 Libc_mcmp	C05718	i32(gptr<void> a, gptr<void> b)	axl/n4a_list.cpp	behaves as newlib dtoa __mcmp(a, b): compares bigints (_wds at +0x10, words from +0x14): length difference, then the words from the top; -1/0/1	
-Common_SizeTreeRemove	C00008	void(gptr<void> self, gptr<void> item)	common/n4b_list.cpp	descriptive name: removes a block from a binary tree keyed on the size word (+0xc of the block, links in a 0x10 byte header at +0x10: parent, left, right); updates the pool counters and the largest size	
-Common_SizeTreeInsert	C00009	void(gptr<void> self, gptr<void> item)	common/n4b_list.cpp	descriptive name: inserts a block into the size tree (ties by address); updates the pool counters and the largest size	
+Common_SizeTreeRemove	C00008	void(gptr<void> self, gptr<void> item)	common/heap_size_tree.cpp	descriptive name: removes a block from a binary tree keyed on the size word (+0xc of the block, links in a 0x10 byte header at +0x10: parent, left, right); updates the pool counters and the largest size	selftimed
+Common_SizeTreeInsert	C00009	void(gptr<void> self, gptr<void> item)	common/heap_size_tree.cpp	descriptive name: inserts a block into the size tree (ties by address); updates the pool counters and the largest size	selftimed
 Common_GetWord0C	C00035	u32(gptr<void> self)	common/n4b_misc.cpp	descriptive name: the word at +0xc (the cluster is the first 8 bytes of a 56 byte Ghidra function; the rest are separate entry points)	
 Sjis_EndsWithPathSeparator	C00171	u32(gptr<const char> path)	common/n4b_text.cpp	descriptive name: 1 when the last character of the Shift-JIS string is / or a backslash	
 Sjis_NormalizePath	C00174	i32(gptr<char> dst, gptr<const char> src, i32 size)	common/n4b_text.cpp	descriptive name: copies a path to dst (size bytes): drops a leading ./ or .backslash, lower-cases A-Z, maps backslash to /, copies double byte characters unchanged; -1 when it does not fit	
@@ -522,10 +522,10 @@ AxlMsAudioInit	C04445	void()	axl/n6f_msqueue.cpp	name from the assert string Axl
 CAtomicObj::CAtomicObj	C00435	void(gptr<void> self, u32 a1, u32 a2)	common/n6g_atomic.cpp	constructor by its stores: class from RTTI (db/classes.tsv 10CAtomicObj, vtable 0x2d3f60 on zettai stored at +0x1c); reads decimal digits of Common_GetWord4OfWord10OfWord20(this) into +0x10 +0x28 +0x30; the divide trap tests the constant 10000 (unreachable)	
 Game_BuildRingVertices	C01267	void(gptr<void> obj, gptr<f32> out)	game/n6g_ring.cpp	descriptive name: three rings of 7 vertices (x, y, colour word) from a table of six radii at obj + 0xc (stride 8), rings with radius r, r + 0.5, r - 0.5; uses Axl_Cos and Axl_Sin; the divide trap tests the constant 6 (unreachable)	
 Axl_FillStripRecords	C04645	i32(gptr<void> rec, gptr<void> desc)	axl/n6g_strip.cpp	descriptive name: fills (desc+0x18 >> 6) packet records of 0x50 bytes (scratchpad possible: ga2::store) from the descriptor; returns count * 5; the divide trap (desc+0x18 == 0) is unreachable inside the loop	
-Common_CheckHeapBlocks	C00020	u32(gptr<void> heap)	common/n6g_heap.cpp	descriptive name: consistency walk of the heap's block chain (+0x20 first block, +0x24 size); 1 when inconsistent, 0 when fine; reads only	
-Common_CheckHeapTree	C00021	u32(gptr<void> heap, u32 flag)	common/n6g_heap.cpp	descriptive name: consistency walk of the heap's free block tree (root at +0x28, links +4 +8, parent +0); returns the number of invalid links found at the first bad node, else 0; the depth countdown delay loop of the original is not reproduced; reads only	
-Common_HeapFindBlockA	C00006	u32(gptr<void> heap, u32 size, u32 align)	common/n6f_heap.cpp	descriptive name: finds a free block in the heap (tree search, then block chain scan); declines when align == 0 (break 0, 7)	fastpath
-Common_HeapFindBlockB	C00007	u32(gptr<void> heap, u32 size, u32 align)	common/n6f_heap.cpp	descriptive name: twin of C00006 with the tree descents on the +8 link; declines when align == 0 (break 0, 7)	fastpath
+Common_CheckHeapBlocks	C00020	u32(gptr<void> heap)	common/n6g_heap.cpp	descriptive name: consistency walk of the heap's block chain (+0x20 first block, +0x24 size); 1 when inconsistent, 0 when fine; reads only	selftimed
+Common_CheckHeapTree	C00021	u32(gptr<void> heap, u32 flag)	common/n6g_heap.cpp	descriptive name: consistency walk of the heap's free block tree (root at +0x28, links +4 +8, parent +0); returns the number of invalid links found at the first bad node, else 0; includes the depth countdown delay loop; reads only	selftimed
+Common_HeapFindBlockA	C00006	u32(gptr<void> heap, u32 size, u32 align)	common/n6f_heap.cpp	descriptive name: finds a free block in the heap (tree search, then block chain scan)	selftimed
+Common_HeapFindBlockB	C00007	u32(gptr<void> heap, u32 size, u32 align)	common/n6f_heap.cpp	descriptive name: twin of C00006 with the tree descents on the +8 link	selftimed
 Axl_UpdateClumpFrames	C04886	void(gptr<void> clump)	axl/n6f_node.cpp	descriptive name (asserts from axl_clump.h AxlClumpGetFrame/AxlClumpGetMatTex): rebuilds the destination frame matrices and the element matrices of a clump; declines where the original calls the assert handler or when its writes may alias its control-flow reads	fastpath
 Common_UpdateObjectFrames	C00643	void(gptr<void> obj)	axl/n6f_node.cpp	descriptive name: the same update for an object holding a clump (+4) and a node chain (+8); declines on an empty list head (assert of C04875) or possible aliasing	fastpath
 Axl_SplitPathParts	C04818	i32(gptr<const char> path, gptr<char> drive, gptr<char> dir, gptr<char> name, gptr<char> ext, gptr<char> version, i32 n)	axl/n6f_path.cpp	descriptive name (assert strings CopyString / axl_pathutil.c, clusters.tsv name_hint CopyString): splits a path into drive, directory, name, extension (stopping before a ;1 suffix) and version into buffers of n bytes; returns 1 when all pieces fitted; declines on a negative piece length (assert)	fastpath
@@ -974,8 +974,8 @@ CSLGCGManTask::vfn_2	C06360	void(f32 dt)	game/w_t18_game.cpp	literal; name from 
 Game_StrMapFind_C06373	C06373	gptr<void>(gptr<void> out, gptr<void> tree, gptr<const char> key)	game/w_t18_game.cpp	literal; descriptive name: find in a string-keyed red-black tree, the code of Common_StrMapFind_C06166	
 Game_IntMapFind_C06405	C06405	gptr<void>(gptr<void> out, gptr<void> tree, gptr<const i32> key)	game/w_t18_game.cpp	literal; descriptive name: find in a red-black tree keyed by signed ints (key at +0x10 of a node); stores the node or the header in *out; returns out	
 Game_IntMapFind_C06541	C06541	gptr<void>(gptr<void> out, gptr<void> tree, gptr<const i32> key)	game/w_t18_game.cpp	literal; descriptive name: byte-identical to Game_IntMapFind_C06405 (another instantiation)	
-Game_UninitCopyRecords_C06419	C06419	gptr<void>(u64 first, u64 last, u64 dest)	game/w_t18_game.cpp	literal; descriptive name: uninitialized_copy of 0x20-byte records (0x24 on eigou-1) [first, last) to dest, skipping a destination of 0; returns the destination cursor	
-Game_UninitFillRecords_C06420	C06420	gptr<void>(u64 dest, i64 count, gptr<const void> src)	game/w_t18_game.cpp	literal; descriptive name: uninitialized_fill_n of 0x20-byte records (0x24 on eigou-1) from the record at src, skipping a destination of 0; returns the destination cursor	
+Game_UninitCopyRecords_C06419	C06419	gptr<void>(u64 first, u64 last, u64 dest)	game/w_t18_game.cpp	literal; descriptive name: uninitialized_copy of 0x20-byte records (0x24 on eigou-1) [first, last) to dest, skipping a destination of 0; returns the destination cursor	selftimed
+Game_UninitFillRecords_C06420	C06420	gptr<void>(u64 dest, i64 count, gptr<const void> src)	game/w_t18_game.cpp	literal; descriptive name: uninitialized_fill_n of 0x20-byte records (0x24 on eigou-1) from the record at src, skipping a destination of 0; returns the destination cursor	selftimed
 Game_UninitCopyRecords24_C06549	C06549	gptr<void>(u64 first, u64 last, u64 dest)	game/w_t18_game.cpp	literal; descriptive name: uninitialized_copy of 0x24-byte records [first, last) to dest, skipping a destination of 0; returns the destination cursor	
 Game_UninitCopyRecords24_C06550	C06550	gptr<void>(u64 first, u64 last, u64 dest)	game/w_t18_game.cpp	literal; descriptive name: byte-identical to Game_UninitCopyRecords24_C06549 (another caller)	
 Game_FillRecordRange24_C06552	C06552	void(u64 first, u64 last, gptr<const void> src)	game/w_t18_game.cpp	literal; descriptive name: copies the 0x24-byte record at src to every slot of [first, last), no null check; v0 not meaningful	
@@ -2186,3 +2186,169 @@ Unknown_LoadFloat70_C06652	C06652	f32(gptr<const void> self)	common/w_leaf6.cpp	
 Unknown_AddA90_C07280	C07280	i32(i32 value)	common/w_leaf6.cpp	literal; wrapping signed ADDIU by 0xa90	zero-cycles
 Unknown_LoadFloat_C07282	C07282	f32(gptr<const void> self)	common/w_leaf6.cpp	literal; per-disc LWC1 f0 at +0x9bc/+0xaac	zero-cycles
 Unknown_Add2C_C07337	C07337	i32(i32 value)	common/w_leaf6.cpp	literal; Mugen-1 wrapping signed ADDIU by 0x2c	zero-cycles
+C04431	C04431	u32(i64 count, gptr<u32> first, gptr<u32> second)	axl/filesound_setup.cpp	literal; writes two masks split at 24 bits	zero-cycles
+C04433	C04433	u32(u64 mode)	axl/filesound_setup.cpp	literal; conditionally stores the mode word	zero-cycles
+_sceIDC	C05810	u32(u64 first, u64 last)	sdk/w_cop0_pilot.cpp	cleaned; SDK symbol, collapsed no-op cache sweep preserving caller registers	selftimed
+Sce_InvalidateDataCacheRange	C05811	u32(u64 first, u64 last)	sdk/w_cop0_pilot.cpp	literal; align range and bracket _sceIDC when EIE was set	selftimed
+Game_FillMemoryWithCacheSweep	C00005	void(u64 destination, u64 value, u64 length)	game/w_c00005_memory_fill.cpp	literal; byte/word fill with one C05811 invalidation for each aligned bulk span of at least 64 bytes	selftimed
+C00013	C00013	gptr<void>(gptr<void> heap, u32 bytes, u64 alignment, gptr<const char> label, gptr<const char> file, u32 line, u64 fromEnd, u64 flags)	common/heap_allocate.cpp	literal; aligns, splits and accounts an allocation from either end of a heap	selftimed
+C00022	C00022	gptr<void>(gptr<void> heap, u64 size, u64 alignment, gptr<const char> name, gptr<const char> file, u32 line)	common/heap_wrappers.cpp	literal; nonzero requests tail-dispatch to the allocator	selftimed
+C00059	C00059	gptr<void>(u64 size)	common/heap_wrappers.cpp	literal; default heap allocation	selftimed
+C00061	C00061	gptr<void>(u64 size)	common/heap_wrappers.cpp	literal; default heap array allocation	selftimed
+C00011	C00011	gptr<void>(gptr<void> heap, gptr<void> header)	common/heap_release.cpp	literal; unlinks and coalesces physically adjacent free blocks	selftimed
+C00014	C00014	u32(gptr<void> heap, gptr<void> payload, u64 arg2, u64 arg3)	common/heap_release.cpp	literal; resolves padded headers and releases a block through its owning heap	selftimed
+C00024	C00024	u64(gptr<void> heap, gptr<void> payload, u64 arg2, u64 arg3)	common/heap_release.cpp	literal; routes release through the secondary heap and reads the timer on ordinary return	selftimed
+C00048	C00048	gptr<void>(gptr<void> self, u32 arg)	common/heap_range_init.cpp	literal; initializes the repalloc descriptor and its first range	selftimed
+C00023	C00023	gptr<void>(gptr<void> heap, u64 size, u64 alignment, gptr<const char> name, gptr<const char> file, u32 line)	common/heap_wrappers.cpp	literal; allocation wrapper	selftimed
+C00025	C00025	gptr<void>(gptr<void> heap, u64 size, u64 alignment, gptr<const char> name, gptr<const char> file, u32 line)	common/heap_wrappers.cpp	literal; allocation wrapper	selftimed
+C00026	C00026	u64(gptr<void> heap, gptr<void> payload, u64 arg2, u64 arg3)	common/heap_release.cpp	literal; alternate release entry	selftimed
+C00060	C00060	u64(gptr<void> payload)	common/heap_release.cpp	literal; default-heap release wrapper	selftimed
+C04484	C04484	gptr<void>(u64 size)	common/heap_wrappers.cpp	literal; default heap allocation with a call counter	selftimed
+C06134	C06134	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06135	C06135	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06136	C06136	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06137	C06137	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06138	C06138	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06084	C06084	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06085	C06085	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06103	C06103	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06133	C06133	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06316	C06316	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06326	C06326	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06328	C06328	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06329	C06329	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06330	C06330	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06370	C06370	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06371	C06371	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06462	C06462	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C06465	C06465	void(gptr<void> self, gptr<void> position, gptr<const u32> value)	common/heap_insert_word.cpp	literal; shared four-byte insertion with entry-specific allocation metadata	selftimed
+C00446	C00446	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; conditional deletion with a stock tail call	selftimed
+C00910	C00910	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; conditional deletion with a stock tail call	selftimed
+C01950	C01950	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; conditional deletion with a stock tail call	selftimed
+C06179	C06179	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; conditional deletion with a stock tail call	selftimed
+C06529	C06529	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; conditional deletion with a stock tail call	selftimed
+C00063	C00063	gptr<void>(u64 size, u64 direction)	common/heap_delete_wrappers.cpp	literal; default-heap allocation with a full-width direction selector	selftimed
+C00235	C00235	void(gptr<void> self)	common/heap_delete_wrappers.cpp	literal; detaches a reference and releases its record and buffers at the last reference	selftimed
+C00017	C00017	void(gptr<void> self)	common/heap_delete_wrappers.cpp	literal; expands the pool and splices its new free entries	selftimed
+C00422	C00422	void(gptr<void> self, u32 value)	common/heap_records.cpp	literal; allocates and links a three-word list entry	selftimed
+C03500	C03500	gptr<void>(u32 count)	common/heap_records.cpp	literal; allocates and initializes a counted record	selftimed
+C00797	C00797	void(gptr<void> self)	common/heap_records.cpp	literal; releases an owned allocation and clears its field	selftimed
+C00219	C00219	i32(u64 index)	common/heap_records.cpp	literal; drops an indexed reference and releases the final allocation	selftimed
+C00662	C00662	u32(gptr<void> self)	common/heap_records.cpp	literal; clears the embedded word and releases an owned allocation	selftimed
+C03209	C03209	void(gptr<void> self, u32 flags)	common/heap_records.cpp	literal; walks the range and releases its storage and optionally its owner	selftimed
+C06411	C06411	gptr<void>(gptr<const void> first, gptr<const void> end, gptr<void> destination)	common/heap_record_copy.cpp	literal; copies a range of owned records	selftimed
+C06412	C06412	gptr<void>(gptr<void> destination, u64 count, gptr<const void> source)	common/heap_record_copy.cpp	literal; constructs repeated copies of an owned record	selftimed
+C06414	C06414	gptr<void>(gptr<const void> first, gptr<const void> end, gptr<void> destination)	common/heap_record_copy.cpp	literal; copies a range of owned records	selftimed
+C06415	C06415	gptr<void>(gptr<const void> first, gptr<const void> end, gptr<void> destination)	common/heap_record_copy.cpp	literal; copies descriptors that own nested ranges	selftimed
+C06416	C06416	gptr<void>(gptr<void> destination, u64 count, gptr<const void> source)	common/heap_record_copy.cpp	literal; constructs repeated copies of an owned nested range	selftimed
+C00062	C00062	u64(gptr<void> payload)	common/heap_release.cpp	literal; alternate entry for the default-heap release wrapper	selftimed
+C01802	C01802	void(gptr<void> self, u32 flags)	common/heap_records.cpp	literal; releases two allocations and optionally their owner	selftimed
+C06422	C06422	gptr<void>(gptr<const void> first, gptr<const void> end, gptr<void> destination)	common/heap_record_copy.cpp	literal; copies an element range with stock unaligned word steps	selftimed
+C06407	C06407	gptr<void>(gptr<void> self, gptr<const void> source)	common/heap_record_copy.cpp	literal; assigns a range and reuses destination capacity	selftimed
+C06421	C06421	void(gptr<void> first, gptr<void> end, gptr<const void> value)	common/heap_record_copy.cpp	literal; assigns a descriptor throughout a destination range	selftimed
+C06410	C06410	gptr<void>(gptr<void> self, gptr<const void> source)	common/heap_record_copy.cpp	literal; assigns a range of descriptors with owned buffers	selftimed
+C06423	C06423	void(gptr<void> first, gptr<void> end, gptr<const void> value)	common/heap_record_copy.cpp	literal; assigns a value and its owned descriptor range repeatedly	selftimed
+C06406	C06406	void(gptr<void> self, gptr<void> position, u64 count, gptr<const void> value)	common/heap_record_copy.cpp	literal; inserts a counted copy of an owned descriptor	selftimed
+C06409	C06409	void(gptr<void> self, gptr<void> position, u64 count, gptr<const void> value)	common/heap_record_copy.cpp	literal; inserts counted copies of an owned nested descriptor	selftimed
+C06418	C06418	void(gptr<void> first, gptr<void> end, gptr<const void> value)	common/heap_record_copy.cpp	literal; fills existing plain records from a fixed source	selftimed
+C06404	C06404	void(gptr<void> self, gptr<void> position, u64 count, gptr<const void> value)	common/heap_record_copy.cpp	literal; inserts counted copies of a plain record	selftimed
+Game_InitializeSceneBytes_C01567	C01567	void(gptr<void> self)	game/w_short_b1.cpp	literal; six byte stores including the JR delay slot	zero-cycles
+Game_TestIndexedBit_C01572	C01572	u32(gptr<void> words, u64 bitIndex)	game/w_short_b1.cpp	literal; signed rounded index, disc-specific unsigned upper bound, and indexed bit result	zero-cycles
+Game_Empty_C01863	C01863	void()	game/w_short_b1.cpp	literal; assigned JR-only empty entry; neighboring entrypoints remain separate	zero-cycles
+Game_LinkPositiveResource_C01934	C01934	void(gptr<void> self, gptr<void> candidate)	game/w_short_b1.cpp	literal; links candidate only when both signed state fields pass	zero-cycles
+Game_LinkPositiveResourceNext_C01935	C01935	void(gptr<void> self, gptr<void> candidate)	game/w_short_b1.cpp	literal; adjacent conditional resource link	zero-cycles
+Game_CopySelectedFloatPair_C02219	C02219	void(gptr<void> self, gptr<void> out0, gptr<void> out1)	game/w_short_b1.cpp	literal; mode-selected float pair copy with disc-specific selector and record base	zero-cycles
+Game_InitializeHalfScale_C02382	C02382	void(gptr<void> self)	game/w_short_b1.cpp	literal; initializes scale fields and flag; final float store is delayed	zero-cycles
+Game_InitializeHalfScaleNext_C02386	C02386	void(gptr<void> self)	game/w_short_b1.cpp	literal; adjacent half-scale initialization	zero-cycles
+Game_IsSecondFloatLess_C03390	C03390	u32(gptr<void> self)	game/w_short_b1.cpp	literal; compares floats at +0x84 and +0x80 and updates FCR31 condition	zero-cycles
+Game_ClearIndexedPair_C03455	C03455	void(gptr<void> self, i32 index)	game/w_short_b1.cpp	literal; clears the selected eight-byte record at the disc-specific base	zero-cycles
+Game_StoreGlobalArgument_C03583	C03583	void(u32 value)	game/w_short_b1.cpp	literal; stores through the disc-specific LUI base and signed offset	zero-cycles
+Game_InitializeFloatQuad_C03873	C03873	void(gptr<void> self)	game/w_short_b1.cpp	literal; initializes four fields including the delayed zero store	zero-cycles
+Game_GetAddressWhenHalfwordOne_C04012	C04012	i32(gptr<void> self)	game/w_short_b1.cpp	literal; returns self+0x20 only when the halfword at +0x0a equals one	zero-cycles
+Game_GetBitZeroAt70_C04121	C04121	u32(gptr<void> self)	game/w_short_b1.cpp	literal; returns word +0x70 low bit	zero-cycles
+Game_StoreModeAndIndex_C04124	C04124	void(gptr<void> self, u64 index, u32 value)	game/w_short_b1.cpp	literal; stores value and zeroes only an out-of-range index	zero-cycles
+Game_AdvanceBoundedFloat_C04181	C04181	void(gptr<void> self, f32 delta)	game/w_short_b1.cpp	literal; advances, conditionally clamps, and sets the completion bit on the two stock paths	zero-cycles
+Game_GetIndexedWordOrFallback_C06759	C06759	i32(gptr<void> self)	game/w_short_b1.cpp	literal; signed indexed load or disc-specific fallback	zero-cycles
+Game_GetSelectedByte_C06801	C06801	i32(gptr<void> self, i32 selector)	game/w_short_b1.cpp	literal; three-byte table lookup for the first selector family	zero-cycles
+Game_GetSelectedByteNext_C06802	C06802	i32(gptr<void> self, i32 selector)	game/w_short_b1.cpp	literal; adjacent three-byte table lookup	zero-cycles
+Game_IncrementCounterUnlessFive_C06869	C06869	void(gptr<void> self)	game/w_short_b1.cpp	literal; increments the field unless its old value equals five	zero-cycles
+Game_C01984	C01984	void(gptr<void> self, i64 enabled)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C01986	C01986	void(gptr<void> self, i64 enabled)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C01988	C01988	void(gptr<void> self, i64 enabled)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C01990	C01990	void(gptr<void> self, i64 enabled)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C01992	C01992	void(gptr<void> self, i64 enabled)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C01994	C01994	void(gptr<void> self, i64 enabled)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C01996	C01996	void(gptr<void> self, i64 enabled)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C03296	C03296	u32(gptr<void> self)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C03322	C03322	void(gptr<void> self, i64 enabled)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C03502	C03502	void(gptr<void> self, u32 arg1, u32 arg2, u32 arg3, f32 f12, f32 f13)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C03619	C03619	i16(gptr<void> self)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C03656	C03656	u32(gptr<void> self)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C04120	C04120	void(gptr<void> self, i64 enabled)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C06751	C06751	void(gptr<void> self)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C02732	C02732	u32(gptr<void> self)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C03525	C03525	u32(gptr<void> self)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C01574	C01574	u32(gptr<void> self, i64 index)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C01578	C01578	u32(gptr<void> self, i64 index)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+Game_C06797	C06797	u32(gptr<void> self, i64 index)	game/w_short_b2.cpp	literal; standalone listing translation	zero-cycles
+ShortB3_C01411	C01411	void(gptr<void> self)	game/w_short_b3.cpp	literal; cursor normalization; all five listings	zero-cycles
+ShortB3_C01598	C01598	i32(gptr<void> base, i32 index)	game/w_short_b3.cpp	literal; Eigou-1 signed-byte table accessor	zero-cycles
+ShortB3_C01599	C01599	i32(gptr<void> base, i32 index)	game/w_short_b3.cpp	literal; Eigou-1 adjacent signed-byte table accessor	zero-cycles
+ShortB3_C02270	C02270	void(gptr<void> self, u64 enabled)	game/w_short_b3.cpp	literal; conditional two-word state update	zero-cycles
+ShortB3_C02713	C02713	void()	game/w_short_b3.cpp	literal; idempotent global initialization	zero-cycles
+ShortB3_C02880	C02880	u64()	game/w_short_b3.cpp	literal; load indirect target and set +0x30	zero-cycles
+ShortB3_C02903	C02903	u64()	game/w_short_b3.cpp	literal; two adjacent global state stores	zero-cycles
+ShortB3_C03084	C03084	void(f32 scale, gptr<void> dst, gptr<void> src)	game/w_short_b3.cpp	literal; three ordered scalar vector updates; only Mugen-1/Eigou-1/Eigou-2	zero-cycles
+ShortB3_C03324	C03324	void(gptr<void> table, u64 index, gptr<void> out0, gptr<void> out1)	game/w_short_b3.cpp	literal; four-entry bounded record copy; three discs	zero-cycles
+ShortB3_C03503	C03503	void(gptr<void> dst, u32 word0, u32 word1, u32 word2, u32 word3, f32 x, f32 y)	game/w_short_b3.cpp	literal; record initialization with disc-specific constant	zero-cycles
+ShortB3_C03797	C03797	u32(gptr<void> self)	game/w_short_b3.cpp	literal; ordered float threshold checks	zero-cycles
+ShortB3_C03832	C03832	u32(gptr<void> self, u64 unused1, u64 unused2, u32 mode, gptr<i32> value)	game/w_short_b3.cpp	literal; Eigou-1 millisecond conversion branch	zero-cycles
+ShortB3_C03896	C03896	void(f32 x, f32 y, f32 z, f32 w, gptr<void> base, u32 index)	game/w_short_b3.cpp	literal; indexed four-float record store	zero-cycles
+ShortB3_C04011	C04011	u32(gptr<void> self)	game/w_short_b3.cpp	literal; state code from halfword field	zero-cycles
+ShortB3_C04089	C04089	void(gptr<void> self, i64 delta)	game/w_short_b3.cpp	literal; animation range advance	zero-cycles
+ShortB3_C04098	C04098	void(gptr<void> self)	game/w_short_b3.cpp	literal; cursor normalization at +0x4c	zero-cycles
+ShortB3_C06798	C06798	u32(u32 tableBase, i32 selector)	game/w_short_b3.cpp	literal; packed bit 2 lookup	zero-cycles
+ShortB3_C06799	C06799	u32(u32 tableBase, i32 selector)	game/w_short_b3.cpp	literal; packed bit 3 lookup	zero-cycles
+ShortB3_C06800	C06800	u32(u32 tableBase, i32 selector)	game/w_short_b3.cpp	literal; packed bit 4 lookup	zero-cycles
+C01552	C01552	i32(gptr<void> self)	game/w_short_b4.cpp	literal; four per-disc signed word loads and wrapping sum	zero-cycles
+C01554	C01554	void(f32 value, gptr<void> self)	game/w_short_b4.cpp	literal; FPU bias, CVT.W.S and per-disc word store	zero-cycles
+C01594	C01594	u8(gptr<void> self, i32 index)	game/w_short_b4.cpp	literal; Eigou-1 record bit 1	zero-cycles
+C01595	C01595	u8(gptr<void> self, i32 index)	game/w_short_b4.cpp	literal; Eigou-1 record bit 2	zero-cycles
+C01596	C01596	u8(gptr<void> self, i32 index)	game/w_short_b4.cpp	literal; Eigou-1 record bit 3	zero-cycles
+C01597	C01597	u8(gptr<void> self, i32 index)	game/w_short_b4.cpp	literal; Eigou-1 record bit 4	zero-cycles
+C01601	C01601	i32(i32 first, i32 second)	game/w_short_b4.cpp	literal; per-disc limit and delay-slot control flow	zero-cycles
+C01997	C01997	u32(gptr<void> self)	game/w_short_b4.cpp	literal; per-disc signed word bit 6	zero-cycles
+C02000	C02000	void(gptr<void> self)	game/w_short_b4.cpp	literal; integer decrement or per-disc float copy	zero-cycles
+C02577	C02577	u32(gptr<void> self)	game/w_short_b4.cpp	literal; pointer load and LWC1 delay slot	zero-cycles
+C03526	C03526	u32(gptr<void> self)	game/w_short_b4.cpp	literal; ordered float comparisons and word test	zero-cycles
+C03527	C03527	u32(gptr<void> self)	game/w_short_b4.cpp	literal; float sign comparison	zero-cycles
+C04013	C04013	i32(gptr<void> self)	game/w_short_b4.cpp	literal; halfword selection and MOVN delay slot	zero-cycles
+C04015	C04015	i16(gptr<void> self)	game/w_short_b4.cpp	literal; three JR result paths	zero-cycles
+C07193	C07193	void(gptr<void> base, u64 index, gptr<u32> outA, gptr<u32> outB)	game/w_short_b4.cpp	literal; bounded indexed pair copy	zero-cycles
+C07368	C07368	i32(gptr<void> self)	game/w_short_b4.cpp	literal; Eigou-2 flag clear and state result	zero-cycles
+Unknown_C00207	C00207	void()	common/w_short_b5.cpp	literal; Clears three consecutive cache-control words; per-disc global	zero-cycles
+Unknown_C00412	C00412	void(gptr<void> self)	common/w_short_b5.cpp	literal; Initializes display-list object fields and installs per-disc vtable	zero-cycles
+Unknown_C00503	C00503	u32(gptr<void> self, i32 index)	common/w_short_b5.cpp	literal; Eigou-1 only; loads indexed entry word	zero-cycles
+Unknown_C00592	C00592	u32(u64 unused_a0, u64 state, u64 enabled)	common/w_short_b5.cpp	literal; Sets or clears state bit 0x1000 for kind 4	zero-cycles
+Unknown_C00593	C00593	u32(u64 unused_a0, u64 state)	common/w_short_b5.cpp	literal; Tests state bit 0x1000 for kind 4	zero-cycles
+Unknown_C00595	C00595	u32(u64 unused_a0, u64 state)	common/w_short_b5.cpp	literal; Clears state bit 0x100 for kind 4	zero-cycles
+Unknown_C04607	C04607	u32(u64 enabled)	common/w_short_b5.cpp	literal; Reads prior Axl mode bit 2 and sets or clears it	zero-cycles
+Unknown_C04634	C04634	u32(u64 index, gptr<void> out)	common/w_short_b5.cpp	literal; Copies one 64-bit table entry for unsigned indices below 2	zero-cycles
+Unknown_C04654	C04654	u32()	common/w_short_b5.cpp	literal; Selects one Axl matrix-table word from flag and count	zero-cycles
+Unknown_C04655	C04655	u32()	common/w_short_b5.cpp	literal; Selects one Axl matrix-table word from flag and count	zero-cycles
+Unknown_C04866	C04866	u32(gptr<void> self)	common/w_short_b5.cpp	literal; Copies child word at +8 to self+8 when both links are nonzero	zero-cycles
+Unknown_C04901	C04901	u32(gptr<void> self)	common/w_short_b5.cpp	literal; Loads halfword using signed displacement at self+4	zero-cycles
+Unknown_C07250	C07250	void(f32 x, f32 y, f32 z)	common/w_short_b5.cpp	literal; Absent on Eigou-1; stores vector and clears following word	zero-cycles
+Common_C04318	C04318	i64(u64 index)	common/w_short_b6.cpp	literal; signed byte lookup with -2 out-of-range and -1 sentinel	zero-cycles
+Common_C04387	C04387	i32()	common/w_short_b6.cpp	literal; increments the global counter and clears its -1 successor	zero-cycles
+Common_C05850	C05850	void(gptr<void> object, gptr<void> table)	common/w_short_b6.cpp	literal; indexed word store from object fields	zero-cycles
+Common_C04539	C04539	i32(u64 unused, gptr<void> node)	common/w_short_b6.cpp	literal; branch-likely linked-node traversal, 32-cycle backedges	selftimed
+Common_C05501	C05501	u64(u64 bits)	common/w_short_b6.cpp	literal; SDK symbol fabs; clears high-word sign bit	zero-cycles
+Common_C06091	C06091	void(gptr<void> object, i64 flag)	common/w_short_b6.cpp	literal; sets or clears bit zero at object +0x3c	zero-cycles
+Common_C05727	C05727	u32(u64 bits)	common/w_short_b6.cpp	literal; integer classification from the 64-bit input	zero-cycles
+Common_C04361	C04361	u32()	common/w_short_b6.cpp	literal; compares uncached source global and updates destination on change	zero-cycles
+Common_C05506	C05506	u64(u64 first, i64 second)	common/w_short_b6.cpp	literal; joins masked high words and first low word	zero-cycles
+Common_C05726	C05726	u32(u64 bits)	common/w_short_b6.cpp	literal; returns 1 for the exact infinity bit pattern	zero-cycles
+Common_C05855	C05855	void(i32 index)	common/w_short_b6.cpp	literal; SDK symbol sceSifRemoveCmdHandler; clears selected 12-byte record word	zero-cycles
+Game_StoreTriples_C02945	C02945	void(gptr<void> self, u32 value, u64 flag, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f)	game/w_short_b7.cpp	literal; conditional stores from f12 through f17	zero-cycles
+Game_LoadPair_C03479	C03479	u32(gptr<void> base, u64 unused, gptr<f32> first, gptr<f32> second)	game/w_short_b7.cpp	literal; split entry with incoming v1 displacement	zero-cycles

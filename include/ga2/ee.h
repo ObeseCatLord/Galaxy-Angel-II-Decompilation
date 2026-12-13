@@ -23,6 +23,7 @@ namespace ga2
         // MFC0 rt, <reg>: the 32-bit register (the caller sign-extends it into the GPR, as SET_GPR_S32 does)
         inline uint32_t status() { return context().cop0_status; }
         inline uint32_t count() { return context().cop0_count; }
+        inline uint32_t tagLo() { return context().cop0_taglo; }
         inline uint32_t compare() { return context().cop0_compare; }
         inline uint32_t cause() { return context().cop0_cause; }
         inline uint32_t epc() { return context().cop0_epc; }

@@ -14,6 +14,26 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+The six Luna groups plus C02945 and C03479 and the recovered memory batch
+in milestone-short use source 6c85220 and runtime ccb3529. The 166 additions
+cover 733 disc entries. All 6,255,440 unit checks passed twice. The 100
+short functions matched 3,224 original calls twice across 403 disc entries.
+The 66 restored functions and their dependencies passed 2,110 repeated checks
+with full return lanes. Both comparators caught one deliberate corruption on
+each disc. Only the distinct short-function cases add to the proof ledger.
+
+The offline fixture checker replayed 893 distinct snapshots from 2,798 files.
+The eleven updated dependencies use explicit timing, including the two former
+heap fast paths. The nine with earlier L1 passes need fresh milestone coverage.
+The old 45 rows are saved in work/milestone-short/superseded.tsv and in 36b0068.
+The queue C00425 retains its original registration. No live gameplay was run.
+
+See work/milestone-short/audit.py, offline.sha256, stock-inputs.sha256,
+fixtures.sha256, fixtures.log, heap/, oracle/ and gaps.tsv. Keep these records.
+Work on prior candidates continues separately in work/milestone-recover-*.
+
+## Previous offline integration
+
 The six Luna slices in milestone-leaf89 at 392206f use runtime ccb3529.
 All 89 functions cover 368 disc entries. Every prior registration is unchanged.
 Two runs passed 6,253,280 checks with identical logs. The separate reference tests
@@ -810,10 +830,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2187 of 7380 (29.63%) |
-| Native code bytes | 10.63% |
-| Verified on every applicable disc (L1) | 965 functions, 5.96% of bytes |
-| Last merged wave | milestone-leaf89 (Short game, common, AXL and memory operations), 2026-12-13 |
+| Native functions | 2353 of 7380 (31.88%) |
+| Native code bytes | 11.79% |
+| Verified on every applicable disc (L1) | 956 functions, 5.83% of bytes |
+| Last merged wave | milestone-short (100 short functions and 66 memory and record functions), 2026-12-13 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

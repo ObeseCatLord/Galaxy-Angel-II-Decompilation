@@ -146,3 +146,4 @@ umod-original	Unsigned remainder register, stack and cycle comparisons	920
 wave9-callback	Deci2 receive events, ring cursors and packet sizes	630
 wave9-format-string	Diagnostic string width, alignment and precision	250
 leaf89-direct	Game, common and AXL leaves against original code	2944
+short100-direct	Short game and common functions across five discs	3224
