@@ -176,3 +176,7 @@ include("${CMAKE_CURRENT_LIST_DIR}/default_event_stock.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/event_leaf_stock.cmake")
 
 include("${CMAKE_CURRENT_LIST_DIR}/return_leaf_refs.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/derived_rtti_stock.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/rpc_packet_stock.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/init_event_stock.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/special_event_stock.cmake")

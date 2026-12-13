@@ -1797,3 +1797,132 @@ Game_NoOp_C02105	C02105	void()	common/w_caller_unlock_leaves.cpp	literal; return
 Game_ClearWordsC4And8_C03226	C03226	void(gptr<void> self)	common/w_caller_unlock_leaves.cpp	literal; clears words at +0xc, +4 and +8	zero-cycles
 Game_GetIndexedWord_C03252	C03252	u32(gptr<void> self, i32 index)	common/w_caller_unlock_leaves.cpp	literal; reads an indexed word with 32-bit pointer arithmetic	zero-cycles
 Axl_ReturnOne_C07263	C07263	i32()	common/w_caller_unlock_leaves.cpp	literal; returns one in the delay slot	zero-cycles
+__tf7CCamera_C06188	C06188	gptr<void>()	lib/w_camera_rtti_init.cpp	literal; RTTI name hint __tf7CCamera; lazily initializes the typeinfo object with __user_type_info::__user_type_info	selftimed
+Common_CSceneTypeInfo	C06065	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded __tf6CScene initialization through C05574 with explicit JAL dispatch checkpoint	selftimed
+Common_TypeInfoTypeInfo	C06654	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded __tf9type_info initialization through C05574 with explicit JAL dispatch checkpoint	selftimed
+Common_OmakePageBaseTypeInfo	C06269	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded __tf14COmakePageBase initialization through C05574 with explicit JAL dispatch checkpoint	selftimed
+Common_SlgModeUpdateTypeInfo	C06492	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded __tfQ211CSLGManager11IModeUpdate initialization through C05574 with explicit JAL dispatch checkpoint	selftimed
+Common_ConfigWinBaseTypeInfo	C06247	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded __tf14CConfigWinBase initialization through C05574 with explicit JAL dispatch checkpoint	selftimed
+Common_DrawObjTypeInfo	C06139	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded __tf8CDrawObj initialization through C05574 with explicit JAL dispatch checkpoint	selftimed
+Common_AdvEffectBaseTypeInfo	C06572	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded __tfQ27AdvMode14CAdvEffectBase initialization through C05574 with explicit JAL dispatch checkpoint	selftimed
+Common_TypeInfo_C06124	C06124	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tf8CIdxRead and original JAL checkpoint	selftimed
+Common_TypeInfo_C06129	C06129	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CSingleton1Z10CFramework and original JAL checkpoint	selftimed
+Common_TypeInfo_C06176	C06176	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CSingleton1Zt13CReferManager1Z4CAxo and original JAL checkpoint	selftimed
+Common_TypeInfo_C06177	C06177	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CSingleton1Zt13CReferManager1Z4CAmt and original JAL checkpoint	selftimed
+Common_TypeInfo_C06190	C06190	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CSingleton1Z13CMovieManager and original JAL checkpoint	selftimed
+Common_TypeInfo_C06192	C06192	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CSingleton1Z18CPadVibrateManager and original JAL checkpoint	selftimed
+Common_TypeInfo_C06201	C06201	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tf22CScreamSoundServiceMng and original JAL checkpoint	selftimed
+Common_TypeInfo_C06237	C06237	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tf13CSceneFactory and original JAL checkpoint	selftimed
+Common_TypeInfo_C06378	C06378	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CSingleton1Zt13CReferManager1Z11CIdxReadObj and original JAL checkpoint	selftimed
+Common_TypeInfo_C06379	C06379	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CSingleton1Zt13CReferManager1ZQ218CSLGModelCollision16CSLGModelColData and original JAL checkpoint	selftimed
+Common_TypeInfo_C06402	C06402	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tf9ISLGModel and original JAL checkpoint	selftimed
+Common_TypeInfo_C06464	C06464	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CSingleton1Z9CUnitData and original JAL checkpoint	selftimed
+Common_TypeInfo_C06543	C06543	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CSingleton1ZQ27AdvMode11CResourceDB and original JAL checkpoint	selftimed
+Common_TypeInfo_C06587	C06587	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CSingleton1ZQ27AdvMode12CIntefaceMgr and original JAL checkpoint	selftimed
+Common_TypeInfo_C06590	C06590	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CSingleton1ZQ27AdvMode10CEventMode and original JAL checkpoint	selftimed
+Common_TypeInfo_C06609	C06609	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CSingleton1ZQ27AdvMode13CRamblingMode and original JAL checkpoint	selftimed
+Common_TypeInfo_C06613	C06613	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CSingleton1ZQ27AdvMode14CAdvHistoryMgr and original JAL checkpoint	selftimed
+Common_DerivedTypeInfo_C06127	C06127	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06129 and C05573	selftimed
+Common_DerivedTypeInfo_C06142	C06142	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06139 and C05573	selftimed
+Common_DerivedTypeInfo_C06150	C06150	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06139 and C05573	selftimed
+Common_DerivedTypeInfo_C06152	C06152	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06176 and C05573	selftimed
+Common_DerivedTypeInfo_C06153	C06153	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06177 and C05573	selftimed
+Common_DerivedTypeInfo_C06189	C06189	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06190 and C05573	selftimed
+Common_DerivedTypeInfo_C06191	C06191	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06192 and C05573	selftimed
+Common_DerivedTypeInfo_C06200	C06200	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06201 and C05573	selftimed
+Common_DerivedTypeInfo_C06236	C06236	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06237 and C05573	selftimed
+Common_DerivedTypeInfo_C06238	C06238	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06065 and C05573	selftimed
+Common_DerivedTypeInfo_C06239	C06239	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06065 and C05573	selftimed
+Common_DerivedTypeInfo_C06241	C06241	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06065 and C05573	selftimed
+Common_DerivedTypeInfo_C06242	C06242	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06247 and C05573	selftimed
+Common_DerivedTypeInfo_C06243	C06243	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06247 and C05573	selftimed
+Common_DerivedTypeInfo_C06244	C06244	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06247 and C05573	selftimed
+Common_DerivedTypeInfo_C06245	C06245	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06247 and C05573	selftimed
+Common_DerivedTypeInfo_C06253	C06253	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06065 and C05573	selftimed
+Common_DerivedTypeInfo_C06255	C06255	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06269 and C05573	selftimed
+Common_DerivedTypeInfo_C06256	C06256	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06269 and C05573	selftimed
+Common_DerivedTypeInfo_C06257	C06257	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06269 and C05573	selftimed
+Common_DerivedTypeInfo_C06258	C06258	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06269 and C05573	selftimed
+Common_DerivedTypeInfo_C06259	C06259	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06269 and C05573	selftimed
+Common_DerivedTypeInfo_C06260	C06260	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06269 and C05573	selftimed
+Common_DerivedTypeInfo_C06277	C06277	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06065 and C05573	selftimed
+Common_DerivedTypeInfo_C06278	C06278	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06065 and C05573	selftimed
+Common_DerivedTypeInfo_C06282	C06282	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06065 and C05573	selftimed
+Common_DerivedTypeInfo_C06290	C06290	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06065 and C05573	selftimed
+Common_DerivedTypeInfo_C06291	C06291	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06065 and C05573	selftimed
+Common_DerivedTypeInfo_C06296	C06296	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06065 and C05573	selftimed
+Common_DerivedTypeInfo_C06299	C06299	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06065 and C05573	selftimed
+Common_DerivedTypeInfo_C06300	C06300	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06065 and C05573	selftimed
+Common_DerivedTypeInfo_C06301	C06301	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06065 and C05573	selftimed
+Common_DerivedTypeInfo_C06305	C06305	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06065 and C05573	selftimed
+Common_DerivedTypeInfo_C06306	C06306	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06065 and C05573	selftimed
+Common_DerivedTypeInfo_C06346	C06346	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06124 and C05573	selftimed
+Common_DerivedTypeInfo_C06347	C06347	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06378 and C05573	selftimed
+Common_DerivedTypeInfo_C06348	C06348	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06379 and C05573	selftimed
+Common_DerivedTypeInfo_C06383	C06383	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06402 and C05573	selftimed
+Common_DerivedTypeInfo_C06463	C06463	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06464 and C05573	selftimed
+Common_DerivedTypeInfo_C06489	C06489	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06492 and C05573	selftimed
+Common_DerivedTypeInfo_C06496	C06496	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06492 and C05573	selftimed
+Common_DerivedTypeInfo_C06501	C06501	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06492 and C05573	selftimed
+Common_DerivedTypeInfo_C06506	C06506	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06492 and C05573	selftimed
+Common_DerivedTypeInfo_C06511	C06511	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06492 and C05573	selftimed
+Common_DerivedTypeInfo_C06527	C06527	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06543 and C05573	selftimed
+Common_DerivedTypeInfo_C06570	C06570	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06572 and C05573	selftimed
+Common_DerivedTypeInfo_C06571	C06571	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06572 and C05573	selftimed
+Common_DerivedTypeInfo_C06576	C06576	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06572 and C05573	selftimed
+Common_DerivedTypeInfo_C06586	C06586	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06587 and C05573	selftimed
+Common_DerivedTypeInfo_C06588	C06588	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06590 and C05573	selftimed
+Common_DerivedTypeInfo_C06606	C06606	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06609 and C05573	selftimed
+Common_DerivedTypeInfo_C06612	C06612	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06613 and C05573	selftimed
+Common_DerivedTypeInfo_C06675	C06675	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06654 and C05573	selftimed
+Common_DerivedTypeInfo_C06677	C06677	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06654 and C05573	selftimed
+Common_DerivedTypeInfo_C06679	C06679	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06654 and C05573	selftimed
+Common_DerivedTypeInfo_C06681	C06681	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06654 and C05573	selftimed
+Common_DerivedTypeInfo_C06683	C06683	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06654 and C05573	selftimed
+Common_DerivedTypeInfo_C06685	C06685	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06654 and C05573	selftimed
+Common_DerivedTypeInfo_C06687	C06687	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded RTTI initializer through C06654 and C05573	selftimed
+Common_ExceptionTypeInfo	C06669	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded __tf9exception RTTI singleton with true constructor dispatch	selftimed
+Common_DerivedTypeInfo_C06656	C06656	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded __tf8bad_cast RTTI initializer with both stock JAL checkpoints	selftimed
+Common_DerivedTypeInfo_C06659	C06659	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded __tf10bad_typeid RTTI initializer with both stock JAL checkpoints	selftimed
+Common_DerivedTypeInfo_C06671	C06671	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded __tf13bad_exception RTTI initializer with both stock JAL checkpoints	selftimed
+Common_DerivedTypeInfo_C06427	C06427	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded __tf10CSLGCamera initialization through C06188 and C05573; replays both registered JAL return boundaries	selftimed
+Common_DerivedTypeInfo_C06505	C06505	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded __tf18CCockpitViewCamera initialization through C06427 and C05573; replays both registered JAL return boundaries	selftimed
+Common_DerivedTypeInfo_C06597	C06597	gptr<void>()	common/w_derived_rtti.cpp	literal; guarded __tfQ27AdvMode15CRamblingCamera initialization through C06188 and C05573; replays both registered JAL return boundaries	selftimed
+Sce_RpcGetFPacket	C05865	i32(u64 object)	sdk/w_rpc_packet_allocator.cpp	literal; SDK symbol _sceRpcGetFPacket; signed EE DIV and registered JR	zero-cycles
+Sce_RpcGetFPacket2	C05866	i32(u64 object, i64 index)	sdk/w_rpc_packet_allocator.cpp	literal; SDK symbol _sceRpcGetFPacket2; signed index and original packet-pool JAL	selftimed
+Abi_SiTypeInfoInitialize	C05573	i32(u64 self, u32 a1, u32 a2)	common/w_frontier_words.cpp	literal; RTTI constructor and branch-delay result	zero-cycles
+Common_ReadGlobalWord_C06062	C06062	i32()	common/w_frontier_words.cpp	literal; global signed word and LUI base in v1	zero-cycles
+Game_RunEventInit_C00991	C00991	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordOnEvent1FFFF_7eb380	selftimed
+Game_RunEventInit_C00994	C00994	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordOnEvent1FFFF_7eb388	selftimed
+Game_RunEventInit_C01025	C01025	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordOnEvent1FFFF_7eb390	selftimed
+Game_RunEventInit_C01098	C01098	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordOnEvent1FFFF_7eb398	selftimed
+Game_RunEventInit_C01232	C01232	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordOnEvent1FFFF_7eb3a0	selftimed
+Game_RunEventInit_C01266	C01266	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordsOnEvent1FFFF_7eb3b0	selftimed
+Game_RunEventInit_C01308	C01308	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordOnEvent1FFFF_7eb3b8	selftimed
+Game_RunEventInit_C01338	C01338	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordOnEvent1FFFF_7eb3c0	selftimed
+Game_RunEventInit_C01389	C01389	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordOnEvent1FFFF_7eb3c8	selftimed
+Game_RunEventInit_C01434	C01434	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordOnEvent1FFFF_7eb3d0	selftimed
+Game_RunEventInit_C01464	C01464	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordOnEvent1FFFF_7eb3d8	selftimed
+Game_RunEventInit_C01471	C01471	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordOnEvent1FFFF_7eb3e0	selftimed
+Game_RunEventInit_C01507	C01507	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordOnEvent1FFFF_7eb3e8	selftimed
+Game_RunEventInit_C01524	C01524	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordOnEvent1FFFF_7eb3f0	selftimed
+Game_RunEventInit_C01543	C01543	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordOnEvent1FFFF_7eb3f8	selftimed
+Game_RunEventInit_C01757	C01757	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearFlagAndCopyWords1685	selftimed
+Game_RunEventInit_C01914	C01914	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearFlag1906	selftimed
+Game_RunEventInit_C02043	C02043	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearFlagAndSetFloats2028	selftimed
+Game_RunEventInit_C02743	C02743	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearWordOnEvent1FFFF_7eb7b8	selftimed
+Game_RunEventInit_C03496	C03496	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearFlag3492	selftimed
+Game_RunEventInit_C03865	C03865	void()	game/w_t31_wrappers.cpp	literal; forwards fixed arguments 1 and 0xffff to Game_ClearFlag3856	selftimed
+Game_ClearSpecialEventWord_C02397	C02397	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed
+Game_ClearSpecialEventWord_C03208	C03208	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed
+Game_ClearSpecialEventWord_C04040	C04040	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed
+Game_ClearSpecialEventWord_C04068	C04068	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed
+Game_ClearSpecialEventWord_C04077	C04077	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed
+Game_ClearSpecialEventWord_C04079	C04079	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed
+Game_ClearSpecialEventWord_C04081	C04081	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed
+Game_ClearSpecialEventWord_C04102	C04102	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed
+Game_ClearSpecialEventWord_C04125	C04125	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed
+Game_ClearSpecialEventWord_C04150	C04150	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed
+Game_ClearSpecialEventWord_C04163	C04163	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed
+Game_ClearSpecialEventWord_C04174	C04174	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed
+Game_ClearSpecialEventWord_C04222	C04222	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed

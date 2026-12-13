@@ -14,6 +14,20 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+The milestone-rtti checkout at 22601e5 uses runtime ccb3529. Its 129 additions cover
+632 function and disc pairs. All existing generated registrations are unchanged.
+The 6,211,015 offline checks include 1,445 stock leaf bindings. All 30 additional
+executables passed 4,849 comparisons including the default event and handler regression
+suites. The directed ledger already covers these inputs. No new gameplay was run.
+
+The 21 existing event initialization handlers now retain additional branch and register
+state. Their 105 prior L1 passes are preserved in work/milestone-rtti/superseded-init.tsv.
+Include these in the 50% milestone along with C05158. See work/milestone-rtti/offline.sha256,
+audit.py --built and gaps.tsv. Keep the corrected C05573 implementation from 097ae4b.
+Candidate code from older branches must preserve all earlier implementation fixes.
+
+## Previous offline integration
+
 The milestone-leaves checkout at 513ba83 uses runtime ccb3529. It adds 343 functions across
 1,252 applicable disc entries. The five-disc offline suite passed 6,210,610 checks, including
 1,435 original bindings. These comparisons overlap earlier proof batches. Leave the proof
@@ -754,10 +768,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 1798 of 7380 (24.36%) |
-| Native code bytes | 8.83% |
-| Verified on every applicable disc (L1) | 1001 functions, 6.12% of bytes |
-| Last merged wave | milestone-leaves (Returns, accessors, scalar and memory helpers), 2026-12-13 |
+| Native functions | 1927 of 7380 (26.11%) |
+| Native code bytes | 9.23% |
+| Verified on every applicable disc (L1) | 980 functions, 6.05% of bytes |
+| Last merged wave | milestone-rtti (Type initializers, RPC packet allocators and event wrappers), 2026-12-13 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
