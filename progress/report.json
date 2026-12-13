@@ -1,31 +1,31 @@
 {
   "functions_total": 7380,
-  "functions_native": 1455,
-  "functions_native_pct": 19.72,
+  "functions_native": 1798,
+  "functions_native_pct": 24.36,
   "bytes_total": 2112176,
-  "bytes_native": 183208,
-  "bytes_native_pct": 8.67,
-  "functions_verified_all_discs": 1002,
-  "functions_verified_all_discs_pct": 13.58,
-  "bytes_verified_all_discs": 129272,
+  "bytes_native": 186520,
+  "bytes_native_pct": 8.83,
+  "functions_verified_all_discs": 1001,
+  "functions_verified_all_discs_pct": 13.56,
+  "bytes_verified_all_discs": 129160,
   "bytes_verified_all_discs_pct": 6.12,
   "gameplay_batches": [
     {
       "percent": 50,
       "target": 3690,
-      "remaining": 2235,
+      "remaining": 1892,
       "status": "scheduled"
     },
     {
       "percent": 75,
       "target": 5535,
-      "remaining": 4080,
+      "remaining": 3737,
       "status": "scheduled"
     },
     {
       "percent": 100,
       "target": 7380,
-      "remaining": 5925,
+      "remaining": 5582,
       "status": "scheduled"
     }
   ],

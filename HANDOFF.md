@@ -12,6 +12,19 @@ for ordinary source waves and coord/milestone.sh for live verification at 50%, 7
 Keep the sealed low-level harness unchanged. Do not launch legacy gameplay queues between milestones.
 The main measure is merged native functions. Preserve all gaps until valid L1 evidence is reviewed.
 
+## Latest integration
+
+The milestone-leaves checkout at 513ba83 uses runtime ccb3529. It adds 343 functions across
+1,252 applicable disc entries. The five-disc offline suite passed 6,210,610 checks, including
+1,435 original bindings. These comparisons overlap earlier proof batches. Leave the proof
+ledger unchanged. See work/milestone-leaves/offline.sha256 and audit.py --built.
+
+The first build at 33e456e failed all 140 direct C05158 tests. The correction from 097ae4b
+records the last conditional branch PC. The identical suite now passes. Its five earlier
+gameplay rows are archived in superseded-C05158.tsv pending the 50% batch. No new live checks.
+After testing, reclaim idle compiler objects under the build lock and recheck sealed receipts.
+Keep generated bindings, test binaries, logs, fixtures and active worktrees.
+
 ## Current verification and Luna assignments
 
 The historical-umod.Awmwop audit recovered 920 distinct
@@ -741,10 +754,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 1455 of 7380 (19.72%) |
-| Native code bytes | 8.67% |
-| Verified on every applicable disc (L1) | 1002 functions, 6.12% of bytes |
-| Last merged wave | milestone-events (Event handlers, wrappers, stores and leaves), 2026-12-13 |
+| Native functions | 1798 of 7380 (24.36%) |
+| Native code bytes | 8.83% |
+| Verified on every applicable disc (L1) | 1001 functions, 6.12% of bytes |
+| Last merged wave | milestone-leaves (Returns, accessors, scalar and memory helpers), 2026-12-13 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

@@ -1454,3 +1454,346 @@ Game_ClearDefaultEventWord_C07126	C07126	i32()	game/w_default_event_wrappers.cpp
 Game_ClearDefaultEventWord_C07132	C07132	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07131 with 1 and 0xffff	selftimed
 Game_ClearDefaultEventWord_C07176	C07176	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07175 with 1 and 0xffff	selftimed
 Game_ClearDefaultEventWord_C07182	C07182	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07180 with 1 and 0xffff	selftimed
+ReturnImmediately_C00300	C00300	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00320	C00320	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00321	C00321	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00322	C00322	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00323	C00323	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00324	C00324	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00325	C00325	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00326	C00326	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00327	C00327	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C00328	C00328	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C00329	C00329	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C00330	C00330	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00579	C00579	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00863	C00863	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00864	C00864	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00869	C00869	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00874	C00874	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00875	C00875	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00881	C00881	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00886	C00886	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C00902	C00902	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C00903	C00903	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C00996	C00996	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C00997	C00997	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C00998	C00998	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C00999	C00999	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01024	C01024	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01058	C01058	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01064	C01064	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01065	C01065	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01092	C01092	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01094	C01094	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01174	C01174	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01177	C01177	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01228	C01228	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01240	C01240	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01314	C01314	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01360	C01360	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C01371	C01371	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C01372	C01372	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01381	C01381	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01385	C01385	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01395	C01395	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01415	C01415	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01423	C01423	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01443	C01443	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01688	C01688	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C01784	C01784	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C01855	C01855	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C01944	C01944	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C02034	C02034	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C02075	C02075	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C02090	C02090	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C02428	C02428	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C02567	C02567	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C02578	C02578	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C02609	C02609	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C02618	C02618	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C02627	C02627	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C02629	C02629	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C02661	C02661	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C02663	C02663	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C02703	C02703	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C02758	C02758	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C02760	C02760	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C02836	C02836	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C02841	C02841	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C02858	C02858	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C03171	C03171	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C03325	C03325	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C03365	C03365	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C03535	C03535	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C03536	C03536	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C03538	C03538	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C03682	C03682	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C03960	C03960	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C03968	C03968	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C04119	C04119	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04549	C04549	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04558	C04558	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04702	C04702	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04937	C04937	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04938	C04938	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04939	C04939	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04940	C04940	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04941	C04941	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04942	C04942	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04957	C04957	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04958	C04958	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04959	C04959	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04960	C04960	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04961	C04961	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04962	C04962	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04981	C04981	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04982	C04982	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04983	C04983	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04984	C04984	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04985	C04985	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C04986	C04986	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C05092	C05092	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C05108	C05108	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C05248	C05248	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C05532	C05532	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C05537	C05537	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C05800	C05800	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C05804	C05804	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C06066	C06066	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C06067	C06067	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C06068	C06068	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C06069	C06069	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C06070	C06070	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C06095	C06095	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C06215	C06215	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C06250	C06250	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C06254	C06254	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C06271	C06271	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C06272	C06272	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C06273	C06273	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C06274	C06274	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C06364	C06364	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C06365	C06365	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C06436	C06436	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C06467	C06467	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C06468	C06468	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C06574	C06574	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C06771	C06771	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C06772	C06772	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07153	C07153	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07154	C07154	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07155	C07155	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07251	C07251	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07252	C07252	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07253	C07253	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07254	C07254	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07255	C07255	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07257	C07257	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07258	C07258	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07259	C07259	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07260	C07260	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07261	C07261	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07264	C07264	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07265	C07265	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07266	C07266	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07267	C07267	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07268	C07268	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07288	C07288	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07289	C07289	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07318	C07318	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07319	C07319	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07320	C07320	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07321	C07321	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07322	C07322	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07323	C07323	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07324	C07324	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07325	C07325	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07326	C07326	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07327	C07327	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07328	C07328	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07329	C07329	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07330	C07330	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07331	C07331	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07332	C07332	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07343	C07343	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07344	C07344	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07345	C07345	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07346	C07346	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07350	C07350	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07351	C07351	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07352	C07352	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07353	C07353	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07354	C07354	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07355	C07355	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07356	C07356	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07357	C07357	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07358	C07358	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07359	C07359	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07360	C07360	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07361	C07361	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07362	C07362	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07363	C07363	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07364	C07364	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07369	C07369	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07370	C07370	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07377	C07377	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07378	C07378	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07379	C07379	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07380	C07380	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07381	C07381	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07382	C07382	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07383	C07383	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07384	C07384	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07385	C07385	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07386	C07386	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07387	C07387	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07388	C07388	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07389	C07389	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07390	C07390	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnConstant_C07391	C07391	i32()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+Common_GetWord_C00034	C00034	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Common_GetWord_C00040	C00040	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Common_GetWord_C00041	C00041	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Common_ClearWord_C00409	C00409	void(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Common_SetWord_C00414	C00414	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C01054	C01054	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C01068	C01068	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C01076	C01076	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C01086	C01086	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C01522	C01522	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C01540	C01540	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C01692	C01692	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C01707	C01707	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C01857	C01857	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C01864	C01864	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_ClearWord_C01898	C01898	void(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_ClearWord_C01911	C01911	void(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C02095	C02095	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C02109	C02109	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C02267	C02267	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C02268	C02268	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C02271	C02271	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C02278	C02278	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C02279	C02279	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C02295	C02295	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C02357	C02357	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C02385	C02385	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C02552	C02552	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C02553	C02553	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_ClearWord_C02586	C02586	void(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C02610	C02610	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C02611	C02611	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C02734	C02734	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_ClearWord_C02957	C02957	void(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C03237	C03237	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C03621	C03621	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C03697	C03697	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C03859	C03859	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C03863	C03863	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C03875	C03875	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C03876	C03876	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C04023	C04023	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C04031	C04031	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C04076	C04076	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C04101	C04101	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_GetWord_C04122	C04122	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C04123	C04123	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Unknown_ClearWord_C05100	C05100	void(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Unknown_GetWord_C06094	C06094	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Unknown_GetWord_C06303	C06303	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_ClearWord_C06498	C06498	void(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_ClearWord_C06503	C06503	void(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_ClearWord_C06513	C06513	void(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Common_GetWord_C06711	C06711	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_SetWord_C06818	C06818	void(gptr<void> self, u32 value)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Unknown_GetWord_C07281	C07281	i32(gptr<void> self)	common/w_single_access_leaves.cpp	literal; single JR-delay-slot memory access with its observed signed displacement	zero-cycles
+Game_StoreReturnValue_C04183	C04183	i32(gptr<void> self)	common/w_delay_slot_store_leaves.cpp	literal; addiu result returned and stored in the JR delay slot	zero-cycles
+Game_StoreReturnValue_C06502	C06502	i32(gptr<void> self)	common/w_delay_slot_store_leaves.cpp	literal; addiu result returned and stored in the JR delay slot	zero-cycles
+Game_StoreReturnValue_C06490	C06490	i32(gptr<void> self)	common/w_delay_slot_store_leaves.cpp	literal; addiu result returned and stored in the JR delay slot	zero-cycles
+Game_StoreReturnValue_C06497	C06497	i32(gptr<void> self)	common/w_delay_slot_store_leaves.cpp	literal; addiu result returned and stored in the JR delay slot	zero-cycles
+Game_StoreReturnValue_C01897	C01897	i32(gptr<void> self)	common/w_delay_slot_store_leaves.cpp	literal; addiu result returned and stored in the JR delay slot	zero-cycles
+Game_StoreReturnValue_C06512	C06512	i32(gptr<void> self)	common/w_delay_slot_store_leaves.cpp	literal; addiu result returned and stored in the JR delay slot	zero-cycles
+Common_StoreReturnValue_C00408	C00408	i32(gptr<void> self)	common/w_delay_slot_store_leaves.cpp	literal; addiu result returned and stored in the JR delay slot	zero-cycles
+Game_StoreReturnValue_C02585	C02585	i32(gptr<void> self)	common/w_delay_slot_store_leaves.cpp	literal; addiu result returned and stored in the JR delay slot	zero-cycles
+Game_StoreReturnValue_C04173	C04173	i32(gptr<void> self)	common/w_delay_slot_store_leaves.cpp	literal; addiu result returned and stored in the JR delay slot	zero-cycles
+Game_StoreReturnValue_C01892	C01892	i32(gptr<void> self)	common/w_delay_slot_store_leaves.cpp	literal; addiu result returned and stored in the JR delay slot	zero-cycles
+Game_StoreReturnValue_C02956	C02956	i32(gptr<void> self)	common/w_delay_slot_store_leaves.cpp	literal; addiu result returned and stored in the JR delay slot	zero-cycles
+Game_Bit7At48_C03618	C03618	u8(gptr<void> self)	common/w_scalar_v0_math.cpp	literal; unsigned byte bit 7 at offset 0x48	zero-cycles
+Game_Bit7At4_C03958	C03958	u8(gptr<void> self)	common/w_scalar_v0_math.cpp	literal; unsigned byte bit 7 at offset 4	zero-cycles
+Game_HasFlag2At8_C04537	C04537	u32(gptr<void> self)	common/w_scalar_v0_math.cpp	literal; halfword bit 1 test at offset 8	zero-cycles
+Game_AddressConstant_C05701	C05701	gptr<void>()	common/w_scalar_v0_math.cpp	literal; LUI plus ADDIU address constant per disc	zero-cycles
+Game_IsWord48InRange_C02032	C02032	u32(gptr<void> self)	common/w_scalar_v0_math.cpp	literal; unsigned compare of signed-word load adjusted by -4 at offset 0x48	zero-cycles
+Common_GetNotSignBit7840_C06707	C06707	u32(gptr<void> self)	common/w_scalar_v0_math.cpp	literal; returns one when word bit 31 at offset 0x7840 is clear	zero-cycles
+Game_IsPositive1C0C_C03279	C03279	u32(gptr<void> self)	common/w_scalar_v0_math.cpp	literal; signed positive test of word at offset 0x1c0c	zero-cycles
+Game_IsNonzero5C_C03680	C03680	u32(gptr<void> self)	common/w_scalar_v0_math.cpp	literal; unsigned nonzero test on sign-extended word at offset 0x5c	zero-cycles
+Common_IsWord100One_C00407	C00407	u32(gptr<void> self)	common/w_scalar_v0_math.cpp	literal; word equals one at offset 0x100	zero-cycles
+Game_GetBit0OfWordB60C60	C01985	u32(gptr<void> self)	game/w_scalar_v0_bits.cpp	literal; scalar bit extraction from instruction listing	zero-cycles
+Game_GetBit0OfWord48_C03658	C03658	u32(gptr<void> self)	game/w_scalar_v0_bits.cpp	literal; scalar bit extraction from instruction listing	zero-cycles
+Game_GetBit0OfWord4	C03956	u32(gptr<void> self)	game/w_scalar_v0_bits.cpp	literal; scalar bit extraction from instruction listing	zero-cycles
+Game_GetBit2OfWord4	C03957	u32(gptr<void> self)	game/w_scalar_v0_bits.cpp	literal; scalar bit extraction from instruction listing	zero-cycles
+Game_GetBit2OfWord6C	C01520	u32(gptr<void> self)	game/w_scalar_v0_bits.cpp	literal; scalar bit extraction from instruction listing	zero-cycles
+Game_GetBit1OfWordB60C60	C01987	u32(gptr<void> self)	game/w_scalar_v0_bits.cpp	literal; scalar bit extraction from instruction listing	zero-cycles
+Game_GetBit2OfWordB60C60	C01989	u32(gptr<void> self)	game/w_scalar_v0_bits.cpp	literal; scalar bit extraction from instruction listing	zero-cycles
+Game_GetBit3OfWordB60C60	C01991	u32(gptr<void> self)	game/w_scalar_v0_bits.cpp	literal; scalar bit extraction from instruction listing	zero-cycles
+Game_GetBit4OfWordB60C60	C01993	u32(gptr<void> self)	game/w_scalar_v0_bits.cpp	literal; scalar bit extraction from instruction listing	zero-cycles
+Game_GetBit5OfWordB60C60	C01995	u32(gptr<void> self)	game/w_scalar_v0_bits.cpp	literal; scalar bit extraction from instruction listing	zero-cycles
+Game_GetBit3OfWord48	C03624	u32(gptr<void> self)	game/w_scalar_v0_bits.cpp	literal; scalar bit extraction from instruction listing	zero-cycles
+Game_GetBit1OfWord4	C03963	u32(gptr<void> self)	game/w_scalar_v0_bits.cpp	literal; scalar bit extraction from instruction listing	zero-cycles
+Common_GetBit3OfWord7878	C06703	u32(gptr<void> self)	game/w_scalar_v0_bits.cpp	literal; scalar bit extraction from instruction listing	zero-cycles
+Common_GetBit2OfWord7878	C06704	u32(gptr<void> self)	game/w_scalar_v0_bits.cpp	literal; scalar bit extraction from instruction listing	zero-cycles
+Game_GetBitOfWord7C	C03858	u32(gptr<void> self, u32 shift)	game/w_scalar_v0_bits.cpp	literal; scalar bit extraction from instruction listing	zero-cycles
+Common_ClearWords_8_0_4_C00271	C00271	void(gptr<void> self)	common/w_scalar_v0_stores.cpp	literal; stores zero at +8, +0, then +4 in the JR delay slot	zero-cycles
+Game_InitSceneConfig_C01091	C01091	u32(gptr<void> self)	common/w_scalar_v0_stores.cpp	literal; clears +0x10 and +0xc, then stores the per-disc vtable address at +4 and returns it	zero-cycles
+Game_StoreThreeWords_C01224	C01224	void(gptr<void> self, u32 a1, u32 a2, u32 a3)	common/w_scalar_v0_stores.cpp	literal; stores a3, a1, then a2 in the JR delay slot at per-disc offsets	zero-cycles
+Game_InitSceneGameOver_C01311	C01311	u32(gptr<void> self)	common/w_scalar_v0_stores.cpp	literal; clears +0xc and +8, then stores and returns the per-disc vtable address at +4	zero-cycles
+Game_InitByteFields_C01566	C01566	i32(gptr<void> self)	common/w_scalar_v0_stores.cpp	literal; returns one and writes bytes at +0xa, +9, +0, +1, then +8 in the JR delay slot	zero-cycles
+Game_ClearThreeWords_C01756	C01756	void(gptr<void> self)	common/w_scalar_v0_stores.cpp	literal; clears +0x164, +0xaa4/+0xbb0, then +0xaa8/+0xbb4 in the JR delay slot	zero-cycles
+Game_ClearWords184And164_C01832	C01832	void(gptr<void> self)	common/w_scalar_v0_stores.cpp	literal; clears +0x184, then +0x164 in the JR delay slot	zero-cycles
+Game_SetTwoWordsOne_C01910	C01910	i32(gptr<void> self)	common/w_scalar_v0_stores.cpp	literal; returns one and stores it at per-disc offsets in order, including the lower-field delay-slot store	zero-cycles
+Game_ClearAndSetWords_C02108	C02108	i32(gptr<void> self)	common/w_scalar_v0_stores.cpp	literal; returns one, clears the higher per-disc field, and stores one at the lower field in the JR delay slot	zero-cycles
+Game_StoreAndClearWords_C03198	C03198	void(gptr<void> self, u32 value)	common/w_scalar_v0_stores.cpp	literal; stores a1 at +0x16b4, then clears +0x16a8 in the JR delay slot	zero-cycles
+Game_SetWordBit2_C03952	C03952	i32(gptr<void> self)	common/w_scalar_v0_stores.cpp	literal; returns the sign-extended old +4 word with bit 2 set and stores it in the JR delay slot	zero-cycles
+Game_SetWordBit8_C03953	C03953	i32(gptr<void> self)	common/w_scalar_v0_stores.cpp	literal; returns the sign-extended old +4 word with bit 8 set and stores it in the JR delay slot	zero-cycles
+Unknown_StoreWord50ReturnOld_C05102	C05102	i32(gptr<void> self, u32 value)	common/w_scalar_v0_stores.cpp	literal; returns the sign-extended old +0x50 word and stores a1 there in the JR delay slot	zero-cycles
+CConfigWinBase::vfn_2	C06249	void(gptr<void> self)	common/w_scalar_v0_stores.cpp	literal; vtable name hint; clears +0x14, +8, then +0xc in the JR delay slot	zero-cycles
+Game_InitSceneOmake_C06760	C06760	u32(gptr<void> self)	common/w_scalar_v0_stores.cpp	literal; clears +0xc and +8, then stores and returns the per-disc vtable address at +4	zero-cycles
+Game_SetWordAB4ToOne_C06868	C06868	u32(gptr<void> self)	common/w_scalar_v0_stores.cpp	literal; stores and returns one in the JR delay slot	zero-cycles
+Game_ClearHalfAndThreeWords_C07192	C07192	void(gptr<void> self)	common/w_scalar_v0_stores.cpp	literal; clears halfword +0x36, words +0/+4/+8, then halfword +0x34 in the JR delay slot	zero-cycles
+Game_InitSceneTutorial_C07290	C07290	u32(gptr<void> self)	common/w_scalar_v0_stores.cpp	literal; clears +0xc and +8, then stores and returns the per-disc vtable address at +4	zero-cycles
+Common_StoreGlobalHalfword_C05038	C05038	i32(u32 value)	common/w_global_word_leaves.cpp	literal; Stores the low halfword and returns the LUI value.	zero-cycles
+Common_StoreGlobalWord_C05039	C05039	i32(u32 value)	common/w_global_word_leaves.cpp	literal; Stores the low word and returns the LUI value.	zero-cycles
+Common_LoadGlobalWord_C00825	C00825	i32()	common/w_global_word_leaves.cpp	literal; Loads a signed global word and leaves the LUI value in v1.	zero-cycles
+Game_LoadGlobalWord_C02715	C02715	i32()	common/w_global_word_leaves.cpp	literal; Loads a signed global word and leaves the LUI value in v1.	zero-cycles
+Game_LoadGlobalWord_C06939	C06939	i32()	common/w_global_word_leaves.cpp	literal; Loads a signed global word and leaves the LUI value in v1.	zero-cycles
+Common_StoreGlobalWord_C05041	C05041	i32(u32 value)	common/w_global_word_leaves.cpp	literal; Stores the low word and returns the LUI value.	zero-cycles
+Game_StoreGlobalWord_C06940	C06940	i32(u32 value)	common/w_global_word_leaves.cpp	literal; Stores the low word and returns the LUI value.	zero-cycles
+Game_StoreGlobalWord_C07213	C07213	i32(u32 value)	common/w_global_word_leaves.cpp	literal; Stores the low word and returns the LUI value.	zero-cycles
+Axl_SetStateFlag20	C04754	i32()	common/w_straight_memory_leaves.cpp	literal; Set the flag bit and preserve the return word and v1 left by the original	zero-cycles
+Axl_SetStateFlag40	C04755	i32()	common/w_straight_memory_leaves.cpp	literal; Set the flag bit and preserve the return word and v1 left by the original	zero-cycles
+Axl_SetStateFlag80	C04756	i32()	common/w_straight_memory_leaves.cpp	literal; Set the flag bit and preserve the return word and v1 left by the original	zero-cycles
+Axl_SetStateFlag100	C04757	i32()	common/w_straight_memory_leaves.cpp	literal; Set the flag bit and preserve the return word and v1 left by the original	zero-cycles
+Axl_SetStateFlag200	C04758	i32()	common/w_straight_memory_leaves.cpp	literal; Set the flag bit and preserve the return word and v1 left by the original	zero-cycles
+Common_StoreStaticAddress_C01335	C01335	void(gptr<void> self)	common/w_straight_memory_leaves.cpp	literal; Write the static address to the object in the return delay slot	zero-cycles
+Common_StoreStaticAddress_C06657	C06657	void(gptr<void> self)	common/w_straight_memory_leaves.cpp	literal; Write the static address to the object in the return delay slot	zero-cycles
+Common_StoreStaticAddress_C06660	C06660	void(gptr<void> self)	common/w_straight_memory_leaves.cpp	literal; Write the static address to the object in the return delay slot	zero-cycles
+Common_StoreStaticAddress_C06672	C06672	void(gptr<void> self)	common/w_straight_memory_leaves.cpp	literal; Write the static address to the object in the return delay slot	zero-cycles
+Game_ReadObjectWord_C01548	C01548	i32(gptr<void> self)	common/w_straight_memory_leaves.cpp	literal; Read the signed word at the object-relative offset assembled by LUI and LW	zero-cycles
+Game_ReadObjectWord_C01549	C01549	i32(gptr<void> self)	common/w_straight_memory_leaves.cpp	literal; Read the signed word at the object-relative offset assembled by LUI and LW	zero-cycles
+Game_ReadObjectWord_C01550	C01550	i32(gptr<void> self)	common/w_straight_memory_leaves.cpp	literal; Read the signed word at the object-relative offset assembled by LUI and LW	zero-cycles
+Game_ReadObjectWord_C01551	C01551	i32(gptr<void> self)	common/w_straight_memory_leaves.cpp	literal; Read the signed word at the object-relative offset assembled by LUI and LW	zero-cycles
+Game_GetEnemyUnitModelField_C06472	C06472	gptr<void>(gptr<void> self)	common/w_straight_memory_leaves.cpp	literal; Follow the CEnemyUnitModel member pointers and apply the return delay-slot offset	zero-cycles
+Game_GetEnemyUnitModelField_C06473	C06473	gptr<void>(gptr<void> self)	common/w_straight_memory_leaves.cpp	literal; Follow the CEnemyUnitModel member pointers and apply the return delay-slot offset	zero-cycles
+Game_GetEnemyUnitModelField_C06476	C06476	gptr<void>(gptr<void> self)	common/w_straight_memory_leaves.cpp	literal; Follow the CEnemyUnitModel member pointers and apply the return delay-slot offset	zero-cycles
+Common_ClearNonTwoState_C00499	C00499	void(gptr<void> slot)	common/w_caller_unlock_leaves.cpp	literal; clears the pointed-to object's state unless it is 2	zero-cycles
+Common_CheckOptionalTypeFive_C00827	C00827	u32(gptr<void> slot)	common/w_caller_unlock_leaves.cpp	literal; accepts null or type 5 with flag 0x100 clear	zero-cycles
+Game_GetSelectedWord54_C01497	C01497	i32(gptr<void> self)	common/w_caller_unlock_leaves.cpp	literal; indexed word at +0x54, or -1 for a negative selector	zero-cycles
+Game_StoreGlobalWord_C01969	C01969	void(u32 a0, u32 a1)	common/w_caller_unlock_leaves.cpp	literal; stores a per-disc argument to an absolute state word	zero-cycles
+Game_SetFloat90Start_C02281	C02281	void(gptr<void> self, f32 t)	common/w_caller_unlock_leaves.cpp	literal; sets float +0x90 and resets +0x94 with flag +0x98 set	zero-cycles
+Game_SetFloat90And94_C02282	C02282	void(gptr<void> self, f32 t)	common/w_caller_unlock_leaves.cpp	literal; sets float +0x90 and +0x94 and clears +0x98	zero-cycles
+Game_SetObjectWordBit2_C03319	C03319	void(gptr<void> self, u64 enabled)	common/w_caller_unlock_leaves.cpp	literal; tests the complete a1 register to set or clear bit 2	zero-cycles
+Sce_UnlinkNodeAndClearPrev_C05999	C05999	gptr<void>(gptr<void> self)	common/w_caller_unlock_leaves.cpp	literal; updates neighbor links and clears the previous pointer before returning the next pointer	zero-cycles
+Game_NoOp_C02105	C02105	void()	common/w_caller_unlock_leaves.cpp	literal; returns immediately at this separate guest entry	zero-cycles
+Game_ClearWordsC4And8_C03226	C03226	void(gptr<void> self)	common/w_caller_unlock_leaves.cpp	literal; clears words at +0xc, +4 and +8	zero-cycles
+Game_GetIndexedWord_C03252	C03252	u32(gptr<void> self, i32 index)	common/w_caller_unlock_leaves.cpp	literal; reads an indexed word with 32-bit pointer arithmetic	zero-cycles
+Axl_ReturnOne_C07263	C07263	i32()	common/w_caller_unlock_leaves.cpp	literal; returns one in the delay slot	zero-cycles

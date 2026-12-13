@@ -3,6 +3,7 @@
 // Names: SDK symbol database matches where there are some (memclr, sceMpegAddCallback, sceMpegClearRefBuff, sceFsReset,
 // sceSifLoadFileReset, _sceVu0ecossin), otherwise descriptive Sce_ names.
 #include "ga2gen.h"
+#include "ga2/leaf_branch.h"
 
 #include "ga2/data_addr_n5_v.h"
 #include "ga2/data_addr_wave_t21.h"
@@ -205,6 +206,7 @@ int32_t Sce_InitNodeList64()
 // lui/addiu leaves it. The static helper of n5v_vu0.cpp computes the same vector state.
 void _sceVu0ecossin(uint64_t a0, uint64_t a1, uint64_t a2, int64_t a3)
 {
+    recordLeafBranch(kAddr__sceVu0ecossin, a3 ? 0x58u : 0x60u);
     (void)a0;
     (void)a1;
     (void)a2;
