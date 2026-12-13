@@ -29,7 +29,14 @@ struct StockCase {
     uint32_t grandparentName;
     PS2Runtime::RecompiledFunction stock;
     PS2Runtime::RecompiledFunction native;
+    std::array<uint64_t, 3> args{};
+    std::array<uint32_t, 4> inputWords{};
 };
+GA2_END_DISC_NS
+
+GA2_BEGIN_DISC_NS
+int32_t Axl_CopySelectedWord_C04624(uint64_t selector, ::ga2::gptr<void> out);
+int32_t Axl_FrontierFlag_C04989(uint64_t output, uint64_t flags, uint64_t optional);
 GA2_END_DISC_NS
 
 #include "ga2_derived_rtti_stock.inc"
@@ -77,7 +84,8 @@ namespace {
         std::array<uint32_t, 5> object{};
         std::array<uint32_t, 5> parent{};
         std::array<uint32_t, 5> grandparent{};
-        std::array<uint64_t, 6> frame{};
+        std::array<uint32_t, 4> frontierWords{};
+        std::array<uint64_t, 8> frame{};
         uint64_t cycles{};
         bool halted{};
     };
@@ -94,6 +102,9 @@ namespace {
             std::memcpy(out.parent.data(), ram + g_case->parent - 4u, sizeof(out.parent));
         if (g_case->grandparent)
             std::memcpy(out.grandparent.data(), ram + g_case->grandparent - 4u, sizeof(out.grandparent));
+        if (std::strcmp(g_case->cluster, "C04989") == 0)
+            for (size_t i = 0; i < out.frontierWords.size(); ++i)
+                out.frontierWords[i] = ::ga2::load<uint32_t>(kFrontierWordAddresses[i]);
         std::memcpy(out.frame.data(), ram + kStack - sizeof(out.frame), sizeof(out.frame));
         out.cycles = runtime->eeScheduler().eeCycleCount();
         out.halted = true;
@@ -113,6 +124,12 @@ namespace {
         ::ga2::abi::setScalarReg(initial.r[31], kReturn);
         initial.pc = test.pc;
         initial.branch_pc = 0x0000ffdcu;
+        if (std::strcmp(test.cluster, "C04989") == 0)
+        {
+            ::ga2::abi::setScalarReg(initial.r[4], test.args[0]);
+            ::ga2::abi::setScalarReg(initial.r[5], test.args[1]);
+            ::ga2::abi::setScalarReg(initial.r[6], test.args[2]);
+        }
         auto &scheduler = runtime.eeScheduler();
         scheduler.reset(ram, initial);
         if (scenario.checkpointAt)
@@ -127,6 +144,14 @@ namespace {
         if (test.grandparent)
             std::memcpy(ram + test.grandparent - 4u, grandparent.data(), sizeof(grandparent));
         std::memset(ram + kStack - sizeof(out.frame), 0x25, sizeof(out.frame));
+        if (std::strcmp(test.cluster, "C04989") == 0)
+        {
+            for (size_t i = 0; i < test.inputWords.size(); ++i)
+                ::ga2::store<uint32_t>(kFrontierWordAddresses[i], test.inputWords[i]);
+            for (size_t i = 0; i < 15u; ++i)
+                ::ga2::store<uint32_t>(kFrontierDispatchTable + static_cast<uint32_t>(i * 4u),
+                                       kFrontierDispatchTargets[i]);
+        }
         g_case = &test;
         g_outcome = &out;
         scheduler.run();
@@ -137,7 +162,42 @@ namespace {
 
     bool sameResult(const StockCase &test, const Scenario &scenario, const Outcome &stock, const Outcome &native)
     {
-        if (std::strcmp(test.cluster, "C06188") == 0)
+        if (std::strcmp(test.cluster, "C04989") == 0)
+        {
+            const uint64_t flags = test.args[1];
+            uint32_t expected = static_cast<uint32_t>(flags);
+            if ((flags & 1u) == 0u)
+            {
+                expected = (expected & ~3u) | 2u;
+                if (test.inputWords[0] != 1u)
+                    expected = (expected & ~3u) | 1u;
+                else if (test.inputWords[1] == 1u)
+                    expected |= 4u;
+            }
+            if (flags & 0x800u)
+            {
+                expected &= ~0x800u;
+                if (test.inputWords[2] == 1u)
+                    expected |= 0x800u;
+            }
+            if (flags & 0x100u)
+            {
+                expected &= ~0x100u;
+                if (test.inputWords[3] == 1u)
+                    expected |= 0x100u;
+            }
+            const uint32_t output = static_cast<uint32_t>(test.args[0]);
+            const uint32_t optional = static_cast<uint32_t>(test.args[2]);
+            return stock.halted && native.halted &&
+                std::memcmp(&stock.context, &native.context, kGuestContextSize) == 0 &&
+                stock.frame == native.frame && stock.object == native.object &&
+                stock.frontierWords == native.frontierWords && stock.cycles == native.cycles &&
+                _mm_cvtsi128_si64(stock.context.r[2]) == 1u && stock.context.pc == kHalt &&
+                stock.context.branch_pc == test.pc + 0x100u && !stock.context.in_delay_slot &&
+                stock.object[1] == expected &&
+                (optional == 0u || (optional == output + 4u && stock.object[2] == 1u));
+        }
+        if (test.parent == 0u)
             return stock.halted && native.halted &&
                 std::memcmp(&stock.context, &native.context, kGuestContextSize) == 0 &&
                 stock.frame == native.frame && stock.object == native.object &&
@@ -177,14 +237,26 @@ namespace {
                 stock.grandparent[0] == 0x52234567u && stock.grandparent[3] == 0x63112233u &&
                 stock.grandparent[4] == 0x55555666u;
         }
+        const bool recoveredGuarded = std::strcmp(test.cluster, "C06132") == 0 ||
+                                      std::strcmp(test.cluster, "C06204") == 0;
+        const bool childCold = scenario.initialGuard == 0u;
+        const bool parentCold = childCold && scenario.parentGuard == 0u;
+        const uint64_t baseCycles = recoveredGuarded
+            ? (!childCold ? 16u : parentCold ? 32u : 24u)
+            : scenario.baseCycles;
+        const uint32_t returnOffset = recoveredGuarded ? 0x6cu : 0x48u;
+        const bool nestedMemory = !recoveredGuarded ||
+            (stock.parent[1] == (parentCold ? test.parentName : scenario.parentGuard) &&
+             stock.parent[2] == (parentCold ? kData_VtblUserTypeInfo_2d66e0 : 0x40012345u) &&
+             stock.object[3] == (childCold ? test.parent : 0x23112233u));
         return stock.halted && native.halted &&
             std::memcmp(&stock.context, &native.context, kGuestContextSize) == 0 &&
             stock.frame == native.frame && stock.object == native.object && stock.parent == native.parent &&
-            stock.grandparent == native.grandparent &&
+            stock.grandparent == native.grandparent && nestedMemory &&
             stock.cycles == native.cycles &&
-            (scenario.checkpointAt ? stock.cycles > scenario.baseCycles : stock.cycles == scenario.baseCycles) &&
+            (scenario.checkpointAt ? stock.cycles > baseCycles : stock.cycles == baseCycles) &&
             _mm_cvtsi128_si64(stock.context.r[2]) == test.object && stock.context.pc == kHalt &&
-            stock.context.branch_pc == test.pc + 0x48u && !stock.context.in_delay_slot &&
+            stock.context.branch_pc == test.pc + returnOffset && !stock.context.in_delay_slot &&
             stock.object[1] == (scenario.initialGuard ? scenario.initialGuard : test.name) &&
             stock.object[3] == (scenario.initialGuard ? 0x23112233u : test.parent) &&
             stock.object.front() == 0x12234567u && stock.object.back() == 0x11111222u &&
@@ -222,7 +294,7 @@ int runDerivedRttiStockProof()
                              stock.context.branch_pc, native.context.branch_pc);
             ++failures;
         };
-        if (std::strcmp(test.cluster, "C06188") == 0)
+        if (test.parent == 0u)
             for (const auto &scenario : kCameraScenarios)
                 check(scenario);
         else
@@ -230,6 +302,35 @@ int runDerivedRttiStockProof()
                 check(scenario);
         if (std::strcmp(test.cluster, "C06505") == 0)
             check(kDeepParentWarmGrandparent);
+    }
+    const Scenario frontierScenario{"frontier flag", 0, 0, 0, 0, 0};
+    for (const auto &test : kFrontierCases)
+    {
+        ++comparisons;
+        Outcome stock{}, native{};
+        if (run(runtime, test, frontierScenario, test.stock, stock) &&
+            run(runtime, test, frontierScenario, test.native, native) &&
+            sameResult(test, frontierScenario, stock, native))
+            continue;
+        if (failures < 12)
+        {
+            std::fprintf(stderr, "flags=%llx out=%x/%x extra=%x/%x frame=%d context=%d words=%d\n",
+                         static_cast<unsigned long long>(test.args[1]), stock.object[1], native.object[1],
+                         stock.object[2], native.object[2], stock.frame == native.frame,
+                         std::memcmp(&stock.context, &native.context, kGuestContextSize) == 0,
+                         stock.frontierWords == native.frontierWords);
+            for (unsigned i = 0; i < 32; ++i)
+                if (std::memcmp(&stock.context.r[i], &native.context.r[i], 16))
+                    std::fprintf(stderr, "r%u %llx/%llx\n", i,
+                        static_cast<unsigned long long>(_mm_cvtsi128_si64(stock.context.r[i])),
+                        static_cast<unsigned long long>(_mm_cvtsi128_si64(native.context.r[i])));
+        }
+        if (failures < 12)
+            std::fprintf(stderr, "%s %s frontier: halted=%d/%d cycles=%llu/%llu branch=%08x/%08x\n",
+                         GA2_DISC_NAME, test.cluster, stock.halted, native.halted,
+                         static_cast<unsigned long long>(stock.cycles), static_cast<unsigned long long>(native.cycles),
+                         stock.context.branch_pc, native.context.branch_pc);
+        ++failures;
     }
     std::printf("%s derived RTTI wrappers: %zu stock comparisons, %zu failed\n",
                 GA2_DISC_NAME, comparisons, failures);

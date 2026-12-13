@@ -20,6 +20,8 @@ if(GA2D_DERIVED_RTTI_STOCK_PROOF AND TARGET ps2_runtime)
         add_executable(${_target} EXCLUDE_FROM_ALL
             "${GA2D_ROOT}/tests/directed/derived_rtti_stock_proof.cpp"
             "${GA2D_ROOT}/src/common/w_derived_rtti.cpp"
+            "${GA2D_ROOT}/src/axl/w_frontier_flag.cpp"
+            "${GA2D_ROOT}/src/axl/w_frontier_selected_word.cpp"
             "${GA2D_ROOT}/src/common/w_frontier_words.cpp"
             "${GA2D_ROOT}/src/common/w_derived_rtti_parents.cpp"
             "${GA2D_ROOT}/src/lib/w_camera_rtti_init.cpp"

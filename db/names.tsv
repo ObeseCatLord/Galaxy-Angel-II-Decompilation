@@ -492,8 +492,8 @@ AxlPlgGetPlugInTable	C04736	i32(gptr<u32> out)	common/n6f_small.cpp	name from th
 Axl_ComputeFrameWorldMatrices	C04995	i32(gptr<void> base)	axl/n6f_anim.cpp	descriptive name (assert string pFrame != NULL / AxlFrameGetWorld of axl_clump.h at line 0x225 inside): for each 0x90-byte entry of a frame table, world matrix (+0x50) = sceVu0MulMatrix(frame +0x70 of the entry's frame at +4, local matrix +0x10); returns 1; declines when an entry's frame pointer is null (assert)	fastpath
 Axl_GetListElementWord0	C04871	u32(gptr<void> obj, u32 n)	axl/n6f_node.cpp	descriptive name: first word of the n-th element of the circular node list at obj + 0x50 (list link at +0x10 of the element), 0 for a null element; declines where the original calls the assert handler (empty list, index beyond the list)	fastpath
 Axl_SetListElementWordC	C04875	u32(gptr<void> obj, u32 n, u32 value)	axl/n6f_node.cpp	descriptive name: stores value at +0xc of the n-th element of the circular node list at obj + 0x50, returns 1 (0 for a null element); declines where the original calls the assert handler	fastpath
-Libgcc_udivdi3	C06055	u64(u64 n, u64 d)	lib/n6f_libgcc.cpp	SDK symbol database match: __udivdi3 (libgcc2, udivmoddi4 on 32-bit words); declines on d == 0 (divide trap)	fastpath
-Libgcc_umoddi3	C06056	u64(u64 n, u64 d)	lib/n6f_libgcc.cpp	SDK symbol database match: __umoddi3 (libgcc2, udivmoddi4 on 32-bit words); declines on d == 0 (divide trap)	fastpath
+Libgcc_udivdi3	C06055	u64(u64 n, u64 d)	lib/n6f_libgcc.cpp	literal; unsigned 64-bit quotient and guest divide trap
+Libgcc_umoddi3	C06056	u64(u64 n, u64 d)	lib/n6f_libgcc.cpp	literal; unsigned 64-bit remainder, guest stack slot and divide trap
 AxlFixedMemPool_Free	C04826	void(gptr<void> pool, gptr<void> p)	axl/n6f_pool.cpp	name from the assert string AxlFixedMemPool_Free (clusters.tsv name_hint); pushes block p on the pool's free list (+0x10, count at +0xc); declines when p is not a block of the pool (assert)	fastpath
 Game_FreePoolBlockD4	C04149	void(gptr<void> obj, gptr<void> p)	axl/n6f_pool.cpp	descriptive name: AxlFixedMemPool_Free(obj + 0xd4, p) (a1 passes through); declines like C04826	fastpath
 AxlFixedMemPool_IsBlock	C04829	u32(gptr<void> pool, u32 p)	axl/n6g_pool.cpp	descriptive name: p is a block address of the pool (+0 first, +4 size, +8 count); the divide trap is unreachable (size 0 fails the range test first)	
@@ -2068,7 +2068,7 @@ Game_IsWord74NonNegative_C03955	C03955	u32(gptr<void> self)	game/w_t29_leaves.cp
 Game_CopyPostEffectRecord_C01583	C01583	u32(gptr<void> self, u32 a1, u32 a2)	game/w_t29_copy.cpp	literal; copies the selected 0x124-byte record and stores the key halfwords; out-of-range leaves the sum in v0
 Game_SelectPostEffectEntryRange_C01799	C01799	i64(gptr<void> self, u64 selection, gptr<u32> outFirst, gptr<u32> outEnd, gptr<i32> outSum, u64 ring)	game/w_t29_ring.cpp	literal; selection and ring are full-width tests; returns -1 for any kept bit-1 record, else the kept weight sum
 Game_GetWord48Bit1_C03606	C03606	u32(gptr<void> self)	game/w_t29_flag.cpp	literal; returns bit 1 of word +0x48
-Game_InitPostEffectSaveRecord_C06787	C06787	void(gptr<void> self)	game/w_t29_saveload.cpp	literal; clears the embedded buffers and initializes 32 adjacent halfword pairs
+Game_InitPostEffectSaveRecord_C06787	C06787	void(gptr<void> self)	game/w_t29_saveload.cpp	literal; clears the embedded buffers and initializes 32 adjacent halfword pairs	selftimed
 Game_HideSavedCgEntry_C01893	C01893	u32(gptr<void> self)	game/w_t29_cg.cpp	literal; hides self+0x160 and returns Cg_SetVisible's result
 Game_UpdateCgPairAndStep_C03387	C03387	void(gptr<void> self, f32 x, f32 y, f32 target)	game/w_t29_cganim.cpp	literal; target zero clears the pair record and steps with zero delta; nonzero target copies the indexed pair
 Game_CountSelectedRangeEntries_C06827	C06827	i32(gptr<void> self, u64 selection, u64 ring)	game/w_t29_range_count.cpp	literal; counts selected range flags after the C06825 selector cleans bit 3
@@ -2352,3 +2352,51 @@ Common_C05726	C05726	u32(u64 bits)	common/w_short_b6.cpp	literal; returns 1 for 
 Common_C05855	C05855	void(i32 index)	common/w_short_b6.cpp	literal; SDK symbol sceSifRemoveCmdHandler; clears selected 12-byte record word	zero-cycles
 Game_StoreTriples_C02945	C02945	void(gptr<void> self, u32 value, u64 flag, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f)	game/w_short_b7.cpp	literal; conditional stores from f12 through f17	zero-cycles
 Game_LoadPair_C03479	C03479	u32(gptr<void> base, u64 unused, gptr<f32> first, gptr<f32> second)	game/w_short_b7.cpp	literal; split entry with incoming v1 displacement	zero-cycles
+Common_C00371	C00371	i32(gptr<void> list, gptr<const char> key, gptr<const void> value)	common/w_link_order.cpp	C00371 shared listing update; native callee C05671 Libc_strcmp	selftimed
+Common_C00386	C00386	i32(gptr<void> list, gptr<const char> key, i32 value)	common/w_link_order.cpp	C00386 stores its scalar argument in a guest frame then calls C00371	selftimed
+Common_C00387	C00387	i32(gptr<void> list, gptr<const char> key, f32 value)	common/w_link_order.cpp	C00387 stores its float argument in a guest frame then calls C00371	selftimed
+Game_ProjectObjectPoint	C02356	gptr<void>(u64 unk_a0, gptr<void> screenOut, gptr<void> pointOut, gptr<void> table, u32 index)	game/w_c02356_project.cpp	literal; projection and matrix transform; charges generated C01738 JAL checkpoint	selftimed
+Game_ProjectEmbeddedObjectPoint	C02225	u64(gptr<void> self, gptr<void> screenOut, gptr<void> pointOut, gptr<void> table, u32 index)	game/w_c02225_c06926_project_wrappers.cpp	literal; state-gated call to C02356 with generated JAL checkpoint	selftimed
+Game_ProjectRangedObjectPoint	C06926	u64(gptr<void> self, gptr<void> screenOut, gptr<void> pointOut, gptr<void> table, u32 index)	game/w_c02225_c06926_project_wrappers.cpp	literal; C06846-gated call to C02356 with generated JAL checkpoints	selftimed
+C00975	C00975	i32(gptr<const u8>)	common/w_c00975.cpp	literal; Four-byte guest key hash-chain lookup and node insertion; original symbol unknown	selftimed
+C00976	C00976	i32(gptr<const u32>,i32,gptr<void>)	common/w_c00975.cpp	literal; Initializes 4096 bucket heads and indexes contiguous four-byte keys; original symbol unknown	selftimed
+C00977	C00977	i32(gptr<const u8>,i32,gptr<void>)	common/w_c00975.cpp	literal; Initializes node records and indexes packed three-byte keys; original symbol unknown	selftimed
+Libc_strtol_r	C05679	i64(gptr<i32> reent, gptr<const char> string, gptr<gptr<const char>> end, i64 base)	lib/libc_strtol.cpp	literal; converts a guest signed long with end pointer and errno; models stock call and loop checkpoints	selftimed
+Libc_strtol	C05680	i64(gptr<const char> string, gptr<gptr<const char>> end, i64 base)	lib/libc_strtol.cpp	literal; uses the guest reentrancy structure and tail-calls the parser	selftimed
+Libc_strtoul_r	C05681	u64(gptr<i32> reent, gptr<const char> string, gptr<gptr<const char>> end, i64 base)	lib/libc_strtol.cpp	literal; SDK match for unsigned guest long conversion; models stock call and loop checkpoints	selftimed
+Libc_strtoul	C05682	u64(gptr<const char> string, gptr<gptr<const char>> end, i64 base)	lib/libc_strtol.cpp	literal; loads the guest reent and tail-calls C05681	selftimed
+Libc_PrintfExponent_C05688	C05688	i32(gptr<char> destination, i32 exponent, i32 marker)	lib/w_printf_exponent.cpp	literal; libc vfprintf exponent marker, sign and decimal digits; preserves two stock loop checkpoints	selftimed
+Common_DeviceControllerTypeInfo	C06132	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initialization through C05574 and C05573; explicit JAL dispatch charges	selftimed
+Common_SpaceSoundSourceControlImpTypeInfo	C06204	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initialization through C05574 and C05573; explicit JAL dispatch charges	selftimed
+Axl_FrontierFlag_C04989	C04989	i32(u64 output, u64 flags, u64 optional)	axl/w_frontier_flag.cpp	literal; 0x40 frame, four C04624 selections and ordered output stores	selftimed
+Common_TypeInfo_C06072	C06072	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tf13CSceneControl and original JAL checkpoint	selftimed
+Common_TypeInfo_C06088	C06088	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft13CListItemBase1Z11tagPRI_EXEC and original JAL checkpoint	selftimed
+Common_TypeInfo_C06089	C06089	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft14CSListItemBase1Z12tagDELAYTASK and original JAL checkpoint	selftimed
+Common_TypeInfo_C06131	C06131	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tf11CController and original JAL checkpoint	selftimed
+Common_TypeInfo_C06181	C06181	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CFixString2ZScSc_64_ and original JAL checkpoint	selftimed
+Common_TypeInfo_C06193	C06193	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tf14CAsmSeqManager and original JAL checkpoint	selftimed
+Common_TypeInfo_C06203	C06203	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tf24CSpaceSoundSourceControl and original JAL checkpoint	selftimed
+Common_TypeInfo_C06221	C06221	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tf18CSpaceSoundSource2 and original JAL checkpoint	selftimed
+Common_TypeInfo_C06222	C06222	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tf19CScreamSoundService and original JAL checkpoint	selftimed
+Common_TypeInfo_C06223	C06223	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tf20CScreamSoundService2 and original JAL checkpoint	selftimed
+Common_TypeInfo_C06224	C06224	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tf26CSpaceSoundSourceParamater and original JAL checkpoint	selftimed
+Common_TypeInfo_C06233	C06233	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CSingleton1Z13CGalaxyAngel2 and original JAL checkpoint	selftimed
+Common_TypeInfo_C06354	C06354	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tf15CSlgParticleObj and original JAL checkpoint	selftimed
+Common_TypeInfo_C06542	C06542	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded RTTI initializer __tft10CFixString2ZUsUs_30_ and original JAL checkpoint	selftimed
+C01449	C01449	void(gptr<void> self, i64 keyA, i64 keyB)	game/w_recovered_setup.cpp	literal; calls C01450 with marker 1	selftimed
+C01545	C01545	u32(gptr<void> self)	game/w_recovered_setup.cpp	literal; initializes the two embedded save-state objects in order	selftimed
+C01579	C01579	u32(gptr<void> self)	game/w_recovered_setup.cpp	literal; clears and seeds save-state defaults, resets state, then sums record sizes	selftimed
+C03984	C03984	u32(i32 kind)	game/w_recovered_setup.cpp	literal; selects record size and aligns to 16 bytes	selftimed
+C03994	C03994	u32()	game/w_recovered_setup.cpp	literal; sums table-driven record sizes after reserving the largest of the first three kinds	selftimed
+C07225	C07225	u32(gptr<void> self, u64 unk_a1, u64 mode, u64 unk_a3, gptr<void> event)	game/w_recovered_setup.cpp	literal; case 36 queries CG state or starts the counted color change	selftimed
+SetT2	C05989	void(u32 address, u32 value)	sdk/w_timer_set_t2.cpp	literal; SDK symbol match; COP0 and ERET pilot	selftimed
+Sce_SetTimer2Mode_C05991	C05991	void(u64 value)	sdk/w_timer_set_t2.cpp	literal; Timer 2 MODE MMIO alias	selftimed
+Sce_SetTimer2Compare_C05992	C05992	void(u64 value)	sdk/w_timer_set_t2.cpp	literal; Timer 2 COMPARE MMIO alias	selftimed
+Sce_SetTimer2Count_C05990	C05990	void(u64 value)	sdk/w_timer_set_t2.cpp	literal; Timer 2 COUNT MMIO alias	selftimed
+SetNextComp	C05997	void(u64 now)	sdk/w_timer_set_next_compare.cpp	literal; SDK symbol match; timer list scan, timed compare calls and uncharged inline tails	selftimed
+StartTimerSystemTime	C05995	i32()	sdk/w_timer_system_time_control.cpp	literal; libkernel SDK match; enables Timer 2 and schedules next compare	selftimed
+StopTimerSystemTime	C05996	i32()	sdk/w_timer_system_time_control.cpp	literal; libkernel SDK match; clears Timer 2 count enable	selftimed
+C04409	C04409	i32()	common/w_c04409.cpp	literal; owner and symbol unknown; checks the event queue, advances its byte index, wakes the selected thread and stores -1 as the result	selftimed
+WakeupThread	C05761	i32(u64 id)	sdk/w_wakeup_thread.cpp	literal; SDK WakeupThread numeric syscall 0x33	selftimed
+C05084	C05084	i32(gptr<void> self)	sdk/w_semaphore_wait_callers.cpp	literal; cluster identifier retained because no symbol name is recorded; waits, packs IPU DMA tags, and preserves the guest branch/checkpoint path	selftimed
+C05090	C05090	i32(gptr<void> self)	sdk/w_semaphore_wait_callers.cpp	literal; cluster identifier retained because no symbol name is recorded; waits, rounds the object byte count to a 0x400 boundary, then tail-dispatches SignalSema	selftimed

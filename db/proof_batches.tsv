@@ -147,3 +147,7 @@ wave9-callback	Deci2 receive events, ring cursors and packet sizes	630
 wave9-format-string	Diagnostic string width, alignment and precision	250
 leaf89-direct	Game, common and AXL leaves against original code	2944
 short100-direct	Short game and common functions across five discs	3224
+recovered-rtti-singletons	Fourteen type initializers, cold, warm and interrupted	210
+recovered-rtti-guards	Two guarded type initializers with six scenarios on five discs	60
+recovered-frontier-flag	Four-word flag updates with optional writes across five discs	25
+recovered-long-keys	Matching and differing 33-byte lookup keys across five discs	10

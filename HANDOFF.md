@@ -14,6 +14,26 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+The six Luna work groups in milestone-recovery use source 267c366 with runtime
+ccb3529. All 48 additions cover 233 disc entries. Both full runs passed 6,298,197
+checks. All 40 directed programs passed twice. Setup passed 192 comparisons twice
+and detected a corrupted branch on every disc. The 353 distinct saved calls
+from 1,162 files cover the arithmetic helpers only. No saved calls matched
+the 48 additions or C06787. Gameplay remains scheduled at 50%, 75% and 100%.
+
+The 2,187 RTTI and flag comparisons include 1,892 prior cases. Only 295 new
+cases and ten long-key comparisons were added to the directed ledger. Reserve
+C05508, C06055 and C06056 for fresh L1 checks. Their 15 historical records
+are in work/milestone-recovery/superseded.tsv and revision 8598444. C06787
+now accounts for its own timing and had no prior L1 passes.
+
+Keep work/milestone-recovery/{audit.py,offline.sha256,stock-inputs.sha256,
+fixtures.sha256,gaps.tsv} and the matching evidence. The later loader, SDK
+and GameFrame drafts in codex/milestone-recover-* remain uncredited.
+Use the integrated constructor epilogue resume path and updated C05671.
+
+## Previous offline integration
+
 The six Luna groups plus C02945 and C03479 and the recovered memory batch
 in milestone-short use source 6c85220 and runtime ccb3529. The 166 additions
 cover 733 disc entries. All 6,255,440 unit checks passed twice. The 100
@@ -830,10 +850,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2353 of 7380 (31.88%) |
-| Native code bytes | 11.79% |
-| Verified on every applicable disc (L1) | 956 functions, 5.83% of bytes |
-| Last merged wave | milestone-short (100 short functions and 66 memory and record functions), 2026-12-13 |
+| Native functions | 2401 of 7380 (32.53%) |
+| Native code bytes | 12.11% |
+| Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
+| Last merged wave | milestone-recovery (setup, lookup, projection, parsing, RTTI, timers and thread operations), 2026-12-13 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

@@ -646,12 +646,7 @@ float Libc_modff(float x, gptr<float> ip)
 
 // orig zettai 0x0025fa20, mugen-1 0x0027b588, mugen-2 0x002614d0, eigou-1 0x00288308, eigou-2 0x0027c5f8; cluster 5508
 // The compiler runtime's 64-bit multiply (low 64 bits of the product).
-uint64_t Libc_muldi3(uint64_t a, uint64_t b)
-{
-    return a * b;
-}
-// Nested software floating-point multiplication observes both multiply units.
-void Libc_Muldi3GuestEffects()
+static void applyMuldi3Effects(uint64_t lhs, uint64_t rhs)
 {
     auto &ctx = *::ga2::g_env.ctx;
     const auto read = [&](unsigned reg) { return static_cast<uint64_t>(_mm_cvtsi128_si64(ctx.r[reg])); };
@@ -659,7 +654,6 @@ void Libc_Muldi3GuestEffects()
     const auto signExtend = [](uint32_t word) {
         return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(word)));
     };
-    const uint64_t lhs = read(4), rhs = read(5);
     const uint32_t lhsLow = static_cast<uint32_t>(lhs), rhsLow = static_cast<uint32_t>(rhs);
     const uint64_t lowProduct = static_cast<uint64_t>(lhsLow) * rhsLow;
     const auto crossProduct = [](uint32_t first, uint32_t second) {
@@ -673,7 +667,7 @@ void Libc_Muldi3GuestEffects()
     ctx.lo1 = signExtend(static_cast<uint32_t>(secondary));
     ctx.hi1 = signExtend(static_cast<uint32_t>(secondary >> 32u));
 
-    put(2, Libc_muldi3(lhs, rhs));
+    put(2, lhs * rhs);
     put(3, signExtend(static_cast<uint32_t>(primary + secondary)));
     put(4, ctx.lo1);
     put(5, 0xffffffff00000000ull);
@@ -684,5 +678,20 @@ void Libc_Muldi3GuestEffects()
     ctx.branch_pc = kAddr_Libc_muldi3 + 0x6cu;
     ctx.pc = static_cast<uint32_t>(read(31));
     ctx.in_delay_slot = false;
+}
+
+uint64_t Libc_muldi3(uint64_t a, uint64_t b)
+{
+    if (auto *ctx = ::ga2::g_env.ctx; ctx && ctx->pc == kAddr_Libc_muldi3)
+        applyMuldi3Effects(a, b);
+    return a * b;
+}
+
+// Nested software floating-point multiplication observes both multiply units.
+void Libc_Muldi3GuestEffects()
+{
+    auto &ctx = *::ga2::g_env.ctx;
+    applyMuldi3Effects(static_cast<uint64_t>(_mm_cvtsi128_si64(ctx.r[4])),
+                       static_cast<uint64_t>(_mm_cvtsi128_si64(ctx.r[5])));
 }
 GA2_END_DISC_NS

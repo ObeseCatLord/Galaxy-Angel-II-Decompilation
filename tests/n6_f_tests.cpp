@@ -1,6 +1,5 @@
-// Art-free tests of the N6 group F natives (compiled once per disc): the fast-path natives (accepted paths against independent
-// models; every decline condition: a declining call throws ga2::abi::Declined and must leave guest memory untouched) and the
-// ordinary natives of the group. The real check against the original code is the lockstep harness (L1).
+// Art-free tests of the N6 group F natives (compiled once per disc): fast-path natives are checked on accepted paths and
+// ordinary guest-state natives are checked against independent models. The real check against original code is lockstep (L1).
 #include "ga2gen.h"
 
 #include "ga2/data_addr_n4_a.h"
@@ -421,8 +420,10 @@ namespace tests
                 GA2T_CHECK(Libgcc_umoddi3(n, d) == n % d);
             }
             GA2T_CHECK(Libgcc_udivdi3(~0ull, 1) == ~0ull && Libgcc_umoddi3(~0ull, ~0ull) == 0u && Libgcc_udivdi3(5, ~0ull) == 0u);
-            GA2T_CHECK(declines([&] { Libgcc_udivdi3(5, 0); }));
-            GA2T_CHECK(declines([&] { Libgcc_umoddi3(5, 0); }));
+            // The zero divisor takes the two-word path before BREAK substitutes UINT32_MAX.
+            // The stock comparison also checks these results and the guest exception state.
+            GA2T_CHECK(Libgcc_udivdi3(7, 0) == 0x100000001ull);
+            GA2T_CHECK(Libgcc_umoddi3(7, 0) == 8u);
         }
 
         // ---------------------------------------------------------------------------------------- node lists and pools
