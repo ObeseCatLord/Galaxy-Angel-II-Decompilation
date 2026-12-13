@@ -122,6 +122,112 @@ gptr<void> Libc_memmove(gptr<void> dst, gptr<const void> src, uint32_t n)
 gptr<void> Libc_memset(gptr<void> dst, int32_t c, uint32_t n)
 {
     const uint8_t b = static_cast<uint8_t>(c);
+    auto *ctx = ::ga2::g_env.ctx;
+    constexpr uint32_t entry = kAddr_Libc_memset;
+    if (ctx && ctx->pc == entry)
+    {
+        const auto low = [&](unsigned reg) { return static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[reg])); };
+        const auto put = [&](unsigned reg, uint64_t value) {
+            const __m128i old = ctx->r[reg];
+            ctx->r[reg] = _mm_set_epi64x(_mm_cvtsi128_si64(_mm_unpackhi_epi64(old, old)), value);
+        };
+        const auto word = [](uint32_t value) { return static_cast<int64_t>(static_cast<int32_t>(value)); };
+        const auto backedge = [&](uint32_t target) {
+            ctx->pc = entry + target;
+            ctx->in_delay_slot = false;
+            ::ga2::abi::spin(32u);
+            ctx = ::ga2::g_env.ctx;
+        };
+
+        const uint64_t originalAddress = low(4u);
+        uint32_t cursor = dst.addr;
+        ctx->branch_pc = entry + 4u;
+        put(3u, originalAddress);
+        if (n >= 8u)
+        {
+            ctx->branch_pc = entry + 0x10u;
+            put(7u, originalAddress);
+            if ((cursor & 0xfu) == 0)
+            {
+                constexpr uint64_t byteRepeat = 0x0101010101010101ull;
+                const uint64_t fill = b * byteRepeat;
+                const uint64_t oldUpper = static_cast<uint64_t>(_mm_cvtsi128_si64(_mm_unpackhi_epi64(ctx->r[8], ctx->r[8])));
+                const uint64_t upperFill = (oldUpper & 0xffffu) * 0x0001000100010001ull;
+                put(8u, b * 0x101u);
+                put(9u, b);
+                ctx->branch_pc = entry + 0x30u;
+                put(10u, n < 32u);
+                ctx->r[3] = _mm_set_epi64x(upperFill, fill);
+                if (n >= 32u)
+                {
+                    ctx->r[8] = _mm_set1_epi64x(fill);
+                    const auto storeQuad = [&](uint32_t address) {
+                        address &= ~0xfu;
+                        const auto quad = ctx->r[8];
+                        if (special(address))
+                        {
+                            auto &env = ::ga2::g_env;
+                            env.runtime->Store128(env.rdram, ctx, address, quad);
+                        }
+                        else
+                        {
+                            ::ga2::store<uint64_t>(address, _mm_cvtsi128_si64(quad));
+                            ::ga2::store<uint64_t>(address + 8u, _mm_cvtsi128_si64(_mm_unpackhi_epi64(quad, quad)));
+                        }
+                    };
+                    // The taken branch resumes at the first SQ with live a3, a2 and t0.
+                    for (;;)
+                    {
+                        cursor = static_cast<uint32_t>(low(7u));
+                        storeQuad(cursor);
+                        n = static_cast<uint32_t>(low(6u)) - 32u;
+                        put(6u, word(n));
+                        put(7u, word(cursor + 16u));
+                        put(2u, n < 32u);
+                        storeQuad(cursor + 16u);
+                        put(7u, word(cursor + 32u));
+                        if (n < 32u) break;
+                        ctx->branch_pc = entry + 0x50u;
+                        backedge(0x3cu);
+                    }
+                    ctx->branch_pc = entry + 0x58u;
+                }
+                while (n >= 8u)
+                {
+                    // SD is in the taken delay slot. Resume at the count decrement.
+                    put(2u, 0u);
+                    ctx->branch_pc = entry + 0x74u;
+                    ::ga2::store<uint64_t>(static_cast<uint32_t>(low(7u)), low(3u));
+                    backedge(0x60u);
+                    n = static_cast<uint32_t>(low(6u)) - 8u;
+                    put(6u, word(n));
+                    put(7u, word(static_cast<uint32_t>(low(7u)) + 8u));
+                }
+                put(3u, low(7u));
+            }
+        }
+
+        put(2u, word(0xffffffffu));
+        put(6u, word(n - 1u));
+        if (n)
+        {
+            for (;;)
+            {
+                cursor = static_cast<uint32_t>(low(3u));
+                ::ga2::store<uint8_t>(cursor, static_cast<uint8_t>(low(5u)));
+                put(6u, word(static_cast<uint32_t>(low(6u)) - 1u));
+                put(3u, word(cursor + 1u));
+                if (low(6u) == low(2u)) break;
+                // The byte loop has a NOP delay slot and retains the preceding branch PC.
+                backedge(0x9cu);
+            }
+        }
+        put(2u, low(4u));
+        ctx->branch_pc = entry + 0xb8u;
+        ctx->in_delay_slot = false;
+        ctx->pc = static_cast<uint32_t>(low(31u));
+        return gptr<void>(static_cast<uint32_t>(low(4u)));
+    }
     if (n != 0)
     {
         if (!special(dst.addr) && !special(dst.addr + n - 1))
@@ -288,5 +394,40 @@ float Libc_modff(float x, gptr<float> ip)
 uint64_t Libc_muldi3(uint64_t a, uint64_t b)
 {
     return a * b;
+}
+// Nested software floating-point multiplication observes both multiply units.
+void Libc_Muldi3GuestEffects()
+{
+    auto &ctx = *::ga2::g_env.ctx;
+    const auto read = [&](unsigned reg) { return static_cast<uint64_t>(_mm_cvtsi128_si64(ctx.r[reg])); };
+    const auto put = [&](unsigned reg, uint64_t value) { ::ga2::abi::setScalarReg(ctx.r[reg], value); };
+    const auto signExtend = [](uint32_t word) {
+        return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(word)));
+    };
+    const uint64_t lhs = read(4), rhs = read(5);
+    const uint32_t lhsLow = static_cast<uint32_t>(lhs), rhsLow = static_cast<uint32_t>(rhs);
+    const uint64_t lowProduct = static_cast<uint64_t>(lhsLow) * rhsLow;
+    const auto crossProduct = [](uint32_t first, uint32_t second) {
+        return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(first)) *
+                                     static_cast<int64_t>(static_cast<int32_t>(second)));
+    };
+    const uint64_t primary = crossProduct(lhsLow, static_cast<uint32_t>(rhs >> 32u));
+    const uint64_t secondary = crossProduct(static_cast<uint32_t>(lhs >> 32u), rhsLow);
+    ctx.lo = signExtend(static_cast<uint32_t>(primary));
+    ctx.hi = signExtend(static_cast<uint32_t>(primary >> 32u));
+    ctx.lo1 = signExtend(static_cast<uint32_t>(secondary));
+    ctx.hi1 = signExtend(static_cast<uint32_t>(secondary >> 32u));
+
+    put(2, Libc_muldi3(lhs, rhs));
+    put(3, signExtend(static_cast<uint32_t>(primary + secondary)));
+    put(4, ctx.lo1);
+    put(5, 0xffffffff00000000ull);
+    put(6, static_cast<uint32_t>(lowProduct));
+    put(7, static_cast<uint32_t>(lowProduct));
+    put(8, lowProduct & 0xffffffff00000000ull);
+    put(9, lowProduct);
+    ctx.branch_pc = kAddr_Libc_muldi3 + 0x6cu;
+    ctx.pc = static_cast<uint32_t>(read(31));
+    ctx.in_delay_slot = false;
 }
 GA2_END_DISC_NS

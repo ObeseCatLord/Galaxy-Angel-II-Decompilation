@@ -258,6 +258,13 @@ uint64_t Game_CopyRepeated8_C06533(uint64_t dest, uint64_t count, uint64_t sourc
     return repeatEight(kAddr_Game_CopyRepeated8_C06533, dest, count, source);
 }
 
+// orig zettai 0x00285868, mugen-1 0x002a1678, mugen-2 0x00287328, eigou-1 0x002ae3f8, eigou-2 0x002a26f8; cluster C06232
+// Same loop at a separate entry with its own backedge and resume addresses.
+uint64_t Game_CopyRepeated8_C06232(uint64_t dest, uint64_t count, uint64_t source)
+{
+    return repeatEight(kAddr_Game_CopyRepeated8_C06232, dest, count, source);
+}
+
 // orig zettai 0x00293ff0, mugen-1 0x002b04a0, mugen-2 0x00295b00, eigou-1 0x002be4e8, eigou-2 0x002b1520; cluster C06566
 // Repeat the current source word, including when writing to address zero.
 uint64_t Game_CopyWords_C06566(uint64_t dest, uint64_t count, uint64_t source)

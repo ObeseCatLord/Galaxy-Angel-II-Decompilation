@@ -6,10 +6,60 @@
 #include "ga2/field.h"
 
 GA2_BEGIN_DISC_NS
+void Libgcc_FloatsidfGuestEffects();
+void Libgcc_Muldf3GuestEffects();
+void Libgcc_Adddf3GuestEffects();
+void Libgcc_Subdf3GuestEffects();
+void Libgcc_Cmpdf2GuestEffects();
+
 namespace
 {
     using ::ga2::field;
     using ::ga2::gptr;
+
+    constexpr unsigned v0 = 2u, v1 = 3u, a0 = 4u, a1 = 5u;
+    constexpr unsigned s0 = 16u, s1 = 17u, s2 = 18u, sp = 29u, ra = 31u;
+
+    uint64_t low(const R5900Context &ctx, unsigned reg)
+    {
+        return static_cast<uint64_t>(_mm_cvtsi128_si64(ctx.r[reg]));
+    }
+
+    uint32_t word(const R5900Context &ctx, unsigned reg)
+    {
+        return static_cast<uint32_t>(low(ctx, reg));
+    }
+
+    void put(R5900Context &ctx, unsigned reg, uint64_t value)
+    {
+        ::ga2::abi::setScalarReg(ctx.r[reg], value);
+    }
+
+    void putWord(R5900Context &ctx, unsigned reg, uint32_t value)
+    {
+        put(ctx, reg, static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value))));
+    }
+
+    R5900Context *callGuest(R5900Context &ctx, uint32_t site, uint32_t target,
+                            void (*effects)(), bool hasDelayInstruction = false)
+    {
+        putWord(ctx, ra, site + 8u);
+        ctx.pc = target;
+        if (hasDelayInstruction)
+            ctx.branch_pc = site;
+        ctx.in_delay_slot = false;
+        ::ga2::abi::spin(8u);
+        effects();
+        return ::ga2::g_env.ctx;
+    }
+
+    void finishGuest(R5900Context &ctx, uint32_t stack, uint32_t branch)
+    {
+        putWord(ctx, sp, stack);
+        ctx.branch_pc = branch;
+        ctx.pc = word(ctx, ra);
+        ctx.in_delay_slot = false;
+    }
 }
 
 // orig zettai 0x0027d230, mugen-1 0x00298e30, mugen-2 0x0027ecf0, eigou-1 0x002a5bb0, eigou-2 0x00299eb0; cluster 6057
@@ -94,5 +144,217 @@ int64_t Libgcc_fixdfdi(uint64_t x)
         return static_cast<int64_t>(Libgcc_fixunsdfdi(x));
     const uint64_t neg = Libgcc_subdf3(0, x);
     return -static_cast<int64_t>(Libgcc_fixunsdfdi(neg));
+}
+// Nested decimal conversions need the binary64 helper frames as well as the result.
+void Libgcc_FloatdidfGuestEffects()
+{
+    constexpr uint32_t entry = kAddr_Libgcc_floatdidf;
+    constexpr uint64_t k65536 = 0x40f0000000000000ull, kTwoTo32 = 0x41f0000000000000ull;
+    auto *ctx = ::ga2::g_env.ctx;
+    const uint32_t frame = word(*ctx, sp) - 0x20u;
+    putWord(*ctx, sp, frame);
+    ::ga2::store<uint64_t>(frame, low(*ctx, s0));
+    put(*ctx, s0, low(*ctx, a0));
+    ::ga2::store<uint64_t>(frame + 8u, low(*ctx, s1));
+    put(*ctx, a0, static_cast<uint64_t>(static_cast<int64_t>(low(*ctx, s0)) >> 32u));
+    put(*ctx, s1, k65536);
+    ::ga2::store<uint64_t>(frame + 0x10u, low(*ctx, ra));
+    ctx = callGuest(*ctx, entry + 0x20u, kAddr_Libgcc_floatsidf, Libgcc_FloatsidfGuestEffects);
+
+    put(*ctx, a0, low(*ctx, v0));
+    put(*ctx, a1, low(*ctx, s1));
+    ctx = callGuest(*ctx, entry + 0x30u, kAddr_Libgcc_muldf3, Libgcc_Muldf3GuestEffects);
+    put(*ctx, a1, low(*ctx, s1));
+    put(*ctx, a0, low(*ctx, v0));
+    ctx = callGuest(*ctx, entry + 0x40u, kAddr_Libgcc_muldf3, Libgcc_Muldf3GuestEffects);
+
+    put(*ctx, s1, low(*ctx, v0));
+    put(*ctx, v0, 0xffffffffull);
+    putWord(*ctx, s0, word(*ctx, s0));
+    put(*ctx, a0, low(*ctx, s0));
+    ctx = callGuest(*ctx, entry + 0x60u, kAddr_Libgcc_floatsidf, Libgcc_FloatsidfGuestEffects, true);
+    put(*ctx, a1, kTwoTo32);
+    if (static_cast<int64_t>(low(*ctx, s0)) < 0)
+    {
+        put(*ctx, a0, low(*ctx, v0));
+        ctx = callGuest(*ctx, entry + 0x7cu, kAddr_Libgcc_adddf3, Libgcc_Adddf3GuestEffects);
+    }
+    put(*ctx, a0, low(*ctx, s1));
+    put(*ctx, a1, low(*ctx, v0));
+    ctx = callGuest(*ctx, entry + 0x8cu, kAddr_Libgcc_adddf3, Libgcc_Adddf3GuestEffects);
+
+    put(*ctx, s0, ::ga2::load<uint64_t>(frame));
+    put(*ctx, s1, ::ga2::load<uint64_t>(frame + 8u));
+    put(*ctx, ra, ::ga2::load<uint64_t>(frame + 0x10u));
+    finishGuest(*ctx, frame + 0x20u, entry + 0xa0u);
+}
+
+void Libgcc_DptoulGuestEffects()
+{
+    constexpr uint32_t entry = kAddr_Libgcc_dptoul;
+    auto *ctx = ::ga2::g_env.ctx;
+    const uint32_t frame = word(*ctx, sp) - 0x40u;
+    putWord(*ctx, sp, frame);
+    ::ga2::store<uint64_t>(frame + 0x20u, low(*ctx, a0));
+    putWord(*ctx, a0, frame + 0x20u);
+    ::ga2::store<uint64_t>(frame + 0x30u, low(*ctx, ra));
+    put(*ctx, a1, low(*ctx, sp));
+    putWord(*ctx, ra, entry + 0x18u);
+    ctx->pc = kAddr_Libgcc_unpack_d;
+    ctx->branch_pc = entry + 0x10u;
+    ctx->in_delay_slot = false;
+    ::ga2::abi::spin(8u);
+    ctx = ::ga2::g_env.ctx;
+    Libgcc_unpack_d(gptr<const uint64_t>(word(*ctx, a0)), gptr<void>(word(*ctx, a1)));
+
+    ctx = ::ga2::g_env.ctx;
+    const uint32_t kind = ::ga2::load<uint32_t>(frame);
+    put(*ctx, v0, 0u);
+    putWord(*ctx, a0, kind);
+    putWord(*ctx, v1, kind ^ 2u);
+    put(*ctx, a1, kind < 2u);
+    if (kind > 2u)
+    {
+        putWord(*ctx, v1, kind ^ 4u);
+        if (::ga2::load<uint32_t>(frame + 4u) == 0u)
+        {
+            if (kind == 4u)
+                putWord(*ctx, v0, UINT32_MAX);
+            else
+            {
+                const uint32_t exponent = ::ga2::load<uint32_t>(frame + 8u);
+                const auto signedExponent = static_cast<int32_t>(exponent);
+                putWord(*ctx, a0, exponent);
+                put(*ctx, v1, signedExponent < 32);
+                if (signedExponent >= 32)
+                    putWord(*ctx, v0, UINT32_MAX);
+                else if (signedExponent >= 0)
+                {
+                    const uint32_t shift = 60u - exponent;
+                    putWord(*ctx, v1, shift);
+                    putWord(*ctx, v0, static_cast<uint32_t>(::ga2::load<uint64_t>(frame + 0x10u) >> shift));
+                }
+            }
+        }
+    }
+    put(*ctx, ra, ::ga2::load<uint64_t>(frame + 0x30u));
+    finishGuest(*ctx, frame + 0x40u, entry + 0x98u);
+}
+
+void Libgcc_FixunsdfdiGuestEffects()
+{
+    constexpr uint32_t entry = kAddr_Libgcc_fixunsdfdi;
+    constexpr uint64_t twoToMinus32 = 0x3df0000000000000ull;
+    auto *ctx = ::ga2::g_env.ctx;
+    const uint32_t frame = word(*ctx, sp) - 0x20u;
+    putWord(*ctx, sp, frame);
+    put(*ctx, a1, 0u);
+    ::ga2::store<uint64_t>(frame + 8u, low(*ctx, s1));
+    put(*ctx, s1, low(*ctx, a0));
+    ::ga2::store<uint64_t>(frame, low(*ctx, s0));
+    ::ga2::store<uint64_t>(frame + 0x10u, low(*ctx, s2));
+    ::ga2::store<uint64_t>(frame + 0x18u, low(*ctx, ra));
+    ctx = callGuest(*ctx, entry + 0x1cu, kAddr_Libgcc_cmpdf2, Libgcc_Cmpdf2GuestEffects);
+
+    put(*ctx, a0, low(*ctx, s1));
+    put(*ctx, a1, twoToMinus32);
+    const bool negative = static_cast<int64_t>(low(*ctx, v0)) < 0;
+    put(*ctx, v0, 0u);
+    ctx->branch_pc = entry + 0x30u;
+    if (!negative)
+    {
+        ctx = callGuest(*ctx, entry + 0x38u, kAddr_Libgcc_muldf3, Libgcc_Muldf3GuestEffects);
+        put(*ctx, a0, low(*ctx, v0));
+        ctx = callGuest(*ctx, entry + 0x44u, kAddr_Libgcc_dptoul, Libgcc_DptoulGuestEffects);
+        put(*ctx, s0, low(*ctx, v0) << 32u);
+        put(*ctx, v0, low(*ctx, s0) & 1u);
+        put(*ctx, a0, (low(*ctx, s0) >> 1u) | low(*ctx, v0));
+        ctx->branch_pc = entry + 0x58u;
+        if (static_cast<int64_t>(low(*ctx, s0)) < 0)
+        {
+            ctx = callGuest(*ctx, entry + 0x70u, kAddr_Libgcc_floatdidf, Libgcc_FloatdidfGuestEffects);
+            put(*ctx, a0, low(*ctx, v0));
+            put(*ctx, a1, low(*ctx, a0));
+            ctx = callGuest(*ctx, entry + 0x80u, kAddr_Libgcc_adddf3, Libgcc_Adddf3GuestEffects);
+        }
+        else
+        {
+            put(*ctx, a0, low(*ctx, s0));
+            ctx = callGuest(*ctx, entry + 0x60u, kAddr_Libgcc_floatdidf, Libgcc_FloatdidfGuestEffects, true);
+        }
+
+        put(*ctx, a0, low(*ctx, s1));
+        put(*ctx, a1, low(*ctx, v0));
+        ctx = callGuest(*ctx, entry + 0x90u, kAddr_Libgcc_subdf3, Libgcc_Subdf3GuestEffects);
+        put(*ctx, s2, 0u);
+        put(*ctx, s1, low(*ctx, v0));
+        put(*ctx, a1, low(*ctx, s2));
+        put(*ctx, a0, low(*ctx, s1));
+        ctx = callGuest(*ctx, entry + 0xa8u, kAddr_Libgcc_cmpdf2, Libgcc_Cmpdf2GuestEffects);
+        put(*ctx, a0, low(*ctx, s1));
+        put(*ctx, a1, low(*ctx, s1));
+        if (static_cast<int64_t>(low(*ctx, v0)) < 0)
+        {
+            put(*ctx, a0, low(*ctx, s2));
+            ctx = callGuest(*ctx, entry + 0xc4u, kAddr_Libgcc_subdf3, Libgcc_Subdf3GuestEffects);
+            put(*ctx, a0, low(*ctx, v0));
+            ctx = callGuest(*ctx, entry + 0xd0u, kAddr_Libgcc_dptoul, Libgcc_DptoulGuestEffects);
+            put(*ctx, v0, word(*ctx, v0));
+            put(*ctx, s0, low(*ctx, s0) - low(*ctx, v0));
+        }
+        else
+        {
+            ctx = callGuest(*ctx, entry + 0xe8u, kAddr_Libgcc_dptoul, Libgcc_DptoulGuestEffects);
+            put(*ctx, v0, word(*ctx, v0));
+            put(*ctx, s0, low(*ctx, s0) + low(*ctx, v0));
+        }
+        put(*ctx, v0, low(*ctx, s0));
+    }
+    put(*ctx, s0, ::ga2::load<uint64_t>(frame));
+    put(*ctx, s1, ::ga2::load<uint64_t>(frame + 8u));
+    put(*ctx, s2, ::ga2::load<uint64_t>(frame + 0x10u));
+    put(*ctx, ra, ::ga2::load<uint64_t>(frame + 0x18u));
+    finishGuest(*ctx, frame + 0x20u, entry + 0x110u);
+}
+
+void Libgcc_FixdfdiGuestEffects()
+{
+    constexpr uint32_t entry = kAddr_Libgcc_fixdfdi;
+    auto *ctx = ::ga2::g_env.ctx;
+    const uint32_t frame = word(*ctx, sp) - 0x20u;
+    putWord(*ctx, sp, frame);
+    ::ga2::store<uint64_t>(frame + 8u, low(*ctx, s1));
+    put(*ctx, s1, 0u);
+    put(*ctx, a1, low(*ctx, s1));
+    ::ga2::store<uint64_t>(frame, low(*ctx, s0));
+    ::ga2::store<uint64_t>(frame + 0x10u, low(*ctx, ra));
+    put(*ctx, s0, low(*ctx, a0));
+    ctx = callGuest(*ctx, entry + 0x1cu, kAddr_Libgcc_cmpdf2, Libgcc_Cmpdf2GuestEffects);
+
+    put(*ctx, a0, low(*ctx, s0));
+    put(*ctx, a1, low(*ctx, s0));
+    if (static_cast<int64_t>(low(*ctx, v0)) >= 0)
+    {
+        put(*ctx, s0, ::ga2::load<uint64_t>(frame));
+        put(*ctx, s1, ::ga2::load<uint64_t>(frame + 8u));
+        put(*ctx, ra, ::ga2::load<uint64_t>(frame + 0x10u));
+        putWord(*ctx, sp, frame + 0x20u);
+        ctx->branch_pc = entry + 0x70u;
+        ctx->pc = kAddr_Libgcc_fixunsdfdi;
+        ctx->in_delay_slot = false;
+        Libgcc_FixunsdfdiGuestEffects();
+        return;
+    }
+
+    put(*ctx, a0, low(*ctx, s1));
+    ctx = callGuest(*ctx, entry + 0x38u, kAddr_Libgcc_subdf3, Libgcc_Subdf3GuestEffects);
+    put(*ctx, a0, low(*ctx, v0));
+    ctx = callGuest(*ctx, entry + 0x44u, kAddr_Libgcc_fixunsdfdi, Libgcc_FixunsdfdiGuestEffects);
+
+    put(*ctx, s0, ::ga2::load<uint64_t>(frame));
+    put(*ctx, v0, 0u - low(*ctx, v0));
+    put(*ctx, s1, ::ga2::load<uint64_t>(frame + 8u));
+    put(*ctx, ra, ::ga2::load<uint64_t>(frame + 0x10u));
+    finishGuest(*ctx, frame + 0x20u, entry + 0x5cu);
 }
 GA2_END_DISC_NS

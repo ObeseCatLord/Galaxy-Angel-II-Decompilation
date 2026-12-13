@@ -1,0 +1,8 @@
+name	zettai_addr	note	override
+Obj_2cfa28	2cfa28	Static object fields used by clusters C05012 and C05032-C05042
+Word_2ceeec	2ceeec	Mode word written by both branches of C04571 (D00652)
+Word_2ceef0	2ceef0	Raw SWC1 target of C04571 (D00653)
+Word_4e6600	4e6600	Per-disc C05630 result scratch word (D04490)
+Obj_8304c0	8304c0	Static record initialized by C05829 (D05524)
+TypeInfo_C06104	4e6490	One-time typeinfo object; C06104 Mugen-2 raw address verified separately	mugen-2=4e8120
+Name_C06104	2d85c0	RTTI type name for __tft13CListItemBase1Z12tagHIERARCHY

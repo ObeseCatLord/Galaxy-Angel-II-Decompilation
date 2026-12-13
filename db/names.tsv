@@ -1926,3 +1926,91 @@ Game_ClearSpecialEventWord_C04150	C04150	i32()	game/w_special_event_wrappers.cpp
 Game_ClearSpecialEventWord_C04163	C04163	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed
 Game_ClearSpecialEventWord_C04174	C04174	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed
 Game_ClearSpecialEventWord_C04222	C04222	i32()	game/w_special_event_wrappers.cpp	literal; exact event wrapper calls verified native leaf with 1 and 0xffff	selftimed
+Common_GetStateWord8_C04452	C04452	u32(gptr<void>)	common/w_t32_small.cpp	literal; returns Common_GetWord8(+0x94) when +0x9c equals 2
+Common_GetIndexedPtrBounded_C04458	C04458	gptr<void>(gptr<void>, i64)	common/w_t32_small.cpp	literal; signed-negative index rejects; unsigned bound check at +0x40	zero-cycles
+Libc___sinit_C05624	C05624	void(gptr<void>)	lib/w_t32_init.cpp	literal; SDK symbol database match __sinit
+Sce_StoreWord4_ConditionalClear_C05630	C05630	i32(gptr<void>, gptr<void>, gptr<void>)	sdk/w_t32_sdk.cpp	literal; calls Sce_StoreWord4_2000_Clear48 and conditionally copies its result word	selftimed
+Game_RebuildStaticLayout_C05012	C05012	i32(i32)	game/w_t32_layout.cpp	literal; wrapped 32-bit layout arithmetic	zero-cycles
+Game_BuildIpuDma_C05081	C05081	i32(gptr<void>)	game/w_t32_layout.cpp	literal; builds IPU DMA tags and starts the channel
+Game_SetStaticBounds_C05034	C05034	void(u64, u64, u64, u64)	common/w_t32_small.cpp	literal; stores unsigned ordered bounds in the static object	zero-cycles
+__tft13CListItemBase1Z12tagHIERARCHY_C06104	C06104	gptr<void>()	lib/w_t32_init.cpp	literal; RTTI name hint __tft13CListItemBase1Z12tagHIERARCHY; one-time typeinfo constructor
+Game_CopyRepeated8_C06232	C06232	u64(u64, u64, u64)	common/w_profiled_copies.cpp	literal; repeats the source 8-byte unit and advances the destination cursor	selftimed
+Game_SetStaticWord19C_C05032	C05032	void(u32)	common/w_t32_small.cpp	literal; stores one word in the C05012 static object	zero-cycles
+Game_SetStaticPair1C4_C05033	C05033	void(u32, u32)	common/w_t32_small.cpp	literal; stores words at +0x1c4 and +0x1c8	zero-cycles
+Game_SetStaticPair1A0_C05040	C05040	void(u32, u32)	common/w_t32_small.cpp	literal; stores words at +0x1a0 and +0x1a4	zero-cycles
+Game_InitProductRecord_C05091	C05091	void(gptr<void>, i32, i32)	common/w_t32_small.cpp	literal; clears record words and stores the low product word	zero-cycles
+Game_SetStaticPositive_C05042	C05042	void(i64)	common/w_t32_small.cpp	literal; stores only a positive signed argument	zero-cycles
+iGetTimerSystemTime	C06001	u64()	sdk/w_t27_timer.cpp	literal; SDK symbol match; reads timer 2 count/mode and combines its overflow counter	zero-cycles
+iGetTimerCount	C06016	i64(i64 handle)	sdk/w_t27_timer_count.cpp	literal; SDK symbol match; validates the full-width handle sign and slot generation then accumulates the running timer span	selftimed
+Libgcc_dptoli	C05549	i32(u64 bits)	lib/w_softfloat_dptoli.cpp	literal; SDK symbol match; one timed guest unpack then signed truncation and saturation	selftimed
+SetTimerCount	C06013	i64(i64 handle, u64 count)	sdk/w_timer_set_count.cpp	literal; SDK symbol match; replaces the stopped or running timer count with interrupt state preserved	selftimed
+Timer_GetStartMinusCount_C06014	C06014	i64(i64 handle)	sdk/w_timer_start_minus_count.cpp	literal; validates the timer slot and subtracts count from start only when running	zero-cycles
+iAllocTimerCounter	C06003	i32()	sdk/w_t27_timer_counter_leaves.cpp	literal; SDK symbol database match; pops the timer-slot freelist and assigns its generation handle	zero-cycles
+iGetTimerUsedUnusedCounters	C06007	i32(i64 usedOut, i64 unusedOut)	sdk/w_t27_timer_counter_leaves.cpp	literal; SDK symbol database match; writes used and unused counts through optional full-width pointers	zero-cycles
+AllocTimerCounter	C06004	i32()	sdk/w_t27_timer_counter_leaves.cpp	literal; SDK symbol database match; DIntr brackets allocation and EIntr runs only when DIntr returned nonzero	selftimed
+GetTimerUsedUnusedCounters	C06008	i32(i64 usedOut, i64 unusedOut)	sdk/w_t27_timer_counter_leaves.cpp	literal; SDK symbol database match; preserves full-width output pointers across DIntr and restores interrupts iff DIntr returned nonzero	selftimed
+GetTimerSystemTime	C06002	u64()	sdk/w_t27_timer.cpp	literal; SDK symbol match; reads timer 2 under the original DIntr and conditional EIntr dispatches	selftimed
+GetTimerBaseTime	C06015	u64(i32 id)	sdk/w_timer_get_count.cpp	literal; SDK symbol match in ee/kernel/include/timer.h and ee/kernel/src/timer.c; interrupt-protected iGetTimerBaseTime	selftimed
+GetTimerCount	C06017	u64(i32 id)	sdk/w_timer_get_count.cpp	literal; SDK symbol match in ee/kernel/include/timer.h and ee/kernel/src/timer.c; interrupt-protected iGetTimerCount	selftimed
+GetThreadId	C05758	i32()	sdk/w_get_thread_id.cpp	literal; SDK GetThreadId numeric syscall 0x2f	selftimed
+SignalSema	C05769	i32(u64 id)	sdk/w_semaphores.cpp	literal; SDK SignalSema numeric syscall 0x42	selftimed
+WaitSema	C05771	i32(u64 id)	sdk/w_semaphores.cpp	literal; SDK WaitSema numeric syscall 0x44	selftimed
+CreateSema	C05767	i32(u64 param)	sdk/w_semaphores.cpp	literal; SDK CreateSema numeric syscall 0x40	selftimed
+DeleteSema	C05768	i32(u64 id)	sdk/w_semaphores.cpp	literal; SDK DeleteSema numeric syscall 0x41	selftimed
+iSignalSema	C05770	i32(u64 id)	sdk/w_semaphores.cpp	literal; SDK iSignalSema numeric syscall 0xffffffbd	selftimed
+Libc_MallocLock	C05644	void(gptr<void> reent)	lib/w_heap_lock.cpp	literal; newlib __malloc_lock SDK match; acquires heap semaphore once per caller thread and counts recursion	selftimed
+Libc_MallocUnlock	C05645	void(gptr<void> reent)	lib/w_heap_lock.cpp	literal; newlib __malloc_unlock SDK match; last release tail-dispatches the heap semaphore signal	selftimed
+EndOfHeap	C05766	gptr<void>()	sdk/w_end_of_heap.cpp	literal; SDK name from generated registration alias; numeric syscall 0x3e returns the guest heap limit	selftimed
+Libc_Sbrk	C05801	gptr<void>(i32 increment)	lib/w_sbrk.cpp	literal; SDK symbol match sbrk; masks EIE, checks EndOfHeap, writes errno 12 on overflow	selftimed
+supplement_crt0	C05961	i32()	sdk/w_crt0_semaphores.cpp	literal: create the two startup semaphores using the original guest stack records	selftimed
+FindAddress	C05965	u32(u64 start, u64 end, u64 target)	sdk/w_kernel_syscall_table.cpp	literal: FindAddress numeric syscall 0x83	zero-cycles
+SetSyscall	C05968	i32(u64 ordinal, u64 handler)	sdk/w_kernel_syscall_table.cpp	literal: SetSyscall numeric syscall 0x74	zero-cycles
+Libc_SbrkReentrant	C05652	gptr<void>(gptr<void> reent, i32 increment)	lib/w_sbrk.cpp	literal; clears D04490 and copies the sbrk failure errno to the requested reentrant state	selftimed
+Libc_TrimTopChunk	C05628	i32(gptr<void> reent, u32 padding)	lib/w_malloc_trim.cpp	literal; releases surplus pages from the allocator top chunk or repairs its size after a failed release	selftimed
+Libc_FreeChunk	C05627	void(gptr<void> reent, gptr<void> payload)	lib/w_malloc_free.cpp	literal; frees a newlib chunk by coalescing neighbors and updating top or bin links	selftimed
+Libc_GrowTopChunk	C05639	void(gptr<void> reent, u32 size)	lib/w_malloc_grow.cpp	literal; grows the top and fences an old noncontiguous chunk	selftimed
+Libc_MallocReentrant	C05640	gptr<void>(gptr<void> reent, u32 size)	lib/w_malloc.cpp	literal; reentrant allocator using size bins and C05639 top growth	selftimed
+Libc_Malloc	C05637	gptr<void>(u32 size)	lib/w_malloc_callers.cpp	literal; default-reent malloc wrapper with outer heap lock	selftimed
+Libc_InitReentBuffer_C05653	C05653	i32(gptr<void> reent)	lib/w_malloc_callers.cpp	literal; lazily allocates and clears the buffer at reent +0x1d4	selftimed
+Libc_Free	C05638	void(gptr<void> payload)	lib/w_malloc_callers.cpp	literal; default-reent free wrapper with tail unlock	selftimed
+Libc_SetSignalHandler_C05654	C05654	gptr<void>(gptr<void> reent, u32 number, gptr<void> handler)	lib/w_malloc_callers.cpp	literal; replaces one signal-handler address through the reentrancy table	selftimed
+Libc_AllocRecordTable_C05621	C05621	gptr<void>(gptr<void> reent, u32 count)	lib/w_alloc_record_table.cpp	literal; allocates a header and zeroed 88-byte record table	selftimed
+Libc_ReserveStreamRecord_C05622	C05622	gptr<void>(gptr<void> reent)	lib/w_alloc_record_table.cpp	literal; finds a free stream record or allocates a four-record table	selftimed
+Libc_SetupStreamBuffer_C05634	C05634	void(gptr<void> stream)	lib/w_stream_buffer.cpp	literal; sets up embedded or allocated stdio buffering	selftimed
+Libc_MemalignReentrant	C05636	gptr<void>(gptr<void> reent, u32 alignment, u32 size)	lib/w_memalign.cpp	literal; aligned allocation and leading and trailing chunk return	selftimed
+Libc_Memalign	C05635	gptr<void>(u32 alignment, u32 size)	lib/w_memalign.cpp	literal; default-reent aligned allocation under the outer heap lock	selftimed
+Libc_SetupStreamWrite_C05694	C05694	i32(gptr<void> stream)	lib/w_stream_buffer.cpp	literal; prepares a writable stream and its buffer counters	selftimed
+Libc_ParseStreamMode_C05698	C05698	i32(gptr<void> reent, gptr<const char> mode, gptr<u32> openFlags)	lib/w_stream_buffer.cpp	literal; parses the stream mode prefix and writes the open flags	selftimed
+Libc_OpenStub_C05798	C05798	i32()	lib/w_file_stubs.cpp	literal; sets error 5 through the default errno pointer	selftimed
+ReturnConstant_C05799	C05799	i32()	lib/w_file_stubs.cpp	literal; jr ra and its delay slot	zero-cycles
+Libc_OpenReentrant_C05646	C05646	i32(gptr<void> reent, gptr<const char> path, i32 flags, i32 mode)	lib/w_file_stubs.cpp	literal; shared errno and argument forwarding	selftimed
+Libc_SeekReentrant_C05704	C05704	i32(gptr<void> reent, i32 descriptor, i32 offset, i32 origin)	lib/w_file_stubs.cpp	literal; shared errno and argument forwarding	selftimed
+Libc_CloseReentrant_C05695	C05695	i32(gptr<void> reent, i32 descriptor)	lib/w_file_stubs.cpp	literal; shared errno and argument forwarding	selftimed
+Libc_StreamSeek_C05666	C05666	i32(gptr<void> stream, i32 offset, i32 origin)	lib/w_file_stubs.cpp	literal; stream seek callback and cached position	selftimed
+Libc_StreamClose_C05667	C05667	i32(gptr<void> stream)	lib/w_file_stubs.cpp	literal; stream close callback tail transfer	selftimed
+Libc_AdvanceIoRingWrite_C05830	C05830	i32(gptr<void> record)	lib/w_io_ring.cpp	literal; updates the byte ring write cursor and count	zero-cycles
+Libc_AdvanceIoRingRead_C05831	C05831	i32(gptr<void> record)	lib/w_io_ring.cpp	literal; updates the byte ring read cursor and count	zero-cycles
+Libc_ReadTerminal_C05834	C05834	i32(gptr<void> buffer, i64 limit)	lib/w_terminal_read.cpp	literal; reads the guest byte ring and preserves scheduler checkpoints while waiting for input	selftimed
+Libc_OpenDeciChannel_C06032	C06032	i32(u32 protocol, gptr<void> context, u32 callback)	lib/w_terminal_init.cpp	literal; builds the guest open request for the Deci2 kernel intrinsic	selftimed
+Libc_InitTerminal_C05835	C05835	i32()	lib/w_terminal_init.cpp	literal; initializes the guest terminal packet and ring after opening Deci2	selftimed
+Libc_ReadTerminalDescriptor_C05797	C05797	i32(i64 descriptor, gptr<void> buffer, i64 limit)	lib/w_terminal_init.cpp	literal; caches successful initialization and reads descriptor zero	selftimed
+Libc_ReadReentrant_C05725	C05725	i32(gptr<void> reent, i64 descriptor, gptr<void> buffer, i64 limit)	lib/w_terminal_init.cpp	literal; forwards the read and propagates nonzero errno on failure	selftimed
+Libc_StreamRead_C05664	C05664	i32(gptr<void> file, gptr<void> buffer, i64 limit)	lib/w_terminal_init.cpp	literal; reads through the FILE descriptor and maintains the cached offset	selftimed
+Libc_RequestDeciSend_C06034	C06034	i32(i32 socket, i32 destination)	lib/w_terminal_init.cpp	literal; builds the Deci2 send request	selftimed
+Libc_PollDeciSend_C06035	C06035	i32(i32 socket)	lib/w_terminal_init.cpp	literal; polls Deci2 and resumes after guest callbacks	selftimed
+Libc_WriteTerminal_C05833	C05833	i32(gptr<void> buffer, i32 count)	lib/w_terminal_init.cpp	literal; packs the terminal packet and polls Deci2 under the guest interrupt guard	selftimed
+Libc_WriteTerminalDescriptor_C05796	C05796	i32(i32 descriptor, gptr<void> buffer, i64 count)	lib/w_terminal_init.cpp	literal; validates terminal output descriptors and initializes on demand	selftimed
+Libc_WriteReentrant_C05693	C05693	i32(gptr<void> reent, i32 descriptor, gptr<void> buffer, i64 count)	lib/w_terminal_init.cpp	literal; forwards the terminal write and propagates errno	selftimed
+Libc_StreamWrite_C05665	C05665	i32(gptr<void> file, gptr<void> buffer, i64 count)	lib/w_terminal_init.cpp	literal; seeks in append mode before clearing the cached offset flag and writing	selftimed
+Libc_DeciExSend_C06039	C06039	i32(i32 socket, gptr<void> buffer, u32 count)	lib/w_terminal_init.cpp	literal; submits the packet bytes from the Deci2 WRITE callback	selftimed
+Libc_DeciExReceive_C06038	C06038	i32(i32 socket, gptr<void> buffer, u32 count)	lib/w_terminal_init.cpp	literal; submits a receive request from the Deci2 callback	selftimed
+Libc_WriteDiagnosticByte_C05836	C05836	i64(i64 value)	lib/w_terminal_init.cpp	literal; waits on the serial status register and writes one byte	selftimed
+Libc_WriteDiagnosticChar_C05838	C05838	i64(i64 value)	lib/w_terminal_init.cpp	literal; inserts carriage return before a diagnostic line feed	selftimed
+Libc_EmitDiagnosticChar_C05843	C05843	i32(u64 first, u64 second, i64 value)	lib/w_terminal_init.cpp	literal; character emitter for the diagnostic formatter	selftimed
+Libc_DiagnosticFormatter_C05841	C05841	i32(u32 emit, gptr<void> context, u32 limit, gptr<const char> format, gptr<const void> arguments)	lib/w_terminal_init.cpp	literal; diagnostic formatter with guest emitter and original link	selftimed,fragments
+Libc_PrintDiagnostic_C05849	C05849	i64(gptr<const char> format, u64 arg1, u64 arg2, u64 arg3, u64 arg4, u64 arg5, u64 arg6, u64 arg7)	lib/w_diagnostic_wrapper.cpp	literal; saves the diagnostic argument registers and calls the formatter with interrupts masked	selftimed
+Libc_TerminalDeciCallback_C05832	C05832	void(i64 event, i64 count, gptr<void> control, u64 fourth)	lib/w_terminal_init.cpp	literal; handles terminal Deci2 callbacks and forwards diagnostic messages	selftimed
+Libc_RoundDiagnosticFraction_C05839	C05839	i64(u64 bits)	lib/w_terminal_init.cpp	literal; rounds the scaled fractional digits for the diagnostic floating-point printer	zero-cycles
+Libc_DeciPrintString_C06042	C06042	i64(gptr<const char> text)	lib/w_terminal_init.cpp	literal; Deci2 command 16 sends a terminated diagnostic string	selftimed
+Libc_BufferDiagnosticChar_C05837	C05837	i64(i64 value)	lib/w_terminal_init.cpp	literal; emits the buffered diagnostic text on capacity or on line feed	selftimed
+Libc_EmitBufferedDiagnosticChar_C05842	C05842	i32(u64 first, u64 second, i64 value)	lib/w_terminal_init.cpp	literal; diagnostic formatter output callback using the Deci2 buffer	selftimed

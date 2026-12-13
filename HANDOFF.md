@@ -14,6 +14,20 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+The milestone-lib checkout at 4b25dcf uses runtime ccb3529. Its 88 additions cover
+440 function and disc pairs. Both scheduler modes passed 6,229,176 checks after
+five fixtures installed their callback after scheduler reset. Both passes of 100
+stock targets matched the prior formatter results. The camera and RPC suites also
+passed. No gameplay was run and the directed ledger is unchanged.
+
+C05643 now charges its own timing. It and C05605, C05959 and C05960 now preserve
+more processor state. Their 20 previous L1 passes are in work/milestone-lib/superseded-lib.tsv.
+Include them at 50% along with C05158 and the 21 revised event initializers.
+See work/milestone-lib/offline.sha256, inputs.sha256, stock.mzmLU7/stock.sha256,
+audit.py --built and gaps.tsv. Preserve the C04566 MMIO fix in subsequent imports.
+
+## Previous offline integration
+
 The milestone-rtti checkout at 22601e5 uses runtime ccb3529. Its 129 additions cover
 632 function and disc pairs. All existing generated registrations are unchanged.
 The 6,211,015 offline checks include 1,445 stock leaf bindings. All 30 additional
@@ -768,10 +782,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 1927 of 7380 (26.11%) |
-| Native code bytes | 9.23% |
-| Verified on every applicable disc (L1) | 980 functions, 6.05% of bytes |
-| Last merged wave | milestone-rtti (Type initializers, RPC packet allocators and event wrappers), 2026-12-13 |
+| Native functions | 2015 of 7380 (27.30%) |
+| Native code bytes | 9.98% |
+| Verified on every applicable disc (L1) | 976 functions, 6.03% of bytes |
+| Last merged wave | milestone-lib (Memory allocation, terminal I/O, arithmetic, timers and SDK services), 2026-12-13 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

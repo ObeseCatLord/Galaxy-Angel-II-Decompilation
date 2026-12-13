@@ -3,6 +3,7 @@
 // run-time type information, names from the rtti rule of the clustering and the SDK symbol __rtti_class) and the init
 // of a stdio file record (SDK symbol database match `std`, the C library's static file initialiser).
 #include "ga2gen.h"
+#include "w_stdio_addresses.h"
 
 #include "ga2/data_addr_wave_t22.h"
 #include "ga2/field.h"
@@ -17,15 +18,15 @@ namespace
 
     // The four routines stored in the file record (+0x20, +0x24, +0x28, +0x2c: clusters C05664, C05665, C05666, C05667).
 #if GA2_DISC_IS(ZETTAI)
-    constexpr uint32_t kFile20 = 0x00268868u, kFile24 = 0x002688d0u, kFile28 = 0x00268950u, kFile2c = 0x002689b8u;
+    constexpr uint32_t kFile20 = 0x00268868u, kFile24 = 0x002688d0u, kFile2c = 0x002689b8u;
 #elif GA2_DISC_IS(MUGEN_1)
-    constexpr uint32_t kFile20 = 0x00284470u, kFile24 = 0x002844d8u, kFile28 = 0x00284558u, kFile2c = 0x002845c0u;
+    constexpr uint32_t kFile20 = 0x00284470u, kFile24 = 0x002844d8u, kFile2c = 0x002845c0u;
 #elif GA2_DISC_IS(MUGEN_2)
-    constexpr uint32_t kFile20 = 0x0026a318u, kFile24 = 0x0026a380u, kFile28 = 0x0026a400u, kFile2c = 0x0026a468u;
+    constexpr uint32_t kFile20 = 0x0026a318u, kFile24 = 0x0026a380u, kFile2c = 0x0026a468u;
 #elif GA2_DISC_IS(EIGOU_1)
-    constexpr uint32_t kFile20 = 0x002911f0u, kFile24 = 0x00291258u, kFile28 = 0x002912d8u, kFile2c = 0x00291340u;
+    constexpr uint32_t kFile20 = 0x002911f0u, kFile24 = 0x00291258u, kFile2c = 0x00291340u;
 #else // EIGOU_2
-    constexpr uint32_t kFile20 = 0x002854e0u, kFile24 = 0x00285548u, kFile28 = 0x002855c8u, kFile2c = 0x00285630u;
+    constexpr uint32_t kFile20 = 0x002854e0u, kFile24 = 0x00285548u, kFile2c = 0x00285630u;
 #endif
 }
 
@@ -66,7 +67,7 @@ void Libc_std(gptr<void> fp, int32_t flags, int32_t file, uint32_t data)
     field<uint16_t>(fp, 0xe) = static_cast<uint16_t>(file);
     field<uint32_t>(fp, 0x20) = kFile20;
     field<uint32_t>(fp, 0x24) = kFile24;
-    field<uint32_t>(fp, 0x28) = kFile28;
+    field<uint32_t>(fp, 0x28) = kStdioSeek;
     field<uint32_t>(fp, 0x2c) = kFile2c;
     field<uint32_t>(fp, 0x0) = 0u;
     field<uint32_t>(fp, 0x4) = 0u;
@@ -76,4 +77,19 @@ void Libc_std(gptr<void> fp, int32_t flags, int32_t file, uint32_t data)
     field<uint32_t>(fp, 0x18) = 0u;
     field<uint32_t>(fp, 0x1c) = fp.addr;
 }
+// C05620 entered from a self-timed caller with the guest arguments in place.
+void Libc_StdGuestEffects()
+{
+    auto &ctx = *::ga2::g_env.ctx;
+    const auto word = [&](unsigned reg) { return static_cast<uint32_t>(_mm_cvtsi128_si32(ctx.r[reg])); };
+    ::ga2::abi::setScalarReg(ctx.r[2], kFile20);
+    ::ga2::abi::setScalarReg(ctx.r[3], kFile24);
+    ::ga2::abi::setScalarReg(ctx.r[8], kStdioSeek);
+    ::ga2::abi::setScalarReg(ctx.r[9], kFile2c);
+    Libc_std(gptr<void>(word(4)), static_cast<int32_t>(word(5)), static_cast<int32_t>(word(6)), word(7));
+    ctx.branch_pc = kAddr_Libc_std + 0x54u;
+    ctx.in_delay_slot = false;
+    ctx.pc = word(31);
+}
+
 GA2_END_DISC_NS

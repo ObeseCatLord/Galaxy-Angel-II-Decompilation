@@ -10,3 +10,4 @@ Word_C04117_t27	007eb9c8	unknown word cleared by C04117
 Word_C04132_t27	007eb9d0	unknown word cleared by C04132
 Word_C04154_t27	007eb9d8	unknown word cleared by C04154
 Word_C04167_t27	007eb9e0	unknown word cleared by C04167
+Data_D01288_t27	002d3570	64-bit timer counter loaded by C06001; semantics beyond its use here remain unknown

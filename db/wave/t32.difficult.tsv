@@ -1,0 +1,1 @@
+C05121	VI28 transfer uses cfc2.ni/ctc2.ni with VU0 VI28 and lq/sq plus GS MMIO writes; this leaf needs an unsupported VU0 integer-register transfer and hardware register behavior, so there is no faithful ordinary memory-only native here.

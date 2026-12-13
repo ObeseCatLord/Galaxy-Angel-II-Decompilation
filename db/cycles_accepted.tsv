@@ -34,3 +34,8 @@ C02280	mugen-1	0	The original converted stores have no calls or backedges.
 C02280	mugen-2	0	The original converted stores have no calls or backedges.
 C02280	eigou-1	0	The original converted stores have no calls or backedges.
 C02280	eigou-2	0	The original converted stores have no calls or backedges.
+C05643	zettai	0	The body charges the taken fill-loop backedges.
+C05643	mugen-1	0	The body charges the taken fill-loop backedges.
+C05643	mugen-2	0	The body charges the taken fill-loop backedges.
+C05643	eigou-1	0	The body charges the taken fill-loop backedges.
+C05643	eigou-2	0	The body charges the taken fill-loop backedges.

@@ -16,6 +16,7 @@ inline constexpr uint32_t kData_Word_C04117_t27 = 0x007eb9c8u;  // D04806 unknow
 inline constexpr uint32_t kData_Word_C04132_t27 = 0x007eb9d0u;  // D04807 unknown word cleared by C04132
 inline constexpr uint32_t kData_Word_C04154_t27 = 0x007eb9d8u;  // D04808 unknown word cleared by C04154
 inline constexpr uint32_t kData_Word_C04167_t27 = 0x007eb9e0u;  // D04809 unknown word cleared by C04167
+inline constexpr uint32_t kData_Data_D01288_t27 = 0x002d3570u;  // D01288 64-bit timer counter loaded by C06001; semantics beyond its use here remain unknown
 #elif GA2_DISC_IS(MUGEN_1)
 inline constexpr uint32_t kData_GamePtr_2cca6c_t27 = 0x002e8fbcu;
 inline constexpr uint32_t kData_Word_C04009_t27 = 0x005094b8u;
@@ -28,6 +29,7 @@ inline constexpr uint32_t kData_Word_C04117_t27 = 0x005094e8u;
 inline constexpr uint32_t kData_Word_C04132_t27 = 0x005094f0u;
 inline constexpr uint32_t kData_Word_C04154_t27 = 0x005094f8u;
 inline constexpr uint32_t kData_Word_C04167_t27 = 0x00509500u;
+inline constexpr uint32_t kData_Data_D01288_t27 = 0x002efb70u;
 #elif GA2_DISC_IS(MUGEN_2)
 inline constexpr uint32_t kData_GamePtr_2cca6c_t27 = 0x002ce58cu;
 inline constexpr uint32_t kData_Word_C04009_t27 = 0x007ed628u;
@@ -40,6 +42,7 @@ inline constexpr uint32_t kData_Word_C04117_t27 = 0x007ed658u;
 inline constexpr uint32_t kData_Word_C04132_t27 = 0x007ed660u;
 inline constexpr uint32_t kData_Word_C04154_t27 = 0x007ed668u;
 inline constexpr uint32_t kData_Word_C04167_t27 = 0x007ed670u;
+inline constexpr uint32_t kData_Data_D01288_t27 = 0x002d5070u;
 #elif GA2_DISC_IS(EIGOU_1)
 inline constexpr uint32_t kData_GamePtr_2cca6c_t27 = 0x002f7070u;
 inline constexpr uint32_t kData_Word_C04009_t27 = 0x00517d48u;
@@ -52,6 +55,7 @@ inline constexpr uint32_t kData_Word_C04117_t27 = 0x00517d78u;
 inline constexpr uint32_t kData_Word_C04132_t27 = 0x00517d80u;
 inline constexpr uint32_t kData_Word_C04154_t27 = 0x00517d88u;
 inline constexpr uint32_t kData_Word_C04167_t27 = 0x00517d90u;
+inline constexpr uint32_t kData_Data_D01288_t27 = 0x002fdc70u;
 #else // EIGOU_2
 inline constexpr uint32_t kData_GamePtr_2cca6c_t27 = 0x002ea06cu;
 inline constexpr uint32_t kData_Word_C04009_t27 = 0x0050a938u;
@@ -64,5 +68,6 @@ inline constexpr uint32_t kData_Word_C04117_t27 = 0x0050a968u;
 inline constexpr uint32_t kData_Word_C04132_t27 = 0x0050a970u;
 inline constexpr uint32_t kData_Word_C04154_t27 = 0x0050a978u;
 inline constexpr uint32_t kData_Word_C04167_t27 = 0x0050a980u;
+inline constexpr uint32_t kData_Data_D01288_t27 = 0x002f0c30u;
 #endif
 GA2_END_DISC_NS
