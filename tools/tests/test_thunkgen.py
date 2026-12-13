@@ -160,6 +160,17 @@ class CalloutTests(Tmp):
 
 
 class GenerationTests(Tmp):
+    def test_fragments_on_a_disc_with_the_native(self):
+        header, *rows = NAMES.splitlines()
+        flags = ['', '', 'selftimed,fragments', '']
+        names = [header + '\tflags', *(row + '\t' + flag for row, flag in zip(rows, flags, strict=True))]
+        write(self.d + '/db/names.tsv', '\n'.join(names) + '\n')
+        self.assertEqual(self.run_gen(), 0)
+        zettai = read(self.d + '/out/zettai/ga2gen.cpp')
+        self.assertIn('std::span<const ::ga2::native::Fragment> Odd_Thing_Fragments();', zettai)
+        self.assertIn('reinterpret_cast<void *>(&Odd_Thing), "", true, &Odd_Thing_Fragments}', zettai)
+        self.assertNotIn('Odd_Thing_Fragments', read(self.d + '/out/mugen-1/ga2gen.cpp'))
+
     def test_generate(self):
         builds = self.d + '/builds.json'
         write(builds, '{"builds": [{"disc_id": "zettai", "serial": "SLXX_000.01", "entry": 1048584}]}')

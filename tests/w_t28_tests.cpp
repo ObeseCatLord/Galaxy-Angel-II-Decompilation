@@ -36,6 +36,37 @@ namespace tests
             Game_SetWordPair_C01501(gptr<void>(kObj), 0, 0);
             GA2T_CHECK(ctx.branch_pc == 0x12345678u);
         }
+        void memberStores()
+        {
+            installArena();
+            auto &ctx = installContext();
+            ctx.pc = kAddr_Game_SetWordMember_C01697;
+            ctx.r[2] = _mm_set_epi64x(0, 0x1234);
+            Game_SetWordMember_C01697(gptr<void>(kObj), 0xdeadbeef);
+#if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_2)
+            GA2T_CHECK(rd(kObj + 0x454) == 0xdeadbeef);
+#elif GA2_DISC_IS(EIGOU_1)
+            GA2T_CHECK(rd(kObj + 0x4F4) == 0xdeadbeef);
+#else
+            GA2T_CHECK(rd(kObj + 0x44C) == 0xdeadbeef);
+#endif
+            GA2T_CHECK(ctx.branch_pc == ctx.pc && _mm_cvtsi128_si64(ctx.r[2]) == 0x1234);
+            ctx.pc = kAddr_CSLGMapViewManager_vfn_7_C06491;
+            wr(kObj + 4, 0xffffffffu);
+            CSLGMapViewManager_vfn_7_C06491(gptr<void>(kObj));
+            GA2T_CHECK(rd(kObj + 4) == 0 && ctx.branch_pc == ctx.pc);
+            GA2T_CHECK(_mm_cvtsi128_si64(ctx.r[2]) == 0x1234);
+            ctx.pc = kAddr_Game_StoreFloatConstants_C02717;
+            Game_StoreFloatConstants_C02717(gptr<void>(kObj));
+            GA2T_CHECK(rd(kObj) == 0x4016CBE3 && rd(kObj + 4) == 0xBF490FDA && rd(kObj + 8) == 0x40200000);
+            GA2T_CHECK(ctx.branch_pc == ctx.pc + 0x28u && _mm_cvtsi128_si64(ctx.r[1]) == 0x40200000);
+            ctx.pc = kAddr_Game_StoreConvertedWords_C02280;
+            Game_StoreConvertedWords_C02280(gptr<void>(kObj), -7, 12345);
+            GA2T_CHECK(rd(kObj + 0x7c) == 0xc0e00000u && rd(kObj + 0x80) == 0x4640e400u);
+            GA2T_CHECK(ctx.f[0] == -7.0f && ctx.f[1] == 12345.0f);
+            GA2T_CHECK(ctx.branch_pc == ctx.pc + 0x18u && _mm_cvtsi128_si64(ctx.r[4]) == kObj + 0x60);
+            ctx.pc = 0;
+        }
         void flagStores()
         {
             installArena();
@@ -196,7 +227,7 @@ namespace tests
 #endif
         }
     }
-    int runW28SimpleStores() { wordPair(); flagStores(); eventHandlers(); staticBlendData(); initializers(); mapAndBlend(); return 0; }
+    int runW28SimpleStores() { wordPair(); memberStores(); flagStores(); eventHandlers(); staticBlendData(); initializers(); mapAndBlend(); return 0; }
     GA2T_REGISTER(runW28SimpleStores);
 }
 GA2_END_DISC_NS

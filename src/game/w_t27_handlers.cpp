@@ -36,6 +36,23 @@ namespace
     constexpr int32_t kT27InitLimit = 0x26;
     constexpr uint32_t kT27ObjectWordOffset = 0xb9cu;
 #endif
+
+    void recordObjectWordReturn(uint32_t entry, uint32_t offset, uint32_t object, uint32_t a0)
+    {
+        auto *ctx = ::ga2::g_env.ctx;
+        if (ctx && ctx->pc == entry)
+        {
+            const auto putWord = [&](unsigned reg, uint32_t value) {
+                const __m128i old = ctx->r[reg];
+                const int64_t low = static_cast<int32_t>(value);
+                ctx->r[reg] = _mm_set_epi64x(_mm_cvtsi128_si64(_mm_unpackhi_epi64(old, old)), low);
+            };
+            putWord(2u, 0u);
+            putWord(3u, object);
+            putWord(4u, a0);
+            ctx->branch_pc = entry + offset;
+        }
+    }
 }
 
 // orig mugen-1 0x15e240, eigou-1 0x1602a0, eigou-2 0x15ec70; cluster C01503
@@ -192,5 +209,16 @@ int32_t Game_ClearWordByArgs_C04167(int64_t a0, int64_t a1)
 // orig zettai 0x2030c8, mugen-1 0x21c7f8, mugen-2 0x204b70, eigou-1 0x2294b0, eigou-2 0x21d868; cluster C04148
 // Returns the literal immediate from the jr delay slot.
 int32_t Game_Return32_C04148() { return 0x50; }
+
+// orig zettai 0x1be4b8, mugen-1 0x1c1688, mugen-2 0x1bff58, eigou-1 0x1c8900, eigou-2 0x1c2220; cluster C02906
+// Clears the per-disc object word selected by the original global pointer.
+void Game_ClearObjectWord_C02906()
+{
+    const uint32_t object = field<uint32_t>(gptr<void>(kData_GamePtr_2cca6c_t27), 0);
+    field<uint32_t>(gptr<void>(object), kT27ObjectWordOffset) = 0u;
+    // The original LUI base compensates for the sign-extended LW displacement.
+    constexpr uint32_t pointerBase = (kData_GamePtr_2cca6c_t27 + 0x8000u) & 0xffff0000u;
+    recordObjectWordReturn(kAddr_Game_ClearObjectWord_C02906, 0x0cu, object, pointerBase);
+}
 
 GA2_END_DISC_NS

@@ -1213,3 +1213,244 @@ Game_ClearEventWords_C03074	C03074	u32(i64 event, i64 kind)	game/w_t28_small.cpp
 Game_InitializeMapViewManager_C02565	C02565	u32(gptr<void> self)	game/w_t28_init.cpp	literal; static-object pointer returned in v0; disc-specific defaults preserved	
 Game_SetColorBlendFromTable_C02885	C02885	u32(gptr<void> self)	game/w_t28_small.cpp	literal; invokes native halfword/table helpers and blend setter in original order	
 Game_SetWordPair_C01501	C01501	void(gptr<void> self, u32 a, u32 b)	game/w_t28_small.cpp	literal; stores a2 then a1 at disc-specific offsets	
+ReturnImmediately_C06156	C06156	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+ReturnImmediately_C06158	C06158	void()	common/w_return_leaves.cpp	literal; jr ra and its delay slot	zero-cycles
+Unknown_ClearWordOnEvent1FFFF_C04210	C04210	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Common_UninitCopy11C_C06199	C06199	u64(u64, u64, u64)	common/w_profiled_copies.cpp	literal; copies 0x11c-byte records and returns the cursor	selftimed
+Common_SetGlobalFloats_C04571	C04571	void(u64, u64)	common/w_t32_small.cpp	literal; raw float bit constants and data stores
+Common_SetIndirectFlag_C04566	C04566	void(gptr<void>)	common/w_t32_small.cpp	literal; updates indirect word mask
+Game_UninitCopy100_C06569	C06569	void(u64, u64, u64)	common/w_profiled_copies.cpp	literal; copies records of 0x100 bytes	selftimed
+Game_UninitCopy60_C06605	C06605	void(u64, u64, u64)	common/w_profiled_copies.cpp	literal; copies records of 0x60 bytes	selftimed
+Common_InitLinkedRecord_C04526	C04526	gptr<void>(gptr<void>, u32, u32)	common/w_t32_small.cpp	literal; initializes linked-record fields and returns embedded sentinel
+Common_Copy8Until_C06078	C06078	u64(u64, u64, u64)	common/w_profiled_copies.cpp	literal; copies unaligned 8-byte units through the destination cursor	selftimed
+Game_CopyRepeated8_C06533	C06533	u64(u64, u64, u64)	common/w_profiled_copies.cpp	literal; repeats unaligned 8-byte source and returns destination cursor	selftimed
+Game_CopyWords_C06566	C06566	u64(u64, u64, u64)	common/w_profiled_copies.cpp	literal; copies words and returns destination cursor	selftimed
+Game_InitStaticRecord_C05829	C05829	gptr<void>(u32)	common/w_t32_small.cpp	literal; initializes the fixed static record and returns its address
+Game_AddressConstant_C05120	C05120	gptr<void>()	common/w_scalar_v0_math.cpp	literal; LUI plus signed ADDIU address constant per disc	zero-cycles
+Game_Multiply184_C04432	C04432	i32(i32 value)	common/w_scalar_v0_math.cpp	literal; five 32-bit operations multiply by 184 modulo 2^32	zero-cycles
+Unknown_StoreTwoWords_C04527	C04527	void(gptr<void> self, u32 a1, u32 a2)	common/w_scalar_v0_stores.cpp	literal; stores a2 at +0x40, then a1 at +0x3c in the JR delay slot	zero-cycles
+Game_ClearObjectWord_C02906	C02906	void()	game/w_t27_handlers.cpp	literal; clears through the per-disc global object pointer	
+Game_SetWordMember_C01697	C01697	void(gptr<void> self, u32 value)	game/w_t28_small.cpp	literal; incoming v0 preserved by leaf	
+CSLGMapViewManager_vfn_7_C06491	C06491	void(gptr<void> self)	game/w_t28_small.cpp	literal; vtable hint in dossier	
+Game_StoreConvertedWords_C02280	C02280	void(gptr<void> self, i32 first, i32 second)	game/w_t28_small.cpp	literal; CVT.S.W values stored at +0x7c and +0x80	
+Game_StoreFloatConstants_C02717	C02717	void(gptr<void> self)	game/w_t28_small.cpp	literal; three constant stores in listing order	
+Game_ClearWordOnEvent1FFFF_C01927	C01927	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C02169	C02169	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C02240	C02240	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C02298	C02298	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C02362	C02362	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C02369	C02369	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C02402	C02402	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C02409	C02409	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C02416	C02416	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C02422	C02422	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C02521	C02521	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03061	C03061	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03067	C03067	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03081	C03081	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03089	C03089	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03097	C03097	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03103	C03103	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03109	C03109	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03114	C03114	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03121	C03121	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03127	C03127	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03135	C03135	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03142	C03142	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03148	C03148	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03154	C03154	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03159	C03159	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03166	C03166	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03170	C03170	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03177	C03177	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03185	C03185	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03194	C03194	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C03206	C03206	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C06845	C06845	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C06899	C06899	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C06931	C06931	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C06951	C06951	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C06958	C06958	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C06977	C06977	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C06984	C06984	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C06991	C06991	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C06997	C06997	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07001	C07001	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07034	C07034	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07040	C07040	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07047	C07047	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07052	C07052	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07059	C07059	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07065	C07065	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07071	C07071	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07077	C07077	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07083	C07083	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07089	C07089	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07094	C07094	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07101	C07101	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07107	C07107	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07112	C07112	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07118	C07118	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07124	C07124	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07131	C07131	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07175	C07175	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearWordOnEvent1FFFF_C07180	C07180	i32(i64 a0, i64 a1)	common/w_event_word_leaves.cpp	literal; full-width event tests and delay-slot result; signed LUI-relative clear	zero-cycles
+Game_ClearDefaultEventWord_C01602	C01602	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C01563 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C01640	C01640	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C01629 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C01762	C01762	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C01760 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C01786	C01786	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C01775 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C01798	C01798	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C01790 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C01834	C01834	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C01829 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C01851	C01851	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C01841 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C01858	C01858	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C01854 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C01865	C01865	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C01862 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C01880	C01880	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C01868 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C01899	C01899	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C01884 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C01952	C01952	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C01927 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C01971	C01971	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C01963 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02002	C02002	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C01979 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02011	C02011	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02005 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02056	C02056	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02049 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02065	C02065	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02057 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02080	C02080	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02072 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02097	C02097	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02087 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02111	C02111	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02101 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02122	C02122	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02115 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02138	C02138	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02130 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02189	C02189	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02169 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02210	C02210	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02201 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02229	C02229	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02215 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02235	C02235	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02233 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02243	C02243	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02240 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02251	C02251	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02249 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02255	C02255	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02252 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02261	C02261	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02258 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02272	C02272	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02265 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02283	C02283	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02276 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02296	C02296	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02286 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02301	C02301	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02298 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02306	C02306	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02304 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02358	C02358	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02340 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02365	C02365	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02362 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02372	C02372	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02369 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02387	C02387	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02378 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02405	C02405	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02402 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02411	C02411	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02409 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02417	C02417	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02416 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02423	C02423	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02422 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02429	C02429	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02427 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02435	C02435	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02433 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02442	C02442	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02439 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02449	C02449	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02446 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02456	C02456	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02455 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02464	C02464	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02460 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02470	C02470	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02469 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02476	C02476	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02475 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02482	C02482	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02481 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02488	C02488	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02487 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02494	C02494	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02493 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02500	C02500	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02499 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02506	C02506	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02504 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02512	C02512	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02510 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02518	C02518	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02516 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02524	C02524	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02521 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02542	C02542	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02531 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02556	C02556	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02547 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02572	C02572	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02564 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02579	C02579	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02574 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02587	C02587	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02581 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02594	C02594	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02591 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02603	C02603	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02598 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02612	C02612	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02608 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02621	C02621	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02617 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02630	C02630	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02624 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02639	C02639	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02634 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02664	C02664	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02657 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02669	C02669	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02667 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02706	C02706	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02699 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02718	C02718	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02710 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02753	C02753	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02749 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02761	C02761	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02755 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02938	C02938	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02828 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02947	C02947	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02942 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02958	C02958	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02951 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02968	C02968	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02960 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02991	C02991	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02986 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C02998	C02998	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02995 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03005	C03005	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03002 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03012	C03012	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03010 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03018	C03018	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03016 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03024	C03024	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03023 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03031	C03031	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03029 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03038	C03038	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03035 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03056	C03056	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03047 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03062	C03062	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03061 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03069	C03069	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03067 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03085	C03085	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03081 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03091	C03091	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03089 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03098	C03098	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03097 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03104	C03104	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03103 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03110	C03110	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03109 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03116	C03116	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03114 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03122	C03122	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03121 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03128	C03128	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03127 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03137	C03137	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03135 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03143	C03143	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03142 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03149	C03149	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03148 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03155	C03155	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03154 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03161	C03161	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03159 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03167	C03167	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03166 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03173	C03173	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03170 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03179	C03179	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03177 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03186	C03186	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03185 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03202	C03202	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03194 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03304	C03304	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03291 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03335	C03335	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03329 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03346	C03346	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03340 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03406	C03406	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03381 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03481	C03481	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03427 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03516	C03516	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03499 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03539	C03539	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03532 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03555	C03555	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03548 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03571	C03571	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03559 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03584	C03584	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03574 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03638	C03638	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03599 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03663	C03663	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03651 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03672	C03672	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03666 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03683	C03683	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03676 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03705	C03705	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03700 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03747	C03747	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03715 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03852	C03852	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03781 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03879	C03879	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03868 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03927	C03927	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03919 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03972	C03972	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03948 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C03997	C03997	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C03987 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C06852	C06852	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C06845 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C06901	C06901	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C06899 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C06933	C06933	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C06931 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C06954	C06954	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C06951 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C06961	C06961	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C06958 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C06971	C06971	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C02395 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C06980	C06980	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C06977 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C06986	C06986	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C06984 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C06992	C06992	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C06991 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07003	C07003	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07001 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07036	C07036	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07034 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07042	C07042	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07040 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07048	C07048	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07047 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07054	C07054	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07052 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07060	C07060	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07059 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07066	C07066	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07065 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07072	C07072	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07071 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07078	C07078	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07077 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07084	C07084	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07083 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07090	C07090	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07089 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07096	C07096	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07094 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07102	C07102	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07101 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07108	C07108	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07107 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07114	C07114	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07112 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07120	C07120	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07118 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07126	C07126	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07124 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07132	C07132	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07131 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07176	C07176	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07175 with 1 and 0xffff	selftimed
+Game_ClearDefaultEventWord_C07182	C07182	i32()	game/w_default_event_wrappers.cpp	literal; event reset wrapper calls C07180 with 1 and 0xffff	selftimed

@@ -126,4 +126,65 @@ uint32_t Game_SetColorBlendFromTable_C02885(gptr<void> self)
     return 0;
 }
 
+// orig zettai 0x1653e8, mugen-1 0x16f690, mugen-2 0x166e88, eigou-1 0x173358, eigou-2 0x1701b0; cluster C01697
+// Stores a1 at the selected member; the leaf returns with the incoming v0 unchanged.
+void Game_SetWordMember_C01697(gptr<void> self, uint32_t value)
+{
+#if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_2)
+    field<uint32_t>(self, 0x454) = value;
+#elif GA2_DISC_IS(EIGOU_1)
+    field<uint32_t>(self, 0x4F4) = value;
+#else
+    field<uint32_t>(self, 0x44C) = value;
+#endif
+    recordReturnBranch(kAddr_Game_SetWordMember_C01697, 0u);
+}
+
+// orig zettai 0x189328, mugen-1 0x196958, mugen-2 0x18adc8, eigou-1 0x19c008, eigou-2 0x1974b8; cluster C02280
+// Converts the signed words to single precision and stores them at +0x7c and +0x80.
+void Game_StoreConvertedWords_C02280(gptr<void> self, int32_t first, int32_t second)
+{
+    const float convertedFirst = static_cast<float>(first);
+    const float convertedSecond = static_cast<float>(second);
+    auto *ctx = ::ga2::g_env.ctx;
+    constexpr uint32_t entry = kAddr_Game_StoreConvertedWords_C02280;
+    if (ctx && ctx->pc == entry)
+    {
+        const __m128i old = ctx->r[4];
+        ctx->r[4] = _mm_set_epi64x(_mm_cvtsi128_si64(_mm_unpackhi_epi64(old, old)),
+                                    static_cast<int32_t>(self.addr + 0x60u));
+        ctx->f[0] = convertedFirst;
+        ctx->f[1] = convertedSecond;
+        ctx->branch_pc = entry + 0x18u;
+    }
+    field<float>(self, 0x7C) = convertedFirst;
+    field<float>(self, 0x80) = convertedSecond;
+}
+
+// orig zettai 0x1abf20, mugen-1 0x1ba1f8, mugen-2 0x1ad9c0, eigou-1 0x1bfc60, eigou-2 0x1bad90; cluster C02717
+// Stores the three single-precision constants in the listing order, with the last store in the return delay slot.
+void Game_StoreFloatConstants_C02717(gptr<void> self)
+{
+    field<float>(self, 0) = ::ga2::floatFromBits(0x4016CBE3u);
+    field<float>(self, 8) = ::ga2::floatFromBits(0x40200000u);
+    field<float>(self, 4) = ::ga2::floatFromBits(0xBF490FDAu);
+    auto *ctx = ::ga2::g_env.ctx;
+    if (ctx && ctx->pc == kAddr_Game_StoreFloatConstants_C02717)
+    {
+        ctx->f[0] = ::ga2::floatFromBits(0x40200000u);
+        ctx->f[1] = ::ga2::floatFromBits(0x4016CBE3u);
+        ctx->f[2] = ::ga2::floatFromBits(0xBF490FDAu);
+        ctx->r[1] = _mm_set_epi64x(_mm_cvtsi128_si64(_mm_unpackhi_epi64(ctx->r[1], ctx->r[1])), 0x40200000);
+        ctx->branch_pc = kAddr_Game_StoreFloatConstants_C02717 + 0x28u;
+    }
+}
+
+// orig zettai 0x290070, mugen-1 0x2ac5a0, mugen-2 0x291b80, eigou-1 0x2ba5e8, eigou-2 0x2ad620; cluster C06491
+// Clears the word at +4; v0 is not defined by the original leaf.
+void CSLGMapViewManager_vfn_7_C06491(gptr<void> self)
+{
+    field<uint32_t>(self, 4) = 0;
+    recordReturnBranch(kAddr_CSLGMapViewManager_vfn_7_C06491, 0u);
+}
+
 GA2_END_DISC_NS

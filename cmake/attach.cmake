@@ -171,3 +171,6 @@ if(_ga2d_snd_sources AND TARGET ga2_spu_device_core AND TARGET ps2_iop)
         target_link_libraries(ga2_${_id} PRIVATE $<LINK_ONLY:ga2d_snd>)   # LINK_ONLY: no include or define reaches the game code, which would rebuild all of it
     endforeach()
 endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/default_event_stock.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/event_leaf_stock.cmake")

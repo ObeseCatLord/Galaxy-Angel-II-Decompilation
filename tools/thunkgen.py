@@ -20,6 +20,10 @@ names.tsv (tab separated, header line, '#' lines ignored):
                 abi::callinFast, it is charged the original's mean over accepted calls (db/cycles_accepted.tsv when
                 recorded), its registry entry has no function pointer, and no other source file may name it (a direct
                 C++ call could not fall back); every function defined in a file that calls ga2::decline must be fastpath.
+                `selftimed` marks a native charging all of its EE cycles at explicit checkpoints. Its thunk adds no cycles.
+                `zero-cycles` marks a native whose stock body has no cycle-charging instruction or call.
+                `fragments` registers the native's scheduler continuation owners. The implementation defines
+                <identifier>_Fragments() returning std::span<const ::ga2::native::Fragment>.
 
 For every disc it writes <out>/<disc>/ga2gen.h (declarations of the named functions in namespace ga2d_<disc>, call-out
 stubs for the ones that are still recompiled, address constants) and <out>/<disc>/ga2gen.cpp (the registration table:
@@ -47,7 +51,7 @@ NAME_RE = re.compile(r'^[A-Za-z_][A-Za-z0-9_]*(::[A-Za-z_~][A-Za-z0-9_]*)*$')
 IDENT_RE = re.compile(r'^[A-Za-z_][A-Za-z0-9_]*$')
 
 
-KNOWN_FLAGS = {'opaque', 'fastpath'}
+KNOWN_FLAGS = {'opaque', 'fastpath', 'selftimed', 'zero-cycles', 'fragments'}
 
 
 class SigError(Exception):
@@ -171,6 +175,7 @@ class Row:
         self.ident = mangle(name)
         self.ret, self.params = parse_signature(signature)
         self.callouts = []
+        self.checkpoint_fibers = False
 
     @property
     def implemented(self):
@@ -226,6 +231,10 @@ def load_names(db, clusters, src_root, errors):
                 raise SigError("an opaque function is recompiled or host code: it cannot have a src")
             if 'fastpath' in flags and not src:
                 raise SigError("a fastpath function is a native: it needs a src")
+            if 'selftimed' in flags and (not src or 'fastpath' in flags):
+                raise SigError("a selftimed function must be a native without a fastpath")
+            if 'fragments' in flags and (not src or 'fastpath' in flags):
+                raise SigError("a function with fragments must be a native without a fastpath")
             row = Row(name, cluster, (r.get('signature') or '').strip(), src, (r.get('notes') or '').strip(), i, flags)
         except SigError as e:
             errors.append('%s: %s' % (where, e))
@@ -283,19 +292,22 @@ def strip_comments(text):
 # N7: these are informational. A native with call-outs or indirect calls is accepted: the registry starts EE fibers by
 # themselves for it (unless GA2_EE_FIBERS=0), and the thunk charges the original's mean minus what the callees charged live.
 INDIRECT_MARKERS = (('ga2::call<', '<indirect call: ga2::call>'), ('abi::callout', '<explicit abi::callout>'),
+                    ('GuestBranchKind::IndirectCall', '<guest indirect branch>'),
                     ('GA2_CALLOUT', '<explicit GA2_CALLOUT>'))
 
 
 def analyse_callouts(rows, src_root):
     """Per implemented row, the recompiled functions it can reach. Conservative: a source file counts for every
     function it defines, and a name mentioned in it counts as a call. Unknown targets of ga2::call<> (virtual calls and
-    function pointers) are recompiled until proven otherwise."""
+    function pointers) are recompiled until proven otherwise. The same dependency graph propagates native
+    checkpoint parks, which also require EE fibers."""
     by_ident = {r.ident: r for r in rows}
     by_file = {}
     for r in rows:
         if r.implemented:
             by_file.setdefault(r.src, []).append(r)
     mentions = {}   # file -> set of identifiers of rows it mentions (excluding its own rows) + markers
+    checkpoint_sources = set()
     for src, defs in by_file.items():
         with open(os.path.join(src_root, src)) as f:
             text = strip_comments(f.read())
@@ -304,6 +316,9 @@ def analyse_callouts(rows, src_root):
         refs = {i for i in ids if i in by_ident and i not in own}
         marks = {label for needle, label in INDIRECT_MARKERS if needle in text}
         mentions[src] = (refs, marks)
+        if (re.search(r'\bga2::abi::spin\s*\(', text)
+                or re.search(r'\bhandleNativeSchedulerSyscall\s*\(', text)):
+            checkpoint_sources.add(src)
     # fixpoint: a file's callouts = unimplemented rows it mentions + marks + callouts of implemented rows it mentions
     result = {src: set() for src in by_file}
     changed = True
@@ -317,12 +332,16 @@ def analyse_callouts(rows, src_root):
                     acc.add(tgt.name)
                 elif tgt.src != src:
                     acc |= result[tgt.src]
+                    if tgt.src in checkpoint_sources and src not in checkpoint_sources:
+                        checkpoint_sources.add(src)
+                        changed = True
             if acc != result[src]:
                 result[src] = acc
                 changed = True
     for r in rows:
         if r.implemented:
             r.callouts = sorted(result[r.src])
+            r.checkpoint_fibers = r.src in checkpoint_sources
 
 def check_fastpath(rows, src_root, errors):
     """A fastpath native is entered only through its thunk: no other source file names it, and a file that calls
@@ -421,17 +440,26 @@ def gen_source(disc, di, rows, clusters, cycles, ident):
     o.append('#include "ga2gen.h"')
     o.append('')
     o.append('GA2_BEGIN_DISC_NS')
-    o.append('namespace {')
     entries = [r for r in rows if r.implemented and clusters[r.cluster][disc] is not None]
+    for r in entries:
+        if 'fragments' in r.flags:
+            o.append('std::span<const ::ga2::native::Fragment> %s_Fragments();' % r.ident)
+    o.append('namespace {')
     if entries:
         o.append('const ::ga2::native::Entry kEntries[] = {')
         for r in entries:
             addr = clusters[r.cluster][disc]
-            cyc = cycles.get((r.cluster, disc), DEFAULT_CYCLES)
+            cyc = 0 if 'selftimed' in r.flags or 'zero-cycles' in r.flags else cycles.get((r.cluster, disc), DEFAULT_CYCLES)
             fast = 'fastpath' in r.flags
             o.append('    {%s, %du, 0x%08xu, %du, &::ga2::abi::%s<&%s, %du>,' %
                      (c_string(r.name), int(r.cluster[1:]), addr, cyc, 'callinFast' if fast else 'callin', r.ident, cyc))
-            o.append('     %s, %s},' % ('nullptr' if fast else 'reinterpret_cast<void *>(&%s)' % r.ident, c_string(','.join(r.callouts))))
+            ptr = 'nullptr' if fast else 'reinterpret_cast<void *>(&%s)' % r.ident
+            callouts = c_string(','.join(r.callouts))
+            if 'fragments' in r.flags:
+                scheduler = ', true, &%s_Fragments' % r.ident
+            else:
+                scheduler = ', true' if r.checkpoint_fibers else ''
+            o.append('     %s, %s%s},' % (ptr, callouts, scheduler))
         o.append('};')
     n = len(entries)
     opaques = [r for r in rows if 'opaque' in r.flags and clusters[r.cluster][disc] is not None]

@@ -57,6 +57,23 @@ namespace tests
             GA2T_CHECK(Game_ReturnArg0_C01605(0xfedcba9876543210ull)==0xfedcba9876543210ull);
             GA2T_CHECK(Game_Add100_C01608(0x7fffffff)==static_cast<int32_t>(0x800000ffu));
             GA2T_CHECK(Game_Add100_C01608(-256)==0);
+            auto &ctx = installContext();
+            ctx.pc = kAddr_Game_ClearObjectWord_C02906;
+            W32(kData_GamePtr_2cca6c_t27, kObj);
+#if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+            constexpr uint32_t fieldOff = 0x6f8;
+#elif GA2_DISC_IS(EIGOU_1)
+            constexpr uint32_t fieldOff = 0xd88;
+#else
+            constexpr uint32_t fieldOff = 0xb9c;
+#endif
+            fill(kObj + fieldOff - 4, 12, 0xa5);
+            Game_ClearObjectWord_C02906();
+            GA2T_CHECK(R32(kObj + fieldOff) == 0);
+            GA2T_CHECK(R32(kObj + fieldOff - 4) == 0xa5a5a5a5 && R32(kObj + fieldOff + 4) == 0xa5a5a5a5);
+            GA2T_CHECK(ctx.branch_pc == kAddr_Game_ClearObjectWord_C02906 + 0xcu);
+            GA2T_CHECK(_mm_cvtsi128_si64(ctx.r[3]) == kObj);
+            ctx.pc = 0;
             fill(kObj,0x20,0xaa); Game_ClearThreeWords_C03262(gptr<void>(kObj));
             GA2T_CHECK(R32(kObj+0xc)==0 && R32(kObj+4)==0 && R32(kObj+8)==0 && R32(kObj+0x10)==0xaaaaaaaa);
             GA2T_CHECK(Game_Return32_C03402()==0x20 && Game_Return32_C03494()==0x110 && Game_Return32_C03554()==0xc4 && Game_Return32_C03570()==0x244 && Game_Return32_C04148()==0x50);

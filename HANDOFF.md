@@ -60,9 +60,16 @@ c73241c and closed 29 functions. Nine planned pairs lacked complete paired evide
 The map sweep ended without additional coverage. Eigou 2 e2C timed out before its endpoint.
 C01501 and its five rows were merged in c73241c. Do not import these receipts twice.
 
-The five stores (b309b29) and sixteen leaves (8538ce4) finished 25 and 80 paired checks.
-The combined offline build uses runtime ccb3529. The event group at 8c5e4b4 overlaps C04210.
-Use its corrected branch state and exclude C04210 from the old leaf receipts if integrating it.
+The milestone-events integration uses runtime ccb35299206a242ad2fb475e0cd4babd17b39104.
+Use this runtime for new worktrees and level 3 EE fibers for the eventual gameplay batches.
+The source at 2ab4025 passed 6,187,805 unit checks, 773 runtime tests, the host sound suite
+and 2,037 stock comparisons across all five discs. The directed ledger already includes those
+comparisons. The 241 new implementations consist of 62 direct handlers, 159 default wrappers,
+five stores and 15 other leaves. The 25 store and 75 leaf pairs were rechecked against prior
+gameplay and replay evidence. The corrected C04210 replaces the version from 8538ce4.
+Its old five gameplay results were excluded. All 221 event implementations await live checks.
+See the private milestones.hpuKKd dossier and work/milestone-events for offline receipts.
+The remaining candidate notes below describe historical work. Follow the milestone schedule.
 
 The previous candidate was w9-clears 0ae88e1 on 673f52b.
 Both runs passed 6,248,227 checks, all five
@@ -734,10 +741,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 1214 of 7380 (16.45%) |
-| Native code bytes | 8.29% |
-| Verified on every applicable disc (L1) | 982 functions, 6.06% of bytes |
-| Last merged wave | w7-word-pair (word pair setter), 2026-12-12 |
+| Native functions | 1455 of 7380 (19.72%) |
+| Native code bytes | 8.67% |
+| Verified on every applicable disc (L1) | 1002 functions, 6.12% of bytes |
+| Last merged wave | milestone-events (Event handlers, wrappers, stores and leaves), 2026-12-13 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

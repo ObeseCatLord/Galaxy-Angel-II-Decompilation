@@ -9,3 +9,28 @@ C01501	mugen-1	0	The setter has no calls or backedges.
 C01501	mugen-2	0	The setter has no calls or backedges.
 C01501	eigou-1	0	The setter has no calls or backedges.
 C01501	eigou-2	0	The setter has no calls or backedges.
+C01697	zettai	0	The setter has no calls or backedges.
+C01697	mugen-1	0	The setter has no calls or backedges.
+C01697	mugen-2	0	The setter has no calls or backedges.
+C01697	eigou-1	0	The setter has no calls or backedges.
+C01697	eigou-2	0	The setter has no calls or backedges.
+C06491	zettai	0	The setter has no calls or backedges.
+C06491	mugen-1	0	The setter has no calls or backedges.
+C06491	mugen-2	0	The setter has no calls or backedges.
+C06491	eigou-1	0	The setter has no calls or backedges.
+C06491	eigou-2	0	The setter has no calls or backedges.
+C02906	zettai	0	The object word handler has no calls or backedges.
+C02906	mugen-1	0	The object word handler has no calls or backedges.
+C02906	mugen-2	0	The object word handler has no calls or backedges.
+C02906	eigou-1	0	The object word handler has no calls or backedges.
+C02906	eigou-2	0	The object word handler has no calls or backedges.
+C02717	zettai	0	The body has no calls or backedges.
+C02717	mugen-1	0	The body has no calls or backedges.
+C02717	mugen-2	0	The body has no calls or backedges.
+C02717	eigou-1	0	The body has no calls or backedges.
+C02717	eigou-2	0	The body has no calls or backedges.
+C02280	zettai	0	The original converted stores have no calls or backedges.
+C02280	mugen-1	0	The original converted stores have no calls or backedges.
+C02280	mugen-2	0	The original converted stores have no calls or backedges.
+C02280	eigou-1	0	The original converted stores have no calls or backedges.
+C02280	eigou-2	0	The original converted stores have no calls or backedges.
