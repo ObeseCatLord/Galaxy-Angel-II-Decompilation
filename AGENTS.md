@@ -9,9 +9,9 @@ Use the user's Git identity for commits. Omit AI author and co-author credit fro
 ## What you are doing
 Replacing one function of the Galaxy Angel II PS2 programs (a cluster `Cnnnnn`, shared by up to five discs) with
 hand-written C++ that is **observably equal** to the recompiled original: same return value, same guest-memory
-writes, same calls with the same arguments in the same order, same caller-visible registers. A deterministic gate
-(lockstep differential execution on all five discs, isolated replay, corrupt controls) decides acceptance - not you,
-not a reviewer.
+writes, same calls with the same arguments in the same order, same caller-visible registers. For implementation merges follow `docs/MILESTONES.md`. Build, unit-test and replay available
+snapshots offline. Only the coordinator runs gameplay lockstep and corrupt controls at 50%, 75% and 100%
+of merged functions. Verification remains a separate measurement on every applicable disc.
 
 ## Per function
 1. Read its dossier (`<dossier dir>/<cluster>.md`): callees and their signatures, callers, similar finished natives

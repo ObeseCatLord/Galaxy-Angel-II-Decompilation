@@ -8,15 +8,17 @@ A function-by-function decompilation of the three Galaxy Angel II PlayStation 2 
 
 <!-- BEGIN GENERATED PROGRESS -->
 
-**12.91% of functions verified** (953 of 7,380) · **5.65% of code bytes verified**
+**16.45% decompiled** (1,214 of 7,380 functions merged) · 8.29% of code bytes
 
-Verified means the native implementation passed gameplay lockstep on every disc where it appears.
+Gameplay batch scheduled at 50% (3,690 functions, 2,476 remaining).
 
-**16.45% merged** (1,214 native functions) · **38,449 directed proof checks** across 146 batches
+**13.31% gameplay verified** (982 functions on every applicable disc) · 6.06% of code bytes verified
+
+**38,449 directed proof checks** across 146 batches
 
 Latest proof batch · Diagnostic string width, alignment and precision (+250 checks)
 
-<p align="center"><a href="progress/progress-279de6aa9981881f.svg"><img src="progress/progress-279de6aa9981881f.svg" alt="Decompilation progress" width="600"></a></p>
+<p align="center"><a href="progress/progress-c899d4132b68e1d6.svg"><img src="progress/progress-c899d4132b68e1d6.svg" alt="Decompilation progress" width="600"></a></p>
 
 <!-- END GENERATED PROGRESS -->
 
@@ -26,8 +28,9 @@ it appears on. "Verified" means the function's lockstep check (below) passed on 
 and `progress/report.json` are written by `tools/progress.py`.
 
 Directed proof checks track progress between merges. The count covers individual stock comparisons in the
-published ledger, including cross-disc cases for the same function. The native bars measure merged coverage and
-move when a wave passes gameplay verification and its source lands here.
+published ledger, including cross-disc cases for the same function. The main bar advances when tested native implementations merge.
+Gameplay verification runs in batches at 50%, 75% and 100% implementation coverage.
+[Milestone workflow](docs/MILESTONES.md)
 [Proof ledger](db/proof_batches.tsv) · [Handoff log](HANDOFF.md)
 
 The sound system (the IOP side) is tracked separately: SCREAM and MultiStream run as host code and are the default

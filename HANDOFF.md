@@ -4,6 +4,14 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Current workflow
+
+Follow docs/MILESTONES.md. This schedule supersedes earlier instructions to run gameplay before
+each merge. Continue independent Luna translation and offline testing. Use coord/implementation.sh
+for ordinary source waves and coord/milestone.sh for live verification at 50%, 75% and 100%.
+Keep the sealed low-level harness unchanged. Do not launch legacy gameplay queues between milestones.
+The main measure is merged native functions. Preserve all gaps until valid L1 evidence is reviewed.
+
 ## Current verification and Luna assignments
 
 The historical-umod.Awmwop audit recovered 920 distinct
@@ -46,52 +54,15 @@ per disc passed exact lockstep. The w9-sendpoll candidate
 0304ee3 passed 95 targets twice and all linked tests. See
 stock.eopnBw and linked.WRg6u1. Count no repeated cases.
 
-Focused L1 work is in the private dossier focused-l1.IcOV9K.
-The 198 missing pairs with positive original profile counts
-split into 15 selections, three per disc. Direct callees run
-separately from their callers. The first layer targets 145
-pairs. All three layers together could complete 30 functions.
-These are projections. The Zettai pilot selects 19 entries.
-ga2-decomp-w7-focused-pilot timed out before starting a game.
-ga2-decomp-w7-focus-lock-recovery retries only on the exact
-lock timeout before any capture. It waits for the running
-game, repaired zD and the previous sweep to exit first.
-ga2-decomp-w7-focused-sweep waits for the pilot and repaired
-Zettai zD, then checks the pilot seal before starting. Use
-python3 -IB review.py inside the dossier to check paired
-evidence against logs. Reconcile source changes after 8205df0
-before exporting any new rows. Do not count archived snapshot
-indexes as L1. The older selective gameplay logs are missing.
+The focused-l1.IcOV9K sweep finished all 15 selections. The review matched 189 new
+L1 results with isolated replay, verified the selectors, generated bindings and sources against
+c73241c and closed 29 functions. Nine planned pairs lacked complete paired evidence.
+The map sweep ended without additional coverage. Eigou 2 e2C timed out before its endpoint.
+C01501 and its five rows were merged in c73241c. Do not import these receipts twice.
 
-The separate w7-five-stores candidate b309b29 on 1bad7b7
-adds C01697, C02280, C02717, C02906 and C06491. All 25
-bindings match 6d01dc6 and 30 syntax checks passed. The
-audit verified 20 L0 and 18 matching L1 results. C02280 needs
-m1F and e2A on 6d01dc6. All five need Zettai replay and
-gameplay on that build. qualify.py refuses incomplete sets.
-The linked suite passed 6,186,237 checks with zero failures.
-See unit-proof.eOCBph. Its ten generated files match.
-Keep these five functions isolated until all 25 pairs pass.
-
-Zettai zI completed at 25,200 on 65b3853. The validator
-initially expected the wrong playback marker. The saved
-run passed the corrected check against ga2_movie.cpp. See
-zi-check.YaVT0L/verified.sha256, closures.sha256 and
-w7-recovery-composed-zI.sha256. This live-only route added
-13 targets over zA/zC, reaching 37/40. C02906, C03657 and
-C03738 remain unobserved here. Do not substitute this older
-source for the repaired Wave 7 runs. Two new master pairs
-C05721 and C06826 matched all seven functions in their call
-chains and are credited in 0a48eb8. 700 disc gaps remain.
-The next route e2C is running on the covered build.
-
-This integration branch includes C01501 and its five L1 rows.
-The five-disc recheck agrees with word-zettaipass.fkAUEY and
-word-pair-check.eEM8sZ. The candidate adds 36 native and
-verified bytes. The ten corrupt controls passed. Preserve
-all proof batches from master when integrating. Do not
-apply the same rows again. Check the live map coverage job
-and revalidate the original baseline before merging.
+The five stores (b309b29) and sixteen leaves (8538ce4) finished 25 and 80 paired checks.
+The combined offline build uses runtime ccb3529. The event group at 8c5e4b4 overlaps C04210.
+Use its corrected branch state and exclude C04210 from the old leaf receipts if integrating it.
 
 The previous candidate was w9-clears 0ae88e1 on 673f52b.
 Both runs passed 6,248,227 checks, all five
@@ -765,7 +736,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 1214 of 7380 (16.45%) |
 | Native code bytes | 8.29% |
-| Verified on every applicable disc (L1) | 953 functions, 5.65% of bytes |
+| Verified on every applicable disc (L1) | 982 functions, 6.06% of bytes |
 | Last merged wave | w7-word-pair (word pair setter), 2026-12-12 |
 <!-- progress:end -->
 

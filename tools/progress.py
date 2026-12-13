@@ -90,6 +90,31 @@ def proof_batches(db):
     return batches
 
 
+MILESTONES = (50, 75, 100)
+
+
+def gameplay_schedule(native, total, completed):
+    """Use integer thresholds so rounded display percentages cannot open a batch early."""
+    if completed != list(MILESTONES[:len(completed)]):
+        raise ValueError('gameplay milestones must be completed in order')
+    targets = [(total * pct + 99) // 100 for pct in MILESTONES]
+    if completed and native < targets[len(completed) - 1]:
+        raise ValueError('gameplay completion exceeds merged implementation coverage')
+    return [{'percent': pct, 'target': target, 'remaining': max(0, target - native),
+             'status': 'completed' if pct in completed else
+                       'due' if total and native >= target and i == len(completed) else 'scheduled'}
+            for i, (pct, target) in enumerate(zip(MILESTONES, targets))]
+
+
+def schedule_text(schedule):
+    for item in schedule:
+        if item['status'] != 'completed':
+            when = 'due' if item['status'] == 'due' else 'scheduled'
+            return (f"Gameplay batch {when} at {item['percent']}% "
+                    f"({item['target']:,} functions, {item['remaining']:,} remaining)")
+    return 'All three gameplay batches completed'
+
+
 def update_readme(path, report, latest, chart_name):
     proof = report["directed_proofs"]
     start = '<!-- BEGIN GENERATED PROGRESS -->'
@@ -102,14 +127,16 @@ def update_readme(path, report, latest, chart_name):
 
     lines = [
         '',
-        f'**{report["functions_verified_all_discs_pct"]:.2f}% of functions verified** '
-        f'({report["functions_verified_all_discs"]:,} of {report["functions_total"]:,}) · '
-        f'**{report["bytes_verified_all_discs_pct"]:.2f}% of code bytes verified**',
+        f'**{report["functions_native_pct"]:.2f}% decompiled** '
+        f'({report["functions_native"]:,} of {report["functions_total"]:,} functions merged) · '
+        f'{report["bytes_native_pct"]:.2f}% of code bytes',
         '',
-        'Verified means the native implementation passed gameplay lockstep on every disc where it appears.',
+        schedule_text(report['gameplay_batches']) + '.',
         '',
-        f'**{report["functions_native_pct"]:.2f}% merged** '
-        f'({report["functions_native"]:,} native functions) · '
+        f'**{report["functions_verified_all_discs_pct"]:.2f}% gameplay verified** '
+        f'({report["functions_verified_all_discs"]:,} functions on every applicable disc) · '
+        f'{report["bytes_verified_all_discs_pct"]:.2f}% of code bytes verified',
+        '',
         f'**{proof["checks_passed"]:,} directed proof checks** across {proof["batches"]:,} batches',
         '',
     ]
@@ -158,6 +185,8 @@ def main(argv=None):
     ap.add_argument('--gaps', type=Path, help='write outstanding L1 pairs, fewest remaining discs and largest functions first')
     ap.add_argument('--handoff', type=Path, help='refresh the progress table without adding a wave')
     ap.add_argument('--readme', type=Path, help='replace the generated progress block in this README')
+    ap.add_argument('--require-gameplay', type=int, choices=MILESTONES,
+                    help='check whether this gameplay batch is due without writing reports')
     a = ap.parse_args(argv)
 
     errors = []
@@ -182,6 +211,24 @@ def main(argv=None):
     applicable = {c: [d for d in T.DISC_ORDER if clusters[c][d] is not None] for c in native}
     missing = {c: [d for d in applicable[c] if verified.get((c, d)) != 'pass'] for c in native}
     ver = [c for c in native if applicable[c] and not missing[c]]
+    ledger = Path(a.db) / 'gameplay_batches.tsv'
+    completed = []
+    if ledger.exists():
+        with ledger.open(encoding='utf-8', newline='') as f:
+            reader = csv.reader(f, delimiter='\t')
+            if next(reader, None) != ['percent', 'evidence_sha256']:
+                raise ValueError('invalid gameplay batch ledger header')
+            seen = set()
+            for pct, digest in reader:
+                if not re.fullmatch('[0-9a-f]{64}', digest) or digest in seen:
+                    raise ValueError('missing or duplicate gameplay evidence digest')
+                seen.add(digest)
+                completed.append(int(pct))
+    schedule = gameplay_schedule(len(native), total_n, completed)
+    if a.require_gameplay:
+        print(schedule_text(schedule))
+        return 0 if any(m['percent'] == a.require_gameplay and m['status'] == 'due'
+                        for m in schedule) else 1
     if a.gaps:
         implementations = {r.cluster: r for r in rows if r.implemented}
         with a.gaps.open('w', encoding='utf-8', newline='') as output:
@@ -200,13 +247,13 @@ def main(argv=None):
     proof_checks = sum(b['checks_passed'] for b in batches)
     latest = batches[-1] if batches else None
 
-    b1, p1 = bar(36, 'Functions verified on every applicable disc', len(ver), total_n,
+    b1, p1 = bar(168, 'Functions verified on every applicable disc', len(ver), total_n,
                  f'{len(ver):,} / {total_n:,} functions', '#e0a43c')
-    b2, p2 = bar(102, 'Code verified on every applicable disc (bytes)', ver_b, total_b,
+    b2, p2 = bar(234, 'Code verified on every applicable disc (bytes)', ver_b, total_b,
                  f'{ver_b:,} / {total_b:,} bytes', '#e0a43c')
-    b3, p3 = bar(168, 'Native functions merged', len(native), total_n,
-                 f'{len(native):,} / {total_n:,} functions', '#4c9be8')
-    b4, p4 = bar(234, 'Native code merged (bytes)', native_b, total_b,
+    b3, p3 = bar(36, 'Decompiled functions (merged)', len(native), total_n,
+                 f'{len(native):,} / {total_n:,} · {schedule_text(schedule)}', '#4c9be8')
+    b4, p4 = bar(102, 'Native code merged (bytes)', native_b, total_b,
                  f'{native_b:,} / {total_b:,} bytes', '#3fb37f')
     height = 362 if batches else 300
     svg = (
@@ -217,7 +264,7 @@ def main(argv=None):
         '.d{font-size:12px}.bg{fill:#30363d}'
         '</style>'
         f'<rect width="600" height="{height}" rx="10" fill="#0d1117"/>'
-        + b1 + b2 + b3 + b4 + proof_history(batches, proof_checks) + '</svg>\n'
+        + b3 + b4 + b1 + b2 + proof_history(batches, proof_checks) + '</svg>\n'
     )
     report = {
         'functions_total': total_n, 'functions_native': len(native), 'functions_native_pct': round(p3, 2),
@@ -225,6 +272,7 @@ def main(argv=None):
         'functions_verified_all_discs': len(ver), 'functions_verified_all_discs_pct': round(p1, 2),
         'bytes_verified_all_discs': ver_b,
         'bytes_verified_all_discs_pct': round(p2, 2),
+        'gameplay_batches': schedule,
         'directed_proofs': {'batches': len(batches), 'checks_passed': proof_checks, 'latest_batch': latest},
     }
     if a.handoff:
