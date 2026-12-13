@@ -85,23 +85,13 @@ C05721 and C06826 matched all seven functions in their call
 chains and are credited in 0a48eb8. 700 disc gaps remain.
 The next route e2C is running on the covered build.
 
-Eigou 1 e1A reached 26,000 on 6d01dc6. All 14 targeted
-functions passed. C01501 now has sealed gameplay and replay
-on every disc, ten corrupt controls and a verified additive
-candidate at work/w7-word-validated (0232c2f). See the private
-word-stage.BMquLu stage.sha256 and verified.sha256. The
-independent chart check and the original five rows agree.
-This adds one native, one fully verified function and 36 bytes
-to each measure when merged. No directed cases are added.
-
-Keep master source paths at 90107f6 until ga2-decomp-map-coverage
-finishes. Its preflight still passes. Then revalidate against
-current master using check_postmap_word_chart.py, compare its
-five rows to word-stage.BMquLu/rechecked.tsv and apply just the
-four source, test and registry files from af0fb21. Merge those
-five L1 rows once and regenerate the reports and wave log on
-current master so all subsequent proof batches are retained.
-Do not replace the dashboard or handoff with an older snapshot.
+This integration branch includes C01501 and its five L1 rows.
+The five-disc recheck agrees with word-zettaipass.fkAUEY and
+word-pair-check.eEM8sZ. The candidate adds 36 native and
+verified bytes. The ten corrupt controls passed. Preserve
+all proof batches from master when integrating. Do not
+apply the same rows again. Check the live map coverage job
+and revalidate the original baseline before merging.
 
 The previous candidate was w9-clears 0ae88e1 on 673f52b.
 Both runs passed 6,248,227 checks, all five
@@ -773,10 +763,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 1213 of 7380 (16.44%) |
+| Native functions | 1214 of 7380 (16.45%) |
 | Native code bytes | 8.29% |
-| Verified on every applicable disc (L1) | 952 functions, 5.64% of bytes |
-| Last merged wave | w7-map-blend (map view and color blend), 2026-12-12 |
+| Verified on every applicable disc (L1) | 953 functions, 5.65% of bytes |
+| Last merged wave | w7-word-pair (word pair setter), 2026-12-12 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

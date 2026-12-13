@@ -6,7 +6,31 @@
 #include "ga2/data_addr_wave_t28.h"
 
 GA2_BEGIN_DISC_NS
-namespace { using ::ga2::field; using ::ga2::gptr; }
+namespace {
+using ::ga2::field;
+using ::ga2::gptr;
+
+void recordReturnBranch(uint32_t entry, uint32_t returnOffset)
+{
+    auto *ctx = ::ga2::g_env.ctx;
+    if (ctx && ctx->pc == entry)
+        ctx->branch_pc = entry + returnOffset;
+}
+}
+
+// orig zettai 0x157e28, mugen-1 0x15e1e8, mugen-2 0x1598c0, eigou-1 0x160248, eigou-2 0x15ec18; cluster C01501
+// Stores a2 then a1 at the two words selected by the disc's layout.
+void Game_SetWordPair_C01501(gptr<void> self, uint32_t a, uint32_t b)
+{
+#if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+    field<uint32_t>(self, 0xB4) = b;
+    field<uint32_t>(self, 0xB0) = a;
+#else
+    field<uint32_t>(self, 0x1A4) = b;
+    field<uint32_t>(self, 0x1A0) = a;
+#endif
+    recordReturnBranch(kAddr_Game_SetWordPair_C01501, 4u);
+}
 
 // orig mugen-1 0x1e1e00, eigou-1 0x1ebd40, eigou-2 0x1e29e0; cluster C03197
 // The branch tests all 64 bits of a1; the delay-slot store always occurs.

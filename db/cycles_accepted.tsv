@@ -4,3 +4,8 @@ C05302	mugen-1	0	N7: not a fast path any more; the fixed charge is the idle path
 C05302	mugen-2	0	N7: not a fast path any more; the fixed charge is the idle path (no back edge, no call: 0); the wait loop charges its own back edges (ga2::abi::spin), its callee its own cycles
 C05302	eigou-1	0	N7: not a fast path any more; the fixed charge is the idle path (no back edge, no call: 0); the wait loop charges its own back edges (ga2::abi::spin), its callee its own cycles
 C05302	eigou-2	0	N7: not a fast path any more; the fixed charge is the idle path (no back edge, no call: 0); the wait loop charges its own back edges (ga2::abi::spin), its callee its own cycles
+C01501	zettai	0	The setter has no calls or backedges.
+C01501	mugen-1	0	The setter has no calls or backedges.
+C01501	mugen-2	0	The setter has no calls or backedges.
+C01501	eigou-1	0	The setter has no calls or backedges.
+C01501	eigou-2	0	The setter has no calls or backedges.

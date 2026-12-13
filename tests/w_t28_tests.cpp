@@ -19,6 +19,23 @@ namespace tests
         uint16_t R16(uint32_t a) { uint16_t v; std::memcpy(&v, mem(a), 2); return v; }
         uint8_t R8(uint32_t a) { return *mem(a); }
         void wr(uint32_t a, uint32_t v) { std::memcpy(mem(a), &v, 4); }
+        void wordPair()
+        {
+            installArena();
+            auto &ctx = installContext();
+            ctx.pc = kAddr_Game_SetWordPair_C01501;
+            Game_SetWordPair_C01501(gptr<void>(kObj), 0x11223344, 0x55667788);
+#if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+            GA2T_CHECK(rd(kObj + 0xB4) == 0x55667788 && rd(kObj + 0xB0) == 0x11223344);
+#else
+            GA2T_CHECK(rd(kObj + 0x1A4) == 0x55667788 && rd(kObj + 0x1A0) == 0x11223344);
+#endif
+            GA2T_CHECK(ctx.branch_pc == kAddr_Game_SetWordPair_C01501 + 4u);
+            ctx.pc = 0;
+            ctx.branch_pc = 0x12345678u;
+            Game_SetWordPair_C01501(gptr<void>(kObj), 0, 0);
+            GA2T_CHECK(ctx.branch_pc == 0x12345678u);
+        }
         void flagStores()
         {
             installArena();
@@ -179,7 +196,7 @@ namespace tests
 #endif
         }
     }
-    int runW28SimpleStores() { flagStores(); eventHandlers(); staticBlendData(); initializers(); mapAndBlend(); return 0; }
+    int runW28SimpleStores() { wordPair(); flagStores(); eventHandlers(); staticBlendData(); initializers(); mapAndBlend(); return 0; }
     GA2T_REGISTER(runW28SimpleStores);
 }
 GA2_END_DISC_NS
