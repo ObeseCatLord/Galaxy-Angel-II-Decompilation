@@ -2097,3 +2097,92 @@ Game_CollectProjectedItems_C02337	C02337	i32(f32 radius, gptr<void> scene, gptr<
 Axl_CopySelectedWord_C04624	C04624	i32(u64 selector, gptr<void> out)	axl/w_frontier_selected_word.cpp	literal; checked 15 case targets against all five read-only jump tables	zero-cycles
 Common_LoadArgumentAndReturnAddress_C05703	C05703	gptr<void>()	common/w_zero_tail.cpp	literal; frame and global LW then zero-charge direct tail jump to C05701	zero-cycles
 Game_ClearWordArray_C02355	C02355	void(u64 unused, gptr<void> output, i64 count)	game/w_timed_word_clear.cpp	literal; clears a positive count of words with the original taken backedge and delay slot	selftimed
+Game_StoreWord_C01556	C01556	void(gptr<void> self, u32 value)	game/w_leaf1.cpp	literal; per-disc LUI/ADDU/SW word store; preserves the live at register	zero-cycles
+Game_StoreWord_C01557	C01557	void(gptr<void> self, u32 value)	game/w_leaf1.cpp	literal; per-disc LUI/ADDU/SW word store; preserves the live at register	zero-cycles
+Game_StoreWord_C01558	C01558	void(gptr<void> self, u32 value)	game/w_leaf1.cpp	literal; Eigou 1 LUI/ADDU/SW word store; preserves the live at register	zero-cycles
+Game_CopyQuadwordToOutput_C02135	C02135	void(gptr<void> self, gptr<void> out)	game/w_leaf1.cpp	literal; copies one aligned LQ/SQ quadword from self plus the per-disc offset	zero-cycles
+Game_StoreWordViaPointer60_C02269	C02269	void(gptr<void> self, u32 value)	game/w_leaf1.cpp	literal; loads the object at +0x60 and stores value at its +0xe4	zero-cycles
+Game_GetAddressPlus70_C02383	C02383	gptr<void>(gptr<void> self)	game/w_leaf1.cpp	literal; self + 0x70 returned in the jr delay slot	zero-cycles
+Game_GetConstantFloat_C02384	C02384	f32()	game/w_leaf1.cpp	literal; exact 0x418d6b84 constant moved to f0	zero-cycles
+Game_CopyQuadwordToMember70_C02448	C02448	void(gptr<void> self, gptr<void> source)	game/w_leaf1.cpp	literal; copies one aligned LQ/SQ quadword to self + 0x70	zero-cycles
+Game_Empty_C03366	C03366	void()	game/w_leaf1.cpp	literal; empty leaf return	zero-cycles
+Game_StoreFloatPair68_C03389	C03389	void(gptr<void> self, f32 first, f32 second)	game/w_leaf1.cpp	literal; stores f13 then f12 at +0x6c and +0x68	zero-cycles
+AdvMode::CMatEffect::vfn_2	C03506	u32(gptr<void> self)	game/w_leaf1.cpp	literal; RTTI vtable slot 2 tests the word at +0x1c	zero-cycles
+Game_GetFloat4_C03693	C03693	f32(gptr<void> self)	game/w_leaf1.cpp	literal; float at +4 loaded in the jr delay slot	zero-cycles
+CLODModel::vfn_10	C06392	gptr<void>(gptr<void> self)	game/w_leaf1.cpp	literal; RTTI vtable slot 10 returns word +4 plus 0x70	zero-cycles
+CLODModel::vfn_11	C06393	gptr<void>(gptr<void> self)	game/w_leaf1.cpp	literal; RTTI vtable slot 11 returns word +4 plus 0x80	zero-cycles
+CLODModel::vfn_19	C06401	gptr<void>(gptr<void> self)	game/w_leaf1.cpp	literal; RTTI vtable slot 19 returns word +4 plus 0xf4	zero-cycles
+Game_GetFloatD4ThroughPointer60_C07012	C07012	f32(gptr<void> self)	game/w_leaf1.cpp	literal; loads pointer at +0x60 and returns its float at +0xd4	zero-cycles
+Game_StoreFloatTuple_C01209	C01209	void(gptr<void> self, f32 f12, f32 f13, f32 f14, f32 f15)	game/w_leaf2.cpp	literal; stores f12..f15 at the disc-specific four-word output	zero-cycles
+Game_GetIndexedWord_C01297	C01297	i32(gptr<void> self)	game/w_leaf2.cpp	literal; signed indexed word load using 32-bit address arithmetic	zero-cycles
+Game_StoreWords_C01388	C01388	void(u32 a0, u32 a1)	game/w_leaf2.cpp	literal; stores a0 and a1 to the two Eigou 1 absolute words	zero-cycles
+Game_CopyGlobalFloat_C01947	C01947	void(gptr<void> self)	game/w_leaf2.cpp	literal; copies the global model float to the disc-specific destination	zero-cycles
+Game_CopyFloatPair_C01998	C01998	void(gptr<void> self)	game/w_leaf2.cpp	literal; copies two source float words to the output pair	zero-cycles
+Game_CopyFloatPair_C01999	C01999	void(gptr<void> self)	game/w_leaf2.cpp	literal; copies the adjacent source float words to the output pair	zero-cycles
+Game_IsGlobalWordOne_C02714	C02714	u32()	game/w_leaf2.cpp	literal; returns one only when the disc-specific global word equals one	zero-cycles
+Game_ClearGlobalObjectWord_C02893	C02893	u64()	game/w_leaf2.cpp	literal; clears the selected object's disc-specific word and returns 64-bit zero	zero-cycles
+Game_ClearGlobalObjectWord_C02919	C02919	u64()	game/w_leaf2.cpp	literal; clears the selected object's disc-specific word and returns 64-bit zero	zero-cycles
+Game_StoreWord70_C03446	C03446	void(gptr<void> self, u32 value)	game/w_leaf2.cpp	literal; stores the second argument at self + 0x70	zero-cycles
+Game_SubtractWord4_C03810	C03810	i32(gptr<void> left, gptr<void> right)	game/w_leaf2.cpp	literal; returns the wrapped signed difference of the words at +4	zero-cycles
+Game_StoreWord78_C03860	C03860	void(gptr<void> self, u32 value)	game/w_leaf2.cpp	literal; stores the second argument at self + 0x78	zero-cycles
+Game_StoreWord88_C03862	C03862	void(gptr<void> self, u32 value)	game/w_leaf2.cpp	literal; stores the second argument at self + 0x88	zero-cycles
+Game_CopyQuadword110_C03878	C03878	void(gptr<void> self, gptr<void> output)	game/w_leaf2.cpp	literal; copies the aligned quadword at self + 0x110 to the aligned output	zero-cycles
+Game_GetWord30WhenFlag_C04112	C04112	gptr<void>(gptr<void> self)	game/w_leaf2.cpp	literal; returns self + the disc-specific offset unless its signed byte is zero	zero-cycles
+Game_StoreFiveFields_C02944	C02944	void(gptr<void>,u32,f32,f32,f32)	game/w_leaf3.cpp	descriptive name; literal stores	zero-cycles
+AdvMode::CMatEffect::vfn_5	C03508	u32(gptr<void>)	game/w_leaf3.cpp	vtable name hint in dossier; literal	zero-cycles
+Game_Addr65Stride_C03625	C03625	gptr<void>(gptr<void>,i32)	game/w_leaf3.cpp	descriptive name; literal address arithmetic	zero-cycles
+Game_InitFourWordFloatRecord_C04182	C04182	void(gptr<void>,u32,f32)	game/w_leaf3.cpp	descriptive name; literal stores	zero-cycles
+CConfigWin1::vfn_3	C01067	void(gptr<void>,i32)	game/w_leaf3.cpp	vtable name hint in dossier; literal	zero-cycles
+Game_GetWordAtOffsetOrMinusOne_C01547	C01547	i32(gptr<void>)	game/w_leaf3.cpp	descriptive name; literal	zero-cycles
+Game_CountWordsBetweenOffsets_C02351	C02351	i32(gptr<void>)	game/w_leaf3.cpp	descriptive name; literal arithmetic	zero-cycles
+Game_GetIndexedWordA8_C02354	C02354	i32(gptr<void>,i32)	game/w_leaf3.cpp	descriptive name; literal	zero-cycles
+Game_SetGlobalWordD84_C02892	C02892	u64()	game/w_leaf3.cpp	descriptive name; literal	zero-cycles
+Game_SetGlobalModeWord_C02904	C02904	u64()	game/w_leaf3.cpp	descriptive name; literal	zero-cycles
+Game_CopyWordIfFlagClear_C03836	C03836	u32(gptr<void>,u64,u64,u64,u64,gptr<void>)	game/w_leaf3.cpp	descriptive name; caller confirms t1 output	zero-cycles
+Game_GetFlagBit0UnlessWordNegative_C04184	C04184	u32(gptr<void>)	game/w_leaf3.cpp	descriptive name; literal	zero-cycles
+Game_SetGlobalWordA8C_C07312	C07312	u64()	game/w_leaf3.cpp	descriptive name; literal	zero-cycles
+Game_SetWord94IfZero_C02324	C02324	u32(gptr<void>,u32)	game/w_leaf3.cpp	descriptive name; literal	zero-cycles
+Game_CopyFloatWords_C02716	C02716	void(gptr<void>)	game/w_leaf3.cpp	descriptive name; raw single-word copies	zero-cycles
+Common_C00044	C00044	void(u64 self)	common/w_leaf4.cpp	literal; trap delay slot is unreachable	zero-cycles
+CSceneControl::vfn_11	C00057	u32(gptr<void> self)	common/w_leaf4.cpp	literal; vtable name from dossier	zero-cycles
+Common_C00069	C00069	f32(f32 a, f32 b, f32 t)	common/w_leaf4.cpp	literal	zero-cycles
+Common_C00139	C00139	i32(gptr<void> self, i32 index)	common/w_leaf4.cpp	literal	zero-cycles
+CDeviceController::vfn_11	C00343	void(gptr<void> self)	common/w_leaf4.cpp	literal; vtable name from dossier	zero-cycles
+Common_C00406	C00406	i32(gptr<void> self)	common/w_leaf4.cpp	literal	zero-cycles
+Common_C00480	C00480	void(u32 value)	common/w_leaf4.cpp	literal	zero-cycles
+Common_C00623	C00623	void()	common/w_leaf4.cpp	literal	zero-cycles
+Common_C00626	C00626	u64()	common/w_leaf4.cpp	literal	zero-cycles
+Common_C00698	C00698	u32(gptr<void> self)	common/w_leaf4.cpp	literal	zero-cycles
+Common_C00699	C00699	u32(gptr<void> self)	common/w_leaf4.cpp	literal	zero-cycles
+CSpaceSoundSourceControlKeep1::vfn_2	C00870	i32(gptr<void> self)	common/w_leaf4.cpp	literal; vtable name from dossier	zero-cycles
+CSpaceSoundSourceControlShot1::vfn_2	C00882	i32(gptr<void> self)	common/w_leaf4.cpp	literal; vtable name from dossier	zero-cycles
+CSpaceSoundSourceControlShot2::vfn_2	C00887	i32(gptr<void> self, u64 selector)	common/w_leaf4.cpp	literal; vtable name from dossier	zero-cycles
+Common_C00916	C00916	i32(gptr<void> self)	common/w_leaf4.cpp	literal	zero-cycles
+Common_C00964	C00964	u32()	common/w_leaf4.cpp	literal	zero-cycles
+Common_C01023	C01023	void()	common/w_leaf4.cpp	literal	zero-cycles
+Common_C07365	C07365	u32()	common/w_leaf4.cpp	literal	zero-cycles
+C04701	C04701	i32(u64 unused_a0, i32 width, i32 height)	axl/w_leaf5.cpp	literal; low-word product of the two rounded 128-unit counts	zero-cycles
+C04704	C04704	i32(u64 unused_a0, i32 a1, i32 a2)	axl/w_leaf5.cpp	literal; low-word product shifted left once	zero-cycles
+C04705	C04705	u32(u64 unused_a0, i32 a1, i32 a2)	axl/w_leaf5.cpp	literal; rounded half-word product with low-word double and logical half	zero-cycles
+C04706	C04706	i32()	axl/w_leaf5.cpp	literal; signed difference of block-table bounds at +0x2008 and +0x2004	zero-cycles
+C04724	C04724	u32()	axl/w_leaf5.cpp	literal; stores one at the disc-specific word and returns one	zero-cycles
+C04767	C04767	void(f32 x, f32 y, f32 z)	axl/w_leaf5.cpp	literal; stores three float arguments and clears the following word (Eigou 1 only)	zero-cycles
+C04894	C04894	f32(gptr<void> self)	axl/w_leaf5.cpp	literal; float load from self+4 in the JR delay slot	zero-cycles
+C07375	C07375	i32(u64 unused_a0, i32 a1, i32 a2)	axl/w_leaf5.cpp	literal; low-word product shifted left once (Eigou 2 only)	zero-cycles
+Unknown_CopyGlobalWord_C04360	C04360	void()	common/w_leaf6.cpp	literal; per-disc global load and JR-delay-slot store	zero-cycles
+Unknown_NonzeroXor_C04474	C04474	u32(u64 a0, u64 a1)	common/w_leaf6.cpp	literal; full-width XOR followed by unsigned nonzero test	zero-cycles
+Unknown_EqualXor_C04476	C04476	u32(u64 unused, u64 a1, u64 a2)	common/w_leaf6.cpp	literal; full-width XOR in a1 and conditional 2/0 result	zero-cycles
+Unknown_XorWordOffset_C04534	C04534	i32(i32 a0, gptr<void> a1)	common/w_leaf6.cpp	literal; word at a1+4 XORed with wrapping a0+0x10	zero-cycles
+Unknown_GlobalWordPositive_C04590	C04590	u32()	common/w_leaf6.cpp	literal; signed global word positive test	zero-cycles
+Unknown_StoreGlobalWord_C05046	C05046	void(u32 value)	common/w_leaf6.cpp	literal; Eigou-1 LUI-relative global store	zero-cycles
+UserTypeInfo_vfn_4_C05579	C05579	u32(u64 a0, u64 a1, u64 a2, u64 a3, u64 t0)	common/w_leaf6.cpp	literal; name hint __user_type_info::vfn_4; XOR a3,t0 and return 6 if equal else 1	zero-cycles
+Unknown_LoadWord_C06093	C06093	i32(gptr<const i32> source)	common/w_leaf6.cpp	literal; signed LW in JR delay slot	zero-cycles
+Unknown_ClearWord_C06126	C06126	void(gptr<void> destination)	common/w_leaf6.cpp	literal; zero SW in JR delay slot	zero-cycles
+Unknown_StoreWord268_C06312	C06312	void(gptr<void> self, u32 value)	common/w_leaf6.cpp	literal; Eigou-1 store at +0x268	zero-cycles
+Unknown_StoreWord270_C06313	C06313	void(gptr<void> self, u32 value)	common/w_leaf6.cpp	literal; Eigou-1 store at +0x270	zero-cycles
+Unknown_LoadWordBA0_C06456	C06456	i32(gptr<const void> self)	common/w_leaf6.cpp	literal; Eigou-1 signed LW at +0xba0	zero-cycles
+Unknown_StoreGlobalWord_C06518	C06518	void(u32 value)	common/w_leaf6.cpp	literal; per-disc LUI-relative global store	zero-cycles
+Unknown_LoadFloat70_C06652	C06652	f32(gptr<const void> self)	common/w_leaf6.cpp	literal; LWC1 f0 at +0x70	zero-cycles
+Unknown_AddA90_C07280	C07280	i32(i32 value)	common/w_leaf6.cpp	literal; wrapping signed ADDIU by 0xa90	zero-cycles
+Unknown_LoadFloat_C07282	C07282	f32(gptr<const void> self)	common/w_leaf6.cpp	literal; per-disc LWC1 f0 at +0x9bc/+0xaac	zero-cycles
+Unknown_Add2C_C07337	C07337	i32(i32 value)	common/w_leaf6.cpp	literal; Mugen-1 wrapping signed ADDIU by 0x2c	zero-cycles

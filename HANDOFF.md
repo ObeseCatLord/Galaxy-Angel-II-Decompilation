@@ -14,6 +14,21 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+The six Luna slices in milestone-leaf89 at 392206f use runtime ccb3529.
+All 89 functions cover 368 disc entries. Every prior registration is unchanged.
+Two runs passed 6,253,280 checks with identical logs. The separate reference tests
+compare eight inputs per entry against the original code, including memory, register
+lanes, floating point registers, HI/LO, return and branch state, and cycle charges.
+All 2,944 comparisons passed twice. Each disc detected the single corrupted branch
+address. The directed ledger counts the new comparisons once. No gameplay was run.
+
+See work/milestone-leaf89/audit.py, offline.sha256, stock-inputs.sha256, oracle.py,
+oracle.cpp and gaps.tsv. C02353, C02912, C04759, C04768, C04988 and C07376 remain
+unmerged. Check split entry PCs against the actual generated dispatcher before reuse.
+Keep the uncached RAM alias in C04360 and the full-width C01067 comparison.
+
+## Previous offline integration
+
 The milestone-scenes checkout at beb904c uses runtime ccb3529. Its 83 additions cover
 362 function and disc pairs. All 6,250,852 offline checks passed twice with identical logs.
 This includes 1,460 directed leaves, 310 early, 630 copy and 5,156 static comparisons.
@@ -795,10 +810,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2098 of 7380 (28.43%) |
-| Native code bytes | 10.55% |
+| Native functions | 2187 of 7380 (29.63%) |
+| Native code bytes | 10.63% |
 | Verified on every applicable disc (L1) | 965 functions, 5.96% of bytes |
-| Last merged wave | milestone-scenes (Scene changes, geometry, slot animation and block operations), 2026-12-13 |
+| Last merged wave | milestone-leaf89 (Short game, common, AXL and memory operations), 2026-12-13 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
