@@ -160,3 +160,5 @@ echo-cleanup	Conditional deletion and object word restoration	495
 foxtrot-math	Allocation, bigint and decimal parsing across five discs	930
 foxtrot-cleanup	Derived cleanup and conditional release on five discs	165
 golf-callers	Split entries and callers under normal and interrupted runs	2928
+hotel-callers	Timer, vector and matrix calls under two dispatch schedules	800
+hotel-format	Decimal digits and formatted floating-point conversion	235

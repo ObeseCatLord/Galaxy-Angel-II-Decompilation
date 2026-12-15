@@ -1,7 +1,9 @@
+#include <bit>
 #include "ga2gen.h"
 
 #include "ga2/data_addr_wave_t13.h"
 #include "ga2/field.h"
+#include "ga2/ee.h"
 #include "runtime/ee_scheduler.h"
 #include "runtime/ga2_abi.h"
 
@@ -118,6 +120,83 @@ namespace
         return 0u;
     }
 
+    // C01907 already performs the stores and VU calculations. Preserve the scalar
+    // and quadword register effects visible when it returns to these callers.
+    void setChildMatrix()
+    {
+        auto *ctx = ::ga2::g_env.ctx;
+        const uint32_t child = low32(scalar(4u)), source = low32(scalar(5u));
+        constexpr bool early = GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2);
+        constexpr uint32_t matrix = early ? 0x1a0u : 0x1b0u;
+        constexpr uint32_t parentMatrix = early ? 0x710u : GA2_DISC_IS(EIGOU_1) ? 0x870u : 0x780u;
+        const auto word = [&](uint32_t offset) { return ::ga2::load<uint32_t>(child + offset); };
+        const uint32_t first = word(early ? 0x234u : 0x244u);
+        set32(2u, first);
+        if (first) return;
+        const uint32_t second = word(early ? 0x238u : 0x264u);
+        set32(2u, second);
+        set32(3u, child + matrix);
+        if (second) return;
+
+        for (unsigned row = 0; row < 4; ++row)
+            ctx->r[8u + row] = ::ga2::load128(source + 16u * row);
+        const uint32_t parent = word(early ? 0x198u : 0x19cu);
+        Game_SetMatrixWithParent(::ga2::gptr<void>(child), ::ga2::gptr<void>(source), ctx->f[12]);
+        set32(2u, parent ? parent + parentMatrix : 0u);
+        const uint32_t saved = matrix + 0x40u;
+        if constexpr (early)
+        {
+            for (unsigned i = 0; i < 4; ++i)
+                ctx->f[i] = std::bit_cast<float>(word(saved + i * 4u));
+            if (parent)
+            {
+                ctx->f[2] = ctx->f[1];
+                ctx->f[1] = ctx->f[0];
+                ctx->f[0] = std::bit_cast<float>(word(saved + 8u));
+            }
+        }
+        else
+        {
+            set32(5u, child + saved);
+            set32(6u, child + matrix + 0x30u);
+            ctx->r[25] = ::ga2::load128(child + saved);
+            if (parent)
+            {
+                ctx->f[1] = std::bit_cast<float>(word(saved + 4u));
+                ctx->f[0] = std::bit_cast<float>(word(saved + 8u));
+            }
+        }
+    }
+
+    void setMatrixFromMember(::ga2::gptr<void> self, uint32_t pointerOffset, uint32_t sourceOffset,
+                             uint32_t entry)
+    {
+        const bool guest = hasEntryContext(entry);
+        uint32_t frameSp = 0;
+        if (guest)
+        {
+            frameSp = beginFrame(entry, 0u);
+            set32(5u, self.addr + sourceOffset); // addiu a1,a0,sourceOffset
+            const uint32_t child = ::ga2::field<uint32_t>(self, pointerOffset);
+            set32(2u, child); // lw v0, pointerOffset(a0)
+            set64(4u, static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(child)))); // delay slot: daddu a0,v0,zero
+        }
+
+        const uint32_t child = ::ga2::field<uint32_t>(self, pointerOffset);
+        if (child != 0u)
+        {
+            if (guest)
+                ::ga2::g_env.ctx->f[12] = 0.0f; // mtc1 zero,f12 after the taken branch fallthrough
+            if (guest)
+                dispatchCall(entry, 0x1cu, 0x24u, kAddr_Game_SetMatrixWithParent, setChildMatrix);
+            else
+                Game_SetMatrixWithParent(::ga2::gptr<void>(child), ::ga2::gptr<void>(self.addr + sourceOffset), 0.0f);
+        }
+
+        if (guest)
+            finishFrame(entry, frameSp, 0u, 0x28u);
+    }
+
 #if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
     void setCacheFlagWithNestedCall(::ga2::gptr<void> self, uint32_t entry, bool clear, uint32_t callOffset,
                                     uint32_t returnOffset, uint32_t jrOffset)
@@ -169,6 +248,20 @@ uint64_t Game_SetCacheWordZero_C02859()
 uint64_t Game_SetCacheWordOne_C02860()
 {
     return setGameWord(kAddr_Game_SetCacheWordOne_C02860, 1u);
+}
+
+// orig zettai 0x001794a8, mugen-1 0x001841a0, mugen-2 0x0017af48, eigou-1 0x001880c0, eigou-2 0x00184cc0; cluster C02042
+// If +0x5c is nonzero, calls C01907(target, self+0x70, 0.0f); the branch delay slot sets a0 even for zero.
+void Game_SetMatrixFromMember5C_C02042(::ga2::gptr<void> self)
+{
+    setMatrixFromMember(self, 0x5cu, 0x70u, kAddr_Game_SetMatrixFromMember5C_C02042);
+}
+
+// orig zettai 0x001c8368, mugen-1 0x001cca10, mugen-2 0x001c9e08, eigou-1 0x001d4090, eigou-2 0x001cd5a8; cluster C03055
+// If +0x58 is nonzero, calls C01907(target, self+0x60, 0.0f); the branch delay slot sets a0 even for zero.
+void Game_SetMatrixFromMember58_C03055(::ga2::gptr<void> self)
+{
+    setMatrixFromMember(self, 0x58u, 0x60u, kAddr_Game_SetMatrixFromMember58_C03055);
 }
 
 // orig zettai 0x002904e0, mugen-1 0x001b8db0, mugen-2 0x00291ff0, eigou-1 0x001be818, eigou-2 0x001b9948; cluster C02704

@@ -123,6 +123,61 @@ namespace tests
         }
 
 
+        auto testMatrixCaller = [&](uint32_t entry, uint32_t pointerOffset, uint32_t sourceOffset, auto fn) {
+            for (unsigned i = 0; i < 8; ++i)
+            {
+                installArena();
+                const uint32_t child = (i & 1u) ? kAux : 0u;
+                ::ga2::at<uint32_t>(kBase + pointerOffset) = child;
+#if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+                constexpr uint32_t lockB = 0x238u;
+                constexpr uint32_t matrixOffset = 0x1a0u;
+                constexpr uint32_t parentOffset = 0x198u;
+#else
+                constexpr uint32_t lockB = 0x264u;
+                constexpr uint32_t matrixOffset = 0x1b0u;
+                constexpr uint32_t parentOffset = 0x19cu;
+#endif
+                if (child != 0u)
+                    ::ga2::at<uint32_t>(child + (GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2) ? 0x234u : 0x244u)) = 1u; // child function's early return
+                else
+                {
+                    ::ga2::at<uint32_t>(child + (GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2) ? 0x234u : 0x244u)) = 0u;
+                    ::ga2::at<uint32_t>(child + lockB) = 0u;
+                    ::ga2::at<uint32_t>(child + parentOffset) = 0u;
+                }
+                for (unsigned j = 0; j < 16; ++j)
+                    ::ga2::at<uint32_t>(kBase + sourceOffset + j * 4u) = 0x12340000u + i * 0x100u + j;
+                g_checkpoint = {};
+                prepare(ctx, entry, kBase);
+                const float incomingF12 = ctx.f[12];
+                const uint64_t cycles = runtime.eeScheduler().eeCycleCount();
+                fn(::ga2::gptr<void>(kBase));
+                if (child != 0u)
+                {
+                    GA2T_CHECK(runtime.eeScheduler().eeCycleCount() - cycles == 8u);
+                    GA2T_CHECK(g_checkpoint.count == 1u && g_checkpoint.pc == kAddr_Game_SetMatrixWithParent);
+                    GA2T_CHECK(g_checkpoint.branch == entry + 0x1cu && g_checkpoint.a0 == child);
+                    GA2T_CHECK(g_checkpoint.a1 == kBase + sourceOffset && g_checkpoint.f12 == 0.0f);
+                    GA2T_CHECK(::ga2::at<uint32_t>(child + matrixOffset) == 0u);
+                    GA2T_CHECK(ctx.f[12] == 0.0f);
+                }
+                else
+                {
+                    GA2T_CHECK(runtime.eeScheduler().eeCycleCount() - cycles == 0u);
+                    GA2T_CHECK(g_checkpoint.count == 0u && ctx.f[12] == incomingF12);
+                    GA2T_CHECK(::ga2::at<uint32_t>(child + matrixOffset) == 0u);
+                }
+                GA2T_CHECK(low(ctx, 4u) == child && low(ctx, 5u) == kBase + sourceOffset);
+                GA2T_CHECK(low(ctx, 29u) == kStack && low(ctx, 31u) == kReturn);
+                GA2T_CHECK(ctx.pc == kReturn && ctx.branch_pc == entry + 0x28u);
+            }
+        };
+        testMatrixCaller(kAddr_Game_SetMatrixFromMember5C_C02042, 0x5cu, 0x70u,
+                         Game_SetMatrixFromMember5C_C02042);
+        testMatrixCaller(kAddr_Game_SetMatrixFromMember58_C03055, 0x58u, 0x60u,
+                         Game_SetMatrixFromMember58_C03055);
+
         for (unsigned i = 0; i < 8; ++i)
         {
             installArena();

@@ -14,6 +14,19 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Milestone-hotel adds 12 functions across 60 disc entries. Source
+a2a209b and runtime ccb3529 passed 6,330,261 checks twice. Each
+of the 800 caller comparisons and 235 formatting comparisons
+passed twice. Ten deliberate corruptions were detected. No saved
+calls matched. The indexed loader and graphics drafts remain pending.
+
+Keep the private evidence in work/milestone-hotel, including
+audit.py, offline.sha256, stock-inputs.sha256, fixtures.sha256 and
+gaps.tsv. Continue H series and deferred callers. Gameplay is due
+at 3,690 functions. Push the checked export after each integration.
+
+## Previous offline integration
+
 The 37 additions in milestone-golf cover 183 disc entries. Source
 1a36de5 and runtime ccb3529 passed 6,328,386 checks twice and 2,928
 original comparisons twice. Each input ran normally and with an event
@@ -922,10 +935,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2707 of 7380 (36.68%) |
-| Native code bytes | 13.50% |
+| Native functions | 2719 of 7380 (36.84%) |
+| Native code bytes | 13.79% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | milestone-golf (37 native routines including split entries and recursive cleanup), 2026-12-15 |
+| Last merged wave | milestone-hotel (12 timer, vector, matrix and formatting routines), 2026-12-15 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

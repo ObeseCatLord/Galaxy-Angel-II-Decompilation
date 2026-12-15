@@ -2706,3 +2706,15 @@ Axl_SetPathUtilFlag_C04759	C04759	void()	common/w_call_g5.cpp	literal; sets bit 
 Axl_InitSkinClump_C04988	C04988	u64(u32 value)	common/w_call_g5.cpp	literal; initializes the global skin-clump pair; the JR delay slot stores a0	zero-cycles
 Game_UpdateConditionalWord_C01376	C01376	void(gptr<void> self, gptr<void> other, i64 mode)	game/w_c01376_conditional_word.cpp	literal; guarded source/destination word update with the disc-specific getter call	selftimed
 Game_TestFirstTwoCandidates_C03385	C03385	u32(gptr<void> self)	game/w_c03385_two_candidates.cpp	literal; scans at most two words from self + 0x94, dispatches C03363 for nonzero candidates, returns its result	selftimed
+C02026	C02026	gptr<void>(gptr<void> self)	game/w_f1_c02026.cpp	mode selector and validated candidate predicate with guest JAL frame/timing	selftimed
+C02022	C02022	void(gptr<void> self)	game/w_f1_c02022.cpp	RNG vector normalization, selected scale, and VU0 application	selftimed
+Timer_StateTicksFolded_C04583	C04583	f32()	common/w_call_f6.cpp	literal; timer-state conversion using the +0xc0 tick word and C04570 mode; two 8-cycle dispatch checkpoints	selftimed
+Timer_StateTicksScaled_C04584	C04584	f32()	common/w_call_f6.cpp	literal; scaled timer-state conversion using the +0xc0 tick word and C04570 mode; two 8-cycle dispatch checkpoints	selftimed
+Timer_StateTicks_C04585	C04585	f32()	common/w_call_f6.cpp	literal; timer-state conversion using the +0xc0 tick word and C04570 mode; two 8-cycle dispatch checkpoints	selftimed
+Timer_StateTicksFoldedAlt_C04586	C04586	f32()	common/w_call_f6.cpp	literal; folded timer-state conversion using the +0xc8 tick word and C04570 mode; two 8-cycle dispatch checkpoints	selftimed
+Timer_StateTicksScaledAlt_C04587	C04587	f32()	common/w_call_f6.cpp	literal; scaled timer-state conversion using the +0xc8 tick word and C04570 mode; two 8-cycle dispatch checkpoints	selftimed
+Timer_StateTicksAlt_C04588	C04588	f32()	common/w_call_f6.cpp	literal; timer-state conversion using the +0xc8 tick word and C04570 mode; two 8-cycle dispatch checkpoints	selftimed
+Game_SetMatrixFromMember5C_C02042	C02042	void(gptr<void> self)	common/w_call_g6.cpp	literal; calls C01907(target at +0x5c, self+0x70, 0.0f) when target is nonzero	selftimed
+Game_SetMatrixFromMember58_C03055	C03055	void(gptr<void> self)	common/w_call_g6.cpp	literal; calls C01907(target at +0x58, self+0x60, 0.0f) when target is nonzero	selftimed
+Libc_dtoa_r	C05697	gptr<char>(gptr<void> reent, u64 value, i32 mode, i32 digits, gptr<i32> decimalPoint, gptr<i32> sign, gptr<u32> end)	lib/w_dtoa_format.cpp	literal; SDK _dtoa_r scaling, digit generation and rounding	selftimed
+Libc_PrintfConvertFloat_C05687	C05687	gptr<char>(gptr<void> reent, u64 value, i32 precision, u32 flags, gptr<char> sign, gptr<i32> decimalPoint, i32 specifier, gptr<i32> length)	lib/w_dtoa_format.cpp	literal; libc vfprintf floating-point digit span and padding	selftimed
