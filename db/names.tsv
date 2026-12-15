@@ -2784,3 +2784,37 @@ Game_C06785	C06785	void(gptr<void> self)	common/w_call_i6.cpp	literal; calls C06
 Game_C07230	C07230	void(gptr<void> self)	common/w_call_i6.cpp	literal; initializes FixString30 at +0x30 then clears words at +0x5c,+0x60,+0x64	selftimed
 Axl_C04898	C04898	u32(gptr<void> self)	common/w_call_i6.cpp	literal; null-guarded tail call to C04901	zero-cycles
 Game_C03052	C03052	f32()	common/w_call_i6.cpp	literal; converts the signed global random result and divides by the stock float constant	selftimed
+Common_TestStoredWord_C00032	C00032	u32(gptr<void> self, gptr<void> candidate)	common/w_call_j1.cpp	literal; getter result compared with candidate address; clears self+0xc on equality	selftimed
+Common_ReleaseVoiceBuffer_C00660	C00660	void(gptr<void> self)	common/w_call_j1.cpp	literal; releases self+4 through C00024 with disc-specific file and line constants	selftimed
+Common_GetVoiceState_C00663	C00663	u32(gptr<void> self)	common/w_call_j1.cpp	literal; returns word at self+0xa4 only for values one or two	selftimed
+Common_ReleaseAnimationBuffer_C00678	C00678	void(gptr<void> self)	common/w_call_j1.cpp	literal; releases self+4 through C00024 then clears self+4 and self	selftimed
+Common_ClearVoiceFlags_C00822	C00822	void(u64 condition, gptr<void> address)	common/w_call_j1.cpp	literal; masks the addressed word and clears adjacent words when condition is zero; split JR block	selftimed
+CSpaceSoundSourceControlShot1_vfn_5_C00879	C00879	u64(gptr<void> self)	common/w_call_j1.cpp	literal; returns mode result or tail-calls C00827 for negative float	zero-cycles
+Game_ReadAxlWords_C03430	C03430	void()	common/w_call_j2.cpp	literal; two charged Axl getter calls on the disc-specific object	selftimed
+Game_WriteChildPair_C03447	C03447	void(gptr<void> self, u64 index, gptr<void> outA, gptr<void> outB)	common/w_call_j2.cpp	literal; forwards live index/output registers to C07193 or C03324	selftimed
+Game_ResetLinkedEffect_C03449	C03449	void(gptr<void> self)	common/w_call_j2.cpp	literal; resets disc-specific fields and calls C03313 for the linked child	selftimed
+Game_GetLinkedWord0C_C03450	C03450	void(gptr<void> self)	common/w_call_j2.cpp	literal; restores its frame then tail-transfers to C00614	zero-cycles
+Game_InitResCachePair_C03270	C03270	void(gptr<void> self)	common/w_call_j2.cpp	literal; stores exact float bits then calls C03274	selftimed
+C02522	C02522	void(gptr<void> self)	common/w_call_j3.cpp	literal; eigou-1 only; aligned four-quadword copy selected by self+0x64 followed by the global self+0xb0 store in a split return block	selftimed
+C03266	C03266	u32(u32 value, gptr<u32> output)	common/w_call_j3.cpp	literal; eigou-1 only; full split hexadecimal parser with digit/lowercase/uppercase/reject paths, aligned output word, JR delay slots, and 8-cycle registered-block transitions	selftimed
+C04972	C04972	i32(u32 destination, u32 sourceOffset, u32 valueOffset, u32 correctionOffset)	common/w_call_j3.cpp	literal; per-disc global offsets; zero source value takes branch after its unconditional delay-slot addu; preserves generated volatile GPR and memory effects	zero-cycles
+C05088	C05088	i32(gptr<void> self)	common/w_call_j3.cpp	literal; WaitSema then SignalSema around self+0x44; models stack frame, live continuation and both JAL dispatch checkpoints	selftimed
+C05089	C05089	i32(gptr<void> self)	common/w_call_j3.cpp	literal; WaitSema then SignalSema around signed word expression (word+0x10)<<10 plus word+0x14; models stack frame and both JAL checkpoints	selftimed
+Game_C02628	C02628	void()	common/w_call_j4.cpp	literal; clears the scene child flag, then dispatches C02638 through the second selected table chain	selftimed
+Game_C02662	C02662	void(gptr<void> self)	common/w_call_j4.cpp	literal; clears the scene child flag and writes the cockpit state words	selftimed
+Game_C02540	C02540	void(gptr<void> self)	common/w_call_j4.cpp	literal; traverses the +0x10 linked list and dispatches C02553 storing one	selftimed
+Game_C02541	C02541	void(gptr<void> self)	common/w_call_j4.cpp	literal; traverses the +0x10 linked list and dispatches C02553 storing zero	selftimed
+Game_C03895	C03895	u32(gptr<void> self)	common/w_call_j4.cpp	literal; advances the record index and dispatches C03896 only while the old signed index is below two	selftimed
+Game_C01201	C01201	u32(gptr<void> self)	common/w_call_j4.cpp	literal; tests the stock 0x00000004 object flag through the exact guest leaf path unless the disc-specific guard word is set	selftimed
+Game_InitGlobalFade_C02887	C02887	u64()	common/w_call_j5.cpp	literal; initialises the disc-specific global fade object and returns zero	selftimed
+Game_SetChildFloat90StartFromTable_C02870	C02870	u64(gptr<u32> self)	common/w_call_j5.cpp	literal; table float zero to the disc-specific child via C02281	selftimed
+Game_SetChildFloat90And94FromTable_C02871	C02871	u64(gptr<u32> self)	common/w_call_j5.cpp	literal; table float zero to the disc-specific child via C02282	selftimed
+Game_StoreIndexedByteInGame_C02845	C02845	u64(gptr<void> self)	common/w_call_j5.cpp	literal; signed indexed byte result stored by C01697 to the disc-specific game member	selftimed
+Game_ClearStreamWhenAnyGameMask_C02926	C02926	u64(gptr<void> self)	common/w_call_j5.cpp	literal; tests the disc-specific game mask and returns one after the conditional C00507 call	selftimed
+Game_ClearStreamWhenKeyFound_C02840	C02840	u64(gptr<void> self)	common/w_call_j5.cpp	literal; searches the keyed list and conditionally clears the stream word	selftimed
+Game_C02890	C02890	u32()	common/w_call_j6.cpp	literal; calls C01892 on the saved collision record, then sets the game object's +0x184 word	selftimed
+Game_C06837	C06837	u32(gptr<void> self)	common/w_call_j6.cpp	literal; calls C06823 then tail-jumps to C00601 with the word at self+0x160	selftimed
+Game_C02891	C02891	u32()	common/w_call_j6.cpp	literal; calls C01893 and clears the game object's +0x184 word	selftimed
+Game_C02954	C02954	void(gptr<void> self)	common/w_call_j6.cpp	literal; gets the Cg manager and hides the object at self+0x60 through C00554	selftimed
+Game_C06836	C06836	void(gptr<void> self, i64 selector, i64 gate)	common/w_call_j6.cpp	literal; calls C00554 when the +0x16c word matches selector or gate is nonzero; Zettai/Mugen 2 only	selftimed
+Axl_BuildDefaultPacket_C04932	C04932	i32(gptr<void> out, i32 selector, u64 special)	axl/w_axl_packet_c04932.cpp	literal; raw five-disc 35-entry tables and split entry topology validated from original ELFs; exact path charges use native checkpoints	selftimed

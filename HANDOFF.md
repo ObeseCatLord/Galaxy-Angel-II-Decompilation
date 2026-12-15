@@ -14,6 +14,22 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Milestone-kilo adds 34 functions across 154 disc entries. Source
+c7a0004 and runtime ccb3529 passed 6,338,881 checks twice. All 2,464
+comparisons passed twice across normal runs and runs with a wake event
+scheduled at cycle 12. Five deliberate corruptions were detected.
+No saved calls matched. C04932 includes wake-event coverage. Prior AXL
+receipts were not imported again. For C03266 the private harness
+exposes the missing 0x1efff8 entry from its generated fragment after
+checking the ELF instruction. C03436, C04661 and C04179 remain open.
+
+Preserve the evidence in work/milestone-kilo, including audit.py,
+offline.sha256, stock-inputs.sha256, fixtures.sha256 and gaps.tsv.
+Continue the L and M series and deferred routines. Batch gameplay remains
+due at 3,690 functions. Push the public export after each integration.
+
+## Previous offline integration
+
 Milestone-juliet adds 36 functions across 156 disc entries. Source
 cbf0ecf and runtime ccb3529 passed 6,334,308 checks twice. All 2,496
 comparisons passed twice across normal runs and runs with a wake event
@@ -962,10 +978,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2785 of 7380 (37.74%) |
-| Native code bytes | 13.95% |
+| Native functions | 2819 of 7380 (38.20%) |
+| Native code bytes | 14.08% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | milestone-juliet (36 native routines for scene state, search and SDK calls), 2026-12-15 |
+| Last merged wave | milestone-kilo (34 native routines for AXL packets, scene state and list operations), 2026-12-15 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
