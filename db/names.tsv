@@ -2874,3 +2874,34 @@ Common_TypeInfo_C06154	C06154	gptr<void>()	common/w_call_o4.cpp	literal; guarded
 Common_TypeInfo_C06508	C06508	gptr<void>()	common/w_call_o4.cpp	literal; initializes camera RTTI through C06427 and C05573 with caller checkpoints	selftimed
 Common_TypeInfo_C06515	C06515	gptr<void>()	common/w_call_o4.cpp	literal; initializes demo camera RTTI through C06427 and C05573 with caller checkpoints	selftimed
 Common_TypeInfo_C06500	C06500	gptr<void>()	common/w_call_o4.cpp	literal; initializes rear camera RTTI through C06427 and C05573 with caller checkpoints	selftimed
+Game_C03802	C03802	i32()	common/w_call_o5.cpp	Lazy singleton allocation, object initialization and bit-2 setter; disc-specific size and global	selftimed
+Game_C03803	C03803	i32()	common/w_call_o5.cpp	Lazy singleton allocation, object initialization and bit-8 setter; disc-specific size and global	selftimed
+Game_C03807	C03807	u32(u32 a0, u32 a1, u32 a2, u32 a3, gptr<u32> input)	common/w_call_o5.cpp	Lazy singleton allocation and copy of the t0 word to object+0x7c; Mugen-1 and Eigou discs only	selftimed
+Game_C04018	C04018	void(gptr<void> self)	common/w_call_o5.cpp	Allocates and links vector and record through C04526/C04527; preserves direct-call guest checkpoints	selftimed
+Game_C04371	C04371	i32(gptr<void> self)	common/w_call_o5.cpp	Runs C04259 and compares two disc-specific global word pairs	selftimed
+Game_C06920	C06920	void(gptr<void> self, gptr<f32> out0, gptr<f32> out1)	common/w_call_o5.cpp	Copies range floats only for range base 10; Zettai and Mugen-2 only	selftimed
+Game_SeekStreamIfIndexedByteMatches_C02915	C02915	u64(gptr<void> self)	common/w_call_o6.cpp	literal; compares the indexed signed byte with the per-disc game field and conditionally seeks	selftimed
+Game_SeekStreamIfMaskMatches_C02936	C02936	u64(gptr<u32> self, gptr<void> flags)	common/w_call_o6.cpp	literal; intersects table word zero with flags+0xe0 and conditionally seeks to word one	selftimed
+Game_CopyTableFloatsToGlobal_C02884	C02884	u64(gptr<u32> self)	common/w_call_o6.cpp	literal; copies table floats zero through two into the disc-specific global output buffer	selftimed
+Game_SeekStreamIfTableFloat0Le_C02920	C02920	u64(gptr<u32> self)	common/w_call_o6.cpp	literal; compares table float zero with the game threshold and conditionally seeks to table word one	selftimed
+Game_ClearRangeWordsWhenTen_C06924	C06924	void(gptr<void> self, gptr<void> output, i64 count)	common/w_call_o6.cpp	literal; clears the caller array when the range helper returns ten	selftimed
+Game_NextRandom31_C03783	C03783	u32(gptr<u64> state)	common/w_call_o6.cpp	literal; advances the 64-bit LCG state and returns its upper 31 bits	selftimed
+C03861	C03861	f32(i32 x)	common/w_call_q1.cpp	literal; local fixed-parameter C00631 path with 8.0f/40.0f endpoints; no split checkpoint	zero-cycles
+C02688	C02688	f32(i32 x)	common/w_call_q1.cpp	literal; local fixed-parameter C00631 path with 1.0f/16.0f endpoints; no split checkpoint	zero-cycles
+C01843	C01843	f32(i32 x)	common/w_call_q1.cpp	literal; locally models the fixed C00632 path only for signed x < 255; otherwise returns 2.0f	zero-cycles
+C02636	C02636	f32(i32 x)	common/w_call_q1.cpp	literal; locally models the fixed C00632 path only for signed x < 255; otherwise returns 2.0f	zero-cycles
+C02658	C02658	f32(i32 x)	common/w_call_q1.cpp	literal; locally models the fixed C00632 path only for signed x < 255; otherwise returns 0.25f	zero-cycles
+C01842	C01842	f32(i32 x)	common/w_call_q1.cpp	literal; local fixed-parameter C00631 path with 0x3b03126e/0x3d54fdf3 endpoints; no split checkpoint	zero-cycles
+C02635	C02635	f32(i32 x)	common/w_call_q1.cpp	literal; local fixed-parameter C00631 path with 0x3b03126e/0x3d54fdf3 endpoints; no split checkpoint	zero-cycles
+Game_C05099	C05099	void(gptr<void> self, u64 amount)	common/w_call_q2.cpp	literal; tail-jumps to the stateful C05083 semaphore update	selftimed
+SceFsWaitS_C05891	C05891	void()	common/w_call_q2.cpp	literal; initializes then waits on the disc filesystem semaphore	selftimed
+SceFsIobSemaMK_C05884	C05884	void()	common/w_call_q2.cpp	literal; conditionally creates both filesystem I/O semaphores	selftimed
+Game_ApplySceneWordWrapper_C01446	C01446	void(gptr<void> arg0, u64 arg1, gptr<void> arg2)	common/w_call_q2.cpp	literal; permutes arguments into C01447 in stock order	selftimed
+Game_SjisLineLength_C03600	C03600	i32(gptr<const char> text)	common/w_call_q2.cpp	literal; Shift-JIS line scan with lead-byte and loop checkpoint behavior	selftimed
+Game_ListNodeStatus_C04030	C04030	u32(gptr<void> self, i64 index)	common/w_call_q2.cpp	literal; classifies the selected circular-list node and models its guest walk	selftimed
+Common_DerivedTypeInfo_C06302	C06302	gptr<void>()	common/w_call_q4.cpp	literal; derived type-info wrapper calls C06065 then C05573; per-disc singleton/name/parent constants	selftimed
+Common_DerivedTypeInfo_C06182	C06182	gptr<void>()	common/w_call_q4.cpp	literal; derived type-info wrapper calls C06139 then C05573; per-disc singleton/name/parent constants	selftimed
+Common_TypeInfo_C06187	C06187	gptr<void>()	common/w_call_q4.cpp	literal; type-info wrapper initializes the CLight RTTI singleton through C05574	selftimed
+Common_TypeInfo_C06315	C06315	gptr<void>()	common/w_call_q4.cpp	literal; type-info wrapper initializes the CHGObjAnime RTTI singleton through C05574	selftimed
+Common_DerivedTypeInfo_C06495	C06495	gptr<void>()	common/w_call_q4.cpp	literal; derived camera RTTI wrapper calls C06427 then C05573	selftimed
+Common_DerivedTypeInfo_C06510	C06510	gptr<void>()	common/w_call_q4.cpp	literal; derived camera RTTI wrapper calls C06427 then C05573	selftimed
