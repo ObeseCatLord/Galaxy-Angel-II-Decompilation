@@ -2669,3 +2669,40 @@ Libc_BigintDifference_C05719	C05719	gptr<void>(gptr<void> reent, gptr<const void
 Libc_strtod_r	C05677	u64(gptr<void> reent, gptr<const char> text, gptr<u32> end)	lib/w_decimal_scan.cpp	literal; SDK _strtod_r scanner and Bigint rounding	selftimed
 Libc_strtod	C05678	u64(gptr<const char> text, gptr<u32> end)	lib/w_decimal_scan.cpp	literal; SDK strtod default reentrancy and tail transfer	selftimed
 Libc_quorem	C05696	i32(gptr<void> numerator, gptr<const void> divisor)	lib/w_bigint_alloc.cpp	literal; SDK quorem quotient digit and in-place remainder	selftimed
+Game_SeekStreamIfStateIs2_C02847	C02847	u32(gptr<void> self)	common/w_call_f3.cpp	literal; state 2 at +0x160/+0x164, then C00500 and C00508 call boundaries	selftimed
+Game_SeekStreamIfStateIs1_C02848	C02848	u32(gptr<void> self)	common/w_call_f3.cpp	literal; state 1 at disc-specific selector, then C00500 and C00508 call boundaries	selftimed
+Game_SeekStreamIfStateIs2_C02849	C02849	u32(gptr<void> self)	common/w_call_f3.cpp	literal; state 2 at disc-specific selector, then C00500 and C00508 call boundaries	selftimed
+Game_SeekStreamIfStateIs6_C02850	C02850	u32(gptr<void> self)	common/w_call_f3.cpp	literal; state 6 at disc-specific selector, then C00500 and C00508 call boundaries	selftimed
+Game_SeekStreamIfStateIs4_C02863	C02863	u32(gptr<void> self)	common/w_call_f3.cpp	literal; state 4 at disc-specific selector, then C00500 and C00508 call boundaries	selftimed
+Game_SeekStreamIfStateIs6_C02865	C02865	u32(gptr<void> self)	common/w_call_f3.cpp	literal; state 6 at disc-specific selector, then C00500 and C00508 call boundaries	selftimed
+Game_SeekStreamIfStateIs7_C02866	C02866	u32(gptr<void> self)	common/w_call_f3.cpp	literal; state 7 at disc-specific selector, then C00500 and C00508 call boundaries	selftimed
+Game_SeekStreamIfStateIs8_C02867	C02867	u32(gptr<void> self)	common/w_call_f3.cpp	literal; state 8 at disc-specific selector, then C00500 and C00508 call boundaries	selftimed
+Game_SeekStreamIfStateIs3_C02921	C02921	u32(gptr<void> self)	common/w_call_f3.cpp	literal; Mugen-1 and both Eigou discs; state 3, then C00500 and C00508 call boundaries	selftimed
+Axl_ReserveBlockTableRange	C04666	i32(gptr<void> object)	axl/w_c04666_block_reserve.cpp	literal; selects, releases and registers the requested block-table range	selftimed
+Libgcc_RegisterFrameInfo	C05556	void(gptr<const void> frameInfo, gptr<void> node)	lib/w_c05556_frame_registration.cpp	literal; initializes and links the SDK frame-registration node under its semaphore	selftimed
+Common_KCopy_C05963	C05963	u64(gptr<void> dst, gptr<const void> src, u32 bytes)	common/w_call_g1.cpp	literal SDK kCopy word loop; ignores byte tail	selftimed
+Common_KCopy_C05972	C05972	u64(gptr<void> dst, gptr<const void> src, u32 bytes)	common/w_call_g1.cpp	literal SDK kCopy word loop; ignores byte tail	selftimed
+Common_KCopy_C05986	C05986	u64(gptr<void> dst, gptr<const void> src, u32 bytes)	common/w_call_g1.cpp	literal SDK kCopy word loop; ignores byte tail	selftimed
+Common_KCopy_C06045	C06045	u64(gptr<void> dst, gptr<const void> src, u32 bytes)	common/w_call_g1.cpp	literal SDK kCopy word loop; ignores byte tail	selftimed
+Axl_MapPluginSelector_C04936	C04936	i32(i32 selector, gptr<u32> size)	common/w_call_g1.cpp	literal switch jump table; stores 0x6db0 and selects the per-disc return block	selftimed
+Axl_MapPluginSelector_C04956	C04956	i32(i32 selector, gptr<u32> size)	common/w_call_g1.cpp	literal switch jump table; stores 0x6db0 and selects the per-disc return block	selftimed
+Axl_MapPluginSelector_C04980	C04980	i32(i32 selector, gptr<u32> size)	common/w_call_g1.cpp	literal switch jump table; stores 0x6db0 and selects the per-disc return block	selftimed
+C06121	C06121	void(gptr<void> heap, gptr<void> node)	common/w_call_g3.cpp	literal; Recursively visits the left link and releases each node through C00024.	selftimed
+C06361	C06361	void(gptr<void> heap, gptr<void> node)	common/w_call_g3.cpp	literal; Recursively visits the left link and releases each node through C00024.	selftimed
+C06417	C06417	void(gptr<void> heap, gptr<void> node)	common/w_call_g3.cpp	literal; Recursively visits the left link and releases each node through C00024.	selftimed
+C06487	C06487	void(gptr<void> heap, gptr<void> node)	common/w_call_g3.cpp	literal; Recursively visits the left link and releases each node through C00024.	selftimed
+C06530	C06530	void(gptr<void> heap, gptr<void> node)	common/w_call_g3.cpp	literal; Recursively visits the left link and releases each node through C00024.	selftimed
+C06598	C06598	void(gptr<void> heap, gptr<void> node)	common/w_call_g3.cpp	literal; Recursively visits the left link and releases each node through C00024.	selftimed
+Game_ClearMapAttributeRecords_C01744	C01744	void(gptr<void> self)	common/w_call_g5.cpp	literal; descending zero stores with the original per-disc range, delay slot, and 32-cycle backedges	selftimed
+Game_ClearMapAttributeTail_C01748	C01748	void(gptr<void> self)	common/w_call_g5.cpp	literal; four descending zero stores with exact delay-slot pointer update	selftimed
+Game_ClearAdveffectRecords_C03368	C03368	void(gptr<void> self)	common/w_call_g5.cpp	literal; five descending zero stores at 0x14 stride with original backedge timing	selftimed
+Game_SetCacheWordZero_C02859	C02859	u64()	common/w_call_g6.cpp	literal; calls C01697(global game object, 0) and returns 64-bit zero	selftimed
+Game_SetCacheWordOne_C02860	C02860	u64()	common/w_call_g6.cpp	literal; calls C01697(global game object, 1) and returns 64-bit zero	selftimed
+CSLGCameraViewManager_vfn_6_C02704	C02704	void(gptr<void> self)	common/w_call_g6.cpp	literal; stores 1 at +8 and calls C03197 with 0 on Mugen-1/Eigou discs	selftimed
+CSLGCameraViewManager_vfn_7_C02705	C02705	void(gptr<void> self)	common/w_call_g6.cpp	literal; stores 0 at +8 and calls C03197 with 1 on Mugen-1/Eigou discs	selftimed
+Game_TransformCollisionToRescache_C02353	C02353	u64(gptr<void> self, gptr<void> output, i32 index)	common/w_call_g5.cpp	literal; backward search, exact branch-likely continuations, VU0 matrix transform and delay-slot index return	selftimed
+Common_AsnSetMemory_C04482	C04482	u64(gptr<void> self, u64 value)	common/w_call_g5.cpp	literal; one-shot flag update and return through the registered JR continuation	selftimed
+Axl_SetPathUtilFlag_C04759	C04759	void()	common/w_call_g5.cpp	literal; sets bit 0x400 in the disc-specific Axl global and falls through to its registered JR	selftimed
+Axl_InitSkinClump_C04988	C04988	u64(u32 value)	common/w_call_g5.cpp	literal; initializes the global skin-clump pair; the JR delay slot stores a0	zero-cycles
+Game_UpdateConditionalWord_C01376	C01376	void(gptr<void> self, gptr<void> other, i64 mode)	game/w_c01376_conditional_word.cpp	literal; guarded source/destination word update with the disc-specific getter call	selftimed
+Game_TestFirstTwoCandidates_C03385	C03385	u32(gptr<void> self)	game/w_c03385_two_candidates.cpp	literal; scans at most two words from self + 0x94, dispatches C03363 for nonzero candidates, returns its result	selftimed

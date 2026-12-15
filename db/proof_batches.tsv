@@ -159,3 +159,4 @@ echo-callers	Normal and interrupted caller comparisons on five discs	2720
 echo-cleanup	Conditional deletion and object word restoration	495
 foxtrot-math	Allocation, bigint and decimal parsing across five discs	930
 foxtrot-cleanup	Derived cleanup and conditional release on five discs	165
+golf-callers	Split entries and callers under normal and interrupted runs	2928

@@ -14,6 +14,21 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+The 37 additions in milestone-golf cover 183 disc entries. Source
+1a36de5 and runtime ccb3529 passed 6,328,386 checks twice and 2,928
+original comparisons twice. Each input ran normally and with an event
+scheduled for cycle 12. Five corrupt controls failed as expected.
+No saved calls matched. The earlier failed pilots in task/ and the
+pending graphics drafts carry no credit.
+
+Preserve work/milestone-golf/{audit.py,offline.sha256,stock-inputs.sha256,
+fixtures.sha256,gaps.tsv} and the corresponding evidence. Continue
+the F1, F5, F6, G2 and G6 graphics and timer work and H2 decimal
+formatting recovery. Gameplay remains due at 3,690 functions.
+Push the checked public export after each verified integration.
+
+## Previous offline integration
+
 The 24 functions in milestone-foxtrot cover 120 disc entries. Source
 7d36e0f and runtime ccb3529 passed 6,322,864 checks twice, 930 new
 arithmetic and parsing comparisons twice and 165 new object cleanup
@@ -907,10 +922,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2670 of 7380 (36.18%) |
-| Native code bytes | 13.37% |
+| Native functions | 2707 of 7380 (36.68%) |
+| Native code bytes | 13.50% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | milestone-foxtrot (13 allocation, bigint and parsing functions and 11 cleanup routines), 2026-12-15 |
+| Last merged wave | milestone-golf (37 native routines including split entries and recursive cleanup), 2026-12-15 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
