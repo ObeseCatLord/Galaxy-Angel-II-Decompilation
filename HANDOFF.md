@@ -14,6 +14,22 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Milestone-papa adds 20 functions across 100 disc entries. Source
+9f4b102 and runtime ccb3529 passed 6,350,020 checks twice. All 1,600
+comparisons passed twice across normal runs and runs with a wake event
+scheduled at cycle 12. Five deliberate corruptions were detected.
+No saved calls matched. C05844 and C05846 are deferred. Their memory
+emitter returns skip dispatcher passes in the native formatter. The private
+deferred directory retains callback bindings and checkpoint traces.
+C00158 and C00883 need callee effects. O5 and O6 remain under review.
+
+Preserve the evidence in work/milestone-papa, including audit.py,
+offline.sha256, stock-inputs.sha256, fixtures.sha256 and gaps.tsv.
+Continue the O5, O6 and Q series and deferred routines. Batch gameplay remains
+due at 3,690 functions. Push the public export after each integration.
+
+## Previous offline integration
+
 Milestone-november adds 36 functions across 148 disc entries. Source
 e0c5810 and runtime ccb3529 passed 6,346,856 checks twice. All 2,368
 comparisons passed twice across normal runs and runs with a wake event
@@ -993,10 +1009,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2855 of 7380 (38.69%) |
-| Native code bytes | 14.25% |
+| Native functions | 2875 of 7380 (38.96%) |
+| Native code bytes | 14.34% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | milestone-november (36 native routines for vector math, scene predicates, heap and semaphore calls), 2026-12-15 |
+| Last merged wave | milestone-papa (20 native routines for scene control, RTTI, exceptions and strings), 2026-12-15 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

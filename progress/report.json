@@ -1,10 +1,10 @@
 {
   "functions_total": 7380,
-  "functions_native": 2855,
-  "functions_native_pct": 38.69,
+  "functions_native": 2875,
+  "functions_native_pct": 38.96,
   "bytes_total": 2112176,
-  "bytes_native": 301044,
-  "bytes_native_pct": 14.25,
+  "bytes_native": 302824,
+  "bytes_native_pct": 14.34,
   "functions_verified_all_discs": 953,
   "functions_verified_all_discs_pct": 12.91,
   "bytes_verified_all_discs": 120176,
@@ -13,29 +13,29 @@
     {
       "percent": 50,
       "target": 3690,
-      "remaining": 835,
+      "remaining": 815,
       "status": "scheduled"
     },
     {
       "percent": 75,
       "target": 5535,
-      "remaining": 2680,
+      "remaining": 2660,
       "status": "scheduled"
     },
     {
       "percent": 100,
       "target": 7380,
-      "remaining": 4525,
+      "remaining": 4505,
       "status": "scheduled"
     }
   ],
   "directed_proofs": {
-    "batches": 167,
-    "checks_passed": 70294,
+    "batches": 168,
+    "checks_passed": 71894,
     "latest_batch": {
-      "id": "november-callers",
-      "summary": "Vector math, scene predicates, heap and semaphore calls",
-      "checks_passed": 2368
+      "id": "papa-callers",
+      "summary": "Scene, RTTI, exception and string routines",
+      "checks_passed": 1600
     }
   }
 }

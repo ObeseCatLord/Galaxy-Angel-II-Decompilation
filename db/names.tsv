@@ -2854,3 +2854,23 @@ Game_StoreIndexedByte2AtSceneState_C02898	C02898	u32(gptr<void> self)	common/w_c
 Game_C03844	C03844	u32(gptr<void> self, u64 arg1, u64 arg2, u64 arg3)	common/w_call_m6.cpp	literal; tests two global bit getters and returns 4 for nonzero a3	selftimed
 COmakeChapterSelectPage_HasFlag4_C01176	C01176	u32(gptr<void> self)	common/w_call_m6.cpp	literal; Eigou-1 only; C00589 direct guest residue followed by sltu normalization	selftimed
 COmakeChapterSelectPage_IsNotVisible_C01175	C01175	u32(gptr<void> self)	common/w_call_m6.cpp	literal; Eigou-1 only; two C00601 calls with branch-likely short circuit	selftimed
+C00676	C00676	void(gptr<void> self, u64 flags)	common/w_call_o1.cpp	literal; animation cleanup followed by optional default-heap tail dispatch	selftimed
+C00212	C00212	void()	common/w_call_o1.cpp	literal; iterates the cache list and releases each node via C00024	selftimed
+C00293	C00293	void(gptr<void> self)	common/w_call_o1.cpp	literal; conditionally releases and clears self+0x14	selftimed
+C00345	C00345	void(gptr<void> self, u64 flags)	common/w_call_o1.cpp	literal; clears the optional record then conditionally tail-releases	selftimed
+C01793	C01793	void(gptr<void> self, u64 flags)	common/w_call_o1.cpp	literal; releases self word and conditionally tail-releases	selftimed
+C03367	C03367	void(gptr<void> self, u64 flags)	common/w_call_o1.cpp	literal; clears adventure records then conditionally tail-releases	selftimed
+Game_ClearResCacheAndInitPair_C03268	C03268	void(gptr<void> self)	common/w_call_o2.cpp	literal; clears three cache words then tail-transfers to C03270, which charges its nested clear call	selftimed
+Game_SetLinkedEffect_C03448	C03448	void(gptr<void> self, i64 key, u32 value)	common/w_call_o2.cpp	literal; signed full-register key selects reset tail or writes disc-specific fields and calls C00679 using key	selftimed
+AdvMode_CParticleEffect_vfn_2_C03511	C03511	u32(gptr<void> self)	common/w_call_o2.cpp	literal; calls C03526 for a nonnull child, otherwise/after false predicate uses the ordered float equality path	selftimed
+Common_TransposeMatrixInPlace_C00767	C00767	void(gptr<void> self)	common/w_call_o2.cpp	literal; calls C05149 in place and models its t0-t7 vector temporaries and final JR delay slot	selftimed
+Libgcc_RegisterFrameInfoTable	C05558	void(gptr<const void> frameInfo, gptr<void> node)	common/w_call_o3.cpp	literal; SDK __register_frame_info_table record initialization and semaphore-protected prepend	selftimed
+Libgcc_EhContextStatic	C05523	gptr<void>()	common/w_call_o3.cpp	literal; lazily initializes the static exception context	selftimed
+Common_FixString30_Copy	C06534	void(gptr<void> dst, gptr<const void> src)	common/w_call_o3.cpp	literal; FixString30 copy constructor with disc vtable and source length	selftimed
+Common_FixString30_CopyRange28	C06535	void(gptr<void> dst, gptr<void> end, gptr<const void> src)	common/w_call_o3.cpp	literal; copies 0x28-byte FixString30 elements over [dst,end)	selftimed
+Common_TypeInfo_C06194	C06194	gptr<void>()	common/w_call_o4.cpp	literal; guarded __tf4CAxo singleton initialization and caller-visible JAL/JR state	selftimed
+Common_TypeInfo_C06195	C06195	gptr<void>()	common/w_call_o4.cpp	literal; guarded __tf4CAmt singleton initialization and caller-visible JAL/JR state	selftimed
+Common_TypeInfo_C06154	C06154	gptr<void>()	common/w_call_o4.cpp	literal; guarded __tf13CModelManager singleton initialization and caller-visible JAL/JR state	selftimed
+Common_TypeInfo_C06508	C06508	gptr<void>()	common/w_call_o4.cpp	literal; initializes camera RTTI through C06427 and C05573 with caller checkpoints	selftimed
+Common_TypeInfo_C06515	C06515	gptr<void>()	common/w_call_o4.cpp	literal; initializes demo camera RTTI through C06427 and C05573 with caller checkpoints	selftimed
+Common_TypeInfo_C06500	C06500	gptr<void>()	common/w_call_o4.cpp	literal; initializes rear camera RTTI through C06427 and C05573 with caller checkpoints	selftimed
