@@ -157,3 +157,5 @@ delta-scheduler	Interrupted and normal calls on five discs	160
 delta-direct	Game, common and SDK routines on five discs	1440
 echo-callers	Normal and interrupted caller comparisons on five discs	2720
 echo-cleanup	Conditional deletion and object word restoration	495
+foxtrot-math	Allocation, bigint and decimal parsing across five discs	930
+foxtrot-cleanup	Derived cleanup and conditional release on five discs	165

@@ -2645,3 +2645,27 @@ C04178	C04178	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	l
 C06097	C06097	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Releases the object if bit zero is set.	selftimed
 C06098	C06098	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Releases the object if bit zero is set.	selftimed
 C06235	C06235	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Releases the object if bit zero is set.	selftimed
+C03870	C03870	void(gptr<void> self, u32 flags)	common/w_derived_cleanup.cpp	literal; restores the derived table before C00446 and conditional release	selftimed
+C06662	C06662	void(gptr<void> self, u32 flags)	common/w_derived_cleanup.cpp	literal; restores the derived table before C05570 and conditional release	selftimed
+C06665	C06665	void(gptr<void> self, u32 flags)	common/w_derived_cleanup.cpp	literal; restores the derived table before C05570 and conditional release	selftimed
+C06667	C06667	void(gptr<void> self, u32 flags)	common/w_derived_cleanup.cpp	literal; restores the derived table before C05570 and conditional release	selftimed
+C06674	C06674	void(gptr<void> self, u32 flags)	common/w_derived_cleanup.cpp	literal; restores the derived table before C05570 and conditional release	selftimed
+C06676	C06676	void(gptr<void> self, u32 flags)	common/w_derived_cleanup.cpp	literal; restores the derived table before C05570 and conditional release	selftimed
+C06678	C06678	void(gptr<void> self, u32 flags)	common/w_derived_cleanup.cpp	literal; restores the derived table before C05570 and conditional release	selftimed
+C06680	C06680	void(gptr<void> self, u32 flags)	common/w_derived_cleanup.cpp	literal; restores the derived table before C05570 and conditional release	selftimed
+C06682	C06682	void(gptr<void> self, u32 flags)	common/w_derived_cleanup.cpp	literal; restores the derived table before C05570 and conditional release	selftimed
+C06684	C06684	void(gptr<void> self, u32 flags)	common/w_derived_cleanup.cpp	literal; restores the derived table before C05570 and conditional release	selftimed
+C06686	C06686	void(gptr<void> self, u32 flags)	common/w_derived_cleanup.cpp	literal; restores the derived table before C05570 and conditional release	selftimed
+Libc_CallocReentrant_C05728	C05728	gptr<void>(gptr<void> reent, u32 count, u32 size)	lib/w_bigint_alloc.cpp	literal; SDK _calloc_r and actual allocated span clearing	selftimed
+Libc_Balloc_C05707	C05707	gptr<void>(gptr<void> reent, i32 sizeClass)	lib/w_bigint_alloc.cpp	literal; SDK _Balloc freelist and allocation paths	selftimed
+Libc_I2b_C05714	C05714	gptr<void>(gptr<void> reent, i32 value)	lib/w_bigint_alloc.cpp	literal; SDK _i2b one-limb constructor	selftimed
+Libc_Multadd_C05709	C05709	gptr<void>(gptr<void> reent, gptr<void> node, i32 factor, i32 carry)	lib/w_bigint_alloc.cpp	literal; SDK _multadd limb arithmetic and growth	selftimed
+Libc_S2b_C05710	C05710	gptr<void>(gptr<void> reent, gptr<const char> digits, i32 integerDigits, i32 totalDigits, u32 firstNine)	lib/w_bigint_alloc.cpp	literal; SDK _s2b ordered decimal digits and guest checkpoints	selftimed
+Libc_D2b_C05722	C05722	gptr<void>(gptr<void> reent, u64 binary64, gptr<i32> exponent, gptr<i32> bitsOut)	lib/w_bigint_alloc.cpp	literal; SDK _d2b normalized limbs and binary scale	selftimed
+Libc_BigintMultiply_C05715	C05715	gptr<void>(gptr<void> reent, gptr<const void> left, gptr<const void> right)	lib/w_bigint_alloc.cpp	literal; SDK _multiply limb products and both multiply units	selftimed
+Libc_BigintLshift_C05717	C05717	gptr<void>(gptr<void> reent, gptr<void> node, i32 shift)	lib/w_bigint_alloc.cpp	literal; SDK _lshift whole-word and partial-limb shifts	selftimed
+Libc_BigintPow5Mult_C05716	C05716	gptr<void>(gptr<void> reent, gptr<void> node, i32 exponent)	lib/w_bigint_alloc.cpp	literal; SDK _pow5mult and cached squared powers	selftimed
+Libc_BigintDifference_C05719	C05719	gptr<void>(gptr<void> reent, gptr<const void> left, gptr<const void> right)	lib/w_bigint_alloc.cpp	literal; SDK __mdiff signed borrow and limb trim	selftimed
+Libc_strtod_r	C05677	u64(gptr<void> reent, gptr<const char> text, gptr<u32> end)	lib/w_decimal_scan.cpp	literal; SDK _strtod_r scanner and Bigint rounding	selftimed
+Libc_strtod	C05678	u64(gptr<const char> text, gptr<u32> end)	lib/w_decimal_scan.cpp	literal; SDK strtod default reentrancy and tail transfer	selftimed
+Libc_quorem	C05696	i32(gptr<void> numerator, gptr<const void> divisor)	lib/w_bigint_alloc.cpp	literal; SDK quorem quotient digit and in-place remainder	selftimed

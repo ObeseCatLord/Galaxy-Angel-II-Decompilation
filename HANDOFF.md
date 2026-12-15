@@ -14,6 +14,20 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+The 24 functions in milestone-foxtrot cover 120 disc entries. Source
+7d36e0f and runtime ccb3529 passed 6,322,864 checks twice, 930 new
+arithmetic and parsing comparisons twice and 165 new object cleanup
+comparisons twice. The 145 older arithmetic cases and 2,605 older cleanup
+cases add no credit. Ten corrupt controls failed as expected. No saved
+calls matched.
+
+Preserve work/milestone-foxtrot/{audit.py,offline.sha256,stock-inputs.sha256,
+fixtures.sha256,gaps.tsv} and the corresponding evidence. Continue the
+six milestone-f caller groups. Gameplay remains due at 3,690 functions.
+Push the checked public export after each verified integration.
+
+## Previous offline integration
+
 The six Luna groups and heap cleanup routines in milestone-echo cover 78
 functions and 335 disc entries. Source 043dac5 and runtime ccb3529 passed
 6,321,629 checks twice, 2,720 caller comparisons twice and 495 new heap
@@ -893,10 +907,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2646 of 7380 (35.85%) |
-| Native code bytes | 12.96% |
+| Native functions | 2670 of 7380 (36.18%) |
+| Native code bytes | 13.37% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | milestone-echo (45 callers and 33 conditional cleanup routines), 2026-12-15 |
+| Last merged wave | milestone-foxtrot (13 allocation, bigint and parsing functions and 11 cleanup routines), 2026-12-15 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
