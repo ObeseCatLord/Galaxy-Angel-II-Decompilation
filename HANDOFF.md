@@ -14,6 +14,20 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Milestone-juliet adds 36 functions across 156 disc entries. Source
+cbf0ecf and runtime ccb3529 passed 6,334,308 checks twice. All 2,496
+comparisons passed twice across normal runs and runs with a wake event
+scheduled at cycle 12. Five deliberate corruptions were detected.
+No saved calls matched. C01138 now preserves the lower-bound comparison flag.
+C05828 and C05845 await specialized comparisons.
+
+Preserve the evidence in work/milestone-juliet, including audit.py,
+offline.sha256, stock-inputs.sha256, fixtures.sha256 and gaps.tsv.
+Continue the J series and deferred routines. Batch gameplay remains
+due at 3,690 functions. Push the public export after each integration.
+
+## Previous offline integration
+
 Milestone-india adds 30 functions across 132 disc entries. Source
 f84f763 and runtime ccb3529 passed 6,332,189 checks twice. All 2,112
 comparisons passed twice across normal runs and runs with a wake event
@@ -948,10 +962,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2749 of 7380 (37.25%) |
-| Native code bytes | 13.86% |
+| Native functions | 2785 of 7380 (37.74%) |
+| Native code bytes | 13.95% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | milestone-india (30 native routines for graphics, arrays and SDK calls), 2026-12-15 |
+| Last merged wave | milestone-juliet (36 native routines for scene state, search and SDK calls), 2026-12-15 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

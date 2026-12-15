@@ -2748,3 +2748,39 @@ Game_ConfigWin3Vfn5_C01087	C01087	i32(gptr<void> self, i64 selector)	common/w_ca
 Game_ApplySavedCg_C01889	C01889	i32(gptr<void> self, u64 value)	common/w_call_g2.cpp	literal; when +0x168 is nonzero: Cg_SetVisible(on), Cg_Start(mode 1), then save low value at +0x16c; three-disc global/manager differences	selftimed
 Game_StartCgAndResetTimer_C03739	C03739	i32(gptr<void> self)	common/w_call_g2.cpp	literal; Eigou 1 only: Cg_Start(mode 2), clear +8, store 100.0f at +0xc	selftimed
 Game_StartCgAt48_C04075	C04075	i32(gptr<void> self)	common/w_call_g2.cpp	literal; stores 1 at +0x50 then Cg_Start(mode 1)	selftimed
+Common_HeapFindBlockA_C00028	C00028	u32(gptr<void> heap, u32 size, u32 align)	common/w_call_i1.cpp	literal; dispatches C00006 then applies the caller's unsigned nonzero predicate	selftimed
+Common_SetGlobalMatrixSource_C00894	C00894	void()	common/w_call_i1.cpp	literal; calls C00913 with disc-specific global self, matrix and nonzero mode pointers	selftimed
+Common_ConstructSoundSourceShotBase_C00878	C00878	void(gptr<void> self, u32 a, i32 b, f32 c)	common/w_call_i1.cpp	literal; calls C00904 and stores the shot-base vtable	selftimed
+Common_ReleaseStoredIndex_C00229	C00229	void(gptr<u32> slot)	common/w_call_i1.cpp	literal; conditionally dispatches C00219 and stores its -1 continuation word	selftimed
+Common_TreeLookupDiffers_C00137	C00137	u32(gptr<void> self, u32 key)	common/w_call_i1.cpp	literal; calls C06123 with the stack key and compares its result with self+4	selftimed
+Game_C04113	C04113	gptr<void>()	common/w_call_i2.cpp	literal; tail dispatch to C00059 for a 16-byte allocation	selftimed
+Game_C02253	C02253	void(gptr<void> self)	common/w_call_i2.cpp	literal; stores disc vtable and allocates the four-byte child through C00059	selftimed
+Game_C03528	C03528	void(gptr<void> payload)	common/w_call_i2.cpp	literal; releases through C00024 with disc heap and metadata	selftimed
+Game_C03364	C03364	void(gptr<void> payload, u64 selector)	common/w_call_i2.cpp	literal; low-bit conditional tail dispatch to C00060	selftimed
+Game_C03720	C03720	u32(gptr<void> self)	common/w_call_i2.cpp	literal; tests the linked object's +0x30 word through C04506	selftimed
+Game_C04024	C04024	gptr<void>(gptr<void> self, i64 index)	common/w_call_i2.cpp	literal; signed guard and tail list walk with C04532 GPR loop and JR-delay modeling	selftimed
+Game_C03563	C03563	void(gptr<void> self, u64 index)	common/w_call_i2.cpp	literal; four-record selection with C03275 scalar branch and JR-delay modeling	selftimed
+CSceneControl_vfn_8_C00055	C00055	i32(gptr<void> self, u32 index)	common/w_call_i3.cpp	literal; reverse indexed scene-control table read with stack scratch and delay-slot return	selftimed
+Axl_C04966	C04966	u32(gptr<u32> destination, u32 value, gptr<u32> classification)	common/w_call_i3.cpp	literal; write source word and optional bit-0x80 classification	selftimed
+Game_C02106	C02106	void(f32 elapsed, gptr<void> self)	common/w_call_i3.cpp	literal; disc-specific timer accumulation and threshold reset with exact FPU condition state	selftimed
+Common_C04475	C04475	i32(gptr<const char> text)	common/w_call_i3.cpp	literal; signed-byte 997 hash with exact saved live registers and 32-cycle loop checkpoints	selftimed
+Sce_kFindAddress_C05964	C05964	gptr<const i32>(gptr<const i32> first, gptr<const i32> end, i32 value)	common/w_call_i3.cpp	literal; half-open word search with branch-likely null handling and 32-cycle loop checkpoints	selftimed
+CSlgParticleObj_vfn_2_C06356	C06356	void(gptr<void> self)	common/w_call_i3.cpp	literal; three aligned VF0 stores and disc-specific scalar tail fields	selftimed
+Game_C01210	C01210	void(gptr<void> self, f32 position)	common/w_call_i4.cpp	literal; stores f12 at the disc-specific position field and dispatches C01138	selftimed
+Game_C01212	C01212	void(gptr<void> self, f32 delta)	common/w_call_i4.cpp	literal; conditionally advances the position and dispatches C01138 only when the window bound passes	selftimed
+Game_C01565	C01565	void(gptr<void> self)	common/w_call_i4.cpp	literal; calls C01566 and C01567 in separate caller blocks with both dispatch checkpoints	selftimed
+Game_C01895	C01895	u32(gptr<void> self)	common/w_call_i4.cpp	literal; inverts C03277's last-entry predicate and preserves its direct GPR residue	selftimed
+Game_C02913	C02913	u64()	common/w_call_i4.cpp	literal; clears the disc-specific global scene block and returns zero	selftimed
+Game_C02916	C02916	u64()	common/w_call_i4.cpp	literal; sets bit 1 on the disc-specific global child flag and returns zero	selftimed
+Game_ClearSlotNonTwoState_C02835	C02835	void()	common/w_call_i5.cpp	literal; forwards incoming a0 to C00499 and preserves its register effects through the wrapper return	selftimed
+Game_StoreIndexedByteAtGameA40_C02937	C02937	u64(gptr<void> self)	common/w_call_i5.cpp	literal eigou-1 getter result store at the game object +0xa40; zero return	selftimed
+Game_ClearStreamWord10AtStateFive_C02928	C02928	u32(gptr<u32> self)	common/w_call_i5.cpp	literal branch-likely state-five gate and C00507 call; 1 on state five, else 0	selftimed
+Game_OrTableWordAtE0_C02935	C02935	u64(gptr<u32> reader, gptr<void> target)	common/w_call_i5.cpp	literal eigou-1 table-word getter OR into target +0xe0; zero return	selftimed
+Game_ClearIndexedByteSlot_C02908	C02908	u64(gptr<void> self, gptr<void> target)	common/w_call_i5.cpp	literal signed indexed-byte slot clear, preserving getter delay-slot result state	selftimed
+Game_StoreIndexedBytePredicate_C02862	C02862	u64(gptr<void> self)	common/w_call_i5.cpp	literal disc-specific zero/nonzero indexed-byte predicate stored at game+0x5f0/0x6a0/0x764	selftimed
+Game_SetIndexedByteSlot_C02907	C02907	u64(gptr<void> self, gptr<void> target)	common/w_call_i5.cpp	literal signed indexed-byte slot store of one, preserving getter delay-slot result state	selftimed
+Game_C06389	C06389	void(gptr<void> self, u32 value, u32 a, u32 b, u32 c)	common/w_call_i6.cpp	literal; masks three byte arguments and calls C00411 using the loaded nested object pointer	selftimed
+Game_C06785	C06785	void(gptr<void> self)	common/w_call_i6.cpp	literal; calls C06786 and clears byte +8	selftimed
+Game_C07230	C07230	void(gptr<void> self)	common/w_call_i6.cpp	literal; initializes FixString30 at +0x30 then clears words at +0x5c,+0x60,+0x64	selftimed
+Axl_C04898	C04898	u32(gptr<void> self)	common/w_call_i6.cpp	literal; null-guarded tail call to C04901	zero-cycles
+Game_C03052	C03052	f32()	common/w_call_i6.cpp	literal; converts the signed global random result and divides by the stock float constant	selftimed

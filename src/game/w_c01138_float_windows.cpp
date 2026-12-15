@@ -78,7 +78,9 @@ void C01138(gptr<void> self)
     float outputB = 0.0f;
     float f0 = negativeHalf;
     float f1 = position;
-    bool condition = half <= position; // C.LE.S in the delay slot of the first BC1T runs on both paths.
+    // The generated paths compare position <= -half first, then half <= position;
+    // an out-of-range return keeps the condition from the comparison that selected it.
+    bool condition = position <= negativeHalf || half <= position;
     uint32_t returnOffset = 0xCCu;
     if (!(position <= negativeHalf) && !(half <= position))
     {

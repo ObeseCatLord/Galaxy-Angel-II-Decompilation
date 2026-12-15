@@ -126,7 +126,8 @@ namespace tests
             run(-1.0f, 3.0f, 0x100u, 0x3f2aaaaau, 0x3f800000u, 0x3f2aaaaau, true, true);
             // Negative zero is not less than zero: positive-side DIV.S path, returning at +0x120.
             run(-0.0f, 4.0f, 0x120u, 0x3f800000u, 0x80000000u, 0x3f800000u, false, true);
-            // Upper endpoint returns at +0xcc with F0 = -half and the delay-slot comparison's CC.
+            // Either endpoint takes the early return with the condition bit set.
+            run(-4.0f, 4.0f, 0xccu, 0u, FBits(-4.0f), 0xc0800000u, true, false);
             run(4.0f, 4.0f, 0xccu, 0u, FBits(4.0f), 0xc0800000u, true, true);
         }
     }
