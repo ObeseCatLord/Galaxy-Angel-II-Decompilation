@@ -14,6 +14,21 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Milestone-november adds 36 functions across 148 disc entries. Source
+e0c5810 and runtime ccb3529 passed 6,346,856 checks twice. All 2,368
+comparisons passed twice across normal runs and runs with a wake event
+scheduled at cycle 12. Five deliberate corruptions were detected.
+No saved calls matched. Recovered C00750, C00762, C00906, C01725,
+C03633 and C04435. No historical proof totals were imported. Deferred
+C00183, C02179, C02888, C02932, C05080, C05087 and atan2f dependencies.
+
+Preserve the evidence in work/milestone-november, including audit.py,
+offline.sha256, stock-inputs.sha256, fixtures.sha256 and gaps.tsv.
+Continue the O series and deferred routines. Batch gameplay remains
+due at 3,690 functions. Push the public export after each integration.
+
+## Previous offline integration
+
 Milestone-kilo adds 34 functions across 154 disc entries. Source
 c7a0004 and runtime ccb3529 passed 6,338,881 checks twice. All 2,464
 comparisons passed twice across normal runs and runs with a wake event
@@ -978,10 +993,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2819 of 7380 (38.20%) |
-| Native code bytes | 14.08% |
+| Native functions | 2855 of 7380 (38.69%) |
+| Native code bytes | 14.25% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | milestone-kilo (34 native routines for AXL packets, scene state and list operations), 2026-12-15 |
+| Last merged wave | milestone-november (36 native routines for vector math, scene predicates, heap and semaphore calls), 2026-12-15 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

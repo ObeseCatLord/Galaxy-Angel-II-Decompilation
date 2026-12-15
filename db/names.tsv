@@ -2818,3 +2818,39 @@ Game_C02891	C02891	u32()	common/w_call_j6.cpp	literal; calls C01893 and clears t
 Game_C02954	C02954	void(gptr<void> self)	common/w_call_j6.cpp	literal; gets the Cg manager and hides the object at self+0x60 through C00554	selftimed
 Game_C06836	C06836	void(gptr<void> self, i64 selector, i64 gate)	common/w_call_j6.cpp	literal; calls C00554 when the +0x16c word matches selector or gate is nonzero; Zettai/Mugen 2 only	selftimed
 Axl_BuildDefaultPacket_C04932	C04932	i32(gptr<void> out, i32 selector, u64 special)	axl/w_axl_packet_c04932.cpp	literal; raw five-disc 35-entry tables and split entry topology validated from original ELFs; exact path charges use native checkpoints	selftimed
+Vu0_BuildOrthonormalBasis_C00750	C00750	void(u64 out, gptr<f32> a, u64 b)	sdk/w_vu0_orthogonal_basis.cpp	literal; two timed C05146 calls and two taken loop backedges; resumes from live state after wake checkpoints	selftimed
+Common_DistanceBetweenVec4_C00762	C00762	f32(gptr<const void> first, gptr<const void> second)	common/w_sound_entry_selection.cpp	literal; VU vector subtraction, four ordered scalar squares and EE SQRT.S	zero-cycles
+Common_DistanceToKeyedEntry_C00906	C00906	f32(gptr<void> self)	common/w_sound_entry_selection.cpp	literal; charges the C00915 JAL then tail-jumps to C00762 using live continuation registers	selftimed
+C04435	C04435	i32()	axl/w_c04435_l2.cpp	literal; tests the disc-specific D04892 global word for exact equality to two, preserving the JR delay-slot result	zero-cycles
+Game_ModeAllows_C01725	C01725	u32(gptr<void> self)	game/w_scalar_wrapper_l4.cpp	literal; returns one for mode zero or mode three with a zero signed nested word; includes native getter dispatch and wake continuation	selftimed
+Game_HasPositiveNestedWord_C03633	C03633	u32(gptr<void> self)	game/w_scalar_wrapper_l4.cpp	literal; restores its frame in the tail-jump delay slot and returns the signed positivity test at nested +0x1c0c	zero-cycles
+Game_C01753	C01753	void()	common/w_call_m1.cpp	literal; cached 16-byte map record initializer	selftimed
+CScene_vfn_7	C06071	void(gptr<void> self, u32 flags)	common/w_call_m1.cpp	literal; CScene vfn_7 conditional default-heap release	selftimed
+Common_InitFileCacheRecord	C00711	void()	common/w_call_m1.cpp	literal; cached half-float record initializer	selftimed
+Game_C01444	C01444	void()	common/w_call_m1.cpp	literal; cached one-node list initializer; absent on Zettai	selftimed
+Common_InitMovieSequence	C00494	void(gptr<void> self, u32 value)	common/w_call_m1.cpp	literal; movie sequence state initializer	selftimed
+Common_InitMovieManager	C00471	void(gptr<void> self)	common/w_call_m1.cpp	literal; movie manager state initializer	selftimed
+Game_ReleaseScenePathIndex_C01244	C01244	void()	common/w_call_m2.cpp	literal; calls C00229 on the disc-specific static index slot	selftimed
+Common_ReleaseIndexAndMaybeFree_C00226	C00226	void(gptr<void>, u64)	common/w_call_m2.cpp	literal; releases the object index, then tail-jumps to C00060 when selector bit zero is set	selftimed
+Game_ReleaseResCacheIfSelected_C03269	C03269	void(gptr<void>, u64)	common/w_call_m2.cpp	literal; calls C03271 and tail-jumps to C00060 when selector bit zero is set	selftimed
+Game_InitializeScenePostEffect_C01564	C01564	void(gptr<void>)	common/w_call_m2.cpp	literal; three-disc wrapper around C01565	selftimed
+Common_AllocateAndClearModelBytes_C00358	C00358	void(gptr<void>, u32)	common/w_call_m2.cpp	literal; allocates count*4 bytes then calls Libc_memset for count bytes	selftimed
+Game_C04835	C04835	i32()	common/w_call_m3.cpp	literal; sets the AXL wait flag, calls WaitSema and returns signed GS_CSR bit 13 with exact JAL continuation state	selftimed
+Game_C05083	C05083	void(gptr<void> self, u64 amount)	common/w_call_m3.cpp	literal; waits, updates the 32-bit count and 64-bit total, then tail-calls SignalSema	selftimed
+SceFsSemInit_C05890	C05890	void()	common/w_call_m3.cpp	literal; SDK symbol match _sceFsSemInit; conditionally creates the per-disc SceStdioFioSema from its exact stack descriptor	selftimed
+Game_C06100	C06100	void(gptr<void> self, u64 value)	common/w_call_m3.cpp	literal; clears the selected slot and appends in place or grows the full buffer through C06103	selftimed
+Game_InitModelColorCache_C07165	C07165	u64()	common/w_call_m4.cpp	literal; initializes the two model-color word tails and enables controller flag word zero	selftimed
+Game_ClearModelColorCache_C07166	C07166	u64()	common/w_call_m4.cpp	literal; clears model-color tails and controller flag word zero	selftimed
+Game_ClearModelColorRecords_C07156	C07156	u64()	common/w_call_m4.cpp	literal; clears model-color record ranges and controller flag word zero	selftimed
+Game_InitModelColorRecords_C02853	C02853	u64()	common/w_call_m4.cpp	literal; initializes map-model records, linked block when present, and controller flag word zero	selftimed
+Game_ClearModelColorRecords_C02854	C02854	u64()	common/w_call_m4.cpp	literal; clears map-model records and linked model block	selftimed
+Game_ApplySceneWord_C01447	C01447	void(gptr<void> self, gptr<void> other, i64 mode)	common/w_call_m4.cpp	literal; copies the selected scene word for mode zero or one	selftimed
+Game_C03801	C03801	u32(u32 a0, u32 a1, u32 a2, u64 mode, gptr<u32> words)	common/w_call_m5.cpp	literal; composes the t0 word pair and calls C04057 only for a3 == 2	selftimed
+Game_C07226	C07226	u32(u64 a0, u64 a1, u64 eventWord, i64 mode)	common/w_call_m5.cpp	literal; calls C04057 for a2 == 0; Eigou-2 selects 9 only when signed a3 > 0	selftimed
+Game_C03884	C03884	void(gptr<void> self)	common/w_call_m5.cpp	literal; conditionally releases the child through C06598 then detaches the list node	selftimed
+Game_C03512	C03512	u32(gptr<void> self, f32 dt)	common/w_call_m5.cpp	literal; active particle advances for positive dt or releases through C03528 otherwise	selftimed
+Game_C04032	C04032	void(gptr<void> self, u32 value)	common/w_call_m5.cpp	literal; selects the last list node and writes the byte only for node type 2	selftimed
+Game_StoreIndexedByte2AtSceneState_C02898	C02898	u32(gptr<void> self)	common/w_call_m6.cpp	literal; stores signed indexed byte in scene state and resets adjacent fields	selftimed
+Game_C03844	C03844	u32(gptr<void> self, u64 arg1, u64 arg2, u64 arg3)	common/w_call_m6.cpp	literal; tests two global bit getters and returns 4 for nonzero a3	selftimed
+COmakeChapterSelectPage_HasFlag4_C01176	C01176	u32(gptr<void> self)	common/w_call_m6.cpp	literal; Eigou-1 only; C00589 direct guest residue followed by sltu normalization	selftimed
+COmakeChapterSelectPage_IsNotVisible_C01175	C01175	u32(gptr<void> self)	common/w_call_m6.cpp	literal; Eigou-1 only; two C00601 calls with branch-likely short circuit	selftimed

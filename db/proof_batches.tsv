@@ -165,3 +165,4 @@ hotel-format	Decimal digits and formatted floating-point conversion	235
 india-callers	Graphics, array and SDK callers under two dispatch schedules	2112
 juliet-callers	Scene state, heap calls, search and random number generation	2496
 kilo-callers	Packet dispatch, scene state, resource and list operations	2464
+november-callers	Vector math, scene predicates, heap and semaphore calls	2368
