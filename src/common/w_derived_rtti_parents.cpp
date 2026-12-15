@@ -2,6 +2,7 @@
 #include "ga2gen.h"
 
 #include "ga2/field.h"
+#include "ga2/data_addr_wave_t32.h"
 #include "runtime/ee_scheduler.h"
 
 #include <cstdint>
@@ -765,6 +766,45 @@ gptr<void> Common_DeviceControllerTypeInfo()
 gptr<void> Common_SpaceSoundSourceControlImpTypeInfo()
 {
     return initializeOneDerivedType(kSoundControl, kAddr_Common_SpaceSoundSourceControlImpTypeInfo);
+}
+
+static gptr<void> Common_HierarchyListGuestEntry()
+{
+    constexpr TypeInfoSingleton list[]{
+        {0x004e6490u, 0x002d85c0u, 0x004e0000u},
+        {0x00504010u, 0x002f4dd0u, 0x00500000u},
+        {0x004e8110u, 0x002da148u, 0x004f0000u},
+        {0x00512890u, 0x00303050u, 0x00510000u},
+        {0x00505490u, 0x002f5ed0u, 0x00500000u},
+    };
+    return initializeTypeInfo(list[GA2_DISC], kAddr___tft13CListItemBase1Z12tagHIERARCHY_C06104);
+}
+
+// orig zettai 0x00280620, mugen-1 0x0029c180, mugen-2 0x002820e0, eigou-1 0x002a8f00, eigou-2 0x0029d200; cluster C06130
+// __tf10CGameFrame type information.
+gptr<void> Common_GameFrameTypeInfo_C06130()
+{
+    constexpr TypeInfoSingleton gameFrame[]{
+        {0x004e64b8u, 0x002d9c48u, 0x004e0000u},
+        {0x00504038u, 0x002f6458u, 0x00500000u},
+        {0x004e8138u, 0x002db7c8u, 0x004f0000u},
+        {0x005128b8u, 0x003046d8u, 0x00510000u},
+        {0x005054b8u, 0x002f7558u, 0x00500000u},
+    };
+    return initializeTypeInfo(gameFrame[GA2_DISC], kAddr_Common_GameFrameTypeInfo_C06130);
+}
+// orig zettai 0x0027e828, mugen-1 0x0029a388, mugen-2 0x002802e8, eigou-1 0x002a7108, eigou-2 0x0029b408; cluster C06104
+// RTTI name hint: __tft13CListItemBase1Z12tagHIERARCHY. The one-time guard and user_type_info constructor follow the
+// recorded static typeinfo initialization sequence.
+gptr<void> __tft13CListItemBase1Z12tagHIERARCHY_C06104()
+{
+    if (auto *ctx = ::ga2::g_env.ctx; ctx && ctx->pc == kAddr___tft13CListItemBase1Z12tagHIERARCHY_C06104 &&
+        ::ga2::g_env.runtime)
+        return Common_HierarchyListGuestEntry();
+    const gptr<void> object(kData_TypeInfo_C06104);
+    if (field<uint32_t>(object, 0) == 0u)
+        __user_type_info___user_type_info(object.addr, kData_Name_C06104);
+    return object;
 }
 
 GA2_END_DISC_NS

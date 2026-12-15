@@ -1933,7 +1933,7 @@ Sce_StoreWord4_ConditionalClear_C05630	C05630	i32(gptr<void>, gptr<void>, gptr<v
 Game_RebuildStaticLayout_C05012	C05012	i32(i32)	game/w_t32_layout.cpp	literal; wrapped 32-bit layout arithmetic	zero-cycles
 Game_BuildIpuDma_C05081	C05081	i32(gptr<void>)	game/w_t32_layout.cpp	literal; builds IPU DMA tags and starts the channel
 Game_SetStaticBounds_C05034	C05034	void(u64, u64, u64, u64)	common/w_t32_small.cpp	literal; stores unsigned ordered bounds in the static object	zero-cycles
-__tft13CListItemBase1Z12tagHIERARCHY_C06104	C06104	gptr<void>()	lib/w_t32_init.cpp	literal; RTTI name hint __tft13CListItemBase1Z12tagHIERARCHY; one-time typeinfo constructor
+__tft13CListItemBase1Z12tagHIERARCHY_C06104	C06104	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; RTTI name hint __tft13CListItemBase1Z12tagHIERARCHY; one-time typeinfo constructor	selftimed
 Game_CopyRepeated8_C06232	C06232	u64(u64, u64, u64)	common/w_profiled_copies.cpp	literal; repeats the source 8-byte unit and advances the destination cursor	selftimed
 Game_SetStaticWord19C_C05032	C05032	void(u32)	common/w_t32_small.cpp	literal; stores one word in the C05012 static object	zero-cycles
 Game_SetStaticPair1C4_C05033	C05033	void(u32, u32)	common/w_t32_small.cpp	literal; stores words at +0x1c4 and +0x1c8	zero-cycles
@@ -2400,3 +2400,127 @@ C04409	C04409	i32()	common/w_c04409.cpp	literal; owner and symbol unknown; check
 WakeupThread	C05761	i32(u64 id)	sdk/w_wakeup_thread.cpp	literal; SDK WakeupThread numeric syscall 0x33	selftimed
 C05084	C05084	i32(gptr<void> self)	sdk/w_semaphore_wait_callers.cpp	literal; cluster identifier retained because no symbol name is recorded; waits, packs IPU DMA tags, and preserves the guest branch/checkpoint path	selftimed
 C05090	C05090	i32(gptr<void> self)	sdk/w_semaphore_wait_callers.cpp	literal; cluster identifier retained because no symbol name is recorded; waits, rounds the object byte count to a 0x400 boundary, then tail-dispatches SignalSema	selftimed
+__tf9CTaskBase_C06090	C06090	gptr<void>()	lib/w_taskbase_rtti_init.cpp	literal; guarded __tf9CTaskBase type information	selftimed
+Common_GameFrameTypeInfo_C06130	C06130	gptr<void>()	common/w_derived_rtti_parents.cpp	literal; guarded __tf10CGameFrame type information	selftimed
+Common_TaskTypeInfo_C06086	C06086	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf14CHierarchyBase type information	selftimed
+Common_TaskTypeInfo_C06246	C06246	gptr<void>()	common/w_task_types.cpp	literal; guarded __tft13CDelegateTask1Z13CScene_Config type information	selftimed
+Common_TaskTypeInfo_C06261	C06261	gptr<void>()	common/w_task_types.cpp	literal; guarded __tft13CDelegateTask1Z12CScene_Omake type information	selftimed
+Common_TaskTypeInfo_C06279	C06279	gptr<void>()	common/w_task_types.cpp	literal; guarded __tft13CDelegateTask1Z10CScene_Adv type information	selftimed
+Common_TaskTypeInfo_C06283	C06283	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf14CAngelSelector type information	selftimed
+Common_TaskTypeInfo_C06285	C06285	gptr<void>()	common/w_task_types.cpp	literal; guarded __tft13CDelegateTask1Z18CScene_AngelSelect type information	selftimed
+Common_TaskTypeInfo_C06307	C06307	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf8CObjBase type information	selftimed
+Common_TaskTypeInfo_C06309	C06309	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf9CSnapMenu type information	selftimed
+Common_TaskTypeInfo_C06310	C06310	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf8CSysMenu type information	selftimed
+Common_TaskTypeInfo_C06311	C06311	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf10CSysDialog type information	selftimed
+Common_TaskTypeInfo_C06447	C06447	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf13COCTrickFlyer type information	selftimed
+Common_TaskTypeInfo_C06516	C06516	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf13COCKungFuClaw type information	selftimed
+Common_TaskTypeInfo_C06517	C06517	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf12CSlgAdvanced type information	selftimed
+Common_TaskTypeInfo_C06554	C06554	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode11CBalloonWin type information	selftimed
+Common_TaskTypeInfo_C06555	C06555	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode9CGuideWin type information	selftimed
+Common_TaskTypeInfo_C06556	C06556	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode11CPlaceBoard type information	selftimed
+Common_TaskTypeInfo_C06558	C06558	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode6CBgMgr type information	selftimed
+Common_TaskTypeInfo_C06561	C06561	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode14CEventCharaMgr type information	selftimed
+Common_TaskTypeInfo_C06564	C06564	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode13CAdvEffectMgr type information	selftimed
+Common_TaskTypeInfo_C06578	C06578	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode9CAdvSeMgr type information	selftimed
+Common_TaskTypeInfo_C06579	C06579	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode15CAdvTextDispMgr type information	selftimed
+Common_TaskTypeInfo_C06581	C06581	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode8CFaceWin type information	selftimed
+Common_TaskTypeInfo_C06582	C06582	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode7CMsgWin type information	selftimed
+Common_TaskTypeInfo_C06583	C06583	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode7CLogWin type information	selftimed
+Common_TaskTypeInfo_C06584	C06584	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode11CRmbInfoWin type information	selftimed
+Common_TaskTypeInfo_C06585	C06585	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode9CEyeCatch type information	selftimed
+Common_TaskTypeInfo_C06589	C06589	gptr<void>()	common/w_task_types.cpp	literal; guarded __tft13CDelegateTask1ZQ27AdvMode10CEventMode type information	selftimed
+Common_TaskTypeInfo_C06593	C06593	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode12CRamblingObj type information	selftimed
+Common_TaskTypeInfo_C06608	C06608	gptr<void>()	common/w_task_types.cpp	literal; guarded __tft13CDelegateTask1ZQ27AdvMode13CRamblingMode type information	selftimed
+Common_TaskTypeInfo_C06614	C06614	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode8CAdvCtrl type information	selftimed
+Common_TaskTypeInfo_C06616	C06616	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode10CSimViewer type information	selftimed
+Common_TaskTypeInfo_C06620	C06620	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode14CDebugMenuBase type information	selftimed
+Common_TaskTypeInfo_C06635	C06635	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode11CMatPlayMgr type information	selftimed
+Common_TaskTypeInfo_C06636	C06636	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode9CRmbPhase type information	selftimed
+Common_TaskTypeInfo_C06637	C06637	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode15CThumbnailMaker type information	selftimed
+Common_TaskTypeInfo_C06651	C06651	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode10CEndingMgr type information	selftimed
+Common_TaskTypeInfo_C06308	C06308	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf10CObj3dBase type information	selftimed
+Common_TaskTypeInfo_C06349	C06349	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf11CSLGManager type information	selftimed
+Common_TaskTypeInfo_C06359	C06359	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf13CSLGCGManTask type information	selftimed
+Common_TaskTypeInfo_C06380	C06380	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf7CSlgObj type information	selftimed
+Common_TaskTypeInfo_C06424	C06424	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf14CSLGEffectFlip type information	selftimed
+Common_TaskTypeInfo_C06430	C06430	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf15CSLGTBoxManager type information	selftimed
+Common_TaskTypeInfo_C06431	C06431	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf9CThruster type information	selftimed
+Common_TaskTypeInfo_C06432	C06432	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf5CUnit type information	selftimed
+Common_TaskTypeInfo_C06486	C06486	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf22CSLGVoiceReportManager type information	selftimed
+Common_TaskTypeInfo_C06634	C06634	gptr<void>()	common/w_task_types.cpp	literal; guarded __tfQ27AdvMode9CRmbChara type information	selftimed
+Common_TaskTypeInfo_C06442	C06442	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf10CUnitCrest type information	selftimed
+Common_TaskTypeInfo_C06458	C06458	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf11CUnitFriend type information	selftimed
+Common_TaskTypeInfo_C06459	C06459	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf10CUnitEnemy type information	selftimed
+Common_TaskTypeInfo_C06444	C06444	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf12CUnitCrestPC type information	selftimed
+Common_TaskTypeInfo_C06446	C06446	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf13CUnitOldCrest type information	selftimed
+Common_TaskTypeInfo_C06449	C06449	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf12CUnitOCTrick type information	selftimed
+Common_TaskTypeInfo_C06452	C06452	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf13CUnitOCKungFu type information	selftimed
+Common_TaskTypeInfo_C06453	C06453	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf12CUnitOCHappy type information	selftimed
+Common_TaskTypeInfo_C06455	C06455	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf12CUnitOCSharp type information	selftimed
+Common_TaskTypeInfo_C06457	C06457	gptr<void>()	common/w_task_types.cpp	literal; guarded __tf12CUnitOCLucky type information	selftimed
+ShortC1_C01505	C01505	void(gptr<void> self)	game/w_short_c1.cpp	literal; initializes 39 descending words with resumable loop checkpoints	selftimed
+ShortC1_C01506	C01506	void(gptr<void> self)	game/w_short_c1.cpp	literal; clears 39 descending words with resumable loop checkpoints	selftimed
+ShortC1_C01553	C01553	void(u32 guestBase, f32 value)	game/w_short_c1.cpp	literal; scales, rounds with COP1 conversion, and stores per-disc global word	zero-cycles
+ShortC1_C01752	C01752	void(gptr<void> self)	game/w_short_c1.cpp	literal; clears four descending words with resumable loop checkpoints	selftimed
+ShortC1_C02292	C02292	void(f32 first, f32 second, gptr<void> target)	game/w_short_c1.cpp	literal; stores two single-precision arguments at target+0x74/0x78	zero-cycles
+ShortC1_C02895	C02895	i32()	game/w_short_c1.cpp	literal; sets the selected global model state word	zero-cycles
+ShortC1_C03655	C03655	void(gptr<void> self, u32 index, u32 selector, f32 value)	game/w_short_c1.cpp	literal; updates animation interval and conditional endpoints	zero-cycles
+ShortC1_C03921	C03921	void(gptr<void> object, gptr<void> matrix)	game/w_short_c1.cpp	literal; four VU0 multiply-accumulates and stack-lane store	zero-cycles
+ShortC1_C06396	C06396	i32(gptr<void> self)	game/w_short_c1.cpp	literal; vtable leaf returns signed object word plus 0xd8	zero-cycles
+Game_C03363	C03363	u32()	game/w_short_c2.cpp	literal; return one in the JR delay slot	zero-cycles
+Game_C01568	C01568	void(gptr<void> self)	game/w_short_c2.cpp	literal; writes five byte fields and the JR delay-slot store	zero-cycles
+Game_C01610	C01610	void(gptr<void> self, u32 index, u64 enabled)	game/w_short_c2.cpp	literal; sets or clears one indexed bit in the word array	zero-cycles
+Game_C02094	C02094	void(f32 value, gptr<void> self)	game/w_short_c2.cpp	literal; initializes state and selects the per-disc 0x35/0x36 code	zero-cycles
+Game_C02730	C02730	void(gptr<void> self)	game/w_short_c2.cpp	literal; copies the per-disc vector template and stores vf0	zero-cycles
+Game_C03083	C03083	void(gptr<void> out, gptr<void> self)	game/w_short_c2.cpp	literal; computes the conditional vector subtraction	zero-cycles
+CUnit::vfn_8	C06437	void(gptr<void> self)	game/w_short_c2.cpp	literal; eigou-1 empty JR leaf	zero-cycles
+ShortC3_C03730	C03730	void(gptr<const void> source, gptr<void> destination)	game/w_short_c3.cpp	literal; three-float copy with JR delay store; Eigou-1 offsets differ	zero-cycles
+ShortC3_C03398	C03398	i32(gptr<const void> base, u64 index)	game/w_short_c3.cpp	literal; checked two-entry lookup with branch-specific registers	zero-cycles
+ShortC3_C03812	C03812	i32(gptr<void> object, u64 unusedA1, u64 unusedA2, i32 mode)	game/w_short_c3.cpp	literal; mode-gated status write via t0 pointer	zero-cycles
+ShortC3_C03267	C03267	u64()	game/w_short_c3.cpp	literal; Eigou-1 zero return	zero-cycles
+ShortC3_C03835	C03835	i32(gptr<void> object, u64 unusedA1, u64 unusedA2, i32 mode)	game/w_short_c3.cpp	literal; zero/nonzero state transition; Eigou-1 offsets differ	zero-cycles
+ShortC3_C03435	C03435	i32(gptr<const void> object)	game/w_short_c3.cpp	literal; JR delay-slot word load; Mugen-1 and Eigou discs only	zero-cycles
+ShortC3_C06469	C06469	u64()	game/w_short_c3.cpp	literal; zero return	zero-cycles
+ShortC3_C03731	C03731	void(gptr<void> destination, gptr<const void> source)	game/w_short_c3.cpp	literal; ordered record initialization; Eigou-1 offsets differ	zero-cycles
+ShortC3_C01968	C01968	u32(gptr<const void> object)	game/w_short_c3.cpp	literal; Eigou-1 zero-field predicate	zero-cycles
+ShortC3_C01745	C01745	void(gptr<void> object, i64 index, i64 value)	game/w_short_c3.cpp	literal; indexed state store with branch-specific JR sites	zero-cycles
+ShortC3_C03838	C03838	i32(gptr<void> object, u64 unusedA1, u64 unusedA2, i32 mode)	game/w_short_c3.cpp	literal; Eigou-1 integer-to-float state update	zero-cycles
+CDeviceController_vfn_5	C00337	u32(gptr<void> self, u64 mask)	common/w_short_c4.cpp	literal; CDeviceController virtual slot 5; masked complement of indexed per-disc table word	zero-cycles
+CDeviceController_vfn_6	C00338	u32(gptr<void> self, u64 mask)	common/w_short_c4.cpp	literal; CDeviceController virtual slot 6; masked complement of indexed per-disc table word	zero-cycles
+CDeviceController_vfn_7	C00339	u32(gptr<void> self, u64 mask)	common/w_short_c4.cpp	literal; CDeviceController virtual slot 7; masked complement of indexed per-disc table word	zero-cycles
+CDeviceController_vfn_9	C00341	void(gptr<void> self, u64 mask)	common/w_short_c4.cpp	literal; CDeviceController virtual slot 9; clear selected bits in per-disc indexed words	zero-cycles
+CDeviceController_vfn_10	C00342	void(gptr<void> self, u64 mask)	common/w_short_c4.cpp	literal; CDeviceController virtual slot 10; set selected bits in per-disc indexed words	zero-cycles
+Common_CopyTwoWords_C00124	C00124	void(gptr<void> self, gptr<const u32> source)	common/w_short_c4.cpp	literal; copies exactly two words to self+0x40; explicit total charge 32 EE cycles	selftimed
+Common_InitSoundGlobals_C00957	C00957	void(u32 arg)	common/w_short_c4.cpp	literal; initializes five sound globals; present on Mugen-1 and both Eigou discs	zero-cycles
+Common_SetFloatPairIfState0Or1_C00606	C00606	u32(u64 ignored, gptr<void> self, i32 first, i32 second)	common/w_short_c4.cpp	literal; stores two signed-word conversions when self state is 0 or 1	zero-cycles
+Common_SaveRestoreTemps_C00622	C00622	void()	common/w_short_c4.cpp	literal; preserves original stack save stores and restores SP	zero-cycles
+Game_AddressPlus160_C06433	C06433	i32(i32 self)	common/w_short_c5.cpp	literal; returns self+0x160 from the JR delay slot	zero-cycles
+Game_CopyWordsCount_C06451	C06451	gptr<u32>(gptr<u32> dst, i32 count, gptr<const u32> src)	common/w_short_c5.cpp	literal; copies count words and returns the advanced destination	selftimed
+Game_FillWordsUntil_C06450	C06450	void(gptr<u32> dst, gptr<u32> end, gptr<const u32> src)	common/w_short_c5.cpp	literal; fills the half-open word range with one source word	selftimed
+Game_FillWordsUntil_C06565	C06565	void(gptr<u32> dst, gptr<u32> end, gptr<const u32> src)	common/w_short_c5.cpp	literal; fills the half-open word range with one source word	selftimed
+Game_StoreWord7DC_C07277	C07277	void(gptr<void> self, u32 value)	common/w_short_c5.cpp	literal; stores value at self+0x7dc	zero-cycles
+Game_ClearRecordPair_C04997	C04997	void()	common/w_short_c5.cpp	literal; clears one global word and two three-word records	selftimed
+Game_CopyDoublewordsCount_C06625	C06625	void(gptr<void> dst, i32 count, gptr<const void> src)	common/w_short_c5.cpp	literal; copies count doublewords unless destination is null	selftimed
+Game_CountQualifiedList_C05561	C05561	i32(gptr<const void> list)	common/w_short_c5.cpp	literal; counts entries with both inspected words nonzero	selftimed
+Game_AddressPlus2C_C06128	C06128	i32(i32 self)	common/w_short_c5.cpp	literal; returns self+0x2c from the JR delay slot	zero-cycles
+Game_Copy16Until_C07271	C07271	void(gptr<void> dst, gptr<void> end, gptr<const void> src)	common/w_short_c5.cpp	literal; copies 16-byte units until destination reaches end	selftimed
+Game_LoadIndexedWord_C05851	C05851	i32(i32 index)	common/w_short_c5.cpp	literal; loads from the disc-specific indexed word table	zero-cycles
+Game_StoreUnsignedPredecessor_C06117	C06117	gptr<void>(gptr<void> out, gptr<void> tree, gptr<const u32> key)	common/w_short_c5.cpp	literal; stores the unsigned predecessor candidate or sentinel	selftimed
+Game_StoreSignedLowerBound_C06488	C06488	gptr<void>(gptr<void> out, gptr<void> tree, gptr<const i32> key)	common/w_short_c5.cpp	literal; stores the signed lower-bound candidate or sentinel	selftimed
+Game_Copy16Count_C07273	C07273	void(gptr<void> dst, i32 count, gptr<const void> src)	common/w_short_c5.cpp	literal; copies count 16-byte units unless destination is null	selftimed
+Game_Copy20Count_C06229	C06229	void(gptr<void> dst, i32 count, gptr<const void> src)	common/w_short_c5.cpp	literal; copies count 20-byte records unless destination is null	selftimed
+Game_FindListRange_C05563	C05563	gptr<void>(gptr<void> list, u32 key)	common/w_short_c5.cpp	literal; finds the first variable-size list range containing key	selftimed
+Common_C06284	C06284	void(gptr<void> self, u32 value)	common/w_short_c6.cpp	literal; stores the argument word at the disc-specific +0x158/+0x180/+0x190 offset	zero-cycles
+Common_C07338	C07338	u32(gptr<const void> self)	common/w_short_c6.cpp	literal; Mugen 1 getter for word +0xb8	zero-cycles
+Common_C06125	C06125	u32(gptr<const void> self, u32 mask)	common/w_short_c6.cpp	literal; loads +4 and applies the full-width AND in the JR delay slot	zero-cycles
+Common_C06304	C06304	u32(gptr<const void> self)	common/w_short_c6.cpp	literal; loads word +0x1c	zero-cycles
+Common_C06460	C06460	i32(i32 base, i32 index)	common/w_short_c6.cpp	literal; 32-bit base + (index << 4) + disc immediate	zero-cycles
+Common_C06230	C06230	void(gptr<void> dst, gptr<void> end, gptr<const void> src)	common/w_short_c6.cpp	literal; forward eight-byte copy loop	selftimed
+Common_C06531	C06531	void(gptr<void> dst, gptr<void> end, gptr<const void> src)	common/w_short_c6.cpp	literal; forward eight-byte copy loop	selftimed
+Common_C06623	C06623	void(gptr<void> dst, gptr<void> end, gptr<const void> src)	common/w_short_c6.cpp	literal; forward eight-byte copy loop	selftimed
+Common_C06227	C06227	void(gptr<void> dst, gptr<void> end, gptr<const void> src)	common/w_short_c6.cpp	literal; forward twenty-byte record copy loop on Mugen 1 and Eigou 1/2	selftimed
+Common_C06624	C06624	void(gptr<const void> src, gptr<const void> end, gptr<void> dst)	common/w_short_c6.cpp	literal; conditional forward eight-byte copy loop	selftimed
+Common_C07272	C07272	void(gptr<const void> src, gptr<const void> end, gptr<void> dst)	common/w_short_c6.cpp	literal; conditional forward sixteen-byte copy loop on Zettai and Mugen 2	selftimed
+Common_DecodeUleb128	C05552	gptr<const u8>(gptr<const u8> src, gptr<u32> out)	common/w_short_c6.cpp	literal; SDK symbol match decode_uleb128	selftimed
+Common_C06116	C06116	gptr<void>(gptr<void> out, gptr<void> tree, gptr<const u32> key)	common/w_short_c6.cpp	literal; returns and stores the insertion parent from the key-ordered tree walk	selftimed
+Common_C00984	C00984	void(gptr<void> dst, gptr<const u32> src)	common/w_short_c6.cpp	literal; applies the disc-specific byte permutation table to 256 source words	selftimed

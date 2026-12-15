@@ -29,15 +29,4 @@ void Libc___sinit_C05624(gptr<void> self)
     field<uint32_t>(self, 0x1dc) = 3u;
 }
 
-// orig zettai 0x0027e828, mugen-1 0x0029a388, mugen-2 0x002802e8, eigou-1 0x002a7108, eigou-2 0x0029b408; cluster C06104
-// RTTI name hint: __tft13CListItemBase1Z12tagHIERARCHY. The one-time guard and user_type_info constructor follow the
-// recorded static typeinfo initialization sequence.
-gptr<void> __tft13CListItemBase1Z12tagHIERARCHY_C06104()
-{
-    const gptr<void> object(kData_TypeInfo_C06104);
-    if (field<uint32_t>(object, 0) == 0u)
-        __user_type_info___user_type_info(object.addr, kData_Name_C06104);
-    return object;
-}
-
 GA2_END_DISC_NS

@@ -26,7 +26,7 @@ inline constexpr uint32_t kData_Word_2ceeec = 0x002d09ecu;
 inline constexpr uint32_t kData_Word_2ceef0 = 0x002d09f0u;
 inline constexpr uint32_t kData_Word_4e6600 = 0x004e8280u;
 inline constexpr uint32_t kData_Obj_8304c0 = 0x00832140u;
-inline constexpr uint32_t kData_TypeInfo_C06104 = 0x004e8120u;
+inline constexpr uint32_t kData_TypeInfo_C06104 = 0x004e8110u;
 inline constexpr uint32_t kData_Name_C06104 = 0x002da148u;
 #elif GA2_DISC_IS(EIGOU_1)
 inline constexpr uint32_t kData_Obj_2cfa28 = 0x002fa128u;
