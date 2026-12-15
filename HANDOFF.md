@@ -14,6 +14,20 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+The 43 additions in milestone-delta cover 180 disc entries. Source bd28c49
+and runtime ccb3529 passed 6,315,030 checks twice, 1,440 routine comparisons
+twice and 160 scheduler comparisons twice. All ten corrupt controls failed
+as expected. No saved calls matched. Five older implementations now have
+direct comparisons. C01740 and C01159 also passed interrupted returns.
+
+Preserve work/milestone-delta/{audit.py,offline.sha256,stock-inputs.sha256,
+fixtures.sha256,gaps.tsv} and the corresponding evidence. Continue the
+milestone-e1 through milestone-e6 caller drafts and milestone-eheap in
+milestone-echo. These drafts have no implementation credit.
+Gameplay remains due at 3,690 functions.
+
+## Previous offline integration
+
 The six Luna work groups and guarded task types in milestone-next use
 source 3dd02e4 with runtime ccb3529. The 124 additions cover 565 disc
 entries. C06104 now accounts for its own timing and uses the corrected
@@ -865,10 +879,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2525 of 7380 (34.21%) |
-| Native code bytes | 12.56% |
+| Native functions | 2568 of 7380 (34.80%) |
+| Native code bytes | 12.81% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | milestone-next (58 guarded type initializers and 66 game and common routines), 2026-12-14 |
+| Last merged wave | milestone-delta (38 Luna translations and five recovered routines), 2026-12-15 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

@@ -153,3 +153,5 @@ recovered-frontier-flag	Four-word flag updates with optional writes across five 
 recovered-long-keys	Matching and differing 33-byte lookup keys across five discs	10
 task-initializers	Task types and hierarchy guards across five discs	3843
 short66-direct	Game and common routines against five disc builds	2216
+delta-scheduler	Interrupted and normal calls on five discs	160
+delta-direct	Game, common and SDK routines on five discs	1440

@@ -2524,3 +2524,46 @@ Common_C07272	C07272	void(gptr<const void> src, gptr<const void> end, gptr<void>
 Common_DecodeUleb128	C05552	gptr<const u8>(gptr<const u8> src, gptr<u32> out)	common/w_short_c6.cpp	literal; SDK symbol match decode_uleb128	selftimed
 Common_C06116	C06116	gptr<void>(gptr<void> out, gptr<void> tree, gptr<const u32> key)	common/w_short_c6.cpp	literal; returns and stores the insertion parent from the key-ordered tree walk	selftimed
 Common_C00984	C00984	void(gptr<void> dst, gptr<const u32> src)	common/w_short_c6.cpp	literal; applies the disc-specific byte permutation table to 256 source words	selftimed
+Game_SetPostEffectMapAttribute_C01749	C01749	void(gptr<void> self, i32 selector, i64 value)	game/w_short_d1.cpp	literal; four selector stores with JR delay-slot effects	zero-cycles
+Game_GetModelResourceCache_C01937	C01937	i32(gptr<void> self)	game/w_short_d1.cpp	literal; signed midpoint selection and JR delay result	zero-cycles
+CEnemyUnitModel_vfn_19_C06481	C06481	i32(gptr<void> self)	game/w_short_d1.cpp	literal; embedded model offset and JR delay ADDIU	zero-cycles
+Game_InitializeSceneSaveBytes_C06786	C06786	void(gptr<void> data)	game/w_short_d1.cpp	literal; initializes eight bytes and preserves delay-slot store	zero-cycles
+Game_SetSceneSaveFlag_C06788	C06788	void(gptr<void> flags, u32 index, i64 enabled)	game/w_short_d1.cpp	literal; 256-bit set/clear with index bounds	zero-cycles
+Game_GetModelResourceVariant_C02389	C02389	i32(i32 selector)	game/w_short_d1.cpp	literal; selects the disc singleton word and preserves its final load-in-JR slot	zero-cycles
+Game_GetSpatialCellValue_C01773	C01773	i32(gptr<void> self, f32 x, f32 y)	game/w_short_d1.cpp	literal; scaled coordinates, truncating CVT.W.S, signed cell bounds, and indexed load	zero-cycles
+Game_C01159	C01159	void(gptr<void> self, u32 first, u32 second, u64 enabled)	game/w_short_d2.cpp	literal; shifts two words; zero arm resumes split JR delay-slot return	selftimed
+Game_C01570	C01570	u8(gptr<const char> lhs, gptr<const char> rhs)	game/w_short_d2.cpp	literal; compares the disc-specific byte sequence	zero-cycles
+Game_C02638	C02638	void()	game/w_short_d2.cpp	literal; initializes four per-disc globals	zero-cycles
+Game_C06847	C06847	i32(gptr<void> self)	game/w_short_d2.cpp	literal; selects cache value using signed half-count branches	zero-cycles
+Game_C02388	C02388	i32(i32 mode)	game/w_short_d2.cpp	literal; selects a disc-specific ModelCol cache slot	zero-cycles
+Game_C02390	C02390	i32(i32 mode)	game/w_short_d2.cpp	literal; selects a disc-specific secondary ModelCol cache slot	zero-cycles
+ShortD3_C00295	C00295	void(gptr<void> object, i64 delta)	common/w_short_d3.cpp	literal; signed cursor clamp; preserves full-width delta register	zero-cycles
+ShortD3_C00400	C00400	void(gptr<void> destination, gptr<const void> source)	common/w_short_d3.cpp	literal; ordered scalar/float field copy with JR delay store	zero-cycles
+ShortD3_C00775	C00775	void(gptr<void> object, u64 next)	common/w_short_d3.cpp	literal; linked-node replacement; preserves branch_pc on same-node return	zero-cycles
+ShortD3_C00973	C00973	u32()	common/w_short_d3.cpp	literal; disc-specific global low-bit accessor	zero-cycles
+ShortD3_C04519	C04519	u64(u64 unusedA0, gptr<u32> output, gptr<const i32> first, gptr<const i32> second)	common/w_short_d3.cpp	literal; two-word OR test and 64-bit zero return; three discs	zero-cycles
+ShortD3_C06205	C06205	void()	common/w_short_d3.cpp	literal; bare JR with no delay instruction	zero-cycles
+ShortD3_C06697	C06697	i32(gptr<const void> object, u64 id)	common/w_short_d3.cpp	literal; two-disc indexed voice-record classifier; preserves full-width id comparison	zero-cycles
+ShortD3_C00051	C00051	i32(gptr<void> object, i64 key)	common/w_short_d3.cpp	literal; backward linked-record search with a 32-cycle taken-BNE checkpoint and live state reload	selftimed
+ShortD3_C00972	C00972	i32()	common/w_short_d3.cpp	literal; disc-specific rounded global arithmetic with signed MULT HI/LO and stack temporaries	zero-cycles
+Unknown_CopyStaffrollConstants_C04388	C04388	void(gptr<void> dest)	common/w_short_d4.cpp	literal; copies the ten listed words from the per-disc staffroll constant record	zero-cycles
+Unknown_GetIndexedAddress_C05045	C05045	i64(i64 index)	common/w_short_d4.cpp	literal; computes the indexed address only for nonnegative indices below the per-disc limit; preserves the mult HI/LO results	zero-cycles
+Unknown_GetWord_C06443	C06443	i32(gptr<void> self)	common/w_short_d4.cpp	literal; word getter loaded in the JR delay slot	zero-cycles
+Unknown_GetFloat_C06445	C06445	f32(gptr<void> self)	common/w_short_d4.cpp	literal; Mugen-1 and Eigou getter loaded in the JR delay slot	zero-cycles
+Unknown_TreeSearch_C06123	C06123	gptr<void>(gptr<void> self, gptr<const u32> key)	common/w_short_d4.cpp	literal; follows the unsigned-key sentinel tree search and its taken back-edge checkpoints	selftimed
+Unknown_AppendEventRecord_C04216	C04216	void(gptr<void> self, u32 flag, u32 value, f32 scalar)	common/w_short_d4.cpp	literal; conditionally writes the per-disc event record and preserves branch-delay effects	zero-cycles
+Game_GetWord160_C07274	C07274	u32(gptr<void> self)	common/w_short_d5.cpp	literal; loads self+0x160 in the JR delay slot; present on Zettai and Mugen-2	zero-cycles
+Game_SetWord6F4_C07275	C07275	void(gptr<void> self, u32 value)	common/w_short_d5.cpp	literal; stores value at self+0x6f4 in the JR delay slot; present on Zettai and Mugen-2	zero-cycles
+Game_GetFloatAE8_C07279	C07279	f32(gptr<void> self)	common/w_short_d5.cpp	literal; loads self+0xae8 into f0 in the JR delay slot; present on Zettai and Mugen-2	zero-cycles
+Common_DecodeSleb128_C05553	C05553	gptr<const u8>(gptr<const u8> src, gptr<u32> out)	common/w_short_d5.cpp	literal; decodes signed LEB128 and preserves the 32-cycle continuation checkpoint	selftimed
+Game_AppendStaffrollAxlRecord_C04215	C04215	void(gptr<void> self, u64 enabled, u32 payload, f32 x0, f32 x1, f32 x2, f32 x3, f32 x4, f32 x5, f32 x6)	common/w_short_d5.cpp	literal; appends only when enabled and capacity remains; stores disc-specific record layout	zero-cycles
+Common_C04965	C04965	u64(u32 value)	sdk/w_short_d6.cpp	literal; writes disc mode and input to its two global words	zero-cycles
+Common_C04653	C04653	u32()	sdk/w_short_d6.cpp	literal; tests status bit 0x10 and returns the global word or zero	zero-cycles
+Common_C04796	C04796	void(i16 x0, i16 y0, i16 x1, i16 y1, u32 tag)	sdk/w_short_d6.cpp	literal; scales four signed coordinates and stores the packed rectangle	zero-cycles
+Common_C04922	C04922	void(gptr<void> self)	sdk/w_short_d6.cpp	literal; removes the intrusive list node and reinserts it at head when linked	zero-cycles
+Common_C04978	C04978	void(gptr<const u64> source)	sdk/w_short_d6.cpp	literal; copies eight unaligned-safe qwords and advances the disc cursor	zero-cycles
+Common_GetKeyedEntryTableFloat12	C00901	f32()	common/w_keyed_entry_float_leaf.cpp	literal; returns the float at +0xc through the global keyed-entry-table pointer D08124 while preserving live v0/v1 and JR state	zero-cycles
+Sce_ClearWord18AndBit0At10	C05864	void(gptr<void> self)	sdk/w_sce_c05864.cpp	literal; clears +0x18 and bit 0 at +0x10 while preserving live v0/v1 and JR state	zero-cycles
+Game_C01740	C01740	u32(gptr<void> self, f32 value)	game/w_ray_parent_c01740.cpp	literal; loads the child object in the JAL delay slot and forwards f12 to C01833	selftimed
+Game_C01833	C01833	u32(gptr<void> object, f32 value)	game/w_ray_parent_c01740.cpp	literal; stores f12 at +0x184 and v0=1 at +0x164 in the JR delay slot	zero-cycles
+Common_OffsetNullableMember_C06092	C06092	gptr<void>(gptr<void> self)	common/w_nullable_member.cpp	literal; nullable word at +0x1c minus 0x1c	zero-cycles
