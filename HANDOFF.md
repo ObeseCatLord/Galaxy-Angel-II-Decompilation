@@ -14,6 +14,19 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Milestone-india adds 30 functions across 132 disc entries. Source
+f84f763 and runtime ccb3529 passed 6,332,189 checks twice. All 2,112
+comparisons passed twice across normal runs and runs with a wake event
+scheduled at cycle 12. Five deliberate corruptions were detected.
+No saved calls matched. C02222 and C02224 remain pending.
+
+Preserve the evidence in work/milestone-india, including audit.py,
+offline.sha256, stock-inputs.sha256, fixtures.sha256 and gaps.tsv.
+Continue the I series and deferred routines. Batch gameplay remains
+due at 3,690 functions. Push the public export after each integration.
+
+## Previous offline integration
+
 Milestone-hotel adds 12 functions across 60 disc entries. Source
 a2a209b and runtime ccb3529 passed 6,330,261 checks twice. Each
 of the 800 caller comparisons and 235 formatting comparisons
@@ -935,10 +948,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2719 of 7380 (36.84%) |
-| Native code bytes | 13.79% |
+| Native functions | 2749 of 7380 (37.25%) |
+| Native code bytes | 13.86% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | milestone-hotel (12 timer, vector, matrix and formatting routines), 2026-12-15 |
+| Last merged wave | milestone-india (30 native routines for graphics, arrays and SDK calls), 2026-12-15 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

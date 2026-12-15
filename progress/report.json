@@ -1,10 +1,10 @@
 {
   "functions_total": 7380,
-  "functions_native": 2719,
-  "functions_native_pct": 36.84,
+  "functions_native": 2749,
+  "functions_native_pct": 37.25,
   "bytes_total": 2112176,
-  "bytes_native": 291344,
-  "bytes_native_pct": 13.79,
+  "bytes_native": 292812,
+  "bytes_native_pct": 13.86,
   "functions_verified_all_discs": 953,
   "functions_verified_all_discs_pct": 12.91,
   "bytes_verified_all_discs": 120176,
@@ -13,29 +13,29 @@
     {
       "percent": 50,
       "target": 3690,
-      "remaining": 971,
+      "remaining": 941,
       "status": "scheduled"
     },
     {
       "percent": 75,
       "target": 5535,
-      "remaining": 2816,
+      "remaining": 2786,
       "status": "scheduled"
     },
     {
       "percent": 100,
       "target": 7380,
-      "remaining": 4661,
+      "remaining": 4631,
       "status": "scheduled"
     }
   ],
   "directed_proofs": {
-    "batches": 163,
-    "checks_passed": 60854,
+    "batches": 164,
+    "checks_passed": 62966,
     "latest_batch": {
-      "id": "hotel-format",
-      "summary": "Decimal digits and formatted floating-point conversion",
-      "checks_passed": 235
+      "id": "india-callers",
+      "summary": "Graphics, array and SDK callers under two dispatch schedules",
+      "checks_passed": 2112
     }
   }
 }

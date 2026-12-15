@@ -2718,3 +2718,33 @@ Game_SetMatrixFromMember5C_C02042	C02042	void(gptr<void> self)	common/w_call_g6.
 Game_SetMatrixFromMember58_C03055	C03055	void(gptr<void> self)	common/w_call_g6.cpp	literal; calls C01907(target at +0x58, self+0x60, 0.0f) when target is nonzero	selftimed
 Libc_dtoa_r	C05697	gptr<char>(gptr<void> reent, u64 value, i32 mode, i32 digits, gptr<i32> decimalPoint, gptr<i32> sign, gptr<u32> end)	lib/w_dtoa_format.cpp	literal; SDK _dtoa_r scaling, digit generation and rounding	selftimed
 Libc_PrintfConvertFloat_C05687	C05687	gptr<char>(gptr<void> reent, u64 value, i32 precision, u32 flags, gptr<char> sign, gptr<i32> decimalPoint, i32 specifier, gptr<i32> length)	lib/w_dtoa_format.cpp	literal; libc vfprintf floating-point digit span and padding	selftimed
+Common_AxlAddRef_C00568	C00568	void(gptr<void> self)	common/w_call_h1.cpp	literal; calls Axl_AddRef and returns through the saved frame	selftimed
+Common_Vu0OuterProduct_C00759	C00759	void(gptr<f32> out, gptr<f32> a, gptr<f32> b)	common/w_call_h1.cpp	literal; calls C05146 and returns through the saved frame	selftimed
+Common_Vu0MulVector_C00755	C00755	void(gptr<f32> out, gptr<f32> b)	common/w_call_h1.cpp	literal; calls C05152(out,out,b) with the second argument supplied in the JAL delay slot	selftimed
+Common_Vu0OuterProductCopy_C00758	C00758	gptr<f32>(gptr<f32> out, gptr<f32> a, gptr<f32> b)	common/w_call_h1.cpp	literal; calls C05146 into a stack temporary, copies two quadwords, returns out	selftimed
+Axl_C04700	C04700	u32(u64 unused, i32 width, i32 height)	common/w_call_h3.cpp	literal; per-disc block rounding and MULT delay-slot result with HI/LO	selftimed
+Game_C06607	C06607	void(gptr<void> self, u32 value)	common/w_call_h3.cpp	literal; disc-specific load or store in JR delay slot	zero-cycles
+Game_C03623	C03623	void(gptr<void> self, gptr<const u16> source)	common/w_call_h3.cpp	literal; unsigned halfword copy with self-timed taken backedges	selftimed
+Sce_kCopy_C05977	C05977	u64(gptr<u8> dst, gptr<const u8> src, u32 length)	common/w_call_h3.cpp	literal; byte copy across dispatcher continuation blocks, zero result in JR delay slot	selftimed
+Game_C03622	C03622	void(gptr<void> self, gptr<i32> output)	common/w_call_h3.cpp	literal; signed halfword expansion with delay-slot output advance and self-timed backedges	selftimed
+Axl_C04768	C04768	void(f32 a, f32 b, f32 c, f32 d)	common/w_call_h3.cpp	literal; Eigou-1 FPU stores through split dispatcher entry	selftimed
+Game_GetMapAttributeCell_C01702	C01702	i32(gptr<void> self, f32 x, f32 y)	common/w_call_h4.cpp	literal; loads the disc-specific map grid and tail-dispatches Game_GetSpatialCellValue_C01773	zero-cycles
+Game_CopyMapAttributeModel_C01781	C01781	void(gptr<void> destination, gptr<const void> source)	common/w_call_h4.cpp	literal; calls ShortD3_C00400 with each object's +4 pointer and preserves the parent frame	selftimed
+Game_SaveCurrentRecordWord4_C01785	C01785	void(gptr<void> self)	common/w_call_h4.cpp	literal; stores Common_CurrentRecordWord4 of self+4 at self+0x1c	selftimed
+Game_SetModelColumnWord_C02137	C02137	void(gptr<void> self, u32 value)	common/w_call_h4.cpp	literal; calls Game_SetWord_C02357 on the disc-specific model-column object	selftimed
+Game_StartTutorialBlend_C01458	C01458	void()	common/w_call_h4.cpp	literal; Mugen-1/Eigou tutorial blend setup via Common_SetBlendDefault mode 1 restart 1	selftimed
+Game_SetSceneBlend_C01226	C01226	void(gptr<void> self, u32 value)	common/w_call_h4.cpp	literal; stores value and state bit then sets the disc-specific blend in mode 2	selftimed
+Game_ClearProjectedItemsForState_C02223	C02223	void(gptr<void> self)	common/w_call_h5.cpp	literal; selector-gated direct call to C02355 with live output/count registers	selftimed
+Game_TestVisibleOfMembers_C03671	C03671	u32(gptr<void> self)	common/w_call_h5.cpp	literal tail jump to Cg_TestVisible with members +0x48/+0x4c	zero-cycles
+Game_TestVisibleOfRecord_C01891	C01891	u32(gptr<void> self)	common/w_call_h5.cpp	literal tail jump to Cg_TestVisible using the disc-specific manager global	zero-cycles
+Abi_C05607	C05607	i32(gptr<const void> lhs, gptr<const void> rhs)	common/w_call_h6.cpp	before type-info comparator; compares pointed-to names	selftimed
+Abi_C05516	C05516	u64(gptr<const char> lhs, gptr<const char> rhs, u64 candidate)	common/w_call_h6.cpp	__throw_type_match; return candidate on equal names	selftimed
+Abi_C05806	C05806	i32()	common/w_call_h6.cpp	sets errno word to five and returns -1	selftimed
+Abi_C05807	C05807	i32()	common/w_call_h6.cpp	adjacent errno setter with the same generated body	selftimed
+Game_ConfigWin0Vfn5_C01055	C01055	i32(gptr<void> self, i64 selector)	common/w_call_g2.cpp	literal; full-width selector: Cg_Start(mode 1) or Cg_SetVisible(off); returns the selected callee result	selftimed
+Game_ConfigWin1Vfn5_C01069	C01069	i32(gptr<void> self, i64 selector)	common/w_call_g2.cpp	literal; full-width selector: Cg_Start(mode 1) or Cg_SetVisible(off); returns the selected callee result	selftimed
+Game_ConfigWin2Vfn5_C01077	C01077	i32(gptr<void> self, i64 selector)	common/w_call_g2.cpp	literal; full-width selector: Cg_Start(mode 1) or Cg_SetVisible(off); returns the selected callee result	selftimed
+Game_ConfigWin3Vfn5_C01087	C01087	i32(gptr<void> self, i64 selector)	common/w_call_g2.cpp	literal; full-width selector: Cg_Start(mode 1) or Cg_SetVisible(off); Mugen 1 and Eigou 1/2 only	selftimed
+Game_ApplySavedCg_C01889	C01889	i32(gptr<void> self, u64 value)	common/w_call_g2.cpp	literal; when +0x168 is nonzero: Cg_SetVisible(on), Cg_Start(mode 1), then save low value at +0x16c; three-disc global/manager differences	selftimed
+Game_StartCgAndResetTimer_C03739	C03739	i32(gptr<void> self)	common/w_call_g2.cpp	literal; Eigou 1 only: Cg_Start(mode 2), clear +8, store 100.0f at +0xc	selftimed
+Game_StartCgAt48_C04075	C04075	i32(gptr<void> self)	common/w_call_g2.cpp	literal; stores 1 at +0x50 then Cg_Start(mode 1)	selftimed
