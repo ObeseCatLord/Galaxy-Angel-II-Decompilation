@@ -2567,3 +2567,81 @@ Sce_ClearWord18AndBit0At10	C05864	void(gptr<void> self)	sdk/w_sce_c05864.cpp	lit
 Game_C01740	C01740	u32(gptr<void> self, f32 value)	game/w_ray_parent_c01740.cpp	literal; loads the child object in the JAL delay slot and forwards f12 to C01833	selftimed
 Game_C01833	C01833	u32(gptr<void> object, f32 value)	game/w_ray_parent_c01740.cpp	literal; stores f12 at +0x184 and v0=1 at +0x164 in the JR delay slot	zero-cycles
 Common_OffsetNullableMember_C06092	C06092	gptr<void>(gptr<void> self)	common/w_nullable_member.cpp	literal; nullable word at +0x1c minus 0x1c	zero-cycles
+Game_CallWord18_C04022	C04022	u32(gptr<void> self)	game/w_call_e1.cpp	literal; tail jump after loading child pointer at +4	zero-cycles
+Common_CallListNextOrNull_C04025	C04025	gptr<void>(gptr<void> self, gptr<gptr<void>> slot)	game/w_call_e1.cpp	literal; tail jump with +4 child and forwarded slot pointer	zero-cycles
+Unknown_CallXorWordOffset_C04026	C04026	i32(gptr<void> self, gptr<void> arg1)	game/w_call_e1.cpp	literal; tail jump with +4 child and forwarded second pointer	zero-cycles
+AdvMode::CParticleEffect::vfn_5_C03514	C03514	u32(gptr<void> self)	game/w_call_e1.cpp	literal; tail jump to C03527 with child at +0x20	zero-cycles
+CLODModel::vfn_6_C06385	C06385	i32(gptr<void> self)	game/w_call_e1.cpp	literal; tail jump to Common_C00406 with child at +4	zero-cycles
+CLODModel::vfn_7_C06386	C06386	u32(gptr<void> self)	game/w_call_e1.cpp	literal; tail jump to Common_IsWord100One_C00407 with child at +4	zero-cycles
+Game_CallGetBit1OfWord0_C07205	C07205	u32(gptr<void> self)	game/w_call_e1.cpp	literal; tail jump to Game_GetBit1OfWord0 with child at +0x10	zero-cycles
+Game_CallResolveGridTransition_C01700	C01700	u32(gptr<void> self, gptr<f32> out, gptr<f32> pointA, gptr<f32> pointB)	game/w_call_e1.cpp	literal; tail jump to self-timed C01767 with three forwarded pointers	selftimed
+Game_CallSelectedRecordVisibility_C01377	C01377	u32(gptr<void> self)	game/w_call_e1.cpp	literal; tail jump to C01538 with per-disc child offset and inherited C00601 effects	zero-cycles
+Game_C01778	C01778	void(gptr<void> self)	game/w_call_e2.cpp	literal; resets the linked model at +4 when non-null	selftimed
+Game_C02966	C02966	void(gptr<void> self)	game/w_call_e2.cpp	literal; calls C02956 for the linked child at +4	selftimed
+Game_C02967	C02967	void(gptr<void> self)	game/w_call_e2.cpp	literal; calls C02957 for the linked child at +4	selftimed
+Game_C03437	C03437	void(gptr<void> self, i64 set)	game/w_call_e2.cpp	literal; forwards set to C03313 for the linked child at +0x10	selftimed
+Game_C03438	C03438	void(gptr<void> self, i64 on, i64 fast)	game/w_call_e2.cpp	literal; forwards on and fast to C03315 for the linked child at +0x10	selftimed
+Game_C03440	C03440	void(gptr<void> self, i64 on, i64 fast)	game/w_call_e2.cpp	literal; forwards on and fast to C03317 for the linked child at +0x10	selftimed
+Game_C03442	C03442	void(gptr<void> self, u64 enabled)	game/w_call_e2.cpp	literal; forwards the full-width enabled flag to C03319 for the linked child at +0x10	selftimed
+Game_C03444	C03444	void(gptr<void> self, i64 enabled)	game/w_call_e2.cpp	literal; forwards enabled to C03322 for the linked child at +0x10	selftimed
+E3_Config0_SetFloatPair	C01056	void(gptr<void> self)	game/w_call_e3.cpp	literal; forwards live f12/f13 to Cg_SetFloatPair; saves/restores RA and SP	selftimed
+E3_Config1_SetFloatPair	C01070	void(gptr<void> self)	game/w_call_e3.cpp	literal; forwards live f12/f13 to Cg_SetFloatPair; saves/restores RA and SP	selftimed
+E3_Config2_SetFloatPair	C01078	void(gptr<void> self)	game/w_call_e3.cpp	literal; forwards live f12/f13 to Cg_SetFloatPair; saves/restores RA and SP	selftimed
+E3_Config3_SetFloatPair	C01088	void(gptr<void> self)	game/w_call_e3.cpp	literal; Mugen-1 and both Eigou discs only; forwards live f12/f13 to Cg_SetFloatPair	selftimed
+E3_TopPage_IsNotVisible	C01166	u32(gptr<void> self)	game/w_call_e3.cpp	literal; Cg_TestVisible result inverted by sltiu	selftimed
+E3_TopPage_HasFlag4	C01168	u32(gptr<void> self)	game/w_call_e3.cpp	literal; Cg_TestFlag4 result normalized by sltu	selftimed
+E3_GalleryTop_IsNotVisible	C01184	u32(gptr<void> self)	game/w_call_e3.cpp	literal; Eigou-1 only; Cg_TestVisible result inverted by sltiu	selftimed
+E3_GalleryTop_HasFlag4	C01185	u32(gptr<void> self)	game/w_call_e3.cpp	literal; Eigou-1 only; Cg_TestFlag4 result normalized by sltu	selftimed
+E3_GalleryPage_IsNotVisible	C01200	u32(gptr<void> self)	game/w_call_e3.cpp	literal; Cg_TestVisible on the gallery record, then sltiu	selftimed
+E3_SoundTest_IsNotVisible	C01207	u32(gptr<void> self)	game/w_call_e3.cpp	literal; Eigou-1 only; Cg_TestVisible result inverted by sltiu	selftimed
+E3_ScoreAttack_IsNotVisible	C01218	u32(gptr<void> self)	game/w_call_e3.cpp	literal; disc-specific record offset and Cg_TestVisible result inversion	selftimed
+E3_CurrentRecordValue	C06461	void(gptr<void> self)	game/w_call_e3.cpp	literal; Eigou-1 only; passes child record-table pointer to Common_CurrentRecordWord4	selftimed
+E3_BgmPlayer_IsNotVisible	C06753	u32(gptr<void> self)	game/w_call_e3.cpp	literal; absent on Eigou-1; Cg_TestVisible result inverted by sltiu	selftimed
+Game_ResetStaticBlendEvent_C01452	C01452	void()	game/w_call_e4.cpp	literal; native C01439 direct call with event constants and JAL checkpoint modeled	selftimed
+Game_ResetEventWord_C02780	C02780	void()	game/w_call_e4.cpp	literal; native C02777 direct call with event constants and JAL checkpoint modeled	selftimed
+Game_ResetEventWords_C03076	C03076	void()	game/w_call_e4.cpp	literal; native C03074 direct call including final a0/v1 state and JAL checkpoint	selftimed
+Game_ResetEventWord_C06927	C06927	void()	game/w_call_e4.cpp	literal; native C06918 direct call with event constants and JAL checkpoint modeled	selftimed
+Game_SetFloat90StartFromChild_C06352	C06352	void(gptr<void> self, f32 value)	game/w_call_e4.cpp	literal; delay-slot child load and live f12 forwarded to C02281 with both JAL checkpoints modeled	selftimed
+Game_StoreChildReturn_C06387	C06387	void(gptr<void> self)	game/w_call_e4.cpp	literal; delay-slot child load and C00408 result preserved through parent return	selftimed
+Game_ClearChildWord_C06388	C06388	void(gptr<void> self)	game/w_call_e4.cpp	literal; delay-slot child load and C00409 store; v0 preserved	selftimed
+Game_GetBit1OfChildAt10_C03439	C03439	u32(gptr<void> self)	game/w_call_e5.cpp	literal; null-checked direct tail transfer to C03316; restores frame before target	zero-cycles
+Game_GetBit4OfChildAt10_C03441	C03441	u32(gptr<void> self)	game/w_call_e5.cpp	literal; null-checked direct tail transfer to C03318; restores frame before target	zero-cycles
+Game_GetBit2OfChildAt10_C03443	C03443	u32(gptr<void> self)	game/w_call_e5.cpp	literal; null-checked direct tail transfer to C03320; restores frame before target	zero-cycles
+Game_GetBit5OfChildAt10_C03445	C03445	u32(gptr<void> self)	game/w_call_e5.cpp	literal; null-checked direct tail transfer to C03323; Eigou-1 only	zero-cycles
+Game_CallReturnImmediately_C03681	C03681	void()	game/w_call_e6.cpp	literal; forwards t0 and a3 to the native JR ra leaf with exact JAL dispatch and frame restoration	selftimed
+Game_CallC02094_C02093	C02093	void()	game/w_call_e6.cpp	literal; forwards inherited a0 and f12 to direct-aware C02094 across its JAL dispatch	selftimed
+Game_ClearNonTwoState_C07151	C07151	void()	game/w_call_e6.cpp	literal; forwards a0 to direct-aware C00499 on Zettai and Mugen 2	selftimed
+Common_TailCall_C00139_C00115	C00115	void()	game/w_call_e6.cpp	literal; applies stack-restoring J delay slot before tail transfer to direct-aware C00139	zero-cycles
+C00438	C00438	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x1c, then releases the object if bit zero is set.	selftimed
+C00442	C00442	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x80, then releases the object if bit zero is set.	selftimed
+C00488	C00488	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x0, then releases the object if bit zero is set.	selftimed
+C00995	C00995	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x4, then releases the object if bit zero is set.	selftimed
+C01393	C01393	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x4, then releases the object if bit zero is set.	selftimed
+C01399	C01399	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x4, then releases the object if bit zero is set.	selftimed
+C02566	C02566	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x0, then releases the object if bit zero is set.	selftimed
+C02626	C02626	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x0, then releases the object if bit zero is set.	selftimed
+C02660	C02660	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x0, then releases the object if bit zero is set.	selftimed
+C02701	C02701	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x0, then releases the object if bit zero is set.	selftimed
+C02757	C02757	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x0, then releases the object if bit zero is set.	selftimed
+C05570	C05570	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x4, then releases the object if bit zero is set.	selftimed
+C06087	C06087	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x8, then releases the object if bit zero is set.	selftimed
+C06140	C06140	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x1c, then releases the object if bit zero is set.	selftimed
+C06149	C06149	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x1c, then releases the object if bit zero is set.	selftimed
+C06202	C06202	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x0, then releases the object if bit zero is set.	selftimed
+C06248	C06248	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x18, then releases the object if bit zero is set.	selftimed
+C06270	C06270	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x10, then releases the object if bit zero is set.	selftimed
+C06355	C06355	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x78, then releases the object if bit zero is set.	selftimed
+C06403	C06403	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x0, then releases the object if bit zero is set.	selftimed
+C06493	C06493	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x0, then releases the object if bit zero is set.	selftimed
+C06573	C06573	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x18, then releases the object if bit zero is set.	selftimed
+C06658	C06658	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x0, then releases the object if bit zero is set.	selftimed
+C06661	C06661	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x0, then releases the object if bit zero is set.	selftimed
+C06670	C06670	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x0, then releases the object if bit zero is set.	selftimed
+C06673	C06673	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Restores the word at +0x0, then releases the object if bit zero is set.	selftimed
+C00714	C00714	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Releases the object if bit zero is set.	selftimed
+C00912	C00912	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Releases the object if bit zero is set.	selftimed
+C01795	C01795	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Releases the object if bit zero is set.	selftimed
+C04178	C04178	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Releases the object if bit zero is set.	selftimed
+C06097	C06097	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Releases the object if bit zero is set.	selftimed
+C06098	C06098	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Releases the object if bit zero is set.	selftimed
+C06235	C06235	void(gptr<void> self, u32 flags)	common/heap_delete_wrappers.cpp	literal; Releases the object if bit zero is set.	selftimed

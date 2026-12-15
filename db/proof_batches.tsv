@@ -155,3 +155,5 @@ task-initializers	Task types and hierarchy guards across five discs	3843
 short66-direct	Game and common routines against five disc builds	2216
 delta-scheduler	Interrupted and normal calls on five discs	160
 delta-direct	Game, common and SDK routines on five discs	1440
+echo-callers	Normal and interrupted caller comparisons on five discs	2720
+echo-cleanup	Conditional deletion and object word restoration	495

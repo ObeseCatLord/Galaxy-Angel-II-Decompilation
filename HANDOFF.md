@@ -14,6 +14,20 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+The six Luna groups and heap cleanup routines in milestone-echo cover 78
+functions and 335 disc entries. Source 043dac5 and runtime ccb3529 passed
+6,321,629 checks twice, 2,720 caller comparisons twice and 495 new heap
+comparisons twice. The 2,110 repeated older heap cases add no new credit.
+All ten corrupt controls failed as expected. No saved calls matched.
+
+Preserve work/milestone-echo/{audit.py,offline.sha256,stock-inputs.sha256,
+fixtures.sha256,gaps.tsv}, work/milestone-eheap/{clusters.txt,generate.py}
+and the corresponding evidence. Continue the arithmetic and parser recovery
+in milestone-fmath. Gameplay remains due at 3,690 functions. Push the
+checked public export after each verified integration.
+
+## Previous offline integration
+
 The 43 additions in milestone-delta cover 180 disc entries. Source bd28c49
 and runtime ccb3529 passed 6,315,030 checks twice, 1,440 routine comparisons
 twice and 160 scheduler comparisons twice. All ten corrupt controls failed
@@ -879,10 +893,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2568 of 7380 (34.80%) |
-| Native code bytes | 12.81% |
+| Native functions | 2646 of 7380 (35.85%) |
+| Native code bytes | 12.96% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | milestone-delta (38 Luna translations and five recovered routines), 2026-12-15 |
+| Last merged wave | milestone-echo (45 callers and 33 conditional cleanup routines), 2026-12-15 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
