@@ -14,6 +14,16 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w16 adds the 23 functions of slice t36: the repalloc STL containers (red-black tree insert with
+rebalance for six map types, vector insert_aux / insert(n) / fill-insert for nine record types with
+per-disc record sizes, FixString trees, CReferManager constructors, heap init, slot pool). Each has a
+readable C++ path (`include/ga2/w_t36_readable.h`) and a guest-entry path that keeps the stock frame and
+registers, except C06376 (readable only: FixString64_Copy does not reproduce the stock registers).
+Gate scan, five-disc binding comparison and 6,730,774 unit checks with 0 failures on runtime ccb3529.
+Skipped C05085/C05086 (IPU_CTRL spin loops). The fill-insert growth rule compares the whole 64-bit count.
+
+## Previous offline integration
+
 Wave w15 adds 70 functions from three Sonnet translator slices: t34 (25 game: scene state,
 records, camera, heap list objects, map data grid), t35 (22 game: state selection, camera and
 angle maths, ray and clamp, particles, list and token text) and t37 (23 common: Idx readers,
@@ -32,9 +42,6 @@ follows the milestone schedule. Per-disc numbers were audited with run/coord/aud
   guest memory, so lockstep matches; in a native-heavy run they can differ (known divergence).
 - Skipped: C02632, C02666 (MMI on partial stack lanes), C03521 (large particle emitter),
   C00066 (MAX.S), C00749 (vf/ACC state); see db/wave/t35 and t37 difficult files.
-- In flight: slice t36 (23 repalloc container functions: red-black tree insert, vector
-  insert/fill, FixString trees) is fixing 245 test failures in its heap setup; C05085/C05086
-  are skipped (IPU_CTRL spin loops). Its tree uses the old runtime; recheck on ccb3529.
 
 ## Previous offline integration
 
@@ -1033,10 +1040,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2945 of 7380 (39.91%) |
-| Native code bytes | 15.87% |
+| Native functions | 2968 of 7380 (40.22%) |
+| Native code bytes | 16.74% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w15 (t34, t35 and t37 (game x2, common): 70 natives - scene state, records, camera, heap lists, vectors, paths, idx parsing), 2026-12-15 |
+| Last merged wave | w16 (t36 (unknown/common/game): 23 natives - repalloc STL containers: red-black tree inserts, vector insert and fill, FixString trees, refer managers, heap init, slot pool), 2026-12-15 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

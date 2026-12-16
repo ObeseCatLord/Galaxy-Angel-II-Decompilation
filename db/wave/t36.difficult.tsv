@@ -1,0 +1,2 @@
+C05085	spin loop on the hardware register IPU_CTRL (0x10002010 & 0xf0) with DMA register reads; not translatable by the rules
+C05086	spin loops on the hardware register IPU_CTRL (0x10002010 sign bit, twice) around IPU command and DMA channel writes; not translatable by the rules

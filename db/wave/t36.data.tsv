@@ -1,0 +1,29 @@
+name	zettai_addr	note	override
+Heap_Default	2b6420	default repalloc heap object (D05859)	
+Label_ReferManager	2b6630	pointer to the name string RA_ReferManager (D00056)	
+File_Repalloc_2d9ed0	2d9ed0	source-file string common/repalloc.h used by C06143/C06145 (D01662)	
+Vtbl_ReferManager_CAxo	2d3f10	vtbl_CReferManager_CAxo_ (D01332)	
+Vtbl_ReferManager_CAmt	2d3ef8	vtbl_CReferManager_CAmt_ (C06145)	
+Label_UnitSectionName	2cca44	pointer to the name string RA_UnitSectionName (C06337)	
+File_Repalloc_2dee68	2dee68	common/repalloc.h file string (C06337)	
+Label_TexPair	2ccb10	pointer to the name string RA_TexPair (C06413)	
+File_Repalloc_2e0278	2e0278	common/repalloc.h file string (C06413)	
+Label_CharResPair	2cd99c	pointer to the name string RA_CharResPair (C06526)	
+File_Repalloc_2e43d0	2e43d0	common/repalloc.h file string (C06526)	
+Vtbl_FixString64	2d3f48	vtbl_t10CFixString2ZScSc_64_ used by C06172/C06174/C06343	
+Label_PadVibrateDefine	2ccb28	pointer to the name string RA_PadVibrateDefine (C06426)	
+File_Repalloc_2e0348	2e0348	common/repalloc.h file string (C06426)	
+Label_CommonWeapon_C07278	-	pointer to the name string RA_CommonWeapon (C07278)	zettai=2cd21c
+File_Repalloc_2e0658	-	common/repalloc.h file string (C07278)	zettai=2e0658
+Label_CommonWeapon_C06440	-	pointer to the name string RA_CommonWeapon (C06440; absent on zettai)	mugen-1=2e97a4
+File_Repalloc_C06440	-	common/repalloc.h file string (C06440; absent on zettai)	mugen-1=2fd968
+Label_EnemyWeaponInfo	2cca4c	pointer to the name string (C06324)	mugen-1=2e8f9c,mugen-2=2ce56c,eigou-1=2f7044,eigou-2=2ea04c
+Label_CommonWeaponInfo	2cca50	pointer to the name string (C06325)	mugen-1=2e8fa0,mugen-2=2ce570,eigou-1=2f7048,eigou-2=2ea050
+Label_CameraVibrateDefine	2ccb24	pointer to the name string (C06425)	mugen-1=2e9074,mugen-2=2ce644,eigou-1=2f7124,eigou-2=2ea124
+Label_SeParamVec	2badfc	pointer to the name string RA_SeParamVec (C06226)	mugen-1=2d72fc,mugen-2=2bc8fc,eigou-1=2e537c,eigou-2=2d837c
+File_Repalloc_2dc088	2dc088	common/repalloc.h file string (C06226)	mugen-1=2f8898,mugen-2=2ddc08,eigou-1=306b18,eigou-2=2f9998
+Label_Id2IdVec	2cd998	pointer to the name string RA_Id2IdVec (C06521)	mugen-1=2e9fbc,mugen-2=2cf4b8,eigou-1=2f80ac,eigou-2=2eb06c
+Label_ChapFlowData	2cd9ac	pointer to the name string RA_ChapFlowData (C06544/C06547/C06548)	mugen-1=2e9fd4,mugen-2=2cf4cc,eigou-1=2f80c4,eigou-2=2eb084
+File_Repalloc_2e4560	2e4560	common/repalloc.h file string (C06544)	mugen-1=301c30,mugen-2=2e6200,eigou-1=3102a0,eigou-2=303060
+Label_METmpl	2cda20	pointer to the name string RA_METmpl (C06562)	mugen-1=2ea050,mugen-2=2cf540,eigou-1=2f8150,eigou-2=2eb100
+File_Repalloc_2e4d98	2e4d98	common/repalloc.h file string (C06562)	mugen-1=302468,mugen-2=2e6a38,eigou-1=310be0,eigou-2=303898
