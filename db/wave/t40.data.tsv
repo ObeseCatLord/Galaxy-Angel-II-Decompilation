@@ -1,0 +1,19 @@
+name	zettai_addr	note	override
+Word_C00016_subheap	2b6380	Sub-heap pointer word tried first by C00016 and C00018 (D00012)	
+Str_C00016_file	2d7438	File string passed to C00013 and C00014 by C00016 and C00018 (common/memmgr.c source-name string)	
+Str_C00043_noCaller	2d7458	The 15-byte string C00043 copies out when a block has no caller info (NO_CALLER_INFO)	
+Obj_NodePool_C00038	2b6490	Node pool object passed to C00038 by C00195 and C00617	
+Obj_C00580_pool	2b6690	Fixed pool object C00580 takes its 0x80-byte record from (C04825)	
+Str_C00169_prefix	2d8c80	The 7-byte device prefix string C00169 compares with and prepends	
+Str_C00693_file	2dbc70	File string (bgmmgr.cpp) passed to C00024 by C00693	
+Obj_C06141_typeinfo	8379b0	The __tf6CModel type_info object returned by C06141	
+Obj_C06141_parent	4e64c8	The parent type_info object C06141 constructs first	
+Str_C06141_parentName	2d9e70	Name string of the parent type_info passed to C05574 by C06141	
+Str_C06141_name	2d9e80	Name string of the type_info passed to C05573 by C06141	
+Word_C00629_tableA0	-	Word table (index 0..1) reset to -1 by C00629	mugen-1=2d2d48
+Word_C00629_tableA1	-	Word table (index 0..1) reset to -1 by C00629	mugen-1=2d2d50
+Word_C00629_tableB0	-	Word table (index 0..1) reset to -1 by C00629	mugen-1=506e90
+Word_C00629_tableB1	-	Word table (index 0..1) reset to -1 by C00629	mugen-1=506ea0
+Word_C00629_tableB2	-	Word table (index 0..1) reset to -1 by C00629	mugen-1=506eb0
+Word_C00629_tableB3	-	Word table (index 0..1) reset to -1 by C00629	mugen-1=506ec0
+Obj_C00629_block	-	Two 0x20-byte controller slot blocks initialised by C00629	mugen-1=506e10

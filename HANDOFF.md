@@ -14,6 +14,26 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w17 adds 56 functions from three Sonnet slices: t38 (24 game: camera constructors and
+updates, mode selectors, enemy and text scans), t39 (7: CReferManager constructors, prime-sized
+hash tables, void type_info, two accessors) and t40 (25 common: default-heap and pool pages,
+Shift-JIS paths, VU0 geometry and look-at, rect scaling, tree visit, BGM table teardown, ARZ
+streams, Idx tables). Gate scan, five-disc binding comparison and 6,742,228 unit checks with
+0 failures on runtime ccb3529.
+
+- **Open bug (blocks native callers):** `Libc_strtod` reads its arguments from guest registers
+  a0..a2, and only the guest-entry paths of CIdxRead_GetFloatFromKey_C00267 (w15) and
+  CIdxRead_GetFloatsFromIdx_C00243 (w17) set them. Their readable paths therefore parse nothing
+  when called from native code. No native caller exists yet; C02012 was skipped for this reason.
+  Fix before adding callers: a typed strtod entry, or guest-entry calls from those readable paths.
+- Skipped: C02012 (above); t39's 13 large clusters (C04239, C05491, C06115, C06053, C06054, C06601,
+  C05488, C06484, C06546, C06617, C06114, C06454, C06225) plus C05494, C06339, C07270, and the IPU
+  DMA pair C05080/C05087 (needs a hardware fixture). The large ones need one translator per function.
+- Dossier fixes (run/dossier.py): per-disc numbers now keep the sign of hex immediates. Listings
+  still show only the first routine of a gap range (t39, t40 rebuilt them from generated52).
+
+## Previous offline integration
+
 Wave w16 adds the 23 functions of slice t36: the repalloc STL containers (red-black tree insert with
 rebalance for six map types, vector insert_aux / insert(n) / fill-insert for nine record types with
 per-disc record sizes, FixString trees, CReferManager constructors, heap init, slot pool). Each has a
@@ -1040,10 +1060,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2968 of 7380 (40.22%) |
-| Native code bytes | 16.74% |
+| Native functions | 3024 of 7380 (40.98%) |
+| Native code bytes | 17.53% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w16 (t36 (unknown/common/game): 23 natives - repalloc STL containers: red-black tree inserts, vector insert and fill, FixString trees, refer managers, heap init, slot pool), 2026-12-15 |
+| Last merged wave | w17 (t38, t39 and t40 (game, unknown, common): 56 natives - cameras, selectors, refer managers, prime tables, heap pages, paths, VU0 geometry, tree visits, Idx tables), 2026-12-16 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

@@ -1,0 +1,19 @@
+cluster	reason
+C05080	IPU DMA register writes and semaphore syscalls need a hardware fixture (no test fixture survives the 0x1000b4xx stores); left for the coordinator hardware gate
+C05087	IPU DMA register writes and semaphore syscalls need a hardware fixture (no test fixture survives the 0x1000b4xx stores); left for the coordinator hardware gate
+C04239	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed
+C05491	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed
+C06115	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed
+C06053	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed
+C06054	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed
+C06601	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed
+C05488	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed
+C06484	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed
+C06546	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed
+C06617	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed
+C06114	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed
+C06454	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed
+C06225	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed
+C05494	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed
+C06339	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed
+C07270	not attempted: 700-2400 byte function with large branching listing; skipped rather than guessed

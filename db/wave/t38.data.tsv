@@ -1,0 +1,14 @@
+name	zettai_addr	note	override
+Vtbl_CMapViewCamera_2d5948	2d5948	vtable of CMapViewCamera (db/classes.tsv 14CMapViewCamera) stored at +0xc8 by C02583 (lui 0x2d / addiu 0x5948 on zettai)	
+Vtbl_CRearViewCamera_2d59b8	2d59b8	vtable of CRearViewCamera (db/classes.tsv 15CRearViewCamera) stored at +0xc8 by C07018 and C02637 (lui 0x2d / addiu 0x59b8 on zettai)	
+Vtbl_CCockpitViewCamera_2d5a28	2d5a28	vtable of CCockpitViewCamera (db/classes.tsv 18CCockpitViewCamera) stored at +0xc8 by C07019 and C02668 (lui 0x2d / addiu 0x5a28 on zettai)	
+Vtbl_CCameraViewCamera_2d5a98	2d5a98	vtable of CCameraViewCamera (db/classes.tsv 17CCameraViewCamera) stored at +0xc8 by C07027 and C02712 (lui 0x2d / addiu 0x5a98 on zettai)	
+Vtbl_CHyperWeaponCamera_2d5ac0	2d5ac0	vtable of CHyperWeaponCamera (db/classes.tsv 18CHyperWeaponCamera) stored at +0xc8 by C07030 and C02750 (lui 0x2d / addiu 0x5ac0 on zettai)	
+Vtbl_CDemoViewCamera_2d5b30	2d5b30	vtable of CDemoViewCamera (db/classes.tsv 15CDemoViewCamera) stored at +0xc8 by C07168 and C02943 (lui 0x2d / addiu 0x5b30 on zettai)	
+Word_2cd420	2cd420	word cleared by C07018 and C02637 (lui 0x2d / sw -0x2be0 on zettai)	
+Word_2cd424	2cd424	word cleared by C07018 and C02637 (lui 0x2d / sw -0x2bdc on zettai)	
+Word_2cd428	2cd428	word cleared by C07018 and C02637 (lui 0x2d / sw -0x2bd8 on zettai)	
+Ptr_2d4820	2d4820	pointer to the AdvMode resource database object allocated on first use by C03587, C03345 and C07211 (lui 0x2d / addiu 0x4820 on zettai)	
+String_2e50d0	2e50d0	seven byte string copied by C03587 when bit 4 of its flags is set (lui 0x2e / addiu 0x50d0 on zettai)	
+Vtbl_C02328	-	vtable stored at +0 by C02328 (mugen-1 lui 0x2f / addiu 0x1f90)	mugen-1=2f1f90,eigou-1=3001d0,eigou-2=2f3050
+Word_C02328	-	word cleared by C02328 (mugen-1 lui 0x2f / sw -0x675c)	mugen-1=2e98a4,eigou-1=2f7954,eigou-2=2ea954

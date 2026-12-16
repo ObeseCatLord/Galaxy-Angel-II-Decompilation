@@ -1,10 +1,10 @@
 {
   "functions_total": 7380,
-  "functions_native": 2968,
-  "functions_native_pct": 40.22,
+  "functions_native": 3024,
+  "functions_native_pct": 40.98,
   "bytes_total": 2112176,
-  "bytes_native": 353592,
-  "bytes_native_pct": 16.74,
+  "bytes_native": 370308,
+  "bytes_native_pct": 17.53,
   "functions_verified_all_discs": 953,
   "functions_verified_all_discs_pct": 12.91,
   "bytes_verified_all_discs": 120176,
@@ -13,19 +13,19 @@
     {
       "percent": 50,
       "target": 3690,
-      "remaining": 722,
+      "remaining": 666,
       "status": "scheduled"
     },
     {
       "percent": 75,
       "target": 5535,
-      "remaining": 2567,
+      "remaining": 2511,
       "status": "scheduled"
     },
     {
       "percent": 100,
       "target": 7380,
-      "remaining": 4412,
+      "remaining": 4356,
       "status": "scheduled"
     }
   ],

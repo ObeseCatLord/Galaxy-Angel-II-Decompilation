@@ -1,0 +1,13 @@
+name	zettai_addr	note	override
+Obj_C05613_node	2d1d18	static type_info node (two words) built and returned by C05613
+Str_C05613_name	4e50a8	name string "v" stored at +0 of the node by C05613
+Obj_C05613_vtable	2d6808	vtbl___builtin_type_info address stored at +4 of the node by C05613
+Obj_C07237_vtable	-	vtable-like word stored at +0 of the 16-byte table object built by C07237 (D00628)	zettai=2cecb8
+Obj_C07237_primes	-	table of prime bucket counts searched by C07237 (D00630)	zettai=2cecc8
+Obj_C04466_vtable	-	vtable-like word stored at +0 of the 16-byte table object built by C04466 (D06087; the eigou-2 object is at 0x2ec378, 0x10 below its table)	mugen-1=2eb2b8,eigou-2=2ec378
+Obj_C04466_primes	-	table of prime bucket counts searched by C04466 (D06089)	mugen-1=2eb2c8
+Str_C04466_file	-	file string passed (ignored) to the heap wrappers by C04466	mugen-1=306a88
+Obj_C06317_vtable	2d4e60	vtbl CReferManager<CIdxReadObj> stored at +0 by C06317
+Obj_C06319_vtable	2d4e48	vtbl CReferManager<CSLGModelCollision::CSLGModelColData> stored at +0 by C06319
+Ptr_C06317_name	2b6630	word holding the pointer to the string RA_ReferManager passed as the allocation name by C06317 and C06319
+Str_C06317_file	2dee68	file string common/repalloc.h passed to C00022 by C06317 and C06319
