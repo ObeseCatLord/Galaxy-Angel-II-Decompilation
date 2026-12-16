@@ -14,6 +14,30 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w15 adds 70 functions from three Sonnet translator slices: t34 (25 game: scene state,
+records, camera, heap list objects, map data grid), t35 (22 game: state selection, camera and
+angle maths, ray and clamp, particles, list and token text) and t37 (23 common: Idx readers,
+pools, sorted records, LZSS stream decode, device paths, text rows). Source passed the
+gate scan, binding comparison on all five discs and 6,689,505 unit checks with 0 failures on
+runtime ccb3529. No stock comparisons or saved-call replays were run for this wave; gameplay
+follows the milestone schedule. Per-disc numbers were audited with run/coord/audit_fn.py.
+
+- Runtime base: new work trees must use runtime ccb3529 (the codex/ milestone branches).
+  `mkwork.sh` still bases trees on the old `native` branch; move the tree with
+  `git checkout -B native-<lane> ccb3529` before building.
+- C00158 (t37) calls the typed C00215/C00166 natives; the o2 lane had skipped it because those
+  callees do not publish scratch registers mid-call. It meets the L1 comparison rules
+  (CONVENTIONS section 7); recheck it in the 50% gameplay batch.
+- C04164 (t35) copies stale bytes of its own dead stack into a heap header. It reads them from
+  guest memory, so lockstep matches; in a native-heavy run they can differ (known divergence).
+- Skipped: C02632, C02666 (MMI on partial stack lanes), C03521 (large particle emitter),
+  C00066 (MAX.S), C00749 (vf/ACC state); see db/wave/t35 and t37 difficult files.
+- In flight: slice t36 (23 repalloc container functions: red-black tree insert, vector
+  insert/fill, FixString trees) is fixing 245 test failures in its heap setup; C05085/C05086
+  are skipped (IPU_CTRL spin loops). Its tree uses the old runtime; recheck on ccb3529.
+
+## Previous offline integration
+
 Milestone-papa adds 20 functions across 100 disc entries. Source
 9f4b102 and runtime ccb3529 passed 6,350,020 checks twice. All 1,600
 comparisons passed twice across normal runs and runs with a wake event
@@ -1009,10 +1033,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 2875 of 7380 (38.96%) |
-| Native code bytes | 14.34% |
+| Native functions | 2945 of 7380 (39.91%) |
+| Native code bytes | 15.87% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | milestone-papa (20 native routines for scene control, RTTI, exceptions and strings), 2026-12-15 |
+| Last merged wave | w15 (t34, t35 and t37 (game x2, common): 70 natives - scene state, records, camera, heap lists, vectors, paths, idx parsing), 2026-12-15 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

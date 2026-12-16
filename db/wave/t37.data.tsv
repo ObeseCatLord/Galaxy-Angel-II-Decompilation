@@ -1,0 +1,14 @@
+name	zettai_addr	note	override
+Str_C04485_name	2e9328	Allocation name string passed by C04485	
+Str_C04485_file	2e9338	Allocation file string passed by C04485	
+Word_C04485_counter	2cedb0	Word incremented by C04485 after each allocation	
+Obj_DefaultHeap	2b6420	Default heap object passed to C00022 as its first argument	
+Obj_C00158_records	4e88a8	Sixteen 0x84-byte records initialised by C00158	
+Word_C00680_slot	2b68ec	Global pointer to the record released by C00680	
+Str_C00680_file	2dbc48	File string passed to C00024 by C00680	
+Obj_CIdxRead_vtable	2d3d50	CIdxRead vtable address stored at +0x10 by C00251	
+Str_C00170_prefix	2d8c88	Eight bytes copied to the stack local by C00170 (the device prefix compared and prepended)	
+Word_C00978_table	7eb370	Pointer to the table of 16-byte colour entries scanned by C00978	
+Word_C00978_count	7eb378	Entry count of the colour table scanned by C00978	
+Str_C04493_default	2e9418	Name searched by C04493 when no entry matches the empty-name request	
+Str_C00233_file	2d9658	File string passed to the heap allocator by the IDX parser C00233	

@@ -1,0 +1,3 @@
+C02632	CRearViewCamera::vfn_3: uses MMI instructions (pextlw, pextuw, pcpyld, pcpyud) on 128 bit GPRs whose unwritten stack lanes (auStack_70/60/50 are only half initialised) and stale upper halves flow into vf registers and the stored matrix; the tree has no MMI helpers, so a native would have to guess the stale lanes
+C02666	CCockpitViewCamera::vfn_3: the same MMI sequence (pextlw, pextuw, pcpyld, pcpyud) over partly initialised stack vectors as C02632, and the stale 128 bit register halves reach the stored matrix; not translatable without guessing
+C03521	not attempted: 424 instruction random driven particle emitter (Axl_NextRandomFromGlobalState, Axl_Sin/Cos, Vu0_ScaleVector, VU0 macros) with three emission modes and per-disc layouts; out of the time of this session

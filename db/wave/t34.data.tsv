@@ -1,0 +1,28 @@
+name	zettai_addr	note	override
+Vtbl_C02830	2cd648	pointer passed to Common_InitMovieSequence by C02830 (lui/addiu)	mugen-1=2e9b68,mugen-2=2cf168,eigou-1=2f7c18,eigou-2=2eac18
+Words_C02830	-	source words copied to +0xb0 by C02830 (mugen-1 lui 0x51 / addiu -0x6d18; two words, twelve on eigou-1)	mugen-1=5092e8,eigou-1=517b70,eigou-2=50a768
+RepallocHeap_C03880	2b6420	default heap object passed to C00022/C00024 by C03880 and C03881 (lui 0x2b / addiu 0x6420 on zettai)	
+RepallocName_C03880	2cdb20	word holding the allocation name pointer passed as a3 to C00022 by C03880 (lui 0x2d / lw -0x24e0 on zettai)	
+RepallocFile_C03880	2e5928	string common/repalloc.h passed as the file argument by C03880 and C03881 (lui 0x2e / addiu 0x5928 on zettai)	
+Vtbl_CCallbackDrawObj_C01905	2d3f28	vtbl_CCallbackDrawObj stored at +0x1c of the new record by C01905 (lui 0x2d / addiu 0x3f28 on zettai)	
+Word_C01905	2b6640	global word whose target's +4 member is the first argument of C00422 in C01905 (lui 0x2b / lw 0x6640 on zettai)	
+Obj0_C01239	2bcf00	first object initialised (and destroyed last) by C01239 (lui 0x2c / addiu -0x3100 on zettai)	
+Obj1_C01239	2bcf08	second object of C01239 (lui 0x2c / addiu -0x30f8 on zettai)	
+Obj2_C01239	2bcf10	third object initialised first (and destroyed first) by C01239 (lui 0x2c / addiu -0x30f0 on zettai)	
+Word_C01239	7eb3a8	word cleared by C01239 at initialisation (lui 0x7f / sw -0x4c58 on zettai)	
+Vtbl_AdvModeCResourceDB_C03221	2d5bc8	vtbl_AdvMode__CResourceDB stored at +0 by C03221 (lui 0x2d / addiu 0x5bc8 on zettai)	
+RepallocName_C03221	2cd99c	word holding the pointer to the string RA_CharResPair (PTR_s_RA_CharResPair_002cd99c) passed as the allocation name by C03221 (lui 0x2d / lw -0x2664 on zettai)	
+RepallocFile_C03221	2e43d0	file string passed to C00022 by C03221 (lui 0x2e / addiu 0x43d0 on zettai)	
+RepallocName_C03256	2cd9ac	word holding the pointer to the string RA_ChapFlowData (PTR_s_RA_ChapFlowData_002cd9ac) passed as the allocation name by C03256 (lui 0x2d / lw -0x2654 on zettai)	
+RepallocFile_C03256	2e4560	file string passed to C00022 and C00024 by C03256 (lui 0x2e / addiu 0x4560 on zettai)	
+RepallocName_C01806	2ccb10	word holding the pointer to the string RA_TexPair (PTR_s_RA_TexPair_002ccb10) passed as the allocation name by C01806 (lui 0x2d / lw -0x34f0 on zettai)	
+RepallocFile_C01806	2e0278	file string passed to C00022 by C01806 (lui 0x2e / addiu 0x278 on zettai)	
+Word_C03593	2b68e0	global word passed as the first argument of the slot classifier by C03593 (lui 0x2b / lw 0x68e0 on zettai)	
+Vtbl_CSLGCamera_C01835	2d50a0	vtbl_CSLGCamera stored at +0xc8 by C01835 (lui 0x2d / addiu 0x50a0 on zettai)	
+WordA_C01835	2ccb18	word cleared by C01835 before the first-use check (lui 0x2d / sw -0x34e8 on zettai)	
+WordB_C01835	2ccb1c	word cleared by C01835 before the first-use check (lui 0x2d / sw -0x34e4 on zettai)	
+Counter_C01835	2ccb20	use counter of the shared arrays of C01835 (lui 0x2d / lw -0x34e0 on zettai)	
+SlotA_C01835	4e6598	pointer slot of the first shared array of C01835 (lui 0x4e / addiu 0x6598 on zettai)	
+SlotB_C01835	4e659c	pointer slot of the second shared array of C01835 (lui 0x4e / addiu 0x659c on zettai)	
+RepallocName_C01763	2ccb00	word holding the pointer to the string RA_MapDataSet (PTR_s_RA_MapDataSet) passed as the allocation name by C01763 (lui 0x2d / lw -0x3500 on zettai)	mugen-1=2e9050,mugen-2=2ce620,eigou-1=2f7100,eigou-2=2ea100
+RepallocFile_C01763	2e0140	file string passed to C00022 by C01763 (lui 0x2e / addiu 0x140 on zettai)	mugen-1=2fd430,mugen-2=2e1de0,eigou-1=30ba60,eigou-2=2fe860

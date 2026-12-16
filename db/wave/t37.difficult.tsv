@@ -1,0 +1,2 @@
+C00066	matrix-to-quaternion style float routine (584 bytes, 0 profiled entries): raw COP1 sqrt/max.s/c.le.s sequences, DIV with HI/LO and fully float-register-visible results; no gate coverage and too large to verify faithfully in this pass
+C00749	SDK-style VU0 basis builder (576 bytes, 0 profiled entries) with two native callees, heavy vf/Q/I register state; not attempted
