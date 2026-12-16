@@ -9,8 +9,11 @@
 #include "ps2_runtime.h"
 #include "runtime/ga2_abi.h"
 #include "test_support.h"
+#include "w_strtod_env.h"
 
 #include <cstdint>
+#include <cmath>
+#include <cstdlib>
 #include <cstring>
 #include <string>
 #include <vector>
@@ -311,6 +314,48 @@ namespace tests
         put(text, "x"); // no end check: the text is parsed as it is
         GA2T_CHECK(fromKey(key, 8.0f) == zeroBits);
         GA2T_CHECK(fromKey(gptr<const char>(keyName + 0x10), 8.0f) == fbits(8.0f));
+
+        // Real numbers: with the number tables and a Bigint free list in the reentrancy struct strtod parses the text
+        // itself, both entered as the guest function and from plain C++ (pc at no entry). The expected value is the
+        // host's strtod narrowed to float toward zero.
+        strtodenv::seedTables();
+        strtodenv::seedFreeLists(0x00900000u, 0x00910000u);
+        for (const char *numeric : {"1.5", "-0.25", "3e2", "  42", "abc", "", "1e999", "0.1", "2.718281828459045235",
+                                    "-1e-50", "16777217"})
+        {
+            put(text, numeric);
+            // the PS2 truncates when narrowing (__truncdfsf2), so the host's nearest float is stepped toward zero
+            const double exact = std::strtod(numeric, nullptr);
+            float want = static_cast<float>(exact);
+            if (std::fabs(static_cast<double>(want)) > std::fabs(exact))
+                want = std::nextafter(want, 0.0f);
+            GA2T_CHECK(fromKey(key, 8.0f) == fbits(want));
+            f.enter(0u);
+            const R5900Context before = *f.ctx;
+            const uint32_t readable = fbits(CIdxRead_GetFloatFromKey_C00267(obj, key, 8.0f));
+            GA2T_CHECK(readable == fbits(want));
+            GA2T_CHECK(std::memcmp(before.r, f.ctx->r, sizeof before.r) == 0 && f.ctx->pc == before.pc &&
+                       f.ctx->branch_pc == before.branch_pc);
+        }
+        GA2T_CHECK(fromKey(gptr<const char>(keyName + 0x10), 8.0f) == fbits(8.0f)); // no value: the default
+        put(text, "1.5,-2.25,3e1,x");
+        const auto listNumeric = [&](int64_t count, bool readable) {
+            if (readable)
+                f.enter(0u);
+            else
+                f.enter(kAddr_CIdxRead_GetFloatsFromKey_C00266);
+            std::memset(mem(out), 0x55, 32);
+            const int32_t r = CIdxRead_GetFloatsFromKey_C00266(obj, key, gptr<float>(out), count);
+            GA2T_CHECK(readable || f.returned(kAddr_CIdxRead_GetFloatsFromKey_C00266 + 0xc8u));
+            return r;
+        };
+        for (bool readable : {false, true})
+        {
+            GA2T_CHECK(listNumeric(8, readable) == 3);
+            GA2T_CHECK(outBits(0) == fbits(1.5f) && outBits(1) == fbits(-2.25f) && outBits(2) == fbits(30.0f));
+            GA2T_CHECK(outBits(3) == 0x55555555u);
+            GA2T_CHECK(listNumeric(2, readable) == 2 && outBits(2) == 0x55555555u);
+        }
         return counters().failures - before;
     }
     GA2T_REGISTER(runWT37FloatsTests);

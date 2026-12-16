@@ -1,0 +1,5 @@
+name	zettai_addr	note
+Word_C03854Source	7eb970	word copied to +0x88 by C03854
+Table_RandomRows_C02035	2e0e00	0x50 byte table of five rows of four floats
+Float_RandomScale_C02035	2ccff4	float scale of the random offsets
+Ptr_Manager_C02748	2cca6c	global word holding the manager object

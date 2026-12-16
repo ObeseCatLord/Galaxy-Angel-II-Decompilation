@@ -3,6 +3,8 @@
 #include "ga2/data_addr.h"
 #include "ga2/ee.h"
 
+#include <cstring>
+
 GA2_BEGIN_DISC_NS
 void Libc_BfreeGuestEffects();
 void Libc_McmpGuestEffects();
@@ -1402,36 +1404,120 @@ void Libc_StrtodCorrectionGuestEffects()
     scan.compareCorrection();
 }
 
-// orig zettai 0x269398, mugen-1 0x284fa0, mugen-2 0x26ae48, eigou-1 0x291d20, eigou-2 0x286010; cluster C05677
-uint64_t Libc_strtod_r(gptr<void>, gptr<const char>, gptr<uint32_t>)
+namespace
 {
-    Libc_StrtodScaleGuestEffects();
-    Scanner scan;
-    if (scan.ctx->pc == entry + 0x7a0u)
+    // The guest-entry bodies: they read their arguments from the guest registers and finish as the stock code does
+    // (frame popped, ra, pc and branch_pc at the JR), so they are only valid for a call at the function's guest entry.
+    uint64_t strtodRGuestEntry()
     {
-        scan.frame = scan.word(sp);
-        scan.correctApproximation();
+        Libc_StrtodScaleGuestEffects();
+        Scanner scan;
+        if (scan.ctx->pc == entry + 0x7a0u)
+        {
+            scan.frame = scan.word(sp);
+            scan.correctApproximation();
+        }
+        return scan.get(v0);
     }
-    return scan.get(v0);
+
+    uint64_t strtodGuestEntry()
+    {
+        Scanner scan;
+        const uint32_t stack = scan.word(sp);
+        scan.setWord(sp, stack - 0x10u);
+        scan.setWord(v0, (kData_ReentVar + 0x8000u) & 0xffff0000u);
+        ::ga2::store<uint64_t>(scan.word(sp), scan.get(ra));
+        scan.move(a2, a1);
+        scan.move(a1, a0);
+        scan.setWord(a0, ::ga2::load<uint32_t>(kData_ReentVar));
+        scan.set(ra, ::ga2::load<uint64_t>(scan.word(sp)));
+        scan.ctx->branch_pc = kAddr_Libc_strtod + 0x1cu;
+        scan.ctx->in_delay_slot = false;
+        scan.setWord(sp, stack);
+        scan.ctx->pc = kAddr_Libc_strtod_r;
+        return strtodRGuestEntry();
+    }
+
+    // A call from C++ (any pc but the function's entry): the argument registers and pc are set up as a guest caller
+    // would leave them, the single guest-entry implementation runs on the caller's own sp and ra (so its frame and
+    // memory writes are those of a guest call from the same state), and the caller's whole register file, hi/lo, pc,
+    // branch_pc and delay-slot flag are put back afterwards. Only the scheduler time the scan spends (spin) remains.
+    // Not restored when the call unwinds (a scheduler transfer): the frame is gone then.
+    struct NativeEntry
+    {
+        R5900Context *ctx;
+        __m128i regs[32];
+        uint64_t hi, lo;
+        uint32_t pc, branchPc;
+        bool inDelaySlot;
+
+        NativeEntry() : ctx(::ga2::g_env.ctx)
+        {
+            std::memcpy(regs, ctx->r, sizeof regs);
+            hi = ctx->hi;
+            lo = ctx->lo;
+            pc = ctx->pc;
+            branchPc = ctx->branch_pc;
+            inDelaySlot = ctx->in_delay_slot;
+        }
+        void arg(unsigned reg, uint32_t value) const
+        {
+            ::ga2::abi::setScalarReg(ctx->r[reg], static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(value))));
+        }
+        void enter(uint32_t target) const
+        {
+            ctx->pc = target;
+            ctx->in_delay_slot = false;
+        }
+        void restore() const
+        {
+            R5900Context *now = ::ga2::g_env.ctx;
+            std::memcpy(now->r, regs, sizeof regs);
+            now->hi = hi;
+            now->lo = lo;
+            now->pc = pc;
+            now->branch_pc = branchPc;
+            now->in_delay_slot = inDelaySlot;
+        }
+    };
+
+    bool atGuestEntry(uint32_t address)
+    {
+        const R5900Context *ctx = ::ga2::g_env.ctx;
+        return ctx && ctx->pc == address;
+    }
+}
+
+// orig zettai 0x269398, mugen-1 0x284fa0, mugen-2 0x26ae48, eigou-1 0x291d20, eigou-2 0x286010; cluster C05677
+// Entered as the guest function (ctx->pc at its entry) it reads a0-a2 and finishes as the original; called from C++ it
+// parses the typed arguments and leaves the caller's guest state as it was.
+uint64_t Libc_strtod_r(gptr<void> reent, gptr<const char> text, gptr<uint32_t> end)
+{
+    if (atGuestEntry(kAddr_Libc_strtod_r))
+        return strtodRGuestEntry();
+    const NativeEntry saved;
+    saved.arg(a0, reent.addr);
+    saved.arg(a1, text.addr);
+    saved.arg(a2, end.addr);
+    saved.enter(kAddr_Libc_strtod_r);
+    const uint64_t result = strtodRGuestEntry();
+    saved.restore();
+    return result;
 }
 
 // orig zettai 0x26a2b0, mugen-1 0x285eb8, mugen-2 0x26bd60, eigou-1 0x292c38, eigou-2 0x286f28; cluster C05678
-uint64_t Libc_strtod(gptr<const char>, gptr<uint32_t>)
+// As Libc_strtod_r, with the default reentrancy struct loaded from the program's pointer.
+uint64_t Libc_strtod(gptr<const char> text, gptr<uint32_t> end)
 {
-    Scanner scan;
-    const uint32_t stack = scan.word(sp);
-    scan.setWord(sp, stack - 0x10u);
-    scan.setWord(v0, (kData_ReentVar + 0x8000u) & 0xffff0000u);
-    ::ga2::store<uint64_t>(scan.word(sp), scan.get(ra));
-    scan.move(a2, a1);
-    scan.move(a1, a0);
-    scan.setWord(a0, ::ga2::load<uint32_t>(kData_ReentVar));
-    scan.set(ra, ::ga2::load<uint64_t>(scan.word(sp)));
-    scan.ctx->branch_pc = kAddr_Libc_strtod + 0x1cu;
-    scan.ctx->in_delay_slot = false;
-    scan.setWord(sp, stack);
-    scan.ctx->pc = kAddr_Libc_strtod_r;
-    return Libc_strtod_r(gptr<void>(scan.word(a0)), gptr<const char>(scan.word(a1)), gptr<uint32_t>(scan.word(a2)));
+    if (atGuestEntry(kAddr_Libc_strtod))
+        return strtodGuestEntry();
+    const NativeEntry saved;
+    saved.arg(a0, text.addr);
+    saved.arg(a1, end.addr);
+    saved.enter(kAddr_Libc_strtod);
+    const uint64_t result = strtodGuestEntry();
+    saved.restore();
+    return result;
 }
 
 GA2_END_DISC_NS

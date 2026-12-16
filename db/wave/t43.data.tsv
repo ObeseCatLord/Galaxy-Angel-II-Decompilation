@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+Vtbl_C00302_A	-	vtable word stored at +0 of the C00302 object on zettai and mugen-2 (lui/addiu pair)	zettai=2d3d68
+Vtbl_C00302_B	-	vtable word stored at +0 of the C00302 object on mugen-1, eigou-1, eigou-2 (lui/addiu pair)	mugen-1=2f0368
+Str_C00130_file	2d8610	source-file string passed to C00024 by C00130 (D01568)	

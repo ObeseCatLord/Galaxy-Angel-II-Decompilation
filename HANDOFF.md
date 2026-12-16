@@ -14,6 +14,30 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w18 adds 34 functions from three Sonnet slices and fixes `Libc_strtod`: t41 (15 game:
+reference and colour updates, weapon vector pushes, large-object resets, Idx and list helpers),
+t42 (11 game: Cg fade state, axis scales, random float rows, LCG range, swing targets, small
+leaves) and t43 (8 common: pool pages, mem-file seek, lowest-key select, plane intersection,
+record and array teardown, ARZ open). Gate scan, five-disc binding comparison and 6,745,940 unit
+checks with 0 failures on runtime ccb3529.
+
+- **strtod fixed:** `Libc_strtod`/`Libc_strtod_r` (src/lib/w_decimal_scan.cpp) keep the guest-entry
+  path; called from C++ they save the register file, hi/lo, pc, branch_pc and delay-slot flag, load
+  a0..a2 from the typed arguments, run the same body on the caller's sp/ra and restore. The readable
+  paths of C00267, C00266 and C00243 now parse real numbers (tests/w_strtod_typed_tests.cpp compares
+  25 texts native vs guest entry, whole arena). C02012 can now be retried. Denormal input
+  ("4.94e-324") is untested: its correction loop passes a scheduler slice, which a native frame
+  without fibers cannot serve.
+- Multi-routine clusters C00202 and C00302: only the entry routine is native (the gap range holds
+  further small routines that cannot be registered).
+- Unclaimed again (not attempted, not hard): t41's C01346, C01128, C01030, C01807, C02973, C02723,
+  C04108, C02563, C02752, C04153; t42's 14 and t43's 17 undecoded clusters return to the worklist.
+  Translators ran out of context at 8-15 functions; claim 12 per slice from now on.
+- `run/coord/audit_fn.py` now prints a summary line (natives seen, with per-disc numbers, CHECK);
+  `run/dossier.py` labels the Callers section explicitly (t43 misread "(recompiled)" callers as callees).
+
+## Previous offline integration
+
 Wave w17 adds 56 functions from three Sonnet slices: t38 (24 game: camera constructors and
 updates, mode selectors, enemy and text scans), t39 (7: CReferManager constructors, prime-sized
 hash tables, void type_info, two accessors) and t40 (25 common: default-heap and pool pages,
@@ -1060,10 +1084,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3024 of 7380 (40.98%) |
-| Native code bytes | 17.53% |
+| Native functions | 3058 of 7380 (41.44%) |
+| Native code bytes | 18.03% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w17 (t38, t39 and t40 (game, unknown, common): 56 natives - cameras, selectors, refer managers, prime tables, heap pages, paths, VU0 geometry, tree visits, Idx tables), 2026-12-16 |
+| Last merged wave | w18 (t41, t42, t43 and the strtod fix (game, game, common, lib): 34 natives - reference updates, vector pushes, Idx and list helpers, Cg fades, random rows, swing targets, pool pages, plane intersection, ARZ open; Libc_strtod now parses typed arguments on native calls), 2026-12-16 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

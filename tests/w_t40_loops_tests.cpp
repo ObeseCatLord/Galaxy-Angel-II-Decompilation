@@ -1,5 +1,6 @@
 // Art-free synthetic tests for wave t40: list walks, table resets, ARZ streams and the CIdxRead helpers.
 #include "w_t40_env.h"
+#include "w_strtod_env.h"
 
 #include "ga2/data_addr.h"
 
@@ -386,6 +387,37 @@ namespace tests
             GA2T_CHECK(read(-5, 4) == 0 && read(6, 4) == 0);
             wr(self + 4, 1u); // flag bit 1 clear: no keys
             GA2T_CHECK(read(5, 4) == 0);
+
+            // Real numbers (the number tables and a Bigint free list in the reentrancy struct), entered as the guest
+            // function and from plain C++ (pc at no entry); the stores are told from the 0xcccccccc fill.
+            strtodenv::seedTables();
+            strtodenv::seedFreeLists(0x00900000u, 0x00910000u);
+            const auto readNative = [&](int64_t id, int64_t count) {
+                f.enter(0u);
+                const R5900Context before = *f.ctx;
+                const int32_t r = CIdxRead_GetFloatsFromIdx_C00243(gptr<void>(self), id, gptr<float>(out), count);
+                GA2T_CHECK(std::memcmp(before.r, f.ctx->r, sizeof before.r) == 0 && f.ctx->pc == before.pc &&
+                           f.ctx->branch_pc == before.branch_pc);
+                return r;
+            };
+            const auto outf = [&](unsigned i) { return rd(out + 4u * i); };
+            for (int mode = 0; mode != 2; ++mode)
+            {
+                const auto run = [&](int64_t id, int64_t count) { return mode == 0 ? read(id, count) : readNative(id, count); };
+                build("1.5,-2.25,3e1", "0,0");
+                GA2T_CHECK(run(5, 8) == 3 && stored() == 3);
+                GA2T_CHECK(outf(0) == fbits(1.5f) && outf(1) == fbits(-2.25f) && outf(2) == fbits(30.0f));
+                build("1.5,-2.25,3e1", "0,0");
+                GA2T_CHECK(run(5, 2) == 2 && stored() == 2 && outf(1) == fbits(-2.25f));
+                build("1.5,", "0,0");
+                GA2T_CHECK(run(5, 4) == 1 && stored() == 1 && outf(0) == fbits(1.5f));
+                build("7,x", "0,0");
+                GA2T_CHECK(run(5, 4) == 1 && stored() == 1 && outf(0) == fbits(7.0f));
+                build("  42,0.1,1e999", "0,0");
+                GA2T_CHECK(run(5, 4) == 3 && outf(0) == fbits(42.0f) && outf(1) == 0x3dcccccdu - 1u /* truncated, not rounded */ && outf(2) == 0x7f800000u);
+                build("abc", "0,0");
+                GA2T_CHECK(run(5, 4) == 0 && stored() == 0);
+            }
         }
 
         // C00248: the two tables (zero sizes: the allocators answer 0 without touching the heap)
