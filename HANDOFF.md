@@ -14,6 +14,34 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w23 adds 35 functions from three Sonnet slices: t58 (12 game: slot ramps, four percent
+reducers sharing one helper with C02814/C07306, word-by-mode, large object axis angles, cubic
+Bezier points on VU0, string slot packing, four-reference replacement, Cg list and time resets),
+t59 (12 game: slot cap and word reducers, slot links, entry pool release, LOD element reset, Cg
+list hides, float steps with limits, entry vector teardown, transition resolve without crossing)
+and t60 (11: yaw basis, `Libc_strchr`, `Libgcc_ExtractCieInfo_C05566`, `Libgcc_fixunssfdi_C06060`,
+vector header copies, task group tree copy, records with three CFixString30 members). Gate scan,
+five-disc binding comparison and 7,856,799 unit checks with 0 failures on runtime ccb3529.
+
+- **C05495** (`__kernel_rem_pio2`, 2,892 bytes) was not attempted (budget); give it a translator of
+  its own.
+- **C01770** tail-calls the self-timed C01767 with the same context handling as C01700 but stays
+  without `selftimed`: it has no cycles row, so its thunk charges the default for its own work and
+  C01767 charges its own checkpoints.
+- **Record layouts:** C06630/C06631/C06632 use three per-disc layouts (zettai/mugen-2 five blocks,
+  stride 0xdc; mugen-1/eigou-2 six blocks, stride 0xe8; eigou-1 adds a word at +0xb8, stride
+  0xec); the audit's CHECK rows are these offsets.
+- **Return values:** C03558 and C06754 return 0 (the listing ends on `slti` leaving 0 in v0);
+  C01928 returns 1; C04082 returns `C00060(self)` when flag bit 0 is set.
+- **Dossier listing caveat:** a printed "(Delay Slot)" label can sit on the instruction after a nop
+  delay slot (seen in C06060); read control flow from the branch, not the label.
+- C02808's eigou-1 test skips one case whose fake slot word the eigou-1 link setter dereferences;
+  the other cases run there.
+- UNVERIFIED: null-allocation paths of C06340/C06644/C06645 (C00022 cannot return null in the
+  tests), C06060's negative-remainder branch (unreachable for float input).
+
+## Previous offline integration
+
 Wave w22 adds 25 functions from three Sonnet slices: t55 (C01346 `Game_UpdateEntryObjects_C01346`,
 three code families: A zettai/mugen-2 five table entries plus `Game_FindThresholdIndex5`; B
 mugen-1/eigou-2 six entries, bit 0xB layout choice, 24 cleared slots; C eigou-1 fixed layout plus a
@@ -1191,10 +1219,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3199 of 7380 (43.35%) |
-| Native code bytes | 20.34% |
+| Native functions | 3234 of 7380 (43.82%) |
+| Native code bytes | 20.76% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w22 (t55, t56 and t57 (game, game, common): 25 natives - entry object updates (C01346, three code families), slot word reductions and relinks, reach and span tests, active entry collection, distance-scaled offsets, int map values, token and script record parsing (C04108), text to bytes, owner unlinks, directory parts, float lists, typed node pushes, named int ranges, draw objects, sealed buffers, record lookups, ASN block realloc), 2026-12-17 |
+| Last merged wave | w23 (t58, t59 and t60 (game, game, unknown): 35 natives - slot ramps and percent reducers, slot links, word-by-mode, large object axis angles, cubic bezier points, string slot packing, reference replacement, Cg list resets and hides, entry pool and vector teardown, LOD element reset, float steps, transition resolve, yaw basis, strchr, CIE info, fixunssfdi, vector, tree and record copies), 2026-12-17 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

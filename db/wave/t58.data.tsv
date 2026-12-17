@@ -1,0 +1,3 @@
+name	zettai_addr	note	override
+GameHolder_t58	2cca6c	global word holding the game holder object pointer (as GameHolder_t56): C02809 (mugen-1 lui 0x2f / lw -0x7044, eigou-1 lw 0x7070, eigou-2 lw -0x5f94), C02815/C02816 (eigou-1), C07307/C07308 (mugen-1, eigou-2), C07021/C07022 (zettai lui 0x2d / lw -0x3594, mugen-2 lw -0x1a74)	
+Float_C01928	-	global float C01928 compares the first float of its axis argument with (eigou-1 lui 0x31 / lwc1 -0x3fa0)	eigou-1=30c060

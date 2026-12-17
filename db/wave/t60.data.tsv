@@ -1,0 +1,8 @@
+name	zettai_addr	note	override
+Str_CieAugEmpty	4e4f40	the empty string compared with the CIE augmentation by extract_cie_info (C05566)	
+Str_CieAugEh	4e4f48	the string "eh" compared with the CIE augmentation by extract_cie_info (C05566)	
+Label_TaskGroupTag	2b64c8	word holding the pointer to the allocation name string "RA:CTaskGroup" (C06118; also read by C00130/C00131)	
+File_Repalloc_2d8610	2d8610	common/repalloc.h file string (C06118)	
+Label_RollTextTag	2cdbc8	word holding the pointer to the allocation name string "RA:RollText" (C06644, C06645)	
+File_Repalloc_2e6598	2e6598	common/repalloc.h file string (C06644, C06645)	
+Label_RevivalUnitParamTag	-	word holding the pointer to the allocation name string "RA:RevivalUnitParam" (C06340; eigou-1 only)	eigou-1=2f7050

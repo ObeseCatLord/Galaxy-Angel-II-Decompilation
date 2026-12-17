@@ -1,0 +1,5 @@
+name	zettai_addr	note	override
+Flag_C02200	-	global word C02200 tests: when non-zero the three extra CG lists at +0x890/+0x8b4/+0x8d8 (+0x998/+0x9bc/+0x9e0 on eigou-1) are hidden too (mugen-1 lui 0x2f / lw -0x607c, eigou-1 lui 0x30 / lw -0x7f8c, eigou-2 lui 0x2f / lw -0x4fcc)	mugen-1=2e9f84
+Heap_C04082	2b6420	default heap object passed to C00024 by C04082 (zettai lui 0x2b / addiu 0x6420; mugen-1 lui 0x2d / 0x2920, mugen-2 lui 0x2b / 0x7f20, eigou-1 lui 0x2e / 0x9a0, eigou-2 lui 0x2d / 0x39a0)	
+File_C04082	2e6130	file string passed as the file argument to C00024 by C04082 (zettai lui 0x2e / addiu 0x6130; mugen-1 lui 0x30 / 0x38c0, mugen-2 lui 0x2e / 0x7dd0, eigou-1 lui 0x31 / 0x2108, eigou-2 lui 0x30 / 0x4d48)	
+Holder_t59	2cca6c	global word holding the game holder object pointer (as GameHolder_t56): C02808, C02811, C02812, C02813, C02818 (eigou-1 lui 0x2f / lw 0x7070), C02808 and C07303 (mugen-1 lui 0x2f / lw -0x7044, eigou-2 lw -0x5f94)	
