@@ -1,0 +1,34 @@
+name	zettai_addr	note	override
+Vtbl_CCallbackDrawObj	2d3f28	vtbl_CCallbackDrawObj stored at +0x1c of the 0x28 byte object by C00421 (lui 0x2d / addiu 0x3f28 on zettai; name from the program symbol)	
+Ptr_RA_DrawObj_Name	2b6668	pointer word loaded as the name argument of the C00022 call in C00421 (string RA_DrawObj; lui 0x2b / lw 0x6668 on zettai)	
+Word_2bca80	2bca80	state word set to 3 by C00949 (4 on eigou-2)	
+Word_2bca84	2bca84	state word set to 7 by C00949	
+Word_2bca88	2bca88	state word set to 0x31 by C00949	
+Word_2bca98	2bca98	state word set to -1 by C00949	
+Word_2bca9c	2bca9c	state word set to -1 by C00949	
+Word_2bcab0	2bcab0	state word cleared by C00949	
+Word_2bcabc	2bcabc	state word cleared by C00949	
+Word_2bce90	2bce90	entry count read by C00949; the pointer to the table of 0x24 byte entries is the word after it (the listing addresses both from one base)	
+Word_7ead44	7ead44	state word set to 0x24 by C00949	
+Word_7ead48	7ead48	state word set to 1 by C00949	
+Word_7ead4c	7ead4c	state word cleared by C00949	
+Word_7ea940	7ea940	state word cleared (last store) by C00949	
+Word_2bcaa4	2bcaa4	number of used 0x40 byte slots of the table of C00968 (at most 0x14)	
+Table_7ea410	7ea410	table of 0x14 slots of 0x40 bytes read by C00968: value word at +0, name string (first byte 0 when free) at +0x10	
+Obj_C06212	838a60	one-time class_type_info object of __tf29CSpaceSoundSourceControlKeep2 (guard word at +0; C06212)	
+Obj_C06212_Mid	838ab8	one-time si_type_info object between C06221's class and C06212's class (C06212)	
+Obj_C06217	838a50	one-time class_type_info object of __tf29CSpaceSoundSourceControlShot1 (C06217)	
+Obj_Mid_838a40	838a40	one-time si_type_info object of C06217 and C06219 (guard word at +0)	
+Obj_C06219	838ac8	one-time class_type_info object of __tf29CSpaceSoundSourceControlShot2 (C06219)	
+Obj_Si_838a90	838a90	one-time si_type_info object shared by C06212, C06217 and C06219 (guard word at +0)	
+Obj_Base_4e6540	4e6540	one-time user_type_info object at the root of the three chains (guard word at +0; the object of C06203)	
+Str_Base_2dbe88	2dbe88	name of the root user_type_info object (second argument of C05574)	
+Str_Si_2dbea8	2dbea8	name of the si_type_info object 838a90	
+Str_Mid_2dbec8	2dbec8	name of the si_type_info object 838ab8 of C06212	
+Str_Mid_2dbf50	2dbf50	name of the si_type_info object 838a40 of C06217 and C06219	
+Str_C06212_2dbf20	2dbf20	name of the class_type_info object of C06212	
+Str_C06212_Bases_2dbf40	2dbf40	third argument of the class_type_info constructor of C06212	
+Str_C06217_2dbf78	2dbf78	name of the class_type_info object of C06217	
+Str_C06217_Bases_2dbf98	2dbf98	third argument of the class_type_info constructor of C06217	
+Str_C06219_2dbfa8	2dbfa8	name of the class_type_info object of C06219	
+Str_C06219_Bases_2dbfc8	2dbfc8	third argument of the class_type_info constructor of C06219	

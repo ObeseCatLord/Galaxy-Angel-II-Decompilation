@@ -14,6 +14,31 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w20 adds 37 functions from four Sonnet slices: t48 (12 game: Cg pair switches and timers, Idx
+settings loaders C02081/C02098, reference lists with four per-disc layouts, fan vertices, text line
+counts), t49 (12 common: word ranges, base names, named entries, type-4 nodes, cache reads, VU0
+look-at basis, three CSpaceSoundSourceControl type initializers), t50 (11 AXL: multitexture blocks,
+vertex unpack and selected packets, view rows, RGBA stores, host paths, block descriptors, PLG
+vertex packets) and t51 (2 large game functions with per-disc variants: C01030 group references,
+C01128 selection references). Gate scan, five-disc binding comparison and 6,955,329 unit checks
+with 0 failures on runtime ccb3529.
+
+- C04682 is not a function: it is jump-table case B inside C04681 (Axl_TexSizeCount); translate it
+  with C04681 (db/wave/t50.difficult.tsv).
+- First routine only (multi-routine clusters): C04791 (+0x90, +0x158), C04948 (+0x570).
+- UNVERIFIED paths: the parked-JAL dispatcher passes of the t49 RTTI initializers (modelled on the
+  CTaskBase initializer; recheck in the 50% batch), C00421's node+8 == 0 skip, C01128's
+  divide-by-zero `break 7` continuation, C04924's zero-size chunk.
+- Dossiers (run/dossier.py) now list each address once in address order. Addresses missing from
+  a listing are nop words: the recompiler emits nothing for them (e.g. an empty delay slot).
+- Pending on decomp-strtoul (next wave): `Libc_strtoul`/`_r` typed native calls (unblocks C04108),
+  and `Libc_strtol`/`_r`, whose C++ path used the host strtol_r (glibc differs from newlib on
+  "0x"/"0xg" and skips the dead frame).
+- Build throughput: four or five translators queue on the one build lock (about 40 min per fresh
+  tree at -j2..3 under memory pressure; waits over an hour time out). Run three per wave.
+
+## Previous offline integration
+
 Wave w19 adds 45 functions from four Sonnet slices: t44 (9 game: Idx parameter loaders C02012 and
 C03039, orbit and look-at matrices, fade and blend steps, slot references, tree-vector teardown),
 t45 (12 game: grouped lookups, random floats, record copies, slot angles, ray hits, stream triples,
@@ -1110,10 +1135,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3103 of 7380 (42.05%) |
-| Native code bytes | 18.85% |
+| Native functions | 3140 of 7380 (42.55%) |
+| Native code bytes | 19.56% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w19 (t44, t45, t46 and t47 (game, game, unknown, common): 45 natives - Idx parameter loaders (C02012 now native), orbit and look-at matrices, slot references, ray hits, angle slots, string-map inserts, expf, view parameters, sub-heaps, ASN VM init), 2026-12-16 |
+| Last merged wave | w20 (t48, t49, t50 and t51 (game, common, axl, game): 37 natives - Cg pairs and timers, Idx settings, reference lists, fan vertices, base names, look-at basis, sound-source RTTI, AXL packet and view-row builders, PLG vertex packets, group and selection reference updates), 2026-12-17 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

@@ -1,0 +1,5 @@
+name	zettai_addr	note
+Prefix_7fe170	7fe170	16 byte packet prefix copied by C04967 and C04952
+Prefix_7fe1f0	7fe1f0	16 byte packet prefix copied by C04975
+Block_2cf6f0	2cf6f0	byte block written by C04791 (bytes at +0x20..+0x7b)
+Str_2eb5b8	2eb5b8	7 byte string host0: copied by C04820

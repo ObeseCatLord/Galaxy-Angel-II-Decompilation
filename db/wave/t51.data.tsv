@@ -1,0 +1,10 @@
+name	zettai_addr	note	override
+Count8_C01030	-	count words of the eight groups of C01030 on zettai and mugen-2 (tables count, first, start, pair at +0, +0x20, +0x40, +0x60)	zettai=2dd4e8
+First8_C01030	-	first-object words of the eight groups of C01030 (zettai, mugen-2)	zettai=2dd508
+Start8_C01030	-	start words of the eight groups of C01030 (zettai, mugen-2)	zettai=2dd528
+Pair8_C01030	-	pair words (16) of the eight groups of C01030 (zettai, mugen-2)	zettai=2dd548
+Count5_C01030	-	count words of the five groups of C01030 on mugen-1 and eigou (tables count, first, start, pair at +0, +0x18, +0x30, +0x48)	mugen-1=2f9d18
+First5_C01030	-	first-object words of the five groups of C01030 (mugen-1, eigou)	mugen-1=2f9d30
+Start5_C01030	-	start words of the five groups of C01030 (mugen-1, eigou)	mugen-1=2f9d48
+Pair5_C01030	-	pair words of the five groups of C01030 (mugen-1, eigou)	mugen-1=2f9d60
+Record5_C01030	-	16 byte record table (two word pairs) C01030 copies to its frame for group 4 (mugen-1, eigou)	mugen-1=2f9da8
