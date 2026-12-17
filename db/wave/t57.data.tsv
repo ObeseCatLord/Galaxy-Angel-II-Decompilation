@@ -1,0 +1,6 @@
+name	zettai_addr	note	override
+Ptr_C00712_Object	2b68f4	pointer word read by C00712: the object it releases through C00714 (flags 3) before clearing the word (lui 0x2b / addiu 0x68f4 on zettai)	
+Word_2bcab8	2bcab8	word set to the first buffer argument (a1) by C00962 (lui 0x2c / sw -0x3548 on zettai)	
+Word_7ea944	7ea944	word set to the first argument (a0) by C00962 (lui 0x7f / sw -0x56bc on zettai)	
+Str_C04486_file	2e9338	source-file string (asn/asn_mem.c) passed to C00022 and C00024 by C04486 (lui 0x2f / addiu -0x6cc8 on zettai)	
+Str_C04486_name	2e9348	name string passed to the C00022 call of C04486, 0x10 bytes after the file string (lui 0x2f / addiu -0x6cb8 on zettai)	

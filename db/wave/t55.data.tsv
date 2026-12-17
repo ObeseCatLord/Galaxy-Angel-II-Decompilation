@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+Tbl5_C01346	-	five words (copied to the frame by C01346 on zettai and mugen-2; lui 0x2e / addiu -0x1e28 on zettai)	zettai=2de1d8,mugen-2=2dfd88
+Tbl6B_C01346	-	six words copied to the frame by C01346 on mugen-1 (lui 0x30 / addiu -0x52d0) and eigou-2 (lui 0x30 / addiu -0x3fc0)	mugen-1=2fad30,eigou-2=2fc040
+Tbl6C_C01346	-	six words copied to the frame by C01346 on eigou-1 (lui 0x31 / addiu -0x6ee0)	eigou-1=309120

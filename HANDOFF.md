@@ -14,6 +14,32 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w22 adds 25 functions from three Sonnet slices: t55 (C01346 `Game_UpdateEntryObjects_C01346`,
+three code families: A zettai/mugen-2 five table entries plus `Game_FindThresholdIndex5`; B
+mugen-1/eigou-2 six entries, bit 0xB layout choice, 24 cleared slots; C eigou-1 fixed layout plus a
+48-record scan), t56 (12 game: slot word reductions and relinks, reach and span tests, slot-mode
+blends, active entry collection, distance-scaled offsets, int map values, C04108 token parsing,
+script record counts, text to bytes) and t57 (12 common: owner unlinks, global object release,
+zero lookup slots, directory parts, float lists, type 0/3 node pushes, named int ranges, draw
+objects, sealed buffers, record lookups by name, `Asn_ReallocBlock_C04486`). Gate scan, five-disc
+binding comparison and 7,538,684 unit checks with 0 failures on runtime ccb3529.
+
+- **C01346 note corrected:** all five discs call `Game_TestBit100`; only family A calls
+  `Game_FindThresholdIndex5` (B and C compute `k = c + (c < 3)` inline). The tests see memory
+  effects only, not the order of calls on different objects.
+- **C01346 closed** (the w21 open note).
+- **C04108 done** (dropped from t44.difficult.tsv); its test follows the strtol fixture rule.
+- **Whole-register arguments:** C00033 `self`, C00265 `text`, C04486 `block` are `u64` and C03283
+  `maxLen` is `i64` because the listings compare the whole register; tests set upper bits.
+- **Entry routine only:** C00661 and C00712 are gap ranges (188 and 184 bytes) whose listings end
+  at 0x5c and 0x3c; the code after that has no cluster of its own and stays recompiled.
+- **Header clash:** `data_addr_wave_t9.h` and `data_addr_wave_t49.h` both define
+  `kData_Word_2bcabc`, so they cannot share a translation unit.
+- UNVERIFIED: C06756's unsigned-conversion branch (the callee returns a halfword); C03080 leaves
+  vf4/vf5/Q/t9 and the second cfc2 result unmodelled.
+
+## Previous offline integration
+
 Wave w21 adds 34 functions from three Sonnet slices and fixes the integer parsers: t52 (11 game:
 own text lines, slot pages, primary-range and pair-bit tests, selectors, span checks, slot links,
 percent-based stream seeks, inverse view matrix, script records C04188), t53 (12 game: nearest
@@ -1165,10 +1191,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3174 of 7380 (43.01%) |
-| Native code bytes | 20.04% |
+| Native functions | 3199 of 7380 (43.35%) |
+| Native code bytes | 20.34% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w21 (t52, t53 and t54 (game, game, unknown) plus the strtoul/strtol fix: 34 natives - text lines, slot pages, selectors, inverse views, script records, nearest records, weighted picks, particle effects, special params, hinted map inserts, 8-byte vector insert, floor, scalbn, register size table; Libc_strtoul and Libc_strtol parse typed arguments on native calls), 2026-12-17 |
+| Last merged wave | w22 (t55, t56 and t57 (game, game, common): 25 natives - entry object updates (C01346, three code families), slot word reductions and relinks, reach and span tests, active entry collection, distance-scaled offsets, int map values, token and script record parsing (C04108), text to bytes, owner unlinks, directory parts, float lists, typed node pushes, named int ranges, draw objects, sealed buffers, record lookups, ASN block realloc), 2026-12-17 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

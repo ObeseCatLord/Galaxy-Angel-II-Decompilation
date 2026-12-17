@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+GameHolder_t56	2cca6c	global word holding the game holder object pointer (as GameHolder_t53): C02814 (eigou-1 lui 0x2f / lw 0x7070), C07306 and C07311 (mugen-1 lui 0x2f / lw -0x7044, eigou-2 lw -0x5f94), C06816 (zettai lui 0x2d / addiu -0x3594)	
+TblPtr_C06756	-	global pointer to the word table of three object pointers C06756 reads (zettai lui 0x2c / lw -0x3150; mugen-2 lw -0x1650)	zettai=2bceb0
+StrTable_C04108	2cdb98	table of six {string pointer, length} pairs C04108 compares the text after the first number with (strncmp; zettai lui 0x2d / addiu -0x2468, mugen-1 lui 0x2f / addiu -0x5e38, mugen-2 addiu -0x948, eigou-1 lui 0x30 / addiu -0x7d38, eigou-2 lui 0x2f / addiu -0x4d88)	
