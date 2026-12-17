@@ -1,0 +1,3 @@
+name	zettai_addr	note	override
+Tbl_InitJkDouble	-	int init_jk[4] of k_rem_pio2.c indexed by the precision code (C05495; absent on zettai and mugen-2; lui 0x50 / lw 0x28e8 on mugen-1)	mugen-1=5028e8
+Tbl_PIo2Double	-	double PIo2[8] of k_rem_pio2.c, pi/2 in 24 bit pieces (C05495; lui 0x50 / addiu 0x28f8 on mugen-1)	mugen-1=5028f8

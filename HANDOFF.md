@@ -14,6 +14,34 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w24 adds 25 functions from three Sonnet slices: t61 (C05495 `Libc_kernel_rem_pio2`, the
+large-argument reducer behind sin/cos, mugen-1/eigou-1/eigou-2), t62 (12 game: stream seeks gated
+by holder, slot and Cg flags, Cg table fills, two percent reducers, other-slot links, the C01699
+transition-resolve tail call, entry record pair test, slot-kind blends, `COmakeBgmPlayer::vfn_7`,
+`AdvMode::CTvEffect::vfn_4`) and t63 (12 common: entry word pairs, six-plane VU0 classification,
+named 16-byte heap allocs, path entry tests, cache entry reads, sorted name lookups, three-buffer
+release, `CSceneControl::vfn_1`, named slots, heap node release). Gate scan, five-disc binding
+comparison and 7,945,159 unit checks with 0 failures on runtime ccb3529.
+
+- **Soft doubles truncate:** the program's libgcc double add/sub/mul cut the fraction instead of
+  rounding. C05495 does all arithmetic through the `Libgcc_*` routines and its test reference
+  (an fdlibm transcription) uses them too; a host-double reference was one ulp off in 5,909 cases.
+  No existing native does host double arithmetic (checked). Rule added to the BRIEF.
+- **C05495 closed** (the w23 open note).
+- **C05495 untested:** prec 4/5 (`init_jk[4]` aliases `PIo2[0]` on all discs), jk < 0, nx = 0 and
+  the all-zero `iq` path that reads below the frame (padded, `// UNVERIFIED:`).
+- **Running failure totals:** older suites (runCallE3Tests, runShortB3Tests, ...) print the
+  cumulative failure count, so one failing new suite makes them look failed. Read the first
+  failing check in the full log. Noted in the BRIEF.
+- **C01699** follows C01700's tail-call context handling into C01770; no `selftimed`, like C01770.
+- **C03537** loops forever on a zero limit, as the original does; tests avoid it.
+- **Entry routine only:** C00058, C00160, C00732 and C06713 (gap ranges longer than the listing).
+- **C06713** forwards the whole a1 register to C00826, whose existing signature is `i32 a1`;
+  recheck C00826's width at 50%.
+- C00221's bound compares with bit 31 set and C06073's empty element walk are UNVERIFIED.
+
+## Previous offline integration
+
 Wave w23 adds 35 functions from three Sonnet slices: t58 (12 game: slot ramps, four percent
 reducers sharing one helper with C02814/C07306, word-by-mode, large object axis angles, cubic
 Bezier points on VU0, string slot packing, four-reference replacement, Cg list and time resets),
@@ -1219,10 +1247,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3234 of 7380 (43.82%) |
-| Native code bytes | 20.76% |
+| Native functions | 3259 of 7380 (44.16%) |
+| Native code bytes | 21.10% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w23 (t58, t59 and t60 (game, game, unknown): 35 natives - slot ramps and percent reducers, slot links, word-by-mode, large object axis angles, cubic bezier points, string slot packing, reference replacement, Cg list resets and hides, entry pool and vector teardown, LOD element reset, float steps, transition resolve, yaw basis, strchr, CIE info, fixunssfdi, vector, tree and record copies), 2026-12-17 |
+| Last merged wave | w24 (t61, t62 and t63 (lib, game, common): 25 natives - kernel_rem_pio2 (large-argument sin/cos reducer on the program's truncating soft doubles), stream seeks by slot and Cg flags, percent reducers, slot links, transition resolve call, entry record pair test, slot-kind blends, BGM player and TV effect virtuals, entry word pairs, six-plane classification, named heap allocs, path entries, cache entry reads, sorted name lookups, buffer releases, scene control virtual, named slots, heap node release), 2026-12-17 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
