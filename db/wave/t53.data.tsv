@@ -1,0 +1,19 @@
+name	zettai_addr	note	override
+GameHolder_t53	2cca6c	global word holding the game holder object pointer: C01677, C02819, C02823 (eigou-1 lui 0x2f / lw 0x7070), C07309 (mugen-1 lui 0x2f / lw -0x7044, eigou-2 lw -0x5f94); the same object as kData_GamePtr_2cca6c of wave t45	
+Global_C01681	2cca74	global pointer to the vector object (begin +4, end +8) destroyed by C01681 (zettai lui 0x2d / lw -0x358c)	
+Heap_C01681	2b6420	default heap object passed to C00024 by C01681 (lui 0x2b / addiu 0x6420 on zettai; same object as RepallocHeap_C03880)	
+Str_File_C01681	2dee68	source file string "common/repalloc.h" passed to C00024 by C01681 (lui 0x2e / addiu -0x1198 on zettai)	
+Str_C02066_SPECIAL_PARAMS	2e0ec0	section name "SPECIAL_PARAMS" opened by C02066	
+Str_C02066_SPATTACK_START_RANGE_MAX	2e0ed0	key text read by C02066	
+Str_C02066_SPATTACK_START_RANGE_MIN	2e0ef0	key text read by C02066	
+Str_C02066_SPATTACK_MAX_TIME	2e0f10	key text read by C02066	
+Str_C02066_SPATTACK_FIRE_ANGLE	2e0f28	key text read by C02066	
+Str_C02066_SPATTACK_START_LAG	2e0f40	key text read by C02066	
+Str_C02066_SPATTACK_FINISH_LAG	2e0f58	key text read by C02066	
+Param_C02066_SPATTACK_START_RANGE_MAX	2cd128	float written by C02066 (swc1 -0x2ed8 off lui 0x2d on zettai)	
+Param_C02066_SPATTACK_START_RANGE_MIN	2cd12c	float written by C02066	
+Param_C02066_SPATTACK_MAX_TIME	2cd130	float written by C02066	
+Param_C02066_SPATTACK_FIRE_ANGLE	2cd134	float written by C02066	
+Param_C02066_SPATTACK_START_LAG	2cd138	float written by C02066	
+Param_C02066_SPATTACK_FINISH_LAG	2cd13c	float written by C02066	
+Vtbl_C03509	2d5e08	vtable AdvMode::CParticleEffect (RTTI vtbl_AdvMode__CParticleEffect) stored at +0x18 by C03509 (lui 0x2d / addiu 0x5e08 on zettai)	

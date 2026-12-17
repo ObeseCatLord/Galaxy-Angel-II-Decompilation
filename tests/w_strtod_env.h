@@ -68,6 +68,22 @@ namespace tests
         }
 
         // Points reent + 0x4c at a table of Bigint free lists (size classes 0..9, six nodes each) built at pool.
+        // The normalisation tables Libgcc_udivdi3 / Libgcc_umoddi3 read when entered at their guest pc (as the strtol and
+        // strtoul guest bodies do): entry i is the bit width of i.
+        inline void seedDivisionTables()
+        {
+            const uint32_t udiv = t40::perDisc(0x4e6018u, 0x503be8u, 0x4e7cb8u, 0x512458u, 0x505078u);
+            const uint32_t umod = t40::perDisc(0x4e6118u, 0x503ce8u, 0x4e7db8u, 0x512558u, 0x505178u);
+            for (uint32_t i = 0; i != 256u; ++i)
+            {
+                uint8_t w = 0;
+                for (uint32_t v = i; v; v >>= 1)
+                    ++w;
+                *::ga2test::mem(udiv + i) = w;
+                *::ga2test::mem(umod + i) = w;
+            }
+        }
+
         inline void seedFreeLists(uint32_t reent, uint32_t pool)
         {
             t40::wr(reent, 0u);

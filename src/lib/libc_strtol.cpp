@@ -1,7 +1,10 @@
 #include "ga2gen.h"
 
 #include "ga2/data_addr.h"
+#include "ga2/ee.h"
 #include "ga2/libc_host.h"
+
+#include <cstring>
 
 GA2_BEGIN_DISC_NS
 using ::ga2::gptr;
@@ -256,25 +259,66 @@ namespace
         }
         return reent;
     }
+
+    // A call from C++ (any pc but the function's entry): the caller's whole register file, hi/lo, pc, branch_pc and
+    // delay-slot flag are saved, the argument registers and pc are set up as a guest caller would leave them, the single
+    // guest-entry implementation runs on the caller's own sp and ra, and the saved state is put back afterwards. Not
+    // restored when the call unwinds (a scheduler transfer): the frame is gone then.
+    struct NativeEntry
+    {
+        R5900Context *ctx;
+        __m128i regs[32];
+        uint64_t hi, lo;
+        uint32_t pc, branchPc;
+        bool inDelaySlot;
+
+        NativeEntry() : ctx(::ga2::g_env.ctx)
+        {
+            std::memcpy(regs, ctx->r, sizeof regs);
+            hi = ctx->hi;
+            lo = ctx->lo;
+            pc = ctx->pc;
+            branchPc = ctx->branch_pc;
+            inDelaySlot = ctx->in_delay_slot;
+        }
+        void arg(unsigned reg, uint32_t value) const
+        {
+            ::ga2::abi::setScalarReg(ctx->r[reg], word(value));
+        }
+        void arg64(unsigned reg, uint64_t value) const { ::ga2::abi::setScalarReg(ctx->r[reg], value); }
+        void enter(uint32_t target) const
+        {
+            ctx->pc = target;
+            ctx->in_delay_slot = false;
+        }
+        void restore() const
+        {
+            R5900Context *now = ::ga2::g_env.ctx;
+            std::memcpy(now->r, regs, sizeof regs);
+            now->hi = hi;
+            now->lo = lo;
+            now->pc = pc;
+            now->branch_pc = branchPc;
+            now->in_delay_slot = inDelaySlot;
+        }
+    };
+
+    bool atGuestEntry(uint32_t address)
+    {
+        const R5900Context *ctx = ::ga2::g_env.ctx;
+        return ctx && ctx->pc == address;
+    }
 } // namespace
 
-// orig zettai 0x26a300, mugen-1 0x285f08, mugen-2 0x26bdb0, eigou-1 0x292c88, eigou-2 0x286f78; cluster C05679
-// Converts a signed 64-bit long with the guest's character table, end pointer and errno.
-int64_t Libc_strtol_r(gptr<int32_t> reent, gptr<const char> string, gptr<gptr<const char>> end, int64_t base)
+// The guest-entry body: it reads its arguments from the guest registers and finishes as the stock code does (frame
+// popped, ra, pc and branch_pc at the JR), so it is only valid for a call at the function's guest entry.
+static int64_t strtolRGuestEntry()
 {
     constexpr uint32_t entry = kAddr_Libc_strtol_r;
     constexpr unsigned v0 = 2u, v1 = 3u, a0 = 4u, a1 = 5u, a2 = 6u, a3 = 7u;
     constexpr unsigned s0 = 16u, s1 = 17u, s2 = 18u, s3 = 19u, s4 = 20u, s5 = 21u, s6 = 22u, s7 = 23u;
     constexpr unsigned sp = 29u, fp = 30u, ra = 31u;
     auto *ctx = ::ga2::g_env.ctx;
-    if (!ctx || ctx->pc != entry)
-    {
-        gptr<const char> parsedEnd;
-        const auto result = host::strtol_r(reent, string, end.addr ? &parsedEnd : nullptr, base);
-        if (end.addr)
-            ::ga2::store<uint32_t>(end.addr, parsedEnd.addr);
-        return result;
-    }
 
     const auto get = [&](unsigned reg) { return static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[reg])); };
     const auto addr = [&](unsigned reg) { return static_cast<uint32_t>(get(reg)); };
@@ -439,50 +483,82 @@ int64_t Libc_strtol_r(gptr<int32_t> reent, gptr<const char> string, gptr<gptr<co
     return result;
 }
 
+// orig zettai 0x26a300, mugen-1 0x285f08, mugen-2 0x26bdb0, eigou-1 0x292c88, eigou-2 0x286f78; cluster C05679
+// Converts a signed 64-bit long with the guest's character table, end pointer and errno. Entered as the guest function
+// (ctx->pc at its entry) it reads a0-a3 and finishes as the original; called from C++ it parses the typed arguments and
+// leaves the caller's guest state as it was.
+int64_t Libc_strtol_r(gptr<int32_t> reent, gptr<const char> string, gptr<gptr<const char>> end, int64_t base)
+{
+    if (atGuestEntry(kAddr_Libc_strtol_r))
+        return strtolRGuestEntry();
+    const NativeEntry saved;
+    saved.arg(4u, reent.addr);
+    saved.arg(5u, string.addr);
+    saved.arg(6u, end.addr);
+    saved.arg64(7u, static_cast<uint64_t>(base));
+    saved.enter(kAddr_Libc_strtol_r);
+    const int64_t result = strtolRGuestEntry();
+    saved.restore();
+    return result;
+}
+
 // orig zettai 0x26a538, mugen-1 0x286140, mugen-2 0x26bfe8, eigou-1 0x292ec0, eigou-2 0x2871b0; cluster C05680
-// Converts using the current guest reentrancy structure.
+// Converts using the current guest reentrancy structure; called from C++ it parses the typed arguments and leaves the
+// caller's guest state as it was.
 int64_t Libc_strtol(gptr<const char> string, gptr<gptr<const char>> end, int64_t base)
 {
-    const auto reent = gptr<int32_t>(::ga2::load<uint32_t>(kData_ReentVar));
-    constexpr uint32_t entry = kAddr_Libc_strtol;
-    if (auto *ctx = ::ga2::g_env.ctx; ctx && ctx->pc == entry)
+    if (atGuestEntry(kAddr_Libc_strtol))
     {
-        constexpr unsigned v0 = 2u, v1 = 3u, a0 = 4u, a1 = 5u, a2 = 6u, a3 = 7u, sp = 29u, ra = 31u;
-        const auto get = [&](unsigned reg) { return static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[reg])); };
-        const auto put = [&](unsigned reg, uint64_t value) {
-            ctx->r[reg] = _mm_unpacklo_epi64(_mm_cvtsi64_si128(value), _mm_srli_si128(ctx->r[reg], 8));
-        };
-        const uint32_t frame = static_cast<uint32_t>(get(sp)) - 16u;
-        put(sp, word(frame));
-        put(v1, (kData_ReentVar + 0x8000u) & 0xffff0000u);
-        ::ga2::store<uint64_t>(frame, get(ra));
-        put(v0, get(a1));
-        put(a1, get(a0));
-        put(a0, word(reent.addr));
-        put(ra, ::ga2::load<uint64_t>(frame));
-        put(a3, get(a2));
-        put(a2, get(v0));
-        put(sp, word(frame + 16u));
-        ctx->branch_pc = entry + 0x24u;
-        ctx->pc = kAddr_Libc_strtol_r;
-        ctx->in_delay_slot = false;
+        prepareGuestLongTail<kAddr_Libc_strtol, kAddr_Libc_strtol_r>();
+        return strtolRGuestEntry();
     }
-    return Libc_strtol_r(reent, string, end, base);
+    const NativeEntry saved;
+    saved.arg(4u, string.addr);
+    saved.arg(5u, end.addr);
+    saved.arg64(6u, static_cast<uint64_t>(base));
+    saved.enter(kAddr_Libc_strtol);
+    prepareGuestLongTail<kAddr_Libc_strtol, kAddr_Libc_strtol_r>();
+    const int64_t result = strtolRGuestEntry();
+    saved.restore();
+    return result;
 }
 
 // orig zettai 0x26a568, mugen-1 0x286170, mugen-2 0x26c018, eigou-1 0x292ef0, eigou-2 0x2871e0; cluster C05681
 // Converts an unsigned 64-bit long with the guest's character table, end pointer and errno.
-uint64_t Libc_strtoul_r(gptr<int32_t>, gptr<const char>, gptr<gptr<const char>>, int64_t)
+uint64_t Libc_strtoul_r(gptr<int32_t> reent, gptr<const char> string, gptr<gptr<const char>> end, int64_t base)
 {
-    return parseGuestLong<true>();
+    if (atGuestEntry(kAddr_Libc_strtoul_r))
+        return parseGuestLong<true>();
+    const NativeEntry saved;
+    saved.arg(4u, reent.addr);
+    saved.arg(5u, string.addr);
+    saved.arg(6u, end.addr);
+    saved.arg64(7u, static_cast<uint64_t>(base));
+    saved.enter(kAddr_Libc_strtoul_r);
+    const uint64_t result = parseGuestLong<true>();
+    saved.restore();
+    return result;
 }
 
 // orig zettai 0x26a798, mugen-1 0x2863a0, mugen-2 0x26c248, eigou-1 0x293120, eigou-2 0x287410; cluster C05682
-// Tail-enters the unsigned parser using the default guest reentrancy structure.
+// Tail-enters the unsigned parser using the default guest reentrancy structure. Called from C++ it parses the typed
+// arguments and leaves the caller's guest state as it was.
 uint64_t Libc_strtoul(gptr<const char> string, gptr<gptr<const char>> end, int64_t base)
 {
-    const auto reent = prepareGuestLongTail<kAddr_Libc_strtoul, kAddr_Libc_strtoul_r>();
-    return Libc_strtoul_r(reent, string, end, base);
+    if (atGuestEntry(kAddr_Libc_strtoul))
+    {
+        prepareGuestLongTail<kAddr_Libc_strtoul, kAddr_Libc_strtoul_r>();
+        return parseGuestLong<true>();
+    }
+    const NativeEntry saved;
+    saved.arg(4u, string.addr);
+    saved.arg(5u, end.addr);
+    saved.arg64(6u, static_cast<uint64_t>(base));
+    saved.enter(kAddr_Libc_strtoul);
+    prepareGuestLongTail<kAddr_Libc_strtoul, kAddr_Libc_strtoul_r>();
+    const uint64_t result = parseGuestLong<true>();
+    saved.restore();
+    return result;
 }
 
 GA2_END_DISC_NS

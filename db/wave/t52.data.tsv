@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+GamePtr_C01656	2cca6c	global word holding the game object pointer (slot table at +0x178; C01656, C02817, C02820, C07136)	
+TblPtr_C01136	-	global word holding a pointer to a word table (C01136, mugen-1 address 2d93b0; eigou-1 and eigou-2 have it elsewhere)	mugen-1=2d93b0
+Tbl_C06728	-	four words, two index pairs of C06728 (zettai and mugen-2 only)	zettai=2dd5e8,mugen-2=2df1e8

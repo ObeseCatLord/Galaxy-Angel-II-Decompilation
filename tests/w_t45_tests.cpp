@@ -1,5 +1,7 @@
 // Art-free synthetic tests for wave t45; expected values are worked out by hand from the instruction listings.
 #include "ga2gen.h"
+#include "w_t36_support.h"
+#include "w_strtod_env.h"
 
 #include <cmath>
 #include <cstdint>
@@ -219,6 +221,17 @@ namespace tests
         // C04187: integer token reader
         {
             ::ga2test::installArena();
+            // Libc_strtol runs its guest body on the caller's stack and charges scheduler time: serve the
+            // calls from a context with a valid sp inside a runtime
+            struct RestoreCtx
+            {
+                R5900Context *old = ::ga2::g_env.ctx;
+                ~RestoreCtx() { ::ga2::g_env.ctx = old; }
+            } restoreCtx; // later suites run without a served context
+            R5900Context &served = ::ga2test::installContext();
+            served.r[29] = _mm_cvtsi64_si128(static_cast<int64_t>(0x01ff0000));
+            ::t36test::RuntimeScope scope(served);
+            strtodenv::seedDivisionTables();
             // the character class table (entry c + 1 for character c) and the reentrancy structure
             uint8_t *table = ::ga2test::mem(kData_CtypeTable - 1);
             for (int c = 9; c <= 13; ++c)

@@ -1,0 +1,2 @@
+cluster	reason
+C05029	blocking WaitSema (parks the thread: the existing semaphore callers are selftimed natives that mirror the JAL continuation and the fiber park) followed by DMA tag packing and direct stores to the D4 registers 0x1000b410/20/30 and a tail call that writes D4_CHCR; same family as the skipped C05080/C05087 (IPU DMA register writes and semaphore syscalls), no hardware fixture can run it, left for the coordinator hardware gate

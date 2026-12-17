@@ -14,6 +14,36 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w21 adds 34 functions from three Sonnet slices and fixes the integer parsers: t52 (11 game:
+own text lines, slot pages, primary-range and pair-bit tests, selectors, span checks, slot links,
+percent-based stream seeks, inverse view matrix, script records C04188), t53 (12 game: nearest
+records, mean of found words, slot relinks, weighted picks, rotated references, Idx non-negative
+ints, node-vector teardown, particle effects, special params, list span sums) and t54 (11: five
+hinted map inserts sharing one template, 8-byte vector insert, member teardown, expf wrapper,
+`Libgcc_InitRegSizeTable`, `Libc_floor`, `Libc_scalbn`). Gate scan, five-disc binding comparison
+and 7,443,761 unit checks with 0 failures on runtime ccb3529.
+
+- **strtoul/strtol fixed:** `Libc_strtoul`/`_r` read guest a0..a3 like strtod did, and
+  `Libc_strtol`/`_r` served C++ calls with the host strtol_r (glibc differs from newlib on
+  "0x"/"0xg" and does not write the dead frame). All four now use the strtod design: guest entry
+  unchanged; C++ calls save the register file, hi/lo, pc, branch_pc and delay flag, load the typed
+  arguments, run the guest body on the caller's sp/ra and restore (tests/w_strtoul_typed_tests.cpp,
+  whole-arena comparison against guest entry). C04108 can now be translated.
+- **Test fixture rule:** a native that reaches strtol/strtoul/strtod now runs guest bodies that
+  charge scheduler time and call the libgcc divisions. Its unit test needs a served context with a
+  valid sp, a `t36test::RuntimeScope`, and `strtodenv::seedDivisionTables()` (tests/w_strtod_env.h);
+  restore `g_env.ctx` afterwards, because natives spin whenever a context is installed and
+  `spin()` is fatal without a runtime. C04187 (t45) and C04188 (t52) tests were updated in w21.
+- **C02577 fixed** (master 7ddbd33): it now returns the f0 float (`f32(gptr<void> self)`); v0
+  still holds the pointer on the guest path. C02563 uses the result directly.
+- C05029 skipped (WaitSema plus direct IPU DMA register stores, same family as C05080/C05087:
+  needs the hardware fixture). C01346 is still open (three code families, about 600 lines; give
+  it a translator of its own).
+- UNVERIFIED: C02817/C02820/C07309 divide-by-zero `break` continuations, C01015's null-buffer
+  skip, C01681's object == 0 branch, C01136's unsigned-conversion branch.
+
+## Previous offline integration
+
 Wave w20 adds 37 functions from four Sonnet slices: t48 (12 game: Cg pair switches and timers, Idx
 settings loaders C02081/C02098, reference lists with four per-disc layouts, fan vertices, text line
 counts), t49 (12 common: word ranges, base names, named entries, type-4 nodes, cache reads, VU0
@@ -54,7 +84,7 @@ parameters, ASN VM init). Gate scan, five-disc binding comparison and 6,768,869 
   pointers; unit tests had called it directly. Translators now check that the integer parameters
   map to the registers the listing reads. The gate scan rejects changed names rows inside a slice,
   so such corrections land on master as their own commit.
-- **C02577 (w_short_b4.cpp) open:** its guest path leaves the record pointer in v0 and the float in
+- **C02577 (w_short_b4.cpp), fixed in master 7ddbd33:** its guest path leaves the record pointer in v0 and the float in
   f0, but the readable path returns the float bits as the u32 result. C02563 (t44) relies on the
   readable meaning; a native caller wanting v0 would get the float. Give it an `f32` result.
 - C04108 skipped: `Libc_strtoul`/`Libc_strtoul_r` read guest a0..a3 like strtod did (fix in progress
@@ -1135,10 +1165,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3140 of 7380 (42.55%) |
-| Native code bytes | 19.56% |
+| Native functions | 3174 of 7380 (43.01%) |
+| Native code bytes | 20.04% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w20 (t48, t49, t50 and t51 (game, common, axl, game): 37 natives - Cg pairs and timers, Idx settings, reference lists, fan vertices, base names, look-at basis, sound-source RTTI, AXL packet and view-row builders, PLG vertex packets, group and selection reference updates), 2026-12-17 |
+| Last merged wave | w21 (t52, t53 and t54 (game, game, unknown) plus the strtoul/strtol fix: 34 natives - text lines, slot pages, selectors, inverse views, script records, nearest records, weighted picks, particle effects, special params, hinted map inserts, 8-byte vector insert, floor, scalbn, register size table; Libc_strtoul and Libc_strtol parse typed arguments on native calls), 2026-12-17 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

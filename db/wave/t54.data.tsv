@@ -1,0 +1,8 @@
+name	zettai_addr	note	override
+Label_VecAux8	2b64b0	pointer to the allocation name string of the 8 byte element vector insert (C06064; also read by C00048)	
+File_Repalloc_2d7478	2d7478	common/repalloc.h file string (C06064)	
+Tbl_RegSize	82fc18	byte table filled by init_reg_size_table (C05521): 0x7a entries, register class sizes	
+Val_RegSizeReady	2d1d00	word set to 1 by init_reg_size_table (C05521)	
+Val_FloorHuge	-	double added to x before the inexact test of floor (C05502; absent on zettai and mugen-2)	mugen-1=502aa0
+Val_ScalbnTiny	-	double tiny of scalbn, the underflow factor (C05503; absent on zettai and mugen-2)	mugen-1=502ac8
+Val_ScalbnHuge	-	double huge of scalbn, the overflow factor (C05503; absent on zettai and mugen-2)	mugen-1=502ad0

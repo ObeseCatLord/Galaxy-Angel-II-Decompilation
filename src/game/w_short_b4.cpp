@@ -383,8 +383,8 @@ void C02000(gptr<void> self)
 
 #if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
 // orig mugen-1 0x001afe58, eigou-1 0x001b5920, eigou-2 0x001b09f0; cluster C02577
-// Loads the record pointer and the float word at its +0xd4 delay-slot address.
-uint32_t C02577(gptr<void> self)
+// Loads the record pointer (left in v0) and returns the float at its +0xd4 (f0, loaded in the delay slot).
+float C02577(gptr<void> self)
 {
     auto *ctx = ::ga2::g_env.ctx;
     if (ctx && ctx->pc == kAddr_C02577)
@@ -393,9 +393,9 @@ uint32_t C02577(gptr<void> self)
         put(ctx, 2, sx(pointer));
         ctx->f[0] = at<float>(pointer + 0xd4u);
         ret(ctx, kAddr_C02577 + 4u, true);
-        return static_cast<uint32_t>(gpr(ctx, 2));
+        return ctx->f[0];
     }
-    return field<uint32_t>(gptr<void>(field<uint32_t>(self, 0x60u)), 0xd4u);
+    return field<float>(gptr<void>(field<uint32_t>(self, 0x60u)), 0xd4u);
 }
 #endif
 

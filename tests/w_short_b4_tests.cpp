@@ -223,9 +223,12 @@ namespace tests
             setReg(ctx, 4, kSelf);
             put32(kSelf + 0x60u, kTable);
             put32(kTable + 0xd4u, 0x80000001u);
-            GA2T_CHECK(C02577(gptr<void>(kSelf)) == kTable);
+            GA2T_CHECK(floatBits(C02577(gptr<void>(kSelf))) == 0x80000001u);
             GA2T_CHECK(reg(ctx, 2) == kTable && floatBits(ctx.f[0]) == 0x80000001u);
             GA2T_CHECK(ctx.branch_pc == kAddr_C02577 + 4u);
+            // readable path (not at the entry pc): the same float
+            ctx.pc = 0x00123450u;
+            GA2T_CHECK(floatBits(C02577(gptr<void>(kSelf))) == 0x80000001u);
         }
 #endif
 

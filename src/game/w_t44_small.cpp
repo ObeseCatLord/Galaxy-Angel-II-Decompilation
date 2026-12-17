@@ -239,7 +239,7 @@ uint32_t Game_StepFadeOut_C02563(gptr<void> self, uint64_t target)
     f20 = ::ga2::fdivS(f20, ::ga2::floatFromBits(0x41200000u));
     Game_StoreFloatToObjectD4_C02576(gptr<void>(field<uint32_t>(self, 0x10)), f20);
     field<float>(self, 0x3C) = f20;
-    f0 = ::ga2::floatFromBits(C02577(gptr<void>(field<uint32_t>(self, 0x10))));
+    f0 = C02577(gptr<void>(field<uint32_t>(self, 0x10)));
     if (!(::ga2::floatFromBits(0x3F666666u) < f0))
         return 0u;
     f20 = ::ga2::floatFromBits(0x3F800000u);
