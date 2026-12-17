@@ -152,7 +152,7 @@ namespace tests
                 at<float>(P + 4u * i) = c.p[i];
                 at<float>(D + 4u * i) = c.d[i];
             }
-            const float r = Game_RayTriangleDistance_C01789(c.limit, gptr<void>(M), gptr<float>(P), gptr<float>(D));
+            const float r = Game_RayTriangleDistance_C01789(c.limit, 0u, gptr<void>(M), gptr<float>(P), gptr<float>(D));
             GA2T_CHECK(bitsOf(r) == bitsOf(c.expect));
         }
         return counters().failures - before;

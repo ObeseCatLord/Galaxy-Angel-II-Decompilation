@@ -1,0 +1,9 @@
+name	zettai_addr	note	override
+Vtbl_CModelManager	2d3ee0	vtbl_CModelManager stored at +0x44 by C00416 (lui 0x2d / addiu 0x3ee0 on zettai; db/classes.tsv CModelManager vtable; name from the program's symbols)	
+Ptr_RA_DrawObj_Name	2b6668	pointer word loaded as the name argument of the C00022 call in C00416 (string RA_DrawObj; lui 0x2b / lw 0x6668 on zettai)	
+Str_C00078_file	2d8518	source-file string passed to C00024 by C00078 (lui 0x2e / addiu -0x7ae8 on zettai)	
+Str_C00926_file	2dc088	source-file string passed to C00024 by C00926 (lui 0x2e / addiu -0x3f78 on zettai)	
+Pool_C00573	2b6690	fixed memory pool object allocated from by C00573 (lui 0x2b / addiu 0x6690 on zettai)	
+Ptr_C00859_Holder	2badf0	pointer word to an object whose word +4 leads to the vector read by C00859 (lui 0x2c / addiu -0x5210 on zettai)	
+Str_C00030_prefix	2d7430	string copied first into the 16 byte name by C00030 (lui 0x2d / addiu 0x7430 on zettai)	
+Str_C00030_default	2d7418	default suffix string of the name built by C00030 when no tag is given (lui 0x2d / addiu 0x7418 on zettai)	

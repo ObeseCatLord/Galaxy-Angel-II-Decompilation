@@ -14,6 +14,32 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w19 adds 45 functions from four Sonnet slices: t44 (9 game: Idx parameter loaders C02012 and
+C03039, orbit and look-at matrices, fade and blend steps, slot references, tree-vector teardown),
+t45 (12 game: grouped lookups, random floats, record copies, slot angles, ray hits, stream triples,
+Cg list steps, integer tokens), t46 (12: seven FixString/pair map insert-unique instantiations,
+fill-insert, pool and member releases, `Libc_ieee754_expf`) and t47 (12 common: model manager,
+table and vector teardown, range nodes, sub-heaps, nearest-entry select, vector length, view
+parameters, ASN VM init). Gate scan, five-disc binding comparison and 6,768,869 unit checks with
+0 failures on runtime ccb3529.
+
+- **C01789 signature fixed** (master 8171d60, before the merge): the listing never reads a0 and
+  takes m, p and d in a1-a3; the signature gained the unused word (`f32(f32 limit, u32 unused,
+  gptr<void> m, gptr<f32> p, gptr<f32> d)`). A guest call through the old thunk passed the wrong
+  pointers; unit tests had called it directly. Translators now check that the integer parameters
+  map to the registers the listing reads. The gate scan rejects changed names rows inside a slice,
+  so such corrections land on master as their own commit.
+- **C02577 (w_short_b4.cpp) open:** its guest path leaves the record pointer in v0 and the float in
+  f0, but the readable path returns the float bits as the u32 result. C02563 (t44) relies on the
+  readable meaning; a native caller wanting v0 would get the float. Give it an `f32` result.
+- C04108 skipped: `Libc_strtoul`/`Libc_strtoul_r` read guest a0..a3 like strtod did (fix in progress
+  on decomp-strtoul). C04500 (t47) stores code addresses inside non-native C04511 as per-disc
+  literals (no kAddr_ for a non-native). C05490 has one unreachable fall-through marked UNVERIFIED.
+- Multi-routine clusters with only the entry routine native: C06353, C00552.
+- C01128 and C01030 are with a single-function translator (t51); C01346 is still open.
+
+## Previous offline integration
+
 Wave w18 adds 34 functions from three Sonnet slices and fixes `Libc_strtod`: t41 (15 game:
 reference and colour updates, weapon vector pushes, large-object resets, Idx and list helpers),
 t42 (11 game: Cg fade state, axis scales, random float rows, LCG range, swing targets, small
@@ -45,7 +71,7 @@ Shift-JIS paths, VU0 geometry and look-at, rect scaling, tree visit, BGM table t
 streams, Idx tables). Gate scan, five-disc binding comparison and 6,742,228 unit checks with
 0 failures on runtime ccb3529.
 
-- **Open bug (blocks native callers):** `Libc_strtod` reads its arguments from guest registers
+- **Open bug (fixed in w18):** `Libc_strtod` reads its arguments from guest registers
   a0..a2, and only the guest-entry paths of CIdxRead_GetFloatFromKey_C00267 (w15) and
   CIdxRead_GetFloatsFromIdx_C00243 (w17) set them. Their readable paths therefore parse nothing
   when called from native code. No native caller exists yet; C02012 was skipped for this reason.
@@ -1084,10 +1110,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3058 of 7380 (41.44%) |
-| Native code bytes | 18.03% |
+| Native functions | 3103 of 7380 (42.05%) |
+| Native code bytes | 18.85% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w18 (t41, t42, t43 and the strtod fix (game, game, common, lib): 34 natives - reference updates, vector pushes, Idx and list helpers, Cg fades, random rows, swing targets, pool pages, plane intersection, ARZ open; Libc_strtod now parses typed arguments on native calls), 2026-12-16 |
+| Last merged wave | w19 (t44, t45, t46 and t47 (game, game, unknown, common): 45 natives - Idx parameter loaders (C02012 now native), orbit and look-at matrices, slot references, ray hits, angle slots, string-map inserts, expf, view parameters, sub-heaps, ASN VM init), 2026-12-16 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

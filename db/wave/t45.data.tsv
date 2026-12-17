@@ -1,0 +1,6 @@
+name	zettai_addr	note	override
+GamePtr_2cca6c	2cca6c	global pointer to the game object (lui 0x2f / lw 0x7070 on eigou-1 = 0x2f7070); read by C01676 and C02826	
+GlobalObjPtr_C02726	-	global pointer to an entry object read by C02726 (mugen-1 lui 0x2f / lw -0x6528, eigou-1 lw 0x7b88, eigou-2 lw -0x5478)	mugen-1=2e9ad8,eigou-1=2f7b88,eigou-2=2eab88
+Tbl_C02726	-	two word pairs (16 bytes) C02726 copies a pair of to +0x198/+0x1a0 (lui 0x51 + -0x6d50 mugen-1, +0x7b38 eigou-1, -0x58d0 eigou-2)	mugen-1=5092b0,eigou-1=517b38,eigou-2=50a730
+OutputGlobalPtr_2b6640	2b6640	global pointer (lui 0x2d / lw 0x2b40 on mugen-1) to an object whose +0xc word names the record Game_StoreTriples_C02945 fills; read by C02806	
+Tbl_C04010	2e5f88	11 pairs (i32 key, i32 value) = 0x58 bytes that C04010 copies to its frame and searches (lui 0x2e + 0x5f88 on zettai; mugen-2 0x2e7c28, mugen-1 0x303718, eigou-2 0x304b98, eigou-1 0x311f58)	

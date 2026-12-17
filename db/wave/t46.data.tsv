@@ -1,0 +1,7 @@
+name	zettai_addr	note	override
+Label_FlyerVec	2cd124	pointer to the name string RA:FlyerVec (C06448)	
+File_Repalloc_2e0e78	2e0e78	common/repalloc.h file string (C06448)	
+Tbl_ExpfHalf	-	float pair {0.5, -0.5} added before the truncation of x/ln2 (C05490, absent on zettai and mugen-2)	mugen-1=5023f0
+Tbl_ExpfLn2Hi	-	float pair {ln2 high part, its negation} (C05490)	mugen-1=502400
+Tbl_ExpfLn2Lo	-	float pair {ln2 low part, its negation} (C05490)	mugen-1=502408
+Val_ExpfOverflow	-	float returned when x is above the overflow threshold (C05490)	mugen-1=502428

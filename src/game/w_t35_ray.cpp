@@ -15,12 +15,12 @@ namespace
 
 // orig zettai 0x00167958, mugen-1 0x00172340, mugen-2 0x001693f8, eigou-1 0x00176010, eigou-2 0x00172e60; cluster C01789
 // descriptive name: distance along a ray to a triangle given by an inverse basis. m holds the basis rows at +0x00, +0x10 and
-// +0x20 (three floats each) and the origin at +0x30; p is the ray origin, d its direction; limit (f12) is the largest distance.
+// +0x20 (three floats each) and the origin at +0x30 (m arrives in a1, p in a2, d in a3; a0 is not read); p is the ray origin, d its direction; limit (f12) is the largest distance.
 // With a = row 3 . d and b = row 3 . (p - origin) the ray is parallel when a lies within 1e-6 of zero; otherwise
 // t = -b / a must exceed 1e-5 and not exceed limit + 1e-5, and the barycentric pair (u, v) of the point must be non-negative
 // with u + v <= 1. Returns t, else -1.0. The double compares and the one double add are the soft-float natives (Libgcc_*);
 // the three double constants are the rodata words -1e-6, +1e-6 and 1e-5 (kData_Double_2e01d0 / d8 / e0).
-float Game_RayTriangleDistance_C01789(float limit, gptr<void> m, gptr<float> p, gptr<float> d)
+float Game_RayTriangleDistance_C01789(float limit, uint32_t /*unused: a0 is not read*/, gptr<void> m, gptr<float> p, gptr<float> d)
 {
     auto mf = [&](uint32_t off) { return field<float>(m, off); };
     auto pf = [&](uint32_t i) { return at<float>(p.addr + 4u * i); };
