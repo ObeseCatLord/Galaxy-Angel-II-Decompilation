@@ -1,0 +1,1 @@
+C05369	Sce_mceDecEccAll: the test failed on every damaged block inside the counted range (result 0 instead of -1, data not repaired) while clean buffers, the block count and damaged blocks past the count passed; cause not found within 5 attempts (suspect the test setup of the ECC encode/damage, the native follows the listing); source, names row and test removed

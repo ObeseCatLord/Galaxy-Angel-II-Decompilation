@@ -14,6 +14,35 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w31 adds 54 functions from five unlock-ranked Sonnet slices: t90 (11: slot keys and pairs, file cache pairs, list
+value sums, AXL pending stream entries, `CReferManager_CSLGModelColData_vfn_1`, record vector ranges, node amounts, and
+the vector fill inserts C06618, C06643 and C06112), t91 (12: slot objects and headers, free node chains, projected item
+filters, two-vector singletons, slot values by key, int map payloads, slot pages, active entries, `_search_svdata`,
+MPEG error print, `_sceSnprintf_pf` with typed variadic arguments), t92 (11: MPEG IPU picture helpers `_rix_011`,
+`_rix_111`, `_ri0_111`, `_ri0_011`, masked record finds, `sceSifAddRebootNotifyHandler`, `_sceFs_Rcv_Intr`, script
+scene resets, node loop skips, SPU channel volumes, stream file ids), t93 (9: sound queue strings, long data and
+multichannel pitch, staffroll constant retries, `sceCdPOffCallback`, mce align and password, bus clock ticks) and t94
+(11: inverse views, Cg start by flag, weighted post effects, stream seeks, reference pairs, MIH file ids, sound data and
+group volumes, byte event queue with iSignalSema). Gate scan, five-disc binding comparison and 23,260,161 unit checks with
+0 failures on runtime ccb3529.
+
+- **Missing clusters:** C05313's region holds six more entry points with no cluster row (zettai 0x256a10, 0x256ab0,
+  0x256b60, 0x256c40, 0x256d28, 0x256e00); C05313, C06030 and C04396's cluster sizes span more than one function, and
+  C00661/C00712 (w22) are the same kind of gap. They can never be claimed until clusters.tsv gets rows for them.
+- **Dossier gaps:** C05312..C05315 had no listing (the code lives inside a neighbouring entry's generated file); t92
+  rebuilt them from generated52. C05349's listing stopped after 10 of 44 instructions; t93 disassembled the ELFs.
+- **C00004 blocked by debt:** it calls `Libc_Memalign`, a register-only native, so a C++ call would pass nothing.
+  Converting the newlib allocator natives to typed arguments is the first register-only debt worth paying.
+- **Return values to revisit:** t89's C06626/C06627/C06628 are `void` but leave the destination cursor in v0, which
+  C06618 uses (t90 recomputes it); consider `u64` returns.
+- **C04373** retries its copy while an interrupt handler sets a byte during the call: faithful, not a memory spin.
+- **Open:** C05369 `mceDecEccAll` (damaged blocks not repaired in the test; cause not found in five attempts),
+  C05276 `_ch3dmaCSC`, C05277 `_ch4dma`, C05794 `VSync`, C06596 (not attempted), plus the w29/w30 list.
+- UNVERIFIED: C04454 reads a stream-info byte the callee leaves unwritten for out-of-range streams (stale stack in the
+  original); C04006's C04538 call and C03225's visit order are not observable.
+
+## Previous offline integration
+
 Wave w30 adds 56 functions from five unlock-ranked Sonnet slices: t85 (11, including C05846 `sceSnprintf`, now native
 on the t80 test function table with typed variadic arguments and tested against guest entry; EE DTS sound init with six
 buffered prints, `PowerOffCB`, `Sce_mceDecEcc`, typed member visits with three disc layouts, owned object map clears,
@@ -1412,10 +1441,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3534 of 7380 (47.89%) |
-| Native code bytes | 23.61% |
+| Native functions | 3588 of 7380 (48.62%) |
+| Native code bytes | 24.22% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w30 (t85 to t89 (mixed, unlock-ranked): 56 natives - sceSnprintf on the test function table, chain counts, flagged child walks, count shrinking, EE DTS sound init, PowerOffCB, mceDecEcc, typed member visits, owned object map clears, stream info, record vector assign, slot object resets, linked node finds, word range walks, tree vector singletons, gauge steps, keyed slot words, string read deletes, AXL clump entries and page counts, MIH info, random link directions, sorted node holders, scene object resets, timed transitions, table entry fetches, dual prime vectors, add-ref images, bucket table release, three vector fill and aux inserts, record copies and fills, aligned block layout, scaled table pairs, free stream finds, add_fdes, cdvd callbacks and exit, ref image copies, slot phase vectors, entry flag clears and lookups, free node pops, Hermite basis, slot page reapply, keyed entry values, six-plane classification), 2026-12-18 |
+| Last merged wave | w31 (t90 to t94 (mixed, unlock-ranked): 54 natives - slot keys and pairs, file cache pairs, list sums, AXL stream entries, CSLGModelColData refer manager, record vector ranges, node amounts, three vector fill inserts including C06112, slot objects and headers, free node chains, projected item filters, two-vector singletons, slot values, int map payloads, slot pages, active entries, _search_svdata, MPEG error print, _sceSnprintf_pf, MPEG IPU picture helpers _rix_011 _rix_111 _ri0_111 _ri0_011, masked records, reboot notify handler, _sceFs_Rcv_Intr, script scene resets, node loop skips, SPU volumes, stream file ids, sound queue strings, long data and pitch, staffroll constants, cdvd power-off callback, mce align and password, bus clock ticks, inverse views, Cg start by flag, weighted post effects, stream seeks, reference pairs, MIH file ids, sound data and group volumes, byte event queue), 2026-12-18 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

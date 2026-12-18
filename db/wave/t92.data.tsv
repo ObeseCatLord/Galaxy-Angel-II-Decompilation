@@ -1,0 +1,13 @@
+name	zettai_addr	note	override
+GamePtr_2cca6c_t92	2cca6c	global pointer to the game object (lui 0x2f / lw 0x7070 on eigou-1 = 0x2f7070); read by C02931 (eigou-1 only)	
+Str_2e81f0_t92	2e81f0	">>>>> Error: SOUND_SetFindStreamFile_ID\n" printed by C04397
+Str_2e7108_t92	2e7108	"Stream Channel (%d) out of range\n" printed by C04397
+Str_2e6c18_t92	2e6c18	"Call SOUND_SetMaxStreamLimit to allow more\n" printed by C04397
+Str_2e8080_t92	2e8080	"SOUND_GetChannelSPUVolume\n" printed by C04396
+Str_2e80a0_t92	2e80a0	"SPU Channel %d out of range\n" printed by C04396
+Str_2e6da0_t92	2e6da0	"Must range from 0-47\n" printed by C04396
+Table_2d19c8_t92	2d19c8	ten 16 byte records (value, mask) searched by C05278
+Word_2d25c0_t92	2d25c0	flag word: the record number is taken from the argument only when it is not 0 (C05889)
+Word_2d25b8_t92	2d25b8	record number stored by C05889
+Words_2d2538_t92	2d2538	0x20 word table of semaphore ids; a negative code clears its entry (C05889)
+Records_833100_t92	833100	table of 0x440 byte receive records read by C05889 (through the uncached view)

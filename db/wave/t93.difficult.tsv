@@ -1,0 +1,2 @@
+C05277	_ch4dma (SDK symbol match): writes the DMAC registers (0x1000e010 D_STAT, channel 4 MADR/QWC/CHCR) and issues sync/ei; hardware register access the unit tests cannot model (and the dossier listing is truncated)
+C05794	VSync (SDK symbol match): DIntr, writes 0x1000f000 (INTC_STAT) and then spins on that register (wait loop on hardware), tail jump to EIntr; a hardware spin the unit tests cannot model

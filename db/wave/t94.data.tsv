@@ -1,0 +1,17 @@
+name	zettai_addr	note	override
+Str_2e75a0_t94	2e75a0	format string of the first diagnostic of C04323 (SOUND_GetMIHFileID)	
+Str_2e72f8_t94	2e72f8	format string of the second diagnostic of C04323 (header file count)	
+Str_2e7318_t94	2e7318	format string of the third diagnostic of C04323 (requested ID)	
+Half_2ce120_t94	2ce120	halfword compared with 1 by C04334 (queue full flag)	
+Word_2ce3e0_t94	2ce3e0	entry counter of the halfword queue appended to by C04334	
+Buf_7ec200_t94	7ec200	halfword queue appended to by C04334	
+Str_2e6b20_t94	2e6b20	first diagnostic format of C04334 (Error: SOUND_AddData)	
+Str_2e6b38_t94	2e6b38	second diagnostic format of C04334 (RPC buffer full)	
+Str_2e7938_t94	2e7938	first diagnostic format of C04352 (Error: SOUND_GetGroupMasterVolume)	
+Str_2e7960_t94	2e7960	second diagnostic format of C04352 (group value not a master group number)	
+Table_2ce3d0_t94	2ce3d0	halfword table (first volume of each master group) read by C04352	
+Table_2ce3d8_t94	2ce3d8	halfword table (second volume of each master group) read by C04352	
+Word_2d2524_t94	2d2524	enable word tested by C05824	
+Word_8300a0_t94	8300a0	semaphore id signalled by C05824	
+Word_8300ac_t94	8300ac	event ring counter of C05824	
+Buf_8300b0_t94	8300b0	event ring of C05824 (two byte records: 1, value)	

@@ -1,0 +1,8 @@
+name	zettai_addr	note	override
+Word_2cd9a8_t90	2cd9a8	pointer word of the file cache pair object created on first use by C03241 (lui 0x2d / addiu -0x2658 on zettai)	
+State_7f6400_t90	7f6400	base of the stream entry state read by C04454: +0x1a8 entry array, +0x1b4 stream number, +0x1d0 pending entry index, +0x1e8 start ticks	
+Heap_2b6420_t90	2b6420	default heap object passed to C00024 by C06320 and C06618 (common/repalloc.h)	
+File_2dee68_t90	2dee68	source-file string (common/repalloc.h) passed to C00024 by C06320 (line 0x86)	
+Word_2cdb88_t90	2cdb88	label string pointer word read by C06618 (the name argument of C00022; lui 0x2d / lw -0x2478 on zettai)	
+File_2e6130_t90	2e6130	source-file string (common/repalloc.h) passed to C00022 / C00024 by C06618	
+Label_2b64cc_t90	2b64cc	word holding the allocation name pointer of the CTaskGroup record buffer allocation of C06112 (lw 0x64cc(lui 0x2b) on zettai)	

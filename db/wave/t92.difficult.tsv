@@ -1,0 +1,1 @@
+C05276	SDK symbol _ch3dmaCSC: writes the DMAC status/channel registers (0x1000e010 DMAC_STAT, 0x1000b000/0x1000b020 channel 3 (IPU_FROM) CHCR/QWC, MADR) and the IPU command register (0x10002000) after testing the channel registers; hardware-register interrupt handler logic the unit tests cannot model
