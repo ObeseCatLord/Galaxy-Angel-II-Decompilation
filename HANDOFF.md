@@ -14,6 +14,27 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w34 adds 33 functions and takes master past the 50% gameplay milestone (3,706 of 7,380 natives): t103 (11: RA
+handle values, node busy and near-float tests, indexed bits and visibility, node pairs, handle tree walks and list
+moves, event mode Cg start and slot check commands, handle node following, event mode summaries with per-disc
+variants), t104 (11: list bit sets, interface flags, interface Cg stop/start, interface object start and query, handle
+object finds, state codes, event mode slot marks and float pairs, handle member release, Cg positions from slot keys,
+with shared lazy singletons for the handle table, CIntefaceMgr (0x48/0x4c) and CEventMode (0xf8/0x100/0x138)) and t105
+(11: handle owner-list removal, handle word and owner tests, handle list moves and queues, handle value collection,
+angel select and RMB info window virtuals, link object marks, interface name lengths). On master before it: da125ed
+corrects the C02353/C04966/C05964/C05977 argument widths found by the w33 recheck. Gate scan, five-disc binding
+comparison and 23,911,928 unit checks with 0 failures on runtime ccb3529.
+
+- **Next: the 50% gameplay batch** (`coord/milestone.sh 50 l1 <fresh lane at master>`, then corrupt controls) is due
+  now. Rechecks queued for it: C00826's argument width (w24), C00158, t49's RTTI parked-JAL handling, the C06090 full
+  body (w27), and the five natives whose jump-table case code was missing from old dossiers (C05841, C04704, C04936,
+  C04956, C04980).
+- **C03973** contains a `break` after a division by the constant 0x3fff; it can never execute.
+- **C03988** is followed by a two-word routine at 0x1fa9b0 (`jr ra; addiu v0,0x450`) that the recompiler emits as
+  its own entry and that has no cluster (add to the unclustered list).
+
+## Previous offline integration
+
 Wave w33 adds 30 functions and rechecks 33. Translators: t100 (10: RA handle tables C00077, staffroll text sections
 C04190, omake page virtuals, static destroy, AXL slot header clear, stream seeks, DTS mode, pool init, VU0 camera
 matrices), t101 (10: omake gallery and sound test virtuals, five `CUnitOC*::vfn_6` forwards, range storage wrappers)
@@ -1497,10 +1518,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3673 of 7380 (49.77%) |
-| Native code bytes | 24.60% |
+| Native functions | 3706 of 7380 (50.22%) |
+| Native code bytes | 25.01% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w33 (t100 to t102 and rechecks r1 to r3: 30 natives (RA handle tables, staffroll text sections, omake page and unit virtuals, range storage wrappers, camera matrices, DTS mode, stream seeks, small forwards) and a recheck of 33 natives whose dossiers had been truncated (C04768 fixed: its stores now run on every entry; four signature widths reported)), 2026-12-18 |
+| Last merged wave | w34 (t103, t104 and t105 (game x2, common/game): 33 natives - RA handle values, node checks, indexed bits, node pairs, handle tree walks and moves, event mode Cg and slot commands, handle node following, event mode summaries, interface flags and Cg, handle object finds, state codes, event mode slot marks and float pairs, handle member release, Cg positions from slot keys, owner list removal, handle word tests, handle queues and value collection, angel select and RMB info virtuals, link object marks, interface name lengths), 2026-12-18 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

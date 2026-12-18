@@ -74,7 +74,7 @@ int runWCallI3Tests()
         set(c, 5, i ? 0x180u : 0x41u);
         set(c, 6, i ? aux : 0u);
         set(c, 3, 0xdeadbeef12345678ull);
-        Axl_C04966(gptr<uint32_t>(obj), i ? 0x180u : 0x41u, gptr<uint32_t>(i ? aux : 0u));
+        Axl_C04966(gptr<uint32_t>(obj), i ? 0x180u : 0x41u, static_cast<uint64_t>(i ? aux : 0u));
         GA2T_CHECK(get32(obj) == (i ? 0x180u : 0x41u));
         if (i)
             GA2T_CHECK(get32(aux) == 2u);

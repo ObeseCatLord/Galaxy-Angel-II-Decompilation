@@ -227,7 +227,7 @@ void Game_C03623(::ga2::gptr<void> self, ::ga2::gptr<const uint16_t> source)
 
 // orig zettai 0x2791c8, mugen-1 0x294dc8, mugen-2 0x27ac88, eigou-1 0x2a1b48, eigou-2 0x295e48; cluster C05977
 // Byte copy continuation is a separate dispatcher block on every disc; checkpoints resume at its loop head.
-uint64_t Sce_kCopy_C05977(::ga2::gptr<uint8_t> dst, ::ga2::gptr<const uint8_t> src, uint32_t length)
+uint64_t Sce_kCopy_C05977(::ga2::gptr<uint8_t> dst, ::ga2::gptr<const uint8_t> src, uint64_t length)
 {
     auto *c = ::ga2::g_env.ctx;
     const uint32_t e = kAddr_Sce_kCopy_C05977;

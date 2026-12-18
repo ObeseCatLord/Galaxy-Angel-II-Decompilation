@@ -1,0 +1,5 @@
+name	zettai_addr	note	override
+Ptr_HandleTables_t105	2b64c0	lazily created handle table object (0x144C bytes, Common_InitRaHandleTables_C00077) pointer variable shared by C00093/C00120-C00128, C01307, C02875, C03665, C03988	
+Ptr_InterfaceMgr_t105	2d481c	lazily created 0x48 byte object (C03701 constructor) pointer variable of C03988	
+Ptr_RmbInfoWinMgr_t105	2d4810	lazily created 0x84 byte object (C03949) pointer variable of C03665	
+Words_RmbInfoWinOrder_t105	2e5238	16 byte table of four word indices read by C03665	

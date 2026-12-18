@@ -1,0 +1,5 @@
+name	zettai_addr	note	override
+Word_2b64c0_t103	2b64c0	pointer word of the 0x144c byte RA handle table object created on first use by C03966 (lui 0x2b / addiu 0x64c0 on zettai)	
+Tbl_2e5d50_t103	2e5d50	five-word index table the function C03959 copies to its frame (ldl/ldr from lui 0x2e / addiu 0x5d50 on zettai) for Common_SetBit0OfIndexedWords	
+Ptr_2d4814_t103	2d4814	pointer word of the event mode object created on first use by C03819 (lui 0x2d / addiu 0x4814 on zettai)	
+Ptr_2b68f0_t103	2b68f0	pointer variable C03973 passes to the tail word accessors (lui 0x2b / addiu 0x68f0 on zettai; lw 0xe70 off 0x2e0000 on eigou-1)	

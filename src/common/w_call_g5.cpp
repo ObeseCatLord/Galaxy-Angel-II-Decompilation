@@ -209,7 +209,7 @@ uint64_t Axl_InitSkinClump_C04988(uint32_t value)
 // orig zettai 0x190640, mugen-1 0x19dd04, mugen-2 0x1920e0, eigou-1 0x1a31a8, eigou-2 0x19e890; cluster C02353
 // Searches backward for a live collision record, transforms its matrix by the record vector, and returns its index.
 uint64_t Game_TransformCollisionToRescache_C02353(::ga2::gptr<void> self, ::ga2::gptr<void> output,
-                                                   int32_t indexArg)
+                                                   int64_t indexArg)
 {
     uint32_t entry, entryBranch, body, loopBranch, returnJr, failureJr;
 #if GA2_DISC_IS(ZETTAI)
@@ -233,7 +233,7 @@ uint64_t Game_TransformCollisionToRescache_C02353(::ga2::gptr<void> self, ::ga2:
     uint32_t root = direct ? low(4u) : self.addr;
     uint32_t destination = direct ? low(5u) : output.addr;
     uint64_t rawIndex = direct ? static_cast<uint64_t>(_mm_cvtsi128_si64(ctx->r[6u]))
-                               : static_cast<uint64_t>(static_cast<int64_t>(indexArg));
+                               : static_cast<uint64_t>(indexArg); // bgezl tests the whole register
     if (direct && entry != entryBranch) dispatchBlock(ctx, entryBranch);
     const auto signedIndex = [](uint64_t n) { return static_cast<int64_t>(n); };
 

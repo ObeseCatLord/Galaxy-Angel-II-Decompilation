@@ -162,11 +162,13 @@ int32_t CSceneControl_vfn_8_C00055(::ga2::gptr<void> self, uint32_t index)
 
 // orig zettai 0x002406c0, mugen-1 0x0025a2d0, mugen-2 0x00242170, eigou-1 0x00266fd0, eigou-2 0x0025b340; cluster
 // C04966 Store the source word and, when requested, its 1/2 classification based on bit 0x80.
-uint32_t Axl_C04966(::ga2::gptr<uint32_t> destination, uint32_t value, ::ga2::gptr<uint32_t> classification)
+uint32_t Axl_C04966(::ga2::gptr<uint32_t> destination, uint32_t value, uint64_t classificationReg)
 {
     auto *ctx = ::ga2::g_env.ctx;
     const uint32_t e = kAddr_Axl_C04966;
     const bool guest = ctx && ctx->pc == e;
+    // beqz a2 tests the whole register; the store goes through its low word.
+    const ::ga2::gptr<uint32_t> classification(static_cast<uint32_t>(classificationReg));
     const uint32_t flag = value & 0x80u;
     if (guest)
         put64(7, flag);
@@ -177,7 +179,7 @@ uint32_t Axl_C04966(::ga2::gptr<uint32_t> destination, uint32_t value, ::ga2::gp
         ctx->branch_pc = e + 4u;
         ctx->in_delay_slot = false;
     }
-    if (classification.addr)
+    if (classificationReg != 0u)
     {
         const uint32_t cls = flag ? 2u : 1u;
         ::ga2::at<uint32_t>(classification.addr) = cls;
@@ -338,7 +340,7 @@ int32_t Common_C04475(::ga2::gptr<const char> text)
 // orig zettai 0x00278e48, mugen-1 0x00294a48, mugen-2 0x0027a908, eigou-1 0x002a17c8, eigou-2 0x00295ac8; cluster
 // C05964 Search the half-open word range; the source loads once at end before selecting the null result.
 ::ga2::gptr<const int32_t> Sce_kFindAddress_C05964(::ga2::gptr<const int32_t> first, ::ga2::gptr<const int32_t> end,
-                                                   int32_t value)
+                                                   int64_t value)
 {
     auto *ctx = ::ga2::g_env.ctx;
     const uint32_t e = kAddr_Sce_kFindAddress_C05964;
@@ -348,7 +350,7 @@ int32_t Common_C04475(::ga2::gptr<const char> text)
     int32_t word = ::ga2::at<int32_t>(p);
     if (guest)
         put32(2, static_cast<uint32_t>(word));
-    bool equal = guest ? (reg64(2) == reg64(6)) : (word == value);
+    bool equal = guest ? (reg64(2) == reg64(6)) : (static_cast<int64_t>(word) == value); // beq compares the sign-extended word with the whole a2
     bool inRange = static_cast<uint64_t>(p) < limit;
     if (guest)
     {

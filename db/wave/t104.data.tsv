@@ -1,0 +1,6 @@
+name	zettai_addr	note	override
+Ptr_HandleTable_t104	2b64c0	pointer word of the RA handle table singleton (lui 0x2B, addiu 0x64C0 on zettai; 0x144c byte block from C00059, constructed by C00077)	
+Ptr_InterfaceMgr_t104	2d481c	pointer word of the AdvMode::CIntefaceMgr singleton (C03701 constructor)	
+Ptr_EventMode_t104	2d4814	pointer word of the AdvMode::CEventMode singleton (C03716 constructor)	
+Ptr_StateOwner_t104	2cdb80	pointer variable C03985 reads (lui 0x2D, lw -0x2480 on zettai); the word +0x4c of the object it holds selects the result	
+Ptr_ActivateSlotMgr_t104	2b68e0	pointer variable C03646 passes to Common_ActivateSlot (lui 0x2B, lw 0x68E0 on zettai)	
