@@ -1,0 +1,5 @@
+name	zettai_addr	note	override
+Heap_C00077	2b6420	default heap object C00077 passes to C00022 / C00024 (lui 0x2b / addiu 0x6420 on zettai)	
+Words_RaNames_C00077	2b64b4	three pointer words (to the strings "RA:HandleUSER", "RA:HandleMAGIC", "RA:HandleFREE") C00077 passes as the name of its three allocations (lw 0x64b4 / 0x64b8 / 0x64bc)	
+Str_File_C00077	2d8518	source-file string "common/repalloc.h" C00077 passes to C00022 / C00024 (lui 0x2e / addiu -0x7ae8 on zettai)	
+Str_File_C04190	2e6598	source-file string "common/repalloc.h" C04190 passes to C00024 (lui 0x2e / addiu 0x6598 on zettai)	

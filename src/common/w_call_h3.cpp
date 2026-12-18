@@ -303,20 +303,19 @@ uint64_t Sce_kCopy_C05977(::ga2::gptr<uint8_t> dst, ::ga2::gptr<const uint8_t> s
 // The entry NOP falls into the following FPU store block; values arrive in f12-f15.
 void Axl_C04768(float a, float b, float cval, float d)
 {
-    (void)a;
-    (void)b;
-    (void)cval;
-    (void)d;
     auto *ctx = ::ga2::g_env.ctx;
-    if (ctx && ctx->pc == kAddr_Axl_C04768)
-    {
+    const bool guest = ctx && ctx->pc == kAddr_Axl_C04768;
+    if (guest)
         nextBlock(kAddr_Axl_C04768 + 4u);
-        ctx = ::ga2::g_env.ctx;
+    ctx = ::ga2::g_env.ctx;
+    // The four swc1 stores happen on every path; only the register/pc bookkeeping belongs to the guest entry.
+    ::ga2::at<uint32_t>(0x00529bfcu) = std::bit_cast<uint32_t>(d);
+    ::ga2::at<uint32_t>(0x00529bf0u) = std::bit_cast<uint32_t>(a);
+    ::ga2::at<uint32_t>(0x00529bf4u) = std::bit_cast<uint32_t>(b);
+    ::ga2::at<uint32_t>(0x00529bf8u) = std::bit_cast<uint32_t>(cval);
+    if (guest)
+    {
         s32(2, 0x00527eb0u);
-        ::ga2::at<uint32_t>(0x00529bfcu) = std::bit_cast<uint32_t>(ctx->f[15]);
-        ::ga2::at<uint32_t>(0x00529bf0u) = std::bit_cast<uint32_t>(ctx->f[12]);
-        ::ga2::at<uint32_t>(0x00529bf4u) = std::bit_cast<uint32_t>(ctx->f[13]);
-        ::ga2::at<uint32_t>(0x00529bf8u) = std::bit_cast<uint32_t>(ctx->f[14]);
         ctx->branch_pc = kAddr_Axl_C04768 + 0x18u;
         ctx->in_delay_slot = false;
         ctx->pc = static_cast<uint32_t>(rr(31));

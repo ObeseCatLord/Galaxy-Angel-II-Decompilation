@@ -1,0 +1,3 @@
+name	zettai_addr	note	override
+Ptr_2b68f4_t100	2b68f4	pointer variable C02888 passes to Common_HasWord4 (lui 0x2B, lw 0x68F4 on zettai)	
+Str_2e7aa0_t100	2e7aa0	"ERROR: SOUND_SetDTSMode\n" printed by C04339	

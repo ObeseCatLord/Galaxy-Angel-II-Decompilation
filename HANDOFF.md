@@ -14,6 +14,35 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w33 adds 30 functions and rechecks 33. Translators: t100 (10: RA handle tables C00077, staffroll text sections
+C04190, omake page virtuals, static destroy, AXL slot header clear, stream seeks, DTS mode, pool init, VU0 camera
+matrices), t101 (10: omake gallery and sound test virtuals, five `CUnitOC*::vfn_6` forwards, range storage wrappers)
+and t102 (10: range storage wrappers, `AdvMode::CRamblingCamera::vfn_3`, list walks, `COmakeBgmPlayer::vfn_6`, zettai
+and mugen-2 forwards, global word clears, tail jumps, eigou-2 multiply). Gate scan, five-disc binding comparison and
+23,701,534 unit checks with 0 failures on runtime ccb3529.
+
+- **Recheck of the 33 natives with truncated dossiers (r1..r3):** 1 FIXED, 4 SIGNATURE, the rest correct (with new
+  tests for the formerly hidden paths where the old tests did not reach them) or false positives (the first routine
+  returns; the rest of the cluster is separate routines).
+  - FIXED C04768 (common/w_call_h3.cpp): its four float stores sat inside `if (ctx->pc == entry)` and read f12..f15
+    from the context, so any other entry stored nothing. It now stores from its arguments on every path.
+  - SIGNATURE (behaviour right, row width wrong; fix on master in its own commit): C02353 should be
+    `u64(gptr<void> self, gptr<void> output, i64 index)`; C04966 `u32(gptr<u32> destination, u32 value, u64
+    classification)`; C05964 `value` is `i64`; C05977 `length` is `u64`.
+  - C03266 ignores its `output` parameter and reads a1 from the context (another register-only native).
+- **dossier.py** now also reads jump-table case chunks (generated `caseD_<n>_0x<start>` and named-routine files end in
+  their start address). Seven natives had case bodies outside their old listing; r2 verified C04952 and C04975 from the
+  ELFs; C05841, C04704, C04936, C04956 and C04980 still need the same check.
+- **Unclustered entry points:** the rechecks found separate routines inside cluster extents with no cluster row
+  (behind the first `jr` of C01159, C01968, C02880, C02895, C02903, C02909, C02911, C04474 +0x10, C04514 +0xa0,
+  C04966 +0x28, C05850 +0x20, C06125 +0x10/+0x20/+0x38, C06396 +0x10, C06518 +0x10, and C05313's six entries).
+  They run recompiled and can never be claimed until clusters.tsv gets rows for them.
+- **Dossiers with no listing:** C02912 and C07376 (code inside a neighbouring chunk); t102 read generated52.
+- UNVERIFIED: C00077's two release calls and reallocation skips (unreachable, the words are zeroed first); C04190
+  copies a record whose first word is uninitialised stack (GuestFrame of the original size keeps the address).
+
+## Previous offline integration
+
 Wave w32 adds 55 functions from five unlock-ranked Sonnet slices: t95 (12: node consumption, `CSlgParticleObj::vfn_3`,
 `CIdxReadObj::vfn_1`, text append, `Libc_mprec_log10`, task group vector resize, roll text fill insert, three guarded
 type_info RTTI initializers including C06596, `sceVprintf`), t96 (10: path entry fields, buffer releases, Idx enum
@@ -1468,10 +1497,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3643 of 7380 (49.36%) |
-| Native code bytes | 24.47% |
+| Native functions | 3673 of 7380 (49.77%) |
+| Native code bytes | 24.60% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w32 (t95 to t99 (mixed, unlock-ranked): 55 natives - node consumption, particle and Idx virtuals, text append, mprec log10, task group vector resize, roll text fill insert, three type_info RTTI initializers, sceVprintf, path entry fields, buffer releases, Idx enum floats, vector wrap, identity forwards, space sound source virtuals, int map lookups, stream seeks, SPU addresses, sound memory hooks, tree child visits, tagged pool node release, BGM table singleton, Y-up camera matrices, config window virtual, name copies, Cg node rekeys, five-float slots, typed member vectors, AXL short strings, omake page selectors, projected items, node vector globals, device controller reset, DTS status and RPC thread, sceVsnprintf, link chain flag values, entry bit sets, chain count discards, matrix sources, swapped mode words, device flags, text entry resets, DTS thread errors, cdChgSys illegal call, _DelayThreadHandler, eh_context free), 2026-12-18 |
+| Last merged wave | w33 (t100 to t102 and rechecks r1 to r3: 30 natives (RA handle tables, staffroll text sections, omake page and unit virtuals, range storage wrappers, camera matrices, DTS mode, stream seeks, small forwards) and a recheck of 33 natives whose dossiers had been truncated (C04768 fixed: its stores now run on every entry; four signature widths reported)), 2026-12-18 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
