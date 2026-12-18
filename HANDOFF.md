@@ -14,6 +14,42 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w29 adds 50 functions from five Sonnet slices, the first picked by unlock value (worklist.py now ranks ready
+clusters by how many callers they make ready, then by waiting callers; `wave_setup.sh <t>:any` claims across owners):
+t80 (C05848 `Libc_PrintBufferedDiagnostic_C05848`, which 190 functions call, and C05849 converted: both take typed
+`u64` variadic arguments and share include/ga2/w_t80_diag_print.h; a C++ call writes the spill area from its parameters,
+guest entry is unchanged), t81 (10: text entry resets, row slot layouts, entry matrix transforms, phase vectors, int map
+nodes, record copies, tree node releases, chain object counts, `sceSifAddCmdHandler`, user type_info RTTI), t82 (11:
+BGM table deletion, active slot counts, tree clears and visits, child list walks, `Sce_mceEncEcc`, record fills, list
+node releases, int map nodes), t83 (12: strchr forward, list word removal, identity matrices, swing steps, random
+rotation rows, sorted node attach, task group record assigns, AXL record corners, `sceSifRemoveRpc`, SIF table entries,
+`sceGsSetDefStoreImage`) and t84 (8: eigou-1 record copies, AXL MS slot release and state words,
+`sceSifRemoveRpcQueue`, ring and tree node releases). Gate scan, five-disc binding comparison and 2 unit checks
+with 0 failures on runtime ccb3529.
+
+- **Test function table:** ga2d_tests links no generated program, so `abi::calloutGuestFrame` had nothing to call.
+  tests/w_t80_table.cpp defines a sparse, empty `g_ps2RecompiledFunctionTable` (0x100000..0x2c0000, once, from the
+  first disc's compile); tests register the callees they need and clear them. Natives that run guest code through the
+  table can now be unit-tested. Do not add a second table.
+- **Reachability (2026-12-18):** under the current rules 346 more functions are reachable in about 8 rounds (enough for
+  50%). Releasing the other coordinator's stale claims would add 134, fixing fastpath callees 89, allowing jalr 436.
+  The jalr exclusion is stricter than ai-process.md rule 7; only one native (`_sceMpegDispatchMpegCbNodata`) uses
+  `ga2::call` and its callback path is untested offline, so a jalr pilot comes first.
+- **Float rule (corrected):** add/sub/mul/div are plain host float ops in the reference; sqrt (`FPU_SQRT_S`, fabsf
+  first), rsqrt (saturates on 0), float-to-int (`FPU_CVT_W_S` clamps) and division by zero (`ga2::fdivS`) are not.
+  Existing natives use `vu0::sqrt` (fabsf) or the RSQRT rule; none calls bare host sqrt (checked). BRIEF updated.
+- **Register-only natives:** all 97 existing C++ call sites pass values read back from the guest registers (checked),
+  so there is no live bug; BRIEF now forbids new ones and requires typed variadic arguments.
+- **build.sh** writes "free since" to work/locks/build.holder on exit. The Codex session's
+  coord/prune-build-objects.py also takes the build lock while it removes objects from builds idle for 24 h.
+- **Open (hardware or fixture):** C05846 `sceSnprintf` (redo on the t80 table; t84.difficult.tsv), C05335
+  `setD3_CHCR`, C05143 `sceDmaPause`, C05269 `_cpr8`, C05339 `sceIpuSync`, C05301 `_sceMpegWaitIpuIdle`, C05808
+  `_sceSDC` (COP0 cache), C04608, C00944, C05082.
+- UNVERIFIED: C04541 loops forever for an even depth above 0 (as the original); C06663's first dispatch branch_pc;
+  C05879 reads address 0x38 when sd is 0 (tested).
+
+## Previous offline integration
+
 Wave w28 adds 59 functions from five Sonnet slices: t75 (12 game: slot words and selection links, Cg table starts,
 slot state init, projected item filters, key index selection, random floats in records, clamped slot ratios,
 `AdvMode_CRmbPhase_vfn_2`, file cache pairs, rotated axes), t76 (12 game: three random in-range record siblings,
@@ -1351,10 +1387,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3436 of 7380 (46.56%) |
-| Native code bytes | 22.82% |
+| Native functions | 3478 of 7380 (47.13%) |
+| Native code bytes | 23.05% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w28 (t75 to t79 (game x3, unknown, axl): 59 natives - slot words and selection links, Cg table starts, slot state init, projected item filters, key index selection, random floats in records, clamped slot ratios, CRmbPhase virtual, file cache pairs, rotated axes, random in-range records, percentage words, reference replacement, counter notifications, indexed range counts, matching slot pairs, CSLGCameraViewManager virtual, saved Cg, scene object reset, material selection, entry word clears, max extents, self release, omake members, CUnitData virtual, Cg bits by time, usable list entries, LOD model construction, scene state reset, large object axes, random percent seeks, five prime table constructors, timer readers, guarded RTTI chains, link chain flags, header markers, atexit, AXL ring records, row vectors, frame count signal, state buffers, input flags, multitex and skin PLG blocks and packets, free slot runs), 2026-12-18 |
+| Last merged wave | w29 (t80 to t84 (lib, mixed x4): 50 natives picked by unlock value - variadic diagnostic printers C05848/C05849 with typed arguments and a test function table, text entry resets, row slot layouts, entry matrix transforms, phase vectors, int map nodes, record copies and fills, tree and ring node releases, chain object counts, sceSifAddCmdHandler, user type_info, BGM table deletion, active slot counts, typed tree visits, child list walks, mceEncEcc, strchr forward, list word removal, identity matrices, swing steps, random rotation rows, sorted node attach, task group record assigns, AXL record corners, MS slot release and state words, sceSifRemoveRpc and RpcQueue, table entries, sceGsSetDefStoreImage), 2026-12-18 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

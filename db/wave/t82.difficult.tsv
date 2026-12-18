@@ -1,0 +1,1 @@
+C05339	sceIpuSync (SDK match): mode 0 spins on the hardware register IPU_CTRL (0x10002010, bit 31) with a back edge on a register the unit tests cannot change; same family as the skipped C05085/C05086

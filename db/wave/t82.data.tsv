@@ -1,0 +1,3 @@
+name	zettai_addr	note	override
+Table_C05367_t82	2d1be0	256 byte table of the memory card ECC (sceMc mceEncEcc, C05367): bit 7 selects the column parity, the low bits feed the line parity (lui 0x2d / addiu 0x1be0 on zettai)	
+File_C06382_t82	2e0140	source file string (common/repalloc.h) passed to C00024 by C06382 (lui 0x2e / addiu 0x140 on zettai)	

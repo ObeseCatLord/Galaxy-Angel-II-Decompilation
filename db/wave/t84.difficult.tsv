@@ -1,0 +1,4 @@
+C05335	writes the DMA controller registers D_ENABLEW (0x1000f590) and D3_CHCR (0x1000b000) between DIntr/EIntr and reads D_ENABLER (0x1000f520): hardware registers the unit tests cannot model (slice rule)
+C05143	sceDmaPause: reads D_ENABLER (0x1000f520) and the D_STAT-side register at 0x1000e000 and writes D_ENABLEW (0x1000f590) around a read-modify-write of the channel word: hardware registers the unit tests cannot model (slice rule)
+C05269	_cpr8 (656 bytes): programs DMA channels 0x1000d000/0x1000d400 (MADR/QWC/CHCR) in a loop and spins on the CHCR busy bit (0x100) and on the 0x1000d020 register: hardware writes and a hardware spin loop the unit tests cannot model
+C05846	needs the t80 test function table; redo after w29 (sceSnprintf calls the guest-state formatter C05841 through calloutGuestFrame, and ga2d_tests links no guest function table; native written and removed, not committed)

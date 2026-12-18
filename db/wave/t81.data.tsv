@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+Game_Ptr_C06900_t81	2cca6c	global game-object pointer read by C06900 (lui 0x2d / lw -0x3594 on zettai, -0x1a74 on mugen-2: 0x2ce58c)	
+SifCmdTableSys_t81	8309e4	word (base 0x8309d8 + 0xc on zettai: lui 0x83 / addiu 0x9d8) holding the pointer to the 12 byte entries used by C05854 for a negative command id	
+SifCmdTableUser_t81	8309ec	word (base + 0x14) holding the pointer to the 12 byte entries used by C05854 for a non-negative command id	

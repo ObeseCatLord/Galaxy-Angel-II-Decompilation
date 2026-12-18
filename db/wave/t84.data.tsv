@@ -1,0 +1,7 @@
+name	zettai_addr	note
+MsState_7f6400	7f6400	state block of C04414: bit mask word +8, count +0x14, limit +0x18, result +0x20, two word arrays at +0x24 and +0xe4
+AxlState_7f8d20	7f8d20	state block of C04604 (word +0 tested by Axl_TestStateBit0; words +0x60..+0x6c shifted by C04604)
+RpcQueueHead_832400	832400	object whose word +0x28 heads the chain of RPC queues linked through word +0x14 (C05880)
+RepallocHeap_2b6420	2b6420	default repalloc heap object passed to C00024 by C06155, C06157, C06159 and C06333
+RepallocFile_2d9ed0	2d9ed0	source-file string common/repalloc.h passed to C00024 by C06155, C06157 and C06159
+RepallocFile_2dee68	2dee68	source-file string common/repalloc.h passed to C00024 by C06333

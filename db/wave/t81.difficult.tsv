@@ -1,0 +1,2 @@
+C05808	_sceSDC: COP0 (cache ops 0x10/0x14, mfc0 TagLo) over a 0x40 byte-line sweep with a spin back edge; only the sibling _sceIDC has a pilot (no unit test), and a unit test cannot model the cache tag state, so it is reported instead of translated
+C05301	_sceMpegWaitIpuIdle (32 bit variant): reads the hardware registers IPU_CTRL 0x10002010, IPU_BP 0x10002020 and D4_QWC 0x1000b420 and spins on IPU_CTRL.ECD / DMA mode, calling a guest callback (jalr); the unit tests cannot serve hardware addresses (no runtime), the sibling _sceMpegWaitIpuIdle64 has no unit test either

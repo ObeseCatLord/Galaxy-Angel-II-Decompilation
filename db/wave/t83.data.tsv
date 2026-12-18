@@ -1,0 +1,4 @@
+name	zettai_addr	note
+Word_833ba8_t83	833ba8	4-byte area compared by C05895 (first pair and second pair operand)
+Word_2d2518_t83	2d2518	4-byte area compared by C05895 (second operand of the first pair, first of the third)
+Ptr_2d25d0_t83	2d25d0	pointer word read by C05895 (twice, before the second and the third comparison)
