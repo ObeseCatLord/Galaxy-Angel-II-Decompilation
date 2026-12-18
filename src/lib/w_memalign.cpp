@@ -1,6 +1,7 @@
 #include "ga2gen.h"
 
 #include "ga2/data_addr.h"
+#include "ga2/native_entry.h"
 
 GA2_BEGIN_DISC_NS
 
@@ -179,9 +180,9 @@ namespace
     return gptr<void>(regs.word(v0));
 }
 
-// orig zettai 0x2665f0, mugen-1 0x2821f8, mugen-2 0x2680a0, eigou-1 0x28ef78, eigou-2 0x283268; cluster C05635
-// Uses the default reentrant record for an aligned allocation under the outer heap lock.
-::ga2::gptr<void> Libc_Memalign(uint32_t, uint32_t)
+namespace
+{
+::ga2::gptr<void> memalignGuestEntry()
 {
     constexpr uint32_t entry = kAddr_Libc_Memalign;
     GuestRegisters regs;
@@ -216,6 +217,25 @@ namespace
     regs.put(v0, regs.low(s1));
     regs.finish(frame, 3u, entry + 0x5cu);
     return gptr<void>(regs.word(v0));
+}
+} // namespace
+
+// orig zettai 0x2665f0, mugen-1 0x2821f8, mugen-2 0x2680a0, eigou-1 0x28ef78, eigou-2 0x283268; cluster C05635
+// Uses the default reentrant record for an aligned allocation under the outer heap lock. Entered as the guest function
+// (ctx->pc at its entry) it reads a0/a1 and finishes as the original; called from C++ it passes the typed alignment and
+// size and leaves the caller's guest state as it was.
+::ga2::gptr<void> Libc_Memalign(uint32_t alignment, uint32_t size)
+{
+    namespace ne = ::ga2::native_entry;
+    if (ne::atGuestEntry(kAddr_Libc_Memalign))
+        return memalignGuestEntry();
+    const ne::Saved saved;
+    saved.arg(a0, alignment);
+    saved.arg(a1, size);
+    saved.enter(kAddr_Libc_Memalign);
+    const auto result = memalignGuestEntry();
+    saved.restore();
+    return result;
 }
 
 GA2_END_DISC_NS

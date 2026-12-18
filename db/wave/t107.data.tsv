@@ -1,0 +1,17 @@
+name	zettai_addr	note	override
+Word_FsSema_t107	2d25c4	semaphore id word of the FIO semaphore (created by C05890 when -1; waited by C05891)	
+Str_LocaleC_t107	4e5678	the C locale name string C05700 returns (second strcmp operand)	
+Str_LocaleOther_t107	4e5668	first string C05700 compares the locale with	
+Obj_C06220_t107	838a80	one-time class_type_info object of __tf17CSpaceSoundSource (guard word at +0)	
+Str_C06220_Name_t107	2dbfd8	second argument of the class_type_info constructor call of C06220	
+Str_C06220_Bases_t107	2dbff0	third argument of the class_type_info constructor call of C06220	
+Word_TimerSysCur_t107	2d358c	word compared with the id by C06011 (iStopTimerCounter)	
+Word_CdNcmdSema_t107	2cfda8	SceCdNcmdSema id of C05200 (cmd_sem_init)	
+Word_CdScmdSema_t107	2cfdac	SceCdScmdSema id of C05200	
+Word_CdRcmdSema_t107	2cfdb0	SceCdRcmdSema id of C05200	
+Word_CdCallbackSema_t107	2cfda0	SceCdCallbackSema id of C05200	
+Word_CdSemaFlag_t107	2cfdb4	word C05200 clears last	
+Str_CdNcmdSema_t107	2ee090	"SceCdNcmdSema" name string of C05200 (Ghidra string)	
+Str_CdScmdSema_t107	2ee0a0	"SceCdScmdSema"	
+Str_CdRcmdSema_t107	2ee0b0	"SceCdRcmdSema"	
+Str_CdCallbackSema_t107	2ee0c0	"SceCdCallbackSema"	

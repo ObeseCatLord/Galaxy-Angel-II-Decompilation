@@ -3,6 +3,7 @@
 #include "ga2/data_addr_n1.h"
 #include "ga2/field.h"
 #include "ga2/guest.h"
+#include "ga2/native_entry.h"
 #include "runtime/ee_scheduler.h"
 #include "runtime/ga2_abi.h"
 
@@ -285,9 +286,11 @@ void Common_ReleaseStoredIndex_C00229(::ga2::gptr<uint32_t> slot)
     parentReturn(entry, 0x10u, 8u, 0u, true, 0x34u);
 }
 
-// orig zettai 0x001073d0, mugen-1 0x00107430, mugen-2 0x00107458, eigou-1 0x00107430, eigou-2 0x00107430; cluster C00137
-// Searches the tree using the key word on the wrapper's stack and returns whether it differs from self+4.
-uint32_t Common_TreeLookupDiffers_C00137(::ga2::gptr<void> self, uint32_t key)
+namespace
+{
+// The wrapper body: with no context the typed arguments are used; with a context it is the guest-entry body (pc at the
+// entry) or its resume after the search call (pc at entry + 0x1c) and reads a0/a1 from the registers.
+uint32_t treeLookupDiffersBody(::ga2::gptr<void> self, uint32_t key)
 {
     auto *ctx = ::ga2::g_env.ctx;
     if (!ctx)
@@ -338,6 +341,28 @@ uint32_t Common_TreeLookupDiffers_C00137(::ga2::gptr<void> self, uint32_t key)
     ctx->in_delay_slot = false;
     ctx->pc = ret;
     return static_cast<uint32_t>(r64(2));
+}
+
+} // namespace
+
+// orig zettai 0x001073d0, mugen-1 0x00107430, mugen-2 0x00107458, eigou-1 0x00107430, eigou-2 0x00107430; cluster C00137
+// Searches the tree using the key word on the wrapper's stack and returns whether it differs from self+4. Entered as the
+// guest function (ctx->pc at its entry or at the resume point) it reads a0/a1 and finishes as the original; called from
+// C++ with a context it passes the typed arguments and leaves the caller's guest state as it was.
+uint32_t Common_TreeLookupDiffers_C00137(::ga2::gptr<void> self, uint32_t key)
+{
+    namespace ne = ::ga2::native_entry;
+    constexpr uint32_t entry = kAddr_Common_TreeLookupDiffers_C00137;
+    const auto *now = ::ga2::g_env.ctx;
+    if (!now || now->pc == entry || now->pc == entry + 0x1cu)
+        return treeLookupDiffersBody(self, key);
+    const ne::Saved saved;
+    saved.arg(4u, self.addr);
+    saved.arg(5u, key);
+    saved.enter(entry);
+    const uint32_t result = treeLookupDiffersBody(self, key);
+    saved.restore();
+    return result;
 }
 
 GA2_END_DISC_NS

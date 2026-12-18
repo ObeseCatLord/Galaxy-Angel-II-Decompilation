@@ -1,1 +1,0 @@
-C00004	calls Libc_Memalign (lib/w_memalign.cpp), a WARNING callee whose parameters are unnamed: it reads alignment and size from guest a0/a1 (g_env.ctx), so a C++ call Libc_Memalign(0x10, size) passes nothing; its body also takes the heap lock semaphore (Libc_MallocLock) and runs the newlib allocator on guest heap state the unit tests cannot model

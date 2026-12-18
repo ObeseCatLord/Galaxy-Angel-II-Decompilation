@@ -1,6 +1,7 @@
 #include "ga2gen.h"
 
 #include "ga2/data_addr.h"
+#include "ga2/native_entry.h"
 
 GA2_BEGIN_DISC_NS
 namespace
@@ -48,9 +49,9 @@ namespace
     }
 }
 
-// orig zettai 0x266820, mugen-1 0x282428, mugen-2 0x2682d0, eigou-1 0x28f1a8, eigou-2 0x283498; cluster C05637
-// Public malloc entry. Loads the default newlib reentrancy record for each call.
-::ga2::gptr<void> Libc_Malloc(uint32_t)
+namespace
+{
+::ga2::gptr<void> mallocGuestEntry()
 {
     using ::ga2::gptr;
     constexpr uint32_t entry = kAddr_Libc_Malloc;
@@ -86,6 +87,24 @@ namespace
     put(*ctx, ra, ::ga2::load<uint64_t>(frame + 0x10u));
     finishReturn(*ctx, entry + 0x4cu, frame + 0x20u);
     return gptr<void>(address(*ctx, v0));
+}
+} // namespace
+
+// orig zettai 0x266820, mugen-1 0x282428, mugen-2 0x2682d0, eigou-1 0x28f1a8, eigou-2 0x283498; cluster C05637
+// Public malloc entry. Loads the default newlib reentrancy record for each call. Entered as the guest function (ctx->pc
+// at its entry) it reads a0 and finishes as the original; called from C++ it passes the typed size and leaves the
+// caller's guest state as it was.
+::ga2::gptr<void> Libc_Malloc(uint32_t size)
+{
+    namespace ne = ::ga2::native_entry;
+    if (ne::atGuestEntry(kAddr_Libc_Malloc))
+        return mallocGuestEntry();
+    const ne::Saved saved;
+    saved.arg(a0, size);
+    saved.enter(kAddr_Libc_Malloc);
+    const auto result = mallocGuestEntry();
+    saved.restore();
+    return result;
 }
 
 // orig zettai 0x2682b8, mugen-1 0x283ec0, mugen-2 0x269d68, eigou-1 0x290c40, eigou-2 0x284f30; cluster C05653

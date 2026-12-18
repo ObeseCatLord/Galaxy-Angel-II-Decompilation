@@ -1,0 +1,1 @@
+C05036	Waits on a semaphore: WaitSema(id) then stores the argument and SignalSema(id) (the wait can park the thread; the unit tests cannot model it)

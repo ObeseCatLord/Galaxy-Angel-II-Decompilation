@@ -1,0 +1,9 @@
+name	zettai_addr	note	override
+Ptr_RmbInfoWinMgr_t108	2d4810	lazily created 0x84 byte object (C03949) pointer variable of C03802 / C03803 / C03807 (the same word as C03665's, lui 0x2d / addiu 0x4810 on zettai)	
+Dbl_KernelSin0_t108	-	__kernel_sin constant 0 (S6 slot, first multiplied with z; C05496 mugen-1 only objects: lui 0x50 / ld 0x2990 on mugen-1, lui 0x51 / ld 0x1200 on eigou-1, lui 0x50 / ld 0x3e20 on eigou-2)	mugen-1=502990
+Dbl_KernelSin1_t108	-	__kernel_sin constant 1 (S5 slot, added to z*S6; C05496 mugen-1 only objects: lui 0x50 / ld 0x2998 on mugen-1, lui 0x51 / ld 0x1208 on eigou-1, lui 0x50 / ld 0x3e28 on eigou-2)	mugen-1=502998
+Dbl_KernelSin2_t108	-	__kernel_sin constant 2 (S4 slot; C05496 mugen-1 only objects: lui 0x50 / ld 0x29a0 on mugen-1, lui 0x51 / ld 0x1210 on eigou-1, lui 0x50 / ld 0x3e30 on eigou-2)	mugen-1=5029a0
+Dbl_KernelSin3_t108	-	__kernel_sin constant 3 (S3 slot; C05496 mugen-1 only objects: lui 0x50 / ld 0x29a8 on mugen-1, lui 0x51 / ld 0x1218 on eigou-1, lui 0x50 / ld 0x3e38 on eigou-2)	mugen-1=5029a8
+Dbl_KernelSin4_t108	-	__kernel_sin constant 4 (S2 slot; C05496 mugen-1 only objects: lui 0x50 / ld 0x29b0 on mugen-1, lui 0x51 / ld 0x1220 on eigou-1, lui 0x50 / ld 0x3e40 on eigou-2)	mugen-1=5029b0
+Dbl_KernelSin5_t108	-	__kernel_sin constant 5 (S1 slot of the iy == 0 result; C05496 mugen-1 only objects: lui 0x50 / ld 0x29b8 on mugen-1, lui 0x51 / ld 0x1228 on eigou-1, lui 0x50 / ld 0x3e48 on eigou-2)	mugen-1=5029b8
+Dbl_KernelSin6_t108	-	__kernel_sin constant 6 (S1 slot of the iy != 0 result; C05496 mugen-1 only objects: lui 0x50 / ld 0x29c0 on mugen-1, lui 0x51 / ld 0x1230 on eigou-1, lui 0x50 / ld 0x3e50 on eigou-2)	mugen-1=5029c0

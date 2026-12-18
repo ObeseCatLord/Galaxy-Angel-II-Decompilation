@@ -1,0 +1,10 @@
+name	zettai_addr	note	override
+Ptr_2b6640_t106	2b6640	pointer variable C02570 reads (lui 0x2B, addiu 0x6640 on zettai): the object whose word +0xC points at the object passed to Game_SetObjState150 / C02585	
+Word_2d25c8_t106	2d25c8	SceStdioIobSema semaphore id word of C05884 (-1 until created)	
+Word_2d25cc_t106	2d25cc	SceStdioQueSema semaphore id word of C05884	
+Str_4e5a80_t106	4e5a80	string "SceStdioIobSema" (name option of the first semaphore of C05884)	
+Str_4e5a90_t106	4e5a90	string "SceStdioQueSema" (name option of the second semaphore of C05884)	
+Word_2d3580_t106	2d3580	count word of the timer counter table (C06005 decrements it; lui 0x2D, addiu 0x3570, +0x10 on zettai)	
+Word_2d3584_t106	2d3584	free list head of the timer counter table (C06005: node +0 gets the old head, the node becomes the head)	
+Word_2d3588_t106	2d3588	head of the alarm list sorted by key (C05998 InsertAlarm)	
+Word_2d358c_t106	2d358c	word compared with the id by C06005 (+0x1C of the 0x3570 block)	

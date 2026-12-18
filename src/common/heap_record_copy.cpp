@@ -1,5 +1,6 @@
 #include "ga2gen.h"
 #include "plain_record_copy.h"
+#include "ga2/native_entry.h"
 
 #include <array>
 
@@ -1712,9 +1713,9 @@ void C06409(gptr<void>, gptr<void>, uint64_t, gptr<const void>)
     ctx->in_delay_slot = false;
 }
 
-// orig zettai 0x28b640, mugen-1 0x2a78d0, mugen-2 0x28d150, eigou-1 0x2b5780, eigou-2 0x2a8950; cluster C06404
-// Inserts counted copies of a plain record, including aliased input.
-void C06404(gptr<void>, gptr<void>, uint64_t, gptr<const void>)
+namespace
+{
+void insertRecordsGuestEntry()
 {
     constexpr uint32_t heaps[]{0x2b6420u, 0x2d2920u, 0x2b7f20u, 0x2e09a0u, 0x2d39a0u};
     constexpr uint32_t labels[]{0x2ccb04u, 0x2e9054u, 0x2ce624u, 0x2f7104u, 0x2ea104u};
@@ -1988,6 +1989,30 @@ void C06404(gptr<void>, gptr<void>, uint64_t, gptr<const void>)
     ctx->pc = addr(ra);
     ctx->branch_pc = entry + (extended ? 0x374u : 0x314u);
     ctx->in_delay_slot = false;
+}
+
+} // namespace
+
+// orig zettai 0x28b640, mugen-1 0x2a78d0, mugen-2 0x28d150, eigou-1 0x2b5780, eigou-2 0x2a8950; cluster C06404
+// Inserts counted copies of a plain record, including aliased input. Entered as the guest function (ctx->pc at its entry)
+// it reads a0-a3 and finishes as the original; called from C++ it passes the typed arguments and leaves the caller's
+// guest state as it was.
+void C06404(gptr<void> self, gptr<void> position, uint64_t count, gptr<const void> value)
+{
+    namespace ne = ::ga2::native_entry;
+    if (ne::atGuestEntry(kAddr_C06404))
+    {
+        insertRecordsGuestEntry();
+        return;
+    }
+    const ne::Saved saved;
+    saved.arg(4u, self.addr);
+    saved.arg(5u, position.addr);
+    saved.arg64(6u, count);
+    saved.arg(7u, value.addr);
+    saved.enter(kAddr_C06404);
+    insertRecordsGuestEntry();
+    saved.restore();
 }
 
 GA2_END_DISC_NS

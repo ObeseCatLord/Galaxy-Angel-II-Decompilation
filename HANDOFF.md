@@ -12,6 +12,27 @@ for ordinary source waves and coord/milestone.sh for live verification at 50%, 7
 Keep the sealed low-level harness unchanged. Do not launch legacy gameplay queues between milestones.
 The main measure is merged native functions. Preserve all gaps until valid L1 evidence is reviewed.
 
+## Latest integration
+
+Wave w35 (after the 50% batch) adds 40 functions: t106 (10: string slot compares, link chain flags, `_sceFsIobSemaMK`,
+`InsertAlarm`, `iFreeTimerCounter`, list node init, state and return stores, key forwards, Cg display flags, RA node and
+interface flags), t107 (10: record finds and fills, flag trees, buffer record owners, `Libc_SetlocaleR`,
+`Libc_ieee754_atan2f`, `__tf17CSpaceSoundSource`, `iStopTimerCounter`, `cmd_sem_init`, `_sceFsWaitS`), t108 (11:
+event mode handle pairs and timed states, list finds, RMB info window bits, nesting flag sweeps, range-10 clears, a C05083
+forward, `Libc_kernel_sin`), t109 (8: slot key masks, fcache entries, tree walks, type nibbles, FixString30 blocks, ease
+steps) and t110 (C01463 `CObjBase::vfn_2`, the jalr pilot: the first native whose effect is a call through a function
+pointer, via `ga2::call`). Also merged: d1 (Libc_Malloc, Libc_Memalign, C06404 and C00137 take their typed arguments on
+C++ calls through include/ga2/native_entry.h; guest entry unchanged) and r4 (jump-table rechecks of C05841, C04936,
+C04956, C04980, C04704: all correct; new formatter and selector tests). Gate scan, five-disc binding comparison and
+24,000,061 unit checks with 0 failures on runtime ccb3529.
+
+- **jalr allowed:** the gate scan no longer forbids `ga2::call<` and worklist.py offers jalr-only clusters (269 ready
+  after this wave instead of 89). BRIEF "Indirect calls" gives the pattern; template tests/w_t110_tests.cpp.
+- **Unblocked by d1:** C00004 (Libc_Memalign), C05557/C05559 (Libc_Malloc), C01803 (C06404) come off the difficult lists.
+- **Open (hardware or fixture):** C05341 sceIpuInit, C05133 sceDmaReset, C05967 InitSystemCallTableAddress, C05036
+  (WaitSema/SignalSema), plus the earlier lists.
+- UNVERIFIED: C05891's parked-wait branch; C06220's parked-JAL passes.
+
 ## Latest milestone: 50% gameplay batch (complete)
 
 Measured revision 0230e5f (3,706 of 7,380 natives) on runtime ccb3529, run with coord/milestone.sh on a fresh lane:
@@ -1545,10 +1566,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3706 of 7380 (50.22%) |
-| Native code bytes | 25.01% |
-| Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w34 (t103, t104 and t105 (game x2, common/game): 33 natives - RA handle values, node checks, indexed bits, node pairs, handle tree walks and moves, event mode Cg and slot commands, handle node following, event mode summaries, interface flags and Cg, handle object finds, state codes, event mode slot marks and float pairs, handle member release, Cg positions from slot keys, owner list removal, handle word tests, handle queues and value collection, angel select and RMB info virtuals, link object marks, interface name lengths), 2026-12-18 |
+| Native functions | 3746 of 7380 (50.76%) |
+| Native code bytes | 25.33% |
+| Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
+| Last merged wave | w35 (t106 to t109 (mixed, freed claims), the jalr pilot and two debt slices: 40 natives - semaphore descriptors, alarms and timer counters, handle node and interface flags, Cg display flags, locale and atan2f, CSpaceSoundSource RTTI, iStopTimerCounter, cmd_sem_init, _sceFsWaitS, record finds and fills, flag trees, buffer record owners, event mode states, RMB info window bits, nesting flag sweeps, kernel_sin, slot key masks, fcache entries, tree walks, type nibbles, FixString30 blocks, ease steps, and C01463 CObjBase::vfn_2 (first native through ga2::call); Libc_Malloc, Libc_Memalign, C06404 and C00137 now take typed arguments on C++ calls; new jump-table tests for the formatter and AXL selector mappers), 2026-12-18 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

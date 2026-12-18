@@ -1,0 +1,1 @@
+C05341	sceIpuInit: writes IPU_CTRL, IPU_CMD and IPU_IN_FIFO hardware registers and busy-waits eight times on IPU_CTRL (lw / bltz spin), which the unit tests cannot model

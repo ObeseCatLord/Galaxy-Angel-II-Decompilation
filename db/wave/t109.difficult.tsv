@@ -1,0 +1,2 @@
+C05133	sceDmaReset: writes DMAC hardware registers (REG_DMAC_CTRL 0x1000e000, REG_DMAC_STAT 0x1000e010) and the per-channel CHCR/MADR/QWC/TADR/ASR registers through a channel pointer table; the unit tests cannot model them
+C05967	InitSystemCallTableAddress: SetSyscall and FindAddress (C05968/C05965) are kernel syscall wrappers (executeLeaf -> runtime handleSyscall on the live kernel image at 0x80000000); the unit tests have no kernel to model
