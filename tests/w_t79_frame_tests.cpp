@@ -129,6 +129,10 @@ namespace tests
                     GA2T_CHECK(R32(kData_Word_2cf770) == 0u);
                     GA2T_CHECK(R64(kData_Word_7fe0c0) == c.counter + 1u);
                     GA2T_CHECK(sm && sm->count == 1);
+                    // the kernel call saw the listing's argument registers (50% L1 batch finding)
+                    const auto reg = [&](unsigned r) { return static_cast<uint64_t>(_mm_cvtsi128_si64(scope.ctx->r[r])); };
+                    GA2T_CHECK(reg(5) == kData_Counter_7fe0b8 && reg(7) == kData_Word_7fe0c0 && reg(8) == kData_Word_2cf770);
+                    GA2T_CHECK(reg(6) == static_cast<uint64_t>(static_cast<int64_t>(word)));
                 }
                 else
                 {

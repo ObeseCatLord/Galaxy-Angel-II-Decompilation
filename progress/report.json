@@ -5,16 +5,16 @@
   "bytes_total": 2112176,
   "bytes_native": 528316,
   "bytes_native_pct": 25.01,
-  "functions_verified_all_discs": 953,
-  "functions_verified_all_discs_pct": 12.91,
-  "bytes_verified_all_discs": 120176,
-  "bytes_verified_all_discs_pct": 5.69,
+  "functions_verified_all_discs": 1284,
+  "functions_verified_all_discs_pct": 17.4,
+  "bytes_verified_all_discs": 156984,
+  "bytes_verified_all_discs_pct": 7.43,
   "gameplay_batches": [
     {
       "percent": 50,
       "target": 3690,
       "remaining": 0,
-      "status": "due"
+      "status": "completed"
     },
     {
       "percent": 75,

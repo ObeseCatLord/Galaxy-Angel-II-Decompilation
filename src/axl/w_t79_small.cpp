@@ -131,6 +131,16 @@ int32_t Axl_FrameCountSignal_C04839()
             {
                 at<uint32_t>(kData_Word_2cf770) = 0u;
                 at<uint64_t>(kData_Word_7fe0c0) = at<uint64_t>(kData_Counter_7fe0b8);
+                // The kernel call sees the argument registers the listing leaves (the 50% L1 batch compares them all):
+                // a1 = the counter address, a2 = the semaphore id (its copy), a3 = the snapshot address, t0 = the flag
+                // address; a0 is the id. Natives otherwise leave stale values there.
+                if (auto *ctx = ::ga2::g_env.ctx)
+                {
+                    ::ga2::abi::setScalarReg(ctx->r[5], kData_Counter_7fe0b8);
+                    ::ga2::abi::setScalarReg(ctx->r[6], static_cast<uint64_t>(static_cast<int64_t>(sema)));
+                    ::ga2::abi::setScalarReg(ctx->r[7], kData_Word_7fe0c0);
+                    ::ga2::abi::setScalarReg(ctx->r[8], kData_Word_2cf770);
+                }
                 (void)iSignalSema(static_cast<uint64_t>(static_cast<int64_t>(sema)));
             }
         }

@@ -12,7 +12,34 @@ for ordinary source waves and coord/milestone.sh for live verification at 50%, 7
 Keep the sealed low-level harness unchanged. Do not launch legacy gameplay queues between milestones.
 The main measure is merged native functions. Preserve all gaps until valid L1 evidence is reviewed.
 
-## Latest integration
+## Latest milestone: 50% gameplay batch (complete)
+
+Measured revision 0230e5f (3,706 of 7,380 natives) on runtime ccb3529, run with coord/milestone.sh on a fresh lane:
+sampled L1 lockstep of the five gate scenarios (zA:20 m1A:20 m2A:100 e2A:400 e1A:800), one game at a time, hidden
+display and null audio. A corrupt control (bit flip in Axl_SetRecordCorners4_2cf4a0) gave 2,539 mismatches, so the
+harness catches a wrong native. 4,913 (cluster, disc) pairs passed; after fixing C04839 (bd78c3d) a zA rerun passed
+700 including C04839 248/248. Only pass receipts were imported: db/verified.tsv now has 6,931 pass rows and the
+all-disc verified meter went from 953 to 1,284 functions (17.4%). The sealed private manifest's SHA-256 is recorded in
+db/gameplay_batches.tsv. Next batch: 75% (5,535 natives).
+
+- **C04839 fixed:** iSignalSema saw stale a1..t0 (the listing leaves the counter, id copy, snapshot and flag
+  addresses there); 242 of 248 samples on zA alone.
+- **C02909 on mugen-2:** the recompiled reference drops the delay-slot store `sw a1,0x184(v1)` at 0x1c0000, a chunk
+  boundary of the generated code; the native performs it as the hardware does. Reference defect, native kept.
+- **Not verifiable by lockstep (kept native, no receipt):** C05356 (tail jump into the native iSignalSema, which calls
+  the scheduler directly) and C05090 (calls ps2_syscalls::SignalSema directly; kernel semaphore state is not restored
+  between the original and the native run, so the native's second signal overflows with -420). Both do what the
+  listing does in normal play.
+- **Coverage:** most of the 92 fail rows are "checked 0" (entered, no comparable sample). Most natives added since w15
+  never run in these five scenarios; 11,256 (cluster, disc) pairs were outstanding before the batch and most remain
+  unobserved (tools/progress.py --gaps).
+- **Held for after the batch (not merged yet):** w35 (t106..t109, 39 natives), the jalr pilot t110 (C01463 through
+  ga2::call; needs the gate scan to allow ga2::call), d1 (Libc_Malloc, Libc_Memalign, C06404, C00137 take typed
+  arguments on C++ calls; unblocks C00004, C05557, C05559, C01803), r4 (jump-table rechecks: all five correct, new tests).
+- **Claims:** at the user's request, 135 stale claims of the other coordinator's inactive lanes were released
+  (2026-12-18).
+
+## Previous offline integration
 
 Wave w34 adds 33 functions and takes master past the 50% gameplay milestone (3,706 of 7,380 natives): t103 (11: RA
 handle values, node busy and near-float tests, indexed bits and visibility, node pairs, handle tree walks and list
