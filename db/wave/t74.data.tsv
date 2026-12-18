@@ -1,0 +1,11 @@
+name	zettai_addr	note	override
+Base_C00208	4e90e8	fcache.c state block: +0 heap, +4 first node (link at +0x88), +8 word cleared by C00208 (zettai lui 0x4f / addiu -0x6f18; mugen-1 lui 0x50 / 0x6c68, mugen-2 lui 0x4f / -0x5298, eigou-1 lui 0x51 / 0x54e8, eigou-2 lui 0x51 / -0x7f18)	
+File_C00208	2d93b0	source file string (common/fcache.c) passed to C00024 by C00208 (zettai lui 0x2e / addiu -0x6c50; mugen-1 lui 0x2f / 0x5bc0, mugen-2 lui 0x2e / -0x50d0, eigou-1 lui 0x30 / 0x3e40, eigou-2 lui 0x2f / 0x6cc0)	
+Heap_C00247	2b6420	default heap object passed to C00022/C00023 by C00247 (zettai lui 0x2b / addiu 0x6420; mugen-1 lui 0x2d / 0x2920, mugen-2 lui 0x2b / 0x7f20, eigou-1 lui 0x2e / 0x9a0, eigou-2 lui 0x2d / 0x39a0)	
+File_C00247	2d9658	source file string (common/cidxread.cpp) passed to C00022/C00023 by C00247 (zettai lui 0x2e / addiu -0x69a8; mugen-1 lui 0x2f / 0x5e68, mugen-2 lui 0x2e / -0x4e28, eigou-1 lui 0x30 / 0x40e8, eigou-2 lui 0x2f / 0x6f68)	
+Heap_C00273	2b6420	default heap object passed to C00024 by C00273 (zettai lui 0x2b / addiu 0x6420; mugen-1 lui 0x2d / 0x2920, mugen-2 lui 0x2b / 0x7f20, eigou-1 lui 0x2e / 0x9a0, eigou-2 lui 0x2d / 0x39a0)	
+File_C00273	2d96a0	source file string (common/cstrread.cpp) passed to C00024 by C00273 (zettai lui 0x2e / addiu -0x6960; mugen-1 lui 0x2f / 0x5eb0, mugen-2 lui 0x2e / -0x4de0, eigou-1 lui 0x30 / 0x4130, eigou-2 lui 0x2f / 0x6fb0)	
+Vtbl_CAmt_C00517	2d4020	CAmt vtable stored at +4 by C00517 (zettai lui 0x2d / addiu 0x4020; mugen-1 lui 0x2f / 0x620, mugen-2 lui 0x2d / 0x5b20, eigou-1 lui 0x30 / -0x18e0, eigou-2 lui 0x2f / 0x16e0)	
+Heap_C00659	2b6420	default heap object passed to C00022 by C00659 (zettai lui 0x2b / addiu 0x6420; mugen-1 lui 0x2d / 0x2920, mugen-2 lui 0x2b / 0x7f20, eigou-1 lui 0x2e / 0x9a0, eigou-2 lui 0x2d / 0x39a0)	
+Name_C00659	2dbbe0	allocation name string passed to C00022 by C00659 as name (zettai lui 0x2e / addiu -0x4420; mugen-1 lui 0x30 / -0x7c10, mugen-2 lui 0x2e / -0x28a0, eigou-1 lui 0x30 / 0x6670, eigou-2 lui 0x30 / -0x6b10)	
+File_C00659	2dbbf0	source file string (common/voicemgr.cpp) passed to C00022 by C00659 (zettai lui 0x2e / addiu -0x4410; mugen-1 lui 0x30 / -0x7c00, mugen-2 lui 0x2e / -0x2890, eigou-1 lui 0x30 / 0x6680, eigou-2 lui 0x30 / -0x6b00)	

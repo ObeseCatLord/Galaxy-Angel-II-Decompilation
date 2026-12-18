@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+Holder_t71	2cca6c	global word holding the game holder object pointer (same global as Holder_t68; zettai lui 0x2d / lw -0x3594, mugen-2 lui 0x2d / -0x1a74): C07144	mugen-2=2ce58c
+SlotMgr_t71	2b68e0	global pointer passed as the first argument of Common_IsSlotFlagSet by C07206 (zettai lui 0x2b / lw 0x68e0, mugen-2 lui 0x2c / lw -0x7c20)	mugen-2=2b83e0
+Ptr_C02731	-	global pointer to the object whose state C02731 reads (mugen-1 lui 0x2f / lw -0x6528, eigou-1 lw 0x7b88, eigou-2 lw -0x5478); the cluster exists on mugen-1, eigou-1 and eigou-2 only	mugen-1=2e9ad8,eigou-1=2f7b88,eigou-2=2eab88

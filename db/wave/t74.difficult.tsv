@@ -1,0 +1,1 @@
+C00944	spins on a memory word (do { } while (word != 0) at the loop head), then WakeupThread: memory spin loop

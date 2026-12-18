@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+Vtbl_C03533	2d5eb0	vtable AdvMode::CTvEffect (RTTI, db/classes.tsv) stored at +0x18 by C03533 (lui 0x2d / addiu 0x5eb0 on zettai)	
+Heap_C04104	2b6420	default heap object passed to C00024 by C04104 (lui 0x2b / addiu 0x6420 on zettai; same object as kData_Heap_C01681 of wave t53)	
+Str_File_C04104	2e6290	source file string passed to C00024 by C04104 with line 0x86 (lui 0x2e / addiu 0x6290 on zettai; mugen-1 lui 0x30 / 0x3a20, mugen-2 0x2e / 0x7f30, eigou-1 0x31 / 0x2270, eigou-2 0x30 / 0x4eb0)	eigou-1=312270

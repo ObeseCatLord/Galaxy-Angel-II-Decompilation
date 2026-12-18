@@ -1,0 +1,8 @@
+name	zettai_addr	note	override
+Holder_t72	2cca6c	global word holding the game holder object pointer (same object as Holder_t68; zettai lui 0x2d / lw -0x3594, mugen-2 -0x1a74, mugen-1 lui 0x2f / -0x7044, eigou-2 -0x5f94, eigou-1 0x7070): C01636, C07143, C02793, C01668	
+Obj_C06621	8393e0	class_type_info object initialised last by C06621 (guard word at +0; __tfQ27AdvMode8CVarMenu RTTI name hint)	
+Obj_C06621_Parent	8393f0	parent class_type_info object of C06621 (guard word at +0; initialised after C06090)	
+Str_C06621_ParentName	2e6208	name string of the parent class_type_info object of C06621	
+Str_C06621_ParentBases	2e6228	base string of the parent object of C06621	
+Str_C06621_Name	2e6230	name string of the class_type_info object of C06621	
+Str_C06621_Bases	2e6248	base string of the class_type_info object of C06621	

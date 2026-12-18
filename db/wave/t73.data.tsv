@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+Vtbl_C04465	-	vtable-like word stored at +0 of the 16-byte table object built by C04465 (mugen-1 lui 0x2f / addiu -0x4d48, eigou-1 lui 0x30 / -0x6c48, eigou-2 lui 0x2f / -0x3c80; absent on zettai and mugen-2)	mugen-1=2eb2b8,eigou-1=2f93b8,eigou-2=2ec380
+Vtbl_C04467	-	vtable-like word stored at +0 of the 16-byte table object built by C04467 (mugen-1 lui 0x2f / addiu -0x4d40, eigou-1 lui 0x30 / -0x6c40, eigou-2 lui 0x2f / -0x3c88; absent on zettai and mugen-2)	mugen-1=2eb2c0,eigou-1=2f93c0,eigou-2=2ec378
+Vtbl_C04468	-	vtable-like word stored at +0 of the 16-byte table object built by C04468 (mugen-1 lui 0x2f / addiu -0x4d40, eigou-1 lui 0x30 / -0x6c40, eigou-2 lui 0x2f / -0x3c80; absent on zettai and mugen-2)	mugen-1=2eb2c0,eigou-1=2f93c0,eigou-2=2ec380

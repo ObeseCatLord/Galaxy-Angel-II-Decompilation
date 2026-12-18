@@ -14,6 +14,30 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w27 adds 59 functions from five Sonnet slices, the first wave on the fast incremental builds: t70 (12 game:
+stream seeks by slot words and Cg flags, Cg table starts, slot word copies and clears, effect records, fade line
+points, `AdvMode::CTvEffect` init, effect timer blends, record vector teardown, C04109 condition chain parsing), t71
+(12 game: vector loop skips, projected item collection, Cg list floats, slot gap timers, `CConfigWin1::vfn_8`,
+reference replacement, float records, Cg time steps, row copies, mode results), t72 (12 game: entry queries, slot
+float pairs, Cg list hides, stream seeks by holder words, selector reference replacement, pool node release, two-entry
+records, `__tfQ27AdvMode8CVarMenu` RTTI), t73 (12: record comparison, list removal, `Libgcc_old_find_exception_handler`,
+slot shift and restart, five prime table constructors (C04466 siblings), link row sweeps, palette quantise C00981 and
+Floyd-Steinberg dither C00980) and t74 (11 common: stride sums, vec4 distance, chain link clears, random unit doubles,
+file cache release, CIdxRead blocks, string reads, `CAmt_vfn_1`, voice buffers, linked deleting destructors, entry
+angle pairs). Gate scan, five-disc binding comparison and 8,638,929 unit checks with 0 failures on runtime ccb3529.
+
+- **Per-disc code differences:** C04146 is two functions under one cluster (zettai/mugen-2 scan all 8 entries and
+  ignore the index; the other discs read the indexed entry); C01063 calls its two getters in opposite order on
+  mugen-1/eigou-1/eigou-2; C04104's eigou-1 records are 0xec bytes with four tree fields.
+- **C04109** reproduces the original's stores to 0..8 and a double free when an allocation fails (UNVERIFIED, not
+  tested).
+- **C00118** covers two routines: the entry sets a1=0, a2=0x100 and jumps into a loop routine; only the entry is
+  native (loop inlined for that range).
+- **C06082** calls C00137 through `T37Entry` because C00137 is one of the register-only natives.
+- **Open:** C00944 (spins on a memory word before WakeupThread; t74.difficult.tsv), C05082.
+
+## Previous offline integration
+
 Wave w26 adds 25 functions from three Sonnet slices: t67 (C06629 `Game_TTItemFillInsert_C06629`, the
 `vector::_M_fill_insert` for the "RA:TTItem" records with three CFixString30 members, three disc layouts and frames
 0x150/0x160), t68 (12 game: pool node and tree releases, entry record packing, mode-bit reference replacement,
@@ -1304,10 +1328,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3318 of 7380 (44.96%) |
-| Native code bytes | 21.85% |
+| Native functions | 3377 of 7380 (45.76%) |
+| Native code bytes | 22.37% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w26 (t67, t68 and t69 (game, game, common): 25 natives - TTItem vector fill-insert (three record layouts), pool node and tree releases, entry record packing, mode-bit reference replacement, element range tests, keyed entry counts, stream seeks by slot, progress and Cg flags, selected object state, sound service constructor, masked lengths, display list and sequence manager virtuals, dot-slash path copies, ASN strdup, wrapped VU0 lerp, file cache init, path entry names, named node state, heap block shrink, changed-name pick), 2026-12-18 |
+| Last merged wave | w27 (t70 to t74 (game x3, unknown, common): 59 natives - stream seeks by slot words, bytes and Cg flags, Cg table starts, slot word copies and clears, effect records, fade line points, TV effect init and timer blends, record vector teardown, condition chain parsing, vector loop skips, projected item collection, Cg list floats, slot gap timers, CConfigWin1 and CAmt virtuals, reference replacement, float records, Cg time steps, row copies, mode results, entry queries, slot float pairs, pool node releases, two-entry records, CVarMenu RTTI, record comparison, list removal, old exception handler lookup, prime table constructors, link row sweeps, palette quantise and dither, stride sums, vec4 distance, random unit doubles, file cache release, voice buffers, entry angle pairs), 2026-12-18 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
