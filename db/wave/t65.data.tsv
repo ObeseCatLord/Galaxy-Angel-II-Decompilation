@@ -1,0 +1,6 @@
+name	zettai_addr	note	override
+Holder_t65	2cca6c	global word holding the game holder object pointer (same object as Holder_t62; zettai lui 0x2d / lw -0x3594, mugen-2 -0x1a74, mugen-1 lui 0x2f / -0x7044, eigou-2 -0x5f94, eigou-1 0x7070): C02792, C02799, C02825, C06820	
+Vtbl_CHGObjAnime	2d5bb0	vtable pointer stored at +0x20 by C01626 (zettai lui 0x2d / addiu 0x5bb0; mugen-1 0x2f1450, mugen-2 0x2d76f8, eigou-1 0x2ff5e0, eigou-2 0x2f2510)	
+Heap_t65	2b6420	default heap object passed to C00024 by C01626 and C01627 (zettai lui 0x2b / addiu 0x6420; mugen-1 0x2d2920, mugen-2 0x2b7f20, eigou-1 0x2e09a0, eigou-2 0x2d39a0)	
+Str_Repalloc_t65	2e4318	file name string (common/repalloc.h) passed as a2 to C00024 by C01626 and C01627 (zettai 0x2e4318; mugen-1 0x2fbab0, mugen-2 0x2e5fb8, eigou-1 0x309e68, eigou-2 0x2fcec8)	
+Blend_C02886	2b68f4	global word holding the object C02886 passes to Common_SetBlend (zettai lui 0x2b / lw 0x68f4; mugen-1 lui 0x2d / 0x2df4, mugen-2 lui 0x2c / -0x7c0c, eigou-1 lui 0x2e / 0xe74, eigou-2 lui 0x2d / 0x3e74)	

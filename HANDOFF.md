@@ -14,6 +14,32 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w25 adds 34 functions from three Sonnet slices: t64 (12 game: slot percent words, table
+float outputs, Cg table fills, thumbnail block sizes, list entry arming, pending node commits,
+post-effect counts, int map get-or-insert, model object construction, `__tf15CEnemyUnitModel`
+(selftimed RTTI initializer), and the two probe hit-test families C01652/C06806 sharing
+`w_t64_probe_common.h`), t65 (12 game: stream seeks by current slot and progress, slot flag ORs,
+selection links on slots, `CHGObjAnime_vfn_1`, range storage release, color-byte blends, matching
+entry and mask picks, record quads, quotient words, two-ramp steps) and t66 (10: heap block
+carving, image pixel get/set, record fills, `Libgcc_fde_merge`, task group tree assign, copy and
+fill, `Libc_ieee754_rem_pio2` C05487 on the program's soft doubles). Gate scan, five-disc binding
+comparison and 8,232,924 unit checks with 0 failures on runtime ccb3529.
+
+- **Open:** C05082 (WaitSema/SignalSema ring-buffer split, same hardware-fixture family as
+  C05080/C05087/C05029; db/wave/t66.difficult.tsv) and C06629 (`vector::_M_fill_insert` for the
+  0xdc/0xe8/0xec records with three disc layouts; not attempted, give it a translator of its own and
+  point it at the t60 record-copy file).
+- **selftimed** is only for natives with explicit cycle checkpoints in their body; the t66 tree
+  natives (C06113/C06119/C06120) stay without it even though C00130 has it.
+- **Holder offsets:** C02792/C02799 read the holder at +0x5fc/+0x5c4 on eigou-1 and +0x554/+0x524
+  on mugen-1/eigou-2; C02821 reads +0x5f4 (not t62's +0x5fc). Tests use decoys.
+- **Whole-register arguments:** C03906 index, C06820 target, C04169 format, C04172 limit, C01801
+  selection/ring, C00010 size, C00982/C00983 x/y, and the t66 tree cursors.
+- UNVERIFIED: C06119/C06120 four-billion-iteration loops on non-canonical ranges (skipped in tests);
+  C01652/C06806 leave t9 and f0/f1 unmodelled.
+
+## Previous offline integration
+
 Wave w24 adds 25 functions from three Sonnet slices: t61 (C05495 `Libc_kernel_rem_pio2`, the
 large-argument reducer behind sin/cos, mugen-1/eigou-1/eigou-2), t62 (12 game: stream seeks gated
 by holder, slot and Cg flags, Cg table fills, two percent reducers, other-slot links, the C01699
@@ -1247,10 +1273,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3259 of 7380 (44.16%) |
-| Native code bytes | 21.10% |
+| Native functions | 3293 of 7380 (44.62%) |
+| Native code bytes | 21.59% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w24 (t61, t62 and t63 (lib, game, common): 25 natives - kernel_rem_pio2 (large-argument sin/cos reducer on the program's truncating soft doubles), stream seeks by slot and Cg flags, percent reducers, slot links, transition resolve call, entry record pair test, slot-kind blends, BGM player and TV effect virtuals, entry word pairs, six-plane classification, named heap allocs, path entries, cache entry reads, sorted name lookups, buffer releases, scene control virtual, named slots, heap node release), 2026-12-17 |
+| Last merged wave | w25 (t64, t65 and t66 (game, game, unknown): 34 natives - slot percent words and stream seeks, table float outputs, Cg table fills, thumbnail block sizes, list entry arming, pending node commits, post effect counts, int map get-or-insert, model object construction, CEnemyUnitModel RTTI, probe hit tests (two families), range storage release, color blends, matching entry and mask picks, record quads, quotient words, two-ramp steps, heap block carving, image pixels, record fills, fde_merge, task group tree assigns, copies and fills, ieee754_rem_pio2), 2026-12-17 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

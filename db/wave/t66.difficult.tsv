@@ -1,0 +1,1 @@
+C05082	blocking WaitSema on the semaphore at +0x40 (parks the thread) and a tail call to SignalSema around a ring-buffer split (modulo with a divide-by-zero trap); same family as the skipped C05080/C05087/C05029: the unit tests cannot model the semaphore park, left for the coordinator hardware/lockstep gate

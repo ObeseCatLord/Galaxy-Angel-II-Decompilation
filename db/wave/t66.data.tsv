@@ -1,0 +1,18 @@
+name	zettai_addr	note	override
+Dbl_C05487_00	-	double used by C05487 (x - D00 for 0 < x (z); mugen-1 lui 0x50 / ld 0x2320; absent on zettai and mugen-2)	mugen-1=502320
+Dbl_C05487_01	-	double used by C05487 (pio2_1t role: subtracted from z when |x| is not 3pi/4 region (ix != 0x3ff921fb); ld 0x2328; absent on zettai and mugen-2)	mugen-1=502328
+Dbl_C05487_02	-	double used by C05487 (second constant subtracted when ix == 0x3ff921fb; ld 0x2330; absent on zettai and mugen-2)	mugen-1=502330
+Dbl_C05487_03	-	double used by C05487 (its tail constant; ld 0x2338; absent on zettai and mugen-2)	mugen-1=502338
+Dbl_C05487_04	-	double used by C05487 (x + D04 for x < 0; ld 0x2340; absent on zettai and mugen-2)	mugen-1=502340
+Dbl_C05487_05	-	double used by C05487 (added to z when ix != 0x3ff921fb; ld 0x2348; absent on zettai and mugen-2)	mugen-1=502348
+Dbl_C05487_06	-	double used by C05487 (added when ix == 0x3ff921fb; ld 0x2350; absent on zettai and mugen-2)	mugen-1=502350
+Dbl_C05487_07	-	double used by C05487 (its tail constant; ld 0x2358; absent on zettai and mugen-2)	mugen-1=502358
+Dbl_C05487_08	-	double used by C05487 (multiplier of |x| (invpio2 role) in the medium range; ld 0x2360; absent on zettai and mugen-2)	mugen-1=502360
+Dbl_C05487_09	-	double used by C05487 (fn * D09 (pio2_1 role); ld 0x2368; absent on zettai and mugen-2)	mugen-1=502368
+Dbl_C05487_10	-	double used by C05487 (fn * D10 (pio2_1t role); ld 0x2370; absent on zettai and mugen-2)	mugen-1=502370
+Dbl_C05487_11	-	double used by C05487 (fn * D11 (pio2_2 role); ld 0x2378; absent on zettai and mugen-2)	mugen-1=502378
+Dbl_C05487_12	-	double used by C05487 (fn * D12 (pio2_2t role); ld 0x2380; absent on zettai and mugen-2)	mugen-1=502380
+Dbl_C05487_13	-	double used by C05487 (fn * D13 (pio2_3 role); ld 0x2388; absent on zettai and mugen-2)	mugen-1=502388
+Dbl_C05487_14	-	double used by C05487 (fn * D14 (pio2_3t role); ld 0x2390; absent on zettai and mugen-2)	mugen-1=502390
+Tbl_Ipio2_C05487	-	2/pi in 24 bit chunks passed to C05487's call of C05495 as ipio2 (lui 0x50 / addiu 0x2148 on mugen-1)	mugen-1=502148
+Tbl_Npio2Hw_C05487	-	npio2_hw table: the listing reads the word at +0x224c + 4 * n of lui 0x50, i.e. entry n-1 of the table that starts here (mugen-1 0x502250)	mugen-1=502250
