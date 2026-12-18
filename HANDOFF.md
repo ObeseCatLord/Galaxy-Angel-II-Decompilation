@@ -24,7 +24,7 @@ BGM table deletion, active slot counts, tree clears and visits, child list walks
 node releases, int map nodes), t83 (12: strchr forward, list word removal, identity matrices, swing steps, random
 rotation rows, sorted node attach, task group record assigns, AXL record corners, `sceSifRemoveRpc`, SIF table entries,
 `sceGsSetDefStoreImage`) and t84 (8: eigou-1 record copies, AXL MS slot release and state words,
-`sceSifRemoveRpcQueue`, ring and tree node releases). Gate scan, five-disc binding comparison and 2 unit checks
+`sceSifRemoveRpcQueue`, ring and tree node releases). Gate scan, five-disc binding comparison and 8,802,232 unit checks
 with 0 failures on runtime ccb3529.
 
 - **Test function table:** ga2d_tests links no generated program, so `abi::calloutGuestFrame` had nothing to call.
