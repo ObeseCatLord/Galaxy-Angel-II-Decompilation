@@ -29,8 +29,9 @@ of merged functions. Verification remains a separate measurement on every applic
 ## Never
 - Call the recompiled original from a native, add a fallback/decline path, special-case test inputs, or copy
   constants from test snapshots. A native that cannot be written without one of these is reported, not written.
-- Translate a function with `jalr` (indirect call), `syscall`, COP0, a memory/hardware spin loop, or a callee that
-  is not native yet - report it (the claim tool should not have given it to you).
+- Translate a function with a `syscall` of its own, COP0, a memory/hardware spin loop, or a callee that is not native
+  yet - report it (the claim tool should not have given it to you). An indirect call (`jalr`) is allowed since
+  2026-12-18: write it as `ga2::call<Sig>(address, args...)` and test it with a stub in the test function table.
 - Invent names, fields or semantics. Unknown fields are `unk_<offset>`; names come from program strings, SDK symbol
   matches, RTTI or the port's hook tables, cited in a comment.
 - Edit shared files (other than appending your `db/names.tsv` rows): `db/verified.tsv`, `db/cycles*.tsv`, `docs/STATUS.md`, `cmake/`, `tools/`,

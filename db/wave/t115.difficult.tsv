@@ -1,0 +1,1 @@
+C04470	divide-by-zero trap reachable: the bucket count at +4 is divided into the hash from a raw load (divu then break 0,7 when zero); no guest breakpoint exception to raise (same as C01672)

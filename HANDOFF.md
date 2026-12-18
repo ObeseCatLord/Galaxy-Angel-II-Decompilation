@@ -14,6 +14,32 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w36 is the first wave with indirect calls at scale: 56 functions from five slices, 50 of them calling through
+vtable slots or stored callbacks with `ga2::call`. t111 (10: atan2f wrapper, `AdvMode::CAdvHistoryMgr` constructor, eh
+info, slot object release, word removal, key dispatch over 16 objects, Cg slot change end, nested state, record table
+resets, probe hits with two VU0 variants), t112 (11: callbacks at +0x144 and with word arguments, quad copies from
+virtuals, finished slot release, slot object methods, flag refresh, slot object replacement, keyed slot release,
+`_sceMpegDispatchMpegCallback`, `Libc_fwalk`, tree payload destruction), t113 (12: `__get_eh_context`, virtual calls on
+pointer records, opcode streams, slot list updates, two tree clears, `iStartTimerCounter`, `iSetTimerHandler`, record
+vector fill insert, red-black erase C06162), t114 (12: child dispatch over slot vtables, pending list drain, selected
+child rotation, child quad copies, scene child init, slot child forwards, static constructors, `Libc_SigtrampR`,
+`get_iob`, `FreeTimerCounter`) and t115 (11: sub-object word clears, releases and quad copies, child slot broadcasts and
+tests, child ends, AXL current object and node trees, gp record runs, delayed record expiry, timed ramps). Gate scan,
+five-disc binding comparison and 24,296,887 unit checks with 0 failures on runtime ccb3529.
+
+- **ga2::call and the stack:** the call-out lowers sp a further 0x10 below the native's frame, so a callee sees its
+  caller's frame 0x10 higher than in the original. Harmless unless a callee reads its caller's frame; C01824 passes a
+  word in the callee's stack slot 0 (a hidden stack argument): check it first in the 75% batch.
+- **C06162** (red-black erase) is tested for red-black validity, not node-for-node equality with the original: check
+  its tree shape in the 75% batch.
+- **Brief and AGENTS.md** said "no jalr / no ga2::call" in their Never lists; fixed (master 5d892dc).
+- **Open:** C05649 qsort (631 instructions, not attempted), C05515 (falls through into C05516 with its frame open),
+  C05586 (a five-word prefix of C05587), C04470 (divide by a word that can be 0, `break 7`).
+- UNVERIFIED: C00085's head-differs scan and null node check (unreachable); C05656's allocator failure path; unclaimed
+  argument registers at several jalr sites (C03493 a1, C00361 a2, C01531 a3/t0, C06080 a2) are not compared offline.
+
+## Previous offline integration
+
 Wave w35 (after the 50% batch) adds 40 functions: t106 (10: string slot compares, link chain flags, `_sceFsIobSemaMK`,
 `InsertAlarm`, `iFreeTimerCounter`, list node init, state and return stores, key forwards, Cg display flags, RA node and
 interface flags), t107 (10: record finds and fills, flag trees, buffer record owners, `Libc_SetlocaleR`,
@@ -1566,10 +1592,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3746 of 7380 (50.76%) |
-| Native code bytes | 25.33% |
+| Native functions | 3802 of 7380 (51.52%) |
+| Native code bytes | 25.91% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w35 (t106 to t109 (mixed, freed claims), the jalr pilot and two debt slices: 40 natives - semaphore descriptors, alarms and timer counters, handle node and interface flags, Cg display flags, locale and atan2f, CSpaceSoundSource RTTI, iStopTimerCounter, cmd_sem_init, _sceFsWaitS, record finds and fills, flag trees, buffer record owners, event mode states, RMB info window bits, nesting flag sweeps, kernel_sin, slot key masks, fcache entries, tree walks, type nibbles, FixString30 blocks, ease steps, and C01463 CObjBase::vfn_2 (first native through ga2::call); Libc_Malloc, Libc_Memalign, C06404 and C00137 now take typed arguments on C++ calls; new jump-table tests for the formatter and AXL selector mappers), 2026-12-18 |
+| Last merged wave | w36 (t111 to t115, the first jalr wave: 56 natives, most calling through vtable slots or stored callbacks with ga2::call (eh context and info, virtual dispatch over child slots and pointer records, opcode streams, slot list updates, tree clears and red-black erase, record vector fill insert, timer handlers, static constructors, sigtramp, iob lookup, MPEG callback dispatch, fwalk, slot releases, callbacks with word arguments, quad copies from virtuals, nested state, record table resets, probe hits, sub-object releases, child broadcasts, AXL node trees, gp record runs, delayed record expiry, timed ramps)), 2026-12-18 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

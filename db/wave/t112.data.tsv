@@ -1,0 +1,2 @@
+name	zettai_addr	note	override
+Ptr_KeyedSlotTable_C00855	2badf0	word holding the pointer to the keyed slot table released by C00855 (keys +0x82c, pointers +0x2c, free head +0x28, free stack +0x102c, free count +0x182c; lui 0x2c / lw -0x5210 on zettai; mugen-1 0x2d/0x72f0, mugen-2 0x2c/-0x3710, eigou-1 0x2e/0x5370, eigou-2 0x2e/-0x7c90)	

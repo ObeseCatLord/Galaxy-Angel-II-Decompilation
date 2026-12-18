@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+Ptr_2d1cfc_t113	2d1cfc	function pointer variable C05519 (__get_eh_context) calls (lui 0x2D, lw 0x1CFC on zettai)	
+Ptr_2cd994_t113	2cd994	word holding the pointer to the string RA_ResIdNameVec (PTR_s_RA_ResIdNameVec_002cd994) passed as the allocation name by C06523 (lui 0x2D, lw -0x266C on zettai)	
+File_2e43d0_t113	2e43d0	source file string common/repalloc.h passed to C00022 / C00024 by C06523 (lui 0x2E, addiu 0x43D0 on zettai)	

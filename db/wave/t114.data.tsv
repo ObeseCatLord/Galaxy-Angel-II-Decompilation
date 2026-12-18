@@ -1,0 +1,7 @@
+name	zettai_addr	note	override
+Ptr_2cca6c_t114	2cca6c	pointer variable C01731 reads twice (lui 0x2D, addiu -0x3594 on zettai): the object whose words +0x660 and +0x828 are the callee arguments	
+Ptr_2b68f4_t114	2b68f4	pointer variable C01151 reads (lui 0x2B, lw 0x68F4 on zettai): the first argument of Common_SetBlendDefault	
+Table_2b6070_t114	2b6070	constructor table C05511 runs (word 0 a count or -1, then the function pointers)	
+Data_2d6850_t114	2d6850	frame info block C05511 registers with Libgcc_RegisterFrameInfo (lui 0x2D, addiu 0x6850 on zettai)	
+Data_82fb00_t114	82fb00	frame registration node C05511 passes with it (lui 0x83, addiu -0x500 on zettai)	
+Table_833980_t114	833980	stdio file table of C05888: 0x20 entries of 0x10 bytes (lui 0x83, addiu 0x3980 on zettai)	

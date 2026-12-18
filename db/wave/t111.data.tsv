@@ -1,0 +1,16 @@
+name	zettai_addr	note	override
+Word_EhInfoFn_t111	2d1cfc	function pointer word called by C05520 (__get_eh_info); its callee is C05522 per Ghidra	
+Vtbl_CAdvHistoryMgr_t111	2d6320	vtable of AdvMode::CAdvHistoryMgr stored by its constructor C04016 (db/classes.tsv)	
+Ptr_C01667Owner_t111	2b6640	pointer word read by C01667: *(*(word + 0xc)) + 0x174 receives the on/off word	
+Obj_C00950_Base_t111	2bcca0	base address C00950 works on (a1 = s5 - 0x3360 on zettai): +0x1dc record count, +0x1f0 / +0x1f4 second table count / base, +0x1f8 / +0x1fc callback and its argument, +0x200 pointer to the 0x30-byte records	
+Word_C00950_ClearA_t111	2bcabc	word cleared first by C00950	
+Word_C00950_ClearB_t111	2bcab0	word cleared second by C00950	
+Word_C00950_Set31_t111	2bca88	word set to 0x31 by C00950	
+Word_C00950_Set7_t111	2bca84	word set to 7 by C00950	
+Word_C00950_MinusOneA_t111	2bca9c	word set to -1 by C00950	
+Word_C00950_MinusOneB_t111	2bca98	word set to -1 by C00950	
+Word_C00950_Zero7e_t111	7ead4c	word set to 0 by C00950 after the 7ead48 / 7ead44 stores	
+Word_C00950_One_t111	7ead48	word set to 1 by C00950	
+Word_C00950_Nine_t111	7ead44	word set to 9 by C00950	
+Word_C00950_ClearLast_t111	7ea940	word cleared last by C00950	
+Word_C02335_Far_t111	2e2680	float word loaded into f20 by C02335: the initial nearest distance (a literal-pool word: every disc address is given from its listing)	mugen-1=2ffba8,mugen-2=2e4320,eigou-1=30e108,eigou-2=300fd8
