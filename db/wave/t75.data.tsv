@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+GamePtr_t75	2cca6c	global word holding the game object pointer (lui 0x2d / lw -0x3594 on zettai; mugen-1 lui 0x2f / lw -0x7044; eigou-1 lui 0x2f / lw 0x7070; eigou-2 lui 0x2f / lw -0x5f94; mugen-2 lui 0x2d / lw -0x1a74); read by C02804, C02824, C07150, C07162	
+RecordPtr_C01847	4e6598	pointer word of the 0x10 byte group table whose word +4 points at 0x38 byte records (zettai lui 0x4e / lw 0x6598); read by C01847	
+SizeTable_C03243	2cd9a0	two word table of the file cache sizes (zettai lui 0x2d / addiu -0x2660); read by C03243	

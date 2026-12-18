@@ -14,6 +14,29 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w28 adds 59 functions from five Sonnet slices: t75 (12 game: slot words and selection links, Cg table starts,
+slot state init, projected item filters, key index selection, random floats in records, clamped slot ratios,
+`AdvMode_CRmbPhase_vfn_2`, file cache pairs, rotated axes), t76 (12 game: three random in-range record siblings,
+percentage words, four-reference replacement, counter notifications, indexed range counts, matching slot pairs,
+`CSLGCameraViewManager::vfn_3`, saved Cg, scene object reset, material selection), t77 (12 game: entry word clears,
+max extents, self release, omake members, `CUnitData_vfn_1`, Cg bits by time, usable list entries, LOD model
+construction, scene state reset, large object axes, random percent seeks), t78 (12: five C07237 prime table siblings,
+two timer readers, guarded RTTI chains C06207/C06214, link chain flags, header markers, `Libc_atexit`) and t79 (11 AXL:
+ring record unlink and retag, row vectors, frame count signal (SYNC/EI via ga2::cop0), state buffer sizes, input
+flags, multitex and skin PLG blocks and packets, free slot runs). Gate scan, five-disc binding comparison and 8,715,409
+unit checks with 0 failures on runtime ccb3529.
+
+- **Float expectations:** host single-precision is the reference's own arithmetic (`FPU_MUL_S` etc. are plain float
+  ops; division goes through `fdivS`; `-ffp-contract=off`), so float natives and tests may use host floats; only
+  doubles must go through `Libgcc_*`.
+- **Register-only callees seen this wave:** `Libc_Malloc` (C05616 sets a0 first), C00137, C04259, C06092; natives
+  built on `T37Entry` that reach them need a context when called from C++.
+- **Open:** C04608 (reads and writes GS_CSR; t79.difficult.tsv), C00944, C05082.
+- UNVERIFIED: C05616's `Libc_Malloc` growth branch; C07234/C07236/C07238's unreachable remainder after the limit-8
+  `blezl`; C03243's sign-extended size words (tests use small sizes).
+
+## Previous offline integration
+
 Wave w27 adds 59 functions from five Sonnet slices, the first wave on the fast incremental builds: t70 (12 game:
 stream seeks by slot words and Cg flags, Cg table starts, slot word copies and clears, effect records, fade line
 points, `AdvMode::CTvEffect` init, effect timer blends, record vector teardown, C04109 condition chain parsing), t71
@@ -1328,10 +1351,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3377 of 7380 (45.76%) |
-| Native code bytes | 22.37% |
+| Native functions | 3436 of 7380 (46.56%) |
+| Native code bytes | 22.82% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w27 (t70 to t74 (game x3, unknown, common): 59 natives - stream seeks by slot words, bytes and Cg flags, Cg table starts, slot word copies and clears, effect records, fade line points, TV effect init and timer blends, record vector teardown, condition chain parsing, vector loop skips, projected item collection, Cg list floats, slot gap timers, CConfigWin1 and CAmt virtuals, reference replacement, float records, Cg time steps, row copies, mode results, entry queries, slot float pairs, pool node releases, two-entry records, CVarMenu RTTI, record comparison, list removal, old exception handler lookup, prime table constructors, link row sweeps, palette quantise and dither, stride sums, vec4 distance, random unit doubles, file cache release, voice buffers, entry angle pairs), 2026-12-18 |
+| Last merged wave | w28 (t75 to t79 (game x3, unknown, axl): 59 natives - slot words and selection links, Cg table starts, slot state init, projected item filters, key index selection, random floats in records, clamped slot ratios, CRmbPhase virtual, file cache pairs, rotated axes, random in-range records, percentage words, reference replacement, counter notifications, indexed range counts, matching slot pairs, CSLGCameraViewManager virtual, saved Cg, scene object reset, material selection, entry word clears, max extents, self release, omake members, CUnitData virtual, Cg bits by time, usable list entries, LOD model construction, scene state reset, large object axes, random percent seeks, five prime table constructors, timer readers, guarded RTTI chains, link chain flags, header markers, atexit, AXL ring records, row vectors, frame count signal, state buffers, input flags, multitex and skin PLG blocks and packets, free slot runs), 2026-12-18 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

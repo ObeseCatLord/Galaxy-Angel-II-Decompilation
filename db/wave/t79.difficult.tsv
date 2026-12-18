@@ -1,0 +1,1 @@
+C04608	the function reads the GS_CSR hardware register (0x12001000) and writes it back (sd to 0x12001000 to acknowledge bit 1, VSYNC) after a Timer_ReadTicks read, then SYNC and EI: it writes a GS hardware register, which the unit tests cannot model

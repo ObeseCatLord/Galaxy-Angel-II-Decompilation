@@ -1,0 +1,5 @@
+name	zettai_addr	note	override
+RangeTable_t76	4e6598	global pointer to the table of 16 byte records whose word +4 points at 0x38 byte float records (lui 0x4e / lw 0x6598 on zettai); read by C01848, C01849, C01850	
+Holder_t76	2cca6c	global game-object pointer (same global as GamePtr_2cca6c of wave t1; lui 0x2d / lw -0x3594 on zettai); read by C02696, C06835, C02172 (eigou-1)	
+CameraTable_t76	2b6640	global pointer to the object whose word +0xc points at the camera view table of C02696 (lui 0x2b / lw 0x6640 on zettai)	
+MaterialGlobal_t76	-	eigou-1 only: global pointer passed to C04057 by C03823 (lui 0x30 / lw -0x7d50)	eigou-1=2f82b0

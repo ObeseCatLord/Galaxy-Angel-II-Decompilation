@@ -1,0 +1,6 @@
+name	zettai_addr	note	override
+Obj_C07238_vtable	-	vtable-like word stored at +0 of the 16-byte table object built by C07238 and C07239 (8 bytes above the word of C07237; zettai lui 0x2d / addiu -0x1340, mugen-2 lui 0x2d / 0x7c0)	zettai=2cecc0
+Word_C04370_Source	2cdc5c	word tested against -1 and copied to Word_C04370_Out by C04370 (lui 0x2d / addiu -0x23a4 on zettai)	
+Word_C04370_Out	7edd00	word written by C04370 with the value of Word_C04370_Source (lui 0x7f / sw -0x2300)	
+Word_C04370_Prev	2ce11c	word compared with Word_C04370_Cur and replaced by it by C04370 (lui 0x2d / addiu -0x1ee4)	
+Word_C04370_Cur	2ce084	word read by C04370 and compared with Word_C04370_Prev (lui 0x2d / lw -0x1f7c)	

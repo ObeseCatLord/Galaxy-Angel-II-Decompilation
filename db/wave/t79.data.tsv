@@ -1,0 +1,12 @@
+name	zettai_addr	note
+Word_2cf770	2cf770	wait flag word tested and cleared by C04839 (set by C04835)
+Word_2cf774	2cf774	word set by C04837; frame count threshold read by C04839
+Word_2cf77c	2cf77c	semaphore id signalled by C04839 (waited on by C04835)
+Counter_7fe0b8	7fe0b8	64 bit counter incremented by C04839
+Word_7fe0c0	7fe0c0	64 bit counter snapshot stored by C04839
+Obj_7fe0d0	7fe0d0	16 byte prefix copied by C04946 (written by C04933)
+Prefix_7fe1f0	7fe1f0	16 byte packet prefix copied by C04990 (also C04975)
+InputWord_2cf7c8	2cf7c8	word compared with 5 by C04946
+Word_2cf848	2cf848	mode word tested against 1 and 2 by C04963
+Word_2cf8c8	2cf8c8	mode word tested against 1 by C04987
+Obj_7f96e8	7f96e8	slot table object of C04667 (table at +0xc, halfwords at +0x2008/+0x200a)
