@@ -34,6 +34,63 @@ if(DEFINED _ga2_builds_json AND EXISTS "${_ga2_builds_json}")
     set(_ga2d_builds_args --builds "${_ga2_builds_json}")
 endif()
 
+# Slice trees: GA2D_SLICE_BASE=<git revision> (or "auto": the merge base with master when the decomp tree is on a
+# translator branch decomp-t<N>) makes ga2gen.h hold only the base revision's names rows, byte for byte what the
+# base generates, and ga2gen_slice.h the rows added since; files that are new since the base get ga2gen_slice.h
+# force-included. Files that already existed then compile exactly as in the base build and hit the compiler cache.
+# Off (empty) by default outside such branches, so the default and the integration builds are unchanged.
+set(GA2D_SLICE_BASE "auto" CACHE STRING "base revision for the ga2gen.h / ga2gen_slice.h split (auto, a revision, or empty)")
+set(_ga2d_base_rev "")
+if(GA2D_SLICE_BASE STREQUAL "auto")
+    execute_process(COMMAND git -C "${GA2D_ROOT}" rev-parse --abbrev-ref HEAD
+                    OUTPUT_VARIABLE _ga2d_branch OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET RESULT_VARIABLE _rc)
+    if(_rc EQUAL 0 AND _ga2d_branch MATCHES "^decomp-t[0-9]+$")
+        execute_process(COMMAND git -C "${GA2D_ROOT}" merge-base HEAD master
+                        OUTPUT_VARIABLE _ga2d_base_rev OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET RESULT_VARIABLE _rc)
+        if(NOT _rc EQUAL 0)
+            set(_ga2d_base_rev "")
+        endif()
+    endif()
+elseif(GA2D_SLICE_BASE)
+    execute_process(COMMAND git -C "${GA2D_ROOT}" rev-parse --verify "${GA2D_SLICE_BASE}^{commit}"
+                    OUTPUT_VARIABLE _ga2d_base_rev OUTPUT_STRIP_TRAILING_WHITESPACE RESULT_VARIABLE _rc)
+    if(NOT _rc EQUAL 0)
+        message(FATAL_ERROR "ga2d: GA2D_SLICE_BASE ${GA2D_SLICE_BASE} is not a commit")
+    endif()
+endif()
+set(_ga2d_base_args "")
+set(_ga2d_base_dep "")
+set(_ga2d_base_files "")
+if(_ga2d_base_rev)
+    file(MAKE_DIRECTORY "${GA2D_GEN}")
+    set(_ga2d_base_names "${GA2D_GEN}/base-names.tsv")
+    execute_process(COMMAND git -C "${GA2D_ROOT}" show "${_ga2d_base_rev}:db/names.tsv"
+                    OUTPUT_FILE "${_ga2d_base_names}.new" RESULT_VARIABLE _rc)
+    if(NOT _rc EQUAL 0)
+        message(FATAL_ERROR "ga2d: cannot read db/names.tsv at ${_ga2d_base_rev}")
+    endif()
+    file(COPY_FILE "${_ga2d_base_names}.new" "${_ga2d_base_names}" ONLY_IF_DIFFERENT)
+    execute_process(COMMAND git -C "${GA2D_ROOT}" ls-tree -r --name-only "${_ga2d_base_rev}" -- src tests
+                    OUTPUT_VARIABLE _ga2d_base_files OUTPUT_STRIP_TRAILING_WHITESPACE)
+    string(REPLACE "\n" ";" _ga2d_base_files "${_ga2d_base_files}")
+    string(SUBSTRING "${_ga2d_base_rev}" 0 10 _ga2d_base_short)
+    set(_ga2d_base_args --base "${_ga2d_base_names}" --base-label "${_ga2d_base_short}")
+    set(_ga2d_base_dep "${_ga2d_base_names}")
+    message(STATUS "ga2d: slice header split against ${_ga2d_base_short}")
+endif()
+# Force-include ga2gen_slice.h into the given sources that did not exist at the base revision.
+function(_ga2d_force_slice_header)
+    if(NOT _ga2d_base_rev OR MSVC)
+        return()
+    endif()
+    foreach(_f IN LISTS ARGN)
+        file(RELATIVE_PATH _rel "${GA2D_ROOT}" "${_f}")
+        if(NOT _rel IN_LIST _ga2d_base_files)
+            set_property(SOURCE "${_f}" APPEND PROPERTY COMPILE_OPTIONS "-include" "ga2gen_slice.h")
+        endif()
+    endforeach()
+endfunction()
+
 # the thunks' inclusive charge (thunkgen import-inclusive), when recorded
 set(_ga2d_inclusive "")
 if(EXISTS "${GA2D_ROOT}/db/cycles_inclusive.tsv")
@@ -44,19 +101,20 @@ if(_ga2d_discs)
     string(REPLACE ";" "," _ga2d_disc_csv "${_ga2d_discs}")
     set(_ga2d_outputs "")
     foreach(_d IN LISTS _ga2d_discs)
-        list(APPEND _ga2d_outputs "${GA2D_GEN}/${_d}/ga2gen.h" "${GA2D_GEN}/${_d}/ga2gen.cpp")
+        list(APPEND _ga2d_outputs "${GA2D_GEN}/${_d}/ga2gen.h" "${GA2D_GEN}/${_d}/ga2gen_slice.h" "${GA2D_GEN}/${_d}/ga2gen.cpp")
     endforeach()
     add_custom_command(
         OUTPUT ${_ga2d_outputs}
         COMMAND "${Python3_EXECUTABLE}" -I "${GA2D_ROOT}/tools/thunkgen.py" generate
                 --db "${GA2D_ROOT}/db" --src "${GA2D_ROOT}/src" --out "${GA2D_GEN}"
-                --discs "${_ga2d_disc_csv}" ${_ga2d_builds_args}
-        DEPENDS "${GA2D_ROOT}/tools/thunkgen.py" "${GA2D_ROOT}/db/names.tsv" "${GA2D_ROOT}/db/clusters.tsv"
+                --discs "${_ga2d_disc_csv}" ${_ga2d_builds_args} ${_ga2d_base_args}
+        DEPENDS "${GA2D_ROOT}/tools/thunkgen.py" "${GA2D_ROOT}/db/names.tsv" "${GA2D_ROOT}/db/clusters.tsv" ${_ga2d_base_dep}
                 "${GA2D_ROOT}/db/cycles.tsv" ${_ga2d_inclusive} ${_ga2d_sources}
         COMMENT "ga2d: generating thunks and registration tables"
         VERBATIM)
 endif()
 
+_ga2d_force_slice_header(${_ga2d_sources})
 foreach(_d IN LISTS _ga2d_discs)
     string(REPLACE "-" "_" _id "${_d}")
     list(FIND _ga2d_all_discs "${_d}" _n)
@@ -95,6 +153,7 @@ endif()
 # and its own copy of every native function; main.cpp runs them all. Built on request:  ninja ga2d_tests
 file(GLOB _ga2d_test_sources CONFIGURE_DEPENDS "${GA2D_ROOT}/tests/disc_tests.cpp" "${GA2D_ROOT}/tests/n1_tests.cpp" "${GA2D_ROOT}/tests/n4_*.cpp" "${GA2D_ROOT}/tests/n5_*.cpp" "${GA2D_ROOT}/tests/n6_*.cpp" "${GA2D_ROOT}/tests/w_*.cpp")
 if(_ga2d_test_sources AND _ga2d_discs AND TARGET ps2_runtime)
+    _ga2d_force_slice_header(${_ga2d_test_sources})
     set(_ga2d_test_objs "")
     foreach(_d IN LISTS _ga2d_discs)
         string(REPLACE "-" "_" _id "${_d}")

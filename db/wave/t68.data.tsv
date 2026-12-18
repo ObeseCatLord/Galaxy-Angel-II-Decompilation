@@ -1,0 +1,2 @@
+name	zettai_addr	note	override
+Holder_t68	2cca6c	global word holding the game holder object pointer (same object as Holder_t65; zettai lui 0x2d / lw -0x3594, mugen-2 -0x1a74, mugen-1 lui 0x2f / -0x7044, eigou-2 -0x5f94, eigou-1 0x7070): C07142, C07145, C07163, C02790, C02800, C02623	

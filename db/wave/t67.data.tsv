@@ -1,0 +1,3 @@
+name	zettai_addr	note	override
+Label_TTItem	2cdb90	word holding the pointer to the allocation name string "RA:TTItem" (C06629)	mugen-1=2ea1c0,eigou-1=2f82c0,eigou-2=2eb270
+File_Repalloc_2e6290	2e6290	common/repalloc.h file string (C06629)	eigou-1=312270

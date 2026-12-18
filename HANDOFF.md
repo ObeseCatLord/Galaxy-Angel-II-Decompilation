@@ -14,6 +14,37 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w26 adds 25 functions from three Sonnet slices: t67 (C06629 `Game_TTItemFillInsert_C06629`, the
+`vector::_M_fill_insert` for the "RA:TTItem" records with three CFixString30 members, three disc layouts and frames
+0x150/0x160), t68 (12 game: pool node and tree releases, entry record packing, mode-bit reference replacement,
+element range tests, keyed entry counts, five stream seeks by slot, progress and Cg flags, selected object state) and
+t69 (12 common: Scream sound service constructor, masked lengths, `CDisplaylistObj_vfn_1`, `CAsmSeqManager_vfn_1`,
+dot-slash path copies, `Asn_StrDup_C04488`, wrapped VU0 lerp, file cache init, path entry names, named node state,
+heap block shrink, changed-name pick). Gate scan, five-disc binding comparison and 8,369,539 unit checks with 0
+failures on runtime ccb3529.
+
+- **Build speed (2026-12-17):** build.sh now runs -j4..12 (measured about 0.5 GB per clang job; it was budgeting
+  2.5 GB and ran -j2), waits up to 6 h for the lock and writes the holder to `work/locks/build.holder`. Master
+  9569b0b splits the generated header in translator trees (branch `decomp-t<N>`, cmake `GA2D_SLICE_BASE=auto`):
+  `ga2gen.h` keeps the merge base's rows byte for byte and `ga2gen_slice.h` (force-included into files new since the
+  base) holds the slice's rows, so pre-existing files hit ccache. Measured: a master-state tree builds in 40 s (99.9 %
+  hits), a 12-function slice in 118 s (26 compiles); before, every slice tree recompiled all ~4,100 decomp files.
+  Integration trees (`decomp-w<N>`) and default builds keep the single full header (about 18 min at -j12) and warm the
+  cache for the next wave. New natives must go in new files (BRIEF).
+- **Register-only natives:** 34 natives (the o3 family in common/w_call_o3.cpp, lib/w_terminal_init.cpp,
+  lib/w_bigint_alloc.cpp, malloc callers, ...) leave their C++ parameters unnamed and read a0.. from `g_env.ctx`:
+  right from guest code, wrong from a C++ call. t67 wraps C06534 `Common_FixString30_Copy` by setting r4/r5 first.
+  dossier.py now flags such callees. Debt: convert them to the strtod NativeEntry design.
+- **C06629 data:** the "RA:TTItem" label and the repalloc file string had no data-zettai address on some discs; t67
+  read them out of each disc's executable.
+- **Open:** C05082 (semaphore ring-buffer split, hardware fixture).
+- UNVERIFIED: C00027's long-fill path (writes through the uncached alias the test arena does not map); C00733 passes
+  only the low word of a 64-bit heap argument to C00022 (its gptr signature).
+- **Claims:** 109 unfinished claims on non-native clusters belong to the other coordinator's milestone-*/timer-*/luna-*
+  lanes (2026-12-08..15); left alone, user informed.
+
+## Previous offline integration
+
 Wave w25 adds 34 functions from three Sonnet slices: t64 (12 game: slot percent words, table
 float outputs, Cg table fills, thumbnail block sizes, list entry arming, pending node commits,
 post-effect counts, int map get-or-insert, model object construction, `__tf15CEnemyUnitModel`
@@ -1273,10 +1304,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3293 of 7380 (44.62%) |
-| Native code bytes | 21.59% |
+| Native functions | 3318 of 7380 (44.96%) |
+| Native code bytes | 21.85% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w25 (t64, t65 and t66 (game, game, unknown): 34 natives - slot percent words and stream seeks, table float outputs, Cg table fills, thumbnail block sizes, list entry arming, pending node commits, post effect counts, int map get-or-insert, model object construction, CEnemyUnitModel RTTI, probe hit tests (two families), range storage release, color blends, matching entry and mask picks, record quads, quotient words, two-ramp steps, heap block carving, image pixels, record fills, fde_merge, task group tree assigns, copies and fills, ieee754_rem_pio2), 2026-12-17 |
+| Last merged wave | w26 (t67, t68 and t69 (game, game, common): 25 natives - TTItem vector fill-insert (three record layouts), pool node and tree releases, entry record packing, mode-bit reference replacement, element range tests, keyed entry counts, stream seeks by slot, progress and Cg flags, selected object state, sound service constructor, masked lengths, display list and sequence manager virtuals, dot-slash path copies, ASN strdup, wrapped VU0 lerp, file cache init, path entry names, named node state, heap block shrink, changed-name pick), 2026-12-18 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
