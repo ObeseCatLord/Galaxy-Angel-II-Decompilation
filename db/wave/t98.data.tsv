@@ -1,0 +1,3 @@
+name	zettai_addr	note	override
+Str_2e7ac0_t98	2e7ac0	"ERROR: SOUND_GetDTSStatus\n" printed by C04343	
+Str_2e7b00_t98	2e7b00	"ERROR: SOUND_CreateDTS_RPCThread\n" printed by C04358	

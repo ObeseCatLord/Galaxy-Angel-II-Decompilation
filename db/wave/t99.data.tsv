@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+Ptr_2cca6c_t99	2cca6c	pointer variable C02900 reads: the object whose child word (+0x828 / +0xce0 / +0xecc) it passes to Game_ResetTextEntriesOfChild_C01896	
+Str_2e7ae0_t99	2e7ae0	format string of the diagnostic of C04390 ("ERROR: SOUND_DTS_Thread", no conversions)	
+Str_2ee2b8_t99	2ee2b8	format string of the diagnostic of C05220 ("sceCdChgSys: Illegal_function_call", no conversions)	

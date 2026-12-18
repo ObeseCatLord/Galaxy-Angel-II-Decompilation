@@ -1,0 +1,3 @@
+name	zettai_addr	note	override
+BgmTablePtr_2b68f0_t97	2b68f0	global pointer of the BGM table object released by C00690 (lui 0x2b / addiu 0x68f0 on zettai)	
+ShortStringBuf_2ceef8_t97	2ceef8	string buffer that C04661 fills with a copy of a string shorter than 0x80 bytes (lui 0x2d / addiu -0x1108 on zettai)	

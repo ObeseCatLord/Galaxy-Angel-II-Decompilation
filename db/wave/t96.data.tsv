@@ -1,0 +1,11 @@
+name	zettai_addr	note	override
+Table_2ce310_t96	2ce310	48 word table of C04395 (SOUND_GetChannelSPUAddress)	
+Str_2e7f88_t96	2e7f88	first diagnostic of C04395 (">>>>> ERROR: SOUND_GetChannelSPUAddress")	
+Str_2e7fb8_t96	2e7fb8	second diagnostic of C04395 (SPU channel %d out of range)	
+Word_2ce408_t96	2ce408	first hook word stored by C04404 (SOUND_SetMemHooks)	
+Word_2ce40c_t96	2ce40c	second hook word stored by C04404	
+Word_2ce410_t96	2ce410	allocation flag word tested by C04404	
+Str_2e8570_t96	2e8570	first diagnostic of C04404 (ERROR: SOUND_SetMemHooks)	
+Str_2e85b8_t96	2e85b8	second diagnostic of C04404	
+Consts_2dbd10_t96	2dbd10	16 byte constant block (vf4) of C00756	
+Ptr_2f7070_t96	-	word pointing at the object whose +0x5f8 word C02932 compares (eigou-1 only)	eigou-1=2f7070

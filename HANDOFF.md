@@ -14,6 +14,33 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w32 adds 55 functions from five unlock-ranked Sonnet slices: t95 (12: node consumption, `CSlgParticleObj::vfn_3`,
+`CIdxReadObj::vfn_1`, text append, `Libc_mprec_log10`, task group vector resize, roll text fill insert, three guarded
+type_info RTTI initializers including C06596, `sceVprintf`), t96 (10: path entry fields, buffer releases, Idx enum
+floats, vector wrap, identity forwards, `CSpaceSoundSourceControlKeep2::vfn_7`, int map lookups, stream seeks, SPU
+addresses, sound memory hooks), t97 (12: tree child visits, tagged pool node release, BGM table singleton, Y-up camera
+matrices, two space sound source virtuals, `CConfigWin1::vfn_2`, name copies, Cg node rekeys, five-float slots, typed
+member vectors, AXL short strings), t98 (9: pool node release and clear, omake page selectors, projected items, node
+vector globals, device controller reset, DTS status and RPC thread, `sceVsnprintf`) and t99 (12 tiny: link chain flag
+values, entry bit sets, chain count discards, matrix sources, swapped mode words, device flags, text entry resets, DTS
+thread errors, cdChgSys illegal call, `_DelayThreadHandler` (SYNC/EI), eh_context free). Gate scan, five-disc binding
+comparison and 23,402,724 unit checks with 0 failures on runtime ccb3529.
+
+- **Dossier truncation bug (fixed 2026-12-18):** the recompiler splits a function at internal branch targets that are
+  also entry points into a chain of entry_<start>_0x<end> files, and dossier.py read only the first, so code behind
+  such a target was missing (t96 C00877, t97 C00871/C00876: wrong if read as given; t98 C04572 hid EI/SYNC). dossier.py
+  now reads every chunk whose start lies inside the function's size. A scan of master found 583 truncated dossiers,
+  355 of them for natives; 322 are clusters whose later chunks are separate routines (the first chunk returns and never
+  branches there), and 33 natives had a first chunk that branches into or falls through to the missing code. Recheck
+  each against the full listing: C00220 C00985 C01159 C01968 C02353 C02522 C02880 C02895 C02903 C02909 C02911 C03266 C04474 C04483 C04514 C04624 C04768 C04932 C04952 C04966 C04975 C05349 C05850 C05963 C05964 C05972 C05977 C05986 C06045 C06125 C06356 C06396 C06518 
+- **Cluster table errors:** C04090 is a mid-body fragment (it reads v0/a2/a3 before writing them), not a function.
+- **Register-only debt blocks more:** C05557/C05559 (Libc_Malloc on every path) and C00004 (Libc_Memalign).
+- **Tests do run:** t99 broke C00108 on purpose and saw its test fail (the log prints no suite names).
+- **Open:** C04572 (EI/SYNC), C05557, C05559, C04090, plus the w29..w31 lists.
+- UNVERIFIED: C06357 leaves t9/f0 unset; C02345 walks below an empty vector (as the original; tests avoid it).
+
+## Previous offline integration
+
 Wave w31 adds 54 functions from five unlock-ranked Sonnet slices: t90 (11: slot keys and pairs, file cache pairs, list
 value sums, AXL pending stream entries, `CReferManager_CSLGModelColData_vfn_1`, record vector ranges, node amounts, and
 the vector fill inserts C06618, C06643 and C06112), t91 (12: slot objects and headers, free node chains, projected item
@@ -1441,10 +1468,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3588 of 7380 (48.62%) |
-| Native code bytes | 24.22% |
+| Native functions | 3643 of 7380 (49.36%) |
+| Native code bytes | 24.47% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w31 (t90 to t94 (mixed, unlock-ranked): 54 natives - slot keys and pairs, file cache pairs, list sums, AXL stream entries, CSLGModelColData refer manager, record vector ranges, node amounts, three vector fill inserts including C06112, slot objects and headers, free node chains, projected item filters, two-vector singletons, slot values, int map payloads, slot pages, active entries, _search_svdata, MPEG error print, _sceSnprintf_pf, MPEG IPU picture helpers _rix_011 _rix_111 _ri0_111 _ri0_011, masked records, reboot notify handler, _sceFs_Rcv_Intr, script scene resets, node loop skips, SPU volumes, stream file ids, sound queue strings, long data and pitch, staffroll constants, cdvd power-off callback, mce align and password, bus clock ticks, inverse views, Cg start by flag, weighted post effects, stream seeks, reference pairs, MIH file ids, sound data and group volumes, byte event queue), 2026-12-18 |
+| Last merged wave | w32 (t95 to t99 (mixed, unlock-ranked): 55 natives - node consumption, particle and Idx virtuals, text append, mprec log10, task group vector resize, roll text fill insert, three type_info RTTI initializers, sceVprintf, path entry fields, buffer releases, Idx enum floats, vector wrap, identity forwards, space sound source virtuals, int map lookups, stream seeks, SPU addresses, sound memory hooks, tree child visits, tagged pool node release, BGM table singleton, Y-up camera matrices, config window virtual, name copies, Cg node rekeys, five-float slots, typed member vectors, AXL short strings, omake page selectors, projected items, node vector globals, device controller reset, DTS status and RPC thread, sceVsnprintf, link chain flag values, entry bit sets, chain count discards, matrix sources, swapped mode words, device flags, text entry resets, DTS thread errors, cdChgSys illegal call, _DelayThreadHandler, eh_context free), 2026-12-18 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

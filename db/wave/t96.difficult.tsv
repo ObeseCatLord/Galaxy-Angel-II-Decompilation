@@ -1,0 +1,1 @@
+C04090	fragment, not a function: the listing starts mid-body (addu v0,v0,a1 and the later a2/a3 are read before any write: they belong to the preceding function); no entry point or arguments to translate

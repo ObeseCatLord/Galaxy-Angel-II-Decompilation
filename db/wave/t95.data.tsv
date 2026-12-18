@@ -1,0 +1,10 @@
+name	zettai_addr	note	override
+Obj_C06596	8390a8	class_type_info object initialised last by C06596 (guard word at +0; __tfQ27AdvMode16CRamblingPointer RTTI name hint)	
+Obj_C06596_Parent	8390b8	parent class_type_info object of C06596 (guard word at +0; initialised after C06090)	
+Str_C06596_ParentName	2e5888	name string of the parent class_type_info object of C06596	
+Str_C06596_ParentBases	2e58a8	base string of the parent object of C06596	
+Str_C06596_Name	2e58b0	name string of the class_type_info object of C06596	
+Str_C06596_Bases	2e58d0	base string of the class_type_info object of C06596	
+Tab_Mprec_Tens	4e5690	table of the doubles 10^0 .. 10^23 read by C05724 (newlib _mprec_log10 tens table)	
+Vtbl_CIdxReadObj	2d4e78	vtable of the CIdxReadObj class stored at +0x10 by C06345 (name hint CIdxReadObj::vfn_1)	
+Label_RTVecTag_t95	2cdbcc	word holding the pointer to the allocation name string of the RollText vector buffer allocation of C06641 (lw -0x2434(lui 0x2d) on zettai; the word after kData_Label_RollTextTag)	
