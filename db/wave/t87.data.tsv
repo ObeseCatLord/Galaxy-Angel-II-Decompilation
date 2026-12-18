@@ -1,0 +1,12 @@
+name	zettai_addr	note	override
+GamePtr_2cca6c	2cca6c	D05929 global game object pointer: the word at +0x178 + 4*i is the object slot i read by C01696	
+Str_2e71b8	2e71b8	first diagnostic format string printed by C04320 when the index is out of range	
+Str_2e7188	2e7188	second diagnostic format string printed by C04320 (one argument: the table count)	
+Heap_2b6420	2b6420	default heap object passed to C00024 by C01764 (the node arrays and element payloads are released to it)	
+File_2e0140	2e0140	source-file string passed to C00024 by C01764 (line 0x86)	
+Word_2cda24	2cda24	label string pointer word of the RA_ container read by C06563 (the name argument of C00022)	
+File_2e4d98	2e4d98	source-file string passed to C00022 / C00024 by C06563	
+Word_2cdb24	2cdb24	label string pointer word of the RA_ container read by C06602 (the name argument of C00022)	
+File_2e5950	2e5950	source-file string passed to C00022 / C00024 by C06602	
+Word_2f7050	-	label string pointer word of the RA_RevivalUnitParam container read by C06331 (the name argument of C00022; eigou-1 only)	eigou-1=2f7050
+File_309fe0	-	source-file string passed to C00022 / C00024 by C06331 (eigou-1 only)	eigou-1=309fe0

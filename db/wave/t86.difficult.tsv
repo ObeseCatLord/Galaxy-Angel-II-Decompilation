@@ -1,0 +1,2 @@
+C05336	writes the DMA controller registers D_ENABLEW (0x1000f590) and D4_CHCR (0x1000b400) between DIntr/EIntr and reads D_ENABLER (0x1000f520): hardware registers the unit tests cannot model (slice rule)
+C05122	sceGsSyncPath: spins on hardware status registers (D1_CHCR 0x10009000, D2_CHCR, VIF1_STAT, GIF_STAT) and on the VU0 control register (cfc2) with a 0x1000000 iteration timeout; a hardware spin loop the unit tests cannot model (slice rule)

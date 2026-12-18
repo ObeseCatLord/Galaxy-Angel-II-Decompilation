@@ -1,0 +1,1 @@
+C01672	divide trap (break 7) reachable: the bucket count - 1 from C02351 can be 0 on mugen-1 and eigou-2 and the native has no guest breakpoint exception to raise (docs/N6.md)

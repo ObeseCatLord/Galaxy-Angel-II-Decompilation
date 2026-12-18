@@ -1,0 +1,42 @@
+name	zettai_addr	note
+Str_2e7b28_t85	2e7b28	"ERROR: SOUND_Init_EE_DTS\n" printed by C04365
+Str_2e7b48_t85	2e7b48	"DTS not enabled. Set SOUND_DTS_ENABLE to 1 (in Sound.C)\n" printed by C04365
+Str_2e7b88_t85	2e7b88	"The DTS encode routine that you are attempting to call\n" printed by C04365
+Str_2e7bc0_t85	2e7bc0	"is a propriety technology. In order to utilize this\n" printed by C04365
+Str_2e7bf8_t85	2e7bf8	"technology a licensing agreement is required.\n" printed by C04365
+Str_2e7c28_t85	2e7c28	"The DTS SDK can be obtained from DTS.\n" printed by C04365
+Word_2cfda4_t85	2cfda4	word set to 1 around the DIntr / sceSifAddCmdHandler section of C05204 and back to 0 after it
+Word_2cfdc8_t85	2cfdc8	word set to 1 by C05204 as its last store
+Word_2ce0ec_t85	2ce0ec	word copied to +0 of the stream info record (C04258)
+Byte_2cdc58_t85	2cdc58	byte copied to +9 (C04258)
+Byte_2cdc54_t85	2cdc54	byte copied to +7 (C04258)
+Byte_2cdc44_t85	2cdc44	byte copied to +8 (C04258)
+Byte_2ce0d0_t85	2ce0d0	byte copied to +4 (C04258)
+Byte_2ce0d2_t85	2ce0d2	byte copied to +5 (C04258)
+Byte_2ce0d1_t85	2ce0d1	byte copied to +6 (C04258)
+Word_2ce0fc_t85	2ce0fc	word copied to +0x2c (C04258)
+Word_2ce100_t85	2ce100	word copied to +0x30 (C04258)
+Word_2ce118_t85	2ce118	word copied to +0x3c (C04258)
+Word_2ce0f4_t85	2ce0f4	number of streams: the stream index must be below it (C04258)
+Bytes_7ed708_t85	7ed708	per stream state byte (0 and 3: idle, 2 and 5: busy, others: playing) (C04258)
+Halves_2cdc90_t85	2cdc90	per stream signed halfword copied to +0x20 (C04258)
+Words_7ed648_t85	7ed648	per stream time value split into hours/minutes/seconds (C04258)
+Words_7ed9f0_t85	7ed9f0	per stream word copied to +0x38 (C04258)
+Words_7ed888_t85	7ed888	per stream word copied to +0x1c and +0x24 (C04258)
+Halves_2cdcf0_t85	2cdcf0	per stream halfword copied to +0x40 masked with 0x7fff (C04258)
+Words_7edac0_t85	7edac0	per stream word copied to +0xc (C04258)
+Bytes_7ed768_t85	7ed768	per stream byte copied to +0x10 (C04258)
+Bytes_7ed7c8_t85	7ed7c8	per stream byte copied to +0x12 (C04258)
+Bytes_7ed798_t85	7ed798	per stream byte copied to +0x13 (C04258)
+Words_7ed588_t85	7ed588	per stream word copied to +0x18 (C04258)
+Bytes_7ed7f8_t85	7ed7f8	per stream byte copied to +0x14 (C04258)
+Words_7edb80_t85	7edb80	per stream word copied to +0x34 (C04258)
+Halves_7ed828_t85	7ed828	per stream halfword copied to +0x16 (C04258)
+Words_7edc40_t85	7edc40	per stream word copied to +0x28 (C04258)
+Str_2e7688_t85	2e7688	">>>>>ERROR: SOUND_GetStreamInfo\n" printed by C04258
+Str_2e6bf8_t85	2e6bf8	"Stream (%d) out of range\n" printed by C04258
+Str_2e6c18_t85	2e6c18	"Call SOUND_SetMaxStreamLimit to allow more\n" printed by C04258
+Str_2e76b0_t85	2e76b0	"Only NON-STREAM related info is valid\n" printed by C04258
+Str_2e76d8_t85	2e76d8	"(such as CD status etc..)\n" printed by C04258
+Str_2e6598_t85	2e6598	common/repalloc.h source file string passed to C00022 / C00024 by C06642
+Ptr_2cdbc8_t85	2cdbc8	allocation tag pointer word C06642 passes to C00022 as the name

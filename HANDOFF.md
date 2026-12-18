@@ -14,6 +14,31 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w30 adds 56 functions from five unlock-ranked Sonnet slices: t85 (11, including C05846 `sceSnprintf`, now native
+on the t80 test function table with typed variadic arguments and tested against guest entry; EE DTS sound init with six
+buffered prints, `PowerOffCB`, `Sce_mceDecEcc`, typed member visits with three disc layouts, owned object map clears,
+stream info, record vector assign), t86 (10: slot object resets, linked node finds, word range walks, tree vector
+singletons, gauge steps, keyed slot words, string read deletes, AXL clump entries and format page counts,
+`Sound_GetMIHInfo_C04253` tested with the real formatter), t87 (11: random link directions, sorted node holders, scene
+object resets, timed transitions, table entry fetches, `_dualPrimeVector`, `_copyAddRefImage`, bucket table release,
+three vector fill and aux inserts), t88 (12: record copies and fills, aligned block layout, scaled table pairs, two free
+stream finds, `Libgcc_add_fdes`, cdvd interrupt callback and exit, `_copyRefImage`, slot phase vectors) and t89 (12:
+32-byte and 0x2a-byte record copies and fills, entry flag clears and lookups, free node pops, Hermite basis, slot page
+reapply, keyed entry values, three-way six-plane classification). Gate scan, five-disc binding comparison and 23,117,253
+unit checks with 0 failures on runtime ccb3529 (t87's vector tests compare whole heap images, hence the jump in checks).
+
+- **Dossier corrections:** C06029 is nine instructions (the 164-byte size and DIntr/EIntr callees belong to the next
+  function); C06821's Ghidra argument mapping is wrong (it calls C06900(object, a1, f12, object +0x184, f13)).
+- **names.tsv types:** `gptr<float>` makes thunkgen declare `struct float;`; use `gptr<f32>` (BRIEF).
+- **C05310** reads its clamp mask from code memory at its own entry + 0xa8, as the original does.
+- **Open:** C06112 (1,196 bytes, not attempted, back in the pool), C01672 (divides by count - 1 and executes
+  `break 7` when that is 0 on mugen-1/eigou-2; natives cannot raise a guest breakpoint), C05336 (DMA registers),
+  C05122 `sceGsSyncPath` (spins on DMA/VIF1/GIF status), plus the w29 list.
+- UNVERIFIED: C05201's SignalSema before the semaphore deletes; C04538/C04110 visit effect-free callees, so the tests
+  prove termination and no writes, not which members were visited.
+
+## Previous offline integration
+
 Wave w29 adds 50 functions from five Sonnet slices, the first picked by unlock value (worklist.py now ranks ready
 clusters by how many callers they make ready, then by waiting callers; `wave_setup.sh <t>:any` claims across owners):
 t80 (C05848 `Libc_PrintBufferedDiagnostic_C05848`, which 190 functions call, and C05849 converted: both take typed
@@ -1387,10 +1412,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3478 of 7380 (47.13%) |
-| Native code bytes | 23.05% |
+| Native functions | 3534 of 7380 (47.89%) |
+| Native code bytes | 23.61% |
 | Verified on every applicable disc (L1) | 953 functions, 5.69% of bytes |
-| Last merged wave | w29 (t80 to t84 (lib, mixed x4): 50 natives picked by unlock value - variadic diagnostic printers C05848/C05849 with typed arguments and a test function table, text entry resets, row slot layouts, entry matrix transforms, phase vectors, int map nodes, record copies and fills, tree and ring node releases, chain object counts, sceSifAddCmdHandler, user type_info, BGM table deletion, active slot counts, typed tree visits, child list walks, mceEncEcc, strchr forward, list word removal, identity matrices, swing steps, random rotation rows, sorted node attach, task group record assigns, AXL record corners, MS slot release and state words, sceSifRemoveRpc and RpcQueue, table entries, sceGsSetDefStoreImage), 2026-12-18 |
+| Last merged wave | w30 (t85 to t89 (mixed, unlock-ranked): 56 natives - sceSnprintf on the test function table, chain counts, flagged child walks, count shrinking, EE DTS sound init, PowerOffCB, mceDecEcc, typed member visits, owned object map clears, stream info, record vector assign, slot object resets, linked node finds, word range walks, tree vector singletons, gauge steps, keyed slot words, string read deletes, AXL clump entries and page counts, MIH info, random link directions, sorted node holders, scene object resets, timed transitions, table entry fetches, dual prime vectors, add-ref images, bucket table release, three vector fill and aux inserts, record copies and fills, aligned block layout, scaled table pairs, free stream finds, add_fdes, cdvd callbacks and exit, ref image copies, slot phase vectors, entry flag clears and lookups, free node pops, Hermite basis, slot page reapply, keyed entry values, six-plane classification), 2026-12-18 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

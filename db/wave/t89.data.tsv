@@ -1,0 +1,3 @@
+name	zettai_addr	note	override
+TablePtr_C04411_t89	2ce438	pointer to the table of 0x14 byte entries searched by C04411 (lui 0x2d / lw -0x1bc8 on zettai)	
+TableCount_C04411_t89	7ee3c8	16-bit entry count of that table (lui 0x7f / lhu -0x1c38 on zettai)	

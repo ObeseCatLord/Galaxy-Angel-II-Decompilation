@@ -1,0 +1,32 @@
+name	zettai_addr	note	override
+Word_2d3590_t88	2d3590	word cleared by C06029 (first of two)	
+Word_2d3594_t88	2d3594	word cleared by C06029 (second)	
+Buf_836508_t88	836508	0x200 byte buffer cleared by C06029 (memset)	
+Word_2cfa28_t88	2cfa28	mode word set to 2 by C05013	
+Word_2cfa78_t88	2cfa78	word C05013 stores last (aligned end)	
+Word_2cfa7c_t88	2cfa7c	word C05013 stores the aligned base into	
+Word_2cfa80_t88	2cfa80	second copy of the aligned base (C05013)	
+Word_2cfa84_t88	2cfa84	third copy of the aligned base (C05013)	
+Word_2cfa88_t88	2cfa88	multiplier word read by C05013	
+Word_2cfbec_t88	2cfbec	first factor word read by C05013	
+Word_2cfbf0_t88	2cfbf0	second factor word read by C05013	
+Word_2cfde0_t88	2cfde0	state word of C05198 / C05201	
+Word_2cfde4_t88	2cfde4	copy of the state word (C05198)	
+Word_2cfdb4_t88	2cfdb4	flag word cleared by C05198	
+Word_2cfda8_t88	2cfda8	semaphore id (C05198, C05201)	
+Word_2cfd94_t88	2cfd94	enable word tested by C05198, C05201	
+Word_825a40_t88	825a40	second enable word tested by C05198	
+Word_2cfda0_t88	2cfda0	semaphore id (C05198, C05201)	
+Word_2cfdac_t88	2cfdac	semaphore id deleted by C05201	
+Word_2cfdb0_t88	2cfdb0	semaphore id deleted by C05201	
+Word_2ce0f4_t88	2ce0f4	count of the sound stream table (C04326, C04398)	
+Bytes_7ed708_t88	7ed708	sound stream status bytes (C04326, C04398)	
+Str_2e6ce8_t88	2e6ce8	first diagnostic string (C04326, C04398)	
+Str_2e6d00_t88	2e6d00	second diagnostic string (C04326, C04398)	
+Str_2e6d18_t88	2e6d18	third diagnostic string (C04398)	mugen-2=2e89b8
+Table_2ce190_t88	2ce190	int16 table indexed by a1 (C04349)	
+Table_2ce1f0_t88	2ce1f0	int16 table indexed by a1 (C04349)	
+Table_2ce3d0_t88	2ce3d0	int16 table indexed by the high half of a0 (C04349)	
+Table_2ce3d8_t88	2ce3d8	int16 table indexed by the high half of a0 (C04349)	
+Word_7edde8_t88	7edde8	first result word of C04349	
+Word_7eddec_t88	7eddec	second result word of C04349	

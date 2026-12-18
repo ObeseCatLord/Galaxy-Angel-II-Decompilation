@@ -1,0 +1,12 @@
+name	zettai_addr	note
+TreeVectorObjectPtr_2cca70	2cca70	word holding the Game_DestroyTreeVectorObject_C01807 object released and cleared by C01733
+KeyedTablePtr_2badf0	2badf0	word holding the pointer to the keyed slot table read by C00922 (keys +0x82c, pointers +0x2c)
+MihMsgError_2e72d8	2e72d8	'>>>> Error: SOUND_GetMIHInfo' string printed by C04253
+MihMsgFileCount_2e72f8	2e72f8	'Header file contains %d files' string printed by C04253
+MihMsgRequested_2e7318	2e7318	'You requested ID info for file %d' string printed by C04253
+MihMsgRule_2e7340	2e7340	row of dashes printed before and after the warning of C04253
+MihMsgWarning_2e7388	2e7388	'>>>> WARNING: SOUND_GetMIHInfo' string printed by C04253
+MihMsgEndOffset_2e73a8	2e73a8	'End offset (0x%x)is not >= to half the track size (0x%x)!!' string printed by C04253
+MihMsgTrackSize_2e73e8	2e73e8	'(TrackSize = 0x%x)' string printed by C04253
+MihMsgForcing_2e7400	2e7400	'Forcing end offset to be 0x%x' string printed by C04253
+MihMsgRecreate_2e7420	2e7420	'You may want to recreate data with FPacker..' string printed by C04253
