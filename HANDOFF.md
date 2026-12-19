@@ -12,6 +12,13 @@ for ordinary source waves and coord/milestone.sh for live verification at 50%, 7
 Keep the sealed low-level harness unchanged. Do not launch legacy gameplay queues between milestones.
 The main measure is merged native functions. Preserve all gaps until valid L1 evidence is reviewed.
 
+## Paused wave (w38, stopped 2026-12-18 21:10 on request)
+Slices t121-t125 (12 clusters each, claimed with `:any`) were stopped mid-work. Their trees under `work/t12[1-5]`
+hold committed but ungated work (t121 12 commits, t122 6, t123 8, t124 8, t125 6; nothing uncommitted). Some last
+commits are WIP and may not build or pass tests. To resume: relaunch one translator per tree with the usual prompt and
+"continue from your commits; rebuild and finish the remaining clusters", or release the claims
+(`worklist.py release t12N`) and remove the trees. Then integrate as wave w38.
+
 ## Latest integration
 
 Wave w37 adds 57 functions from five slices: t116 (12: `Libc_qsort` C05649 (its `break 7` guards cannot execute: with
