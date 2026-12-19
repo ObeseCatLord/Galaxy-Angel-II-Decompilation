@@ -14,6 +14,31 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w40 adds 50 functions from five slices: t131 (8: keyed record and item claims C01819/C01724, ring room and clear,
+node list and tree queues C00100/C00102/C00090, `CGameFrame::vfn_1`, `SetTimerAlarm`), t132 (10: member and static
+delegates C06289/C06580/C06640/C06653, `CSceneControl_vfn_10`, `__sprint`, `fwrite`, listed ring nodes, event mode CG
+rekey C03792, probe records C02273 (two code families)), t133 (12: `CSceneControl::vfn_2`/`vfn_12`, scene word
+reordering, table entry release, clump words and entries C04994/C04992, record frees, `AdvMode::CIntefaceMgr::vfn_1`,
+shifted static delegates C06240/C06286/C06287/C06297), t134 (9: flag 0x40 state words and init scene children with
+per-disc state offsets, matrix to angles C00751/C00752, angle between vectors C00764, menu selection C00374, RTTI
+`ClassTypeInfo` vfn_2/vfn_3) and t135 (11: world matrix updates and chains C00777/C00753, flag word application,
+`CSceneControl::vfn_13`, request blocks, anchored and fading nodes C02971/C02974, `AdvMode::CResourceDB::vfn_1`, owned
+object release, `__si_type_info::vfn_3`, `__class_type_info::vfn_4`). Gate scan, five-disc binding comparison and 29,199,479
+unit checks with 0 failures on runtime ccb3529.
+
+- **First routine only:** C00563 (a pool registration routine at +0x38), C00764 (leaf routines after its `jr ra`).
+- **UNVERIFIED:** C03222's sentinel paths (self = -0x12C, -0x14; not representable in the test arena), C04992's
+  count 0 (unbounded loop in both), fwrite's `break 7` (size 0 never divides).
+- **Weak oracles:** C00374, C05583, C05584 tests are the translator's own reading of the listing; C02684 and C03222
+  heap tests replay the callee natives.
+- **Test timeouts under load:** with five suites sharing the CPU, some translator runs hit the 1200 s cap and passed on
+  rerun; the gate runs alone.
+- **Not attempted (budget):** C00979, C01978, C05281, C05291, C05608, C05629, C05840 (printfloat: return value and
+  counter matched, the output buffer comparison did not), C06000 (cbTimerHandler) and C04573 (VIF1 DMA handler; both
+  interrupt handlers, likely hardware).
+
+## Previous offline integration
+
 Wave w39 adds 55 functions from five slices: t126 (10: AXL ring room and ring nodes C04530/C04524, node list and
 recursive node tree queues C06101/C06102, entry calls with locals C05575, CG slot rekeying C03465/C03466, RA handle
 release C03703, keyed record claims C01811, `__sfvwrite` C05699), t127 (10: entry release, tree entry removal, hit
@@ -1673,10 +1698,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3966 of 7380 (53.74%) |
-| Native code bytes | 27.90% |
+| Native functions | 4016 of 7380 (54.42%) |
+| Native code bytes | 28.51% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w39 (t126 to t130: 55 natives - AXL ring room and nodes, node list and tree queues, CG slot rekeying, RA handle release, keyed record claims, __sfvwrite, __srefill, entry and table releases, tree entry removal, hit records, CAdvCtrl and CEnemyUnitModel vfns, owned object rings, table queries, broadcasts to sub-objects, CReferManager vfns, selected object state sync, slot effect commands, __eh_free, SetTimerHandler, entry callbacks, counted allocation, bus clock ticks, entry thunks, fade states, CG list positions, named values, list node classes, range floats, member and static delegates, CCallbackDrawObj, exception info, StartTimerCounter, CAdvEffectMgr), 2026-12-19 |
+| Last merged wave | w40 (t131 to t135: 50 natives - keyed record and item claims, ring room, node list and tree queues, CGameFrame vfn_1, SetTimerAlarm, member and static delegates, CSceneControl vfns, __sprint, fwrite, listed ring nodes, event mode CG rekey, probe records, release of table entries, clump words and entries, CIntefaceMgr destructor, state flag words, init scene children, matrix to angles, angle between vectors, menu selection, class type info vfns, world matrix updates and chains, flag word application, request blocks, anchored and fading nodes, CResourceDB destructor, owned object release), 2026-12-19 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

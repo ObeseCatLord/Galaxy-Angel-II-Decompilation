@@ -1,0 +1,6 @@
+name	zettai_addr	note	override
+Ptr_C01724_Table_t131	2cca70	word C01724 loads as the table object it claims from (lui 0x2d / lw -0x3590 on zettai; mugen-1 0x2f / -0x7040, mugen-2 0x2d / -0x1a70, eigou-1 0x2f / 0x7074, eigou-2 0x2f / -0x5f90)	
+Word_C00090_HandleTable_t131	2b64c0	lazily created handle table pointer (C00090; lui 0x2b / 0x64c0 on zettai)	
+Ptr_Vtbl_CGameFrame_t131	2d3d88	vtable of CGameFrame that C00314 stores at +0x14 (lui 0x2d / addiu 0x3d88 on zettai)	
+Word_C00314_Clear_t131	2b6640	global word C00314 clears (lui 0x2b / 0x6640 on zettai)	
+Word_836500_t131	836500	free list head of the 16 byte timer alarm records C06025 pops from and pushes back to (lui 0x83 / 0x6500 on zettai; mugen-1 0x55 / 0x4040, mugen-2 0x84 / -0x7e80, eigou-1 0x56 / 0x28c0)	

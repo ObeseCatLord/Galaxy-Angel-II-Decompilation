@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+Rec_2e5088_t132	2e5088	static delegate record C06580 reads (+0 adjust halfword, +2 slot index halfword, +4 vtable offset halfword; zettai lui 0x2e / addiu 0x5088; mugen-1 0x302758, mugen-2 0x2e6d28, eigou-1 0x310ed0, eigou-2 0x303b88)	
+Rec_2e6570_t132	2e6570	static delegate record C06640 reads (same layout; zettai lui 0x2e / addiu 0x6570; mugen-1 0x303d00, mugen-2 0x2e8210, eigou-1 0x312560, eigou-2 0x305190)	
+Rec_2e6960_t132	2e6960	static delegate record C06653 reads (same layout; zettai lui 0x2e / addiu 0x6960; mugen-1 0x3040f0, mugen-2 0x2e8600, eigou-1 0x312958, eigou-2 0x305580)	

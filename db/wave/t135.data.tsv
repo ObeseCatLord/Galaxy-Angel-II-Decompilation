@@ -1,0 +1,11 @@
+name	zettai_addr	note	override
+Word_Counter_2b6940_t135	2b6940	word C00777 and C00753 copy into node +0x8c (C00753 increments it first); zettai lui 0x2b / lw 0x6940, mugen-1 lui 0x2d / 0x2e40, eigou-2 lui 0x2d / 0x3ec0, mugen-2 lui 0x2c / -0x7bc0, eigou-1 lui 0x2e / 0xec0	
+Ptr_2cca6c_t135	2cca6c	pointer C02971 passes as self to the table getter (zettai lui 0x2d / lw -0x3594; mugen-1 lui 0x2f / -0x7044, mugen-2 lui 0x2d / -0x1a74, eigou-1 lui 0x2f / 0x7070, eigou-2 lui 0x2f / -0x5f94)	
+Vtable_CResourceDB_2d5bc8_t135	2d5bc8	vtable address C03222 stores into +0 (zettai lui 0x2d / addiu 0x5bc8; mugen-1 lui 0x2f / 0x23e0, mugen-2 lui 0x2d / 0x7710, eigou-1 lui 0x30 / 0x620, eigou-2 lui 0x2f / 0x34a0)	
+Object_Heap_2b6420_t135	2b6420	first argument of C00024 in C03222 (zettai lui 0x2b / addiu 0x6420; mugen-1 lui 0x2d / 0x2920, mugen-2 lui 0x2b / 0x7f20, eigou-1 lui 0x2e / 0x9a0, eigou-2 lui 0x2d / 0x39a0)	
+Data_Name_2e43d0_t135	2e43d0	third argument of C00024 in C03222 (zettai lui 0x2e / addiu 0x43d0; mugen-1 lui 0x30 / 0x1aa0, mugen-2 lui 0x2e / 0x6070, eigou-1 lui 0x31 / 0x110, eigou-2 lui 0x30 / 0x2ed0)	
+Byte_Flag_2ce3f4_t135	2ce3f4	byte C04275 sets to 1 (zettai lui 0x2d / -0x1c0c; mugen-1 lui 0x2f / -0x560c, mugen-2 lui 0x2d / -0x10c, eigou-1 lui 0x30 / -0x750c, eigou-2 lui 0x2f / -0x454c)	
+Block_Request_2cec40_t135	2cec40	block C04275 fills from its argument: words +0 +4 +8 +0xc, +0x10 (state), +0x20 +0x24 +0x28 (zettai lui 0x2d / -0x13c0; mugen-1 lui 0x2f / -0x4dc0, mugen-2 lui 0x2d / 0x740, eigou-1 lui 0x30 / -0x6cc0, eigou-2 lui 0x2f / -0x3d00)	
+Ptr_Callback_2ce3ec_t135	2ce3ec	function pointer C04275 calls when set (zettai lui 0x2d / lw -0x1c14; mugen-1 lui 0x2f / -0x5614, mugen-2 lui 0x2d / -0x114, eigou-1 lui 0x30 / -0x7514, eigou-2 lui 0x2f / -0x4554)	
+Word_Busy_2ce3f0_t135	2ce3f0	word C04275 sets to 1 around the callback (zettai lui 0x2d / -0x1c10; mugen-1 lui 0x2f / -0x5610, mugen-2 lui 0x2d / -0x110, eigou-1 lui 0x30 / -0x7510, eigou-2 lui 0x2f / -0x4550)	
+Block_Result_7ede80_t135	7ede80	block C04275 returns the address of: +0 flag, +4 callback result, +8 and +0x18 cleared (zettai lui 0x7f / -0x2180; mugen-1 lui 0x51 / -0x4640, mugen-2 lui 0x7f / -0x500, eigou-1 lui 0x52 / -0x5dc0, eigou-2 lui 0x51 / -0x31c0)	
