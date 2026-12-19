@@ -12,14 +12,38 @@ for ordinary source waves and coord/milestone.sh for live verification at 50%, 7
 Keep the sealed low-level harness unchanged. Do not launch legacy gameplay queues between milestones.
 The main measure is merged native functions. Preserve all gaps until valid L1 evidence is reviewed.
 
-## Paused wave (w38, stopped 2026-12-18 21:10 on request)
-Slices t121-t125 (12 clusters each, claimed with `:any`) were stopped mid-work. Their trees under `work/t12[1-5]`
-hold committed but ungated work (t121 12 commits, t122 6, t123 8, t124 8, t125 6; nothing uncommitted). Some last
-commits are WIP and may not build or pass tests. To resume: relaunch one translator per tree with the usual prompt and
-"continue from your commits; rebuild and finish the remaining clusters", or release the claims
-(`worklist.py release t12N`) and remove the trees. Then integrate as wave w38.
-
 ## Latest integration
+
+Wave w38 adds 52 functions from five slices (paused overnight on request and resumed): t121 (9: `_sceMpegError1`, queue
+handle nodes C00098/C00089, first-three entry release, `CLODModel::vfn_1`, CG slot rekeying through `Libc_qsort` C03426,
+name vectors from Idx C03213, table entry claims C01810, AXL ring room C04523), t122 (10: flag handler wrappers, tree
+entry removal, shape hit records, event mode slot effect command C03815, tree release through the +0x150 vtable,
+`C05294` MPEG callback tables, C05612 query callbacks), t123 (8: flag clears, object reset chains, `_sceMpegErrorBdec`,
+`_skipMB0`, event mode slot effect commands C03814/C03818, keyed slot releases, the scene object visual steps C06915
+(zettai, mugen-2) and C02211 (other discs)), t124 (11: record table resets, node tree update C00778, save slot sync,
+entry table release, random offsets and orbits (mugen-1, eigou-1, eigou-2), history CG time steps C03643/C03644,
+object rotation C02128, AXL node release, `Libgcc_find_exception_handler`) and t125 (12: child slot tests, step entries
+C00372/C00373, record callbacks, handle list release, active child records, event mode bit forwarding, blend snapshots
+and steps, entry vectors, holder placement, `Libc_fclose`). Gate scan, five-disc binding comparison and 26,612,975 unit
+checks with 0 failures on runtime ccb3529.
+
+- **Check in the 75% batch:** C05289 forwards the a2..t3 a native `sceSnprintf` leaves behind (the original forwards
+  the recompiled call's leftovers); C05294 passes 0 where the original leaves stale registers for `_sceMpegError`;
+  C03426 hands qsort a comparator address inside C03480 (the original's own target); C05287 writes IPU/DMA registers
+  that the unit tests cannot read back; C06915/C02211 and several t124/t125 tests compare against the callee natives
+  instead of independent values.
+- **Debt found:** C03643 passes `flag != 0` to C03655, whose native takes a `u32` although the original passes the whole
+  register (check C03655's signature); only C00778's first 0x118 bytes are native (a small routine bumping +0x6940/+0x6944
+  follows its `jr ra`); the tree-erase callee loops forever when C03348 misses in a one-node tree (test cases dropped,
+  investigate the callee); `Libc_fclose` sets a0/a1 for the register-only `Libc_FreeChunk`.
+- **Hangs:** a failing test that leaves `g_env.ctx` installed makes later suites spin with no output (t124 hung 11 min);
+  translators now run tests under `timeout`.
+- **Not attempted (budget):** C00979 (median-cut quantiser), C01978 (VU0 macro matrix), C05699 (`__sfvwrite`), C05281
+  (`_PES_packet`, 7.6 KB), C05651 (`__srefill`, register-only callees).
+- **Blocked:** C05266 (reachable `break 7`), C05239 (`_clearOnce`, IPU_CTRL read-modify-write), C03910 (bss arrays outside
+  db/data-zettai.tsv objects).
+
+## Previous offline integration
 
 Wave w37 adds 57 functions from five slices: t116 (12: `Libc_qsort` C05649 (its `break 7` guards cannot execute: with
 element size 0 no division is made), `Libc_fflush`, `_sceMpegError`, slot and event slot effects, set/clear flag handler
@@ -1624,10 +1648,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3859 of 7380 (52.29%) |
-| Native code bytes | 26.68% |
+| Native functions | 3911 of 7380 (52.99%) |
+| Native code bytes | 27.49% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w37 (t116 to t120: 57 natives - qsort, fflush, MPEG error, slot effects, flag handler runs, table entry release (C01814 now hands C01824 its full register set), opcode streams, Cg slot resets and starts, fade notifications, scene object resets, float-pair angles, transformed-point headings, AXL node release, point-in-shape tests, random spread directions, child slot tests, record queries, keyed object finds, event mode slot release and bit forwarding, iSetTimerAlarm, free-or-hook, AXL chunk submits, slot list updates, keyed list and slot objects, idx record vector load (C01803), iob counts, callbacks with word arguments, ready slot counts, key dispatch, scream sound service creation, static constructors once, element and record vector teardown, resource name vector fill insert and load), 2026-12-18 |
+| Last merged wave | w38 (t121 to t125: 52 natives - MPEG error paths and skipMB0, queue handle nodes, LOD model vfn, CG slot rekeying with qsort, name vectors from idx, table entry claims, AXL ring room and node release, flag handler wrappers, tree entry removal, shape hit records, event mode slot effect commands, tree release through vtables, MPEG and query callback tables, keyed slot releases, scene object visual steps (C06915/C02211), node tree update, save slot sync, entry tables, orbit and random offsets, history CG time steps, object rotation, exception handler lookup, child slot tests, step entries, record callbacks, handle list release, active child records, blend snapshots and steps, entry vectors, holder placement, fclose), 2026-12-19 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

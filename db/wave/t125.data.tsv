@@ -1,0 +1,7 @@
+name	zettai_addr	note	override
+Ptr_Manager_2cca6c_t125	2cca6c	global word holding the manager object C02746, C02747 and C07167 read (zettai lui 0x2d / lw -0x3594; mugen-1 lui 0x2f / -0x7044, mugen-2 lui 0x2d / -0x1a74, eigou-1 lui 0x2f / 0x7070, eigou-2 lui 0x2f / -0x5f94)	
+Ptr_C02728_t125	-	global pointer to the entry object C02728 reads (mugen-1 lui 0x2f / lw -0x6528, eigou-1 lw 0x7b88, eigou-2 lw -0x5478); the cluster exists on mugen-1, eigou-1 and eigou-2 only	mugen-1=2e9ad8,eigou-1=2f7b88,eigou-2=2eab88
+Word_2b64c0_t125	2b64c0	pointer to the lazily created 0x144c byte RA handle table object C07224 reads (zettai lui 0x2b / addiu 0x64c0; mugen-2 lui 0x2b / 0x7fc0)	
+Word_2d4814_t125	2d4814	pointer to the lazily created event mode object C07224 reads (zettai lui 0x2d / addiu 0x4814; mugen-2 lui 0x2d / 0x6314)	
+Ptr_C00857_t125	2badf0	global pointer to the handle list object C00857 walks (zettai lui 0x2c / lw -0x5210; mugen-1 lui 0x2d / 0x72f0, mugen-2 lui 0x2c / -0x3710, eigou-1 lui 0x2e / 0x5370, eigou-2 lui 0x2e / -0x7c90)	
+Ptr_Reent_2d20a0_t125	2d20a0	the default reent pointer C05618 (fclose) stores in a stream without one (zettai lui 0x2d / lw 0x20a0; mugen-1 lui 0x2f / -0x1960, mugen-2 lui 0x2d / 0x3ba0, eigou-1 lui 0x30 / -0x3860, eigou-2 lui 0x2f / -0x8a0)	

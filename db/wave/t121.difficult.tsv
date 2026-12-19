@@ -1,0 +1,2 @@
+C05266	divide-by-zero trap reachable: the alignment in a3 divides (divu then break 0,7 when a3 == 0, beql to the break); the native has no guest breakpoint exception to raise and a decline is not allowed (same as C04470, C01672)
+C05239	hardware register access: _clearOnce reads and rewrites IPU_CTRL (0x10002010, bit 23) through the special-address path before touching the decoder state; nothing in the art-free tests drives IPU registers (the same reason C05081 and the n5k IPU natives are left to the L1 hardware gate), so the native was not shipped untested

@@ -1,0 +1,18 @@
+name	zettai_addr	note	override
+Word_C00960_Flag_t124	2bca80	word C00960 sets to 1 before the record-table reset (lui 0x2c / sw -0x3580 on zettai)	
+Ptr_C03348_Owner_t124	2b6640	pointer word C03348 reads for every entry: word +4 of the object it names is the tree handed to C00431 (lw 0x6640 on lui 0x2b, zettai)	
+Word_C03348_Count_t124	2cd9c4	entry count of the table C03348 releases (lui 0x2d / lw -0x263c, zettai)	
+Ptr_C03348_Table_t124	2cd9c8	pointer to the table of 0xa0 byte entries (word +0x90 of each is a tree object); released by C00062 (lui 0x2d / -0x2638)	
+Word_C03348_Clear_t124	2cd9cc	word C03348 clears last (lui 0x2d / -0x2634)	
+Ptr_C03348_Block_t124	2cd9d0	second block pointer released by C00062 and cleared (lui 0x2d / -0x2630)	
+Ptr_C02724_Object_t124	-	pointer word C02724 reads: the object whose +0x190 vector is the base position (lui 0x2f / lw -0x6528 on mugen-1; absent on zettai and mugen-2)	mugen-1=2e9ad8
+Table_C02724_Offsets_t124	-	four rows of three floats (12 bytes each) C02724 picks from by the low two bits of the random number (lui 0x2f / addiu -0x6558 on mugen-1)	mugen-1=2e9aa8
+Word_C00778_Stamp_t124	2b6944	global word C00778 copies into +0x8c of every node it visits (lui 0x2b / lw 0x6944, zettai)	
+Ptr_HistoryMgr_t124	2d4818	pointer word of the lazily created AdvMode::CAdvHistoryMgr (0x14 bytes, C00059 + C04016) read by C03643 / C03644 (lui 0x2d / addiu 0x4818 on zettai; D06197)	
+Rec_C00946_State_t124	7eae58	save-slot state record of C00946 (Ghidra DAT_007eae58; lui 0x7f / addiu -0x51a8 on zettai): +0 word copied last into the state word, +0xc name copy, +0x10c / +0x110 pending buffer and size, +0x114 record index	
+Word_C00946_Count_t124	2bcab0	count of the 0x30 byte records (lw -0x3550 on lui 0x2c, zettai)	
+Ptr_C00946_Records_t124	2bcea0	pointer to the table of 0x30 byte records (lw -0x3160 on lui 0x2c, zettai)	
+Obj_C00946_Base_t124	2bcca0	base object C00946 reads (lui 0x2c / addiu -0x3360 on zettai; the object of C00950): +1 / +0x20 / +0x15c names, +0x1bc .. +0x1fc values	
+Word_C00946_State_t124	2bca88	state word C00946 sets to 0x39 or to word +0 of the record (sw -0x3578 on lui 0x2c, zettai)	
+Str_C00946_IconSys_t124	2dc810	nine byte string "icon.sys" (Ghidra s_icon_sys_002dc810; lui 0x2e / addiu -0x37f0 on zettai)	
+Buf_C00946_Pending_t124	7ea980	buffer whose address C00946 stores at +0x10c of the state record (lui 0x7f / addiu -0x5680 on zettai; eigou-1 lui 0x51 / addiu 0x6d40, not in the object table)	eigou-1=516d40

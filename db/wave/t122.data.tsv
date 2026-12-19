@@ -1,0 +1,3 @@
+name	zettai_addr	note	override
+Ptr_2b6640_t122	2b6640	pointer word of the object whose +4 word is the tree owner C03690 passes to C00431 (lui 0x2b / lw 0x6640 on zettai)	
+Str_2ee778_t122	2ee778	string _sceMpegError reports in C05294 (lui 0x2f / addiu -0x1888 on zettai)	

@@ -1,0 +1,2 @@
+name	zettai_addr	note	override
+Vtbl_ISLGModel_t121	2d4fa0	vtable of 9ISLGModel (db/classes.tsv) that C01777 (CLODModel::vfn_1) stores at +0 after vfn_3 (lui 0x2d / addiu 0x4fa0 on zettai; mugen-1 0x2f / 0x1698, mugen-2 0x2d / 0x6ae8, eigou-1 0x30 / -0x7d8, eigou-2 0x2f / 0x2758)	

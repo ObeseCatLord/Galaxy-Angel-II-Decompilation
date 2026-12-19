@@ -1,0 +1,3 @@
+name	zettai_addr	note	override
+Str_2ee6c0_t123	2ee6c0	26-byte string C05287 (_sceMpegErrorBdec) passes to _sceMpegError	
+Str_2ee7d0_t123	2ee7d0	45-byte string C05308 (_skipMB0) passes to _sceMpegError	

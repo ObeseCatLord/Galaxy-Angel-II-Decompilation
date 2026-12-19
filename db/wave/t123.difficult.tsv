@@ -1,0 +1,1 @@
+C03910	data addresses unavailable: the bss arrays it clears (zettai 0x83f0d8, 0x83f108, 0x83f348, 0x83f378) lie in no object of db/data-zettai.tsv, so tools/gen_data_addr.py rejects them
