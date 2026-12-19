@@ -1,0 +1,2 @@
+name	zettai_addr	note	override
+Word_C03703_Cleared	7eb958	the word C03703 stores into each of the 16 (17 on eigou-1) words after +0 of its argument and compares them with (zettai lui 0x7f / addiu -0x46a8; mugen-1 lui 0x51 / -0x6b88, eigou-1 lui 0x51 / 0x7d08, eigou-2 lui 0x51 / -0x5708, mugen-2 lui 0x7f / -0x2a18)	

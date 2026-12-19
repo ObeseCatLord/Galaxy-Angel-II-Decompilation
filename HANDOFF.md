@@ -14,6 +14,31 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w39 adds 55 functions from five slices: t126 (10: AXL ring room and ring nodes C04530/C04524, node list and
+recursive node tree queues C06101/C06102, entry calls with locals C05575, CG slot rekeying C03465/C03466, RA handle
+release C03703, keyed record claims C01811, `__sfvwrite` C05699), t127 (10: entry release, tree entry removal, hit
+records, `AdvMode::CAdvCtrl::vfn_3`, keyed record and element claims C01818/C06828, `CEnemyUnitModel::vfn_3`, owned
+object rings, table queries C05610, `__srefill` C05651), t128 (12: table word broadcasts to sixteen sub-objects,
+sub-object deletion, `CReferManager` vfn_1 for CAxo/CAmt/CIdxReadObj, table object pairs, selected object state sync
+C01222, slot effect commands, `__eh_free`, `SetTimerHandler`), t129 (12: entry callbacks, counted allocation C04405,
+AXL slot 0x38 calls, `Sce_SecUsecToBusClockTicks`, entry thunks, fade state 8 (eigou-2), CG list positions, id-matched
+releases, named values, list node classes, range floats) and t130 (11: member and static delegate trampolines,
+`CCallbackDrawObj::vfn_2`, flag handler runs, exception info entry, `StartTimerCounter`, `AdvMode::CAdvEffectMgr::vfn_2`).
+Gate scan, five-disc binding comparison and 26,814,039 unit checks with 0 failures on runtime ccb3529.
+
+- **Register-only callees, worked around again:** `__sfvwrite` (C05694), `__srefill` (`Libc_FreeChunk`, C05634) and
+  `__eh_free` (`Libc_Free`) set guest a0/a1 (and sp/ra) before calling natives that ignore their C++ arguments. Giving
+  `Libc_FreeChunk`, `Libc_Free`, C05634 and C05694 typed C++ paths (the d1 pattern) would remove four workarounds.
+- **First routine only:** C05610 and C03466 have unreachable routines after their final `jr ra`.
+- **Weak coverage:** C05610 on eigou-1 runs only the null path (its callee addresses lie outside the test function
+  table); the C0614x tests cannot see which file string reaches C00024; C03954 and some t128 heap tests compare
+  against the callee natives. UNVERIFIED: the unreachable count branch of C06144/C06146/C06318.
+- **Blocked:** C05588 (ends in a `jalr` and falls through into non-native C05589).
+- **Not attempted (budget):** C00979 (palette quantiser), C01978 (VU0 macro, five variants), C05281 (`_PES_packet`),
+  C05291 (`_getAllRefs`).
+
+## Previous offline integration
+
 Wave w38 adds 52 functions from five slices (paused overnight on request and resumed): t121 (9: `_sceMpegError1`, queue
 handle nodes C00098/C00089, first-three entry release, `CLODModel::vfn_1`, CG slot rekeying through `Libc_qsort` C03426,
 name vectors from Idx C03213, table entry claims C01810, AXL ring room C04523), t122 (10: flag handler wrappers, tree
@@ -1648,10 +1673,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3911 of 7380 (52.99%) |
-| Native code bytes | 27.49% |
+| Native functions | 3966 of 7380 (53.74%) |
+| Native code bytes | 27.90% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w38 (t121 to t125: 52 natives - MPEG error paths and skipMB0, queue handle nodes, LOD model vfn, CG slot rekeying with qsort, name vectors from idx, table entry claims, AXL ring room and node release, flag handler wrappers, tree entry removal, shape hit records, event mode slot effect commands, tree release through vtables, MPEG and query callback tables, keyed slot releases, scene object visual steps (C06915/C02211), node tree update, save slot sync, entry tables, orbit and random offsets, history CG time steps, object rotation, exception handler lookup, child slot tests, step entries, record callbacks, handle list release, active child records, blend snapshots and steps, entry vectors, holder placement, fclose), 2026-12-19 |
+| Last merged wave | w39 (t126 to t130: 55 natives - AXL ring room and nodes, node list and tree queues, CG slot rekeying, RA handle release, keyed record claims, __sfvwrite, __srefill, entry and table releases, tree entry removal, hit records, CAdvCtrl and CEnemyUnitModel vfns, owned object rings, table queries, broadcasts to sub-objects, CReferManager vfns, selected object state sync, slot effect commands, __eh_free, SetTimerHandler, entry callbacks, counted allocation, bus clock ticks, entry thunks, fade states, CG list positions, named values, list node classes, range floats, member and static delegates, CCallbackDrawObj, exception info, StartTimerCounter, CAdvEffectMgr), 2026-12-19 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

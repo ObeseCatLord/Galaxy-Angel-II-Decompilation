@@ -1,0 +1,6 @@
+name	zettai_addr	note	override
+Word_2bca80_t130	2bca80	word C00959 clears before the record-table reset (zettai lui 0x2c / sw -0x3580; mugen-1 lui 0x2e / -0x7080, mugen-2 lui 0x2c / -0x1a80, eigou-1 lui 0x2e / 0x7000, eigou-2 lui 0x2e / -0x6000)	
+Rec_2decc8_t130	2decc8	static delegate record C06314 reads: +0 halfword offset adjustment, +2 halfword slot index (negative: call the fixed function), +4 halfword vtable offset (zettai lui 0x2e / addiu -0x1338; mugen-1 lui 0x30 / -0x4620, mugen-2 lui 0x2e / 0x970, eigou-1 lui 0x31 / -0x6270, eigou-2 lui 0x30 / -0x3208)	
+Rec_2e4d18_t130	2e4d18	static delegate record C06559 reads (same layout as Rec_2decc8_t130; zettai lui 0x2e / addiu 0x4d18; mugen-1 lui 0x30 / 0x23e8, mugen-2 lui 0x2e / 0x69b8, eigou-1 lui 0x31 / see listing, eigou-2 lui 0x30 / 0x3818)	
+Rec_2e4d20_t130	2e4d20	static delegate record C06560 reads (zettai lui 0x2e / addiu 0x4d20; mugen-1 lui 0x30 / 0x23f0, mugen-2 lui 0x2e / 0x69c0, eigou-2 lui 0x30 / 0x3820)	
+Ptr_2b6640_t130	2b6640	global pointer to the manager object C03486 reads (word +0xc is the object handed to Common_EndChildren_C00462); zettai lui 0x2b / lw 0x6640, mugen-1 lui 0x2d / 0x2b40, mugen-2 lui 0x2c / -0x7ec0, eigou-1 lui 0x2e / 0xbc0, eigou-2 lui 0x2d / 0x3bc0	

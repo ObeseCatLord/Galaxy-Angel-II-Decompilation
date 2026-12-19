@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+Heap_2b6420_t128	2b6420	default heap object passed to C00024 by C06144, C06146 and C06318 (common/repalloc.h)	
+File_2d9ed0_t128	2d9ed0	source-file string (common/repalloc.h) passed to C00024 by C06144 and C06146 (line 0x86)	
+File_2dee68_t128	2dee68	source-file string (common/repalloc.h) passed to C00024 by C06318 (line 0x86)	

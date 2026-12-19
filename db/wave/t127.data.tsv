@@ -1,0 +1,5 @@
+name	zettai_addr	note	override
+Ptr_C01730_Table_t127	2cca70	word that C01730 loads as the object it passes to C01823 (lui 0x2d / lw -0x3590 on zettai; mugen-1 0x2f / -0x7040, mugen-2 0x2d / -0x1a70, eigou-1 0x2f / 0x7074, eigou-2 0x2f / -0x5f90)	
+Word_2b64c0_t127	2b64c0	lazily created handle table pointer (C03969, C04067; lui 0x2b / 0x64c0 on zettai)	
+Word_C04067_Handle_t127	7eb9a0	word C04067 compares the object word +0x9c with and stores into it (lui 0x7f / -0x4660 on zettai)	
+Ptr_C05651_Impure_t127	2d20a0	word C05651 loads as the default reent when the stream has none (lui 0x2d / lw 0x20a0 on zettai)	

@@ -1,0 +1,1 @@
+C05588	ends at a jalr with no jr: control falls through into C05589 (0x263d00 on zettai), which is not native and finishes the function using this frame
