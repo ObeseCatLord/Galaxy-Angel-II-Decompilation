@@ -1,0 +1,7 @@
+name	zettai_addr	note	override
+Word_2d25c8_t119	2d25c8	semaphore id word of the stdio file table (C05885/C05886 read it before WaitSema and again before SignalSema; lui 0x2D / lw 0x25C8 on zettai)	
+Table_833980_t119	833980	stdio file table of C05885/C05886: 0x20 entries of 0x10 bytes, word +4 non-zero when in use (lui 0x83 / addiu 0x3980 on zettai)	
+Ptr_2badf0_t119	2badf0	word holding the pointer to the keyed slot table (C00855's Ptr_KeyedSlotTable: list head word +0x20, keys +0x82c, pointers +0x2c; lui 0x2C / lw -0x5210 on zettai)	
+Ptr_2b6640_t119	2b6640	global pointer whose word +4 is the owner argument of Common_RemoveWordAndRelease_C00426 in C01470 (lui 0x2B / lw 0x6640 on zettai)	
+Str_C01803_A_t119	2e0290	key string (9 bytes) of the first int C01803 reads from the reader (lui 0x2E / addiu 0x290 on zettai)	eigou-1=30bbb0
+Str_C01803_B_t119	2e02a0	key string (4 bytes) of the record count C01803 reads (lui 0x2E / addiu 0x2A0 on zettai)	eigou-1=30bbc0

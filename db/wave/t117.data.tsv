@@ -1,0 +1,5 @@
+name	zettai_addr	note	override
+Fade_C01021	2b68f4	word: the fade object C01021 initialises with Common_InitFade (zettai lui 0x2b / lw 0x68f4; mugen-1 lui 0x2d / 0x2df4, mugen-2 lui 0x2c / -0x7c0c, eigou-1 lui 0x2e / 0xe74, eigou-2 lui 0x2d / 0x3e74)	
+Object_C01021	2b6640	word: pointer to the object whose table method C01021 calls (zettai lui 0x2b / lw 0x6640; mugen-1 lui 0x2d / 0x2b40, mugen-2 lui 0x2c / -0x7ec0, eigou-1 lui 0x2e / 0xbc0, eigou-2 lui 0x2d / 0x3bc0)	
+Ptr_RmbInfoWinMgr_C04060	2d4810	pointer variable of the lazily created 0x84/0x88 byte object (the same word as wave t108's Ptr_RmbInfoWinMgr_t108; zettai lui 0x2d / addiu 0x4810; mugen-1 lui 0x2f / 0xe64, mugen-2 lui 0x2d / 0x6310, eigou-1 lui 0x30 / -0x100c, eigou-2 lui 0x2f / 0x1f24)	
+Ptr_C00858	2badf0	word: pointer to the object whose pointer at +4 is passed to Common_GetWord20 (the matrix pointer source) by C00858 (zettai lui 0x2c / lw -0x5210; mugen-1 lui 0x2d / 0x72f0, mugen-2 lui 0x2c / -0x3710, eigou-1 lui 0x2e / 0x5370, eigou-2 lui 0x2e / -0x7c90)	

@@ -36,7 +36,10 @@ namespace
 // word at +0x148 at the base of its 0x20-byte frame (sw v0, 0($sp) in the jalr's delay slot: the callee's stack slot 0; it is
 // not passed in a register) and ra at +0x10. v0 is the callback's result; without a callback it is the whole register a0
 // (daddu v0, a0, zero), which is why `self` is a 64-bit value.
-uint64_t Game_CallCallbackAt144_C01824(uint64_t self)
+// a1..t3 are not touched by the listing, so they reach the callback as the caller set them (C01814 loads all of them): the
+// callback takes eight register arguments plus the +0x148 word in its stack slot 0 (corrected 2026-12-18, t116's C01814).
+uint64_t Game_CallCallbackAt144_C01824(uint64_t self, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t t0, uint64_t t1,
+                                       uint64_t t2, uint64_t t3)
 {
     ::ga2::GuestFrame frame(0x20u);
     store<uint64_t>(frame.addr() + 0x10u, reg(31u));
@@ -44,8 +47,11 @@ uint64_t Game_CallCallbackAt144_C01824(uint64_t self)
     const uint32_t callback = field<uint32_t>(object, 0x144u);
     if (callback == 0u)
         return self;
-    store<uint32_t>(frame.addr(), field<uint32_t>(object, 0x148u));
-    return ::ga2::call<uint64_t(uint64_t)>(callback, self);
+    const uint32_t word = field<uint32_t>(object, 0x148u);
+    store<uint32_t>(frame.addr(), word);
+    // the ninth argument is the callee's stack slot 0, where the original leaves the word
+    return ::ga2::call<uint64_t(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint32_t)>(
+        callback, self, a1, a2, a3, t0, t1, t2, t3, word);
 }
 
 // orig zettai 0x00157e50, mugen-1 0x0015e210, mugen-2 0x001598e8, eigou-1 0x00160270, eigou-2 0x0015ec40; cluster C01502

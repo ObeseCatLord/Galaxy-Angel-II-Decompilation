@@ -1,0 +1,6 @@
+name	zettai_addr	note	override
+Ptr_C01779	2b6640	global object pointer C01779 reads (zettai lui 0x2b / lw 0x6640; mugen-1 lui 0x2d / 0x2b40, mugen-2 lui 0x2c / -0x7ec0, eigou-1 lui 0x2e / 0xbc0, eigou-2 lui 0x2d / 0x3bc0)	
+Ptr_C01814	2b68e0	global slot manager pointer C01814 passes to C00666 (zettai lui 0x2b / lw 0x68e0; mugen-1 lui 0x2d / 0x2de0, mugen-2 lui 0x2c / -0x7c20, eigou-1 lui 0x2e / 0xe60, eigou-2 lui 0x2d / 0x3e60)	
+Ptr_C05619	2d20a0	the default reent pointer fflush uses (zettai lui 0x2d / lw 0x20a0; mugen-1 lui 0x2f / -0x1960, mugen-2 lui 0x2d / 0x3ba0, eigou-1 lui 0x30 / -0x3860, eigou-2 lui 0x2f / -0x8a0)	
+Ptr_C03487_Handles	2b64c0	global RA handle table pointer C03487 creates on demand (0x144c bytes, Common_InitRaHandleTables_C00077) (zettai lui 0x2b / addiu 0x64c0; mugen-1 lui 0x2d / 0x29c0, mugen-2 lui 0x2b / 0x7fc0, eigou-1 lui 0x2e / 0xa40, eigou-2 lui 0x2d / 0x3a40)	
+Ptr_C03487_Event	2d4814	global event mode object pointer C03487 creates on demand (AdvMode::CEventMode, 0xf8 bytes; 0x100 mugen-1/eigou-2, 0x138 eigou-1) (zettai lui 0x2d / addiu 0x4814; mugen-1 lui 0x2f / 0xe68, mugen-2 lui 0x2d / 0x6314, eigou-1 lui 0x30 / -0x1008, eigou-2 lui 0x2f / 0x1f28)	

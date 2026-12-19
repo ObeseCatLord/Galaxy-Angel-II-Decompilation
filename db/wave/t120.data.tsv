@@ -1,0 +1,10 @@
+name	zettai_addr	note	override
+AngleOut_2bc4c0_t120	2bc4c0	table of 360 ints C00813 fills (lui 0x2C, addiu -0x3B40 on zettai): the first argument of Common_BuildAngleTable360	
+AngleIn_2dc340_t120	2dc340	key table C00813 passes to Common_BuildAngleTable360 (lui 0x2E, addiu -0x3CC0 on zettai)	
+Singleton_2b6950_t120	2b6950	pointer variable C00813 stores the new object in and reads back (lui 0x2B, addiu 0x6950 on zettai)	
+Vtbl_2d4038_t120	2d4038	vtable word C00813 writes at +0 of the object (vtbl_CScreamSoundServiceMngImp; lui 0x2D, addiu 0x4038 on zettai)	
+Heap_2b6420_t120	2b6420	repalloc heap C03211 / C03216 / C06522 pass to C00024 and C00022 (lui 0x2B, addiu 0x6420 on zettai)	
+Str_2e43d0_t120	2e43d0	file string common/repalloc.h those functions pass (lui 0x2E, addiu 0x43D0 on zettai)	
+Flag_82fb18_t120	82fb18	word C05512 tests and sets (lui 0x83, addiu -0x4E8 on zettai): the static constructors have run	
+Ptr_2cd990_t120	2cd990	pointer variable C06522 reads for the allocation name (lui 0x2D, lw -0x2670 on zettai): the name string of RA_ResNameVec	
+Ptr_Section_t120	-	pointer variable C03214 passes to CIdxRead_OpenSection on mugen-1, eigou-1 and eigou-2 (lui 0x2F, lw -0x6078 on mugen-1; the Ghidra label is PTR_s_BASIC_002e9f88); the other discs have no such call	mugen-1=2e9f88,eigou-1=2f8078,eigou-2=2eb038

@@ -59,7 +59,12 @@ namespace tests
             put32(kObj + 0x148u, 0x8badf00du);
             g_stubs[0].fallback = kResult;
             set(f.ctx, 4u, self);
-            const uint64_t result = enter<&Game_CallCallbackAt144_C01824>(f, guest, kAddr_Game_CallCallbackAt144_C01824, self);
+            const uint64_t ra1 = 0x1111000000000a01ull, ra2 = 0x2222000000000a02ull, ra3 = 0x3333000000000a03ull;
+            const uint64_t rt0 = 0x4444000000000a04ull, rt1 = 0x55550a05ull, rt2 = 0x66660a06ull, rt3 = 0x77770a07ull;
+            set(f.ctx, 5u, ra1); set(f.ctx, 6u, ra2); set(f.ctx, 7u, ra3); set(f.ctx, 8u, rt0);
+            set(f.ctx, 9u, rt1); set(f.ctx, 10u, rt2); set(f.ctx, 11u, rt3);
+            const uint64_t result = enter<&Game_CallCallbackAt144_C01824>(f, guest, kAddr_Game_CallCallbackAt144_C01824, self,
+                                                                          ra1, ra2, ra3, rt0, rt1, rt2, rt3);
             // the 0x20 byte frame: the word at +0x148 at its base (the callee's stack slot 0), ra at +0x10
             GA2T_CHECK(ld64(kStack - 0x20u + 0x10u) == kReturn);
             if (handler)
@@ -68,6 +73,10 @@ namespace tests
                 if (g_stubs[0].seen.size() == 1u)
                 {
                     GA2T_CHECK(g_stubs[0].seen[0].a0 == self); // the whole register is passed on
+                    // a1..t0 reach the callback unchanged, and its stack slot 0 holds the +0x148 word (a stack argument)
+                    GA2T_CHECK(g_stubs[0].seen[0].a1 == ra1 && g_stubs[0].seen[0].a2 == ra2 && g_stubs[0].seen[0].a3 == ra3);
+                    GA2T_CHECK(g_stubs[0].seen[0].t0 == rt0);
+                    GA2T_CHECK(g_stubs[0].seen[0].stackWord == 0x8badf00du);
                     GA2T_CHECK(static_cast<uint32_t>(g_stubs[0].seen[0].sp) < kStack - 0x20u);
                 }
                 GA2T_CHECK(get32(kStack - 0x20u) == 0x8badf00du);

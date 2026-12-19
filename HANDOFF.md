@@ -14,6 +14,31 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w37 adds 57 functions from five slices: t116 (12: `Libc_qsort` C05649 (its `break 7` guards cannot execute: with
+element size 0 no division is made), `Libc_fflush`, `_sceMpegError`, slot and event slot effects, set/clear flag handler
+runs, table entry release C01814, node queues, `CLODModel_vfn_3`), t117 (12: opcode streams, Cg slot resets and starts,
+fade notifications, scene object resets, float-pair angles, transformed-point headings, AXL range node release,
+point-in-shape tests, random spread directions), t118 (11: child slot tests, record queries, keyed object finds, event
+mode slot release and bit forwarding, `iSetTimerAlarm`, free-or-hook, AXL chunk submits), t119 (10: slot list updates,
+keyed list and slot objects, keyed slot update pass, C01803 idx record vector load on the typed C06404, `use_iob_cnt`,
+`new_iob`) and t120 (12: callbacks with word arguments, ready slot counts, record finds, key dispatch, object creation,
+Scream sound service creation, static constructors once, element and record vector teardown, resource name vector fill
+insert and load). On master before it: 3398345 widens C01824 to forward a1..t3 and the +0x148 stack word (its callback's
+ninth argument) - the hidden stack argument flagged in w36; C01814 now passes the registers its listing loads. Gate scan,
+five-disc binding comparison and 25,661,393 unit checks with 0 failures on runtime ccb3529.
+
+- **difficult.tsv is for blocked functions only**: t119 had listed two not-attempted functions there (C02211, C06915),
+  which would never have been offered again; removed, and the BRIEF says so.
+- **Not attempted (budget):** C02211 (417 instructions, three variants, ~25 vtable calls, VU0), C06915 (445
+  instructions, VU0, ~15 vtable calls), C01978 (1,100 bytes, VU0 macro).
+- **Pass-through registers:** C03490 passes only a0 to its two callbacks though the original leaves the object in a1;
+  C04406's tail into Libc_Free uses the eh_context_free hand-over; C05576's first callee fills a record in its caller's
+  frame (t3 = frame base).
+- UNVERIFIED: C03216's 64-bit backward loop with a non-canonical a0; C00317/C00813 block-clear checks are weak (the
+  allocator keeps its free-list node in the block).
+
+## Previous offline integration
+
 Wave w36 is the first wave with indirect calls at scale: 56 functions from five slices, 50 of them calling through
 vtable slots or stored callbacks with `ga2::call`. t111 (10: atan2f wrapper, `AdvMode::CAdvHistoryMgr` constructor, eh
 info, slot object release, word removal, key dispatch over 16 objects, Cg slot change end, nested state, record table
@@ -1592,10 +1617,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 3802 of 7380 (51.52%) |
-| Native code bytes | 25.91% |
+| Native functions | 3859 of 7380 (52.29%) |
+| Native code bytes | 26.68% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w36 (t111 to t115, the first jalr wave: 56 natives, most calling through vtable slots or stored callbacks with ga2::call (eh context and info, virtual dispatch over child slots and pointer records, opcode streams, slot list updates, tree clears and red-black erase, record vector fill insert, timer handlers, static constructors, sigtramp, iob lookup, MPEG callback dispatch, fwalk, slot releases, callbacks with word arguments, quad copies from virtuals, nested state, record table resets, probe hits, sub-object releases, child broadcasts, AXL node trees, gp record runs, delayed record expiry, timed ramps)), 2026-12-18 |
+| Last merged wave | w37 (t116 to t120: 57 natives - qsort, fflush, MPEG error, slot effects, flag handler runs, table entry release (C01814 now hands C01824 its full register set), opcode streams, Cg slot resets and starts, fade notifications, scene object resets, float-pair angles, transformed-point headings, AXL node release, point-in-shape tests, random spread directions, child slot tests, record queries, keyed object finds, event mode slot release and bit forwarding, iSetTimerAlarm, free-or-hook, AXL chunk submits, slot list updates, keyed list and slot objects, idx record vector load (C01803), iob counts, callbacks with word arguments, ready slot counts, key dispatch, scream sound service creation, static constructors once, element and record vector teardown, resource name vector fill insert and load), 2026-12-18 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

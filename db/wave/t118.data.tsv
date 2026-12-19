@@ -1,0 +1,9 @@
+name	zettai_addr	note	override
+Ptr_Table_2badf0	2badf0	pointer to the 512 entry key/list table C00861 reads (zettai lui 0x2c / lw -0x5210; mugen-1 lui 0x2d / 0x72f0, mugen-2 lui 0x2c / -0x3710, eigou-1 lui 0x2e / 0x5370, eigou-2 lui 0x2e / -0x7c90)	
+Ptr_Array_2bceac	2bceac	pointer to a table whose words at +8 and +0xc are the two panel objects C01096 calls (zettai lui 0x2c / lw -0x3154; mugen-1 lui 0x2e / -0x6c54, mugen-2 lui 0x2c / -0x1654, eigou-1 lui 0x2e / 0x742c, eigou-2 lui 0x2e / -0x5bac)	
+Word_2b64c0_t118	2b64c0	pointer to the lazily created 0x144c byte RA handle table object (zettai lui 0x2b / addiu 0x64c0; mugen-1 lui 0x2d / 0x29c0, mugen-2 lui 0x2b / 0x7fc0, eigou-1 lui 0x2e / 0xa40, eigou-2 lui 0x2d / 0x3a40)	
+Word_2d4814_t118	2d4814	pointer to the lazily created event mode object C03817 reads (zettai lui 0x2d / addiu 0x4814; mugen-1 lui 0x2f / 0xe68, mugen-2 lui 0x2d / 0x6314, eigou-1 lui 0x30 / -0x1008, eigou-2 lui 0x2f / 0x1f28)	
+Word_836500_t118	836500	head of the free list of 16 byte alarm records C06026 pops and pushes back (zettai lui 0x83 / lw 0x6500; mugen-1 lui 0x55 / 0x4040, mugen-2 lui 0x84 / -0x7e80, eigou-1 lui 0x56 / 0x28c0, eigou-2 lui 0x55 / 0x54c0)	
+Word_2ce410_t118	2ce410	counter C04406 decrements (zettai lui 0x2d / addiu -0x1bf0; mugen-1 lui 0x2f / -0x55f0, mugen-2 lui 0x2d / -0xf0, eigou-1 lui 0x30 / -0x74f0, eigou-2 lui 0x2f / -0x4530)	
+Word_2ce40c_t118	2ce40c	hook function pointer C04406 calls when set, else it frees (4 below the counter; lw -0x1bf4 on zettai)	
+Word_7fd7f8_t118	7fd7f8	word C04763 reads at s7 + 8: the largest chunk length it passes to the object function at +0x3c (s7 = zettai lui 0x80 / addiu -0x2810; mugen-1 lui 0x52 / -0x4cd0, mugen-2 lui 0x80 / -0xb90, eigou-1 lui 0x53 / -0x6450, eigou-2 lui 0x52 / -0x3850)	
