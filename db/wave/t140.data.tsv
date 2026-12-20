@@ -1,0 +1,2 @@
+name	zettai_addr	note	override
+Ptr_C02839_Global_t140	2cca6c	word C02839 loads (lui 0x2d / lw -0x3594 on zettai; mugen-1 0x2f / -0x7044, mugen-2 0x2d / -0x1a74, eigou-1 0x2f / 0x7070, eigou-2 0x2f / -0x5f94); its value is passed to C01730 and read again as the first argument of C01724	

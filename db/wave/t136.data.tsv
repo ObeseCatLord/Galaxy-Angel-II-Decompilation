@@ -1,0 +1,6 @@
+name	zettai_addr	note	override
+Heap_C00979	2b6420	default heap object C00979 passes to C00022 / C00024 (lui 0x2b / addiu 0x6420 on zettai)	
+Str_C00979_name	2dd058	allocation name string C00979 passes to C00022	
+Str_C00979_file	2dd068	file string (qcol.c) C00979 passes to C00022 and C00024	
+Word_C00979_table	7eb370	pointer to the colour entry table built by C00976 / C00977	
+Word_C00979_count	7eb378	entry count of the colour entry table	

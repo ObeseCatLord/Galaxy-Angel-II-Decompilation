@@ -1,0 +1,1 @@
+C05826	DelayThread (SDK match): mfc0 Status (COP0 access) selects the error path, then CreateSema / SetTimerAlarm / WaitSema kernel wait; skipped per the COP0 rule (same as C05812)

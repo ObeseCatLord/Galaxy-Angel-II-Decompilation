@@ -1,0 +1,7 @@
+name	zettai_addr	note	override
+Word_C01845_First_t139	2ccb18	first of the two adjacent words C01845 compares with its argument (lui 0x2d / addiu -0x34e8 on zettai; mugen-1 0x2f / -0x6f98, mugen-2 0x2d / -0x19c8, eigou-1 0x2f / 0x7118, eigou-2 0x2f / -0x5ee8)	
+Word_C01845_Second_t139	2ccb1c	second word (first + 4) of C01845	
+Ptr_C05629_Impure_t139	2d20a0	word C05629 loads as the default reent when the stream has none (lui 0x2d / lw 0x20a0 on zettai; mugen-1 0x2f / -0x1960, mugen-2 0x2d / 0x3ba0, eigou-1 0x30 / -0x3860, eigou-2 0x2f / -0x8a0)	
+Str_C05291_Error1_t139	2ee6f0	format string C05291 passes to _sceMpegError1 for a bad motion vector mode on the first path (lui 0x2f / addiu -0x1910 on zettai; mugen-1 0x31 / -0x4170, mugen-2 0x2f / 0x390, eigou-1 0x32 / -0x5900, eigou-2 0x31 / -0x2ce0)	
+Str_C05291_Error2_t139	2ee710	second format string (zettai addiu -0x18f0; mugen-1 -0x4150, mugen-2 0x3b0, eigou-1 -0x58e0, eigou-2 -0x2cc0)	
+Str_C05291_Error3_t139	2ee730	third format string (zettai addiu -0x18d0; mugen-1 -0x4130, mugen-2 0x3d0, eigou-1 -0x58c0, eigou-2 -0x2ca0)	

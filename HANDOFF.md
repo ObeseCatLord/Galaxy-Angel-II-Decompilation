@@ -14,6 +14,34 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w41 adds 19 functions and clears the three large functions that had been skipped for budget in three waves, each
+given a translator of its own: C00979 `Common_QuantizeColours_C00979` (t136, the qcol median-cut quantiser, tested
+against a separate box model on ~90 random scenes), C01978 `Game_UpdateOrbitAroundTarget_C01978` (t137, VU0 orbit update
+in three code families) and C05281 `_PES_packet` (t138, ~176 synthetic PES packet specs). Also t139 (11: node list and
+tree queue wrappers, `Libc_fseek` C05629, type_info match C05608, MPEG `_getAllRefs` C05291) and t140 (5: tree queue
+forwarders, keyed item claim from script byte C02839). Master 52643c6 adds `GA2T_ONLY=<substring>` to ga2d_tests (run
+only matching registered suites; the gate never sets it). Gate scan, five-disc binding comparison and 29,710,577 unit checks
+with 0 failures on runtime ccb3529.
+
+- **Dedicated single-function slices work:** scratchpad singleslice.sh claims named clusters directly (worklist.py has no
+  such command); give each very large function its own translator with 8 attempts.
+- **Machine load:** an outside slicer job kept the load near 30; translator test runs took 20-50 min and several were
+  cut off at 1200 s before the eigou discs (t138, t139 relied on this gate for eigou-1/eigou-2). GA2T_ONLY is in the BRIEF
+  for the next wave.
+- **Gate fix (fc2a3c3):** the first gate run aborted in `runW139TypeMatch` on eigou-1: its type_info methods lie above
+  0x2c0000, outside the test program's dense function table, so the stubs could not be bound and the test ran on into a
+  fatal call-out. It now skips that disc only for that reason (as C05610's test does). t139's own runs had never reached
+  eigou-1 under the load. A filtered run (GA2T_ONLY) of every new slice suite on all five discs then passed in seconds.
+- **Register-only callees again:** C00979 calls C00022/C00024/C00976/C00977 through `T37Entry` (they read ctx pc/sp/ra);
+  `Libc_fseek` sets a0/a1 for `Libc_FreeChunk` and C05634.
+- **Blocked:** C05826 `DelayThread` (WaitSema kernel wait, COP0 Status).
+- UNVERIFIED: C05629's regular-file and fstat-failure branches; C05291's third error site; C00979 with negative
+  maxColours (unbounded loop, as in the original).
+- **Not attempted (budget):** C02980, C02983 (per-disc particle spawns), C00292, C02977, C02978, C06000 (cbTimerHandler),
+  C04573 (VIF1 DMA handler), C05840 (printfloat).
+
+## Previous offline integration
+
 Wave w40 adds 50 functions from five slices: t131 (8: keyed record and item claims C01819/C01724, ring room and clear,
 node list and tree queues C00100/C00102/C00090, `CGameFrame::vfn_1`, `SetTimerAlarm`), t132 (10: member and static
 delegates C06289/C06580/C06640/C06653, `CSceneControl_vfn_10`, `__sprint`, `fwrite`, listed ring nodes, event mode CG
@@ -1698,10 +1726,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 4016 of 7380 (54.42%) |
-| Native code bytes | 28.51% |
+| Native functions | 4035 of 7380 (54.67%) |
+| Native code bytes | 29.23% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w40 (t131 to t135: 50 natives - keyed record and item claims, ring room, node list and tree queues, CGameFrame vfn_1, SetTimerAlarm, member and static delegates, CSceneControl vfns, __sprint, fwrite, listed ring nodes, event mode CG rekey, probe records, release of table entries, clump words and entries, CIntefaceMgr destructor, state flag words, init scene children, matrix to angles, angle between vectors, menu selection, class type info vfns, world matrix updates and chains, flag word application, request blocks, anchored and fading nodes, CResourceDB destructor, owned object release), 2026-12-19 |
+| Last merged wave | w41 (t136 to t140: 19 natives - the three long-deferred large functions C00979 (median-cut colour quantiser), C01978 (VU0 orbit update, three code families) and C05281 (_PES_packet), plus fseek, type_info match, MPEG getAllRefs, node list and tree queue wrappers, keyed item claims from script bytes; and GA2T_ONLY for filtered test runs), 2026-12-19 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
