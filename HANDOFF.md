@@ -14,6 +14,30 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w42 adds 54 functions from five slices (stopped for two days by the weekly usage limit and resumed): t141 (7: table
+entry queues, tree queue then state 5, `AdvMode::CAdvHistoryMgr::vfn_1`, offset rerolls, `AdvMode::CThumbnailMaker::vfn_2`,
+emitter bursts and pairs C02977/C02978), t142 (11: the model-collision node family C02972..C02983 including the per-disc
+spawns C02980/C02983, spinning model col C03043, printfloat C05840, ring drain C00292), t143 (12: child dispatchers by
+index, keyed slot release, angle between vectors (copy), root node stamps C00776, faded node recycling, thumbnail index
+images C04168, AXL hash take and view rows from angles, `_sdrCB`, `__tf29CSpaceSoundSourceControlKeep1`), t144 (12: child
+slot tests, node lists and timed fades, FixString and vector init, LOD model holder destruction, `COmakeTopPage::vfn_7`,
+global object dispatch, `CModelManager::vfn_1`, `__si_type_info::vfn_2`, `ReleaseTimerAlarm`, `_request_end`) and t145
+(12: shifted static delegates, `__user_type_info` vfn_3, `__si_type_info` vfn_4, dispatch keys, six-slot clears, timed
+state steps C02076 (three families), `CGalaxyAngel2_vfn_1`, handle node list queues, flag word application). Gate scan,
+five-disc binding comparison and 29,878,260 unit checks with 0 failures on runtime ccb3529.
+
+- **Full suite vs translator timeout:** with five slices testing at once the full ga2d_tests (~30M checks) no longer
+  finishes in 1200 s even on a quiet machine; translators reported their filtered GA2T_ONLY counts (all five discs,
+  0 failures) and the gate ran the full suite alone (10.5 min alone; the BRIEF now allows `timeout 2400` for full runs). A filtered run of every slice on the merged tree preceded the gate.
+- **Check in the 75% batch:** C00776's early exit leaves s1 holding the global's lui half (the native copies the
+  listing); C01758's s0 differs in dead stack; C04168, C00417, C01104, C06947 tests replay the callee natives.
+- **UNVERIFIED:** the `break 7` paths of C02981, C00292 and C04469 (zero divisor or bucket count).
+- **Blocked:** C06000 (cbTimerHandler: EE timer registers and COP0 `ei`).
+- **Register-only callees again:** C05625 (not attempted) needs C05698 and C05622, which read ctx registers.
+- **Not attempted (budget):** C01669, C05625, C05292, C05282, C04573 (VIF1 DMA handler).
+
+## Previous offline integration
+
 Wave w41 adds 19 functions and clears the three large functions that had been skipped for budget in three waves, each
 given a translator of its own: C00979 `Common_QuantizeColours_C00979` (t136, the qcol median-cut quantiser, tested
 against a separate box model on ~90 random scenes), C01978 `Game_UpdateOrbitAroundTarget_C01978` (t137, VU0 orbit update
@@ -1726,10 +1750,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 4035 of 7380 (54.67%) |
-| Native code bytes | 29.23% |
+| Native functions | 4089 of 7380 (55.41%) |
+| Native code bytes | 29.92% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w41 (t136 to t140: 19 natives - the three long-deferred large functions C00979 (median-cut colour quantiser), C01978 (VU0 orbit update, three code families) and C05281 (_PES_packet), plus fseek, type_info match, MPEG getAllRefs, node list and tree queue wrappers, keyed item claims from script bytes; and GA2T_ONLY for filtered test runs), 2026-12-19 |
+| Last merged wave | w42 (t141 to t145: 54 natives - model-collision node family including per-disc spawns, printfloat, ring drain, emitter bursts and pairs, CAdvHistoryMgr and CThumbnailMaker vfns, offset rerolls, child dispatchers by index, keyed slot release, root node stamps, thumbnail index images, AXL hash take and view rows, _sdrCB, sound source control type info, child slot tests, node lists and timed fades, LOD model holders, COmakeTopPage, CModelManager, si/user type info vfns, ReleaseTimerAlarm, _request_end, shifted static delegates, dispatch keys, six-slot clears, timed state steps, CGalaxyAngel2 vfn_1, handle node list queues), 2026-12-21 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

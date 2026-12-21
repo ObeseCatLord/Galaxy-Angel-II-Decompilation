@@ -1,0 +1,8 @@
+name	zettai_addr	note	override
+Ptr_C01856_Game_t141	2cca6c	word holding the game object C01856 reads the state index from (lui 0x2d / lw -0x3594 on zettai; mugen-1 0x2f / -0x7044, mugen-2 0x2d / -0x1a74, eigou-1 0x2f / 0x7070, eigou-2 0x2f / -0x5f94)	
+Ptr_C01856_Table_t141	2b6640	word holding the record whose +0xc is the table of entries C01856 indexes (lui 0x2b / lw 0x6640 on zettai; mugen-1 0x2d / 0x2b40, mugen-2 0x2c / -0x7ec0, eigou-1 0x2e / 0xbc0, eigou-2 0x2d / 0x3bc0)	
+Vtbl_CAdvHistoryMgr_t141	2d6320	vtable AdvMode::CAdvHistoryMgr (db/vtables.tsv) stored at +0 by C04017 (lui 0x2d / addiu 0x6320 on zettai; mugen-1 0x2f / 0x2b38, mugen-2 0x2d / 0x7e68, eigou-1 0x30 / 0xd78, eigou-2 0x2f / 0x3bf8)	
+Table_C02024_Rows_t141	2e0e00	five rows of four floats (0x50 bytes) C02024 copies to its frame (lui 0x2e / addiu 0xe00 on zettai; mugen-1 0x30 / -0x1f00, mugen-2 0x2e / 0x2aa0, eigou-1 0x31 / -0x38b0, eigou-2 0x30 / -0xad0)	
+Float_C02024_Scale_t141	2ccff4	float scale C02024 reads each iteration (lui 0x2d / lwc1 -0x300c on zettai; mugen-1 0x2f / -0x6a84, mugen-2 0x2d / -0x14ec, eigou-1 0x2f / 0x762c, eigou-2 0x2f / -0x59d4)	
+Str_C04165_File_t141	2e64f0	file name string C04165 passes to C00023 / C00024 (lui 0x2e / addiu 0x64f0 on zettai; mugen-1 0x30 / 0x3c80, mugen-2 0x2f / -0x7e70, eigou-1 0x31 / 0x24e0, eigou-2 0x30 / 0x5110)	
+Str_C04165_Name_t141	2e6518	name string C04165 passes to C00023 (zettai addiu 0x6518; mugen-1 0x3ca8, mugen-2 -0x7e48, eigou-1 0x2508, eigou-2 0x5138)	

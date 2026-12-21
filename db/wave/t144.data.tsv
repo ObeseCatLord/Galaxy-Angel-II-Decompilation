@@ -1,0 +1,6 @@
+name	zettai_addr	note	override
+Word_836500_t144	836500	free list head of the 16 byte timer alarm records C06027 (ReleaseTimerAlarm) pushes back to (lui 0x83 / lw 0x6500 on zettai; mugen-1 0x55 / 0x4040, mugen-2 0x84 / -0x7e80, eigou-1 0x56 / 0x28c0, eigou-2 0x55 / 0x54c0)	
+Vtbl_CModelManager_t144	2d3ee0	vtable of CModelManager stored at +0x44 by C00417 (lui 0x2D / addiu 0x3EE0 on zettai; mugen-1 0x2F / 0x4E0, mugen-2 0x2D / 0x59E0, eigou-1 0x30 / -0x1A20, eigou-2 0x2F / 0x15A0)	
+Str_repalloc_h_t144	2d9ed0	source file name string of common/repalloc.h passed by C00417 to C00024 (lui 0x2E / addiu -0x6130 on zettai; mugen-1 0x2F / 0x66E0, mugen-2 0x2E / -0x45B0, eigou-1 0x30 / 0x4960, eigou-2 0x2F / 0x77E0)	
+Ptr_2b68f0_t144	2b68f0	word C01155 loads as the argument of its first test (lui 0x2B / lw 0x68F0 on zettai; mugen-1 0x2D / 0x2DF0, mugen-2 0x2C / -0x7C10, eigou-1 0x2E / 0xE70)	
+Ptr_2b6640_t144	2b6640	address of the object-pointer word C01155 dispatches through (lui 0x2B / addiu 0x6640 on zettai; mugen-1 0x2D / 0x2B40, mugen-2 0x2C / -0x7EC0, eigou-1 0x2E / 0xBC0)	

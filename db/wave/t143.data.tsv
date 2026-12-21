@@ -1,0 +1,21 @@
+name	zettai_addr	note	override
+Word_C00776_Stamp_t143	2b6944	global stamp word compared and stored by C00776 (lui 0x2b / lw 0x6944 on zettai; mugen-1 0x2d/0x2e44, mugen-2 0x2c/-0x7bbc, eigou-1 0x2e/0xec4, eigou-2 0x2d/0x3ec4)	
+Obj_C04744_Rows_t143	2cf2b0	view matrix object passed to C04749 (and at +0x60 to C04750) by C04744 (lui 0x2d / addiu -0xd50 on zettai)	
+Sdr_Cb0_t143	2d1950	callback pointer for flag 0x100 of _sdrCB (lw 0x1950 off lui 0x2d on zettai)	
+Sdr_Cb1_t143	2d1954	callback pointer for flag 0x200 of _sdrCB	
+Sdr_Cb2_t143	2d1958	callback pointer for flag 0x400 of _sdrCB	
+Sdr_Arg0_t143	2d195c	second argument of callback 0	
+Sdr_Arg1_t143	2d1960	second argument of callback 1	
+Sdr_Arg2_t143	2d1964	second argument of callback 2	
+Sdr_Gp0_t143	2d1968	gp of callback 0	
+Sdr_Gp1_t143	2d196c	gp of callback 1	
+Sdr_Gp2_t143	2d1970	gp of callback 2	
+Obj_C06210_t143	838a70	one-time class_type_info object of __tf29CSpaceSoundSourceControlKeep1 (guard word at +0)	
+Obj_Mid_838ab8_t143	838ab8	one-time si_type_info object between C06220 class and C06210 class	
+Obj_Si_838a90_t143	838a90	one-time si_type_info object shared with C06212	
+Obj_Base_4e6540_t143	4e6540	one-time user_type_info root object	
+Str_Base_2dbe88_t143	2dbe88	name of the root user_type_info object	
+Str_Si_2dbea8_t143	2dbea8	name of the si_type_info object 838a90	
+Str_Mid_2dbec8_t143	2dbec8	name of the si_type_info object 838ab8	
+Str_C06210_2dbef0_t143	2dbef0	name of the class_type_info object of C06210	
+Str_C06210_Bases_2dbf10_t143	2dbf10	third argument of the class_type_info constructor of C06210	
