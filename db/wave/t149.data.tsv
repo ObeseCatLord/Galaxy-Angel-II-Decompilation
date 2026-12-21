@@ -1,0 +1,9 @@
+name	zettai_addr	note	override
+Rec_C06266_t149	2dd9a8	static delegate record C06266 reads: +0 halfword adjustment, +2 halfword slot index (negative: call the fixed function), +4 halfword vtable offset (zettai lui 0x2e / addiu -0x2658; mugen-1 0x30 / -0x5ba8, mugen-2 0x2e / -0xaa8, eigou-1 and eigou-2: see listing)	
+Rec_C06268_t149	2dd9b8	static delegate record C06268 reads (zettai lui 0x2e / addiu -0x2648; mugen-1 0x30 / -0x5b98, mugen-2 0x2e / -0xa98)	
+Rec_C06557_t149	2e4cd0	static delegate record C06557 reads (zettai lui 0x2e / addiu 0x4cd0; mugen-1 0x30 / 0x23a0, mugen-2 0x2e / 0x6970, eigou-2 0x30 / 0x37d0)	
+Rec_C06519_t149	-	static delegate record C06519 reads (mugen-1 lui 0x30 / addiu 0x19a8, eigou-1 0x31 / 0x18, eigou-2 0x30 / 0x2dd8; absent on zettai and mugen-2)	mugen-1=3019a8
+Rec_C06520_t149	-	static delegate record C06520 reads (mugen-1 lui 0x30 / addiu 0x19b0, eigou-1 0x31 / 0x20, eigou-2 0x30 / 0x2de0)	mugen-1=3019b0
+Vtbl_CSpaceSoundSourceControlKeepBase_t149	2d4230	virtual table of CSpaceSoundSourceControlKeepBase (db/classes.tsv, vtbl_CSpaceSoundSourceControlKeepBase in Ghidra) that C00865 stores at +0 (zettai lui 0x2d / addiu 0x4230; mugen-1 0x2f / 0x830, mugen-2 0x2d / 0x5d30, eigou-1 0x30 / -0x16d0, eigou-2 0x2f / 0x18f0)	
+GameHolder_t149	2cca6c	global word holding the game holder object pointer (as GameHolder_t53): C02922 and C02923 (mugen-1 lui 0x2f / lw -0x7044, eigou-1 lw 0x7070, eigou-2 lw -0x5f94)	
+Word_C06028_Head_t149	836500	list head word C06028 (iReleaseTimerAlarm) replaces with the released entry (zettai lui 0x83 / lw 0x6500; mugen-1 lui 0x55 / 0x4040, mugen-2 0x84 / -0x7e80, eigou-1 0x56 / 0x28c0, eigou-2 0x55 / 0x54c0)	

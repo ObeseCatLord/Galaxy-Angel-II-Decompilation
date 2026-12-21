@@ -1,0 +1,2 @@
+C05292	spin loop on the DMA channel 8 control register (lw 0x1000D400, srl 8, andi 1, bnez back; zettai 0x254078..0x254084 and 0x2540f8..0x25410c) and a reachable divide-by-zero trap (div by the word +0x13c with break 7)
+C04573	COP0 sync/ei at 0x223a98 and direct hardware register reads (0x1000xxxx DMA/GIF registers, 0x1001xxxx timer registers): hardware access

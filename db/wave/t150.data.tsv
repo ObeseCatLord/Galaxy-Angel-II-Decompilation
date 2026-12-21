@@ -1,0 +1,9 @@
+name	zettai_addr	note	override
+Ptr_C07148_Table_t150	2cca6c	pointer variable C07148 loads (lui 0x2d / lw -0x3594; mugen-2 lui 0x2d / lw -0x1a74): the object whose table is read by Game_GetTableWord174 (C01689) and whose word +0x544 is the default index	
+Ptr_C02802_Table_t150	-	pointer variable C02802 loads (mugen-1 lui 0x2f / lw -0x7044; eigou-1 0x2f / 0x7070; eigou-2 0x2f / -0x5f94): the object whose table is read by C07294 (C01689 on eigou-1)	mugen-1=2e8fbc
+Rec_C06575_t150	2e4e80	static delegate record C06575 reads (zettai lui 0x2e / addiu 0x4e80, mugen-2 0x2e / 0x6b20, mugen-1 0x30 / 0x2550, eigou-2 0x30 / 0x3980, eigou-1 0x31 / 0xcc8)	
+Rec_C06577_t150	2e5028	static delegate record C06577 reads (zettai lui 0x2e / addiu 0x5028, mugen-2 0x2e / 0x6cc8, mugen-1 0x30 / 0x26f8, eigou-2 0x30 / 0x3b28, eigou-1 0x31 / 0xe70)	
+Rec_C06615_t150	2e60c0	static delegate record C06615 reads (zettai lui 0x2e / addiu 0x60c0, mugen-1 0x30 / 0x3850, mugen-2 0x2e / 0x7d60, eigou-1 0x31 / 0x2098, eigou-2 0x30 / 0x4cd8)	
+Rec_C06622_t150	2e6200	static delegate record C06622 reads (zettai lui 0x2e / addiu 0x6200, mugen-2 0x2e / 0x7ea0, mugen-1 0x30 / 0x3990, eigou-2 0x30 / 0x4e18, eigou-1 0x31 / 0x21d8)	
+Rec_C06638_t150	2e6530	static delegate record C06638 reads (zettai lui 0x2e / addiu 0x6530, mugen-1 0x30 / 0x3cc0, eigou-2 0x30 / 0x5150, mugen-2 0x2f / -0x7e30, eigou-1 0x31 / 0x2520)	
+Rec_C06639_t150	2e6560	static delegate record C06639 reads (zettai lui 0x2e / addiu 0x6560, mugen-1 0x30 / 0x3cf0, eigou-2 0x30 / 0x5180, mugen-2 0x2f / -0x7e00, eigou-1 0x31 / 0x2550)	

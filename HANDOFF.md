@@ -14,6 +14,48 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w43 adds 58 functions from five slices: t146 (10: shifted static delegates C06267/C06292..C06298, sway record step
+C01852, slot objects and tree queues C01669, `Libc_fopen_r` C05625, `sceMpegDemuxPssRing` C05282), t147 (12: slot 0x48/0x50
+broadcasts, entry strings, values and starts, listed object updates and calls, `CUnitOldCrest::vfn_10`, `CUnitFriend::vfn_11`
+(eigou-1), unit timers, holder object release, `__tf13CGalaxyAngel2`), t148 (12: heap and pool init C00004, STSF file set
+relocation, word-0x80 name finds, pointer rebases C04996, `CObj3dBase::vfn_2`, LOD model holders, slot handlers and slot
+record release, slot flag states and marks in two families), t149 (12: static delegates, selected child virtuals, script
+string skips, slot word copies, lowest set bit and shift, `CSpaceSoundSourceControlKeep` base construction,
+`iReleaseTimerAlarm`) and t150 (12: hex digits, looked-up entry clears, slot 0x58 calls over sixteen objects, child to
+owner links, `CSpaceSoundSourceControlShot2::vfn_5`, six static delegates). Gate scan, five-disc binding comparison and
+29,979,306 unit checks with 0 failures on runtime ccb3529.
+
+- **Full-run receipts:** t147, t148 and t149 completed the full suite under the BRIEF's `timeout 2400`. t146 and t150
+  reported t149's total (29,888,787): the translators share a scratchpad and all wrote `full.log` there. Their full runs are
+  therefore not evidence for their trees; this gate and the filtered runs on the merged tree are. The BRIEF now requires
+  logs under `work/<T>/`. Cross-check: a slice's full total is the previous gate's total plus its filtered count.
+- **Dossier fix (run/dossier.py):** a function whose generated chunk starts a few words earlier (C04996 inside
+  entry_00242758) got an empty listing; listing() now falls back to the closest chunk starting before the address and
+  filters to [addr, addr + size). 65 remaining clusters still have no zettai listing (other causes; check before claiming).
+- **Register-only callees again:** `Libc_fopen_r` sets a0..a3 for C05698, C05622 and C05646.
+- **UNVERIFIED:** `Libc_fopen_r`'s successful-open path (the open stub always returns -1); C02857's terminator stop.
+- **Blocked:** C05292 (spins on the DMA channel 8 control register, reachable `break`), C04573 (VIF1 DMA handler: COP0
+  sync/ei and hardware registers).
+
+### Frontier and the road to 75% (2026-12-21)
+
+The ready pool was about to run dry: under the old rules only 170 more functions were reachable (57.7%). What blocked the
+rest, and what was done (coordinator tooling: `coord/frontier.py` simulates it, `worklist.py` applies it):
+
+- **Mutual calls:** seven groups of functions that call each other were never offered. The one under `printf` (C05684,
+  C05685, C05686; printf is C05648, 168 callers) holds up the most. Groups are now claimed and translated as one unit.
+- **Misfiled:** 17 functions listed as difficult only said "not attempted"; they are offered again, as are three divide
+  traps (`coord/reopened.tsv`, handleBreak pattern). Reachable: 62.0%.
+- **Fast-path natives (68):** a native that may decline blocks every caller. They must become complete natives. Most
+  decline on an assertion that prints through C05648, so `printf` comes first. Reachable with them done: 71.4%.
+- **Kernel leaves (84, 77 ready):** libkernel stubs with a syscall of their own are now translated in slices assigned as
+  "kernel leaves" (`worklist.py claim <T> <n> --kernel`, BRIEF "Kernel calls"). With them and the hardware functions
+  everything is reachable. Lockstep cannot fully replay kernel state, so they rely on their unit tests.
+- **Next:** w44 = printf group, kernel leaves, the big unlockers C06114/C05488/C06115, two regular slices; w45 = the
+  fast-path conversions. Gameplay lockstep runs only at 75% (5,535 natives) and 100%.
+
+## Previous offline integration
+
 Wave w42 adds 54 functions from five slices (stopped for two days by the weekly usage limit and resumed): t141 (7: table
 entry queues, tree queue then state 5, `AdvMode::CAdvHistoryMgr::vfn_1`, offset rerolls, `AdvMode::CThumbnailMaker::vfn_2`,
 emitter bursts and pairs C02977/C02978), t142 (11: the model-collision node family C02972..C02983 including the per-disc
@@ -1750,10 +1792,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 4089 of 7380 (55.41%) |
-| Native code bytes | 29.92% |
+| Native functions | 4147 of 7380 (56.19%) |
+| Native code bytes | 30.35% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w42 (t141 to t145: 54 natives - model-collision node family including per-disc spawns, printfloat, ring drain, emitter bursts and pairs, CAdvHistoryMgr and CThumbnailMaker vfns, offset rerolls, child dispatchers by index, keyed slot release, root node stamps, thumbnail index images, AXL hash take and view rows, _sdrCB, sound source control type info, child slot tests, node lists and timed fades, LOD model holders, COmakeTopPage, CModelManager, si/user type info vfns, ReleaseTimerAlarm, _request_end, shifted static delegates, dispatch keys, six-slot clears, timed state steps, CGalaxyAngel2 vfn_1, handle node list queues), 2026-12-21 |
+| Last merged wave | w43 (t146 to t150: 58 natives - static and shifted delegates, sway record step, slot object and tree queues, fopen_r, sceMpegDemuxPssRing, slot broadcasts, entry strings and values, listed object updates, unit vfns and timers, holder release, CGalaxyAngel2 type info, heap and pool init, STSF relocation, pointer rebases, CObj3dBase vfn_2, slot handlers and records, script string skips, slot word copies, iReleaseTimerAlarm, hex digits, child to owner links), 2026-12-21 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
