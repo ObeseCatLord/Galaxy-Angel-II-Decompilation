@@ -1,0 +1,37 @@
+name	zettai_addr	note	override
+Sif_ClientCdDiskType_t196	2d1900	C05216 RPC client data	
+Buf_CdDiskTypeReceive_t196	2d0f80	C05216 RPC answer word	
+Word_ScreamUnk7fe8_t196	4e6408	C05386 gp-0x7fe8, cleared on every call	
+Word_ScreamLoadSend_t196	82fac0	C05386 RPC send word	
+Sif_ClientScreamLoad_t196	82fa40	C05386 RPC client data	
+Str_ScreamLoadBusy_t196	4e47d0	C05386 message printed while a load runs	
+Word_MpegState_t196	2cfa28	C05028 state word	
+Obj_Mpeg_t196	2cfa30	C05028 the sceMpeg object	
+Word_MpegWork_t196	2cfa78	C05028 work area	
+Word_MpegWidth_t196	2cfbec	C05028 first factor of the work size	
+Word_MpegHeight_t196	2cfbf0	C05028 second factor of the work size	
+Pool_SlotPanel_t196	2cda08	C03416 C03422 the panel records pool	
+Vtbl_SlgObjA_t196	2d4e90	C02509 C06976 vtable at +8	
+Vtbl_SlgObjB_t196	2d4eb8	C02509 C06976 vtable at +0x2c	
+Vtbl_SlgObjC_t196	2d4ed0	C02509 C06976 vtable at +0x24	
+Word_SlgObjCount_t196	2bceb8	C02509 C06976 count	
+Vtbl_CallbackDrawObj_t196	2d3f28	C02509 C06976 vtable of the 0x28 byte record	
+Ptr_DrawRoot_t196	2b6640	C02509 C06976 object whose +4 is the draw list	
+Ptr_GameSystem_t196	2cca6c	C02509 C06976 object holding the model pools	
+Tab_BlinkIndex_t196	2cd9b8	C07191 bytes indexed by 0..10	mugen-1=0,eigou-1=0,eigou-2=0
+Str_DisplayErrorPrefix_t196	0x2e9c50	display start up	
+Str_DisplayErrorDrawWidth_t196	0x2e9c58	display start up	
+Str_DisplayErrorDispWidth_t196	0x2e9c88	display start up	
+Str_DisplayErrorZ16_t196	0x2e9cb8	display start up	
+Str_DisplayErrorZ32_t196	0x2e9d18	display start up	
+Obj_DisplayState_t196	0x7f9640	display start up	
+Buf_DisplayState_t196	0x7f9040	display start up	
+Tab_GlyphKanji_t196	0x2eeb30	sjis text draw	
+Word_GlyphUploadDbp_t196	0x2b653c	sjis text draw	
+Word_GlyphTexture_t196	0x4e9280	sjis text draw	
+Tab_GlyphAscii_t196	0x2d96b8	sjis text draw	
+Word_AsciiTextureSeen_t196	0x2b6544	sjis text draw	
+Word_AsciiTexture_t196	0x2b6548	sjis text draw	
+Tab_PortraitBlink_t196	-	portrait draw	mugen-1=2e9fe0,eigou-1=2f80d0,eigou-2=2eb090
+Word_PortraitShowEyes_t196	-	portrait draw	mugen-1=2e9fec,eigou-1=2f80dc,eigou-2=2eb09c
+Word_PortraitShowMouth_t196	-	portrait draw	mugen-1=2e9ff0,eigou-1=2f80e0,eigou-2=2eb0a0

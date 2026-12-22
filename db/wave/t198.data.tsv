@@ -1,0 +1,24 @@
+name	zettai_addr	note	override
+Buf_CdNcmdReceive_t198	2cfe00	C05208 RPC receive word	
+Str_MbIncrement_t198	2ee820	C05300 error format	
+Buf_SndCmd49Arg_t198	7edd40	address command 0x49 sends	
+Str_GroupVolumeError_t198	2e7888	SOUND_SetGroupMasterVolume diagnostic	
+Str_GroupVolumeGroup_t198	2e78a8	Group out of range	
+Str_GroupVolumeLeft_t198	2e78c8	C04347 second argument out of range	
+Str_GroupVolumeRight_t198	2e7900	C04347 third argument out of range	
+Tab_GroupVolumeLeft_t198	2ce3d0	halfword per group (second argument)	
+Tab_GroupVolumeRight_t198	2ce3d8	halfword per group (third argument)	
+Str_MsAbortRead_t198	2e8c78	"AxlMsFileAbortRead"	
+Str_MsOpenLogical_t198	2e8aa8	"AxlMsFileOpenLogicalFileInfo"	
+Str_MsOpenedMax_t198	2e8a10	"opened max files"	
+Str_MsLogicalName_t198	2e8ac8	16 bytes "open by Logical"	
+Word_ObjSerial_t198	2bceb8	C02438/C03034/C07064 object counter	
+Vt_SlgObj8_t198	2d4e90	object vtable at +8	
+Vt_SlgObj2c_t198	2d4eb8	object vtable at +0x2c	
+Vt_SlgObj24_t198	2d4ed0	object vtable at +0x24	
+Vt_SlgDrawRec_t198	2d3f28	draw record vtable	
+Ptr_SlgListOwner_t198	2b6640	word whose +4 takes the draw record	
+Word_SlgFrame_t198	7eb8b8	word C03034 copies to +0x90	
+Ptr_SlgGame_t198	2cca6c	game object pointer	
+Ptr_NumberTexture_t198	2b6548	C00281 digit texture word	
+Tab_NumberGlyphs_t198	2d96b8	12 byte glyph entries {u, v, width}	

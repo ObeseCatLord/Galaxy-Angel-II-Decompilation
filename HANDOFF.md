@@ -14,6 +14,44 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w53 adds 98 functions from five slices: t195 (load-file calls, CD status and stream, `scePadSetReqState`, CUnit's
+constructor and destructor, sprite objects, the frame buffer copy texture), t196 (the portrait, text run and ripple drawing,
+model tasks, panel slides, tail volume, the movie decoder's creation), t197 (display list size, text, cross fade, wave and
+billboard drawing, scene releases), t198 (ELF loading, disc search, number and quad drawing, effect objects) and t199 (display
+and transfer calls, voice switches, task constructors, the salvo); their functions are the `w_t195_*` to `w_t199_*` rows of
+`db/names.tsv`. The 98 sources were read against the listings, usually on one disc; every test also passes with the recompiled
+original on all five. Gate scan, data address audit, five-disc binding comparison and 31,419,778 unit checks with 0 failures on
+runtime affa147.
+
+- **Two landed natives fixed:** C01838 (camera vibration) used a pointer word as the header array itself; the original loads the
+  pointer and reloads it for each push. C04209 (is a story node active) read its table 0x10000 too high on mugen-1. In both
+  cases the test held the same mistake.
+- **`coord/audit_data.py` had a blind spot:** a wrong per-disc address with no built address within 0x200 was not reported. It is
+  now. Reviewed exceptions are listed per disc (`KNOWN`). It needs the PATH of a tree: a bare slice name checks 0 uses. It does
+  not check file-level addresses or code addresses written as constants, and base addresses only for consistency.
+- **Read every per-disc number, not one disc's listing:** C03308 had three wrong eigou-2 addresses that the review (mugen-1) and
+  the slice's own tests missed; only origcheck showed them.
+- **origcheck and read-only data:** the original's run gets the game's read-only data. A test that compares two runs must load it
+  in both (`#ifdef runNative` / `::origcheck::readOnlyData()`); never drop those blocks from the comparison.
+- **origcheck over all landed natives, zettai (third run):** 2,689 of 4,104 functions reached; 71 differences left after the
+  filter, not all judged yet. C01838 is the only real mistake found. Later: suites that hit the time limit, functions not
+  reached, and the other four discs.
+- **Faster tree set-up:** the recompiled sources are compiled from shared ready-made batches (`generated52-bundles`, written by
+  `coord/make_bundles.py`; `GA2_BUNDLE_ROOT`, passed by `mkwork.sh`). Run it again whenever a `sources.txt` changes; a stale
+  batch list is refused.
+- **Check in the 75% batch:** camera vibration (C01838), story node state on mugen-1 (C04209), C02950's manager pointer, the
+  model updates of C03147 and C07082 with real animation, the vector registers C03051 leaves behind, C00688's zero fade, and
+  C00276/C00282's texture word.
+- **Left for wave 54:** C01977 (different code per disc) and C03290 (4,140 bytes).
+- **Code behind translated entries that stays recompiled:** C00688 +0x248 (unreferenced), the bodies behind C02314, C02648,
+  C02687, C02768, C00393, C05892, C00672 and C00709.
+- **Pad functions the runtime replaces (decide by about 90%):** C05167, C05172, C05173, C05175, C05176, C05178 to C05183, C05185
+  and C05186 (`coord/hold.tsv`); about 660 other functions wait behind them. C05177 is ordinary code and is now native.
+- **Frontier after this wave:** 4,945 of 7,380 functions are native (67.0%); 590 more reach 75%. Also stuck: C05967 and what waits
+  for it, C05528, the INTC_STAT fix (C05794, C05795) and the mutual pair C00542/C00585.
+
+## Previous offline integration
+
 Wave w52 adds 100 functions from five slices: t190 (model motion C00398, panels, `sceFsInit`, `_lf_bind`, the CD prechecks,
 sound resets), t191 (`sceMpegCreate`, the motion vector decoder, the memory card start, sound streams, the save/load scene
 release), t192 (the GS list kick, layer search, disk ready, `sceMcMkdir`, sound commands, scene releases), t193 (`_dispRefImage`
@@ -2065,10 +2103,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 4847 of 7380 (65.68%) |
-| Native code bytes | 42.42% |
+| Native functions | 4945 of 7380 (67.01%) |
+| Native code bytes | 44.87% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w52 (w52: 100 functions (t190-t194: sceMpegCreate, sceFsInit, sceCdInit, sound commands, model motion, GS list kick), all compared with the recompiled originals), 2026-12-22 |
+| Last merged wave | w53 (98 functions (t195 to t199); C01838 and C04209 fixed), 2026-12-22 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

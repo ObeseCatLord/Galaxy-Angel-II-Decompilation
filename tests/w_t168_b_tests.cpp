@@ -68,7 +68,8 @@ namespace tests
 #else
         constexpr uint32_t kGroups = 6u;
 #endif
-        const uint32_t table = kData_Table_VibrateSections_t168, names = 0x00650000u, block = 0x00a00000u;
+        const uint32_t table = kData_Table_VibrateSections_t168, names = 0x00650000u, block = 0x00a00000u,
+                       kHeaders = 0x00660000u;
         seedHeap(kData_Heap_Default, block, 0x20000u);
         const char *const sectionNames[]{"S0", "S1", "S2", "S3", "S4", "S5"};
         for (uint32_t g = 0; g < kGroups; ++g)
@@ -121,14 +122,18 @@ namespace tests
         buildTable(sections);
         for (uint32_t g = 0; g < 6u; ++g)
             for (uint32_t w = 0; w < 4u; ++w)
-                put32(kData_Vec_VibrateDefines_t168 + 16u * g + 4u * w, 0u);
+                put32(kHeaders + 16u * g + 4u * w, 0u);
+        // the global is a pointer to the header array: the words after it belong to others and stay as they are
+        put32(kData_Ptr_VibrateDefines_t168, kHeaders);
+        for (uint32_t w = 1; w < 4u; ++w)
+            put32(kData_Ptr_VibrateDefines_t168 + 4u * w, 0x5a5a0000u + w);
 
         for (unsigned pass = 0; pass < 2u; ++pass) // the second load empties the vectors first
         {
             Game_LoadCameraVibrateDefines_C01838(gptr<CIdxRead>(kReader));
             for (uint32_t g = 0; g < 6u; ++g)
             {
-                const uint32_t header = kData_Vec_VibrateDefines_t168 + 16u * g;
+                const uint32_t header = kHeaders + 16u * g;
                 const uint32_t expected = g < kGroups && g != 2u ? counts[g] : 0u;
                 GA2T_CHECK(get32(header + 8u) - get32(header + 4u) == expected * 0x38u);
                 for (uint32_t n = 0; n < expected; ++n)
@@ -153,6 +158,9 @@ namespace tests
                 }
             }
             GA2T_CHECK((rd(kReader + 4) & 2) != 0); // the listing closes no section
+            GA2T_CHECK(get32(kData_Ptr_VibrateDefines_t168) == kHeaders);
+            for (uint32_t w = 1; w < 4u; ++w)
+                GA2T_CHECK(get32(kData_Ptr_VibrateDefines_t168 + 4u * w) == 0x5a5a0000u + w);
         }
         return counters().failures - before;
     }

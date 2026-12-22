@@ -4846,3 +4846,101 @@ Game_SoundCommand29_C04250	C04250	i32(u32 value0, u32 value1, u32 value2)	common
 Game_SoundCommand65_C04282	C04282	i32(u64 first, u64 second)	common/w_t192_sound.cpp	literal; descriptive name	
 Game_SoundCommand66_C04283	C04283	i32(u64 first, u64 second)	common/w_t192_sound.cpp	literal; descriptive name	
 Game_SoundCommand14_C04307	C04307	i32(u32 index)	common/w_t192_sound.cpp	literal; descriptive name	
+Sce_SignalFioSema_C05892	C05892	i32()	sdk/w_t195_sce.cpp	literal; descriptive name: SignalSema of the FIO semaphore (tail call)	
+sceCdStatus	C05218	i32()	sdk/w_t195_sce.cpp	literal; SDK symbol database match: drive state from RPC 0xc, -1 on failure	
+sceCdStream	C05231	i32(u32 lbn, u32 sectors, u32 buffer, u32 command, u64 mode)	sdk/w_t195_sce.cpp	literal; SDK symbol database match: stream command by RPC 9	
+Sce_ScreamSendAndWait_C05448	C05448	i32(u32 function, i64 size, gptr<const void> source)	sdk/w_t195_sce.cpp	literal; descriptive name: sends bytes to a SCREAM server function and waits for the answer	
+_sceSifLoadModuleBuffer	C05941	i32(u32 address, i64 argLength, gptr<const void> args, gptr<i32> result)	sdk/w_t195_lf.cpp	literal; SDK symbol database match: loads a module image in IOP memory	
+_sceSifLoadModule	C05948	i32(gptr<const char> path, i64 argLength, gptr<const void> args, gptr<i32> result, u32 function)	sdk/w_t195_lf.cpp	literal; SDK symbol database match: loads a module file	
+scePadSetReqState	C05177	i32(i32 port, i32 slot, u64 state)	sdk/w_t195_pad.cpp	literal; SDK symbol database match: stores the pad request state byte	
+Game_StaticInit_C02314	C02314	void(u64 initialize, u64 priority)	game/w_t195_small.cpp	literal; descriptive name: static initializer of one word; the other bodies of the listing stay recompiled	
+Common_FlipAndDrawPoints_C00584	C00584	void(u64 unused, u64 object, i64 count)	game/w_t195_small.cpp	literal; descriptive name: flips the draw record buffer of an object and draws its points	
+Game_DropQueueAndSetBankSource_C02959	C02959	void(gptr<void> self)	game/w_t195_small.cpp	literal; descriptive name: drops the queue tree and sets the SCREAM bank matrix source	
+Game_RetirePanelSlot_C03421	C03421	void(gptr<void> self, u32 index, u64 bits)	game/w_t195_small.cpp	literal; descriptive name: releases the outgoing panel record and retires the incoming one	
+Game_NewSlotSprite_C02970	C02970	gptr<void>(u32 slot, u32 value, f32 x, f32 y, f32 z)	game/w_t195_sprites.cpp	literal; descriptive name: sprite object of a model slot	
+Game_NewCloneSprite_C02401	C02401	gptr<void>(gptr<void> desc, u64 matrix, u32 word, u32 tag, f32 a, f32 b, f32 c)	game/w_t195_sprites.cpp	literal; descriptive name: sprite object of a cloned model	
+Game_ConstructShotObject_C01900	C01900	void(gptr<void> self, gptr<const void> params, u64 second, u64 third)	game/w_t195_shot.cpp	literal; descriptive name: constructor of the group 0x83 object with per-element matrices	
+CUnit::CUnit	C01915	void(gptr<void> self)	game/w_t195_unit.cpp	literal; descriptive name: CUnit constructor	
+CUnit::vfn_1	C01916	void(gptr<void> self, u32 flags)	game/w_t195_unit.cpp	literal; CUnit deleting destructor (vtable symbol)	
+Game_DrawNumber_C01315	C01315	void(gptr<void> self, i64 digits, i64 number, i64 separatorAt, i64 suffix, f32 x, f32 y, f32 advance, f32 scale, f32 alpha)	game/w_t195_digits.cpp	literal; descriptive name: draws a number with digit textures	
+Game_OpenStreamSlot_C04417	C04417	i32(gptr<void> out, u32 value, u64 size)	game/w_t195_ms.cpp	literal; descriptive name: takes a stream slot and SPU channel and sends the sound commands	
+Game_StartStreamRequest_C04418	C04418	i32(gptr<const void> request)	game/w_t195_ms.cpp	literal; descriptive name: starts the current stream request	
+AxlTexCreateFrameBufferCopyTexture	C04690	gptr<void>(gptr<const char> name, i32 sourceKind, u64 format, u64 width, u64 height)	axl/w_t195_tex.cpp	literal; name from the assertion strings: texture copy of the frame buffer	
+sceCdGetDiskType2	C05216	i32()	sdk/w_t196_sdk.cpp	literal; SDK symbol database match sceCdGetDiskType2	
+Sce_ScreamCommitCommand_C05450	C05450	i32()	sdk/w_t196_sdk.cpp	literal; descriptive name	
+Sce_ScreamStartLoad_C05386	C05386	i32(u32 value, u32 callback, u64 data)	sdk/w_t196_sdk.cpp	literal; descriptive name	
+Sce_CreateMovieDecoder_C05028	C05028	i32()	sdk/w_t196_sdk.cpp	literal; descriptive name	
+Sce_MpegMotionVectors_C05298	C05298	void(gptr<void> dec, gptr<i32> pmv, gptr<i32> dmvector, gptr<i32> fieldSelect, u32 s, u64 count, u64 format, u64 hRSize, u32 vRSize, u32 dmv, u32 mvscale)	sdk/w_t196_sdk.cpp	literal; SDK symbol database match _motionVectors	
+Common_RequestVoice_C00664	C00664	void(gptr<void> self, u64 active, u64 entry, u64 arg1, u64 arg2, u64 arg3, u64 flush)	common/w_t196_voice.cpp	literal; descriptive name	
+Game_ReleaseSlotPanels_C03416	C03416	void(gptr<void> self)	game/w_t196_panels.cpp	cleaned; descriptive name	
+Game_PromoteWaitingPanels_C03422	C03422	void(gptr<void> self)	game/w_t196_panels.cpp	cleaned; descriptive name	
+Game_StepSlidingPanel_C03410	C03410	void(gptr<void> self, f32 delta)	game/w_t196_panels.cpp	cleaned; descriptive name	
+Game_CreateModelTask_C02509	C02509	gptr<void>(gptr<void> matrix)	game/w_t196_create.cpp	literal; descriptive name	
+Game_CreateModelTask_C06976	C06976	gptr<void>(gptr<void> desc, gptr<void> matrix, f32 value)	game/w_t196_create.cpp	literal; descriptive name	
+Game_DrawCursorSprite_C07191	C07191	void(gptr<void> self, u32 target, f32 x, f32 y, f32 alpha)	game/w_t196_cursor.cpp	cleaned; descriptive name	
+Axl_StartDisplay_C04648	C04648	i32(gptr<const void> description, u64 keepDma)	axl/w_t196_display.cpp	cleaned; descriptive name
+Common_SetTailVolume_C00688	C00688	void(gptr<void> self, i32 first, i32 second, f32 time)	common/w_t196_tailvolume.cpp	cleaned; descriptive name
+Common_DrawSjisText_C00276	C00276	f32(u32 target, i32 size, u32 color, i32 proportional, gptr<const u8> text, f32 x, f32 y)	common/w_t196_text.cpp	cleaned; descriptive name
+Common_DrawRippleTexture_C01273	C01273	void(u32 texture, f32 x, f32 y, f32 alpha, f32 phase, f32 amplitude)	common/w_t196_waverings.cpp	cleaned; descriptive name
+Common_DrawTextRun_C00282	C00282	void(u32 target, gptr<const u8> records, i32 count, i32 shown, u32 align, f32 x, f32 y, f32 lineGap)	common/w_t196_textrun.cpp	cleaned; descriptive name
+Common_DrawFourPieceWindow_C03648	C03648	void(gptr<void> textures, f32 x, f32 y, f32 width, f32 height, f32 alpha)	common/w_t196_frame.cpp	cleaned; descriptive name
+Game_DrawPortrait_C03308	C03308	void(gptr<void> self, u32 target, gptr<void> window, f32 x, f32 y, f32 alpha)	game/w_t196_portrait.cpp	cleaned; descriptive name
+Common_StaticClear_C02648	C02648	void(u64 initialize, u64 priority)	common/w_t197_static.cpp	literal; static init/fini call clearing one word	
+Common_StaticClear_C02687	C02687	void(u64 initialize, u64 priority)	common/w_t197_static.cpp	literal; static init/fini call clearing one word	
+Common_StaticClear_C02768	C02768	void(u64 initialize, u64 priority)	common/w_t197_static.cpp	literal; static init/fini call clearing one word	
+Common_SoundVolumePanCommand_C04278	C04278	i32(i32 a0, i32 a1, i32 a2)	common/w_t197_sound.cpp	cleaned; sound command 0x60	
+Common_SoundValueCommand_C04284	C04284	i32(u64 channel, u64 value)	common/w_t197_sound.cpp	cleaned; sound command 0x5c	
+Common_CreateModelObject_C02432	C02432	gptr<void>(u32 value)	common/w_t197_modelobj.cpp	cleaned; model object constructor	
+Common_CreateModelObjectAt_C06975	C06975	gptr<void>(gptr<void> desc, gptr<void> matrix, u32 value, f32 f)	common/w_t197_modelobj.cpp	cleaned; model object with a matrix (Zettai, Mugen 2)	
+Common_ReleaseCgSlots_C03423	C03423	void(gptr<void> self)	game/w_t197_release.cpp	literal	
+Game_ReleaseBgModels_C03370	C03370	void(gptr<void> self)	game/w_t197_release.cpp	literal	
+Common_UpdateModelMatrix_C03051	C03051	void(gptr<void> self, f32 dt)	game/w_t197_release.cpp	literal; dt passes through to C00398	
+Common_DrawFixedText_C00393	C00393	void(i32 x, i32 y, gptr<const char> text)	common/w_t197_text.cpp	literal	
+Common_DrawSjisText_C00278	C00278	f32(u32 id, i32 size, i32 advance, u32 color, gptr<const u8> text, f32 x, f32 y)	common/w_t197_text.cpp	literal; returns the width	
+Common_DrawScreenTexture_C01100	C01100	void(gptr<void> table, u32 index, u32 r, u32 g, u32 b, u32 a)	common/w_t197_stretch.cpp	literal	
+Common_DrawCrossFade_C01120	C01120	void(gptr<void> self)	common/w_t197_stretch.cpp	cleaned	
+Common_DrawWavyTexture_C01611	C01611	void(gptr<void> texture, f32 x, f32 y, f32 width, f32 height)	common/w_t197_wave.cpp	cleaned	
+Common_DrawJitterLines_C01612	C01612	void(gptr<void> texture, gptr<i32> rows, i32 count, f32 x, f32 y, f32 width, f32 height)	common/w_t197_wave.cpp	cleaned	
+Common_DrawRotatedSprite_C02670	C02670	void(gptr<void> texture, u32 color, u32 id, f32 px, f32 py, f32 width, f32 height, f32 pivotX, f32 pivotY, f32 angleX, f32 angleY, f32 angleZ)	common/w_t197_quad.cpp	cleaned	
+Common_DrawAlphaQuad_C03518	C03518	void(gptr<f32> params, f32 alpha)	common/w_t197_quad.cpp	literal	
+Common_DrawBillboard_C01903	C01903	void(gptr<void> self, gptr<f32> matrix, f32 size)	common/w_t197_quad.cpp	cleaned; Mugen 1 and Eigou only	
+CalcDisplayListBufferSize	C00532	gptr<void>(i64 kind, i64 count, gptr<const void> points, u32 value)	axl/w_t197_displaylist.cpp	literal; name from the assert string	
+Sce_MpegFlush32Bits_C05330	C05330	i32(gptr<void> dec)	sdk/w_t198_mpeg.cpp	literal; descriptive name: tail jump to C05328 with 32	
+flushByteBoundary	C05331	i32(gptr<void> dec)	sdk/w_t198_mpeg.cpp	literal; SDK symbol database match	
+_sceMpegMbAddressIncrement	C05300	i32(gptr<void> dec)	sdk/w_t198_mpeg.cpp	literal; SDK symbol database match	
+Sce_CdSearchFileLayer0_C05206	C05206	i32(gptr<void> file, gptr<const char> path)	sdk/w_t198_cdvd.cpp	literal; descriptive name	
+sceCdNcmdDiskReady	C05208	i32()	sdk/w_t198_cdvd.cpp	literal; SDK symbol database match	
+_sceSifLoadElfPart	C05951	i32(gptr<const char> path, gptr<const char> section, gptr<u32> out, u32 function)	sdk/w_t198_loadelf.cpp	literal; SDK symbol database match	
+_raise_r	C05655	i32(gptr<void> reent, u64 signal)	lib/w_t198_signal.cpp	literal; SDK symbol database match	
+Game_SoundSetGroupMasterVolume_C04347	C04347	i32(u64 owner, u64 left, u64 right)	common/w_t198_sound.cpp	literal; name from the diagnostic SOUND_SetGroupMasterVolume	
+Game_SoundCommand49_C04359	C04359	i32()	common/w_t198_sound.cpp	literal; descriptive name	
+Game_SoundAbortFileRead_C04441	C04441	i32(u64 handle)	lib/w_t198_ms.cpp	literal; name from the error string AxlMsFileAbortRead	
+Game_SoundOpenLogicalFile_C04421	C04421	i32(gptr<u32> info)	lib/w_t198_ms.cpp	literal; name from the error string AxlMsFileOpenLogicalFileInfo	
+Common_DrawQuad_C00519	C00519	gptr<void>(u64 texture, u32 colour, u32 value, f32 x, f32 y, f32 width, f32 height)	common/w_t198_draw.cpp	cleaned; descriptive name	
+Common_DrawRotatedQuad_C00520	C00520	gptr<void>(u64 texture, u32 colour, u32 value, f32 x, f32 y, f32 width, f32 height, f32 originX, f32 originY, f32 angle)	common/w_t198_draw.cpp	cleaned; descriptive name	
+Common_DrawSpunQuad_C00521	C00521	gptr<void>(u64 texture, u32 colour, u32 value, f32 x, f32 y, f32 width, f32 height, f32 originX, f32 originY, f32 angleX, f32 angleY, f32 angleZ)	common/w_t198_draw.cpp	cleaned; descriptive name	
+Game_NewScaledModelEffect_C02438	C02438	gptr<void>(gptr<f32> position, i32 index, u32 value, f32 min, f32 max)	game/w_t198_effects.cpp	literal; descriptive name; mugen-1, eigou-1, eigou-2	
+Game_NewOwnedEffect_C03034	C03034	gptr<void>(gptr<void> source, gptr<void> owner, gptr<f32> matrix)	game/w_t198_effects.cpp	literal; descriptive name	
+Game_NewModelSetEffect_C07064	C07064	gptr<void>(gptr<void> source, gptr<void> params, u64 flag)	game/w_t198_effects.cpp	literal; descriptive name; zettai, mugen-2	
+Common_DrawNumber_C00281	C00281	f32(u32 colour, i32 size, u32 unused, u32 flags, i32 minDigits, i32 value, f32 x, f32 y)	common/w_t198_number.cpp	cleaned; descriptive name	
+Game_NewModelSetEffect_C03134	C03134	gptr<void>(gptr<void> source, u32 extra, gptr<void> params, u64 flag)	game/w_t198_effects2.cpp	literal; descriptive name; mugen-1, eigou-1, eigou-2	
+Sound_StartBlockTransferTail_C05064	C05064	i32(gptr<void> self)	sdk/w_t199_lib.cpp	literal; descriptive name	
+Sce_CdReadClock_C05221	C05221	i32(gptr<void> clock)	sdk/w_t199_lib.cpp	literal; SDK routine recognised from its body	
+Sce_MpegOutputFrame_C05273	C05273	i32(gptr<void> mpeg, i64 count, u64 flag)	sdk/w_t199_lib.cpp	literal; descriptive name	
+Common_SetSoundSwitch_C00672	C00672	i32(gptr<void> self, i64 value)	common/w_t199_sound.cpp	literal; descriptive name	
+Common_SetStereoSwitch_C00709	C00709	i32(gptr<void> self, i64 value)	common/w_t199_sound.cpp	literal; descriptive name	
+Common_DrawFrameRect_C00193	C00193	void(gptr<void> self, u64 texture, f32 x, f32 y, f32 width, f32 height, f32 u, f32 v, f32 uw, f32 vh)	common/w_t199_quad.cpp	literal; descriptive name	
+Game_CreateOwnerTask_C02425	C02425	gptr<void>(u32 owner)	game/w_t199_draw.cpp	literal; descriptive name	
+Game_CreateVectorTask_C02994	C02994	gptr<void>(u32 first, u32 second, f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz)	game/w_t199_draw.cpp	literal; descriptive name	
+Game_CreateMatrixTask_C03001	C03001	gptr<void>(gptr<void> self, u32 value, gptr<void> matrix)	game/w_t199_draw.cpp	literal; descriptive name	
+Game_CreatePartOverlay_C02950	C02950	gptr<void>(gptr<void> owner, u32 extra)	game/w_t199_draw.cpp	literal; descriptive name	
+Game_CreateKindModelTask_C02453	C02453	gptr<void>(u32 owner, i64 kind)	game/w_t199_model.cpp	literal; descriptive name	
+Game_CreateModelTask_C02454	C02454	gptr<void>(u32 first, u32 second)	game/w_t199_model.cpp	literal; descriptive name	
+Game_CreateOwnerEffect_C07088	C07088	gptr<void>(u32 owner)	game/w_t199_effect.cpp	literal; descriptive name	
+Game_CreateCounterEffect_C07100	C07100	gptr<void>(u32 owner, u32 unit, u32 info)	game/w_t199_effect.cpp	literal; descriptive name	
+Game_CreatePairModelEffect_C07046	C07046	gptr<void>(u32 owner, u32 info)	game/w_t199_effect.cpp	literal; descriptive name	
+Game_CreateShotEffect_C07082	C07082	gptr<void>(u32 owner, u32 unit, u32 info)	game/w_t199_effect.cpp	literal; descriptive name	
+Game_CreateBusyEffect_C03153	C03153	gptr<void>(u32 owner)	game/w_t199_effect_b.cpp	literal; descriptive name	
+Game_CreateCounterEffect_C03165	C03165	gptr<void>(u32 owner, u32 unit, u32 info)	game/w_t199_effect_b.cpp	literal; descriptive name	
+Game_CreateShotEffect_C03147	C03147	gptr<void>(u32 owner, u32 unit, u32 info)	game/w_t199_effect_b.cpp	literal; descriptive name	
+Game_StartSalvo_C03073	C03073	i32(u32 owner, u32 unit, u32 info)	game/w_t199_spawn.cpp	literal; descriptive name	

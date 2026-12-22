@@ -15,7 +15,7 @@ inline constexpr uint32_t kData_Word_SharedAnimB_t168 = 0x00838e80u;  // D05794 
 inline constexpr uint32_t kData_Ptr_AimManager_t168 = 0x002cca6cu;  // D05929 pointer C03130 reads: word +0x2B8 (+0x308 on eigou-1) is the last object index; also passed to C07294 (mugen-1, eigou-1, eigou-2)
 inline constexpr uint32_t kData_Float_AimBest_t168 = 0x00000000u;  // D07421 float constant C03130 starts its best squared distance with (mugen-1, eigou-1, eigou-2)
 inline constexpr uint32_t kData_Table_VibrateSections_t168 = 0x002e03d8u;  // D02510 section name pointers of C01838 (5 or 6), its key format strings follow from +0x18
-inline constexpr uint32_t kData_Vec_VibrateDefines_t168 = 0x004e6598u;  // D07706 array of the vector headers C01838 fills, 16 bytes apart
+inline constexpr uint32_t kData_Ptr_VibrateDefines_t168 = 0x004e6598u;  // D07706 pointer word of the array of vector headers C01838 fills (lw; the headers are 16 bytes apart)
 inline constexpr uint32_t kData_Double_SlerpThreshold_t168 = 0x002dbd30u;  // D01758 double constant C00748 compares |angle| with
 inline constexpr uint32_t kData_Ptr_GameManager_t168 = 0x002cca6cu;  // D05929 pointer C02708 reads: the camera owner is the word +0x28 of the object at its +0x514 (+0x524, +0x5c4)
 #elif GA2_DISC_IS(MUGEN_1)
@@ -29,7 +29,7 @@ inline constexpr uint32_t kData_Word_SharedAnimB_t168 = 0x00000000u;
 inline constexpr uint32_t kData_Ptr_AimManager_t168 = 0x002e8fbcu;
 inline constexpr uint32_t kData_Float_AimBest_t168 = 0x00301640u;
 inline constexpr uint32_t kData_Table_VibrateSections_t168 = 0x002fd6e0u;
-inline constexpr uint32_t kData_Vec_VibrateDefines_t168 = 0x00504120u;
+inline constexpr uint32_t kData_Ptr_VibrateDefines_t168 = 0x00504120u;
 inline constexpr uint32_t kData_Double_SlerpThreshold_t168 = 0x002f8540u;
 inline constexpr uint32_t kData_Ptr_GameManager_t168 = 0x002e8fbcu;
 #elif GA2_DISC_IS(MUGEN_2)
@@ -43,7 +43,7 @@ inline constexpr uint32_t kData_Word_SharedAnimB_t168 = 0x0083ab10u;
 inline constexpr uint32_t kData_Ptr_AimManager_t168 = 0x002ce58cu;
 inline constexpr uint32_t kData_Float_AimBest_t168 = 0x00000000u;
 inline constexpr uint32_t kData_Table_VibrateSections_t168 = 0x002e2078u;
-inline constexpr uint32_t kData_Vec_VibrateDefines_t168 = 0x004e8218u;
+inline constexpr uint32_t kData_Ptr_VibrateDefines_t168 = 0x004e8218u;
 inline constexpr uint32_t kData_Double_SlerpThreshold_t168 = 0x002dd8b0u;
 inline constexpr uint32_t kData_Ptr_GameManager_t168 = 0x002ce58cu;
 #elif GA2_DISC_IS(EIGOU_1)
@@ -57,7 +57,7 @@ inline constexpr uint32_t kData_Word_SharedAnimB_t168 = 0x00000000u;
 inline constexpr uint32_t kData_Ptr_AimManager_t168 = 0x002f7070u;
 inline constexpr uint32_t kData_Float_AimBest_t168 = 0x0030fc48u;
 inline constexpr uint32_t kData_Table_VibrateSections_t168 = 0x0030bd10u;
-inline constexpr uint32_t kData_Vec_VibrateDefines_t168 = 0x005129a0u;
+inline constexpr uint32_t kData_Ptr_VibrateDefines_t168 = 0x005129a0u;
 inline constexpr uint32_t kData_Double_SlerpThreshold_t168 = 0x003067c0u;
 inline constexpr uint32_t kData_Ptr_GameManager_t168 = 0x002f7070u;
 #else // EIGOU_2
@@ -71,7 +71,7 @@ inline constexpr uint32_t kData_Word_SharedAnimB_t168 = 0x00000000u;
 inline constexpr uint32_t kData_Ptr_AimManager_t168 = 0x002ea06cu;
 inline constexpr uint32_t kData_Float_AimBest_t168 = 0x00302a70u;
 inline constexpr uint32_t kData_Table_VibrateSections_t168 = 0x002feb10u;
-inline constexpr uint32_t kData_Vec_VibrateDefines_t168 = 0x005055a0u;
+inline constexpr uint32_t kData_Ptr_VibrateDefines_t168 = 0x005055a0u;
 inline constexpr uint32_t kData_Double_SlerpThreshold_t168 = 0x002f9640u;
 inline constexpr uint32_t kData_Ptr_GameManager_t168 = 0x002ea06cu;
 #endif

@@ -1,0 +1,17 @@
+name	zettai_addr	note	override
+ObjCounter_t199	2BCEB8	task object counter	
+GamePtr_t199	2CCA6C	game object pointer	
+SlgObjVtbl8_t199	2D4E90	vtbl stored at +8	
+SlgObjVtbl2C_t199	2D4EB8	vtbl stored at +0x2c	
+SlgObjVtbl24_t199	2D4ED0	vtbl stored at +0x24	
+RecordVtbl_t199	2D3F28	CCallbackDrawObj vtbl	
+ListOwner_t199	2B6640	pointer word: owner of the draw list at +4	
+CdReply_t199	2D0F80	sceCdReadClock receive buffer	
+RayWord_t199	7EB890	C03001 word copied to +0x90	
+ClearA_t199	-	C07082 word cleared	zettai=2cd5ec,mugen-2=2cf10c
+ClearB_t199	-	C07082 word cleared	zettai=2cd5f0,mugen-2=2cf110
+ClearC_t199	-	C03147 word cleared	mugen-1=2e9f7c,eigou-1=2f806c,eigou-2=2eb02c
+ClearD_t199	-	C03147 word cleared	mugen-1=2e9f80,eigou-1=2f8070,eigou-2=2eb030
+ExtraWord_t199	-	C03147 word copied to +0x130	mugen-1=5093c0,eigou-1=517c48,eigou-2=50a840
+SpawnCounter_t199	-	C03073 counter; the words -8..+0x10 around it are written too	mugen-1=2e9f68,eigou-1=2f8058,eigou-2=2eb018
+SpawnWord_t199	-	C03073 word copied to each child and to +8	mugen-1=509360,eigou-1=517be8,eigou-2=50a7e0

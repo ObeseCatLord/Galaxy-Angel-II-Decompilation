@@ -1,0 +1,52 @@
+name	zettai_addr	note	override
+Obj_ScreamRpcReceive_t195	82b000	C05448	
+Buf_ScreamRpcSend_t195	82b040	C05448	
+Buf_CdStreamSend_t195	2cfe80	C05231	
+Buf_CdStreamReceive_t195	2cfe00	C05231	
+Sif_ClientCdStream_t195	2d0f50	C05231	
+Str_CdStreamCall_t195	2ee3c0	C05231	
+Str_CdStreamCmd_t195	2ee3d8	C05231	
+Str_CdStreamEnd_t195	2ee3f0	C05231	
+Sif_ClientCdStatus_t195	2d1900	C05218	
+Str_CdStatus_t195	2ee2a8	C05218	
+Ptr_ObjMgr_t195	2cca6c	C02959_C02970_C02401	
+Ptr_SceneHolder_t195	2b6640	C02959_C02970	
+Word_StaticInit_t195	7eb590	C02314	
+State_Ms_t195	7f6400	C04417_C04418	
+Str_MsError_t195	2e88b0	C04417	
+Str_MsNoSpu_t195	2e88b8	C04417	
+Str_MsNoSpuChannel_t195	2e88d0	C04417	
+Str_MsErrorFn_t195	2e88e8	C04417	
+Str_MsOpenName_t195	2e8938	C04417	
+Str_MsNoStream_t195	2e8950	C04417	
+Str_TexError_t195	2ea2d0	C04690	
+Str_TexFn_t195	2eab38	C04690	
+Str_TexNoVram_t195	2eab10	C04690	
+Str_TexBadPsm_t195	2eab60	C04690	
+Str_TexAssert_t195	2e9ec8	C04690	
+Str_TexFile_t195	2e9f60	C04690	
+Str_TexExpr_t195	2eab80	C04690	
+Str_TexNoTemp_t195	2eab88	C04690	
+Str_TexPoolEmpty_t195	2ea838	C04690	
+Table_TexPsmNames_t195	2e9fd8	C04690	
+Vtbl_ModelSpriteBase_t195	2d4e90	C02970	
+Vtbl_ModelSpriteSecond_t195	2d4eb8	C02970	
+Vtbl_ModelSpriteThird_t195	2d4ed0	C02970	
+Vtbl_DrawRecord_t195	2d3f28	C02970_C02401	
+Word_ObjSerial_t195	2bceb8	C02970_C02401	
+Table_ModelSlots_t195	2cd848	C02970	
+Word_HeapFree_t195	2b645c	C01900	
+Vtbl_ShotBase_t195	2d5120	C01900	
+Vtbl_ShotSecond_t195	2d5160	C01900	
+Vtbl_ShotThird_t195	2d5148	C01900	
+Vtbl_UnitBase_t195	2d5178	C01915_C01916	mugen-1=2f1870,mugen-2=2d6cc0,eigou-1=2ffa00,eigou-2=2f2930
+Vtbl_UnitSecond_t195	2d51d0	C01915_C01916	mugen-1=2f18e8,mugen-2=2d6d18,eigou-1=2ffa88,eigou-2=2f29a8
+Vtbl_UnitThird_t195	2d51b8	C01915_C01916	mugen-1=2f18d0,mugen-2=2d6d00,eigou-1=2ffa70,eigou-2=2f2990
+Heap_Default_t195	2b6420	C01916	
+Str_VectorFile_t195	2e0658	C01916	mugen-1=2fd968,mugen-2=2e22f8,eigou-1=30bf98,eigou-2=2fed98
+Vtbl_CloneBase_t195	-	C02401	mugen-1=2f1588
+Vtbl_CloneSecond_t195	-	C02401	mugen-1=2f15b0
+Vtbl_CloneThird_t195	-	C02401	mugen-1=2f15c8
+Word_ShotScale_t195	-	C01900	mugen-1=2fd8e8
+Table_UnitWords_t195	-	C01915	eigou-1=5178a0
+Pool_Panels_t195	2cda08	C03421 fixed memory pool of the panel records	-

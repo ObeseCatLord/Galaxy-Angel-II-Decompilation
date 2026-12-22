@@ -15,7 +15,7 @@ using ::ga2::gptr;
 
 // orig zettai 0x0016a618, mugen-1 0x00175030, mugen-2 0x0016c0b8, eigou-1 0x00178cf0, eigou-2 0x00175b50; cluster C01838
 // descriptive name (callee C06425): for each of the 5 (zettai, mugen-2) or 6 named idx sections: empties the group's
-// vector (header at base + 16 i; 0x38 byte elements) and, when the section opens, pushes one element per index n while the
+// vector (header 16 i into the array the pointer word names; 0x38 byte elements) and, when the section opens, pushes one element per index n while the
 // key "3F0" of n is above 0. Element: +0 n, +4 that key, +8 int key, +0xc float, +0x10 .. +0x34 floats; most of them are
 // angles converted from degrees, some of them wrapped into (-pi, pi].
 void Game_LoadCameraVibrateDefines_C01838(gptr<::ga2::types::CIdxRead> self)
@@ -79,7 +79,11 @@ void Game_LoadCameraVibrateDefines_C01838(gptr<::ga2::types::CIdxRead> self)
     ::ga2::store<uint32_t>(sp + 0x174u, 0u);
     do
     {
-        const uint32_t header = kData_Vec_VibrateDefines_t168 + static_cast<uint32_t>(group) * 16u;
+        // the group's vector header; the listing loads the pointer to the header array again for each use
+        const auto headerNow = [offset = static_cast<uint32_t>(group) * 16u] {
+            return ::ga2::load<uint32_t>(kData_Ptr_VibrateDefines_t168) + offset;
+        };
+        uint32_t header = headerNow();
         const uint32_t begin = word(header + 4u);
         const uint32_t end = word(header + 8u);
         ::ga2::store<uint32_t>(sp + 0x120u, begin);
@@ -95,6 +99,7 @@ void Game_LoadCameraVibrateDefines_C01838(gptr<::ga2::types::CIdxRead> self)
                 const float time = number();
                 if (time <= zero)
                     break;
+                header = headerNow();
                 put(element, static_cast<uint32_t>(index));
                 // push_back of the 0x38 byte element (only its first word was set here; every field is written below)
                 const uint32_t last = word(header + 8u);
@@ -117,7 +122,7 @@ void Game_LoadCameraVibrateDefines_C01838(gptr<::ga2::types::CIdxRead> self)
                 else
                     put(header + 8u, last + 0x38u);
                 const uint32_t stride = static_cast<uint32_t>(index) * 0x38u;
-                const auto slot = [&] { return word(header + 4u) + stride; };
+                const auto slot = [&] { return word(headerNow() + 4u) + stride; };
 
                 uint32_t at = slot();
                 putFloat(at + 4u, time);

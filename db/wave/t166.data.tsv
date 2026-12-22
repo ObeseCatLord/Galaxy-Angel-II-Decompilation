@@ -8,7 +8,7 @@ Str_VariantSection_C01625_t166	-	format %02d%02d00	mugen-1=2fba80,eigou-1=309e38
 Str_VariantSectionS_C01625_t166	-	format %02d%02d00s	mugen-1=2fba90,eigou-1=309e48,eigou-2=2fcea8
 Ptr_ResourceDb_C04209_t166	2d4820	lazily created AdvMode::CResourceDB	mugen-1=2f0e70,mugen-2=2d6320,eigou-1=2ff000,eigou-2=2f1f30
 Str_PairFmt_C04209_t166	2e6870	format %s%s	mugen-1=304000,mugen-2=2e8510,eigou-1=312868,eigou-2=305490
-Ptr_NodeTable_C04209_t166	2cd9a8	table pointer word read for C03252	mugen-1=2f9fd0,mugen-2=2cf4c8,eigou-1=2f80c0,eigou-2=2eb080
+Ptr_NodeTable_C04209_t166	2cd9a8	table pointer word read for C03252	mugen-1=2e9fd0,mugen-2=2cf4c8,eigou-1=2f80c0,eigou-2=2eb080
 Ptr_Battle_C02722_t166	-	battle object pointer	mugen-1=2e9ad8,eigou-1=2f7b88,eigou-2=2eab88
 Tab_Burst_C02722_t166	-	4 entries of 16 bytes	mugen-1=509270,eigou-1=517af8,eigou-2=50a6f0
 Dbl_AngleScale_C02940_t166	-	double multiplied with the angles	mugen-1=300e30,eigou-1=30f438,eigou-2=302260

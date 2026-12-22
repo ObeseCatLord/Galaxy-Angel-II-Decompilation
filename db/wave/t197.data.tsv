@@ -1,0 +1,38 @@
+name	zettai_addr	note	override
+Word_DebugDrawA_t197	7eb6b8	word cleared by the static call of C02648	mugen-1=509228,mugen-2=7ed348,eigou-1=517ab0,eigou-2=50a6a8
+Word_DebugDrawB_t197	7eb6d8	word cleared by the static call of C02687	mugen-1=509248,mugen-2=7ed368,eigou-1=517ad0,eigou-2=50a6c8
+Word_DebugDrawC_t197	7eb858	word cleared by the static call of C02768	mugen-1=5092d8,mugen-2=7ed4e8,eigou-1=517b60,eigou-2=50a758
+Obj_CgSlotPool_t197	2cda08	fixed memory pool of the CG slot records	mugen-1=2ea038,mugen-2=2cf528,eigou-1=2f8138,eigou-2=2eb0e8
+Str_SndVolRange_t197	2e7d98	channel out of range message	mugen-1=305528,mugen-2=2e9a38,eigou-1=313d90,eigou-2=3069b8
+Str_SndVolChannel_t197	2e7dc8	channel number message	mugen-1=305558,mugen-2=2e9a68,eigou-1=313dc0,eigou-2=3069e8
+Arr_SndVolume_t197	2ce190	halfword per channel, first value	mugen-1=2ea790,mugen-2=2cfc90,eigou-1=2f8890,eigou-2=2eb850
+Arr_SndPan_t197	2ce1f0	halfword per channel, second value	mugen-1=2ea7f0,mugen-2=2cfcf0,eigou-1=2f88f0,eigou-2=2eb8b0
+Arr_SndGroup_t197	2ce250	word per channel, group number in the high half	mugen-1=2ea850,mugen-2=2cfd50,eigou-1=2f8950,eigou-2=2eb910
+Arr_SndGroupScale_t197	2ce3d0	two halfword scales per group	mugen-1=2ea9d0,mugen-2=2cfed0,eigou-1=2f8ad0,eigou-2=2eba90
+Word_SndScaled_t197	7edde8	scaled volume and pan words	mugen-1=50b928,mugen-2=7efa68,eigou-1=51a1a8,eigou-2=50cda8
+Word_ModelSerial_t197	2bceb8	serial number of the model objects	mugen-1=2d93b8,mugen-2=2be9b8,eigou-1=2e7438,eigou-2=2da460
+Vtbl_ModelObj_t197	2d4e90	vtable at +8 of the model object	mugen-1=2f1588,mugen-2=2d69d8,eigou-1=2ff718,eigou-2=2f2648
+Vtbl_ModelObj2C_t197	2d4eb8	vtable at +0x2c	mugen-1=2f15b0,mugen-2=2d6a00,eigou-1=2ff740,eigou-2=2f2670
+Vtbl_ModelObj24_t197	2d4ed0	vtable at +0x24	mugen-1=2f15c8,mugen-2=2d6a18,eigou-1=2ff758,eigou-2=2f2688
+Vtbl_ModelRecord_t197	2d3f28	vtable at +0x1c of the 0x28 byte record	mugen-1=2f0528,mugen-2=2d5a28,eigou-1=2fe628,eigou-2=2f15e8
+Ptr_ModelSystem_t197	2b6640	pointer to the model system	mugen-1=2d2b40,mugen-2=2b8140,eigou-1=2e0bc0,eigou-2=2d3bc0
+Ptr_ModelOwner_t197	2cca6c	pointer to the owner of the model pools	mugen-1=2e8fbc,mugen-2=2ce58c,eigou-1=2f7070,eigou-2=2ea06c
+Ptr_TextTexture_t197	2b6648	texture of the text run; the colour word follows	mugen-1=2d2b48,mugen-2=2b8148,eigou-1=2e0bc8,eigou-2=2d3bc8
+Obj_SjisGlyphTable_t197	2eeb30	glyph record table of the Shift-JIS font	mugen-1=30c2d0,mugen-2=2f07d0,eigou-1=31ab40,eigou-2=30d760
+Word_SjisUploadDbp_t197	2b653c	DBP of the glyph upload	mugen-1=2d2a3c,mugen-2=2b803c,eigou-1=2e0abc,eigou-2=2d3abc
+Ptr_SjisBound_t197	4e9280	pointer to the texture of the glyph upload	mugen-1=506e00,mugen-2=4eaf00,eigou-1=515680,eigou-2=508280
+Ptr_FontTexture_t197	2b6544	pointer to the Latin font texture	mugen-1=2d2a44,mugen-2=2b8044,eigou-1=2e0ac4,eigou-2=2d3ac4
+Ptr_FontState_t197	2b6548	pointer to the raster state of the Latin font	mugen-1=2d2a48,mugen-2=2b8048,eigou-1=2e0ac8,eigou-2=2d3ac8
+Arr_FontGlyphs_t197	2d96b8	x, y, width per character from 0x20	mugen-1=2f5ec8,mugen-2=2db238,eigou-1=304148,eigou-2=2f6fc8
+Word_WavePhaseA_t197	2bcfc0	phase of the wavy texture	mugen-1=2d9500,mugen-2=2beae0,eigou-1=2e75a0,eigou-2=2da5b0
+Word_WavePhaseB_t197	2bcfc4	phase of the wavy lines	mugen-1=2d9504,mugen-2=2beae4,eigou-1=2e75a4,eigou-2=2da5b4
+Tbl_AlphaQuadUv_t197	2e4e88	four uv pairs	mugen-1=302558,mugen-2=2e6b28,eigou-1=310cd0,eigou-2=303988
+Obj_DisplayListPool_t197	2b6690	pool of display list entries	mugen-1=2d2b90,mugen-2=2b8190,eigou-1=2e0c10,eigou-2=2d3c10
+Ptr_DisplayListAlloc_t197	2b6688	pointer to the allocator of display list buffers	mugen-1=2d2b88,mugen-2=2b8188,eigou-1=2e0c08,eigou-2=2d3c08
+Str_DisplayListFmt_t197	2da220	assert format	mugen-1=2f6a30,mugen-2=2dbda0,eigou-1=304cb0,eigou-2=2f7b30
+Str_DisplayListFile_t197	2da1d8	assert file	mugen-1=2f69e8,mugen-2=2dbd58,eigou-1=304c68,eigou-2=2f7ae8
+Str_DisplayListFunc_t197	2da200	assert function	mugen-1=2f6a10,mugen-2=2dbd80,eigou-1=304c90,eigou-2=2f7b10
+Str_DisplayListExpr_t197	2da240	assert expression	mugen-1=2f6a50,mugen-2=2dbdc0,eigou-1=304cd0,eigou-2=2f7b50
+Str_DisplayListAllocFile_t197	2da280	file name passed to the allocator	mugen-1=2f6a90,mugen-2=2dbe00,eigou-1=304d10,eigou-2=2f7b90
+Str_DisplayListAllocName_t197	2da290	name passed to the allocator	mugen-1=2f6aa0,mugen-2=2dbe10,eigou-1=304d20,eigou-2=2f7ba0
+Word_DisplayListTag_t197	2da2a8	word and byte copied into the entry	mugen-1=2f6ab8,mugen-2=2dbe28,eigou-1=304d38,eigou-2=2f7bb8

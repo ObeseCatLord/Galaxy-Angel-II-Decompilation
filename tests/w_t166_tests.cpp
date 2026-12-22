@@ -64,7 +64,7 @@ namespace tests
         GA2T_CHECK(kData_Str_AssertExprParent_C04867_t166 == above[d]);
         constexpr uint32_t db[]{0x2d0000u + 0x4820u, 0x2f0000u + 0xe70u, 0x2d0000u + 0x6320u, 0x300000u - 0x1000u, 0x2f0000u + 0x1f30u};
         constexpr uint32_t pair[]{0x2e0000u + 0x6870u, 0x300000u + 0x4000u, 0x2f0000u - 0x7af0u, 0x310000u + 0x2868u, 0x300000u + 0x5490u};
-        constexpr uint32_t table[]{0x2d0000u - 0x2658u, 0x300000u - 0x6030u, 0x2d0000u - 0xb38u, 0x300000u - 0x7f40u, 0x2f0000u - 0x4f80u};
+        constexpr uint32_t table[]{0x2d0000u - 0x2658u, 0x2f0000u - 0x6030u, 0x2d0000u - 0xb38u, 0x300000u - 0x7f40u, 0x2f0000u - 0x4f80u};
         GA2T_CHECK(kData_Ptr_ResourceDb_C04209_t166 == db[d] && kData_Str_PairFmt_C04209_t166 == pair[d]);
         GA2T_CHECK(kData_Ptr_NodeTable_C04209_t166 == table[d]);
 #if GA2_DISC_IS(MUGEN_1)
