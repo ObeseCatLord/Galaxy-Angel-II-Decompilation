@@ -1,0 +1,24 @@
+name	zettai_addr	note	override
+Str_CalcChannelQuatFormat_C00638	2DB7D0	assert format of C00638
+Str_CalcChannelQuatFile_C00638	2DBA10	assert file name of C00638
+Str_CalcChannelQuatFunction_C00638	2DBA98	assert function name of C00638
+Str_CalcChannelQuatExpr_C00638	2DBA90	assert expression of C00638
+Str_CalcChannelQuatFormat_C04889	2EC040	assert format of C04889
+Str_CalcChannelQuatFile_C04889	2EC288	assert file name of C04889
+Str_CalcChannelQuatFunction_C04889	2EC480	assert function name of C04889
+Str_CalcChannelQuatExpr_C04889	2EC370	assert expression of C04889
+Str_DmaSyncTimeout_t176	2EDEB0	libdma sync timeout message of WatchDma
+Str_CscHandlerError_t176	2EE668	message of _doCSC2
+Word_SifCmdInitialised_t176	2D252C	sceSifInitCmd done flag
+Word_SifCmdDmacHandlerId_t176	8309D4	id of the SIF DMAC handler
+Obj_SifCmdState_t176	8309D8	SIF command state block
+Obj_SifCmdReceivePacket_t176	830900	receive packet buffer
+Obj_SifCmdSendBuffer_t176	830980	second packet buffer
+Obj_SifCmdInitPacket_t176	8309C0	packet of the init commands
+Obj_SifCmdSystemHandlers_t176	830A00	system command handler table
+Obj_SifCmdUserRegisters_t176	830B80	32 words cleared at init
+Obj_SifRpcPacketPool_t176	832400	RPC packet pool passed to _sceRpcGetFPacket
+Obj_MceSliceSource_t176	828784	slice blocks, 0x100 bytes apart
+Obj_MceSliceBuffer_t176	829780	assembled slice data and ECC
+Word_MceSliceDestination_t176	82A780	running destination address
+Str_AsnStFile_t176	-	asn/st.c file string passed to the frees of C04473	mugen-1=306A88

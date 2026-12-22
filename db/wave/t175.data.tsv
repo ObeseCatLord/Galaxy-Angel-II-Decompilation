@@ -1,0 +1,14 @@
+name	zettai_addr	note
+Obj_SifRpcPackets_t175	832400	C05875 packet table
+Str_BeforeSifRpcCall_t175	4e5a58	string 0x10 below the C05875 semaphore name SceSifrpcCall
+Str_DmaTimeout_t175	2edeb0	C05128 libdma sync timeout message
+Obj_MpegState_t175	2cfa28	C05026 state word; the decoder at +8
+Str_SequenceEnd_t175	2edb08	C05026 4 byte MPEG sequence end code
+Ptr_BufferNames_t175	2e44e8	C03240 two name string pointers
+Str_BufferFmt_t175	2e44f0	C03240 format string
+Word_DebugA_t175	2b6610	C03240 compared word
+Word_DebugB_t175	2b6614	C03240 compared word
+Obj_DebugText_t175	2b6590	C03240 text object
+Word_NoSlotHandle_t175	4e67c8	C00079 returned when no slot
+Obj_VideoIntrState_t175	7f8d20	C04579 handler ids at +0x80 / +0x84
+Ptr_GameGlobal_t175	2cca6c	C02142 C06886 global object pointer

@@ -14,6 +14,40 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w49 adds 64 functions from five slices: t175 (`sceSifCallRpc`, timer and DMAC handlers, hash table inserts, unit
+aim), t176 (SIF command set-up and request execution, IPU waits and restarts, channel quaternions), t177 (`InitTimer`,
+`sceGsResetGraph`, boundary steering, history overlay), t178 (packet helpers, IPU and ring feeds, sound transfer to the
+IOP, event atomics) and t179 (`_sceSDC`, `iWakeupThread`, `InitTLBFunctions`, motion compensation, the SIF0 interrupt
+handler, both store-image transfers); their functions are the `w_t175_*` to `w_t179_*` rows of `db/names.tsv`. All 64
+sources were compared with the zettai listing and with the differences between discs. Gate scan, data address audit,
+five-disc binding comparison and 31,160,221 unit checks with 0 failures on runtime affa147.
+
+- **Likely branches:** the delay slot of `beql`, `bnel` and the like runs only when the branch is taken. `sceSifExecRequest`
+  cleared packet +0x18 on both paths until review. After that all 278 merged functions with a store or float arithmetic
+  in such a slot (606 places) were read against their listings: no further case. About 960 functions whose likely slots
+  hold only loads or integer operations were not checked. Tests of a likely branch must seed the target word with a value
+  that is not neutral and look at it on both paths.
+- **Stack pointer of indirect calls:** `ga2::call` enters the callee 0x10 below the native's frame, where the original
+  passes the frame itself. Tests of callees must expect the gap; only dead stack differs.
+- **Kept from the original:** C06886's fourth aim word, C04550's compared pair and C04935's large rows come from stack
+  words the function never writes.
+- **Overruns of the original:** C06859 and C01962 write past their candidate list beyond 8 entries (C01962: 12, 16 on eigou-1),
+  into saved registers that the native does not reload; C03892's heap can keep a stale position after a removal. No test
+  reaches either.
+- **Arms checked only against the listing:** handler addresses and causes of C04565 and C04579; the write-back branches of
+  `sceSifCallRpc`; divide traps of the hash inserts; `DIntr`/`EIntr` order and retry delay of `sceSifExecRequest`; the
+  bucket count reload of C04473; negative slice sizes of `mceExtractSliceData`; a non-zero flag in C03687's log line;
+  the window recheck of C04007.
+- **For the 75% batch:** C04256's two wait loops never repeat in the unit tests.
+- **Outside the 7,380 list:** more small leaves sit inside cluster ranges (C04473's last 16 words; C04548's `return 0`,
+  which a data word on every disc refers to; C04550; C04637; and zettai 0x101ec0, 0x101fd8, 0x1030c8, 0x1030f8, 0x10ccc0,
+  0x10cd48, 0x116398, 0x1163b0, 0x1653f0, 0x1ce6d8, 0x220ec8). They belong to the uncounted-pieces question.
+- **Debt:** `getPacket176` sets a0 and ra for the register-reading `Sce_RpcGetFPacket` pair and restores pc by hand.
+- **Next blocker:** C04643 (it reads its own unwritten frame slots) frees 550 functions; use the decision taken for C02632:
+  allocate the same guest frame and read the same guest bytes.
+
+## Previous offline integration
+
 Wave w48 adds 56 functions from four slices of 14: t171 (packet pools, render parameters, texture manager and AGI loader),
 t172 (GS registers and state packets, texture allocation, clump load and copy, create animation), t173 (render queues,
 texture heap, CG node release, `l_CloneClump`, CD sync, `StartThread`, IPU feed) and t174; their functions are the
@@ -1927,10 +1961,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 4497 of 7380 (60.93%) |
-| Native code bytes | 36.44% |
+| Native functions | 4561 of 7380 (61.80%) |
+| Native code bytes | 37.75% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w48 (56 natives from four slices (t171-t174), including the clump loader, and typed arguments for three wrappers), 2026-12-21 |
+| Last merged wave | w49 (Integrate 64 offline-tested routines including SIF command set-up and dispatch, GS image read-back, boundary steering and unit aim), 2026-12-22 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

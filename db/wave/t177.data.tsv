@@ -1,0 +1,12 @@
+name	zettai_addr	note	override
+TextWindow_t177	2b6590	text window used by the debug messages
+TextWindowWordA_t177	2b6610	word +0x80 of the window
+TextWindowWordB_t177	2b6614	word +0x84 of the window
+GameObjPtr_t177	2cca6c	game object pointer
+StrHistoryTitle_t177	2e5fe0	"HISTORY MGR INFO:"
+StrHistoryBuffer_t177	2e5ff8	"  BUF   =%u/%u (%.1f%%)"
+StrHistoryLines_t177	2e6018	"  LINES =%d"
+StrHistoryData_t177	2e6028	"  DATA  =%d"
+StrRepairRequest_t177	2e0828	"RepairRequestByPlayer"	mugen-1=2fdb60,eigou-1=30c1a8,eigou-2=2fef90
+TimerState_t177	2d3570	timer state block of InitTimer
+TimerNodes_t177	834100	128 nodes of 64 bytes of InitTimer

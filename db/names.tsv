@@ -4496,3 +4496,67 @@ Game_WriteTextureRegisters_C01619	C01619	i32(gptr<void> self, u32 base)	game/w_t
 Game_LoadRecordSettings_C02070	C02070	void(gptr<void> self, gptr<CIdxRead> idx)	game/w_t174_game.cpp	literal; descriptive name (t174)	
 Game_FindNamedTextureMaterial_C03350	C03350	gptr<void>(u64 clump, gptr<u32> outIndex)	game/w_t174_game.cpp	literal; descriptive name (t174)	
 Game_FindTextureMaterialByName_C03911	C03911	void(u64 clump, gptr<const char> name, gptr<u32> outMaterial, gptr<u32> outIndex)	game/w_t174_game.cpp	literal; descriptive name (t174)	
+sceSifCallRpc	C05875	i32(gptr<void> client, u32 function, u32 mode, u64 send, i64 sendSize, u64 receive, i64 receiveSize, u64 endFunction, u32 endParameter)	sdk/w_t175_rpc.cpp	cleaned; SDK symbol match: SIF RPC call	
+Sce_WaitDma_C05128	C05128	i32(gptr<u32> channel)	sdk/w_t175_rpc.cpp	cleaned; SDK symbol match WaitDma: waits for a DMA channel to stop	
+Sce_WaitIpuIdle_C05306	C05306	i32(gptr<void> dec)	sdk/w_t175_rpc.cpp	literal; SDK symbol match _waitIpuIdle	
+Common_StartTimerInterrupt_C04565	C04565	u32(gptr<void> self, u32 value, i64 enable, u64 count)	sdk/w_t175_intr.cpp	cleaned; descriptive name: install the timer handler and program the timer mode	
+Common_InstallDmacAndGsHandlers_C04579	C04579	i32()	sdk/w_t175_intr.cpp	cleaned; descriptive name: install the DMA 1 and GS handlers once	
+Common_LinkObjectIntoGroup_C00079	C00079	u32(gptr<void> self, gptr<void> object, u32 group, u64 atFront)	common/w_t175_tables.cpp	cleaned; descriptive name: new handle and link into a group list	
+Common_UnlinkObjectByHandle_C00080	C00080	u32(gptr<void> self, u32 handle)	common/w_t175_tables.cpp	cleaned; descriptive name: unlink and release by handle	
+Common_HashTableInsert_C04472	C04472	gptr<void>(gptr<void> table, u64 key, u32 value)	common/w_t175_tables.cpp	cleaned; descriptive name: hash table insert (mugen-1, eigou)	
+Common_HashTableInsert_C07241	C07241	gptr<void>(gptr<void> table, u64 key, u32 value)	common/w_t175_tables.cpp	cleaned; descriptive name: hash table insert (zettai, mugen-2)	
+Game_AddSequenceEndInState2_C05026	C05026	i32()	game/w_t175_misc.cpp	cleaned; descriptive name: feed the MPEG sequence end code in state 2	
+Game_AppendBufferUsage_C03240	C03240	void(gptr<void> self)	game/w_t175_misc.cpp	cleaned; descriptive name: two buffer usage text lines	
+Game_SteerAndAdvance_C02037	C02037	void(gptr<void> self, gptr<f32> target, f32 dt, f32 lowest, f32 highest, f32 rate, f32 speedUpFrom, f32 brakeBelow, f32 turnRate)	game/w_t175_misc.cpp	cleaned; descriptive name: step speed, turn towards a direction and advance	
+Game_UnitAimUpdate_C02142	C02142	void(gptr<void> self, f32 dt)	game/w_t175_aim.cpp	cleaned; descriptive name: unit aim state machine (mugen-1, eigou)	
+Game_UnitAimUpdate_C06886	C06886	void(gptr<void> self, f32 dt)	game/w_t175_aim.cpp	cleaned; descriptive name: unit aim state machine (zettai, mugen-2)	
+sceSifExitCmd	C05853	i32()	sdk/w_t176_sif.cpp	literal; SDK symbol database match: disables DMA channel 5, removes its handler, clears the flag	
+_clearEach	C05242	i32(gptr<void> dec)	sdk/w_t176_ipu.cpp	literal; SDK symbol database match: stops the IPU and scratchpad DMA channels and resets the IPU	
+Asn_FreeHashTable_C04473	C04473	i32(gptr<void> table)	common/w_t176_asn.cpp	cleaned; descriptive name (source asn/st.c): frees every chain node, the bucket array and the table	
+sceSifInitCmd	C05852	i32()	sdk/w_t176_sif.cpp	literal; SDK symbol database match: builds the SIF command state and exchanges buffer addresses with the IOP	
+Common_CalcChannelQuat_C00638	C00638	void(gptr<f32> out, gptr<void> channel, gptr<void> keys, f32 t)	axl/w_t176_quat.cpp	cleaned; name: assert-def _CalcChannelQuat of common/effectmodel.c	
+Axl_CalcChannelQuat_C04889	C04889	void(gptr<f32> out, gptr<void> channel, gptr<void> keys, f32 t)	axl/w_t176_quat.cpp	cleaned; name: assert-def _CalcChannelQuat of axl_anim.c	
+sceSifExecRequest	C05882	i32(gptr<void> request)	sdk/w_t176_sif.cpp	literal; SDK symbol database match: runs the server function and sends its result back	
+_doCSC2	C05274	i32(u64 mpeg, u32 destination, i32 blocks)	sdk/w_t176_ipu.cpp	literal; SDK symbol database match: colour conversion through the from-IPU DMA	
+sceIpuRestartDMA	C05338	i32(gptr<void> env)	sdk/w_t176_ipu.cpp	literal; SDK symbol database match	
+mceExtractSliceData	C05370	i32(gptr<void> slice)	sdk/w_t176_mce.cpp	literal; SDK symbol database match: ECC-corrects the slices and copies them out	
+sceIpuStopDMA	C05337	i32(gptr<void> env)	sdk/w_t176_ipu.cpp	literal; SDK symbol database match: stops and saves the IPU DMA state	
+WatchDma	C05129	i32(gptr<u32> channel, u64 address, u64 limit)	sdk/w_t176_ipu.cpp	cleaned; SDK symbol database match: waits for a DMA channel's MADR	
+Game_LatchAdvNodeTime_C04220	C04220	i32(gptr<void> self)	game/w_t176_game.cpp	literal; descriptive name: flag bit 0 becomes bit 1 and the state doubleword is kept	
+_waitIpuIdle	C05327	i32(gptr<void> dec)	sdk/w_t176_ipu.cpp	literal; SDK symbol database match: tail-calls _sceMpegWaitIpuIdle while the IPU is busy	
+Game_ClearAndInitIpuStream_C05097	C05097	i32(gptr<void> self, u32 base, u32 tags, u32 blocks)	game/w_t177_ipu_wrappers.cpp	literal; descriptive name: C05100 then C05080 (IPU stream set-up); returns 1	
+Game_ShutdownIpuStreamDone_C05101	C05101	i32(gptr<void> self)	game/w_t177_ipu_wrappers.cpp	literal; descriptive name: C05087 then returns 1	
+Asn_DestroyObject_C07246	C07246	i32(gptr<void> self)	common/w_t177_asn.cpp	literal; descriptive (asn/asn_vm.c): frees the block, table and node list and clears the object; returns -1 (v0)	
+Asn_ResetObject_C04502	C04502	void(gptr<void> self)	common/w_t177_asn.cpp	literal; descriptive (asn/asn_vm.c): resets the cursors and releases the node list	
+sceMpegInit	C05247	i32()	sdk/w_t177_init.cpp	literal; SDK symbol database match	
+InitTimer	C05993	i32(u64 mode)	sdk/w_t177_init.cpp	literal; SDK symbol database match	
+sceGsResetGraph	C05119	i32(i32 mode, i32 interlace, i32 video, i32 fieldMode)	sdk/w_t177_init.cpp	literal; SDK symbol database match	
+Game_TurnBasisTowards_C02038	C02038	void(gptr<void> self, gptr<f32> target, f32 angle, f32 step)	game/w_t177_rotate.cpp	literal; descriptive name: rotates the basis rows towards a direction by at most step * angle	
+Game_PrintHistoryInfo_C04007	C04007	void(gptr<void> self)	game/w_t177_history.cpp	cleaned; descriptive name (string HISTORY MGR INFO)	
+Game_SteerAroundBoundary_C06896	C06896	void(gptr<void> self, f32 dt)	game/w_t177_seek.cpp	cleaned; descriptive name: steers around a map boundary (Zettai / Mugen 2 form)	
+Game_SteerAroundBoundary_C02152	C02152	void(gptr<void> self, f32 dt)	game/w_t177_seek.cpp	cleaned; descriptive name: the same with a search over turned directions	
+Game_PickRepairSlot_C06859	C06859	i32(gptr<void> self)	game/w_t177_pick.cpp	cleaned; descriptive name (string RepairRequestByPlayer)	
+Game_PickRepairSlot_C01962	C01962	i32(gptr<void> self)	game/w_t177_pick.cpp	cleaned; descriptive name (string RepairRequestByPlayer)	
+Game_FindRouteCached_C03892	C03892	i32(gptr<void> self, u32 start, u32 goal, gptr<void> out)	game/w_t177_route.cpp	literal; descriptive name: cheapest route between two map nodes (binary heap), cached in the int map at self +0x1640	
+Axl_SetStoredPacketBase_C04977	C04977	void()	axl/w_t178_small.cpp	literal; descriptive name: the stored word becomes the packet base	
+Axl_SubmitFixedPacketOnce_C04548	C04548	i32()	axl/w_t178_small.cpp	literal; descriptive name: submits the fixed GS packet once	
+Axl_QueueTenOnce_C04550	C04550	i32()	axl/w_t178_small.cpp	literal; descriptive name: queues a quadword starting with 10 while the mode word is 1	
+Gs_SetFogColour_C04637	C04637	i32(u32 r, u32 g, u32 b)	axl/w_t178_small.cpp	literal; descriptive name: writes GS register 0x3d (FOGCOL)	
+Axl_SelectRowPacket_C04935	C04935	i32()	axl/w_t178_small.cpp	literal; descriptive name: selects the row's GS packet	
+Common_UpdateKeyedObjectGroups_C00094	C00094	void(gptr<void> self, gptr<const u32> source)	common/w_t178_common.cpp	literal; descriptive name: updates the groups of the object the handle table holds for self +0x30	
+Common_StartIpuFeed_C05035	C05035	i32(u32 start, i64 size)	common/w_t178_common.cpp	literal; descriptive name: records a feed and publishes its end	
+Common_FeedRingFromSegment_C05050	C05050	i32(u64 unused, gptr<void> self, gptr<const void> segment)	common/w_t178_common.cpp	literal; descriptive name: copies from a wrapping segment into the ring	
+Common_SoundTransferDataToIOP_C04256	C04256	i32(u32 src, u32 dest, u64 size, u64 wait)	common/w_t178_common.cpp	literal; name: SOUND_TransferDataToIOP from the program string it prints	
+Game_ReleaseRenderRecords_C03916	C03916	u64(gptr<void> self, u32 flags)	game/w_t178_game.cpp	literal; descriptive name: releases the render records	
+Game_PlaceAndAimAtObject_C02941	C02941	void(gptr<void> self)	game/w_t178_game.cpp	literal; descriptive name: places and aims at the indexed object	
+Game_StepUntilStateAccepts_C02720	C02720	void(gptr<void> self)	game/w_t178_game.cpp	literal; descriptive name: runs the states until one accepts	
+Game_TurnTowardTarget_C02025	C02025	void(gptr<void> self, f32 dt)	game/w_t178_game.cpp	literal; descriptive name: turns the matrix rows toward the target	
+Game_DrawEventAtomics_C03687	C03687	i32(gptr<void> self, gptr<void> view, u32 planes, u32 maskA, u32 maskB, i64 whole)	game/w_t178_render.cpp	literal; descriptive name: draws the event atomics by kind	
+_sceSDC	C05808	u32(u64 first, u64 last)	sdk/w_t179_kernel.cpp	cleaned; SDK symbol, no-op cache sweep preserving caller registers	selftimed
+iWakeupThread	C05823	i32(u64 id)	sdk/w_t179_kernel.cpp	literal; SDK symbol	
+InitTLBFunctions	C06048	i32()	sdk/w_t179_kernel.cpp	literal; SDK symbol	
+_motionComp0	C05292	i32(u64 mpeg, i32 address, i64 skip, u64 flags, i64 mode, u64 t1, u64 t2, u64 t3)	sdk/w_t179_mpeg.cpp	literal; SDK symbol	
+_sceSifCmdIntrHdlr	C05859	i32()	sdk/w_t179_sif.cpp	literal; SDK symbol	
+CRearViewCamera::vfn_3	C02632	void(gptr<void> self)	game/w_t179_camera.cpp	literal; RTTI vtable slot 3	
+sceGsExecStoreImage	C05125	i32(u32 image, u32 dest)	sdk/w_t179_gsstore.cpp	literal; SDK symbol database match; polls VIF1/GS	
+GsExecStoreImageSleeping_C00937	C00937	i32(u32 image, u32 dest)	sdk/w_t179_gsstore.cpp	literal; descriptive name; sleeps on the GS and VIF1 interrupts	

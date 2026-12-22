@@ -1,0 +1,31 @@
+name	zettai_addr	note	override
+Ptr_PacketBase_C04977	2cf93c	word C04977 passes to Axl_SetPacketBase	
+Obj_Feed_C05035	2cfa28	feed state block C05035 stores into	
+Obj_Cache_C04548	2cede0	state block whose word +0xc C04548 caches the called packet in	
+Data_Packet_C04548	298e70	GS packet C04548 submits as a call tag	
+Word_Mode_C04550	2cedf0	word C04550 requires to be 1	
+Obj_Sel_C04935	2cf7c0	block with the row (+8) and the current packet (+0xc) of C04935	
+Tbl_Packets_C04935	2ec7e8	seven doublewords of packet pointers C04935 copies to its frame	mugen-1=309f88,mugen-2=2ee488,eigou-1=3187f8,eigou-2=30b418
+Word_Flags_C04935	2cef90	flag word C04935 clears bits of	
+Ptr_Handles_C00094	2b64c0	lazily created handle table C00094 looks the key up in	
+Obj_Ring_C05050	2cfb40	ring buffer C05050 reads from	
+Word_DmaBusy_C04256	2ce428	busy word of the SIF DMA of C04256	
+Word_DmaId_C04256	2cec6c	SIF DMA id of C04256	
+Str_Prefix_C04256	2e75c0	message C04256 prints before every error	
+Str_Mode1_C04256	2e75e0	second message of the mode error	
+Str_Mode2_C04256	2e75f8	third message of the mode error	
+Str_Size_C04256	2e7630	size error message (one %d-like argument)	
+Str_Fail_C04256	2e7670	message of a failed sceSifSetDma	
+F32_Turn_C02025	2ccffc	single-precision factor of the maximum angle in C02025	
+Ptr_Holder_C02941	-	holder pointer C02941 looks its entry up in	mugen-1=2e8fbc,eigou-1=2f7070,eigou-2=2ea06c
+Word_Entry_C02720	-	word C02720 stores the found entry in	mugen-1=2e9ad8,eigou-1=2f7b88,eigou-2=2eab88
+Tbl_States_C02720	-	three start states C02720 picks from at random	mugen-1=300c50,eigou-1=30f1f0,eigou-2=302080
+Word_LogA_C03687	2b6610	word C03687 compares to decide whether to log	
+Obj_Log_C03687	2b6590	text object C03687 appends its event line to	
+Str_Log_C03687	2e53d8	format EVENT/MINI/SEL of C03687	
+Word_ZSelect_C03687	2cdb10	word C03687 tests to choose the depth-test state	
+Word_Classify_C03687	2cdb14	word C03687 tests to classify atomics against the planes	
+Word_CountOn_C03687	2cdb18	counter of atomics drawn with the depth test on	
+Word_CountOff_C03687	2cdb1c	counter of atomics drawn with the depth test off	
+Tbl_Order_C03687	2e5300	eight kind numbers in the order C03687 draws them	
+Tbl_Colours_C03687	2cda50	colour quad pairs C03687 writes into the material while drawing	
