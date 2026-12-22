@@ -1,0 +1,12 @@
+name	zettai_addr	note
+Ptr_Reent_t151	2d20a0	the C library's current reent pointer (printf, vfprintf, mbtowc's a0)
+Word_MbCurMax_t151	2d2508	mbtowc's limit argument in vfprintf
+Str_Blanks_t151	4e53d0	16 blanks, vfprintf padding
+Str_Zeroes_t151	4e53e0	16 zero digits, vfprintf padding
+Str_Inf_t151	4e53f0	"Inf"
+Str_NaN_t151	4e53f8	"NaN"
+Str_HexLower_t151	4e5400	"0123456789abcdef"
+Str_Null_t151	4e5418	"(null)"
+Str_HexUpper_t151	4e5420	"0123456789ABCDEF"
+Str_Zero_t151	4e5458	"0"
+Str_Point_t151	4e5460	"."

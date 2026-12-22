@@ -10,6 +10,10 @@
 #include <cstring>
 #include <string>
 #include <vector>
+#include <cstddef>
+#if defined(__linux__)
+#include <sys/mman.h>
+#endif
 
 namespace ga2test
 {
@@ -56,13 +60,39 @@ namespace ga2test
 #define GA2T_REGISTER(fn) static ::ga2test::Registrar ga2t_registrar_##fn(GA2_DISC_NAME, #fn, &fn)
 
     // The arena the natives read and write: the whole 32 MB, zero filled.
+    constexpr std::size_t kArenaBytes = 0x2000000;
+    inline uint8_t *arenaStorage()
+    {
+#if defined(__linux__)
+        static uint8_t *const arena = [] {
+            void *p = ::mmap(nullptr, kArenaBytes, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+            if (p == MAP_FAILED)
+                std::abort();
+            ::madvise(p, kArenaBytes, MADV_NOHUGEPAGE);
+            return static_cast<uint8_t *>(p);
+        }();
+#else
+        static uint8_t *const arena = static_cast<uint8_t *>(std::calloc(kArenaBytes, 1));
+#endif
+        return arena;
+    }
+
+    // All 32 MB back to zero. On Linux the used pages are dropped and read as zero again (MADV_DONTNEED on a private
+    // anonymous mapping), so a test pays for the pages it touches; clearing 32 MB per case made five parallel discs
+    // slower than the last-level cache allows.
+    inline void clearArena()
+    {
+#if defined(__linux__)
+        if (::madvise(arenaStorage(), kArenaBytes, MADV_DONTNEED) == 0)
+            return;
+#endif
+        std::memset(arenaStorage(), 0, kArenaBytes);
+    }
+
     inline void installArena()
     {
-        static uint8_t *arena = nullptr;
-        if (!arena)
-            arena = static_cast<uint8_t *>(std::calloc(0x2000000, 1));
-        ::ga2::g_arena = arena;
-        std::memset(arena, 0, 0x2000000);
+        ::ga2::g_arena = arenaStorage();
+        clearArena();
     }
     inline uint8_t *mem(uint32_t addr) { return ::ga2::g_arena + (addr & 0x1ffffff); }
 

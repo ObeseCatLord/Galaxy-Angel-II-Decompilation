@@ -23,7 +23,7 @@ inline constexpr uint32_t kData_Tag_2d7180_t148 = 0x002f3980u;
 #elif GA2_DISC_IS(MUGEN_2)
 inline constexpr uint32_t kData_Holder_t148 = 0x002ce58cu;
 inline constexpr uint32_t kData_Ptr_2b6640_t148 = 0x002b8140u;
-inline constexpr uint32_t kData_Table_2cd378_t148 = 0x002ceee8u;
+inline constexpr uint32_t kData_Table_2cd378_t148 = 0x002cee98u;
 inline constexpr uint32_t kData_Obj_2cf8c0_t148 = 0x002d13c0u;
 inline constexpr uint32_t kData_Heap_2b6420_t148 = 0x002b7f20u;
 inline constexpr uint32_t kData_Pool_2b6490_t148 = 0x002b7f90u;

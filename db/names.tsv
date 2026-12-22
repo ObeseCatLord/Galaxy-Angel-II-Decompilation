@@ -4146,3 +4146,101 @@ Game_ClearWordOfLookedUpEntry_C02802	C02802	u64(gptr<void> self)	game/w_t150_sma
 Common_CallSlot58OfSixteenObjects_C00356	C00356	void(gptr<void> self)	common/w_t150_slot.cpp	literal; descriptive name: unless word +0x40 is set, calls vtable entry +0x58 (halfword adjustment, function +4) of each non-null object among the sixteen words at self (jalr via ga2::call)	
 Common_LinkChildToOwner_C00031	C00031	u32(u64 self, u64 child)	common/w_t150_common.cpp	literal; descriptive name: mirror of Common_UnlinkFromOwner_C00033: links child into the list of owner self (child owner word +0x10 via C00034); returns 0 when the child has another owner, else 1; whole-register compares	
 CSpaceSoundSourceControlShot2::vfn_5	C00884	u32(gptr<void> self)	common/w_t150_common.cpp	literal; vtable name hint: 1 when flag bit 1 (+0x14) is set, 0 when float +0x18 is not negative, else C00827(self+0x24) and C00827(self+0x28) both non-zero	
+Libc_printf	C05648	i32(gptr<const char> format, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18, f32 f19)	lib/w_t151_printf.cpp	literal; SDK symbol database match printf: spills a1..t3 and f12..f19 into a 0x70 frame, stdout = reent+8 gets the reent at +0x54, then vfprintf	
+Libc_vfprintf	C05685	i32(gptr<void> fp, gptr<const char> format, gptr<void> args)	lib/w_t151_printf.cpp	literal; descriptive name (newlib vfprintf: stream reent default, __sinit, tail jump to _vfprintf_r)	
+Libc___sbprintf	C05684	i32(gptr<void> fp, gptr<const char> format, gptr<void> args)	lib/w_t151_printf.cpp	literal; SDK symbol database match __sbprintf: unbuffered streams print through a 0x400 byte buffered FILE copy on the stack	
+Libc__vfprintf_r	C05686	i32(gptr<void> reent, gptr<void> fp, gptr<const char> format, gptr<void> args)	lib/w_t151_vfprintf.cpp	literal; SDK symbol database match _vfprintf_r: newlib formatter (0x290 frame, uio of 8 iovecs, flushed by __sprint)	
+SetGsCrt	C05729	i32(u64 interlaced, u64 mode, u64 field)	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x02	selftimed
+_LoadExecPS2	C05731	i32(u64 path, u64 argc, u64 argv)	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x06	selftimed
+ExecPS2	C05732	i32(u64 entry, u64 gp, u64 argc, u64 argv)	sdk/w_t152_os_leaves.cpp	literal; syscall 7 is ExecPS2 in the port's unimplemented-syscall notes; numeric syscall 0x07	selftimed
+SetVTLBRefillHandler	C05733	i32(u64 cause, u64 handler)	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x0d	selftimed
+Sce_Syscall0E_C05734	C05734	i32(u64 a0, u64 a1)	sdk/w_t152_os_leaves.cpp	literal; no SDK name; neutral name from the call number; numeric syscall 0x0e	selftimed
+AddIntcHandler	C05735	i32(u64 cause, u64 handler, u64 next)	sdk/w_t152_intc_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x10	selftimed
+AddIntcHandler2	C05736	i32(u64 cause, u64 handler, u64 next, u64 arg)	sdk/w_t152_intc_leaves.cpp	literal; libkernel address order; callers set a3; numeric syscall 0x10	selftimed
+RemoveIntcHandler	C05737	i32(u64 cause, u64 id)	sdk/w_t152_intc_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x11	selftimed
+AddDmacHandler	C05738	i32(u64 channel, u64 handler, u64 next)	sdk/w_t152_intc_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x12	selftimed
+AddDmacHandler2	C05739	i32(u64 channel, u64 handler, u64 next, u64 arg)	sdk/w_t152_intc_leaves.cpp	literal; libkernel address order; callers set a3; numeric syscall 0x12	selftimed
+RemoveDmacHandler	C05740	i32(u64 channel, u64 id)	sdk/w_t152_intc_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x13	selftimed
+_EnableIntc	C05741	i32(u64 cause)	sdk/w_t152_intc_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x14	selftimed
+_DisableIntc	C05742	i32(u64 cause)	sdk/w_t152_intc_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x15	selftimed
+_EnableDmac	C05743	i32(u64 channel)	sdk/w_t152_intc_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x16	selftimed
+_DisableDmac	C05744	i32(u64 channel)	sdk/w_t152_intc_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x17	selftimed
+_iEnableIntc	C05745	i32(u64 cause)	sdk/w_t152_intc_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall -0x1a	selftimed
+_iDisableIntc	C05746	i32(u64 cause)	sdk/w_t152_intc_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall -0x1b	selftimed
+_iEnableDmac	C05747	i32(u64 channel)	sdk/w_t152_intc_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall -0x1c	selftimed
+_iDisableDmac	C05748	i32(u64 channel)	sdk/w_t152_intc_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall -0x1d	selftimed
+CreateThread	C05749	i32(u64 param)	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x20	selftimed
+DeleteThread	C05750	i32(u64 id)	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x21	selftimed
+TerminateThread_C05754	C05754	i32(u64 id)	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x25	selftimed
+iReleaseWaitThread	C05757	i32(u64 id)	sdk/w_t152_os_leaves.cpp	literal; name of the port dispatcher's handler for this number; numeric syscall -0x2e	selftimed
+ReferThreadStatus	C05759	i32(u64 id, u64 info)	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x30	selftimed
+_iWakeupThread	C05762	i32(u64 id)	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall -0x34	selftimed
+iCancelWakeupThread	C05763	i32(u64 id)	sdk/w_t152_os_leaves.cpp	literal; name of the port dispatcher's handler for this number; numeric syscall -0x36	selftimed
+PollSema_C05772	C05772	i32(u64 id)	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x45	selftimed
+SetOsdConfigParam	C05773	i32(u64 param)	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x4a	selftimed
+GetOsdConfigParam	C05774	i32(u64 param)	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x4b	selftimed
+Sce_Syscall4E_C05775	C05775	i32(u64 a0, u64 a1, u64 a2, u64 a3)	sdk/w_t152_os_leaves.cpp	literal; no SDK name; neutral name from the call number; numeric syscall 0x4e	selftimed
+FlushCache	C05776	i32(u64 operation)	sdk/w_t152_sif_gs_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x64	selftimed
+iFlushCache	C05777	i32(u64 operation)	sdk/w_t152_sif_gs_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall -0x68	selftimed
+sceSifStopDma_C05778	C05778	i32()	sdk/w_t152_sif_gs_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x6b	selftimed
+GsGetIMR	C05779	u64()	sdk/w_t152_sif_gs_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x70	selftimed
+GsPutIMR	C05780	u64(u64 imr)	sdk/w_t152_sif_gs_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x71	selftimed
+SetVSyncFlag	C05781	i32(u64 flag, u64 tick)	sdk/w_t152_sif_gs_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x73	selftimed
+sceSifDmaStat	C05782	i32(u64 id)	sdk/w_t152_sif_gs_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x76	selftimed
+sceSifSetDma	C05783	i32(u64 dmat, u64 count)	sdk/w_t152_sif_gs_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x77	selftimed
+isceSifSetDma	C05784	i32(u64 dmat, u64 count)	sdk/w_t152_sif_gs_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall -0x77	selftimed
+sceSifSetDChain	C05785	i32()	sdk/w_t152_sif_gs_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x78	selftimed
+isceSifSetDChain	C05786	i32()	sdk/w_t152_sif_gs_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall -0x78	selftimed
+sceSifSetReg	C05787	i32(u64 reg, u64 value)	sdk/w_t152_sif_gs_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x79	selftimed
+sceSifGetReg	C05788	i32(u64 reg)	sdk/w_t152_sif_gs_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x7a	selftimed
+_ExecOSD	C05789	i32(u64 argc, u64 argv)	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x7b	selftimed
+Deci2Call	C05790	i32(u64 call, u64 param)	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x7c; continuation-owning hook	selftimed
+GetMemorySize	C05791	i32()	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x7f	selftimed
+_InitTLB	C05792	i32()	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x82	selftimed
+Sce_Copy_C05962	C05962	i32(u64 dest, u64 src, u64 size)	sdk/w_t152_patch_leaves.cpp	literal; name of the port dispatcher's handler for this number; numeric syscall 0x5a	selftimed
+SetSyscall_C05970	C05970	i32(u64 number, u64 handler)	sdk/w_t152_patch_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x74	selftimed
+Sce_Copy_C05971	C05971	i32(u64 dest, u64 src, u64 size)	sdk/w_t152_patch_leaves.cpp	literal; name of the port dispatcher's handler for this number; numeric syscall 0x5a	selftimed
+GetEntryAddress_C05973	C05973	i32(u64 number)	sdk/w_t152_patch_leaves.cpp	literal; name of the port dispatcher's handler for this number; numeric syscall 0x5b	selftimed
+Sce_Copy_C05976	C05976	i32(u64 dest, u64 src, u64 size)	sdk/w_t152_patch_leaves.cpp	literal; name of the port dispatcher's handler for this number; numeric syscall 0x5a	selftimed
+SetSyscall_C05978	C05978	i32(u64 number, u64 handler)	sdk/w_t152_patch_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x74	selftimed
+SetSyscall_C05984	C05984	i32(u64 number, u64 handler)	sdk/w_t152_patch_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x74	selftimed
+Sce_Copy_C05985	C05985	i32(u64 dest, u64 src, u64 size)	sdk/w_t152_patch_leaves.cpp	literal; name of the port dispatcher's handler for this number; numeric syscall 0x5a	selftimed
+GetEntryAddress_C05987	C05987	i32(u64 number)	sdk/w_t152_patch_leaves.cpp	literal; name of the port dispatcher's handler for this number; numeric syscall 0x5b	selftimed
+Sce_Copy_C06044	C06044	i32(u64 dest, u64 src, u64 size)	sdk/w_t152_patch_leaves.cpp	literal; name of the port dispatcher's handler for this number; numeric syscall 0x5a	selftimed
+GetEntryAddress_C06046	C06046	i32(u64 number)	sdk/w_t152_patch_leaves.cpp	literal; name of the port dispatcher's handler for this number; numeric syscall 0x5b	selftimed
+SetSyscall_C06047	C06047	i32(u64 number, u64 handler)	sdk/w_t152_patch_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x74	selftimed
+Sce_Syscall4E_C07333	C07333	i32(u64 a0, u64 a1, u64 a2, u64 a3)	sdk/w_t152_os_leaves.cpp	literal; no SDK name; neutral name from the call number; numeric syscall 0x4e	selftimed
+DisableIntcHandler	C07334	i32(u64 id)	sdk/w_t152_intc_leaves.cpp	literal; name of the port dispatcher's handler for this number; numeric syscall 0x5d	selftimed
+sceSifStopDma_C07335	C07335	i32()	sdk/w_t152_sif_gs_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x6b	selftimed
+Sce_Syscall6C_C07336	C07336	i32(u64 a0, u64 a1, u64 a2, u64 a3)	sdk/w_t152_os_leaves.cpp	literal; no SDK name; neutral name from the call number; numeric syscall 0x6c	selftimed
+TerminateThread_C07392	C07392	i32(u64 id)	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x25	selftimed
+iTerminateThread	C07393	i32(u64 id)	sdk/w_t152_os_leaves.cpp	literal; name of the port dispatcher's handler for this number; numeric syscall -0x26	selftimed
+PollSema_C07394	C07394	i32(u64 id)	sdk/w_t152_os_leaves.cpp	literal; SDK symbol database match (dossier name hint); numeric syscall 0x45	selftimed
+iPollSema	C07395	i32(u64 id)	sdk/w_t152_os_leaves.cpp	literal; name of the port dispatcher's handler for this number; numeric syscall -0x46	selftimed
+Game_InsertTaskGroupTreeNode_C06114	C06114	u64(u64 out, gptr<void> tree, u64 addLeft, u64 parent, gptr<const u32> key)	game/w_t153_task_group_insert.cpp	literal; descriptive name (allocation tag RA:CTaskGroup): _Rb_tree insert of a 0x14 byte node holding *key below parent (C00022), red-black rebalance, count; stores the node at *out; addLeft and parent are whole registers	
+Game_EraseTaskGroupTreeRange_C06115	C06115	void(gptr<void> tree, gptr<u32> first, gptr<const u32> last)	game/w_t153_task_group_erase.cpp	literal; descriptive name (allocation tag RA:CTaskGroup): _Rb_tree erase(first, last): whole-tree release (C06121, C00024) or per node successor, rebalance, C00024; *first advances in place	
+Libc_ieee754_acosf_C05488	C05488	f32(f32 x)	lib/w_t153_acosf.cpp	cleaned; SDK symbol database match __ieee754_acosf (fdlibm e_acosf.c)	
+Common_HashTableFind_C04470	C04470	u64(gptr<void> table, u64 key, u64 out)	common/w_t154_small.cpp	cleaned; descriptive name: chained hash table lookup through the table's hash and compare pointers (jalr, ga2::call); key and out are whole registers; returns 1 and stores the value at out when out != 0, else 0	
+Common_DestroyNodeVector_C00370	C00370	void(gptr<void> self, u32 flags)	common/w_t154_small.cpp	cleaned; descriptive name (common/repalloc.h): frees every node of the vector [+4,+8) (kind 4 nodes drop the reference at +0x24 through C00376), the vector block, and with bit 0 of flags the object	
+Common_ReleaseNodeRef_C00376	C00376	i32(u64 object)	common/w_t154_small.cpp	literal; descriptive name: decrements the count at +0x24; at <= 0 and a nonzero whole a0 runs C00370(object, 3); returns the new count	
+Sce_CarveMpegWork_C05266	C05266	u64(u64 mpeg, gptr<u32> area, u64 size, u64 align)	sdk/w_t154_mpeg.cpp	cleaned; descriptive name: aligned carve from the libmpeg work area {base, length, cursor}; overflow reports through _sceMpegError and returns 0; break 7 on align == 0	
+Game_RecordVectorInsertAux_C06454	C06454	void(gptr<void> self, gptr<void> position, gptr<const void> value)	common/w_t154_vectors.cpp	cleaned; descriptive name: vector<T>::insert_aux, 0x14 byte records on zettai and mugen-2 (C06228), 0x18 elsewhere (C06441), through C00022 / C00024	
+Game_PairVectorFillInsert_C06617	C06617	void(gptr<void> self, u64 position, u64 count, gptr<const void> value)	common/w_t154_vectors.cpp	cleaned; descriptive name: vector<8 byte element>::insert(position, count, value); count is a whole register	
+Common_AssignRecordVector36_C06546	C06546	u64(u64 self, u64 other)	common/w_t154_vectors.cpp	cleaned; descriptive name: vector<0x24 byte record>::operator=, returns self	
+Common_AssignRecordVector40_C06339	C06339	u64(u64 self, u64 other)	common/w_t154_vectors.cpp	cleaned; descriptive name: vector<0x28 byte record>::operator= (eigou-1 only), returns self	
+Game_PairTreeInsert_C06484	C06484	u64(u64 result, gptr<void> tree, u64 left, u64 parent, gptr<const void> key)	common/w_t154_vectors.cpp	cleaned; descriptive name: red-black node insertion, 8 byte value, signed first-word key	
+Libc_kernel_cos	C05494	u64(u64 x, u64 y)	lib/w_t154_kernel_cos.cpp	cleaned; SDK symbol database match: __kernel_cos (fdlibm k_cos.c) in soft double operations; mugen-1, eigou-1, eigou-2 only	
+Game_RecordTreeInsert_C06601	C06601	u64(u64 result, gptr<void> tree, u64 left, u64 parent, gptr<const void> key)	common/w_t154_vectors.cpp	cleaned; descriptive name: red-black node insertion, 0x108 byte value, signed first-word key	
+Libc_ieee754_powf	C05491	f32(f32 x, f32 y)	lib/w_t154_powf.cpp	cleaned; SDK symbol database match: __ieee754_powf (fdlibm e_powf.c, newlib form: huge |y| branch uses x - 1)	
+Game_EmitParticles_C03521	C03521	void(gptr<void> self)	game/w_t154_emitter.cpp	cleaned; descriptive name: particle emitter step: spawns a random count of particles from a free list with box, sphere, disc or two-disc shapes (VU0 macro mode, Axl_Sin/Cos, Vu0_ScaleVector)	
+Libc_fopen_C05626	C05626	gptr<void>(gptr<const char> path, gptr<const char> mode)	lib/w_t155_fopen.cpp	literal; descriptive name (newlib fopen): tail call of _fopen_r (C05625) with _impure_ptr	
+Game_ResetSlotCgLists_C06867	C06867	void(gptr<void> self)	game/w_t155_cg.cpp	literal; descriptive name: state 4 sets the slot objects model column 1 (C01669), hides the Cg lists +0xaf0 / +0xb14, resets +0xae8/+0xaec/+0xb38	
+Game_CallSlotHandler_C02380	C02380	u64(gptr<void> self)	game/w_t155_slots.cpp	literal; descriptive name: sibling of C02379: handler word from the second table word chosen by the slot result, jalr with self via ga2::call	
+Game_ResetSlotObjectLinks_C02927	C02927	i32()	game/w_t155_slots.cpp	literal; descriptive name: clears three words and sets each flagged slot object to link to itself (C07299; eigou-1 C02147), then C01669(game, 0)	
+Game_ResetSlotSelections_C07149	C07149	i32()	game/w_t155_slot_links.cpp	literal; descriptive name: resets the slot objects selection links and state words of the game object, then C01669 / C01664	
+Game_DirectionToRandomEntry_C01672	C01672	void(u32 unusedA0, gptr<void> out, gptr<void> self, i32 bias)	game/w_t155_target.cpp	literal; descriptive name: direction from the object vector to a random table entry (C02352), else C01673	
+Game_ResetSlotSelections_C02803	C02803	i32()	game/w_t155_slot_links_b.cpp	literal; descriptive name: the mugen-1 / eigou sibling of C07149	
+Common_VectorFillInsert16_C07270	C07270	void(gptr<void> self, gptr<void> pos, u64 count, gptr<const void> value)	common/w_t155_vector_insert.cpp	literal; descriptive name: fill insert into a vector of 16 byte elements (allocator source string common/repalloc.h)	
+Common_VectorFillInsert20_C06225	C06225	void(gptr<void> self, gptr<void> pos, u64 count, gptr<const void> value)	common/w_t155_vector_insert20.cpp	literal; descriptive name: fill insert into a vector of 20 byte elements (allocator source string common/repalloc.h)	
+Libgcc_divdi3	C06053	i64(i64 n, i64 d)	lib/w_t155_divdi3.cpp	cleaned; libgcc __divdi3 (SDK symbol database): signed quotient over Libgcc_udivdi3 with the divide trap	
+Libgcc_moddi3	C06054	i64(i64 n, i64 d)	lib/w_t155_divdi3.cpp	cleaned; libgcc __moddi3 (SDK symbol database): signed remainder over Libgcc_umoddi3 with the divide trap	

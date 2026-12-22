@@ -1,0 +1,26 @@
+name	zettai_addr	note	override
+Str_RepallocFile_C00370_t154	2d9c90	file string (common/repalloc.h) C00370 passes to the heap release	
+Heap_Default_t154	2b6420	default heap C00370 releases to	
+Str_MpegWorkOverflow_C05266_t154	2ee5f8	message C05266 passes to _sceMpegError	mugen-2=2f0298
+Label_Vec_C06454_t154	2cd160	label pointer C06454 passes to C00022	mugen-1=2e96e8,mugen-2=2cec80,eigou-1=2f7798,eigou-2=2ea798
+Str_File_C06454_t154	2e0f88	file string (common/repalloc.h) of C06454	mugen-1=2fe288,mugen-2=2e2c28,eigou-1=30c8d8,eigou-2=2ff6b8
+Label_Vec_C06617_t154	2cdb84	label pointer C06617 passes to C00022	mugen-1=2ea1b4,mugen-2=2cf6a4,eigou-1=2f82b4,eigou-2=2eb264
+Str_File_C06617_t154	2e6130	file string (common/repalloc.h) of C06617	mugen-1=3038c0,mugen-2=2e7dd0,eigou-1=312108,eigou-2=304d48
+Label_Vec_C06546_t154	2cd9ac	label pointer C06546 passes to C00022	mugen-1=2e9fd4,mugen-2=2cf4cc,eigou-1=2f80c4,eigou-2=2eb084
+Str_File_C06546_t154	2e4560	file string (common/repalloc.h) of C06546	mugen-1=301c30,mugen-2=2e6200,eigou-1=3102a0,eigou-2=303060
+Label_Tree_C06484_t154	2cd3ac	label pointer C06484 passes to C00022	mugen-1=2e98c8,mugen-2=2ceecc,eigou-1=2f7978,eigou-2=2ea978
+Str_File_C06484_t154	2e2dd8	file string (common/repalloc.h) of C06484	mugen-1=300348,mugen-2=2e4a78,eigou-1=30e8e8,eigou-2=301778
+Label_Vec_C06339_t154	-	label pointer C06339 (eigou-1 only) passes to C00022	eigou-1=2f7050
+Str_File_C06339_t154	-	file string of C06339 (eigou-1 only)	eigou-1=309fe0
+Dbl_KernelCos_C6_t154	-	fdlibm __kernel_cos coefficient C6	mugen-1=5028b8,eigou-1=511128,eigou-2=503d48
+Dbl_KernelCos_C5_t154	-	fdlibm __kernel_cos coefficient C5	mugen-1=5028c0,eigou-1=511130,eigou-2=503d50
+Dbl_KernelCos_C4_t154	-	fdlibm __kernel_cos coefficient C4	mugen-1=5028c8,eigou-1=511138,eigou-2=503d58
+Dbl_KernelCos_C3_t154	-	fdlibm __kernel_cos coefficient C3	mugen-1=5028d0,eigou-1=511140,eigou-2=503d60
+Dbl_KernelCos_C2_t154	-	fdlibm __kernel_cos coefficient C2	mugen-1=5028d8,eigou-1=511148,eigou-2=503d68
+Dbl_KernelCos_C1_t154	-	fdlibm __kernel_cos coefficient C1	mugen-1=5028e0,eigou-1=511150,eigou-2=503d70
+Label_Tree_C06601_t154	2cdb20	label pointer C06601 passes to C00022	mugen-1=2ea150,mugen-2=2cf640,eigou-1=2f8250,eigou-2=2eb200
+Str_File_C06601_t154	2e5928	file string (common/repalloc.h) of C06601	mugen-1=303028,mugen-2=2e75c8,eigou-1=311868,eigou-2=3044a8
+Flt_Powf_Huge_t154	4e4a74	the huge constant __ieee754_powf returns on overflow of a huge exponent	mugen-1=5024b4,mugen-2=4e6714,eigou-1=510d24,eigou-2=503944
+Flt_Powf_Bp_t154	4e49f0	bp[2] of __ieee754_powf	mugen-1=502430,mugen-2=4e6690,eigou-1=510ca0,eigou-2=5038c0
+Flt_Powf_DpH_t154	4e49f8	dp_h[2] of __ieee754_powf	mugen-1=502438,mugen-2=4e6698,eigou-1=510ca8,eigou-2=5038c8
+Flt_Powf_DpL_t154	4e4a00	dp_l[2] of __ieee754_powf	mugen-1=502440,mugen-2=4e66a0,eigou-1=510cb0,eigou-2=5038d0

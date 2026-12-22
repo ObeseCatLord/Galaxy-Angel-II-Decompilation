@@ -14,6 +14,34 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w44 adds 98 functions from five slices: t151 (the printf family: `Libc_printf` C05648, `Libc_vfprintf`,
+`Libc___sbprintf`, `Libc__vfprintf_r` C05686, a mutual-call group translated as one unit), t152 (67 libkernel leaves; their
+call numbers were checked against the ELF words, 295 of 295 sites), t153 (task group tree insert C06114 and range erase
+C06115, `__ieee754_acosf`), t154 (13: hash find, node vector and reference release C00370/C00376, MPEG work carving,
+record vector and tree templates, `__kernel_cos`, `__ieee754_powf`, the particle emitter C03521) and t155 (11: `fopen`, Cg
+and slot resets, slot handlers, `__divdi3`, `__moddi3`, vector fill inserts, C01672 with its divide trap). Gate scan,
+five-disc binding comparison and 30,621,238 unit checks with 0 failures on runtime ccb3529.
+
+- **Address bug fixed (9edb255):** C02379's handler table was wrong on mugen-2 (0x2ceee8 for 0x2cee98). A unit test cannot
+  see this: it builds its table at the same constant. `coord/audit_data.py` now compares every kData_ address with the
+  addresses the function's own machine code builds, on every disc; `coord/integrate.sh` runs it before each gate (8,485
+  uses, no other mismatch).
+- **Unit suite 652 s -> 181 s:** `tools/run_tests.sh` runs the five discs as parallel processes (`GA2T_DISC`), and the test
+  arena is cleared by dropping its pages. Same check counts, disc by disc.
+- **Left for w45:** the ten kernel calls that block or switch threads (_Exit, _StartThread, ExitThread, ExitDeleteThread,
+  ChangeThreadPriority, RotateThreadReadyQueue, SleepThread, SuspendThread, _iSuspendThread, WaitEventFlag). The runtime
+  hook handleNativeSchedulerSyscall takes any call number; its enum is only a list of names.
+- **Check in the 75% batch:** C06454 reads the inserted value before duplicating the last record (the original after; only
+  matters if the value lies in the vector's unused slot); C06115 is void while the original leaves varying v0; the shared
+  vector templates divide where the original shifts and multiplies (differs on a malformed vector only). Kernel leaves
+  cannot be fully replayed by lockstep.
+- **printf quirks kept:** `ll` and `q` set a flag nothing tests, so `%lld` reads 32 bits; `%p` prints sign-extended.
+- **Kernel numbers the port does not implement** (forwarded unchanged; the runtime logs and returns 0): 0x06, 0x07, 0x0d,
+  0x0e, 0x4e, 0x6b, 0x6c, 0x7b.
+- **Not attempted (budget):** C04239 (2,392-byte leaf, four code variants).
+
+## Previous offline integration
+
 Wave w43 adds 58 functions from five slices: t146 (10: shifted static delegates C06267/C06292..C06298, sway record step
 C01852, slot objects and tree queues C01669, `Libc_fopen_r` C05625, `sceMpegDemuxPssRing` C05282), t147 (12: slot 0x48/0x50
 broadcasts, entry strings, values and starts, listed object updates and calls, `CUnitOldCrest::vfn_10`, `CUnitFriend::vfn_11`
@@ -1792,10 +1820,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 4147 of 7380 (56.19%) |
-| Native code bytes | 30.35% |
+| Native functions | 4245 of 7380 (57.52%) |
+| Native code bytes | 31.73% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w43 (t146 to t150: 58 natives - static and shifted delegates, sway record step, slot object and tree queues, fopen_r, sceMpegDemuxPssRing, slot broadcasts, entry strings and values, listed object updates, unit vfns and timers, holder release, CGalaxyAngel2 type info, heap and pool init, STSF relocation, pointer rebases, CObj3dBase vfn_2, slot handlers and records, script string skips, slot word copies, iReleaseTimerAlarm, hex digits, child to owner links), 2026-12-21 |
+| Last merged wave | w44 (t151 to t155: 98 natives - the printf family (printf, vfprintf, __sbprintf, _vfprintf_r), 67 libkernel leaves, task group tree insert and range erase, acosf, powf, kernel_cos, divdi3, moddi3, fopen, hash find, node vectors, record vector and tree templates, particle emitter, slot handlers and resets), 2026-12-21 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
