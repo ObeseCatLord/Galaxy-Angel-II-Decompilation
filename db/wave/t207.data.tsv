@@ -1,0 +1,52 @@
+name	zettai_addr	note	override
+Ptr_BgmOwner_t207	2b68f0	C03785 object the fade is applied to	
+Word_CdStReady_t207	2cfc20	C05110 word cleared before the stream starts	
+Word_CdStBuffer_t207	-	C05110 eigou-1 preallocated IOP buffer	eigou-1=2fa17c
+Str_MpegVertical_t207	2ee8a8	vertical size > 2800	
+Data_MpegIntraMatrix_t207	2d1ac0	C05319 default intra matrix	
+Data_MpegNonIntraMatrix_t207	2d1b00	C05319 default non-intra matrix	
+Obj_AxlMs_t207	7f6400	C04416 multistream state	
+Str_AxlMsErrorHead_t207	2e88e8	ERROR: %s: 	
+Str_AxlMsPauseName_t207	2e88f8	AxlMsPauseSystem	
+Str_AxlMsCantPause_t207	2e8910	can't pause(OPENING=%d READING=%d)	
+Str_AxlMsAssert_t207	2e8640	ASSERT: %s:%u: %s: EXPR='%s'	
+Str_AxlMsFile_t207	2e8880	multistream/axl_ms.c	
+Str_AxlMsPlayName_t207	2e8d90	AxlMsAudioPlayFSB	
+Str_AxlMsExprCh_t207	2e8da8	pStream->m_iStreamCh >= 0	
+Str_AxlMsExprHeader_t207	2e8dc8	pSB->m_pHeaderBuffer != NULL	
+Str_AxlMsExprNo_t207	2e8de8	iNo >= 0	
+Str_AxlMsNotBank_t207	2e8df8	C04429 second line for a bank of the wrong kind	
+Str_AxlMsBadNo_t207	2e8e08	C04429 line for an index out of range	
+Word_BankNone_t207	-	C02681-3 key value meaning no bank	mugen-1=509248,eigou-1=517ad0,eigou-2=50a6c8
+Word_ModelColorA_t207	-	C03096 word copied into the new object	mugen-1=509380,eigou-1=517c08,eigou-2=50a800
+Word_ModelColorB_t207	-	C03120 word copied into the new object	mugen-1=5093a0,eigou-1=517c28,eigou-2=50a820
+Vtbl_TreeBase_t207	-	C03195 vtable at +8	mugen-1=2f2388,eigou-1=3005c8,eigou-2=2f3448
+Vtbl_TreeSecond_t207	-	C03195 vtable at +0x2c	mugen-1=2f23b0,eigou-1=3005f0,eigou-2=2f3470
+Vtbl_TreeThird_t207	-	C03195 vtable at +0x24	mugen-1=2f23c8,eigou-1=300608,eigou-2=2f3488
+Str_MapViewCamera_t207	-	MAPVIEW_CAMERA	mugen-1=2fd350,eigou-1=30b980,eigou-2=2fe780
+Str_Fovv_t207	-	FOVV	mugen-1=2fd360,eigou-1=30b990,eigou-2=2fe790
+Str_Nearz_t207	-	NEARZ	mugen-1=2fd368,eigou-1=30b998,eigou-2=2fe798
+Str_Farz_t207	-	FARZ	mugen-1=2fd370,eigou-1=30b9a0,eigou-2=2fe7a0
+Str_RearViewCamera_t207	-	REARVIEW_CAMERA	mugen-1=2fd378,eigou-1=30b9a8,eigou-2=2fe7a8
+Str_CockpitViewCamera_t207	-	COCKPITVIEW_CAMERA	mugen-1=2fd388,eigou-1=30b9b8,eigou-2=2fe7b8
+Str_CameraViewCamera_t207	-	CAMERAVIEW_CAMERA	mugen-1=2fd3a0,eigou-1=30b9d0,eigou-2=2fe7d0
+Str_DemoViewCamera_t207	-	DEMOVIEW_CAMERA	mugen-1=2fd3b8,eigou-1=30b9e8,eigou-2=2fe7e8
+Str_HyperWeaponCamera_t207	-	HYPERWEAPON_CAMERA	mugen-1=2fd3c8,eigou-1=30b9f8,eigou-2=2fe7f8
+Word_McState_t207	2bca88	C00953 state, 1-based	mugen-1=2d8f88,mugen-2=2be588,eigou-1=2e7008,eigou-2=2da008
+Word_McInfo_t207	2bca90	C00953 card info words +0 type, +4 free, +8 format, +0xc.. copies	mugen-1=2d8f90,mugen-2=2be590,eigou-1=2e7010,eigou-2=2da010
+Word_McIndex_t207	2bcab0	C00953 record index	mugen-1=2d8fb0,mugen-2=2be5b0,eigou-1=2e7030,eigou-2=2da030
+Word_McFd_t207	2bcab4	C00953 open file, -1 none	mugen-1=2d8fb4,mugen-2=2be5b4,eigou-1=2e7034,eigou-2=2da034
+Word_McBuffer_t207	2bcab8	C00953 write buffer	mugen-1=2d8fb8,mugen-2=2be5b8,eigou-1=2e7038,eigou-2=2da038
+Obj_McBlock_t207	2bcca0	C00953 block of the save manager	mugen-1=2d91a0,mugen-2=2be7a0,eigou-1=2e7220,eigou-2=2da248
+Word_McSize_t207	2bce78	C00953 record size	mugen-1=2d9378,mugen-2=2be978,eigou-1=2e73f8,eigou-2=2da420
+Ptr_McEntries_t207	2bce94	C00953 36-byte directory names	mugen-1=2d9394,mugen-2=2be994,eigou-1=2e7414,eigou-2=2da43c
+Ptr_McRecords_t207	2bcea0	C00953 48-byte records	mugen-1=2d93a0,mugen-2=2be9a0,eigou-1=2e7420,eigou-2=2da448
+Str_McRoot_t207	2dc8c8	C00953 entry-space path	mugen-1=2f90e8,mugen-2=2de448,eigou-1=307368,eigou-2=2fa338
+Str_McRootDir_t207	2dc8d0	C00953 directory pattern	mugen-1=2f90f0,mugen-2=2de450,eigou-1=307370,eigou-2=2fa340
+Buf_McDirTable_t207	7ea400	C00953 directory result	mugen-1=507f40,mugen-2=7ec080,eigou-1=5167c0,eigou-2=5093c0
+Buf_McDirSingle_t207	7ea900	C00953 single directory result	mugen-1=508440,mugen-2=7ec580,eigou-1=516cc0,eigou-2=5098c0
+Word_McEntryNo_t207	7ea940	C00953	mugen-1=508480,mugen-2=7ec5c0,eigou-1=516d00,eigou-2=509900
+Word_McRecordNo_t207	7ea944	C00953	mugen-1=508484,mugen-2=7ec5c4,eigou-1=516d04,eigou-2=509904
+Str_McDeleteName_t207	7ead58	C00953 name passed to sceMcDelete	mugen-1=5088a0,mugen-2=7ec9d8,eigou-1=517120,eigou-2=509d20
+Obj_McWriteInfo_t207	7eae58	C00953 +0x10c buffer, +0x110 size, +0xc name	mugen-1=5089a0,mugen-2=7ecad8,eigou-1=517220,eigou-2=509e20
+Ptr_McOtherName_t207	-	C00953 name of the B/C only directory query	mugen-1=508884,eigou-1=517104,eigou-2=509d04

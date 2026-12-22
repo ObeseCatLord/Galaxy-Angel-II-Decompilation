@@ -1,0 +1,26 @@
+name	zettai_addr	note	override
+Vtbl_OldCrest_t205	2d5308	CUnitOldCrest table stored at +8 (C02006, C02007)	mugen-1=2f1a40,mugen-2=2d6e50,eigou-1=2ffc00,eigou-2=2f2b00
+Vtbl_OldCrestB_t205	2d5380	CUnitOldCrest table stored at +0x24	mugen-1=2f1ac8,mugen-2=2d6ec8,eigou-1=2ffc98,eigou-2=2f2b88
+Vtbl_OldCrestC_t205	2d5368	CUnitOldCrest table stored at +0x2c	mugen-1=2f1ab0,mugen-2=2d6eb0,eigou-1=2ffc80,eigou-2=2f2b70
+Vtbl_Flyer_t205	2d5398	COCTrickFlyer table stored at +8 (C02013)	mugen-1=2f1ae0,mugen-2=2d6ee0,eigou-1=2ffcb0,eigou-2=2f2ba0
+Vtbl_FlyerB_t205	2d53d8	COCTrickFlyer table stored at +0x24	mugen-1=2f1b20,mugen-2=2d6f20,eigou-1=2ffcf0,eigou-2=2f2be0
+Vtbl_FlyerC_t205	2d53c0	COCTrickFlyer table stored at +0x2c	mugen-1=2f1b08,mugen-2=2d6f08,eigou-1=2ffcd8,eigou-2=2f2bc8
+Word_FlyerIndex_t205	2ccfe8	index of the record C02013 takes from the holder's table	mugen-1=2e9570,mugen-2=2ceb08,eigou-1=2f7620,eigou-2=2ea620
+Ptr_Holder_t205	2cca6c	pointer to the scene object holder (C02013, C02418, C02721, C06908, C06993)	mugen-1=2e8fbc,mugen-2=2ce58c,eigou-1=2f7070,eigou-2=2ea06c
+Ptr_Scene_t205	2b6640	pointer to the manager whose word +0xc C01002 reads	mugen-1=2d2b40,mugen-2=2b8140,eigou-1=2e0bc0,eigou-2=2d3bc0
+Word_TextFd_t205	2b64dc	file descriptor C00168 writes to; the next word points at the second string	mugen-1=2d29dc,mugen-2=2b7fdc,eigou-1=2e0a5c,eigou-2=2d3a5c
+Obj_DelayedRecords_t205	2b6490	delayed record list C00297 expires	mugen-1=2d2990,mugen-2=2b7f90,eigou-1=2e0a10,eigou-2=2d3a10
+Word_FrameState_t205	2b6638	doubleword C00297 stores the state read before the display flip in	mugen-1=2d2b38,mugen-2=2b8138,eigou-1=2e0bb8,eigou-2=2d3bb8
+Word_CdStreamError_t205	2cfc20	sceCdStRead error word (C05111, C05116)	mugen-1=2ec220,mugen-2=2d1720,eigou-1=2fa320,eigou-2=2ed2e0
+Str_StreamDefaultDevice_t205	2edb40	device prefix C05111 puts before a path without one (6 bytes)	mugen-1=30b2e0,mugen-2=2ef7e0,eigou-1=319b50,eigou-2=30c770
+Str_StreamCdDevice_t205	2edb18	device name C05111 compares the prefix with	mugen-1=30b2b8,mugen-2=2ef7b8,eigou-1=319b28,eigou-2=30c748
+Str_StreamPathFormat_t205	2edb38	format joining device and path (C05111)	mugen-1=30b2d8,mugen-2=2ef7d8,eigou-1=319b48,eigou-2=30c768
+State_AxlMs_t205	7f6400	multistream state: +0x1a8 entries, +0x1ac count, +0x1b0 flag	mugen-1=513f40,mugen-2=7f8080,eigou-1=5227c0,eigou-2=5153c0
+Str_MsGetInfoHandle_t205	2e88b0	C04428 message A	mugen-1=306040,mugen-2=2ea550,eigou-1=3148b0,eigou-2=3074d0
+Str_MsOpenFailed_t205	2e8a50	C04428 open failed format	mugen-1=3061e0,mugen-2=2ea6f0,eigou-1=314a50,eigou-2=307670
+Str_MsErrorHead_t205	2e88e8	C04428 error head format	mugen-1=306078,mugen-2=2ea588,eigou-1=3148e8,eigou-2=307508
+Str_MsGetInfoName_t205	2e8b98	function name printed in the head	mugen-1=306328,mugen-2=2ea838,eigou-1=314b98,eigou-2=3077b8
+Str_MsNoHandle_t205	2e8b28	C04428 unknown handle format	mugen-1=3062b8,mugen-2=2ea7c8,eigou-1=314b28,eigou-2=307748
+Str_MsLongName_t205	2e8d78	C04428 file name too long format	mugen-1=306508,mugen-2=2eaa18,eigou-1=314d78,eigou-2=307998
+Str_MpegSliceError_t205	2ee7b0	_slice0 error message	mugen-1=30bf50,mugen-2=2f0450,eigou-1=31a7c0,eigou-2=30d3e0
+Tbl_RangeCells_t205	-	four (x, y) float pairs of C06908	zettai=2cd1f8,mugen-2=2ced18

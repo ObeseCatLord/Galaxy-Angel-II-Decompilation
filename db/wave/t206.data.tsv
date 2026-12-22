@@ -1,0 +1,64 @@
+name	zettai_addr	note	override
+Word_CdStStop_t206	2d1934	C05226 cleared word	
+Buf_CdStMode_t206	825cd8	C05226 mode block	
+Sif_ClientSdRemote_t206	825d80	C05232 RPC client	
+Str_SdRemoteBindFailed_t206	2ee400	C05232 message	
+Word_SdRemoteA_t206	2d1938	C05232 cleared word	
+Word_SdRemoteB_t206	2d193c	C05232 cleared word	
+Sif_ClientIopHeap_t206	833c80	C05927 RPC client	
+Word_IopHeapReady_t206	2d25d4	C05927 cleared word	
+Table_PadSend_t206	825790	C05171 per port/slot block (table of 0x70 byte ports)	
+Word_PadVerbose_t206	2cfd14	C05171 message switch	
+Str_PadSendFailed_t206	2edf70	C05171 message	
+Table_MsSlotMask_t206	7f6400	C04443 64-bit slot mask; count word at +0x10	
+Buf_SndThreadState_t206	2cec40	C04274 words +0x14 running, +0x18	
+Word_SndStack_t206	7edfc0	C04274 stack word, thread id at +4	mugen-1=50bb00,mugen-2=7efc40,eigou-1=51a380,eigou-2=50cf80
+Word_SndGuard_t206	2ce3e4	C04274 initialised marker	
+Word_SndRingIndex_t206	2ce3e0	C04274 ring index	
+Half_SndMode_t206	2ce120	C04274 halfword 1 = verbose instead of ring	
+Buf_SndRing_t206	7ec200	C04274 halfword ring	
+Str_SndAlready_t206	2e6980	C04274 message	
+Str_SndAlreadyId_t206	2e69a8	C04274 message	
+Str_SndAlreadyEnd_t206	2e69d0	C04274 message	
+Str_SndRingA_t206	2e6b20	C04274 message	
+Str_SndRingB_t206	2e6b38	C04274 message	
+Str_SndNoThreadA_t206	2e7c50	C04274 message	mugen-1=3053e0,mugen-2=2e98f0,eigou-1=313c48,eigou-2=306870
+Str_SndNoThreadB_t206	2e7c70	C04274 message	mugen-1=305400,mugen-2=2e9910,eigou-1=313c68,eigou-2=306890
+Str_MsAssertFmt_t206	2e8640	C04430 assert format	
+Str_MsAssertFile_t206	2e8880	C04430 assert file	
+Str_MsFunction_t206	2e8e20	C04430 function name	
+Str_MsExprStream_t206	2e8e40	C04430 assert 0xb27	
+Str_MsExprSlot_t206	2e8e60	C04430 assert 0xb28	
+Str_MsExprChannel_t206	2e8e70	C04430 assert 0xb29	
+Str_MsExprHeader_t206	2e8dc8	C04430 assert 0xb2a	
+Str_MsWarnFmt_t206	2e88e8	C04430 warning format	
+Str_MsNotOpened_t206	2e8e90	C04430 message	
+Str_MsNot2ch_t206	2e8ea0	C04430 message	
+Str_MsSmall_t206	2e8eb0	C04430 message	
+Str_ShotWarnFmt_t206	2e9d88	C04656 warning format	
+Str_ShotOpenFailed_t206	2e9d98	C04656 message	
+Str_ShotOpenPath_t206	2e9da8	C04656 message with path	
+Str_ShotExecFailedA_t206	2e9db8	C04656 message	
+Str_ShotExecFailedB_t206	2e9dd0	C04656 message	
+Word_ShotCounter_t206	2cef78	C04656 file number	
+Str_ShotNameFmt_t206	2e9df0	C04656 sprintf format	
+Str_ShotPrefix_t206	2ceef8	C04656 path prefix	
+Str_ShotInfo_t206	2e9e08	C04656 message	
+Str_ShotDone_t206	2e9e38	C04656 message	
+Str_LoadCdrom_t206	2edb18	C05117 string	
+Str_LoadVersionNone_t206	2edb20	C05117 string	
+Str_LoadVersion_t206	2edb28	C05117 string	
+Str_LoadFmtCd_t206	2edb30	C05117 string	
+Str_LoadFmtJoin_t206	2edb38	C05117 string	
+Str_LoadDevice_t206	2edb40	C05117 string	
+Float_ClawScale_t206	2cd90c	C03048 word copied to +0xa4	
+Vtbl_ClawA_t206	2d5b58	C03048 vtable at +8	
+Vtbl_ClawB_t206	2d5b98	C03048 vtable at +0x24	
+Vtbl_ClawC_t206	2d5b80	C03048 vtable at +0x2c	
+Vtbl_SlgModelA_t206	2d4e90	C01860/C06831 vtable at +8	
+Vtbl_SlgModelB_t206	2d4ed0	C01860/C06831 vtable at +0x24	
+Vtbl_SlgModelC_t206	2d4eb8	C01860/C06831 vtable at +0x2c	
+Word_SlgModelCount_t206	2bceb8	C01860/C06831 object count	
+Ptr_SlgModelTable_t206	4e659c	C01860/C06831 table of 0x10 byte vectors	
+Ptr_Root_t206	2cca6c	C01860/C06831/C02199/C02604/C02613 game root pointer	
+Table_QuadPoints_t206	-	C02199 four x,y pairs	mugen-1=2e9780,eigou-1=2f7830,eigou-2=2ea830

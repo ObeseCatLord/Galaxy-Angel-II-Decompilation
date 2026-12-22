@@ -1,0 +1,25 @@
+name	zettai_addr	note	override
+Word_ObjSerial_t209	2bceb8	serial number of the model objects	mugen-1=2d93b8,mugen-2=2be9b8,eigou-1=2e7438,eigou-2=2da460
+Vtbl_Obj8_t209	2d4e90	vtable at +8 of the task object	mugen-1=2f1588,mugen-2=2d69d8,eigou-1=2ff718,eigou-2=2f2648
+Vtbl_Obj2C_t209	2d4eb8	vtable at +0x2c	mugen-1=2f15b0,mugen-2=2d6a00,eigou-1=2ff740,eigou-2=2f2670
+Vtbl_Obj24_t209	2d4ed0	vtable at +0x24	mugen-1=2f15c8,mugen-2=2d6a18,eigou-1=2ff758,eigou-2=2f2688
+Vtbl_Record_t209	2d3f28	vtable at +0x1c of the 0x28 byte record	mugen-1=2f0528,mugen-2=2d5a28,eigou-1=2fe628,eigou-2=2f15e8
+Ptr_ModelSystem_t209	2b6640	pointer to the model system	mugen-1=2d2b40,mugen-2=2b8140,eigou-1=2e0bc0,eigou-2=2d3bc0
+Ptr_Owner_t209	2cca6c	pointer to the owner of the model pools and the CG manager	mugen-1=2e8fbc,mugen-2=2ce58c,eigou-1=2f7070,eigou-2=2ea06c
+Ptr_AnimTable_t209	4e6598	word C01847 loads as the table of 0x10 byte groups	mugen-1=504120,mugen-2=4e8218,eigou-1=5129a0,eigou-2=5055a0
+Ptr_VoiceSelf_t209	2b68e0	object pointer passed to C00664 (C03764, eigou-1)	mugen-1=2d2de0,mugen-2=2b83e0,eigou-1=2e0e60,eigou-2=2d3e60
+Word_BankSlotNone_t209	7eb6d8	bank slot value that needs no release (C02678/C02679)	mugen-1=509248,mugen-2=7ed368,eigou-1=517ad0,eigou-2=50a6c8
+Word_SndCmd_t209	2ce3e4	pending IOP sound command number, -1 none	
+Word_SndCmdCount_t209	2ce3e0	halfwords queued for the pending command	
+Half_SndCmdFull_t209	2ce120	halfword: the command buffer is full	
+Buf_SndCmdData_t209	7ec200	halfwords of the pending command	
+Byte_SndFlag_t209	2ce12a	byte set to 1 by C04355	
+Word_SndLastValue_t209	2cdc4c	word that receives the argument of C04355	
+Str_SndStartError_t209	2e6980	SOUND_StartCommand error	
+Str_SndStartPrevious_t209	2e69a8	previous command not completed	
+Str_SndStartMustEnd_t209	2e69d0	end it with SOUND_EndCommand	
+Str_SndAddLongError_t209	2e6b68	Error: SOUND_AddLongData	
+Str_SndAddFull_t209	2e6b38	RPC buffer full	
+State_Ms_t209	7f6400	multistream state: +0x1a8 entries, +0x1b4 stream, +0x1d0 pending entry, +0x1e8 start ticks	mugen-1=513f40,mugen-2=7f8080,eigou-1=5227c0,eigou-2=5153c0
+Tbl_SpritePointsA_t209	2cd3b0	seven x,y pairs of C02607	mugen-1=2e98d0,mugen-2=2ceed0,eigou-1=2f7980,eigou-2=2ea980
+Tbl_SpritePointsB_t209	2cd3e8	seven x,y pairs of C02616	mugen-1=2e9908,mugen-2=2cef08,eigou-1=2f79b8,eigou-2=2ea9b8

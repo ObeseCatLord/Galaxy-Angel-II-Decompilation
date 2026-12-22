@@ -5044,3 +5044,125 @@ sceWrite	C05903	i32(u64 fd, gptr<const void> buffer, i64 size)	sdk/w_t200_stdio.
 Sce_ScreamSendCommand_C05449	C05449	i32(u32 command, i64 size, gptr<const u8> data, u64 callback, u64 userData)	sdk/w_t200_scream.cpp	literal; queues a sound driver command	
 _extensionAndUserData	C05326	u32(gptr<void> decoder)	sdk/w_t200_mpegext.cpp	literal; libmpeg extension and user data walk	
 Game_DrawPortraitWindow_C03290	C03290	void(gptr<void> self)	game/w_t200_portraitwin.cpp	literal; draws the framed portrait window	
+Common_DrawSjisTextNoOutline_C00288	C00288	f32(u32 target, i32 size, u32 color, gptr<const u8> text, f32 x, f32 y)	common/w_t205_small.cpp	cleaned	
+Common_VoiceMgrReset_C00656	C00656	i32(gptr<void> self)	common/w_t205_small.cpp	cleaned	
+Common_BgmMgrReset_C00691	C00691	void(gptr<void> self)	common/w_t205_small.cpp	cleaned	
+Common_BgmMgrStop_C00705	C00705	void(gptr<void> self, f32 fadeTime)	common/w_t205_small.cpp	cleaned	
+Common_ScreamBankCommand_C00793	C00793	void(gptr<void> self, i64 command)	common/w_t205_small.cpp	cleaned	
+Common_WriteTextAndSuffix_C00168	C00168	i32(gptr<const char> text)	common/w_t205_small.cpp	cleaned	
+Common_AddDisplayRect_C00582	C00582	gptr<void>(gptr<void> list, u32 color, u64 value, f32 x0, f32 y0, f32 x1, f32 y1)	common/w_t205_small.cpp	cleaned	
+Common_DrawSpriteList_C00557	C00557	void(gptr<void> list)	common/w_t205_small.cpp	cleaned	
+Common_FrameEnd_C00297	C00297	i32(gptr<void> self)	common/w_t205_frameend.cpp	cleaned	
+Sce_ScreamCommand11_C05412	C05412	i32(u32 value)	sdk/w_t205_scream.cpp	cleaned	
+Sce_ScreamCommandF_C05420	C05420	i32(u32 value)	sdk/w_t205_scream.cpp	cleaned	
+Sce_ScreamCommand10_C05421	C05421	i32(u32 value)	sdk/w_t205_scream.cpp	cleaned	
+Sce_ScreamCommand1D_C05438	C05438	i32(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u64 callback, u64 userData)	sdk/w_t205_scream.cpp	cleaned	
+Libc_abort_C05615	C05615	void()	sdk/w_t205_scream.cpp	cleaned	
+Sce_StreamFileOpen_C05111	C05111	i32(gptr<void> self, gptr<const char> path, i32 offset, u32 mode)	sdk/w_t205_stream.cpp	cleaned	
+Sce_StreamFileRead_C05116	C05116	i32(gptr<void> self, gptr<void> buffer, i64 size, u64 mode)	sdk/w_t205_stream.cpp	cleaned	
+Axl_MsMakeRequest_C04428	C04428	i32(gptr<void> out, gptr<const char> path, u32 count, u64 offset)	sdk/w_t205_stream.cpp	cleaned	
+_slice0	C05296	i32(gptr<void> dec, i32 limit)	sdk/w_t205_mpeg.cpp	literal; program/SDK symbol name	
+_pictureHeader	C05321	i32(gptr<void> dec)	sdk/w_t205_mpeg.cpp	literal; program/SDK symbol name	
+CUnitOldCrest::CUnitOldCrest	C02006	void(gptr<void> self)	game/w_t205_units.cpp	literal; program/SDK symbol name	
+CUnitOldCrest::vfn_1	C02007	void(gptr<void> self, u32 flags)	game/w_t205_units.cpp	literal; program/SDK symbol name	
+COCTrickFlyer::COCTrickFlyer	C02013	void(gptr<void> self, u32 second, gptr<void> target, u32 first, u64 reverse)	game/w_t205_units.cpp	literal; program/SDK symbol name	
+Game_AddRangeCellPanel_C06908	C06908	void(gptr<void> self)	game/w_t205_effects.cpp	cleaned	
+Game_UpdateEffectParts_C06993	C06993	void(gptr<void> self, f32 delta)	game/w_t205_effects.cpp	cleaned	
+Game_UpdateEffectParts_C02418	C02418	void(gptr<void> self, f32 delta)	game/w_t205_effects.cpp	cleaned	
+Game_StepCameraMode_C02721	C02721	void(f32 delta, gptr<void> self)	game/w_t205_effects.cpp	cleaned	
+Game_DrawBackgroundClumps_C01002	C01002	void(gptr<void> self)	game/w_t205_draw.cpp	cleaned	
+Game_BuildHexagonPanel_C01268	C01268	void(gptr<void> self)	game/w_t205_draw.cpp	cleaned	
+Game_ComposeLayeredTexture_C01617	C01617	gptr<void>(gptr<void> self)	game/w_t205_draw.cpp	cleaned	
+Sce_ScreamCommand4_C05391	C05391	i32(u32 value, u64 callback, u64 userData)	sdk/w_t207_scream.cpp	literal; Scream command 4	
+Sce_ScreamCommand27_C05447	C05447	i32(u32 value, u64 callback, u64 userData)	sdk/w_t207_scream.cpp	literal; Scream command 0x27	
+Sce_ScreamCommand16_C05403	C05403	i32(u32 first, u32 second, u64 callback, u64 userData)	sdk/w_t207_scream.cpp	literal; Scream command 0x16	
+Sce_ScreamCommand37_C05399	C05399	i32(u32 value)	sdk/w_t207_scream.cpp	literal; Scream command 0x37	
+Sce_ScreamCommand46_C05462	C05462	i32(u32 first, u32 second)	sdk/w_t207_scream.cpp	literal; Scream command 0x46	
+Common_DrawAlignedSjisTextFormatted_C00280	C00280	f32(u32 target, i32 size, u32 color, u32 outline, u32 flags, gptr<const char> format, u64 a6, u64 a7, f32 x, f32 y, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18, f32 f19)	common/w_t207_text.cpp	literal; variadic text draw	
+Game_FadeBgmByKind_C03785	C03785	i32(u32 unused0, u32 unused1, u64 busy, i64 kind, gptr<i32> values)	game/w_t207_small.cpp	literal; fades the sound volume pair	
+Game_StepHexagonMorph_C01270	C01270	void(gptr<void> self, f32 delta)	game/w_t207_small.cpp	literal; steps and redraws the hexagon morph	
+Game_DrawCenteredTexture_C04207	C04207	void(u32 unused, gptr<void> record, f32 alpha)	game/w_t207_small.cpp	literal; textured quad around a centre	
+Game_EnsureShotObject_C03046	C03046	void(gptr<void> self)	game/w_t207_small.cpp	literal; makes the shot object once	
+Game_HideListsReleaseBanks_C02681	C02681	i32(gptr<void> self)	game/w_t207_small.cpp	literal; hides CG lists and releases bank slots	
+Game_HideListsReleaseBanks_C02682	C02682	i32(gptr<void> self)	game/w_t207_small.cpp	literal; hides CG lists and releases bank slots	
+Game_HideListsReleaseBanks_C02683	C02683	i32(gptr<void> self)	game/w_t207_small.cpp	literal; hides CG lists and releases bank slots	
+Sce_CdStreamStatIfOwned_C05107	C05107	i32(gptr<void> self)	sdk/w_t207_cd.cpp	literal; stream status unless busy	
+Sce_CdStreamStart_C05110	C05110	i32(gptr<void> self, u32 lbn, u32 value)	sdk/w_t207_cd.cpp	literal; starts the CD stream	
+_sequenceHeader	C05319	void(gptr<void> decoder)	sdk/w_t207_mpeg.cpp	literal; libmpeg sequence header	
+Sce_MpegReadGroupHeader_C05320	C05320	u32(gptr<void> decoder)	sdk/w_t207_mpeg.cpp	literal; libmpeg group of pictures header	
+AxlMsPauseSystem	C04416	i32(u64 pause, u64 how)	lib/w_t207_ms.cpp	literal; multistream pause and resume	
+AxlMsAudioPlayFSB	C04429	i32(gptr<void> stream, gptr<void> bank, i64 number, u32 left, u32 right, u32 voice, u64 mode)	lib/w_t207_ms.cpp	literal; plays a bank entry on a stream	
+Game_CreateSpriteTask8C_C02775	C02775	gptr<void>()	game/w_t207_create.cpp	literal; model sprite task of group 0x8C	
+Game_ConstructTreeChild_C03195	C03195	u32(gptr<void> self)	game/w_t207_create.cpp	literal; tree task constructor	
+Game_CreateEffectObject_C03096	C03096	gptr<void>(gptr<void> parent, gptr<void> source)	game/w_t207_create.cpp	literal; effect task with two clones	
+Game_CreateEffectObject_C03120	C03120	gptr<void>(gptr<void> parent, u32 value, gptr<void> source)	game/w_t207_create.cpp	literal; effect task with one clone	
+Game_CreateBattleCameras_C01759	C01759	gptr<void>(gptr<CIdxRead> reader)	game/w_t207_create.cpp	literal; the six battle cameras	
+Game_StepMemoryCard_C00953	C00953	void()	common/w_t207_memcard.cpp	literal; memory card state machine step	
+Common_DrawRippleDisc_C04201	C04201	void(u32 texture, f32 radius, f32 cx, f32 cy, f32 u, f32 v, f32 alpha, f32 scale, f32 freq, f32 power, f32 range, f32 period, f32 distance)	common/w_t208_ring.cpp	literal; descriptive name: textured disc of sixteen rings with a radial ripple	
+Common_DrawRotatedQuad_C02640	C02640	gptr<void>(u64 texture, u32 modulate, u32 color, f32 x, f32 y, f32 w, f32 h, f32 px, f32 py, f32 angleX, f32 angleY, f32 angleZ)	common/w_t208_quad.cpp	literal; descriptive name: rotated quad around a pivot, textured or flat	
+Game_UpdatePulsingPanel_C01976	C01976	void(gptr<void> self, f32 elapsed)	game/w_t208_panel.cpp	literal; descriptive name: pulses a CG list colour and steps table counters	
+Game_DrawHistoryWindows_C03650	C03650	void(gptr<void> self, gptr<void> list, i64 index, i64 last, f32 y, f32 limit)	game/w_t208_history.cpp	literal; descriptive name: one window behind every run of history lines of a speaker	
+Common_OpenStreamFile_C05109	C05109	i32(gptr<void> self, gptr<const char> path)	sdk/w_t208_stream.cpp	literal; descriptive name: opens a disc stream or a plain file from a device path	
+Common_CreateListNode_C00545	C00545	gptr<void>(gptr<void> list, gptr<const void> source, i64 flag)	common/w_t208_pool.cpp	literal; descriptive name: pool node from a template, linked into a sorted list	
+Game_BuildSpokeChart_C01278	C01278	void(gptr<void> self, u32 first, u32 second, u32 third, u32 fourth, u32 fifth, u32 sixthOrCount, u32 countLast)	game/w_t208_board.cpp	literal; descriptive name: polygon display node from the values it keeps; argument count differs between disc families	
+Game_CreatePartTask_C07179	C07179	gptr<void>(gptr<void> source, gptr<void> value, gptr<void> matrix)	game/w_t208_object.cpp	literal; descriptive name: draw task at a point moved by a matrix	
+Game_SoundCommandE_C04309	C04309	i32(u32 value)	common/w_t208_sound.cpp	literal; descriptive name: sound command 0xe with one word; returns C04409 result	
+Game_CreateShipModelTask_C02480	C02480	gptr<void>(u32 owner)	game/w_t208_object.cpp	literal; descriptive name: draw task with a model placed by a ship matrix	
+Axl_InitDisplaySystem_C04830	C04830	i32(gptr<const void> description, u32 buffer, u32 size)	axl/w_t208_display.cpp	literal; descriptive name: starts the display and its buffers and handler	
+Game_CreateEffectTaskB_C02361	C02361	gptr<void>(u32 first, u32 second, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f)	game/w_t208_tasks.cpp	literal; descriptive name: draw task of group 0x8e (mugen-1 and eigou)	
+Game_CreateEffectTaskA_C06950	C06950	gptr<void>(u32 first, u32 second, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f)	game/w_t208_tasks.cpp	literal; descriptive name: draw task of group 0x8e (zettai and mugen-2)	
+Common_DrawMovieFrame_C00465	C00465	i32(gptr<void> self)	common/w_t208_movie.cpp	literal; descriptive name: uploads and draws the movie picture	
+Game_DrawSlotTexture_C01438	C01438	gptr<void>(gptr<void> self, i32 index, u32 red, u32 green, u32 blue, u32 alpha)	game/w_t208_board.cpp	literal; descriptive name: full screen draw of a slot texture	
+Game_CreatePlacedModelTask_C02503	C02503	gptr<void>(gptr<void> placement)	game/w_t208_object.cpp	literal; descriptive name: draw task with a model at a given matrix	
+Game_ConstructCrestUnit_C01972	C01972	void(gptr<void> self)	game/w_t208_tasks.cpp	literal; descriptive name: constructor of a CUnitCrest derived unit	
+Game_CreateCameraSetTask_C06824	C06824	gptr<void>()	game/w_t208_tasks.cpp	literal; descriptive name: task that creates the six view cameras	
+Game_SoundCommand18_C04306	C04306	i32(u32 value)	common/w_t208_sound.cpp	literal; descriptive name: sound command 0x18 with one halfword; returns C04409 result	
+Game_CreatePlainTask_C02737	C02737	gptr<void>()	game/w_t208_tasks.cpp	literal; descriptive name: task of group 0x8c	
+Game_CreateModelObject_C03108	C03108	gptr<void>(u32 value, gptr<void> vec, f32 f)	game/w_t209_model.cpp	literal; model object placed at vec with a float at +0x80	
+Game_CreateModelObject_C03113	C03113	gptr<void>(u32 value, gptr<void> vec)	game/w_t209_model.cpp	literal; model object placed at vec	
+Game_CreateModelObject_C07117	C07117	gptr<void>(u32 value, gptr<void> vec)	game/w_t209_model.cpp	literal; model object placed at vec	
+Game_CreateModelObject_C07123	C07123	gptr<void>(u32 value, gptr<void> vec)	game/w_t209_model.cpp	literal; model object placed at vec	
+Game_CreateModelObject_C07039	C07039	gptr<void>(u32 value)	game/w_t209_model.cpp	literal; model object keeping value	
+Game_CreateModelObject_C07051	C07051	gptr<void>(u32 value)	game/w_t209_model.cpp	literal; model object keeping value	
+Game_CreateModelObject_C07111	C07111	gptr<void>(u32 value)	game/w_t209_model.cpp	literal; model object keeping value	
+Game_CreateModelObject_C02468	C02468	gptr<void>(u32 value)	game/w_t209_model.cpp	literal; model object keeping value and an owner word	
+Game_CreateUnitTask_C03060	C03060	gptr<void>(gptr<void> unit)	game/w_t209_tasks.cpp	literal; task attached to a unit	
+Game_CreateUnitTask_C07174	C07174	gptr<void>(gptr<void> unit)	game/w_t209_tasks.cpp	literal; task attached to a unit	
+Game_CreatePlacedTask_C02520	C02520	gptr<void>(u64 matrix)	game/w_t209_tasks.cpp	literal; task with an optional matrix	
+Game_CreateAnimTask_C01853	C01853	gptr<void>(i32 index)	game/w_t209_tasks.cpp	literal; task of an animation record group	
+Game_CreateListTask_C02616	C02616	gptr<void>(u32 value)	game/w_t209_sprites.cpp	literal; task with a seven point display list	
+Game_CreateListTask_C02607	C02607	gptr<void>()	game/w_t209_sprites.cpp	literal; task with a seven point display list	
+Game_UpdateModelTask_C02495	C02495	void(gptr<void> self, f32 dt)	game/w_t209_sprites.cpp	literal; model task update with a one-shot sprite	
+Game_ResetPanels_C02678	C02678	void(gptr<void> self)	game/w_t209_cg.cpp	literal; hides the CG lists and releases two bank slots	
+Game_ResetPanels_C02679	C02679	void(gptr<void> self)	game/w_t209_cg.cpp	literal; same code as C02678	
+Game_RequestVoiceParams_C03764	C03764	i32(gptr<void> self, u64 arg1, u64 arg2, i64 mode, gptr<void> params)	game/w_t209_cg.cpp	literal; voice request from a parameter list	
+Game_SoundCommand32_C04355	C04355	i32(u32 value)	common/w_t209_sound.cpp	literal; sound command 0x32 with one long value	
+Game_WaitPendingStreamEntry_C04419	C04419	void()	common/w_t209_sound.cpp	literal; waits until no stream entry is pending	
+Common_ReadFileHead_C05117	C05117	i32(gptr<const char> path, u32 dest, gptr<u32> size)	common/w_t206_loadfile.cpp	literal	
+Game_PlayStereoStream_C04430	C04430	i32(gptr<void> self, gptr<void> info, u32 left, u32 a3, u32 voiceBits, u64 once)	common/w_t206_msplay.cpp	literal	
+Game_SaveScreenShot_C04656	C04656	i32(u32 sbp, u32 width, u32 height, u64 psm, u32 buffer, u64 bufferSize)	common/w_t206_shot.cpp	literal	
+Common_DrawOwnRippleModel_C01299	C01299	void(gptr<void> self)	common/w_t206_small.cpp	literal	
+Game_ReleaseMsStream_C04443	C04443	u32(gptr<void> self)	common/w_t206_small.cpp	literal	
+Game_CloseBgmStream_C00694	C00694	i32(gptr<void> self)	common/w_t206_small.cpp	literal	
+Game_FadeOutBgm_C06709	C06709	void(gptr<void> self, f32 value)	common/w_t206_small.cpp	literal	
+Common_PrintAlignedText_C00279	C00279	f32(u32 target, i32 size, u32 color, gptr<const char> format, u64 a4, u64 a5, u64 a6, u64 a7, f32 x, f32 y, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18, f32 f19)	common/w_t206_small.cpp	literal	
+Common_DrawSjisTextNarrow_C00289	C00289	f32(u32 id, i32 size, u32 color, gptr<const u8> text, f32 x, f32 y)	common/w_t206_small.cpp	literal	
+Game_StartSoundThread_C04274	C04274	i32(u32 priority, u32 stack, u32 stackSize)	common/w_t206_sndthread.cpp	literal	
+Game_NewSlgModel_C06831	C06831	u32(i32 index)	game/w_t206_models.cpp	literal	
+Game_NewSlgModel_C01860	C01860	u32(i32 index)	game/w_t206_models.cpp	literal	
+Game_SetMapCgColor_C02604	C02604	void(gptr<void> self, u32 color)	game/w_t206_models.cpp	literal	
+Game_SetMapCgColor_C02613	C02613	void(gptr<void> self, u32 color)	game/w_t206_models.cpp	literal	
+Game_AddFrameQuad_C02199	C02199	void(gptr<void> self)	game/w_t206_models.cpp	literal	
+Game_DrawScrollGlyphs_C04193	C04193	u32(gptr<void> self, i32 index, u32 first, f32 scroll, f32 alpha)	game/w_t206_objects.cpp	literal	
+Game_DestroyOmakePanel_C01149	C01149	u64(gptr<void> self, u64 flags)	game/w_t206_objects.cpp	literal	
+Game_ConstructKungFuClaw_C03048	C03048	void(gptr<void> self, u32 a1, u32 a2, gptr<void> owner, u32 t0)	game/w_t206_objects.cpp	literal	
+Game_DrawIndexedTexture_C03662	C03662	void(gptr<void> self, i32 index, f32 x, f32 y, f32 alpha)	game/w_t206_objects.cpp	literal	
+Sce_ScreamCommand5_C05389	C05389	i32()	sdk/w_t206_scream.cpp	literal	
+Sce_ScreamCommand4_C05390	C05390	i32(u32 value)	sdk/w_t206_scream.cpp	literal	
+Sce_ScreamCommand8_C05396	C05396	i32(u32 value)	sdk/w_t206_scream.cpp	literal	
+Sce_ScreamCommand6_C05392	C05392	i32(u32 first, u32 second)	sdk/w_t206_scream.cpp	literal	
+Sce_ScreamCommandD_C05408	C05408	i32(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u64 callback, u64 userData)	sdk/w_t206_scream.cpp	literal	
+sceCdStStop	C05226	i32()	sdk/w_t206_sif.cpp	literal	
+sceSifInitIopHeap	C05927	i32()	sdk/w_t206_sif.cpp	literal	
+sceSdRemoteInit	C05232	i32()	sdk/w_t206_sif.cpp	literal	
+_send_to_iop	C05171	i32(u32 port, u32 slot)	sdk/w_t206_sif.cpp	literal	

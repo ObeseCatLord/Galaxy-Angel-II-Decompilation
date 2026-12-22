@@ -2,6 +2,9 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#if defined(__unix__)
+#include <sys/resource.h>
+#endif
 
 namespace ga2d_zettai::tests { int run(); int runN1(); int runN4S(); int runN4A(); int runN4B(); int runN4C(); int runN5K(); int runN5V(); int runN5A(); int runN5B(); int runN5C(); int runN5D(); int runN6A(); int runN6B(); int runN6F(); int runN6P(); }
 namespace ga2d_mugen_1::tests { int run(); int runN1(); int runN4S(); int runN4A(); int runN4B(); int runN4C(); int runN5K(); int runN5V(); int runN5A(); int runN5B(); int runN5C(); int runN5D(); int runN6A(); int runN6B(); int runN6F(); int runN6P(); }
@@ -21,6 +24,15 @@ namespace
 
 int main()
 {
+#if defined(__unix__)
+    // No crash dumps: the guest memory makes each one several GB, and five discs crashing at once filled the disk.
+    // The stack trace still reaches the journal. GA2T_CORE=1 keeps the dump.
+    if (!std::getenv("GA2T_CORE"))
+    {
+        const rlimit none{0, 0};
+        (void)setrlimit(RLIMIT_CORE, &none);
+    }
+#endif
     int failed = 0;
     const char *disc = std::getenv("GA2T_DISC");
     if (disc && !*disc)

@@ -14,6 +14,36 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w55 adds 122 functions from five slices: t205 (units, effects, drawing, the frame end, the movie slice decoder, Scream
+and stream file calls), t206 (models, shots, the module loader, the sound thread, SIF and Scream calls), t207 (CD reads,
+memory card, movie decoder and text), t208 (display start, the board, panels, list pools, the ring and quad drawing) and t209
+(sound commands and the stream wait, models, CG and sprite objects, tasks); their functions are the `w_t205_*` to `w_t209_*`
+rows of `db/names.tsv`. All 122 sources were read against the listings with every per-disc number, and every test also passes
+with the recompiled original on all five discs. Gate scan, data address audit, five-disc binding comparison and 31,536,090 unit
+checks with 0 failures on runtime affa147.
+
+- **One build for the wave:** the slices are merged into one shared tree and tested there; a slice fixes its files in its own
+  tree, merges and rebuilds in the quick lane. Only finished files belong in the shared tree.
+- **Mistakes found:** C05110 passed a wrong bank count to `sceCdStInit` on four discs (review); C04274 called
+  `Libc_printf` instead of the buffered print C05848 (origcheck, missed in the review). `coord/printcheck.py` now checks which
+  print function a native calls; no other native has this fault.
+- **Crash dumps filled the disk twice:** a crashing test program writes several GB before the dump is packed, and five discs
+  crashed at once. `tests/main.cpp` turns dumps off (`GA2T_CORE=1` keeps them); the stack trace is still in the journal.
+- **Test worlds:** a view object needs a callable vtable slot, rotation needs libvu0's sine constants, and a busy wait needs
+  someone who answers it. Answer every send, not one per vertical sync wait: C04262 sends commands of its own.
+- **origcheck with a changed `tests/main.cpp`:** the script has its own main and now skips that file. An origcheck context also
+  needs vf0 = (0, 0, 0, 1) when the original draws or builds matrices; natives do not read it.
+- **Not covered by tests:** C05109's successful CD search and stream start, C05117's non-disc read after an open, C04656's
+  failed store, `_slice0`'s stop and skipped-macroblock paths, failed allocations in t209's constructors.
+- **Check in the 75% batch:** the lists in the earlier sections below still apply. Rerun `coord/ASAN.md` first; four of the
+  five discs never ran under the address sanitizer.
+- **Pad functions the runtime replaces (decide by about 90%):** C05167, C05172, C05173, C05175, C05176, C05178 to C05183,
+  C05185 and C05186 (`coord/hold.tsv`); about 670 other functions wait behind them.
+- **Frontier after this wave:** 5,167 of 7,380 functions are native (70.0%); 368 more reach 75%. Also stuck: C05967 and what
+  waits for it, C05528, the INTC_STAT fix (C05794, C05795) and the mutual pair C00542/C00585.
+
+## Previous offline integration
+
 Wave w54 adds 100 functions from five slices: t200 (the portrait window, sprite objects, markers, music volume pairs,
 `sceWrite`, the movie decoder's extension walk), t201 (`sceOpen`, `sceClose`, `AxlMsFileOpen`, sound managers, panel, hexagon
 and quad drawing, shot tasks), t202 (`sceRead`, `sceLseek`, CD read and stream start, timed sounds, the movie slice reader, the
@@ -2139,10 +2169,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 5045 of 7380 (68.36%) |
-| Native code bytes | 46.88% |
+| Native functions | 5167 of 7380 (70.01%) |
+| Native code bytes | 48.87% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w54 (100 offline-tested routines: portrait window, sprite and marker drawing, file and CD calls, sound stream, movie decoding, task and unit constructors, unit path), 2026-12-22 |
+| Last merged wave | w55 (122 offline-tested routines: display start, board and ring drawing, models and shots, CD and memory card calls, movie slices, sound commands and stream wait, SIF and Scream calls), 2026-12-22 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

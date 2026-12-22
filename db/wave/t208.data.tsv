@@ -1,0 +1,40 @@
+name	zettai_addr	note	override
+ObjCounter_t208	2BCEB8	task object counter	
+GamePtr_t208	2CCA6C	game object pointer	
+ObjVtbl8_t208	2D4E90	task object vtbl stored at +8	
+ObjVtbl2C_t208	2D4EB8	task object vtbl stored at +0x2c	
+ObjVtbl24_t208	2D4ED0	task object vtbl stored at +0x24	
+RecordVtbl_t208	2D3F28	draw record vtbl	
+ListOwner_t208	2B6640	draw list owner pointer	
+HistoryMgr_t208	2D4818	CAdvHistoryMgr pointer	
+CdStreamError_t208	2CFC20	word cleared before a stream is opened	
+StrDeviceCd_t208	2EDB18	device name compared with the path's	
+StrSuffixVersion_t208	2EDB20	suffix for a path that has a version already	
+StrSuffixNoVersion_t208	2EDB28	suffix appended otherwise	
+FmtDisc_t208	2EDB30	disc path format	
+FmtDevice_t208	2EDB38	device path format	
+StrDefaultDevice_t208	2EDB40	six byte default device prefix	
+MemPool_t208	2B6690	node pool	
+AllocatorPtr_t208	2B6688	allocator object pointer	
+StrAllocFile_t208	2DA280	allocation tag string	
+StrAllocName_t208	2DA290	allocation tag string	
+SndFlagE_t208	2CE128	byte set to 1 by C04309	
+SndParamE_t208	2CDC48	word C04309 keeps its value in	
+StrSndAdd32_t208	2E6B68	sound command diagnostic string	
+TexPool_t208	2B6670	texture pool word	
+MovieState_t208	2CFA28	movie state block	
+StrMovieName_t208	2DA098	movie texture name	
+StrDisplayInterlace_t208	2EB9B0	display mode format	
+StrDisplay_t208	2EB9F0	display mode format	
+DisplayFlag_t208	2CF778	negative until the handler is installed	
+DisplayTimeA_t208	7FE0B8	doubleword cleared	
+DisplayTimeB_t208	7FE0C0	doubleword cleared	
+DisplayCount_t208	2CF770	word cleared	
+DisplaySema_t208	2CF77C	semaphore id	
+RenderParam_t208	2CEF80	render parameter word	
+DisplayRegisters_t208	2EB910	0xa0 bytes of register list	
+CdStreamRing_t208	-	eigou-1 stream buffer pointer	eigou-1=2FA17C
+CraftLight_t208	7EB8D0	word copied into the record data	mugen-1=0,mugen-2=7ED560,eigou-1=0,eigou-2=0
+CrestVtbl8_t208	-	vtbl stored at +8	mugen-1=2F19A0,eigou-1=2FFB50,eigou-2=2F2A60
+CrestVtbl2C_t208	-	vtbl stored at +0x2c	mugen-1=2F1A10,eigou-1=2FFBD0,eigou-2=2F2AD0
+CrestVtbl24_t208	-	vtbl stored at +0x24	mugen-1=2F1A28,eigou-1=2FFBE8,eigou-2=2F2AE8
