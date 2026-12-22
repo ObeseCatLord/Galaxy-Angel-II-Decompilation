@@ -1,0 +1,57 @@
+name	zettai_addr	note	override
+Word_SndCmd_t185	2ce3e4	pending IOP sound command number, -1 none	
+Word_SndCmdCount_t185	2ce3e0	halfwords queued for the pending command	
+Word_SndCmdOffset_t185	2cdc00	halfwords used in the command buffer	
+Word_SndCmdSerial_t185	2ce3e8	commands completed (low half goes into the flushed header)	
+Byte_SndCmdBusy_t185	2ce0f8	byte: a command is being completed	
+Half_SndCmdFull_t185	2ce120	halfword: the command buffer is full	
+Buf_SndCmd_t185	7eba00	command staging buffer of halfwords	
+Buf_SndCmdData_t185	7ec200	halfwords of the pending command	
+Word_SndOwnerA_t185	2cdc44	word C04231 sets to 1 when its first argument is not -1	
+Word_SndOwnerB_t185	2cdc5c	word C04231 sets to -1 when its first argument is not -1	
+Word_SndRpcSent_t185	2cdc18	word C04241 sets to 1 and waits on (read by C04394)	
+Word_SndRpcState_t185	2ce420	word C04241 moves from 1 to 2	
+Buf_SndRpcSend_t185	2ce440	send buffer of the flush RPC	
+Obj_SndRpcClient_t185	7eddc0	SIF RPC client of the sound server	
+Buf_SndRpcReceive_t185	7eca00	receive buffer of the flush RPC	
+Str_SndStartError_t185	2e6980	sound command diagnostic string	
+Str_SndStartPrevious_t185	2e69a8	sound command diagnostic string	
+Str_SndStartMustEnd_t185	2e69d0	sound command diagnostic string	
+Str_SndEndError_t185	2e6a10	sound command diagnostic string	
+Str_SndEndBeforeStart_t185	2e6a30	sound command diagnostic string	
+Str_SndEndExiting_t185	2e6a70	sound command diagnostic string	
+Str_SndEndFull_t185	2e6a88	sound command diagnostic string	
+Str_SndFlushBusy_t185	2e6ac0	sound command diagnostic string	
+Str_SndFlushDone_t185	2e6af0	sound command diagnostic string	
+Str_SndAddError_t185	2e6b20	sound command diagnostic string	
+Str_SndAddFull_t185	2e6b38	sound command diagnostic string	
+Vtbl_TaskBaseRoot_t185	2d3d38	vtable word stored at +8 by the CTaskBase constructor first (base class)	
+Vtbl_TaskBaseSecondBase_t185	2d3d20	vtable word at +0x24 while the second base is built	
+Vtbl_TaskBaseThirdBase_t185	2d3d08	vtable word at +0x2c while the third base is built	
+Vtbl_TaskBase_t185	2d3cb0	CTaskBase vtable (this + 8)	
+Vtbl_TaskBaseSecond_t185	2d3cf0	CTaskBase vtable of the second base (this + 0x24)	
+Vtbl_TaskBaseThird_t185	2d3cd8	CTaskBase vtable of the third base (this + 0x2c)	
+Str_EffAnimAssertFormat_t185	2db7d0	assert format of EffectModelAnimUpdate	
+Str_EffAnimAssertFile_t185	2dba10	common/effectmodel.c	
+Str_EffAnimAssertFunction_t185	2dbb30	EffectModelAnimUpdate	
+Str_EffAnimAssertExpr_t185	2dba90	FALSE	
+Buf_SdRemote_t185	825d40	sceSdRemote argument/reply buffer (word 0 its own address, then a2..t3)	
+Obj_SdRemoteClient_t185	825d80	SIF RPC client of sceSdRemote	
+Word_SdRemoteEndFunc_t185	2d1938	end function of the no-wait calls	
+Word_SdRemoteEndGp_t185	2d193c	gp the end function runs with	
+Word_SdRemoteHandlerA_t185	2d1950	command 0x8160 handler, channel 0	
+Word_SdRemoteHandlerB_t185	2d1954	command 0x8160 handler, channel 1	
+Word_SdRemoteHandlerC_t185	2d1958	command 0x8170 handler	
+Word_SdRemoteArgA_t185	2d195c	command 0x8160 handler argument, channel 0	
+Word_SdRemoteArgB_t185	2d1960	command 0x8160 handler argument, channel 1	
+Word_SdRemoteArgC_t185	2d1964	command 0x8170 handler argument	
+Word_SdRemoteGpA_t185	2d1968	gp of the 0x8160 handler, channel 0	
+Word_SdRemoteGpB_t185	2d196c	gp of the 0x8160 handler, channel 1	
+Word_SdRemoteGpC_t185	2d1970	gp of the 0x8170 handler	
+Str_AxlAnimAssertFormat_t185	2ec040	assert format of AxlAnimUpdate	
+Str_AxlAnimAssertFile_t185	2ec288	axl_anim.c	
+Str_AxlAnimAssertFunction_t185	2ec360	AxlAnimUpdate	
+Str_AxlAnimAssertExpr_t185	2ec370	FALSE	
+Str_ClutUploadImage_t185	2ea0a0	can't upload tex image	
+Str_ClutUploadClut_t185	2ea0d8	can't upload tex clut	
+Str_ClutUploadBug_t185	2ea110	can't upload tex, maybe bug	

@@ -1,0 +1,23 @@
+name	zettai_addr	note	override
+GamePtr_t189	2cca6c	global game holder object pointer	
+Word_RefreshMode_t189	-	word C06935 compares with 2 and 0	zettai=7eb554,mugen-2=7ed1e4
+Ptr_RenderParam_t189	2cef80	data word passed to render parameter 7	
+Ptr_Cameras_t189	2b6640	object whose +0xc is the table of view objects	
+Vec_Scale_t189	-	16 byte constant C02436 copies to its frame	mugen-1=2fff70,eigou-1=30e4d0,eigou-2=3013a0
+Word_C00478_A_t189	2b6674	set 0	
+Word_C00478_B_t189	2b6670	set -1	
+Word_C00478_C_t189	2b6678	set 0	
+Word_C00478_D_t189	2b6680	set 0	
+Word_C00478_E_t189	2b6684	set 0	
+Word_C00478_F_t189	2b667c	set 1	
+Obj_PadClient_t189	825740	SIF RPC client of the pad library	
+Buf_PadRpc_t189	825980	pad RPC buffer	
+Obj_McClient_t189	827080	SIF RPC client of the memory card library (+0x24 bound)	
+Buf_McSend_t189	827100	memory card RPC send buffer	
+Buf_McResult_t189	828640	memory card RPC receive word	
+Word_McSema_t189	2d1bd4	memory card semaphore id	
+Word_McCommand_t189	2d1bd0	memory card command in progress	
+Ptr_FadeObject_t189	2b68f4	object C00990 passes to the fade overlay	
+Ptr_BufferUsage_t189	2cd9a8	object C01261 passes to C03240	
+Obj_ParamState_t189	2cef90	block with the installed flags and the parameter data	
+Obj_ParamFlags_t189	2cf7c0	block whose word +4 holds the feature bits	

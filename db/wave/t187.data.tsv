@@ -1,0 +1,33 @@
+name	zettai_addr	note
+Word_MovieThreadId_t187	2b666c	C00484 thread to wake (negative: none)
+Word_MovieWakeFlag_t187	2b6684	C00484 flag set to 1
+Word_MovieState_t187	2b667c	C00484 state word, 3 calls C05026
+Word_SharedTexUsers_t187	2b6540	C00286 user count
+Word_SharedTexBits_t187	2b653c	C00286 table block handed to C04685
+Ptr_SharedTex_t187	4e9280	C00286 texture
+Word_SifRpcInitialized_t187	2d2530	sceSifInitRpc initialised flag
+Obj_SifRpcPacketData_t187	830c00	sceSifInitRpc command packet buffer
+Obj_SifRpcData_t187	832400	sceSifInitRpc RPC data block
+Obj_SifRpcClientData_t187	831400	sceSifInitRpc second buffer
+Obj_SifRpcReplyData_t187	831c00	sceSifInitRpc third buffer
+Word_IopHeapReady_t187	2d25d4	sceSifAllocIopHeap: negative when the heap service is not bound
+Obj_IopHeapClient_t187	833c80	sceSifAllocIopHeap RPC client
+Obj_IopHeapSend_t187	833d00	sceSifAllocIopHeap send buffer
+Obj_IopHeapReceive_t187	833cc0	sceSifAllocIopHeap receive buffer
+Ptr_EventHandles_t187	2b64c0	C03820/C03821 handle table object (lazily made)
+Ptr_EventModeObj_t187	2d4814	C03820/C03821 CEventMode object (lazily made)
+Str_ClumpFramesA_t187	2ebcf8	C04872 first diagnostic format
+Str_ClumpFramesB_t187	2ebd08	C04872 first diagnostic argument
+Str_ClumpRange_t187	2ebd28	C04872 range diagnostic
+Obj_PrimState_t187	7fd7f0	C04761 primitive state
+Obj_PrimBlock_t187	7fbaf0	C04761 block whose +0x1d1c.. words are written
+Str_PrimWarning_t187	2eb4a0	C04761 warning format
+Str_PrimFunction_t187	2eb4b0	C04761 function name
+Str_PrimInvalid_t187	2eb4c0	C04761 invalid primitive message
+Str_PrimState_t187	2eb4e8	C04761 invalid render state message
+Str_PrimNoRoom_t187	2eb518	C04761 first format after a zero count
+Str_PrimNoRoomMsg_t187	2eb528	C04761 second message after a zero count
+Ptr_UnitList_t187	2cca6c	C06858 unit list object
+Obj_CgDrawDefaults_t187	2cf020	C00524 block of default matrices
+Ptr_CgDrawColors_t187	2cef80	C00524 pointer to 64 bytes of colours
+Ptr_CgDrawContext_t187	2b6640	C00524 pointer whose +0xc object gets -1 at +0x18

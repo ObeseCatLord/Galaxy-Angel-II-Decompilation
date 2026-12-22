@@ -4648,3 +4648,101 @@ Axl_BuildClumpTextureRecords_C04968	C04968	i32(u64 clump, gptr<void> model, gptr
 Sce_StartC05366Thread_C05366	C05366	i32()	sdk/w_t183_threads.cpp	literal; descriptive name: creates and starts a thread of priority 0x68	
 InitThread	C05822	i32()	sdk/w_t183_threads.cpp	literal; SDK libkernel InitThread identified by its code (CreateSema, CreateThread, StartThread, ChangeThreadPriority)	
 Axl_PathUtilSelfTest_C04821	C04821	void()	axl/w_t183_pathtest.cpp	literal; descriptive name: self test of the path utilities, no caller	
+sceSifRpcLoop	C05883	void(gptr<void> qd)	sdk/w_t186_sif.cpp	literal; SDK symbol database name	
+Sce_RpcCallWord_C05930	C05930	i32(u32 value)	sdk/w_t186_sif.cpp	literal; descriptive name	
+scePadSetDmaCallback	C05192	i32(u64 callback)	sdk/w_t186_sif.cpp	literal; SDK symbol database name	
+Sce_StartNamedRpc_C05345	C05345	i32(u32 id, u32 argument, u64 name, u32 extra)	sdk/w_t186_scream.cpp	literal; descriptive name	
+Sce_SendCommandQueue_C05451	C05451	i32()	sdk/w_t186_scream.cpp	literal; descriptive name	
+sceMpegReset	C05252	i32(gptr<void> mpeg)	sdk/w_t186_mpeg.cpp	literal; SDK symbol database name	
+_sceMpegFlushBuf	C05305	i32(gptr<void> dec, u64 command)	sdk/w_t186_mpeg.cpp	literal; SDK symbol database name	
+Sce_MpegColorConvert_C05275	C05275	u64(u64 mpeg, gptr<void> params)	sdk/w_t186_mpeg.cpp	cleaned; descriptive name	
+Common_SendLightMatrices_C00440	C00440	void(gptr<void> self)	common/w_t186_common.cpp	cleaned; descriptive name	
+Common_ConstructTreeTask_C00087	C00087	u32(gptr<void> self)	common/w_t186_common.cpp	literal; descriptive name	
+Asn_TeardownVm_C04501	C04501	void(gptr<void> self)	common/w_t186_common.cpp	cleaned; descriptive name (source asn_vm.c)	
+Common_SetUpTimer_C04563	C04563	i32(gptr<void> self, u64 kind, u32 value, i64 enable)	common/w_t186_common.cpp	literal; descriptive name	
+Game_ReleasePanelTextures_C03305	C03305	void(gptr<void> self)	game/w_t186_release.cpp	literal; descriptive name	
+Game_ReleaseSceneTextures_C01473	C01473	void(gptr<void> self)	game/w_t186_release.cpp	cleaned; descriptive name	
+Game_DestroyOmakeScene_C06735	C06735	u64(gptr<void> self, u64 flags)	game/w_t186_release.cpp	cleaned; descriptive name (game/scene_omake.cpp)	
+Game_ReleaseAdvSceneObjects_C03928	C03928	void(gptr<void> self)	game/w_t186_advrelease.cpp	cleaned; descriptive name	
+Axl_AddChunkPoint_C04765	C04765	i32(f32 x, f32 y, f32 z)	axl/w_t186_point.cpp	literal; descriptive name	
+AxlClumpDestroy	C04847	u64(gptr<void> clump)	axl/w_t186_destroy.cpp	cleaned; assert string name	
+Game_ReleaseSlotObject_C01052	C01052	void(gptr<void> self)	game/w_t187_release.cpp	literal; releases textures, Cg node and slot	
+Game_ReleaseSlotObject_C01074	C01074	void(gptr<void> self)	game/w_t187_release.cpp	literal; mugen-1 and eigou only	
+Game_ReleaseSlotObject_C01084	C01084	void(gptr<void> self)	game/w_t187_release.cpp	literal; mugen-1 and eigou only	
+Common_WakeMovieThread_C00484	C00484	void()	common/w_t187_small.cpp	literal; wakes the movie thread	
+Common_DropSharedTexture_C00286	C00286	void()	common/w_t187_small.cpp	literal; reference count of a shared texture	
+Libc_NewEhContext_C05517	C05517	gptr<void>()	lib/w_t187_eh.cpp	literal; allocates the exception handling context	
+Libc_Kill_C05805	C05805	i32(i64 pid, u64 status)	sdk/w_t187_sdk.cpp	literal; kill of process 1 exits	
+sceFsSifCallRpc_C05887	C05887	i32(gptr<void> client, u32 function, u32 mode, u64 send, i64 sendSize, u64 receive, i64 receiveSize, u64 endFunction, u32 endParameter, i32 noWait)	sdk/w_t187_sdk.cpp	literal; retrying sceSifCallRpc	
+sceSifAllocIopHeap_C05928	C05928	u32(u32 size)	sdk/w_t187_sdk.cpp	literal; IOP heap allocation RPC	
+_sceMpegPeepBit_C05304	C05304	u32(gptr<void> decoder, i64 n)	sdk/w_t187_sdk.cpp	literal; peeks n stream bits	
+sceDmaSendN_C05136	C05136	void(gptr<u32> channel, u32 address, u32 count)	sdk/w_t187_sdk.cpp	literal; normal DMA send	
+sceSifInitRpc_C05861	C05861	i32()	sdk/w_t187_rpc_init.cpp	literal; SIF RPC initialisation	
+Game_EventModeReleaseThumbnailCommand_C03820	C03820	i32(u64 unk_a0, u64 unk_a1, u64 flags, i64 count, gptr<u32> args)	game/w_t187_event.cpp	literal; event command	
+Game_EventModeReleaseThumbnailsCommand_C03821	C03821	i32(u64 unk_a0, u64 unk_a1, u64 flags, i64 count)	game/w_t187_event.cpp	literal; event command	
+Game_UnitRetarget_C06858	C06858	void(gptr<void> self, f32 dt)	game/w_t187_target.cpp	literal; zettai and mugen-2 only	
+Axl_SetListTexture_C04872	C04872	i32(gptr<void> self, u64 index, gptr<void> texture)	axl/w_t187_clump.cpp	literal; texture of one list node	
+Axl_BeginPrimitive_C04761	C04761	void(u64 prim)	axl/w_t187_prim.cpp	literal; starts a primitive	
+Common_DrawTexturedSprite_C00198	C00198	void(u64 blend, f32 x0, f32 y0, f32 x1, f32 y1, f32 u0, f32 v0, f32 u1, f32 v1, f32 alpha)	common/w_t187_sprite.cpp	literal; GS sprite	
+Common_DrawModelObject_C00524	C00524	void(gptr<void> self)	common/w_t187_model.cpp	literal; draws one model object	
+sceMcRead	C05350	i32(u32 fd, gptr<void> buffer, i64 size)	sdk/w_t188_mc.cpp	literal; SDK symbol match: read RPC	
+sceMcWrite	C05351	i32(u32 fd, gptr<const void> buffer, i64 size)	sdk/w_t188_mc.cpp	cleaned; SDK symbol match: write RPC, unaligned head in the parameter block	
+sceMcGetInfo	C05353	i32(u32 port, u32 slot, u64 type, u64 freeSpace, u64 format)	sdk/w_t188_mc.cpp	cleaned; SDK symbol match	
+sceMcGetDir	C05355	i32(u32 port, u32 slot, u64 name, u32 mode, i64 maxEntries, u32 table)	sdk/w_t188_mc.cpp	cleaned; SDK symbol match	
+sceMcChdir	C05357	i32(u32 port, u32 slot, u64 name, u32 previous)	sdk/w_t188_mc.cpp	cleaned; SDK symbol match	
+sceMcDelete	C05359	i32(u32 port, u32 slot, u64 name)	sdk/w_t188_mc.cpp	cleaned; SDK symbol match	
+sceMcGetEntSpace	C05364	i32(u32 port, u32 slot, u64 name)	sdk/w_t188_mc.cpp	cleaned; SDK symbol match	
+Sce_ExitSifRpc_C05862	C05862	void()	sdk/w_t188_sdk.cpp	literal; descriptive name	
+sceDmaSync	C05141	i32(gptr<u32> channel, u64 mode)	sdk/w_t188_sdk.cpp	literal; SDK symbol match	
+scePadInit2	C05169	i32()	sdk/w_t188_sdk.cpp	cleaned; SDK symbol match	
+Common_InsertPairIfAbsent_C07247	C07247	i32(gptr<void> self, u64 key, u32 first, u32 second)	common/w_t188_small.cpp	literal; descriptive name	
+Common_InsertPairIfAbsent_C04510	C04510	i32(gptr<void> self, u64 key, u32 first, u32 second)	common/w_t188_small.cpp	literal; descriptive name (asn/asn_vm.c instance)	
+Common_InitSplitBuffer_C04574	C04574	void(u32 buffer, u32 size)	common/w_t188_small.cpp	literal; descriptive name	
+Game_ReleaseThumbnailsAndPool_C04136	C04136	void(gptr<void> self)	game/w_t188_release.cpp	literal; descriptive name	
+Game_InitSlgNowLoading_C01421	C01421	i32(gptr<void> self)	game/w_t188_release.cpp	literal; CScene_SlgNowLoading virtual table	
+Game_AdvNodeNotLatched_C03841	C03841	i32(gptr<void> self)	game/w_t188_release.cpp	literal; descriptive name	
+Game_ClearAdvEffects_C03485	C03485	void(gptr<void> self)	game/w_t188_release.cpp	cleaned; descriptive name	
+Game_ReleaseSceneObjects_C03605	C03605	void(gptr<void> self)	game/w_t188_release.cpp	cleaned; descriptive name	
+Libc_EndCatch_C05594	C05594	void(u64 info)	lib/w_t188_endcatch.cpp	cleaned; descriptive name (libgcc end of catch)	
+Axl_ApplyDisplaySettings_C04647	C04647	i32(gptr<const void> source)	axl/w_t188_display.cpp	cleaned; descriptive name	
+Common_ReleaseTexture_C00194	C00194	i32(gptr<void> texture)	common/w_t189_release.cpp	literal; descriptive name
+Common_ReleaseTexture_C00566	C00566	i32(gptr<void> texture)	common/w_t189_release.cpp	literal; descriptive name
+Game_ReleaseResourceSlots_C03337	C03337	void(gptr<void> self)	common/w_t189_release.cpp	literal; descriptive name
+Game_ReleaseSceneResources_C01509	C01509	void(u64 self)	common/w_t189_release.cpp	literal; descriptive name
+Game_ReleaseTextureAndNode_C07212	C07212	void(gptr<void> self)	common/w_t189_release.cpp	literal; descriptive name
+Common_InitThreadedState_C00478	C00478	i32()	game/w_t189_small.cpp	literal; descriptive name
+Game_AppendGlobalBufferUsage_C01261	C01261	void()	game/w_t189_small.cpp	literal; descriptive name
+Game_LoadEntryTextureRotated_C01375	C01375	i32(i64 mode, i32 index, gptr<void> self)	game/w_t189_small.cpp	literal; descriptive name; the unreferenced routine at +0x28 is not translated
+AdvMode::CMatPlayMgr::vfn_2	C04137	void(gptr<void> self)	game/w_t189_small.cpp	literal; vtable name (RTTI)
+CGalaxyAngel2::vfn_3	C00990	i32(gptr<void> self)	game/w_t189_small.cpp	literal; vtable name (RTTI)
+Libc_TakeCaughtException_C05595	C05595	i32()	game/w_t189_small.cpp	literal; descriptive name
+scePadGetModVersion	C05190	i32()	sdk/w_t189_sdk.cpp	cleaned; SDK symbol database match
+sceMcClose	C05347	i32(u32 fd)	sdk/w_t189_sdk.cpp	cleaned; SDK symbol database match
+sceMcFormat	C05358	i32(u32 port, u32 slot)	sdk/w_t189_sdk.cpp	cleaned; SDK symbol database match
+LoadExecPS2	C05981	i32(u64 name, i64 count, gptr<void> argv)	sdk/w_t189_sdk.cpp	literal; SDK symbol database match
+Axl_InstallRenderParams_C07256	C07256	i32()	axl/w_t189_params.cpp	cleaned; descriptive name
+Axl_InstallRenderParamsAndAxes_C04929	C04929	i32()	axl/w_t189_params.cpp	cleaned; descriptive name
+Game_DrawModelAtomics_C06935	C06935	i32(gptr<void> self)	game/w_t189_draw.cpp	cleaned; descriptive name
+Game_DrawModelAtomics_C02245	C02245	i32(gptr<void> self)	game/w_t189_draw.cpp	cleaned; descriptive name
+Game_DrawScaledModelAtomics_C02436	C02436	i32(gptr<void> self)	game/w_t189_draw.cpp	cleaned; descriptive name
+Game_SoundEndCommand_C04224	C04224	i64()	common/w_t185_sound_cmd.cpp	literal; descriptive name from the diagnostics (SOUND_EndCommand): moves the pending command into the command buffer, flushing it when full	
+Game_SoundCommand9_C04231	C04231	i64(i64 value0, u64 value1)	common/w_t185_sound_cmd.cpp	literal; descriptive name: command 9 with two halfword values (inlined SOUND_StartCommand / AddData / EndCommand) under the sound lock	
+Game_SoundFlushIOPCommand_C04241	C04241	i32(u64 mode)	common/w_t185_sound_cmd.cpp	literal; descriptive name from the diagnostics (SOUND_FlushIOPCommand): sends the command buffer by SIF RPC	
+Common_ConstructTaskBase_C00086	C00086	u32(gptr<void> self, u32 group, u64 atFront)	common/w_t185_taskbase.cpp	literal; descriptive name: the constructor matching CTaskBase::vfn_1 (same vtables); links the object into a handle table group	
+CTaskBase::vfn_1	C00088	u64(gptr<void> self, u32 flags)	common/w_t185_taskbase.cpp	literal; name from RTTI class CTaskBase (db/vtables.tsv slot 1): deleting destructor	
+_sceMpegNextBit	C05303	i32(gptr<void> dec, u64 count)	sdk/w_t185_mpeg.cpp	literal; SDK symbol database match _sceMpegNextBit	
+Common_DeleteCgNodeList_C00578	C00578	void(gptr<void> self, u32 flags)	common/w_t185_small.cpp	literal; descriptive name: deleting destructor around Common_ReleaseUnflaggedCgNodes_C00550; v0 not meaningful	
+Common_GetScreamBank_C00890	C00890	gptr<void>()	common/w_t185_small.cpp	literal; descriptive name: lazily creates the object Common_InitScreamBank_C00851 builds	
+Common_ReleaseClumpParts_C00646	C00646	void(gptr<void> self, gptr<void> clump)	common/w_t185_clump.cpp	literal; descriptive name: releases the textures of a clump's parts, frees the part records into the pool at self+0x18 and the clump into the pool at self	
+EffectModelAnimUpdate	C00642	void(gptr<void> self, f32 dt)	common/w_t185_effectmodel.cpp	literal; name from the assert strings (common/effectmodel.c, EffectModelAnimUpdate): advances the model's animation time and evaluates its channels	
+sceSdRemote	C05234	i32(u64 block, u64 command, u64 arg2, u64 arg3, u64 arg4, u64 arg5, u64 arg6, u64 arg7)	sdk/w_t185_sdremote.cpp	literal; SDK symbol database match sceSdRemote: variadic, spills a1..t3	
+Common_ReleaseFontTexture_C00287	C00287	i32()	common/w_t185_wrappers.cpp	literal; drops a reference of the font texture	
+Common_ApplyViewObject_C00448	C00448	void(gptr<void> self)	common/w_t185_wrappers.cpp	literal; view screen, virtual call, matrix	
+Game_SteerToPoint_C02036	C02036	void(gptr<void> self, gptr<f32> target, f32 dt, f32 lowest, f32 highest, f32 rate, f32 speedUpFrom, f32 brakeBelow, f32 turnRate)	common/w_t185_wrappers.cpp	literal; unit vector to the point, then C02037	
+Sce_WriteBackDataCacheRange_C05809	C05809	u32(u64 first, u64 last)	sdk/w_t185_sif.cpp	literal; DIntr, _sceSDC, EIntr	
+sceSifBindRpc	C05874	i32(gptr<void> client, u32 sid, u64 mode)	sdk/w_t185_sif.cpp	literal; SDK symbol database match sceSifBindRpc	
+sceDmaSend	C05135	u32(gptr<void> channel, u32 address)	sdk/w_t185_dma.cpp	literal; SDK symbol database match sceDmaSend	
+Game_DeleteBgModel_C03358	C03358	void(gptr<void> self, u32 flags)	game/w_t185_bgmodel.cpp	literal; C03349 then optional delete	
+AxlAnimUpdate	C04885	void(gptr<void> self, f32 dt)	axl/w_t185_anim.cpp	literal; name from the assert strings (axl_anim.c, AxlAnimUpdate)	
+AxlClutMgrSetRasterUsed	C04670	i32(gptr<void> self)	axl/w_t185_raster.cpp	literal; name from the assert strings (axl_clutmgr.c)	
+Sce_ExitStub_C00002	C00002	void(u64 status)	sdk/w_t185_exit.cpp	literal; jumps to Exit (C05982), does not return	

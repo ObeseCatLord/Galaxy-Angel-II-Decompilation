@@ -1,0 +1,1 @@
+C05173	recompiled original is the runtime HLE stub ps2_stubs::scePadPortClose on all five discs; a literal native of the SDK code would contradict it (the HLE pad open never sets the SDK's guest table)

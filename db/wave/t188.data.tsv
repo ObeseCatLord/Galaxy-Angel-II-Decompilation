@@ -1,0 +1,19 @@
+name	zettai_addr	note	override
+McClient_t188	827080	memory card RPC client data; +0x24 bound flag, +0x28 out pointers, +0x80/+0xb0 parameter blocks, +0x500/+0x5c0 receive areas, +0x15c0 result	
+Word_McPending_t188	2d1bd0	memory card: function number of the outstanding call	
+Word_McSema_t188	2d1bd4	memory card: semaphore polled before a call	
+PadClient_t188	825740	pad RPC client data	
+PadPorts_t188	825790	four records of 0x1c bytes cleared by scePadInit2	
+PadBuffer_t188	825980	pad RPC send and receive buffer	
+Word_PadVersion_t188	2cfd1c	word copied into the pad init request	
+Word_PadInitialised_t188	2cfd18	word cleared once the pad server answered	
+Word_SifRpcBound_t188	2d2530	word cleared by the RPC exit	
+Ptr_RaHandleTables_t188	2b64c0	pointer to the handle tables, built on first use	
+Ptr_SceneRoot_t188	2b6640	pointer whose +0xc object holds the slot replaced by C03485	
+Obj_SplitBuffer_t188	7f8d20	state block initialised by C04574	
+DisplayBlock_t188	7f9640	display block: GS environment at +0, settings at +0x50	
+Str_DisplayBanner_t188	2e9bd0	format of the first display warning line	
+Str_DisplayName_t188	2e9be0	argument of the first display warning line	
+Str_DisplayDepth_t188	2e9bf0	warning: 10 bit pixel type substituted	
+Str_DisplayFilter_t188	2e9c20	warning: 0x3a depth format substituted	
+Vtbl_SlgNowLoading_t188	2d4b70	CScene_SlgNowLoading virtual table	

@@ -1,0 +1,2 @@
+C05528	__sjthrow: transfers control into a saved context (loads sp/fp from the jmpbuf, jr to the saved handler, local jmpbuf label inside itself); natives have no mechanism for that
+C05172	scePadPortOpen: the recompiled original on all five discs only calls ps2_stubs::scePadPortOpen (the runtime's pad code), not the SDK listing; a literal native would bypass it and could break controller input

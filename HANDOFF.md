@@ -14,6 +14,39 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w51 adds 98 functions from five slices: t185 (the sound command group C04224/C04231/C04241, the task base constructor and
+destructor, the two animation updates, `sceSdRemote`, `sceSifBindRpc`, the CLUT manager's raster use, the exit stub), t186
+(clump and scene releases, `sceMpegReset`, the IPU colour conversion, timer set-up, light matrices), t187 (`sceSifInitRpc`,
+primitive start, model object drawing, thumbnail commands, unit retargeting), t188 (the memory card calls, display set-up,
+end of a C++ catch, `scePadInit2`) and t189 (releases, SDK calls, parameters and draws); their functions are the `w_t185_*`
+to `w_t189_*` rows of `db/names.tsv`. All 98 sources were compared with the listings and with the differences between discs.
+Gate scan, data address audit, five-disc binding comparison and 31,252,244 unit checks with 0 failures on runtime affa147.
+
+- **Pad functions the runtime replaces (decide by about 90%):** the recompiled program does not contain the SDK code of 13 pad
+  functions; it calls the runtime's own pad code: scePadInit (C05167), PortOpen (C05172), PortClose (C05173), Read (C05175),
+  GetState (C05176), GetReqState (C05178), InfoAct (C05179), InfoMode (C05180), SetMainMode (C05181), SetActDirect (C05182),
+  SetActAlign (C05183), InfoPressMode (C05185), EnterPressMode (C05186). A literal native would bypass that code and could
+  break controller input. They are on `coord/hold.tsv`, and about 660 other functions wait behind them. Likely answer: thin
+  natives that forward to the runtime's pad functions. `scePadInit2` and `scePadSetDmaCallback` are ordinary recompiled code.
+- **Kept from the original:** an animation channel with a single quaternion key (C04889, C00638) stores its four values 0x10
+  bytes apart. In C04885 and C00642 the target is object +0x40, so the last three land in the next 0x50 byte object of an array.
+- **Set aside:** C05528 (`__sjthrow`) loads the stack and frame pointers from a saved context and jumps into another function's
+  handler; natives have no mechanism for that transfer.
+- **Checked only against the listing:** whether the table word is read before (C07247) or after (C04510) the first store into the
+  new record; the registers C04647 sets around its warnings, and whether its own `break` fires for a zero width (C04643 breaks
+  too); C03485's loop that never ends when the distance is not a multiple of 0x100; C00484's second read of the thread id
+  after the sequence-end call; C05275 with a negative block count (the device model never finishes that transfer).
+- **Second function in a range:** the RPC call request handler at +0x150 of C05874 (zettai 0x2733a0) is translated and tested as
+  `Sce_RpcRequestCall_C05874`, but has no names row or registered address, so the game does not use it yet.
+- **Uncounted pieces seen:** zettai 0x100250 (ExitThread, behind C00002; threads start with ra = 0 on this runtime, so it is never
+  reached there), 0x1e0d98 and 0x1e0da8 (behind C03605), 0x153c40,
+  0x231800 (behind C04765), 0x24b750 (behind C05192), 0x25cdc0 (behind C05451), 0x10bd00 (behind C00198).
+- **Frontier after this wave:** 4,747 of 7,380 functions are native (64.3%). 6,708 are reachable without the pad functions
+  (enough for 75%), 7,371 with them; 698 are in the first level. Also stuck: C05967 and what waits for it, C05528, the
+  INTC_STAT fix (C05794, C05795) and the mutual pair C00542/C00585.
+
+## Previous offline integration
+
 Wave w50 adds 88 functions from five slices: t180 (texture pair and CLUT set-up, texture release, `AxlAddMatrix`, scene and
 thumbnail releases), t181 (start-up steps, entry texture load, strip vertex writer, page releases), t182 (model pools and
 clone, CLUT attach, ring writers, batch sprite, screen flash), t183 (image loading job, clump texture records, cleared
@@ -1996,10 +2029,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 4649 of 7380 (62.99%) |
-| Native code bytes | 39.10% |
+| Native functions | 4747 of 7380 (64.32%) |
+| Native code bytes | 40.58% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w50 (88 offline-tested routines including the GS environment block, TLB set-up and exit, texture and scene releases, the image loading job and the path utilities' self test), 2026-12-22 |
+| Last merged wave | w51 (98 functions: sound command group, task base, animation updates, memory card and SIF RPC calls, releases and draws), 2026-12-22 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

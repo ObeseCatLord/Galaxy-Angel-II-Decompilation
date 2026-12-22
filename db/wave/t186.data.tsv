@@ -1,0 +1,50 @@
+name	zettai_addr	note	override
+Word_PadRpcReady_t186	2D25D4	C05930 nonzero-signed gate word	
+Sif_ClientWord_t186	833C80	C05930 RPC client data	
+Buf_RpcWordSend_t186	833D00	C05930 send word	
+Buf_RpcWordReceive_t186	833CC0	C05930 receive word	
+Sif_ClientNamed_t186	827080	C05345 RPC client data	
+Buf_NamedSend_t186	827130	C05345 send block	
+Buf_NamedReceive_t186	828640	C05345 receive word	
+Word_NamedSema_t186	2D1BD4	C05345 semaphore id	
+Word_NamedState_t186	2D1BD0	C05345 set to 2 when the call is under way	
+Word_QueueIndex_t186	4E6430	gp-0x7fc0: index of the RPC send queue	
+Ptr_QueueSend_t186	4E6410	gp-0x7fe0: two send buffer pointers	
+Ptr_QueueReceive_t186	4E6428	gp-0x7fc8: two receive buffer pointers	
+Word_QueueFree_t186	4E6418	gp-0x7fd8: two free byte counts	
+Word_QueueQuiet_t186	4E6450	gp-0x7fa0: nonzero suppresses the busy message	
+Sif_ClientQueue_t186	82AFC0	C05451 RPC client data	
+Str_QueueBusy_t186	4E4670	C05451 busy message	
+Buf_PadPacket_t186	825980	pad RPC packet	
+Sif_ClientPad_t186	825740	pad RPC client data	
+Word_PadDmaCallback_t186	2CFD18	scePadSetDmaCallback callback word	
+Word_PadCallbackGp_t186	825A00	scePadSetDmaCallback gp of the callback	
+Obj_TexHeapOwner_t186	2B6490	C00037 pool object of C03305	
+Obj_DefaultHeap_t186	2B6420	default heap object	
+Ptr_RaHandleTables_t186	2B64C0	lazily created handle table object	
+Vtbl_HierarchyBase_t186	2D3D38	CHierarchyBase vtable	
+Vtbl_ListItemBase_t186	2D3D20	list item base vtable	
+Vtbl_SListItemBase_t186	2D3D08	singly linked list item base vtable	
+Vtbl_TaskBase_t186	2D3CB0	CTaskBase vtable	
+Vtbl_TaskListItem_t186	2D3CF0	second vtable of the task list item	
+Vtbl_TaskDelayItem_t186	2D3CD8	second vtable of the delayed task item	
+Str_OmakeSceneFile_t186	2DD770	C06735 file string	
+Word_NullHandle_t186	7EB988	the empty handle value of C03928	
+Ptr_AdvSlotOwner_t186	2B6640	object whose +0xc is the slot owner of C00464	
+Str_ClumpFormat_t186	2EBA70	assert format of AxlClumpDestroy	
+Str_ClumpFileA_t186	2EBCB8	file name of the first assert of AxlClumpDestroy	
+Str_ClumpFunction_t186	2EBE38	function name of the first assert	
+Str_ClumpExpr_t186	2EBAD0	expression of the first assert	
+Str_ClumpFile_t186	2EBA90	file name of the texture asserts	
+Str_ClumpMatTexFunction_t186	2EBB70	function name of the texture asserts	
+Str_ClumpMatTexExpr_t186	2EBB88	expression of the second texture assert	
+Str_ClumpRangeFormat_t186	2EBB00	assert format of the index assert	
+Str_ClumpRangeExpr_t186	2EBBA8	expression of the index assert	
+Str_ClumpRangeFmt2_t186	2EBBC8	index and count message	
+Str_ClumpRangeEnd_t186	2EBB68	line end message	
+Word_ClumpAtomicFn_t186	2CF79C	per atomic destroy callback	
+Word_ClumpAtomicArg1_t186	2CF794	its a1	
+Word_ClumpAtomicArg2_t186	2CF790	its a2	
+Word_ClumpFn_t186	2CF7B4	clump destroy callback	
+Word_ClumpArg1_t186	2CF7AC	its a1	
+Word_ClumpArg2_t186	2CF7A8	its a2	
