@@ -1,0 +1,21 @@
+name	zettai_addr	note
+Heap_Default_t157	2b6420	the default heap object (asn/asn_mem.c free)
+Str_AsnMemFile_t157	2e9338	file string asn/asn_mem.c
+Word_AsnFreeCount_t157	2cedb4	release counter of asn/asn_mem.c
+Str_AnimDestroyFmt_t157	2ec040	assert format in axl_anim.c
+Str_AnimFile_t157	2ec288	file string axl_anim.c
+Str_AnimDestroyFunc_t157	2ec2d8	assert function name AxlAnimDestroy
+Str_AnimDestroyExpr_t157	2ec2e8	assert expression in AxlAnimDestroy
+Str_ClumpFmt_t157	2eba70	assert format in axl_clump.c
+Str_ClumpFile_t157	2ebcb8	file string axl_clump.c
+Str_GetFrameFunc_t157	2ebe80	assert function name AxlClumpGetFrameByUserId
+Str_GetFrameExpr_t157	2ebad0	assert expression in AxlClumpGetFrameByUserId
+Str_PlugInFunc_t157	2ebf38	assert function name AxlClumpSetPlugInOption
+Str_PlugInExpr_t157	2ebf50	assert expression in AxlClumpSetPlugInOption
+Ptr_ClumpOptionA_t157	2cf7a4	stepped by 8 per clump with an option
+Ptr_ClumpOptionB_t157	2cf78c	stepped by 4 per clump with an option
+Str_AtomicFunc_t157	2ebec0	assert function name AxlAtomicRender
+Str_AtomicExpr_t157	2ebc08	assert expression of both AxlAtomicRender asserts
+Str_AtomicHeaderFile_t157	2eba90	axl_clump.h path of the inlined AxlAtomicCheckFlag assert
+Str_AtomicHeaderFunc_t157	2ebc30	function name of the inlined AxlAtomicCheckFlag assert
+Word_SifCmdData_t157	8309e0	word stored as the destination of the command packet DMA

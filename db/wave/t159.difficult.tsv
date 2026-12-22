@@ -1,0 +1,2 @@
+cluster	reason
+C05816	mfc0 Status (COP0 access) selects the DIntr / EIntr bracket around _EnableDmac; skipped per the COP0 rule, as C05812 (a plain read via ga2::cop0::status() if the coordinator wants it; all callees are native)

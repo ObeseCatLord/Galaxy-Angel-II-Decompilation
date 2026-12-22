@@ -1,0 +1,17 @@
+name	zettai_addr	note	override
+Str_AssertFmt_C04868_t158	2eba70	assertion format of C04868	mugen-1=309210,mugen-2=2ed710,eigou-1=317a80,eigou-2=30a6a0
+Str_AssertFile_C04868_t158	2ebcb8	assertion file of C04868 (axl_clump.c)	mugen-1=309458,mugen-2=2ed958,eigou-1=317cc8,eigou-2=30a8e8
+Str_AssertFunc_C04868_t158	2ec030	assertion function of C04868 (AxlFrameDetach)	mugen-1=3097d0,mugen-2=2edcd0,eigou-1=318040,eigou-2=30ac60
+Str_AssertExpr_C04868_t158	2ebc60	assertion expression of C04868	mugen-1=309400,mugen-2=2ed900,eigou-1=317c70,eigou-2=30a890
+Str_AssertFmt_C03686_t158	2e5360	assertion format of C03686	mugen-1=302a38,mugen-2=2e7000,eigou-1=3111b8,eigou-2=303e68
+Str_AssertFile_C03686_t158	2e5380	assertion file of C03686	mugen-1=302a58,mugen-2=2e7020,eigou-1=3111d8,eigou-2=303e88
+Str_AssertFunc1_C03686_t158	2e5348	first assertion function of C03686	mugen-1=302a20,mugen-2=2e6fe8,eigou-1=3111a0,eigou-2=303e50
+Str_AssertExpr1_C03686_t158	2e53a0	first assertion expression of C03686	mugen-1=302a78,mugen-2=2e7040,eigou-1=3111f8,eigou-2=303ea8
+Str_AssertFunc2_C03686_t158	2e53b0	second assertion function of C03686	mugen-1=302a88,mugen-2=2e7050,eigou-1=311208,eigou-2=303eb8
+Str_AssertExpr2_C03686_t158	2e53c8	second assertion expression of C03686	mugen-1=302aa0,mugen-2=2e7068,eigou-1=311220,eigou-2=303ed0
+Str_EyeHdr_C03257_t158	2e4578	record header EYE[%u] of C03257	mugen-1=301c48,mugen-2=2e6218,eigou-1=3102b8,eigou-2=303078
+Str_RmbHdr_C03257_t158	2e4588	record header RMB[%u] of C03257	mugen-1=301c58,mugen-2=2e6228,eigou-1=3102c8,eigou-2=303088
+Str_SlgHdr_C03257_t158	2e4598	record header SLG[%u] of C03257	mugen-1=301c68,mugen-2=2e6238,eigou-1=3102d8,eigou-2=303098
+Str_Script_C03257_t158	2e4530	SCRIPT %s line of C03257	mugen-1=301c00,mugen-2=2e61d0,eigou-1=310270,eigou-2=303030
+Str_Range_C03257_t158	2e4540	RMB %d-%d line of C03257	mugen-1=301c10,mugen-2=2e61e0,eigou-1=310280,eigou-2=303040
+Str_Next_C03257_t158	2e4550	NEXT %d line of C03257	mugen-1=301c20,mugen-2=2e61f0,eigou-1=310290,eigou-2=303050

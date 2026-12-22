@@ -1,0 +1,3 @@
+C05813	mfc0 Status (COP0 access) selects the DIntr/EIntr bracket around _DisableIntc; skipped per the COP0 rule only (ga2::cop0::status() as in Sce_InvalidateDataCacheRange would cover it if the coordinator wants it)
+C05814	mfc0 Status (COP0 access) selects the DIntr/EIntr bracket around _EnableIntc; skipped per the COP0 rule only (ga2::cop0::status() as in Sce_InvalidateDataCacheRange would cover it if the coordinator wants it)
+C05815	mfc0 Status (COP0 access) selects the DIntr/EIntr bracket around _DisableDmac; skipped per the COP0 rule only (ga2::cop0::status() as in Sce_InvalidateDataCacheRange would cover it if the coordinator wants it)

@@ -4244,3 +4244,64 @@ Common_VectorFillInsert16_C07270	C07270	void(gptr<void> self, gptr<void> pos, u6
 Common_VectorFillInsert20_C06225	C06225	void(gptr<void> self, gptr<void> pos, u64 count, gptr<const void> value)	common/w_t155_vector_insert20.cpp	literal; descriptive name: fill insert into a vector of 20 byte elements (allocator source string common/repalloc.h)	
 Libgcc_divdi3	C06053	i64(i64 n, i64 d)	lib/w_t155_divdi3.cpp	cleaned; libgcc __divdi3 (SDK symbol database): signed quotient over Libgcc_udivdi3 with the divide trap	
 Libgcc_moddi3	C06054	i64(i64 n, i64 d)	lib/w_t155_divdi3.cpp	cleaned; libgcc __moddi3 (SDK symbol database): signed remainder over Libgcc_umoddi3 with the divide trap	
+SleepThread	C05760	i32()	sdk/w_t156_thread_leaves.cpp	literal; SDK symbol database match; numeric syscall 0x32	selftimed
+RFU086_WaitEvnetFlag	C06049	i32(u64 ef, u64 bits, u64 mode, u64 result)	sdk/w_t156_thread_leaves.cpp	literal; SDK symbol database match (spelling as there); numeric syscall 0x56	selftimed
+ChangeThreadPriority	C05755	i32(u64 id, u64 priority)	sdk/w_t156_thread_leaves.cpp	literal; SDK symbol database match; numeric syscall 0x29	selftimed
+RotateThreadReadyQueue	C05756	i32(u64 priority)	sdk/w_t156_thread_leaves.cpp	literal; SDK symbol database match; numeric syscall 0x2b	selftimed
+SuspendThread	C05764	i32(u64 id)	sdk/w_t156_thread_leaves.cpp	literal; SDK symbol database match; numeric syscall 0x37	selftimed
+_iSuspendThread	C05765	i32(u64 id)	sdk/w_t156_thread_leaves.cpp	literal; SDK symbol database match; numeric syscall -0x38	selftimed
+_StartThread	C05751	i32(u64 id, u64 arg)	sdk/w_t156_thread_leaves.cpp	literal; SDK symbol database match; numeric syscall 0x22	selftimed
+ExitThread	C05752	void()	sdk/w_t156_thread_leaves.cpp	literal; SDK symbol database match; numeric syscall 0x23; does not return	selftimed
+ExitDeleteThread	C05753	void()	sdk/w_t156_thread_leaves.cpp	literal; SDK symbol database match; numeric syscall 0x24; does not return	selftimed
+_Exit	C05730	void(u64 status)	sdk/w_t156_thread_leaves.cpp	literal; SDK symbol database match; numeric syscall 0x04; does not return	selftimed
+Asn_FreeBlock_C04487	C04487	i32(gptr<void> block)	common/w_t157_small.cpp	literal; descriptive name (asn/asn_mem.c): C00024 on the default heap (line 0x3d), then the release counter; v0 = the new count	
+Libc_acosf_C05483	C05483	f32(f32 x)	lib/w_t157_stdio.cpp	literal; descriptive name: tail jump to __ieee754_acosf	
+Libc_sprintf_C05663	C05663	i32(gptr<char> buffer, gptr<const char> format, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18, f32 f19)	lib/w_t157_stdio.cpp	literal; descriptive name (newlib sprintf): string stream in the frame, vfprintf, terminator	
+AxlAnimDestroy	C04890	u64(u64 anim)	axl/w_t157_axl.cpp	literal; assert name; releases through the allocator record at +0x10 (jalr)	
+AxlClumpGetFrameByUserId	C04855	gptr<void>(u64 clump, u64 id)	axl/w_t157_axl.cpp	literal; assert name; id compared as a whole register	
+Libc_vsnprintf	C05689	i32(gptr<char> buffer, u64 size, gptr<const char> format, gptr<void> args)	lib/w_t157_stdio.cpp	literal; SDK symbol database match vsnprintf; size tested as a whole register	
+AxlClumpSetPlugInOption	C04859	void(u64 clump)	axl/w_t157_axl.cpp	literal; assert name; two global cursors	
+AxlAtomicRender	C04862	u64(u64 atomic)	axl/w_t157_axl.cpp	literal; assert name; render callback at +0x70 (jalr)	
+Sce_SifSendCmd_C05856	C05856	i32(u64 command, u64 mode, gptr<void> packet, u64 size, gptr<void> src, gptr<void> dest, i64 length)	sdk/w_t157_sifcmd.cpp	literal; SDK symbol database match _sceSifSendCmd	
+Game_InsertUniqueTaskGroupKey_C06110	C06110	u64(u64 out, gptr<void> tree, gptr<const u32> key)	common/w_t157_small.cpp	cleaned; descriptive name: _Rb_tree unique insert through C06114	
+Game_EraseTaskGroupKey_C06111	C06111	i32(gptr<void> tree, gptr<const u32> key)	common/w_t157_small.cpp	cleaned; descriptive name: _Rb_tree erase by key through C06116, C06117, C06115	
+Libc_PowfTail_C05486	C05486	f32(f32 x, f32 y)	game/w_t158_small.cpp	literal; descriptive name: tail jump to __ieee754_powf	
+Common_ReleaseIntcHandler_C04564	C04564	i32(gptr<void> self)	game/w_t158_small.cpp	literal; descriptive name: clear timer mode register, remove its INTC handler	
+PatchIsNeeded	C05974	i32()	game/w_t158_small.cpp	literal; SDK symbol database match PatchIsNeeded	
+Common_SifDmaSendAndWait_C05072	C05072	i64(u32 dest, u32 src, i64 size)	game/w_t158_small.cpp	literal; descriptive name: SIF DMA send and wait	
+Game_FillRecords38_C06551	C06551	void(u64 first, u64 last, u64 value)	game/w_t158_small.cpp	literal; descriptive name: std::fill of 0x38 byte records	
+AxlFrameDetach	C04868	void(u64 frame)	axl/w_t158_frame.cpp	literal; assert-def function string AxlFrameDetach	
+Game_ClassifyWorldSphere_C03686	C03686	i32(u64 self, u64 planes)	game/w_t158_classify.cpp	literal; descriptive name: transform sphere centre and classify against six planes	
+Game_PairMapInsertUnique_C06485	C06485	u64(u64 result, gptr<void> tree, gptr<const void> key)	game/w_t158_pairmap.cpp	cleaned; descriptive name: std::map insert_unique, signed key	
+Game_RecordMapInsertUnique_C06600	C06600	u64(u64 result, gptr<void> tree, gptr<const void> key)	game/w_t158_pairmap.cpp	cleaned; descriptive name: std::map insert_unique, signed key	
+_sendDataToIPU	C05241	i32(u32 work, u32 address, i64 size)	sdk/w_t158_ipu.cpp	literal; SDK symbol database match _sendDataToIPU	
+Game_PrintScriptLists_C03257	C03257	void(gptr<void> self)	game/w_t158_lists.cpp	cleaned; descriptive name: debug print of three record vectors	
+Game_LoadIdNameVecFromIdx_C04083	C04083	void(gptr<void> self, gptr<CIdxRead> idx)	game/w_t158_lists.cpp	literal; descriptive name: id/name vector from an IDX section	
+Game_UpdateEmitter_C03519	C03519	void(gptr<void> self, f32 dt)	game/w_t158_emitter.cpp	literal; descriptive name: particle emitter update	
+Sce_SwapGsImr_C05126	C05126	u64(u64 imr)	sdk/w_t159_sce.cpp	literal; descriptive name: GsGetIMR, GsPutIMR(imr), returns the old mask	
+Sce_GetGsImr_C05127	C05127	u64()	sdk/w_t159_sce.cpp	literal; descriptive name: tail use of GsGetIMR	
+Sce_CopyArgsToKernel_C05979	C05979	i32(u64 name, i64 count, gptr<void> argv)	sdk/w_t159_sce.cpp	literal; descriptive name: installs the copy system call and copies name and argument strings with a pointer table	
+Sce_TakePendingResult_C05352	C05352	i32(u64 poll, u64 pendingOut, u64 valueOut)	sdk/w_t159_sce.cpp	literal; descriptive name: polls or waits on the result semaphore and takes the pending result	
+Sce_ScreamRpcDone_C05379	C05379	i32()	sdk/w_t159_sce.cpp	literal; descriptive name from the SCREAM.c RPC message: 1 when no RPC result is outstanding	
+Libc_snprintf	C05661	i32(gptr<void> dest, u64 size, gptr<const char> format, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18, f32 f19)	lib/w_t159_snprintf.cpp	literal; SDK symbol database match snprintf	
+AxlClumpGetAtomic	C04853	gptr<void>(u64 clump, u64 index)	axl/w_t159_clump.cpp	literal; name from the assert string of axl_clump.c	
+AxlClumpRender	C04849	void(u64 clump)	axl/w_t159_clump.cpp	literal; name from the assert string of axl_clump.c; calls each atomic's function at +4	
+AxlFrameRestruct	C04850	gptr<void>(u64 frames, u64 count)	axl/w_t159_clump.cpp	cleaned; name from the assert string of axl_clump.c; ids of 0xc0 byte frames to pointers, returns the root	
+AxlPlgSetPlugInID	C04726	void(u64 id)	axl/w_t159_clump.cpp	cleaned; name from the warning string; makes a plug-in current and calls its +0x18 function	
+EffectModelClumpUpdateFrame	C00647	i32(u64 clump, gptr<f32> parent)	common/w_t159_effect.cpp	literal; name from the assert string of common/effectmodel.c	
+_CalcChannelKey_C00637	C00637	void(gptr<f32> out, gptr<void> chan, gptr<void> keys, f32 t)	common/w_t159_effect.cpp	cleaned; name from the assert string of common/effectmodel.c (C04888 is the axl_anim.c one)	
+Game_FindScriptElement_C03259	C03259	gptr<void>(gptr<void> table, i64 kind, i64 key0, i64 key1, i64 index)	game/w_t159_script.cpp	cleaned; descriptive name: script entry element lookup that prints it	
+Libc_cos	C05475	u64(u64 x)	lib/w_t160_trig.cpp	literal; SDK symbol database match cos (mugen-1, eigou-1, eigou-2)	
+Libc_sin	C05476	u64(u64 x)	lib/w_t160_trig.cpp	literal; SDK symbol database match sin (mugen-1, eigou-1, eigou-2)	
+sceSifResetIop	C05955	i32(gptr<const char> argument, i32 mode)	sdk/w_t160_sif.cpp	literal; SDK symbol database match	
+sceSifSyncIop	C05957	i32()	sdk/w_t160_sif.cpp	literal; SDK symbol database match	
+AxlPktSetCurrentPointer	C04602	i32(gptr<void> pointer)	axl/w_t160_packet.cpp	literal; name from the assertion function string; returns 0 when state bit 0 is set	
+Axl_DumpTexPageInfo_C04697	C04697	i32()	axl/w_t160_dump.cpp	literal; descriptive name from the banner DUMP TEXPAGE INFO	
+Common_DispatchHandler_C04490	C04490	i32(gptr<void> self, u64 key, u64 count, u64 outResult)	common/w_t160_dispatch.cpp	cleaned; descriptive name: hash table lookup and handler call; the effect-free count loop of the missing-key arm is not written	
+l_FrameRestruct	C00636	i32(u64 top, u64 count)	common/w_t160_effect.cpp	literal; name from the assertion function string	
+Axl_ResetRaster_C04671	C04671	void(u64 raster, u64 format, u64 width, u64 height, u32 memory, u64 checkClut)	axl/w_t160_clut.cpp	literal; descriptive name; inlines AxlClutMgrUnregisterRaster	
+Sce_SetPictureSize_C05318	C05318	void(gptr<void> picture)	sdk/w_t160_picture.cpp	literal; descriptive name	
+l_CloneAnim	C00640	gptr<void>(gptr<void> desc, gptr<void> memory)	common/w_t160_clone.cpp	literal; name from the assertion function string	
+Common_InsertRevivalVector_C06332	C06332	void(gptr<void> self, u64 position, gptr<void> value)	common/w_t160_vectors.cpp	cleaned; descriptive name: vector<vector<RevivalUnitParam>> insert (eigou-1 only); effect-free destructor walks not written	
+AxlFBufCreateCopyFlipPacket	C04646	i32()	axl/w_t160_fbuf.cpp	literal; name from the assertion function string; returns the tail call FlushCache(0)	
+Game_UnpackFrameBlock_C04239	C04239	void()	game/w_t160_unpack.cpp	cleaned; descriptive name: unpacks the frame block into the statics	

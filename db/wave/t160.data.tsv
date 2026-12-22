@@ -1,0 +1,117 @@
+name	zettai_addr	note	override
+SifResetPacket_t160	834080	sceSifResetIop command packet	
+AxlState_t160	7f8d20	Axl packet state block	
+Str_AssertFormat_C04602_t160	2e9a18	assert format of C04602	
+Str_AssertFile_C04602_t160	2e9a38	assert file axl_pkt.c	
+Str_AssertFunction_C04602_t160	2e9a48	assert function	
+Str_AssertExpression_C04602_t160	2e9a60	assert expression	
+TexPages_t160	7f96e8	texture page table dumped by C04697	
+Str_DumpRule_C04697_t160	2eada0	row of stars	
+Str_DumpTitle_C04697_t160	2eadd8	DUMP TEXPAGE INFO	
+Str_ResidentPlain_C04697_t160	2eae10	resident line	
+Str_Resident_C04697_t160	2eae40	resident line indented	
+Str_Locked_C04697_t160	2eae70	LOCKED	
+Str_UsedPlain_C04697_t160	2eae78	used line	
+Str_Used_C04697_t160	2eaea8	used line indented	
+Str_Free_C04697_t160	2eaed8	free line	
+Str_Unlocked_C04697_t160	2ea728	empty string	
+Str_AssertFormat_C00636_t160	2db7d0	assert format of C00636	
+Str_AssertFile_C00636_t160	2dba10	common/effectmodel.c	
+Str_AssertFunction_C00636_t160	2dba28	l_FrameRestruct	
+Str_AssertExpression_C00636_t160	2dba38	pAtomicAnimTop != NULL	
+ClutCache_t160	7fb718	CLUT cache block read by C04671	
+ClutOwner_t160	7fb708	owner object whose count C04671 lowers	
+Str_AssertFormat_C04671_t160	2e9ec8	assert format of C04671	
+Str_AssertFile_C04671_t160	2e9ee8	axl_clutmgr.c	
+Str_AssertExpression_C04671_t160	2e9f10	not cached raster	
+Str_AssertFunction_C04671_t160	2e9f28	AxlClutMgrUnregisterRaster	
+Str_AxlTexFile_C04671_t160	2e9f60	axl_tex.c	
+Str_AssertExpression_C00640_t160	2dbb10	pAtomicAnim	
+Str_AssertFunction_C00640_t160	2dbb20	l_CloneAnim	
+Vec_BoneScale_C00640_t160	2dba50	vector (1,1,1,1) of the bone blocks	
+Vec_MeshScale_C00640_t160	2dba60	vector (1,1,1,1) of the mesh blocks	
+Vec_ExtraScale_C00640_t160	2dba70	vector (1,1,1,1) of the second blocks	
+Heap_C06332_t160	-	heap C06332 allocates from	eigou-1=2e09a0
+Str_File_C06332_t160	-	common/repalloc.h	eigou-1=309fe0
+Ptr_UnitTag_C06332_t160	-	pointer to RA:RevivalUnitParam	eigou-1=2f7050
+Ptr_PointTag_C06332_t160	-	pointer to RA:RevivalPointParam	eigou-1=2f7054
+V2cdc04_C04239_t160	2cdc04	C04239 static	
+V2cdc10_C04239_t160	2cdc10	C04239 static	
+V2cdc14_C04239_t160	2cdc14	C04239 static	
+V2cdc18_C04239_t160	2cdc18	C04239 static	
+V2cdc30_C04239_t160	2cdc30	C04239 static	
+V2cdc34_C04239_t160	2cdc34	C04239 static	
+V2cdc40_C04239_t160	2cdc40	C04239 static	
+V2cdc44_C04239_t160	2cdc44	C04239 static	
+V2cdc48_C04239_t160	2cdc48	C04239 static	
+V2cdc4c_C04239_t160	2cdc4c	C04239 static	
+V2cdc50_C04239_t160	2cdc50	C04239 static	
+V2cdc54_C04239_t160	2cdc54	C04239 static	
+V2cdc58_C04239_t160	2cdc58	C04239 static	
+V2cdc5c_C04239_t160	2cdc5c	C04239 static	
+V2cdc60_C04239_t160	2cdc60	C04239 static	
+V2cdc64_C04239_t160	2cdc64	C04239 static	
+V2cdc68_C04239_t160	2cdc68	C04239 static	
+V2cdc70_C04239_t160	2cdc70	C04239 static	
+V2cdc90_C04239_t160	2cdc90	C04239 static	
+V2cdcf0_C04239_t160	2cdcf0	C04239 static	
+V2ce080_C04239_t160	2ce080	C04239 static	
+V2ce084_C04239_t160	2ce084	C04239 static	
+V2ce0d0_C04239_t160	2ce0d0	C04239 static	
+V2ce0d1_C04239_t160	2ce0d1	C04239 static	
+V2ce0d2_C04239_t160	2ce0d2	C04239 static	
+V2ce0d4_C04239_t160	2ce0d4	C04239 static	
+V2ce0d8_C04239_t160	2ce0d8	C04239 static	
+V2ce0dc_C04239_t160	2ce0dc	C04239 static	
+V2ce0e0_C04239_t160	2ce0e0	C04239 static	
+V2ce0e4_C04239_t160	2ce0e4	C04239 static	
+V2ce0e8_C04239_t160	2ce0e8	C04239 static	
+V2ce0ec_C04239_t160	2ce0ec	C04239 static	
+V2ce0f0_C04239_t160	2ce0f0	C04239 static	
+V2ce0fc_C04239_t160	2ce0fc	C04239 static	
+V2ce100_C04239_t160	2ce100	C04239 static	
+V2ce104_C04239_t160	2ce104	C04239 static	
+V2ce108_C04239_t160	2ce108	C04239 static	
+V2ce10c_C04239_t160	2ce10c	C04239 static	
+V2ce110_C04239_t160	2ce110	C04239 static	
+V2ce114_C04239_t160	2ce114	C04239 static	
+V2ce118_C04239_t160	2ce118	C04239 static	
+V2ce124_C04239_t160	2ce124	C04239 static	
+V2ce128_C04239_t160	2ce128	C04239 static	
+V2ce129_C04239_t160	2ce129	C04239 static	
+V2ce12a_C04239_t160	2ce12a	C04239 static	
+V2ce130_C04239_t160	2ce130	C04239 static	
+V2ce160_C04239_t160	2ce160	C04239 static	
+V2ce310_C04239_t160	2ce310	C04239 static	
+V2ce420_C04239_t160	2ce420	C04239 static	
+V2ce424_C04239_t160	2ce424	C04239 static	
+V7eca00_C04239_t160	7eca00	C04239 static	
+V7ed200_C04239_t160	7ed200	C04239 static	
+V7ed588_C04239_t160	7ed588	C04239 static	
+V7ed648_C04239_t160	7ed648	C04239 static	
+V7ed708_C04239_t160	7ed708	C04239 static	
+V7ed738_C04239_t160	7ed738	C04239 static	
+V7ed768_C04239_t160	7ed768	C04239 static	
+V7ed798_C04239_t160	7ed798	C04239 static	
+V7ed7c8_C04239_t160	7ed7c8	C04239 static	
+V7ed7f8_C04239_t160	7ed7f8	C04239 static	
+V7ed828_C04239_t160	7ed828	C04239 static	
+V7ed888_C04239_t160	7ed888	C04239 static	
+V7ed948_C04239_t160	7ed948	C04239 static	
+V7ed950_C04239_t160	7ed950	C04239 static	
+V7ed978_C04239_t160	7ed978	C04239 static	
+V7ed9a0_C04239_t160	7ed9a0	C04239 static	
+V7ed9c8_C04239_t160	7ed9c8	C04239 static	
+V7ed9f0_C04239_t160	7ed9f0	C04239 static	
+V7edab0_C04239_t160	7edab0	C04239 static	
+V7edab4_C04239_t160	7edab4	C04239 static	
+V7edab8_C04239_t160	7edab8	C04239 static	
+V7edabc_C04239_t160	7edabc	C04239 static	
+V7edac0_C04239_t160	7edac0	C04239 static	
+V7edb80_C04239_t160	7edb80	C04239 static	
+V7edc40_C04239_t160	7edc40	C04239 static	
+FBufBlock_t160	7f9640	display block of the flip packet C04646	
+Str_AssertFormat_C04646_t160	2e9b30	assert format of C04646	
+Str_AssertFile_C04646_t160	2e9b50	axl_fbuf.c	
+Str_AssertFunction_C04646_t160	2e9b60	assert function	
+Str_AssertExpression_C04646_t160	2e9b80	assert expression	

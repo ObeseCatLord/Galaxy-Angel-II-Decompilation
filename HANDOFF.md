@@ -14,6 +14,32 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w45 adds 61 functions from five slices: t156 (the ten kernel leaves that block, switch or end threads, tested in the
+real scheduler against a model of the stub), t157 (11: `sprintf`, `vsnprintf`, `acosf`, task group keys, ASN block free,
+`AxlAnimDestroy`, clump and atomic calls, `sifSendCmd`), t158 (13: emitter update C03519, map inserts, script lists,
+`_sendDataToIPU`, `AxlFrameDetach`, SIF DMA send and wait), t159 (13: `snprintf`, GS IMR, Scream RPC, clump render and
+restructure, effect model frames, channel keys, script search) and t160 (14: `sin`, `cos`, `sceSifSyncIop`, `sceSifResetIop`,
+texture page dump, raster reset, copy flip packet, animation clones, frame block unpack C04239). Gate scan, data address
+audit, five-disc binding comparison and 30,769,384 unit checks with 0 failures on runtime ccb3529.
+
+- **Two runtime defects found by t156, being fixed on branch native-rt (needed before the 75% batch):** (1) a retired
+  fiber unwinds after the thread record or invocation that owns its R5900Context may already be freed (ExitDeleteThread,
+  terminate then delete, cancelled invocations), and `~GuestFrame` writes to it; (2) lockstep replay (`effect_log.cpp`,
+  `syscallBegin`) answers only semaphore and WakeupThread calls from the log and would run other state-changing kernel
+  calls a second time. C00941 and C05199 (callers of ExitDeleteThread) are on hold: `coord/hold.tsv`.
+- **Reopened (`coord/reopened.tsv`):** COP0 Status reads (C05812 to C05816, C05826), semaphore waits (C05029, C05036,
+  C05082), a RAM wait (C04591) and callers of fast-path natives. What is still difficult is almost only IPU, DMAC, GS and
+  VIF hardware polling: give it a slice with a hardware fixture.
+- **Build lanes:** `build.sh` runs one long build (integration, fast-path and runtime trees) beside one short one.
+- **Check in the 75% batch:** C05072's repeat arm (the port's SIF DMA completes at once), `_iSuspendThread` inside an
+  interrupt, C05352's parked wait, the index assertion in `AxlClumpRender`'s loop.
+- **Debt:** four slices carry the same private assertion helper (`w_t157_axl.cpp`, `w_t158_assert.h`, `w_t159_assert.h`,
+  `w_t160_assert.h`): move them to `include/ga2/assert_trap.h` once the fast-path conversion lands. C04686
+  `Axl_ReleaseBlockRange` reads its arguments from guest registers (the dossier does not flag it).
+- **Blocked:** C05125 `sceGsExecStoreImage` (polls VIF1, GS CSR).
+
+## Previous offline integration
+
 Wave w44 adds 98 functions from five slices: t151 (the printf family: `Libc_printf` C05648, `Libc_vfprintf`,
 `Libc___sbprintf`, `Libc__vfprintf_r` C05686, a mutual-call group translated as one unit), t152 (67 libkernel leaves; their
 call numbers were checked against the ELF words, 295 of 295 sites), t153 (task group tree insert C06114 and range erase
@@ -1820,10 +1846,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 4245 of 7380 (57.52%) |
-| Native code bytes | 31.73% |
+| Native functions | 4306 of 7380 (58.35%) |
+| Native code bytes | 32.66% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w44 (t151 to t155: 98 natives - the printf family (printf, vfprintf, __sbprintf, _vfprintf_r), 67 libkernel leaves, task group tree insert and range erase, acosf, powf, kernel_cos, divdi3, moddi3, fopen, hash find, node vectors, record vector and tree templates, particle emitter, slot handlers and resets), 2026-12-21 |
+| Last merged wave | w45 (t156 to t160: 61 natives - ten thread-switching kernel calls (SleepThread, StartThread, ExitThread and so on), sprintf, snprintf, vsnprintf, sin, cos, acosf, powf tail, sifSendCmd, sceSifSyncIop, sceSifResetIop, IPU data feed, clump, atomic, anim and frame calls with their assertions, task group keys, map inserts, effect model frames, emitter update, script searches and dumps, texture page dump, copy flip packet, frame block unpack), 2026-12-21 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

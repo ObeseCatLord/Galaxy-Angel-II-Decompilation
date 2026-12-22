@@ -1,0 +1,35 @@
+name	zettai_addr	note	override
+PlugInTable_t159	7fb780	plug-in table of AxlPlgSetPlugInID: current, count, entries, +0x4c flag	mugen-1=5192c0,mugen-2=7fd400,eigou-1=527b40,eigou-2=51a740
+Str_PlgWarning_t159	2eb328	WARNING: %s: 	mugen-1=308ac8,mugen-2=2ecfc8,eigou-1=317338,eigou-2=309f58
+Str_PlgSetPlugInID_t159	2eb338	AxlPlgSetPlugInID	mugen-1=308ad8,mugen-2=2ecfd8,eigou-1=317348,eigou-2=309f68
+Str_PlgNotFound_t159	2eb350	Not Found plug-in %d	mugen-1=308af0,mugen-2=2ecff0,eigou-1=317360,eigou-2=309f80
+Str_ClumpAssert_t159	2eba70	ASSERT format of axl_clump.c	mugen-1=309210,mugen-2=2ed710,eigou-1=317a80,eigou-2=30a6a0
+Str_ClumpFile_t159	2ebcb8	axl_clump.c	mugen-1=309458,mugen-2=2ed958,eigou-1=317cc8,eigou-2=30a8e8
+Str_ClumpGetAtomic_t159	2ebe48	AxlClumpGetAtomic	mugen-1=3095e8,mugen-2=2edae8,eigou-1=317e58,eigou-2=30aa78
+Str_ClumpNotNull_t159	2ebad0	pClump != NULL	mugen-1=309270,mugen-2=2ed770,eigou-1=317ae0,eigou-2=30a700
+Str_ClumpIndex_t159	2ebe60	uiIdx < pClump->m_uiAtomicNum	mugen-1=309600,mugen-2=2edb00,eigou-1=317e70,eigou-2=30aa90
+Str_ClumpRender_t159	2ebed0	AxlClumpRender	mugen-1=309670,mugen-2=2edb70,eigou-1=317ee0,eigou-2=30ab00
+Str_FrameRestruct_t159	2ebfe0	AxlFrameRestruct	mugen-1=309780,mugen-2=2edc80,eigou-1=317ff0,eigou-2=30ac10
+Str_FrameTop_t159	2ebff8	pFrameTop != NULL	mugen-1=309798,mugen-2=2edc98,eigou-1=318008,eigou-2=30ac28
+Word_AtomicStride_t159	2cf78c	atomic stride of a clump	mugen-1=2ebd8c,mugen-2=2d128c,eigou-1=2f9e8c,eigou-2=2ece4c
+Str_EffectAssert_t159	2db7d0	ASSERT format of effectmodel.c	mugen-1=2f7fe0,mugen-2=2dd350,eigou-1=306260,eigou-2=2f90e0
+Str_EffectFile_t159	2dba10	common/effectmodel.c	mugen-1=2f8220,mugen-2=2dd590,eigou-1=3064a0,eigou-2=2f9320
+Str_EffectUpdateFrame_t159	2dbbc0	EffectModelClumpUpdateFrame	mugen-1=2f83d0,mugen-2=2dd740,eigou-1=306650,eigou-2=2f94d0
+Str_EffectNotNull_t159	2db828	pClump != NULL	mugen-1=2f8038,mugen-2=2dd3a8,eigou-1=3062b8,eigou-2=2f9138
+Str_EffectCalcKey_t159	2dba80	_CalcChannelKey	mugen-1=2f8290,mugen-2=2dd600,eigou-1=306510,eigou-2=2f9390
+Str_EffectFalse_t159	2dba90	FALSE	mugen-1=2f82a0,mugen-2=2dd610,eigou-1=306520,eigou-2=2f93a0
+Str_Script_t159	2e4530	SCRIPT %s	mugen-1=301c00,mugen-2=2e61d0,eigou-1=310270,eigou-2=303030
+Str_ScriptRmb_t159	2e4540	RMB %d-%d	mugen-1=301c10,mugen-2=2e61e0,eigou-1=310280,eigou-2=303040
+Str_ScriptNext_t159	2e4550	NEXT %d	mugen-1=301c20,mugen-2=2e61f0,eigou-1=310290,eigou-2=303050
+Ptr_Reent_t159	2d20a0	the C library current reent pointer (snprintf)	mugen-1=2ee6a0,mugen-2=2d3ba0,eigou-1=2fc7a0,eigou-2=2ef760
+Word_RpcPending_t159	4e6400	gp-0x7ff0: pointer to the pending RPC result words	mugen-1=503f80,mugen-2=4e8080,eigou-1=512800,eigou-2=505400
+Word_RpcIndex_t159	4e6404	gp-0x7fec: index into them	mugen-1=503f84,mugen-2=4e8084,eigou-1=512804,eigou-2=505404
+Word_RpcQuiet_t159	4e6450	gp-0x7fa0: nonzero suppresses the message	mugen-1=503fd0,mugen-2=4e80d0,eigou-1=512850,eigou-2=505450
+Sif_ClientData_t159	82afc0	SCREAM RPC client data	mugen-1=548b00,mugen-2=82cc40,eigou-1=557380,eigou-2=549f80
+Str_RpcNotBusy_t159	4e45e8	SCREAM.c not busy message	mugen-1=501d88,mugen-2=4e6288,eigou-1=5105f8,eigou-2=503218
+Word_ResultPending_t159	2d1bd0	result pending word	mugen-1=2ee1d0,mugen-2=2d36d0,eigou-1=2fc2d0,eigou-2=2ef290
+Word_ResultSemaOwner_t159	2d1bd4	semaphore id signalled after taking the result	mugen-1=2ee1d4,mugen-2=2d36d4,eigou-1=2fc2d4,eigou-2=2ef294
+Word_ResultSema_t159	2d1bd8	semaphore id polled	mugen-1=2ee1d8,mugen-2=2d36d8,eigou-1=2fc2d8,eigou-2=2ef298
+Word_ResultValue_t159	828640	result value	mugen-1=546180,mugen-2=82a2c0,eigou-1=554a00,eigou-2=547600
+Word_KernelArgBase_t159	2d3910	kernel argument area address	mugen-1=2eff10,mugen-2=2d5410,eigou-1=2fe010,eigou-2=2f0fd0
+Syscall_CopyPatch_t159	2d2dc0	call number and handler words for SetSyscall	mugen-1=2ef3c0,mugen-2=2d48c0,eigou-1=2fd4c0,eigou-2=2f0480

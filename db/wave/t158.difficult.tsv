@@ -1,0 +1,2 @@
+cluster	reason
+C05125	sceGsExecStoreImage polls VIF1 DMA CHCR, GS CSR and VIF1 STAT in bounded spin loops on hardware (brief: hardware spin loops are not translated)
