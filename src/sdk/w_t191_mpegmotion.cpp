@@ -63,7 +63,7 @@ namespace
     }
 }
 
-// orig zettai 0x00254e58, mugen-1 0x0026ea58, mugen-2 0x00256908, eigou-1 0x0027b7d0, eigou-2 0x0026fac8; cluster C05297
+// orig zettai 0x00254e58, mugen-1 0x0026ea58, mugen-2 0x00256908, eigou-1 0x0027b7d8, eigou-2 0x0026fac8; cluster C05297
 // Decodes a motion vector into `vector` (two words) with the differentials for dual prime into `dmvector`: per component
 // the motion code (VDEC), its residual of rSize bits, the sum wrapped to the range; `dmv` also reads the differential,
 // `mvscale` halves the vertical prediction before and doubles it after, `fullPel` halves before and doubles after.

@@ -1,0 +1,53 @@
+name	zettai_addr	note	override
+Word_CdErrorFlag_t203	2cfc20	C05115	
+Word_SoundState_t203	2ce3e4	C04312 (the word 4 bytes below is cleared)	
+Str_SoundInit_t203	2e6980	C04312	
+Str_SoundState_t203	2e69a8	C04312	
+Str_SoundEnd_t203	2e69d0	C04312	
+Buf_CdMmodeSend_t203	2d13c0	C05219	
+Sif_ClientCdScmd_t203	2d1900	C05219	
+Buf_CdMmodeReceive_t203	2d0f80	C05219	
+Word_CdScmdSema_t203	2cfdac	C05219	
+Word_CdStreamDebug_t203	2cfd90	C05227	
+Word_CdStreamInit_t203	2d1934	C05227	
+Str_CdStRead_t203	2ee2e0	C05227	
+Str_CdStReadError_t203	2ee310	C05227	
+Str_CdStReadEnd_t203	2ee358	C05227	
+Word_CdStreamMode_t203	825cd8	C05227	
+Buf_ScreamAreaA_t203	82b180	C05374	
+Buf_ScreamAreaB_t203	82c180	C05374	
+Buf_ScreamAreaC_t203	82f180	C05374	
+Buf_ScreamAreaD_t203	82f5c0	C05374	
+Buf_ScreamAreaE_t203	82d180	C05374	
+Buf_ScreamAreaF_t203	82e180	C05374	
+Sif_ClientScreamA_t203	82afc0	C05374	
+Sif_ClientScreamB_t203	82fa40	C05374	
+Str_ScreamBindError_t203	4e45b0	C05374	
+Str_ScreamSourceFile_t203	4e45d8	C05374	
+Word_ScreamFlagsA_t203	2d1ce0	C05374	
+Word_ScreamFlagsB_t203	82fa80	C05374	
+Buf_ScreamInit_t203	82fa00	C05374	
+Ptr_Game_t203	2cca6c	C06881	
+Word_RaTables_t203	2b64c0	C04041	
+Word_AdvCurrentCtrl_t203	2cdb80	C04041	
+Ptr_AdvInterfaceMgr_t203	2d481c	C04041	
+VTab_AdvCtrl8_t203	2d6338	C04041 +0x8	
+VTab_AdvCtrl24_t203	2d6378	C04041 +0x24	
+VTab_AdvCtrl2c_t203	2d6360	C04041 +0x2c	
+VTab_Task8_t203	2d60f8	C03677 +0x8	
+VTab_Task24_t203	2d6138	C03677 +0x24	
+VTab_Task2c_t203	2d6120	C03677 +0x2c	
+VTab_Obj8_t203	2d4e90	C02299 C02305 C02247 +0x8	
+VTab_Obj24_t203	2d4ed0	C02299 C02305 C02247 +0x24	
+VTab_Obj2c_t203	2d4eb8	C02299 C02305 C02247 +0x2c	
+Word_ObjSerial_t203	2bceb8	C02299 C02305 C02247	
+Table_GlyphAdvance_t203	2d96c0	C00277	
+Obj_TimerState_t203	7f8db8	C04580 (the word 4 bytes below is written)	
+VTab_Unit8_t203	-	C02123 +0x8	mugen-1=2f1ee8,eigou-1=300118,eigou-2=2f2fa8
+VTab_Unit24_t203	-	C02123 +0x24	mugen-1=2f1f60,eigou-1=3001a0,eigou-2=2f3020
+VTab_Unit2c_t203	-	C02123 +0x2c	mugen-1=2f1f48,eigou-1=300188,eigou-2=2f3008
+Word_UnitTime_t203	-	C02123 eigou-1	eigou-1=517900
+Ptr_PointSprites_t203	-	C02605 C02614 (holder of the sprite manager)	mugen-1=2e8fbc,eigou-1=2f7070,eigou-2=2ea06c
+VTab_ShotRecord_t203	-	C02247	mugen-1=2f0528,eigou-1=2fe628,eigou-2=2f15e8
+Ptr_Scene_t203	-	C02247	mugen-1=2d2b40,eigou-1=2e0bc0,eigou-2=2d3bc0
+Word_ShotPair_t203	-	C02247	mugen-1=5090b0,eigou-1=517930,eigou-2=50a530

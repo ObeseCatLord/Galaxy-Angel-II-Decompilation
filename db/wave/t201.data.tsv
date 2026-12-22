@@ -1,0 +1,40 @@
+name	zettai_addr	note	override
+Table_CosSin720_t201	2bae40	C00649 table C00936 writes	mugen-1=2d7340,mugen-2=2bc940,eigou-1=2e53c0,eigou-2=2d83c0
+Table_Angles720_t201	2dc340	C00649 angle table C00936 reads	mugen-1=2f8b68,mugen-2=2ddec0,eigou-1=306de8,eigou-2=2f9c68
+Obj_Heap_t201	2b6420	C00683 heap the sample area comes from	mugen-1=2d2920,mugen-2=2b7f20,eigou-1=2e09a0,eigou-2=2d39a0
+Str_BgmAreaName_t201	2dbc60	C00683 name of the block	mugen-1=2f8470,mugen-2=2dd7e0,eigou-1=3066f0,eigou-2=2f9570
+Str_BgmFile_t201	2dbc70	C00683 common/bgmmgr.cpp	mugen-1=2f8480,mugen-2=2dd7f0,eigou-1=306700,eigou-2=2f9580
+Word_DrawParam_t201	2cef80	C03520 word passed to C04746	mugen-1=2eb580,mugen-2=2d0a80,eigou-1=2f9680,eigou-2=2ec640
+Word_DebugPageA_t201	2b6610	C03520 first word compared	mugen-1=2d2b10,mugen-2=2b8110,eigou-1=2e0b90,eigou-2=2d3b90
+Word_DebugPageB_t201	2b6614	C03520 second word compared	mugen-1=2d2b14,mugen-2=2b8114,eigou-1=2e0b94,eigou-2=2d3b94
+Obj_DebugWindow_t201	2b6590	C03520 text window	mugen-1=2d2a90,mugen-2=2b8090,eigou-1=2e0b10,eigou-2=2d3b10
+Str_DebugCount_t201	2e4ea8	C03520 format	mugen-1=302578,mugen-2=2e6b48,eigou-1=310cf0,eigou-2=3039a8
+State_AxlMs_t201	7f6400	C04420 multistream EE state	mugen-1=513f40,mugen-2=7f8080,eigou-1=5227c0,eigou-2=5153c0
+Str_AxlMsErrHead_t201	2e88e8	C04420 error header format	mugen-1=306078,mugen-2=2ea588,eigou-1=3148e8,eigou-2=307508
+Str_AxlMsOpenName_t201	2e89e0	C04420 function name	mugen-1=306170,mugen-2=2ea680,eigou-1=3149e0,eigou-2=307600
+Str_AxlMsOpenBusy_t201	2e89f0	C04420 printed while another file is opening	mugen-1=306180,mugen-2=2ea690,eigou-1=3149f0,eigou-2=307610
+Str_AxlMsNoSlot_t201	2e8a10	C04420 no free entry	mugen-1=3061a0,mugen-2=2ea6b0,eigou-1=314a10,eigou-2=307630
+Str_AxlMsBadPath_t201	2e8a28	C04420 path error	mugen-1=3061b8,mugen-2=2ea6c8,eigou-1=314a28,eigou-2=307648
+Str_AxlMsCdBusy_t201	2e8a40	C04420 busy	mugen-1=3061d0,mugen-2=2ea6e0,eigou-1=314a40,eigou-2=307660
+Str_AxlMsStartFail_t201	2e8a50	C04420 start failed	mugen-1=3061e0,mugen-2=2ea6f0,eigou-1=314a50,eigou-2=307670
+Str_AxlMsAssertExpr_t201	2e8a68	C04420 assertion expression	mugen-1=3061f8,mugen-2=2ea708,eigou-1=314a68,eigou-2=307688
+Str_AxlMsMismatch_t201	2e8a70	C04420 id mismatch	mugen-1=306200,mugen-2=2ea710,eigou-1=314a70,eigou-2=307690
+Str_AxlMsAssertHead_t201	2e86c8	C04420 assertion format	mugen-1=305e58,mugen-2=2ea368,eigou-1=3146c8,eigou-2=3072e8
+Str_AxlMsAssertFile_t201	2e8880	C04420 source file	mugen-1=306010,mugen-2=2ea520,eigou-1=314880,eigou-2=3074a0
+Str_AxlMsAssertTail_t201	2e8730	C04420 last line	mugen-1=305ec0,mugen-2=2ea3d0,eigou-1=314730,eigou-2=307350
+Word_CdStreamDebug_t201	2cfd90	C05230 debug print level	mugen-1=2ec390,mugen-2=2d1890,eigou-1=2fa490,eigou-2=2ed450
+Str_CdStreamStat_t201	2ee3a8	C05230 message	mugen-1=30bb48,mugen-2=2f0048,eigou-1=31a3b8,eigou-2=30cfd8
+Buf_CdStreamMode_t201	825cd8	C05230 mode argument	mugen-1=543818,mugen-2=827958,eigou-1=552098,eigou-2=544c98
+Ptr_Reent_t201	2d20a0	C05657 reent pointer	mugen-1=2ee6a0,mugen-2=2d3ba0,eigou-1=2fc7a0,eigou-2=2ef760
+Str_SceOpenSema_t201	4e5b20	C05899 semaphore name	mugen-1=5036f0,mugen-2=4e77c0,eigou-1=511f60,eigou-2=504b80
+Str_SceCloseSema_t201	4e5b38	C05900 semaphore name	mugen-1=503708,mugen-2=4e77d8,eigou-1=511f78,eigou-2=504b98
+Str_TexAssertFmt_t201	2ded28	C01624 assertion format	mugen-1=2fba40,mugen-2=2e09d0,eigou-1=309df8,eigou-2=2fce58
+Str_TexAssertFile_t201	2ded48	C01624 file	mugen-1=2fba60,mugen-2=2e09f0,eigou-1=309e18,eigou-2=2fce78
+Str_TexAssertFunc_t201	2ded08	C01624 function	mugen-1=2fba20,mugen-2=2e09b0,eigou-1=309dd8,eigou-2=2fce38
+Str_TexAssertExpr_t201	2ded60	C01624 expression	mugen-1=2fba78,mugen-2=2e0a08,eigou-1=309e30,eigou-2=2fce90
+Buf_FioPacket_t201	832480	C05899 C05900 RPC send packet	mugen-1=54ffc0,mugen-2=834100,eigou-1=55e840,eigou-2=551440
+Buf_FioReply_t201	8330c0	C05899 C05900 RPC receive word	mugen-1=550c00,mugen-2=834d40,eigou-1=55f480,eigou-2=552080
+Table_FioIob_t201	833980	C05899 C05900 file table	mugen-1=5514c0,mugen-2=835600,eigou-1=55fd40,eigou-2=552940
+Sif_ClientFio_t201	833b80	C05899 C05900 RPC client	mugen-1=5516c0,mugen-2=835800,eigou-1=55ff40,eigou-2=552b40
+Word_FioInit_t201	2d25bc	C05899 C05900 sceFsInit done	mugen-1=2eebbc,mugen-2=2d40bc,eigou-1=2fccbc,eigou-2=2efc7c
+Word_FioIobSema_t201	2d25c8	C05899 SceStdioIobSema id	mugen-1=2eebc8,mugen-2=2d40c8,eigou-1=2fccc8,eigou-2=2efc88

@@ -1,0 +1,37 @@
+name	zettai_addr	note	override
+Vtbl_UnitCrest_t200	2d51e8	CUnitCrest vtable at +8	
+Vtbl_UnitCrestB_t200	2d5260	CUnitCrest vtable at +0x24	
+Vtbl_UnitCrestC_t200	2d5248	CUnitCrest vtable at +0x2c	
+Ptr_Game_t200	2cca6c	global game object pointer (C02404, C07014, C07016)	mugen-1=2e8fbc,mugen-2=2ce58c,eigou-1=2f7070,eigou-2=2ea06c
+MsState_t200	7f6400	multistream state: +0x1a8 entries, +0x1ac count, +0x1cc busy entry	
+Str_MsErrorFormat_t200	2e88e8	error prefix format	
+Str_MsCloseName_t200	2e8b18	AxlMsFileClose	
+Str_MsNoHandle_t200	2e8b28	bad handle message	
+Str_MsAssertFormat_t200	2e8640	assertion format of axl_ms.c	
+Str_MsAssertFile_t200	2e8880	file name	
+Str_MsCloseExpr_t200	2e8b40	assert expression of the busy entry	
+Str_MsNotOpened_t200	2e8b80	not opened message	
+Word_ScreamPending_t200	4e6400	gp-0x7ff0 pending RPC result	
+Word_ScreamHold_t200	4e6434	gp-0x7fbc	
+Word_ScreamIndex_t200	4e6430	gp-0x7fc0 send queue index	
+Ptr_ScreamSend_t200	4e6410	gp-0x7fe0 two send buffers	
+Word_ScreamFree_t200	4e6418	gp-0x7fd8 two free byte counts	
+Ptr_ScreamRecords_t200	4e6420	gp-0x7fd0 two record arrays	
+Word_ScreamQuiet_t200	4e6450	gp-0x7fa0 quiet	
+Sif_ClientScream_t200	82afc0	SCREAM RPC client	
+Buf_ScreamReceive_t200	82b000	SCREAM RPC receive	
+Str_ScreamBusy_t200	4e4670	busy message	mugen-1=501e10,mugen-2=4e6310,eigou-1=510680,eigou-2=5032a0
+Str_ScreamWaiting_t200	4e48b0	buffer full message	mugen-1=502050,mugen-2=4e6550,eigou-1=5108c0,eigou-2=5034e0
+Str_ScreamWaited_t200	4e4910	turns waited message	mugen-1=5020b0,mugen-2=4e65b0,eigou-1=510920,eigou-2=503540
+Tab_MpegExtension_t200	2eea18	11 handler words copied to the stack	
+Word_FsInitDone_t200	2d25bc	sceFsInit done	
+Buf_FsSend_t200	832480	stdio RPC send block	
+Sif_ClientFs_t200	833b80	file service RPC client	
+Buf_FsReceive_t200	8330c0	reply word	
+Str_CodeSema_t200	4e5bc8	SceStdioCCodeSema	
+Str_WriteSema_t200	4e5b80	SceStdioWriteSema	
+Table_FsIob_t200	833980	32 entries of 16 bytes	
+Word_QueueSema_t200	2d25cc	stdio queue semaphore id	
+Table_WriteSema_t200	2d2538	32 pending semaphore ids	
+Buf_JitterPacket_t200	2bd020	packet area of C01614	
+PortraitPlate_t200	2e4a6c	name plate offset per portrait kind (floats)	mugen-1=30213c,mugen-2=2e670c,eigou-1=3108ac,eigou-2=30356c

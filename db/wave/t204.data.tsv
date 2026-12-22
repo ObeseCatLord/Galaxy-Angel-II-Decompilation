@@ -1,0 +1,16 @@
+name	zettai_addr	note	override
+Vtbl_FlipBase_t204	2d5048	C01830 vtable at +8	
+Vtbl_FlipSecond_t204	2d5070	C01830 vtable at +0x2c	
+Vtbl_FlipThird_t204	2d5088	C01830 vtable at +0x24	
+Vtbl_ResHolderBase_t204	2d50c8	C01887 vtable at +8	
+Vtbl_ResHolderSecond_t204	2d50f0	C01887 vtable at +0x2c	
+Vtbl_ResHolderThird_t204	2d5108	C01887 vtable at +0x24	
+Vtbl_ListBase_t204	2d5860	C02525 vtable at +8	
+Vtbl_ListSecond_t204	2d5888	C02525 vtable at +0x2c	
+Vtbl_ListThird_t204	2d58a0	C02525 vtable at +0x24	
+Buf_StreamZero_t204	824f00	C05060 0x800 byte zero buffer sent to both IOP buffers	mugen-1=542a40,mugen-2=826b80,eigou-1=5512c0,eigou-2=543ec0
+Flag_SoundFixedIop_t204	-	C05060 C05061 eigou-1: non-zero selects fixed IOP addresses	eigou-1=2fa17c
+Word_StreamBusy_t204	2d1934	C05228 cleared word	
+Str_CdStreamStop_t204	2ee378	C05228 diagnostic string	
+Obj_CdStreamMode_t204	825cd8	C05228 sceCdStream mode block	
+Str_MpegBadMbType_t204	2ee800	C05299 _sceMpegError message	

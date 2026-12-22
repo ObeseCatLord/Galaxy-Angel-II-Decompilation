@@ -7,7 +7,7 @@
 #include <cstdint>
 
 GA2_BEGIN_DISC_NS
-// orig zettai 0x002317e0, mugen-1 0x0024b238, mugen-2 0x00233290, eigou-1 0x00257f40, eigou-2 0x0024c2a8; cluster C04765
+// orig zettai 0x002317e0, mugen-1 0x0024b240, mugen-2 0x00233290, eigou-1 0x00257f40, eigou-2 0x0024c2b0; cluster C04765
 // Appends the vertex (x, y, z) with w = 1 (C04762) and returns its result. The routine behind it is not part of this
 // function. Frame 0x10.
 int32_t Axl_AddChunkPoint_C04765(float x, float y, float z)

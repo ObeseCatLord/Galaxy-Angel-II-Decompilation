@@ -217,7 +217,7 @@ uint32_t Game_CallGetBit1OfWord0_C07205(gptr<void> self)
 }
 #endif
 
-// orig zettai 0x00165c18, mugen-1 0x00170218, mugen-2 0x001676b8, eigou-1 0x00173ee8, eigou-2 0x00170d38; cluster C01700
+// orig zettai 0x00165440, mugen-1 0x0016f6e8, mugen-2 0x00166ee0, eigou-1 0x001733b0, eigou-2 0x00170208; cluster C01700
 // Tail-jumps to the self-timed grid resolver, forwarding its three remaining pointer arguments.
 uint32_t Game_CallResolveGridTransition_C01700(gptr<void> self, gptr<float> out, gptr<float> pointA, gptr<float> pointB)
 {

@@ -17,7 +17,7 @@ namespace
     using ::ga2::store;
 }
 
-// orig zettai 0x001188c0, mugen-1 0x00120970, mugen-2 0x00119b78, eigou-1 0x00121d40, eigou-2 0x00120fa0; cluster C00440
+// orig zettai 0x001188c0, mugen-1 0x00118a18, mugen-2 0x00118940, eigou-1 0x00118a18, eigou-2 0x00118a18; cluster C00440
 // Builds the light matrix of the three directions at +0, +0x10, +0x20, scales its columns by the intensities +0x60..0x68,
 // puts 1 - intensity in its fourth row and sends it as matrix 2; then the colour matrix of +0x30..0x50 and +0x70 as matrix
 // 3. Frame 0x50 (the matrix at +0).
@@ -44,7 +44,7 @@ void Common_SendLightMatrices_C00440(::ga2::gptr<void> self)
     AxlAddMatrix(3u, matrix);
 }
 
-// orig zettai 0x00105780, mugen-1 0x001083a8, mugen-2 0x00106908, eigou-1 0x001082a0, eigou-2 0x00108510; cluster C00087
+// orig zettai 0x00105780, mugen-1 0x001057e0, mugen-2 0x00105808, eigou-1 0x001057e0, eigou-2 0x001057e0; cluster C00087
 // Constructor of a tree task object: clears it, installs the base vtables (+0x8, +0x24, +0x2c) and then its own, creates the
 // global handle table object on first use (0x144c bytes) and links the object into it (group 0); +0x30 is the link's
 // result, which is also v0. +0x38 is left alone. Frame 0x30.
@@ -122,7 +122,7 @@ void Asn_TeardownVm_C04501(::ga2::gptr<void> self)
 }
 #endif
 
-// orig zettai 0x00223520, mugen-1 0x0023d110, mugen-2 0x00224fd0, eigou-1 0x00249e48, eigou-2 0x0023e160; cluster C04563
+// orig zettai 0x00223520, mugen-1 0x0023cf78, mugen-2 0x00224fd0, eigou-1 0x00249c78, eigou-2 0x0023dfe8; cluster C04563
 // Sets a timer object up for timer 0 or 1 (kind, the whole register; else 0): the addresses of its MODE, COUNT, COMP and
 // HOLD registers at +0..0xc, +0x10 = 0, +0x18 = -1 (no handler yet), then starts it (C04565). Returns 1. Frame 0x10.
 int32_t Common_SetUpTimer_C04563(::ga2::gptr<void> self, uint64_t kind, uint32_t value, int64_t enable)

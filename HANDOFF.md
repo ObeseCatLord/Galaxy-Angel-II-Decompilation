@@ -14,6 +14,42 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w54 adds 100 functions from five slices: t200 (the portrait window, sprite objects, markers, music volume pairs,
+`sceWrite`, the movie decoder's extension walk), t201 (`sceOpen`, `sceClose`, `AxlMsFileOpen`, sound managers, panel, hexagon
+and quad drawing, shot tasks), t202 (`sceRead`, `sceLseek`, CD read and stream start, timed sounds, the movie slice reader, the
+unit path state machine C01977), t203 (CUnitEnemy's and CAdvCtrl's constructors, direction lines, aligned text, shot effects,
+unit aim) and t204 (task constructors, the sound stream, sprite record and ripple drawing, `_decMB0`); their functions are the
+`w_t200_*` to `w_t204_*` rows of `db/names.tsv`. All 100 sources were read against the listings with every per-disc number, and
+every test also passes with the recompiled original on all five discs. Gate scan, data address audit, five-disc binding
+comparison and 31,471,017 unit checks with 0 failures on runtime affa147.
+
+- **Mistakes the review found before the tests ran:** C00529 had its two tail calls swapped and dropped its second argument;
+  C01977 passed the unit instead of its target in state 2 on mugen-1 and eigou. The test of C01977 held the same mistake.
+- **Saved registers:** C00548, `sceOpen` and `sceClose` were written without the original's register saves and got them before
+  the merge. origcheck does not see this; the new `coord/frames.py <slice>` does. Run it before a slice is accepted. About
+  1,500 functions of older waves have no frame or no saves either (the rule then was: only where something reads the frame).
+  That changes leftover stack contents only; add them when a file is worked on.
+- **`bnel` and the other likely branches:** the delay slot runs only when the branch is taken. A register it would set keeps
+  its old value on the fall-through path; check which object a call after it receives.
+- **Tests must load the math tables:** `atanf`, `Axl_Sin` and `Axl_Cos` read coefficient tables. A fixture that does not seed
+  them gets wrong angles for some inputs only.
+- **Small rebuilds:** when the quick lane is held by a full recompile, use the idle long lane (`BUILD_LANE=long`).
+- **C04312's "sound state" word** is the pending sound command's number, and the word below it that command's length.
+- **Comments:** the last 28 wrong `// orig` addresses of older files were corrected with `coord/origcomments.py --fix`.
+- **origcheck over all landed natives, zettai (third run):** 71 differences left, not all judged. Its native baseline has 17
+  failed checks and 9 suites that break off but pass in the normal full run; the cause is not known yet. Later: the suites
+  that hit the time limit, functions not reached, and the other four discs.
+- **Check in the 75% batch, added:** C01977 (a unit closing on its target and flying past it, on both code versions).
+- **Second functions behind translated entries, not counted:** C00958 (a setter), C05074 on eigou-1 (0x26c7f8) and C06700
+  (zettai 0x128110); see also the list of w53: C00688 +0x248 and the bodies behind C02314, C02648, C02687, C02768, C00393,
+  C05892, C00672 and C00709.
+- **Pad functions the runtime replaces (decide by about 90%):** C05167, C05172, C05173, C05175, C05176, C05178 to C05183,
+  C05185 and C05186 (`coord/hold.tsv`); about 670 other functions wait behind them.
+- **Frontier after this wave:** 5,045 of 7,380 functions are native (68.4%); 490 more reach 75%. Also stuck: C05967 and what
+  waits for it, C05528, the INTC_STAT fix (C05794, C05795) and the mutual pair C00542/C00585.
+
+## Previous offline integration
+
 Wave w53 adds 98 functions from five slices: t195 (load-file calls, CD status and stream, `scePadSetReqState`, CUnit's
 constructor and destructor, sprite objects, the frame buffer copy texture), t196 (the portrait, text run and ripple drawing,
 model tasks, panel slides, tail volume, the movie decoder's creation), t197 (display list size, text, cross fade, wave and
@@ -2103,10 +2139,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 4945 of 7380 (67.01%) |
-| Native code bytes | 44.87% |
+| Native functions | 5045 of 7380 (68.36%) |
+| Native code bytes | 46.88% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w53 (98 functions (t195 to t199); C01838 and C04209 fixed), 2026-12-22 |
+| Last merged wave | w54 (100 offline-tested routines: portrait window, sprite and marker drawing, file and CD calls, sound stream, movie decoding, task and unit constructors, unit path), 2026-12-22 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

@@ -1,0 +1,40 @@
+name	zettai_addr	note	override
+FsSend_t202	832480	C05901 C05902 RPC send block	
+FsNowaitSema_t202	2D25CC	semaphore id of the no-wait table	
+FsNowaitTable_t202	2D2538	32 no-wait semaphore ids	
+FsInitDone_t202	2D25BC	sceFsInit done	
+FsReceive_t202	8330C0	RPC receive block	
+FsClient_t202	833B80	RPC client	
+FsIobTable_t202	833980	32 entries of 16 bytes	
+StrLseekSema_t202	4E5B50	string	
+StrReadSema_t202	4E5B68	string	
+CdStMode_t202	2D1934	word set by sceCdStInit and sceCdStStart	
+CdStInitBlock_t202	825CD8	mode block of sceCdStInit	
+CdFlags_t202	2CFDB8	C05215 flag word	
+CdReadSend_t202	2CFE80	RPC send block	
+CdReadBufA_t202	2D0E80	end function argument block	
+CdReadBufB_t202	2D0F40	word block	
+CdDebug_t202	2CFD90	debug level	
+StrCdReadCall_t202	2EE280	string	
+StrCdReadEnd_t202	2EE298	string	
+CdReadFlagA_t202	2CFDE0	C05215	
+CdReadFlagB_t202	2CFDB4	C05215 busy	
+CdReadSema_t202	2CFDA8	semaphore id	
+CdNcmdClient_t202	2D0F50	RPC client	
+StrMpegSecondField_t202	2EE648	string	
+StrSliceRange_t202	2EE858	string	
+StrSliceError_t202	2EE880	string	
+MovieFlag_t202	2CFA8C	C05014 word set to 1	
+CdMode_t202	2CFC20	word tested by C05114	
+HandleMgr_t202	2D4810	C03805 pointer word	
+StreamObj_t202	7F6400	C04453 object	
+Ptr_GameGlobal_t202	2cca6c	C01977 global game object pointer	
+Ptr_SceneRoot_t202	2b6640	C01977 object whose +0xc is the table of objects by index	
+Word_DebugText_t202	2b6610	C01977 print gate: first of two compared words	
+Obj_DebugText_t202	2b6590	C01977 debug text object	
+Str_SelectedPath_t202	2e08a0	C01977 string	mugen-1=2fdbb0,mugen-2=2e2540,eigou-1=30c200,eigou-2=2fefe0
+Str_AssertFmt_t202	2e08d0	C01977 assertion format	mugen-1=2fdbe0,mugen-2=2e2570,eigou-1=30c230,eigou-2=2ff010
+Str_AssertFile_t202	2e08f0	C01977 assertion file	mugen-1=2fdc00,mugen-2=2e2590,eigou-1=30c250,eigou-2=2ff030
+Str_AssertFunc_t202	2e08b8	C01977 assertion function	mugen-1=2fdbc8,mugen-2=2e2558,eigou-1=30c218,eigou-2=2feff8
+Str_AssertExpr_t202	2e0910	C01977 assertion expression	mugen-1=2fdc20,mugen-2=2e25b0,eigou-1=30c270,eigou-2=2ff050
+Float_ReachDistance_t202	7eb4d0	C01977 distance left, written each approach frame	mugen-1=509030,mugen-2=7ed160,eigou-1=5178b0,eigou-2=50a4b0
