@@ -29,3 +29,12 @@ batch manifest with source/runtime revisions, selections, results and remaining 
 percentage and SHA-256 to `db/gameplay_batches.tsv` once the batch has finished and been reviewed.
 Regenerate progress. A batch record advances the schedule only. It grants no verification credit.
 Carry uncovered pairs forward and report remaining gaps even after the final regression.
+
+## Header base
+
+`cmake/header_base.txt` names the revision whose `db/names.tsv` rows `ga2gen.h` holds; rows added since go to
+`ga2gen_slice.h`, which the build force-includes into newer files only. Older files therefore keep their compiler cache
+entries when functions are added, and an integration build compiles only what is new since the base. The coordinator moves
+the base forward every few waves: build the current master with `-DGA2D_SLICE_BASE=` (no split: every file sees every
+name, which also proves that no new name collides with an older file), run the unit suite on that build, then record the
+revision. The implementation gate checks that the two headers together equal the unsplit header.

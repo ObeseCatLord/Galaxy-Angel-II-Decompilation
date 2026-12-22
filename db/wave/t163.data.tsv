@@ -1,0 +1,29 @@
+name	zettai_addr	note
+Str_Warning_t163	2ebcf8	format "WARNING: %s: " of C04860/C04861/C04873-C04878
+Str_LayerFunc_t163	2ebd08	name "l_AxlMatTexGetTextureMapping" (C04873-C04878)
+Str_LayerMissing_t163	2ebd28	format "Not found texture layer %d. (Max layer %d)\n" (C04873-C04878)
+Str_AtomicSetOption_t163	2ebf60	name "AxlAtomicSetOption" (C04860)
+Str_AtomicAlready_t163	2ebf78	format "Already set atomic option. size %d" (C04860)
+Str_ClumpSetOption_t163	2ebfa0	name "AxlClumpSetOption" (C04861)
+Str_ClumpAlready_t163	2ebfb8	format "Already set clump option. size %d" (C04861)
+Word_AtomicOffset_t163	2cf78c	C04860 running total
+Word_AtomicSize_t163	2cf790	C04860 registered size
+Word_AtomicBase_t163	2cf794	C04860 returned offset
+Word_AtomicArg1_t163	2cf798	C04860 stores a1
+Word_AtomicArg2_t163	2cf79c	C04860 stores a2
+Word_AtomicArg3_t163	2cf7a0	C04860 stores a3
+Word_ClumpOffset_t163	2cf7a4	C04861 running total
+Word_ClumpSize_t163	2cf7a8	C04861 registered size
+Word_ClumpBase_t163	2cf7ac	C04861 returned offset
+Word_ClumpArg1_t163	2cf7b0	C04861 stores a1
+Word_ClumpArg2_t163	2cf7b4	C04861 stores a2
+Word_ClumpArg3_t163	2cf7b8	C04861 stores a3
+Str_AssertFormat_t163	2dbd50	assert format of C00780
+Str_AssertFile_t163	2dbd70	"axl/ee/include/axl_clump.h" (C00780)
+Str_FrameGetLocal_t163	2dbd38	"AxlFrameGetLocal" (C00780)
+Str_FrameExpr_t163	2dbd90	"pFrame != NULL" (C00780)
+Str_WriteMode_t163	2e9320	fopen mode string of C04479
+Str_Script_t163	2e4530	format "SCRIPT %s\n" (C03261)
+Str_Rmb_t163	2e4540	format "RMB    %d-%d\n" (C03261)
+Str_Next_t163	2e4550	format "NEXT   %d\n" (C03261)
+Data_SdDmat_t163	825d00	DMA descriptor C05233 fills and hands to sceSifSetDma

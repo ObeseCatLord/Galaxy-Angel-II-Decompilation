@@ -1,10 +1,9 @@
-// Copies of static quadword blocks into the Axl packet (N6 group P, fast-path natives). C04596 is Axl_AllocPacketQwords
+// Copies of static quadword blocks into the Axl packet (N6 group P; complete natives). C04596 is Axl_AllocPacketQwords
 // written inline (cursor, the 0xffff quadword limit, close and flip on overflow) followed by a tail call of the C library's
-// memcpy: it declines when the allocation would (ga2/axl_packet.h; the original asserts in the close and spins in the flip).
+// memcpy (the allocation may assert in the close and wait in the flip).
 // The two callers hand it a block of floats (the matrices of the Axl state) and its quadword count.
 #include "ga2gen.h"
 
-#include "ga2/axl_packet.h"
 #include "ga2/data_addr_n4_a.h"
 #include "ga2/data_addr_n6_p.h"
 #include "ga2/ee.h"
@@ -19,7 +18,7 @@ namespace
     // C04596's shape: the packet allocation of `qwords` quadwords, then memcpy(dst, src, qwords * 16); result the destination.
     uint32_t copyQwordsBody(uint32_t src, int32_t qwords)
     {
-        const uint32_t dst = axlpacket::allocBody(qwords);
+        const uint32_t dst = Axl_AllocPacketQwords(qwords).addr;
         return Libc_memcpy(gptr<void>(dst), gptr<const void>(src), static_cast<uint32_t>(qwords) << 4).addr;
     }
 } // namespace
@@ -29,8 +28,6 @@ namespace
 // none is open, as Axl_AllocPacketQwords) and copies them from src. Result: the address of the copy (memcpy's result).
 gptr<void> Axl_CopyToPacket(gptr<void> src, int32_t qwords)
 {
-    if (const char *why = axlpacket::allocDeclines(qwords))
-        ::ga2::decline(why);
     return gptr<void>(copyQwordsBody(src.addr, qwords));
 }
 
@@ -38,8 +35,6 @@ gptr<void> Axl_CopyToPacket(gptr<void> src, int32_t qwords)
 // Axl_CopyToPacket of the float block at zettai 0x2cf690 (the 0x60 bytes C04771/C04787 fill), 6 quadwords; tail call.
 gptr<void> Axl_CopyFloatBlock6ToPacket()
 {
-    if (const char *why = axlpacket::allocDeclines(6))
-        ::ga2::decline(why);
     return gptr<void>(copyQwordsBody(kData_FloatBlock_2cf690, 6));
 }
 
@@ -47,8 +42,6 @@ gptr<void> Axl_CopyFloatBlock6ToPacket()
 // Axl_CopyToPacket of the float block at zettai 0x2cf4e0, 3 quadwords; tail call.
 gptr<void> Axl_CopyFloatBlock3ToPacket()
 {
-    if (const char *why = axlpacket::allocDeclines(3))
-        ::ga2::decline(why);
     return gptr<void>(copyQwordsBody(kData_FloatBlock_2cf4e0, 3));
 }
 

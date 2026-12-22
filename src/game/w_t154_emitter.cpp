@@ -38,12 +38,13 @@ void Game_EmitParticles_C03521(::ga2::gptr<void> self)
             const uint32_t branch = kAddr_Game_EmitParticles_C03521 + 0x78u;
             ctx->lo = first < 0 ? 1u : UINT64_MAX;
             ctx->hi = static_cast<uint64_t>(static_cast<int64_t>(first));
+            const uint32_t savedPc = ctx->pc; // put back: the scheduler looks the pc up at a later checkpoint
             ctx->branch_pc = branch;
             ctx->pc = branch + 4u;
             ctx->in_delay_slot = true;
             ::ga2::g_env.runtime->handleBreak(::ga2::g_env.rdram, ctx);
             ctx->in_delay_slot = false;
-            ctx->pc = branch + 8u;
+            ctx->pc = savedPc;
         }
     }
     else if (divisor != -1)

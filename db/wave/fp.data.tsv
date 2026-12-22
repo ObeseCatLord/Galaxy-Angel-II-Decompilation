@@ -1,0 +1,95 @@
+name	zettai_addr	note
+Str_PoolAssertFormat_fp	2eb7b0	assertion format of the fixed pool file: C04822, C04826
+Str_PoolAssertFile_fp	2eb7d0	its file name
+Str_PoolInitFunction_fp	2eb7e0	function name of the AxlFixedMemPool_Init assertions
+Str_PoolInitExpression48_fp	2eb7f8	expression of line 0x48
+Str_PoolInitExpression49_fp	2eb828	expression of line 0x49
+Str_PoolInitExpression4a_fp	2eb860	expression of line 0x4a
+Str_PoolInitExpression4b_fp	2eb890	expression of line 0x4b
+Str_PoolFreeFunction_fp	2eb8c0	function name of the AxlFixedMemPool_Free assertion
+Str_PoolFreeExpression_fp	2eb8d8	expression of line 0x98
+Str_PacketAssertFormat_fp	2e9a18	assertion format of the packet file: C04594, C04597
+Str_PacketAssertFile_fp	2e9a38	its file name
+Str_PacketAssertFunction_fp	2e9a48	function name of the assertion
+Str_PacketAssertExpression_fp	2e9a60	expression of line 0x470
+Str_InputPairErrorPrefix_fp	2ec8b8	"ERROR: " of the C04930 report
+Str_InputPairNoMode_fp	2ec8c0	"No support mode" of the C04930 report
+Str_TexErrorFormat_fp	2ea2d0	"ERROR: %s: " of the texture manager: C04683
+Str_TexUploadName_fp	2ea630	AxlTexMgrAddUploadImagePacket
+Str_TexWidthMessage_fp	2ea650	C04683 width report
+Str_TexSizeMessage_fp	2ea678	C04683 size report
+Str_TexOriginMessage_fp	2ea6b8	C04683 upload position report
+Tbl_TexFormatNames_fp	2e9fd8	pixel format names, 5 rows of 8 words
+Str_BeamWarningFormat_fp	2e98f0	"WARNING: %s: " of the beam: C04542..C04544
+Str_BeamBeginName_fp	2e9900	l_BeamBegin
+Str_BeamPluginMessage_fp	2e9910	"Plugin is diffrent."
+Str_BeamEndName_fp	2e9928	l_BeamEnd
+Str_BeamAddPointName_fp	2e9938	AxlBeamAddPoint
+Str_PlugInAssertFormat_fp	2eb0e0	assertion format of the plug-in file: C04736
+Str_PlugInAssertFile_fp	2eb398	its file name
+Str_PlugInTableFunction_fp	2eb3a8	function name AxlPlgGetPlugInTable
+Str_PlugInTableExpression_fp	2eb3c0	its expression
+Str_AtomicAssertFormat_fp	2da010	assertion format: C00437
+Str_AtomicAssertFile_fp	2da030	file name
+Str_AtomicFrameFunction_fp	2d9ff8	function name
+Str_AtomicFrameExpression_fp	2da050	expression pFrame != NULL
+Str_MsFileErrorFormat_fp	2e88e8	error prefix format of the file accessors: C04438, C04439, C04440
+Str_MsFileHandleMessage_fp	2e8b28	bad handle message
+Str_MsFileGetInfoName_fp	2e8b98	function name AxlMsFileGetInfo
+Str_MsFileGetFileIdName_fp	2e8bb0	function name AxlMsFileGetFileId
+Str_MsFileGetSizeName_fp	2e8bc8	function name AxlMsFileGetSize
+Str_MsAssertFormat_fp	2e8640	assertion format of axl_ms.c: C04422
+Str_MsAssertFile_fp	2e8880	its file name: C04422, C04445
+Str_MsFileStatusFunction_fp	2e8b00	function name AxlMsFileGetStatus
+Str_MsFileStatusExpression_fp	2e8a68	its expression
+Str_MsAudioAssertFormat_fp	2e86c8	assertion format with message: C04445
+Str_MsAudioInitFunction_fp	2e8cf0	function name AxlMsAudioInit
+Str_MsAudioInitExpression_fp	2e8d00	its expression
+Str_MsAudioSizeMessage_fp	2e8d38	storage size message
+Str_MsAudioNewline_fp	2e8730	closing message
+Str_TexMgrErrorFormat_fp	2ea2d0	error prefix format of the texture manager: C04677, C04688
+Str_TexCreateEntryName_fp	2eaae0	function name of the report: C04688
+Str_TexPoolEmptyMessage_fp	2ea838	no entry message
+Str_TexSetAllocatorName_fp	2ea2e0	function name AxlTexMgrSetTextureAllocator
+Str_TexAllocatorStateMessage_fp	2ea300	message of the state bit
+Str_TexAllocatorUsedMessage_fp	2ea348	message of a positive used count
+Str_TexAllocatorNegativeMessage_fp	2ea380	message of a negative used count
+Str_AxoAssertFormat_fp	2ec498	assertion format of axl_axo.c: C04910, C04915-C04917
+Str_AxoAssertFile_fp	2ec6e0	its file name
+Str_AxoModelExpression_fp	2ec708	the null model expression
+Str_AxoCheckFunction_fp	2ec6f0	function name AxlAxoCheckAxoModel
+Str_AxoTextureNumFunction_fp	2ec778	function name AxlAxoGetTextureNum
+Str_AxoTextureNameFunction_fp	2ec790	function name AxlAxoGetTextureName
+Str_AxoTextureByIdFunction_fp	2ec7a8	function name AxlAxoGetTextureNameByTextureId
+Str_AnimMotionWarningFormat_fp	2ec2f0	warning prefix format: C04891
+Str_AnimSetMotionName_fp	2ec300	function name AxlAnimSetMotionData
+Str_AnimMotionTagMessage_fp	2ec318	wrong tag message
+Str_AnimMotionVersionMessage_fp	2ec330	wrong version message
+Str_ClumpAssertFormat_fp	2ec040	assertion format of axl_clump.h: C04886, C04887, C04888
+Str_ClumpAssertFile_fp	2ec060	its file name
+Str_ClumpPointerExpression_fp	2ec0a0	expression pClump != NULL
+Str_ClumpAssertMessageFormat_fp	2ec0d0	assertion format with a message
+Str_ClumpNewline_fp	2ec138	closing message
+Str_ClumpMatTexFunction_fp	2ec140	function name AxlClumpGetMatTex
+Str_ClumpMatTexTopExpression_fp	2ec158	expression m_pMatTexTop != NULL
+Str_ClumpMatTexIndexExpression_fp	2ec178	expression uiIdx < m_uiMatTexNum
+Str_ClumpMatTexIndexMessage_fp	2ec198	index message
+Str_AnimAssertFile_fp	2ec288	file name axl_anim.c: C04888
+Str_AnimChannelKeyFunction_fp	2ec470	function name _CalcChannelKey
+Str_AnimKeyTypeExpression_fp	2ec370	its expression
+Str_FrameAssertFormat_fp	2ed760	assertion format: C04995
+Str_FrameAssertFile_fp	2ed780	file name
+Str_FrameWorldFunction_fp	2ed960	function name
+Str_FrameExpression_fp	2ed950	expression pFrame != NULL
+Str_ListErrorFormat_fp	2ebcf8	error prefix format of the node list: C04871, C04875
+Str_ListElementName_fp	2ebd08	its function name
+Str_ListIndexMessage_fp	2ebd28	index message
+Str_ClumpGetFrameFunction_fp	2ec088	function name AxlClumpGetFrame
+Str_ClumpFrameTopExpression_fp	2ec0b0	expression of line 0x1c4
+Str_ClumpFrameIndexExpression_fp	2ec0f0	expression of line 0x1c5
+Str_ClumpFrameIndexMessage_fp	2ec110	index message
+Str_PathAssertFormat_fp	2eb550	assertion format of axl_pathutil.c: C04818
+Str_PathAssertFile_fp	2eb570	its file name
+Str_PathCopyFunction_fp	2eb580	function name CopyString
+Str_PathSizeExpression_fp	2eb590	expression iDstLen >= 1
+Str_PathLengthExpression_fp	2eb5a0	expression iSrcLen >= 0

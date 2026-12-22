@@ -517,10 +517,11 @@ def names_lines(path):
 def split_base(rows, db, base_path, label):
     """(rows for ga2gen.h, rows for ga2gen_slice.h, label). Without --base every row goes to ga2gen.h.
 
-    A row is a base row when its names.tsv line is byte-identical to a line of the base names.tsv, so its declaration
-    is the one the base revision generates; ga2gen.h then lists the base rows in the base's order and equals the base
-    revision's ga2gen.h. If any base line is missing (a row changed or was removed since the base), the split is
-    refused and every row goes to ga2gen.h: still correct, only slower to build."""
+    A row is a base row when its name, cluster, signature and source (all the header depends on: notes and flags do not
+    appear in it) equal those of a line of the base names.tsv, so its declaration is the one the base revision generates;
+    ga2gen.h then lists the base rows in the base's order and equals the base revision's ga2gen.h. If any base row is
+    missing (one of those columns changed or the row was removed since the base), the split is refused and every row goes
+    to ga2gen.h: still correct, only slower to build."""
     label = label or 'the base'
     if not base_path:
         return rows, [], label
@@ -528,15 +529,19 @@ def split_base(rows, db, base_path, label):
     if len(cur_lines) != len(rows):
         print('thunkgen: --base: names.tsv lines do not map one to one onto rows; not splitting', file=sys.stderr)
         return rows, [], label
-    base_lines = names_lines(base_path)
-    cur = dict(zip(cur_lines, rows))
-    missing = [l for l in base_lines if l not in cur]
-    if missing or len(set(base_lines)) != len(base_lines):
+
+    def key(line):
+        return tuple(line.split('\t')[:4])
+    base_keys = [key(l) for l in names_lines(base_path)]
+    cur_keys = [key(l) for l in cur_lines]
+    cur = dict(zip(cur_keys, rows))
+    missing = [k for k in base_keys if k not in cur]
+    if missing or len(set(base_keys)) != len(base_keys):
         print('thunkgen: --base: %d base rows changed or removed (first: %s); not splitting the header' %
-              (len(missing), (missing or base_lines)[0].split('\t')[0]), file=sys.stderr)
+              (len(missing), (missing or base_keys)[0][0]), file=sys.stderr)
         return rows, [], label
-    in_base = set(base_lines)
-    return [cur[l] for l in base_lines], [r for r, l in zip(rows, cur_lines) if l not in in_base], label
+    in_base = set(base_keys)
+    return [cur[k] for k in base_keys], [r for r, k in zip(rows, cur_keys) if k not in in_base], label
 
 
 def cmd_generate(a):

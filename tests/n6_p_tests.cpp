@@ -1,18 +1,17 @@
-// Art-free tests of the N6 group P natives (compiled once per disc): the fast-path natives that write the Axl DMA packet
-// (the packet predicates and bodies, the GS register writers, the upload, texture state, copy and beam packets) against hand
-// models of the packet state and of the GS register layouts; every decline condition (a declining call throws
-// ga2::abi::Declined and must leave guest memory untouched). The packet state is a 0x70 byte block at kData_StateBlock_7f8d20
-// (see src/axl/n6p_packet.cpp). The real check against the original code is the lockstep harness (L1).
+// Art-free tests of the N6 group P natives (compiled once per disc): the natives that write the Axl DMA packet (the flip,
+// the GS register writers, the upload, texture state, copy and beam packets) against hand models of the packet state and of the
+// GS register layouts, including what they do with a busy or missing buffer (w_fp_support.h). The packet state is a 0x70 byte
+// block at kData_StateBlock_7f8d20 (see src/axl/n6p_packet.cpp). The real check against the original code is the lockstep
+// harness (L1).
 #include "ga2gen.h"
 
-#include "ga2/axl_packet.h"
-#include "ga2/axl_packet_p.h"
 #include "ga2/data_addr_n1.h"
 #include "ga2/data_addr_n4_a.h"
 #include "ga2/data_addr_n6_p.h"
 #include "ga2/fpu.h"
 #include "ga2/vu0.h"
 #include "test_support.h"
+#include "w_fp_support.h"
 
 #include <cmath>
 #include <cstdint>
@@ -48,21 +47,8 @@ namespace tests
         bool Qeq(uint32_t a, uint64_t lo, uint64_t hi) { return R64(a) == lo && R64(a + 8) == hi; }
         void WQ(uint32_t a, uint64_t lo, uint64_t hi) { W64(a, lo); W64(a + 8, hi); }
 
-        template <class F>
-        bool declines(F &&f)
-        {
-            try
-            {
-                f();
-            }
-            catch (const ::ga2::abi::Declined &)
-            {
-                return true;
-            }
-            return false;
-        }
         std::vector<uint8_t> snap(uint32_t a, uint32_t n) { return std::vector<uint8_t>(mem(a), mem(a) + n); }
-        // the regions a declined call must leave alone: the packet state with the shadow block behind it, the data words the
+        // the regions a call that does nothing leaves alone: the packet state with the shadow block behind it, the data words the
         // beam and queue functions use, and the start of the two buffers
         struct World
         {
@@ -113,40 +99,28 @@ namespace tests
 
         // ---------------------------------------------------------------------------------------- the packet helpers
 
-        void testPacketHelpers()
+        // what the flip leaves at +0x4 and returns: the row's buffer when it switches rows, then the close moves it to the
+        // cursor when the packet it closes is not empty
+        uint32_t flipModel()
         {
-            setup();
-            initState();
-            GA2T_CHECK(axlpacket_p::touchesPacketState(kBlk20 + 0x10, 4));
-            GA2T_CHECK(axlpacket_p::touchesPacketState(kBlk20, 1));
-            GA2T_CHECK(axlpacket_p::touchesPacketState(kBlk80 + 0xc, 4));
-            GA2T_CHECK(axlpacket_p::touchesPacketState(kBlk20 - 4, 8));
-            GA2T_CHECK(axlpacket_p::touchesPacketState(kBlk80 + 0xf, 100));
-            GA2T_CHECK(!axlpacket_p::touchesPacketState(kBlk20 - 4, 4));
-            GA2T_CHECK(!axlpacket_p::touchesPacketState(kBlk80 + 0x10, 4));
-            GA2T_CHECK(!axlpacket_p::touchesPacketState(kBuf0, 0x1000));
-            GA2T_CHECK(!axlpacket_p::touchesPacketState(0x70000000u, 0x100)); // scratchpad
-            GA2T_CHECK(!axlpacket_p::touchesPacketState(kBlk20, 0));
-            // the cached, uncached and kseg views of the state are the state
-            GA2T_CHECK(axlpacket_p::touchesPacketState(kBlk20 + 0x20000000u, 4));
-            GA2T_CHECK(axlpacket_p::touchesPacketState(kBlk20 + 0x30000000u, 4));
-            // the flip stores: the accumulators and the tag quadword of a non-empty packet
-            GA2T_CHECK(axlpacket_p::touchesFlipWrites(kData_AccumTable_2cf940 + 4, 4));
-            GA2T_CHECK(!axlpacket_p::touchesFlipWrites(kBuf0 + 0x40, 2)); // nothing open: no tag store
-            openPacket(3);                                                // tag at kBuf0, cursor kBuf0 + 0x40
-            GA2T_CHECK(axlpacket_p::touchesFlipWrites(kBuf0 + 8, 2));
-            GA2T_CHECK(axlpacket_p::touchesFlipWrites(kBuf0 + 0xe, 4));
-            GA2T_CHECK(!axlpacket_p::touchesFlipWrites(kBuf0 + 0x10, 4));
-            openPacket(0); // an empty packet: no tag store
-            GA2T_CHECK(!axlpacket_p::touchesFlipWrites(kBuf0 + 8, 2));
+            uint32_t result = R32(kBlk80 + 4);
+            if ((R32(kBlk20) & 1u) == 0u && static_cast<int32_t>(R32(kBlk20 + 0x30)) < 0)
+                result = R32(kBlk20 + 0xc + (R32(kBlk20 + 0x2c) << 4) + 4);
+            const uint32_t cursor = R32(kBlk80 + 0xc);
+            if (cursor != 0u && (static_cast<int32_t>(cursor - R32(kBlk80 + 8)) >> 4) - 1 != 0)
+                result = cursor;
+            return result;
         }
 
-        // flipResult against flipBody on random states (the ones the flip accepts)
+        // the flip against that model on random states (rows 0 and 1 when it switches)
         void testFlipResult()
         {
             Rng rng(0x6a09e667u);
             int accepted = 0;
             setup();
+            fp::Machine machine;
+            machine.releaseAt = 1;
+            int waited = 0, asserted = 0;
             for (int i = 0; i < 4000; ++i)
             {
                 initState();
@@ -164,50 +138,31 @@ namespace tests
                     W32(kBlk80 + 8, tag);
                     W32(kBlk80 + 0xc, tag + 0x10u * (1 + rng.below(4)));
                 }
-                if (axlpacket::flipDeclines() != nullptr)
-                    continue;
+                if ((R32(kBlk20) & 1u) == 0u && static_cast<int32_t>(R32(kBlk20 + 0x30)) < 0 && R32(kBlk20 + 0x2c) > 1u)
+                    continue; // another row's words are the ones the flip writes: not modelled
                 ++accepted;
-                const uint32_t predicted = axlpacket_p::flipResult();
-                GA2T_CHECK(predicted == axlpacket::flipBody());
+                const bool switching = (R32(kBlk20) & 1u) == 0u && static_cast<int32_t>(R32(kBlk20 + 0x30)) < 0;
+                const uint32_t row = R32(kBlk20 + 0x2c);
+                const bool waits = switching && R32(kBlk20 + 0xc + (row << 4)) != 0u;
+                // the close asserts when it stores a tag and there is no buffer
+                const bool closes = R32(kBlk80 + 0xc) != 0u && ((R32(kBlk80 + 0xc) - R32(kBlk80 + 8)) >> 4) != 1u;
+                const bool asserts = closes && R32(switching ? kBlk20 + 0xc + (row << 4) + 4 : kBlk80 + 4) == 0u;
+                machine.clear();
+                const uint32_t predicted = flipModel();
+                GA2T_CHECK(predicted == Axl_FlipPacketBuffer().addr);
+                machine.finish();
+                GA2T_CHECK(machine.waits == (waits ? 1u : 0u));
+                GA2T_CHECK(machine.out == (asserts ? fp::packetAssertText() : ""));
+                GA2T_CHECK(machine.breaks == std::vector<uint32_t>(asserts ? 1u : 0u, kAddr_Axl_ClosePacket + 0x94u));
+                waited += waits;
+                asserted += asserts;
             }
             GA2T_CHECK(accepted > 500);
+            GA2T_CHECK(waited > 20 && asserted > 20);
         }
 
-        void testFlipFill()
-        {
-            setup();
-            initState();
-            GA2T_CHECK(axlpacket_p::flipFillDeclines(0x40) == nullptr);
-            // the flip's result is 0: the base assert
-            W32(kBlk80 + 4, 0);
-            GA2T_CHECK(axlpacket_p::flipFillDeclines(0x40) != nullptr);
-            // stores that reach the packet state
-            initState();
-            W32(kBlk80 + 4, kBlk20 - 0x20);
-            GA2T_CHECK(axlpacket_p::flipFillDeclines(0x20) == nullptr);
-            GA2T_CHECK(axlpacket_p::flipFillDeclines(0x30) != nullptr);
-            // the flip declines (busy row)
-            busyState();
-            GA2T_CHECK(axlpacket_p::flipFillDeclines(0x10) != nullptr);
-            // a switching flip: the result is the row's buffer; an open packet with data moves it to the cursor
-            initState();
-            W32(kBlk20 + 0x30, static_cast<uint32_t>(-1));
-            W32(kBlk20 + 0x2c, 1);
-            GA2T_CHECK(axlpacket_p::flipFillDeclines(0x10) == nullptr && axlpacket_p::flipResult() == kBuf1);
-            openPacket(2);
-            GA2T_CHECK(axlpacket_p::flipResult() == kBuf0 + 0x30);
-        }
-
-        // a declining call: nothing written
-        template <class F>
-        void checkDeclined(F &&f, const char *what)
-        {
-            const World before;
-            const bool d = declines(f);
-            const World after;
-            ::ga2test::check(d, what, GA2_DISC_NAME, __LINE__);
-            ::ga2test::check(before == after, "a declined call wrote guest memory", GA2_DISC_NAME, __LINE__);
-        }
+        // the same bytes at two places
+        bool sameAs(uint32_t a, uint32_t b, uint32_t n) { return std::memcmp(mem(a), mem(b), n) == 0; }
 
         // ---------------------------------------------------------------------------------------- GS register writers
 
@@ -231,7 +186,8 @@ namespace tests
             GA2T_CHECK(Qeq(kBuf0 + 0x10, 0x1000000000008001ull, 0xe) && Qeq(kBuf0 + 0x20, 0, 0x3f));
             // the busy flip declines before any write
             busyState();
-            checkDeclined([] { Gs_WriteRegister(1, 2); }, "Gs_WriteRegister declines on a busy buffer");
+            fp::waitsForDma([] { Gs_WriteRegister(1, 2); });
+            GA2T_CHECK(Qeq(kBuf0 + 0x10, 0x1000000000008001ull, 0xe) && Qeq(kBuf0 + 0x20, 2, 1) && R32(kBlk80 + 0xc) == kBuf0 + 0x30);
 
             // ALPHA presets
             for (uint32_t ctx = 0; ctx < 2; ++ctx)
@@ -252,7 +208,8 @@ namespace tests
             GA2T_CHECK(R32(kBlk80 + 0xc) == p); // nothing allocated
             busyState();
             GA2T_CHECK(Gs_SetAlphaPreset(2, 0) == 0); // the invalid arguments do not reach the allocation: no decline
-            checkDeclined([] { Gs_SetAlphaPreset(0, 1); }, "Gs_SetAlphaPreset declines on a busy buffer");
+            fp::waitsForDma([] { Gs_SetAlphaPreset(0, 1); });
+            GA2T_CHECK(Qeq(kBuf0 + 0x10, 0x1000000000008001ull, 0xe) && Qeq(kBuf0 + 0x20, 0x48, 0x42) && R32(kBlk80 + 0xc) == kBuf0 + 0x30);
 
             // FRAME mask: the shadow's high word is replaced
             for (uint32_t ctx = 0; ctx < 2; ++ctx)
@@ -271,7 +228,8 @@ namespace tests
             GA2T_CHECK(Gs_SetFrameMask(2, 1) == 0 && R32(kBlk80 + 0xc) == p);
             busyState();
             clear(kShadow, 0x180);
-            checkDeclined([] { Gs_SetFrameMask(1, 7); }, "Gs_SetFrameMask declines on a busy buffer");
+            fp::waitsForDma([] { Gs_SetFrameMask(1, 7); });
+            GA2T_CHECK(Qeq(kBuf0 + 0x10, 0x1000000000008001ull, 0xe) && Qeq(kBuf0 + 0x20, 7ull << 32, 0x4d) && R32(kBlk80 + 0xc) == kBuf0 + 0x30);
 
             // TEST: ATE, ATST, AREF, AFAIL
             for (uint32_t ctx = 0; ctx < 2; ++ctx)
@@ -294,7 +252,8 @@ namespace tests
             GA2T_CHECK(R32(kBlk80 + 0xc) == p);
             busyState();
             clear(kShadow, 0x180);
-            checkDeclined([] { Gs_SetAlphaTest(0, 1, 1, 1, 1); }, "Gs_SetAlphaTest declines on a busy buffer");
+            fp::waitsForDma([] { Gs_SetAlphaTest(0, 1, 1, 1, 1); });
+            GA2T_CHECK(Qeq(kBuf0 + 0x10, 0x1000000000008001ull, 0xe) && Qeq(kBuf0 + 0x20, 0x1013, 0x47) && R32(kBlk80 + 0xc) == kBuf0 + 0x30);
 
             // ALPHA from the operands
             for (uint32_t ctx = 0; ctx < 2; ++ctx)
@@ -313,7 +272,8 @@ namespace tests
             openPacket();
             GA2T_CHECK(Gs_SetAlphaBlend(2, 0, 0, 0, 0, 0) == 0 && R32(kBlk80 + 0xc) == p);
             busyState();
-            checkDeclined([] { Gs_SetAlphaBlend(0, 0, 0, 0, 0, 0); }, "Gs_SetAlphaBlend declines on a busy buffer");
+            fp::waitsForDma([] { Gs_SetAlphaBlend(0, 0, 0, 0, 0, 0); });
+            GA2T_CHECK(Qeq(kBuf0 + 0x10, 0x1000000000008001ull, 0xe) && Qeq(kBuf0 + 0x20, 0, 0x42) && R32(kBlk80 + 0xc) == kBuf0 + 0x30);
         }
 
         // ---------------------------------------------------------------------------------------- register lists and Z state
@@ -348,7 +308,8 @@ namespace tests
             GA2T_CHECK(Qeq(kBuf0, 0xfffe | 0x10000000u, 0x50000000ull << 32 | 0x11000000u | (0xfffeull << 32)));
             GA2T_CHECK(R32(kBlk80 + 4) == kBuf0 + 0x10 + 0x10 * 0xfffe);
             busyState();
-            checkDeclined([&] { Gs_WriteRegisterList(gptr<void>(src), 2); }, "Gs_WriteRegisterList declines on a busy buffer");
+            fp::waitsForDma([&] { Gs_WriteRegisterList(gptr<void>(src), 2); });
+            GA2T_CHECK(Qeq(kBuf0 + 0x10, (1ull << 60) | 0x8002u, 0xe) && sameAs(kBuf0 + 0x20, src, 0x20) && R32(kBlk80 + 0xc) == kBuf0 + 0x40);
 
             // ---- Z state of context 0
             const uint32_t W = kShadow;
@@ -405,9 +366,16 @@ namespace tests
             }
             busyState();
             clear(kShadow, 0x180);
-            checkDeclined([] { Gs_SetZState(0, 1); }, "Gs_SetZState(0) declines on a busy buffer");
-            checkDeclined([] { Gs_SetZState(1, 1); }, "Gs_SetZState(1) declines on a busy buffer");
-            checkDeclined([] { Gs_SetZState(2, 1); }, "Gs_SetZState(2) declines on a busy buffer");
+            fp::waitsForDma([] { GA2T_CHECK(Gs_SetZState(0, 1) == 1); });
+            GA2T_CHECK(Qeq(kBuf0 + 0x10, (1ull << 60) | 0x8001u, 0xe) && Qeq(kBuf0 + 0x20, 0, 0x47));
+            busyState();
+            clear(kShadow, 0x180);
+            fp::waitsForDma([] { GA2T_CHECK(Gs_SetZState(1, 1) == 1); });
+            GA2T_CHECK(Qeq(kBuf0 + 0x10, (1ull << 60) | 0x8001u, 0xe) && Qeq(kBuf0 + 0x20, 0, 0x4e));
+            busyState();
+            clear(kShadow, 0x180);
+            fp::waitsForDma([] { GA2T_CHECK(Gs_SetZState(2, 1) == 1); });
+            GA2T_CHECK(Qeq(kBuf0 + 0x10, (1ull << 60) | 0x8001u, 0xe) && Qeq(kBuf0 + 0x20, 0x20000, 0x47));
 
             // ---- Z state of a context
             for (uint32_t ctx = 0; ctx < 2; ++ctx)
@@ -436,7 +404,8 @@ namespace tests
             GA2T_CHECK(Gs_SetZStateContext(2, 1, 1, 1) == 0 && Gs_SetZStateContext(0, 1, 4, 1) == 0 && R32(kBlk80 + 0xc) == p);
             busyState();
             clear(kShadow, 0x180);
-            checkDeclined([] { Gs_SetZStateContext(0, 1, 1, 1); }, "Gs_SetZStateContext declines on a busy buffer");
+            fp::waitsForDma([] { Gs_SetZStateContext(0, 1, 1, 1); });
+            GA2T_CHECK(Qeq(kBuf0 + 0x10, (1ull << 60) | 0x8002u, 0xe) && Qeq(kBuf0 + 0x20, 0x20000, 0x47) && Qeq(kBuf0 + 0x30, 0, 0x4e));
 
             // ---- the whole register block
             {
@@ -465,7 +434,9 @@ namespace tests
                 GA2T_CHECK(R32(kShadow + 0xc + 4) == 0 && R32(kShadow + 0xc + 8) == 1 && R32(kShadow + 0xc) == 0); // ctx 1
             }
             busyState();
-            checkDeclined([&] { Gs_LoadRegisterBlock(gptr<void>(src)); }, "Gs_LoadRegisterBlock declines on a busy buffer");
+            fp::waitsForDma([&] { Gs_LoadRegisterBlock(gptr<void>(src)); });
+            GA2T_CHECK(Qeq(kBuf0 + 0x10, (1ull << 60) | 0x800cu, 0xe) && sameAs(kBuf0 + 0x20, kShadow + 0x20, 0xc0) && R32(kBlk80 + 0xc) == kBuf0 + 0xe0);
+            GA2T_CHECK(R64(kBuf0 + 0x20 + 8 * 8) == (R64(src + 0x40) | 0x10000u) && R64(kBuf0 + 0x20 + 8) == R64(src + 8));
         }
 
         // ---------------------------------------------------------------------------------------- queued packets
@@ -497,19 +468,31 @@ namespace tests
             GA2T_CHECK(Qeq(kBuf0, 0x10000002ull, (0x50000002ull << 32) | 0x11000000u));
             GA2T_CHECK(sameBytes(kBuf0 + 0x30, src, 0x40) && R32(kBlk80 + 4) == kBuf0 + 0x30 + 0x40);
             GA2T_CHECK(R32(kBlk80 + 8) == 0 && R32(kBlk80 + 0xc) == 0);
-            // declines: busy, no buffer (the base assert), the copy reaching the packet state
+            // busy, no buffer (the base assert), the copy reaching the packet state
             busyState();
-            checkDeclined([&] { Axl_SubmitPacketCopy(gptr<void>(src)); }, "Axl_SubmitPacketCopy declines on a busy buffer");
+            fp::waitsForDma([&] { Axl_SubmitPacketCopy(gptr<void>(src)); });
+            GA2T_CHECK(sameBytes(kBuf0, src, 0x40) && R32(kBlk80 + 4) == kBuf0 + 0x40);
             initState();
             W32(kBlk80 + 4, 0);
-            checkDeclined([&] { Axl_SubmitPacketCopy(gptr<void>(src)); }, "Axl_SubmitPacketCopy declines without a buffer");
+            {
+                // the copy goes to address 0, then the base assert, and the base is stored
+                fp::Machine m;
+                GA2T_CHECK(Axl_SubmitPacketCopy(gptr<void>(src)) == 4);
+                m.finish();
+                GA2T_CHECK(m.out == fp::packetAssertText());
+                GA2T_CHECK((m.breaks == std::vector<uint32_t>{kAddr_Axl_SetPacketBase + 0x50u}));
+                GA2T_CHECK(sameBytes(0, src, 0x40) && R32(kBlk80 + 4) == 0x40);
+            }
             initState();
             W32(kBlk80 + 4, kBlk20 - 0x30);
-            checkDeclined([&] { Axl_SubmitPacketCopy(gptr<void>(src)); }, "Axl_SubmitPacketCopy declines when the copy reaches the state");
+            GA2T_CHECK(Axl_SubmitPacketCopy(gptr<void>(src)) == 4);
+            GA2T_CHECK(sameBytes(kBlk20 - 0x30, src, 0x40) && R32(kBlk80 + 4) == kBlk20 + 0x10);
             // a count read from a quadword the flip's tag store changes: the source is the open packet's tag
             initState();
             openPacket(2);
-            checkDeclined([&] { Axl_SubmitPacketCopy(gptr<void>(kBuf0)); }, "Axl_SubmitPacketCopy declines for a source the flip stores to");
+            // the count is read after the flip's tag store: 2, so three quadwords
+            GA2T_CHECK(Axl_SubmitPacketCopy(gptr<void>(kBuf0)) == 3);
+            GA2T_CHECK(sameBytes(kBuf0 + 0x30, kBuf0, 0x30) && R32(kBlk80 + 4) == kBuf0 + 0x60);
 
             // the block with 64 bytes copied in
             initState();
@@ -521,7 +504,8 @@ namespace tests
             GA2T_CHECK(sameBytes(block + 0x10, kObj + 0x300, 0x40) && sameBytes(kBuf0, block, 0x50) && R32(kBlk80 + 4) == kBuf0 + 0x50);
             busyState();
             putPacket(block, 4, 0x10);
-            checkDeclined([&] { Axl_SubmitBlockWith64Bytes(gptr<void>(kObj + 0x300)); }, "Axl_SubmitBlockWith64Bytes declines on a busy buffer");
+            fp::waitsForDma([&] { Axl_SubmitBlockWith64Bytes(gptr<void>(kObj + 0x300)); });
+            GA2T_CHECK(sameBytes(kBuf0, block, 0x50) && R32(kBlk80 + 4) == kBuf0 + 0x50);
 
             // the queue quadword
             initState();
@@ -534,8 +518,8 @@ namespace tests
             GA2T_CHECK(R32(kData_QueueFlag_7fb7c8) == 0 && R32(kBlk80 + 4) == kBuf0 + 0x20);
             busyState();
             W32(kData_QueueFlag_7fb7c8, 5);
-            checkDeclined([&] { Axl_QueueQuadword(gptr<void>(kObj + 0x400)); }, "Axl_QueueQuadword declines on a busy buffer");
-            GA2T_CHECK(R32(kData_QueueFlag_7fb7c8) == 5);
+            fp::waitsForDma([&] { Axl_QueueQuadword(gptr<void>(kObj + 0x400)); });
+            GA2T_CHECK(sameBytes(kBuf0, kData_QueueHeader_7fbac0, 0x20) && R32(kBlk80 + 4) == kBuf0 + 0x20 && R32(kData_QueueFlag_7fb7c8) == 0);
 
             // the input pair table
             const uint32_t payload = kData_QueueHeader_7fbac0 + 0x10;
@@ -568,11 +552,17 @@ namespace tests
             GA2T_CHECK(Axl_QueueInputPair() == static_cast<int32_t>(-1));
             W32(column, 0);
             W32(row, 14);
-            checkDeclined([] { Axl_QueueInputPair(); }, "Axl_QueueInputPair declines for a row beyond the table");
+            // row 14 reads the stale stack word at sp + 0xf0 of the frame below the caller
+            initState();
+            clear(kBuf0, 0x100);
+            W32(kStack - 0x110 + 0xf0, 77);
+            GA2T_CHECK(Axl_QueueInputPair() == 1);
+            GA2T_CHECK(R32(payload) == 77 && R32(payload + 4) == 1 && R32(kBlk80 + 4) == kBuf0 + 0x20);
             W32(row, 2);
             busyState();
             W32(kData_QueueHeader_7fbac0 + 0x10, 0);
-            checkDeclined([] { Axl_QueueInputPair(); }, "Axl_QueueInputPair declines on a busy buffer");
+            fp::waitsForDma([] { Axl_QueueInputPair(); });
+            GA2T_CHECK(R32(kBuf0 + 0x10) == 10 && R32(kBuf0 + 0x14) == 1 && R32(kBlk80 + 4) == kBuf0 + 0x20);
 
             // a call tag
             initState();
@@ -580,13 +570,22 @@ namespace tests
             Axl_AddCallTag(0x00123450u);
             GA2T_CHECK(Qeq(kBuf0, (0x00123450ull << 32) | 0x50000000u, 0) && R32(kBlk80 + 4) == kBuf0 + 0x10);
             busyState();
-            checkDeclined([] { Axl_AddCallTag(1); }, "Axl_AddCallTag declines on a busy buffer");
+            fp::waitsForDma([] { Axl_AddCallTag(1); });
+            GA2T_CHECK(Qeq(kBuf0, (1ull << 32) | 0x50000000u, 0) && R32(kBlk80 + 4) == kBuf0 + 0x10);
             initState();
             W32(kBlk80 + 4, 0);
-            checkDeclined([] { Axl_AddCallTag(1); }, "Axl_AddCallTag declines without a buffer (the inlined base assert)");
+            {
+                fp::Machine m;
+                Axl_AddCallTag(1);
+                m.finish();
+                GA2T_CHECK(m.out == fp::packetAssertText());
+                GA2T_CHECK((m.breaks == std::vector<uint32_t>{kAddr_Axl_AddCallTag + 0x74u}));
+                GA2T_CHECK(Qeq(0, (1ull << 32) | 0x50000000u, 0) && R32(kBlk80 + 4) == 0x10);
+            }
             initState();
             W32(kBlk80 + 4, kBlk20 + 0x40);
-            checkDeclined([] { Axl_AddCallTag(1); }, "Axl_AddCallTag declines when its store reaches the state");
+            Axl_AddCallTag(1);
+            GA2T_CHECK(Qeq(kBlk20 + 0x40, (1ull << 32) | 0x50000000u, 0) && R32(kBlk80 + 4) == kBlk20 + 0x50);
 
             // a call packet with data
             for (int32_t n : {0, 3})
@@ -601,10 +600,13 @@ namespace tests
                     GA2T_CHECK(R64(kBuf0 + 0x10) == 0);
             }
             busyState();
-            checkDeclined([&] { Axl_SubmitCallPacket(gptr<void>(kObj + 0x500), 2, 3); }, "Axl_SubmitCallPacket declines on a busy buffer");
+            fp::waitsForDma([&] { Axl_SubmitCallPacket(gptr<void>(kObj + 0x500), 2, 3); });
+            GA2T_CHECK(Qeq(kBuf0, (3ull << 32) | 0x50000002u, 0x1100000011000000ull) && sameBytes(kBuf0 + 0x10, kObj + 0x500, 0x20));
+            GA2T_CHECK(R32(kBlk80 + 4) == kBuf0 + 0x30);
             initState();
             W32(kBlk80 + 4, kBlk20 - 0x20);
-            checkDeclined([&] { Axl_SubmitCallPacket(gptr<void>(kObj + 0x500), 4, 3); }, "Axl_SubmitCallPacket declines when the copy reaches the state");
+            GA2T_CHECK(Axl_SubmitCallPacket(gptr<void>(kObj + 0x500), 4, 3) == 5);
+            GA2T_CHECK(sameBytes(kBlk20 - 0x10, kObj + 0x500, 0x40) && R32(kBlk80 + 4) == kBlk20 + 0x30);
 
             // the end of the buffer
             initState();
@@ -635,7 +637,16 @@ namespace tests
             GA2T_CHECK(before2 == World());
             initState();
             W32(kBlk80 + 4, 0);
-            checkDeclined([] { Axl_FinishPacketBuffer(); }, "Axl_FinishPacketBuffer declines without a buffer");
+            {
+                W32(kBlk20 + 0x3c, 0);
+                fp::Machine m;
+                Axl_FinishPacketBuffer();
+                m.finish();
+                GA2T_CHECK(m.out == fp::packetAssertText());
+                GA2T_CHECK((m.breaks == std::vector<uint32_t>{kAddr_Axl_SetPacketBase + 0x50u}));
+                GA2T_CHECK(Qeq(0, 0x70000002ull, 0x5000000211000000ull) && Qeq(0x10, 0x1000000000008001ull, 0xe) && Qeq(0x20, 0, 0x61));
+                GA2T_CHECK(R32(kBlk80 + 4) == 0 && static_cast<int32_t>(R32(kBlk20 + 0x30)) == -1 && R32(kBlk20 + 0xc) == 2 && R32(kBlk20 + 0x3c) == 1);
+            }
         }
 
         // ---------------------------------------------------------------------------------------- uploads, texture state, copies
@@ -697,17 +708,36 @@ namespace tests
             GA2T_CHECK(uploadChunk(kBuf0 + 0x60, 0x7fff, true, 0x00e00000u) && R32(kBlk80 + 4) == kBuf0 + 0x90);
             busyState();
             describe(0x40);
-            checkDeclined([&] { Axl_AddImageUploadPacket(gptr<void>(img)); }, "Axl_AddImageUploadPacket declines on a busy buffer");
+            fp::waitsForDma([&] { Axl_AddImageUploadPacket(gptr<void>(img)); });
+            GA2T_CHECK(uploadHeader(kBuf0, (0x1234ull << 32) | (8ull << 48) | (0x13ull << 56), 0, 16ull | (4ull << 32)));
+            GA2T_CHECK(uploadChunk(kBuf0 + 0x60, 4, true, 0x00e00000u) && R32(kBlk80 + 4) == kBuf0 + 0x90);
             initState();
             W32(kBlk80 + 4, 0);
-            checkDeclined([&] { Axl_AddImageUploadPacket(gptr<void>(img)); }, "Axl_AddImageUploadPacket declines without a buffer");
+            {
+                fp::Machine m;
+                Axl_AddImageUploadPacket(gptr<void>(img));
+                m.finish();
+                GA2T_CHECK(m.out == fp::packetAssertText());
+                GA2T_CHECK((m.breaks == std::vector<uint32_t>{kAddr_Axl_SetPacketBase + 0x50u}));
+                GA2T_CHECK(uploadHeader(0, (0x1234ull << 32) | (8ull << 48) | (0x13ull << 56), 0, 16ull | (4ull << 32)));
+                GA2T_CHECK(uploadChunk(0x60, 4, true, 0x00e00000u) && R32(kBlk80 + 4) == 0x90);
+            }
             initState();
             W32(kBlk80 + 4, kBlk20 - 0x40);
-            checkDeclined([&] { Axl_AddImageUploadPacket(gptr<void>(img)); }, "Axl_AddImageUploadPacket declines when the packet reaches the state");
+            Axl_AddImageUploadPacket(gptr<void>(img));
+            GA2T_CHECK(uploadHeader(kBlk20 - 0x40, (0x1234ull << 32) | (8ull << 48) | (0x13ull << 56), 0, 16ull | (4ull << 32)));
+            GA2T_CHECK(uploadChunk(kBlk20 + 0x20, 4, true, 0x00e00000u) && R32(kBlk80 + 4) == kBlk20 + 0x50);
             // a counter word that points the accumulator at the packet state
             initState();
             W32(kData_AccumCounter_2cf958, (kBlk20 + 0x10u - kData_AccumTable_2cf940) / 12u);
-            checkDeclined([&] { Axl_AddImageUploadPacket(gptr<void>(img)); }, "Axl_AddImageUploadPacket declines for an accumulator index into the state");
+            {
+                const uint32_t slot = accum + R32(kData_AccumCounter_2cf958) * 12u;
+                const uint32_t count = R32(slot + 4), bytes = R32(slot + 8);
+                clear(kBuf0, 0x100);
+                Axl_AddImageUploadPacket(gptr<void>(img));
+                GA2T_CHECK(R32(slot + 4) == count + 1 && R32(slot + 8) == bytes + 0x40);
+                GA2T_CHECK(uploadChunk(kBuf0 + 0x60, 4, true, 0x00e00000u) && R32(kBlk80 + 4) == kBuf0 + 0x90);
+            }
 
             // the same from arguments: sizes by format
             struct Case { uint32_t psm, dsax, width, height, size; };
@@ -726,16 +756,34 @@ namespace tests
                 else
                     GA2T_CHECK(R32(kBlk80 + 4) == kBuf0 + 0x60);
             }
-            // the three error reports decline
+            // the three error reports: two printf calls, nothing written, result 0
             initState();
-            GA2T_CHECK(declines([] { AxlTexMgrAddUploadImagePacket(0, 1, 0, 0, 0, 3, 4, 0); }));   // width of format 0 odd
-            GA2T_CHECK(declines([] { AxlTexMgrAddUploadImagePacket(0, 1, 2, 0, 0, 6, 4, 0); }));   // width of format 2 not a multiple of 4
-            GA2T_CHECK(declines([] { AxlTexMgrAddUploadImagePacket(0, 1, 3, 0, 0, 12, 4, 0); }));  // width of format 3 not a multiple of 8
-            GA2T_CHECK(declines([] { AxlTexMgrAddUploadImagePacket(0, 1, 3, 0, 0, 8, 3, 0); }));   // size 24
-            GA2T_CHECK(declines([] { AxlTexMgrAddUploadImagePacket(0, 1, 3, 1, 0, 8, 4, 0); }));   // dsax odd for format 3
-            GA2T_CHECK(declines([] { AxlTexMgrAddUploadImagePacket(0, 1, 4, 2, 0, 16, 4, 0); }));  // dsax not a multiple of 4 for format 4
+            {
+                struct Bad { uint32_t psm, dsax, width, height; const char *text; };
+                const Bad bad[] = {{0, 0, 3, 4, "E:up:W n0 3;"},       // width of format 0 odd
+                                   {2, 0, 6, 4, "E:up:W n16 6;"},      // width of format 2 not a multiple of 4
+                                   {3, 0, 12, 4, "E:up:W n24 12;"},    // width of format 3 not a multiple of 8
+                                   {0x0a, 0, 6, 4, "E:up:W n17 6;"},   // the name's column is psm bits 3-5
+                                   {0x40, 0, 3, 4, "E:up:W (null) 3;"}, // psm above 0x3f: no name
+                                   {5, 0, 4, 4, "E:up:W (null) 4;"},   // formats 5..7: no name
+                                   {3, 0, 8, 3, "E:up:S 24;"},         // size 24
+                                   {3, 1, 8, 4, "E:up:P 1;"},          // dsax odd for format 3
+                                   {4, 2, 16, 4, "E:up:P 2;"}};        // dsax not a multiple of 4 for format 4
+                for (const Bad &c : bad)
+                {
+                    fp::Machine m;
+                    fp::seedReportStrings();
+                    const World seeded;
+                    GA2T_CHECK(AxlTexMgrAddUploadImagePacket(0, 1, c.psm, c.dsax, 0, c.width, c.height, 0) == 0);
+                    m.finish();
+                    GA2T_CHECK(m.out == c.text && m.breaks.empty());
+                    GA2T_CHECK(seeded == World());
+                }
+            }
             busyState();
-            checkDeclined([] { AxlTexMgrAddUploadImagePacket(0, 1, 0, 0, 0, 16, 4, 0); }, "AxlTexMgrAddUploadImagePacket declines on a busy buffer");
+            fp::waitsForDma([] { AxlTexMgrAddUploadImagePacket(0, 1, 0, 0, 0, 16, 4, 0); });
+            GA2T_CHECK(uploadHeader(kBuf0, 1ull << 48, 0, 16ull | (4ull << 32)));
+            GA2T_CHECK(uploadChunk(kBuf0 + 0x60, 16, true, 0) && R32(kBlk80 + 4) == kBuf0 + 0x90);
         }
 
         void testTextureState()
@@ -821,21 +869,31 @@ namespace tests
                 initState();
                 openPacket();
                 texture(t0, t1plain | (2u << 6) | (1u << 2), clamp, 9, array);
-                checkDeclined([&] { AxlTexSetTextureStateRaw(gptr<void>(tex), 0); }, "AxlTexSetTextureStateRaw declines for more than 8 levels");
+                // nine levels overrun the frame's arrays: the ninth page base lands in the first width (more in w_fp_tests.cpp)
+                for (uint32_t i = 3; i < 9; ++i)
+                    W32(array + 4 * i, R32(array + 4 * (i % 3)));
+                GA2T_CHECK(AxlTexSetTextureStateRaw(gptr<void>(tex), 0) == 7);
+                GA2T_CHECK((R64(kBuf0 + 0x50) >> 14 & 0x3f) == ((levels[2].base + levels[2].extra) & 0x3f));
+                initState();
+                openPacket();
                 texture(t0, t1plain | (2u << 6) | (1u << 2), clamp, 3, array);
                 busyState();
-                checkDeclined([&] { AxlTexSetTextureStateRaw(gptr<void>(tex), 0); }, "AxlTexSetMipmapTextureStateRaw declines on a busy buffer");
+                fp::waitsForDma([&] { GA2T_CHECK(AxlTexSetTextureStateRaw(gptr<void>(tex), 0) == 7); });
+                GA2T_CHECK(Qeq(kBuf0 + 0x10, 0x1000000000008006ull, 0xe) && Qeq(kBuf0 + 0x30, t1plain | (2u << 6) | (1u << 2), 0x14) &&
+                           Qeq(kBuf0 + 0x70, clamp, 8) && R32(kBlk80 + 0xc) == kBuf0 + 0x80);
+                busyState();
                 const uint64_t mipTex1 = t1plain | (2u << 6) | (1u << 2);
                 texture(t0, mipTex1, clamp, 3, array);
-                checkDeclined([&] { Axl_TexSetTextureStateModified(gptr<void>(tex), 0, 0, 0, 0, 0, 0); }, "Axl_TexSetTextureStateModified declines on a busy buffer");
-                // AxlTexSetMipmapTextureStateRaw directly (the arguments, the textures array; count above 8 declines)
+                fp::waitsForDma([&] { GA2T_CHECK(Axl_TexSetTextureStateModified(gptr<void>(tex), 0, 0, 0, 0, 0, 0) == 7); });
+                GA2T_CHECK(Qeq(kBuf0 + 0x10, 0x1000000000008006ull, 0xe) && Qeq(kBuf0 + 0x30, mipTex1, 0x14) && Qeq(kBuf0 + 0x40, t0, 6) &&
+                           Qeq(kBuf0 + 0x70, clamp, 8));
+                // AxlTexSetMipmapTextureStateRaw directly (the arguments, the textures array)
                 initState();
                 openPacket();
                 GA2T_CHECK(AxlTexSetMipmapTextureStateRaw(gptr<gptr<void>>(array), 2, 1, 0x11, 0x22, 0x33) == 7);
                 const uint64_t miptbp1 = pointer[0] | (width[0] << 14) | (pointer[1] << 20) | (width[1] << 34);
                 GA2T_CHECK(Qeq(kBuf0 + 0x10, 0x1000000000008006ull, 0xe) && Qeq(kBuf0 + 0x30, 0x22, 0x15) && Qeq(kBuf0 + 0x40, 0x11, 7) &&
                            Qeq(kBuf0 + 0x50, miptbp1, 0x35) && Qeq(kBuf0 + 0x60, 0, 0x37) && Qeq(kBuf0 + 0x70, 0x33, 9));
-                GA2T_CHECK(declines([&] { AxlTexSetMipmapTextureStateRaw(gptr<gptr<void>>(array), 9, 0, 0, 0, 0); }));
                 // a count of 0 or less leaves the arrays zero
                 initState();
                 openPacket();
@@ -891,12 +949,23 @@ namespace tests
             const gptr<void> r = Axl_CopyToPacket(gptr<void>(src), 4);
             GA2T_CHECK(r.addr == kBuf0 + 0x10 + 0x10 * 0xfffe + 0x10 && sameBytes(r.addr, src, 0x40));
             busyState();
-            checkDeclined([&] { Axl_CopyToPacket(gptr<void>(src), 3); }, "Axl_CopyToPacket declines on a busy buffer");
+            fp::waitsForDma([&] { Axl_CopyToPacket(gptr<void>(src), 3); });
+            GA2T_CHECK(sameBytes(kBuf0 + 0x10, src, 0x30) && R32(kBlk80 + 0xc) == kBuf0 + 0x40);
             initState();
             openPacket();
             W32(kBlk80 + 4, 0);
             W32(kBlk80 + 0xc, kBuf0 + 0x10 + 0x10 * 0xfffe);
-            checkDeclined([&] { Axl_CopyToPacket(gptr<void>(src), 4); }, "Axl_CopyToPacket declines for a close without a buffer");
+            {
+                // the close asserts, goes on and makes the cursor the buffer; the new packet starts there
+                const uint32_t cursor = kBuf0 + 0x10 + 0x10 * 0xfffe;
+                fp::Machine m;
+                GA2T_CHECK(Axl_CopyToPacket(gptr<void>(src), 4).addr == cursor + 0x10);
+                m.finish();
+                GA2T_CHECK(m.out == fp::packetAssertText());
+                GA2T_CHECK((m.breaks == std::vector<uint32_t>{kAddr_Axl_ClosePacket + 0x94u}));
+                GA2T_CHECK(Qeq(kBuf0, 0x1000fffeull, (0x5000fffeull << 32) | 0x11000000u) && R32(kBlk80 + 4) == cursor);
+                GA2T_CHECK(R32(kBlk80 + 8) == cursor && R32(kBlk80 + 0xc) == cursor + 0x50 && sameBytes(cursor + 0x10, src, 0x40));
+            }
             // the two float block copies
             initState();
             openPacket();
@@ -910,8 +979,11 @@ namespace tests
                 W8(kData_FloatBlock_2cf4e0 + i, 0x80 + i);
             GA2T_CHECK(Axl_CopyFloatBlock3ToPacket().addr == kBuf0 + 0x10 && sameBytes(kBuf0 + 0x10, kData_FloatBlock_2cf4e0, 0x30));
             busyState();
-            checkDeclined([] { Axl_CopyFloatBlock6ToPacket(); }, "Axl_CopyFloatBlock6ToPacket declines on a busy buffer");
-            checkDeclined([] { Axl_CopyFloatBlock3ToPacket(); }, "Axl_CopyFloatBlock3ToPacket declines on a busy buffer");
+            fp::waitsForDma([] { GA2T_CHECK(Axl_CopyFloatBlock6ToPacket().addr == kBuf0 + 0x10); });
+            GA2T_CHECK(sameBytes(kBuf0 + 0x10, kData_FloatBlock_2cf690, 0x60));
+            busyState();
+            fp::waitsForDma([] { GA2T_CHECK(Axl_CopyFloatBlock3ToPacket().addr == kBuf0 + 0x10); });
+            GA2T_CHECK(sameBytes(kBuf0 + 0x10, kData_FloatBlock_2cf4e0, 0x30));
         }
 
         // ---------------------------------------------------------------------------------------- sprites and vertices
@@ -945,7 +1017,10 @@ namespace tests
                 GA2T_CHECK(R32(kBlk80 + 0xc) == p + 0x70);
             }
             busyState();
-            checkDeclined([] { Common_DrawSprite(0, 1, 2, 3, 4, 5, 6, 7, 8, 9); }, "Common_DrawSprite declines on a busy buffer");
+            fp::waitsForDma([] { Common_DrawSprite(0, 1, 2, 3, 4, 5, 6, 7, 8, 9); });
+            GA2T_CHECK(Qeq(kBuf0 + 0x10, (1ull << 60) | 0x8006u, 0xe) && Qeq(kBuf0 + 0x20, 0x116, 0) && Qeq(kBuf0 + 0x30, (1152ull << 24) | 0x3f80000000808080ull, 1));
+            GA2T_CHECK(Qeq(kBuf0 + 0x40, 80 | (96 << 16), 3) && Qeq(kBuf0 + 0x50, 16 | (32 << 16) | 0x00ffffff00000000ull, 5));
+            GA2T_CHECK(Qeq(kBuf0 + 0x60, 112 | (128 << 16), 3) && Qeq(kBuf0 + 0x70, 48 | (64 << 16) | 0x00ffffff00000000ull, 5));
 
             // vertices: x y z color s t
             const uint32_t v = kObj + 0xb00;
@@ -968,7 +1043,9 @@ namespace tests
             Common_DrawVertices(1, gptr<void>(v), 0, 0, 0);
             GA2T_CHECK(Qeq(p, 0x8000u | (1ull << 47) | (0x8002ull << 45), 0xe) && R32(kBlk80 + 0xc) == p + 0x10);
             busyState();
-            checkDeclined([&] { Common_DrawVertices(6, gptr<void>(v), 2, 0, 0); }, "Common_DrawVertices declines on a busy buffer");
+            fp::waitsForDma([&] { Common_DrawVertices(6, gptr<void>(v), 2, 0, 0); });
+            GA2T_CHECK(Qeq(kBuf0 + 0x10, 6u | 0x8000u | (6ull << 47) | (0x8002ull << 45), 0xe) && R32(kBlk80 + 0xc) == kBuf0 + 0x80);
+            GA2T_CHECK(Qeq(kBuf0 + 0x40, 24u | (36u << 16), 5) && Qeq(kBuf0 + 0x70, static_cast<uint32_t>(-48) | (1608u << 16), 5));
         }
 
         // ---------------------------------------------------------------------------------------- the beam
@@ -1016,19 +1093,45 @@ namespace tests
             GA2T_CHECK(R32(kData_BeamParamA_2cedcc) == 7 && R32(kData_BeamFlagD4_2cedd4) == 8 && R32(kData_BeamFlagD8_2cedd8) == 9 && R32(kData_BeamSegmentCount_2cedc8) == 0);
             W32(kData_BeamSegmentCount_2cedc8, 5);
             GA2T_CHECK(Axl_BeamBegin(1, 2, 3) == 1 && R32(kData_BeamParamA_2cedcc) == 1 && R32(kData_BeamSegmentCount_2cedc8) == 0);
-            // declines: the plug-in check, a busy buffer
+            // the plug-in check, a busy buffer
             beamSetup();
             W32(kData_AxlBss - 0x370u, 0);
-            checkDeclined([] { l_BeamBegin(); }, "l_BeamBegin declines on the plug-in check");
-            checkDeclined([] { Axl_BeamBegin(1, 2, 3); }, "Axl_BeamBegin declines on the plug-in check");
-            checkDeclined([] { l_BeamEnd(1); }, "l_BeamEnd declines on the plug-in check");
-            checkDeclined([] { Axl_BeamEnd(); }, "Axl_BeamEnd declines on the plug-in check");
-            checkDeclined([] { AxlBeamAddPoint(gptr<void>(kPoint), 0, 1.0f); }, "AxlBeamAddPoint declines on the plug-in check");
+            {
+                // a differing plug-in: two printf calls and a return; only Axl_BeamBegin has stored its arguments before
+                const std::string message = "Plugin is diffrent.";
+                fp::Machine m;
+                fp::seedReportStrings();
+                const World before;
+                GA2T_CHECK(l_BeamBegin() == message.size());
+                GA2T_CHECK(m.out == "WARNING: l_BeamBegin: " + message && before == World());
+                m.clear();
+                l_BeamEnd(1);
+                Axl_BeamEnd();
+                GA2T_CHECK(m.out == "WARNING: l_BeamEnd: " + message + "WARNING: l_BeamEnd: " + message && before == World());
+                m.clear();
+                AxlBeamAddPoint(gptr<void>(kPoint), 0, 1.0f);
+                GA2T_CHECK(m.out == "WARNING: AxlBeamAddPoint: " + message && before == World());
+                m.clear();
+                GA2T_CHECK(Axl_BeamBegin(1, 2, 3) == message.size());
+                GA2T_CHECK(m.out == "WARNING: l_BeamBegin: " + message);
+                m.finish();
+                GA2T_CHECK(m.breaks.empty());
+                GA2T_CHECK(R32(kData_BeamParamA_2cedcc) == 1 && R32(kData_BeamFlagD4_2cedd4) == 2 && R32(kData_BeamFlagD8_2cedd8) == 3);
+                GA2T_CHECK(R32(kData_BeamActive_2cedd0) == 0);
+            }
             beamSetup();
             busyState();
-            checkDeclined([] { l_BeamBegin(); }, "l_BeamBegin declines on a busy buffer");
-            checkDeclined([] { Axl_BeamBegin(1, 2, 3); }, "Axl_BeamBegin declines on a busy buffer");
-            checkDeclined([] { l_BeamEnd(1); }, "l_BeamEnd with no beam declines on a busy buffer");
+            fp::waitsForDma([] { GA2T_CHECK(l_BeamBegin() == kBuf0 + 8); });
+            GA2T_CHECK(R32(kData_BeamActive_2cedd0) == 1 && R32(kData_BeamTagStart_2cedc0) == kBuf0 + 8);
+            beamSetup();
+            busyState();
+            fp::waitsForDma([] { GA2T_CHECK(Axl_BeamBegin(1, 2, 3) == kBuf0 + 8); });
+            GA2T_CHECK(R32(kData_BeamParamA_2cedcc) == 1 && R32(kData_BeamFlagD4_2cedd4) == 2 && R32(kData_BeamFlagD8_2cedd8) == 3);
+            beamSetup();
+            busyState();
+            W32(kBuf0 - 4, 0x10);
+            fp::waitsForDma([] { l_BeamEnd(1); });
+            GA2T_CHECK(R32(kBuf0 - 4) == 0x12);
 
             // no beam open: End(0) does nothing, End(1) sets bit 1 in the word before the buffer
             beamSetup();
@@ -1068,19 +1171,29 @@ namespace tests
             const uint32_t base0 = R32(kBlk80 + 4);
             l_BeamEnd(1);
             GA2T_CHECK(R32(kData_BeamSegmentCount_2cedc8) == 0 && R32(kBlk80 + 4) == base0 && R32(kData_BeamActive_2cedd0) == 0);
-            // End declines on a busy buffer with points (the flip), and when its stores reach the packet state
+            // End waits for a busy buffer with points (the flip); its header stores may reach the packet state
             beamSetup();
             AxlBeamAddPoint(gptr<void>(kPoint), 0, 12.75f);
             busyState();
-            checkDeclined([] { Axl_BeamEnd(); }, "Axl_BeamEnd declines on a busy buffer");
+            fp::waitsForDma([] { Axl_BeamEnd(); }, true);
+            GA2T_CHECK(R32(kData_BeamSegmentCount_2cedc8) == 1 && R32(kData_BeamActive_2cedd0) == 0 && R32(kBlk80 + 4) == kBuf0 + 0x2c + 0x54);
             beamSetup();
             AxlBeamAddPoint(gptr<void>(kPoint), 0, 12.75f);
             W32(kData_BeamTagStart_2cedc0, kBlk20 - 0x10);
-            checkDeclined([] { Axl_BeamEnd(); }, "Axl_BeamEnd declines when the header stores reach the state");
+            Axl_BeamEnd();
+            GA2T_CHECK(R32(kBlk20) == 1 && R32(kBlk20 + 4) == 0x8001 && R32(kBlk20 + 8) == 0x60254000u && R32(kBlk20 + 0xc) == 0x00fff41fu);
+            GA2T_CHECK(R32(kData_BeamSegmentCount_2cedc8) == 1 && R32(kBlk80 + 4) == kBuf0 + 0x2c + 0x54);
             beamSetup();
             AxlBeamAddPoint(gptr<void>(kPoint), 0, 12.75f);
             W32(kBlk80 + 4, 0);
-            checkDeclined([] { Axl_BeamEnd(); }, "Axl_BeamEnd declines without a buffer (the base assert)");
+            {
+                fp::Machine m;
+                Axl_BeamEnd();
+                m.finish();
+                GA2T_CHECK(m.out == fp::packetAssertText());
+                GA2T_CHECK((m.breaks == std::vector<uint32_t>{kAddr_Axl_SetPacketBase + 0x50u}));
+                GA2T_CHECK(R32(kBlk80 + 4) == 0x2c + 0x54 && R32(kData_BeamSegmentCount_2cedc8) == 1);
+            }
         }
 
         void testBeamPoints()
@@ -1180,19 +1293,30 @@ namespace tests
             GA2T_CHECK(R32(kBuf0) == 0x10000000u + ((endOfFirst + 4 - kBuf0) >> 4) - 1 && R32(kBlk80 + 4) == R32(kPk + 4));
             GA2T_CHECK(R32(kPk + 4) == kBuf0 + ((endOfFirst + 4 + 15u) & ~15u) - kBuf0);
             GA2T_CHECK(RF(kData_BeamStart_2cedb8) == 12.0f && sameBytes(R32(kData_BeamTagStart_2cedc0) + 0x24, p1, 0x40));
-            // a full strip with a busy buffer declines; with a beam about to be opened the flip's result must not be 0
+            // a full strip with a busy buffer waits; with a beam about to be opened and no buffer the closing flip asserts
             beamSetup();
             AxlBeamAddPoint(gptr<void>(kPoint), 0, 12.75f);
             W32(kData_BeamPointCount_2cedc4, 0x18);
             busyState();
-            checkDeclined([&] { AxlBeamAddPoint(gptr<void>(p1), 5, 12.9f); }, "AxlBeamAddPoint declines when the flush's flip would");
+            fp::waitsForDma([&] { AxlBeamAddPoint(gptr<void>(p1), 5, 12.9f); }, true);
+            GA2T_CHECK(R32(kData_BeamSegmentCount_2cedc8) == 1 && R32(kData_BeamActive_2cedd0) == 1 && R32(kData_BeamPointCount_2cedc4) == 1);
             beamSetup();
             W32(kBlk80 + 4, 0);
-            checkDeclined([&] { AxlBeamAddPoint(gptr<void>(kPoint), 5, 30.0f); }, "AxlBeamAddPoint declines when the beam's buffer is 0 and it would flush");
+            {
+                // the beam opens on address 0, the strip is over its time span at once: closed (assert) and opened again
+                fp::Machine m;
+                AxlBeamAddPoint(gptr<void>(kPoint), 5, 30.0f);
+                m.finish();
+                GA2T_CHECK(m.out == fp::packetAssertText());
+                GA2T_CHECK((m.breaks == std::vector<uint32_t>{kAddr_Axl_SetPacketBase + 0x50u}));
+                GA2T_CHECK(R32(kData_BeamSegmentCount_2cedc8) == 1 && R32(kData_BeamActive_2cedd0) == 1 && R32(kData_BeamPointCount_2cedc4) == 1);
+                GA2T_CHECK(RF(kData_BeamStart_2cedb8) == 30.0f);
+            }
             // opening the beam with a busy buffer
             beamSetup();
             busyState();
-            checkDeclined([&] { AxlBeamAddPoint(gptr<void>(kPoint), 0, 1.0f); }, "AxlBeamAddPoint declines when opening on a busy buffer");
+            fp::waitsForDma([&] { AxlBeamAddPoint(gptr<void>(kPoint), 0, 1.0f); });
+            GA2T_CHECK(R32(kData_BeamActive_2cedd0) == 1 && R32(kData_BeamPointCount_2cedc4) == 1 && sameBytes(kBuf0 + 0x2c, kPoint, 0x40));
         }
 
     } // namespace
@@ -1201,31 +1325,16 @@ namespace tests
     {
         installArena();
         const int before = counters().failures;
-        // an accepted-path call that declines unexpectedly (a wrong expectation) must fail one check, not end the test binary
-        const auto guarded = [](void (*test)(), const char *name) {
-            try
-            {
-                test();
-            }
-            catch (const ::ga2::abi::Declined &)
-            {
-                ::ga2test::check(false, name, GA2_DISC_NAME, __LINE__);
-            }
-        };
-#define GA2_N6P_RUN(fn) guarded(fn, "unexpected decline in " #fn)
-        GA2_N6P_RUN(testPacketHelpers);
-        GA2_N6P_RUN(testFlipResult);
-        GA2_N6P_RUN(testFlipFill);
-        GA2_N6P_RUN(testGsRegisters);
-        GA2_N6P_RUN(testRegisterLists);
-        GA2_N6P_RUN(testSubmit);
-        GA2_N6P_RUN(testUploads);
-        GA2_N6P_RUN(testTextureState);
-        GA2_N6P_RUN(testCopies);
-        GA2_N6P_RUN(testSprites);
-        GA2_N6P_RUN(testBeamBeginEnd);
-        GA2_N6P_RUN(testBeamPoints);
-#undef GA2_N6P_RUN
+        testFlipResult();
+        testGsRegisters();
+        testRegisterLists();
+        testSubmit();
+        testUploads();
+        testTextureState();
+        testCopies();
+        testSprites();
+        testBeamBeginEnd();
+        testBeamPoints();
         return counters().failures - before;
     }
 } // namespace tests

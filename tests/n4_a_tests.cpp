@@ -766,12 +766,18 @@ namespace tests
                     w32(kTab + i * 16 + 12, kS4 + i * 4);
                     w32(kS4 + i * 4, rng.next());
                 }
+                // the entry before the table: start 0 with count 0 makes it the last entry of the range
+                w32(kTab - 16 + 4, static_cast<uint32_t>(iter) & 1u);
+                w16(kTab - 16 + 8, static_cast<int16_t>(iter % kFill));
+                w16(kTab - 16 + 10, 3);
                 const int loMin = static_cast<int>(rng.below(10)) + 1;
                 const int hiMax = loMin + 4 + static_cast<int>(rng.below(kFill - loMin - 4));
                 w16(kTab + 0x2008, static_cast<int16_t>(loMin));
                 w16(kTab + 0x200a, static_cast<int16_t>(hiMax));
                 int32_t start = static_cast<int32_t>(rng.below(kFill));
                 int32_t count = static_cast<int32_t>(rng.below(20));
+                if (iter < 8)
+                    start = count = 0;
                 if (rng.below(6) == 0)
                     count = -1 - static_cast<int32_t>(rng.below(5));
 
@@ -794,8 +800,9 @@ namespace tests
                 }
                 if (e[lo].flags & 1)
                     lo = e[lo].s8;
-                if (e[hi - 1].flags & 1)
-                    hi = e[hi - 1].s8 + e[hi - 1].sA;
+                const uint32_t last = kTab + (hi - 1) * 16; // read from guest memory: hi can be 0
+                if (r32(last + 4) & 1)
+                    hi = r16(last + 8) + r16(last + 10);
                 for (int i = lo; i < hi; ++i)
                 {
                     if (!(e[i].flags & 1))

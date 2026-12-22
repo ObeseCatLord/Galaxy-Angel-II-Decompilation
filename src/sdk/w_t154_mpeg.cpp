@@ -28,12 +28,13 @@ uint64_t Sce_CarveMpegWork_C05266(uint64_t mpeg, ::ga2::gptr<uint32_t> area, uin
         if (R5900Context *ctx = ::ga2::g_env.ctx; ctx && ::ga2::g_env.runtime)
         {
             const uint32_t branch = kAddr_Sce_CarveMpegWork_C05266 + 0xCu;
+            const uint32_t savedPc = ctx->pc; // put back: the scheduler looks the pc up at a later checkpoint
             ctx->branch_pc = branch;
             ctx->pc = branch + 4u;
             ctx->in_delay_slot = true;
             ::ga2::g_env.runtime->handleBreak(::ga2::g_env.rdram, ctx);
             ctx->in_delay_slot = false;
-            ctx->pc = branch + 8u;
+            ctx->pc = savedPc;
         }
     }
     const uint32_t cursor = ::ga2::load<uint32_t>(area.addr + 8u);

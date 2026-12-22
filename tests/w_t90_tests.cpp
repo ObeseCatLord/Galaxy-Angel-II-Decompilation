@@ -90,12 +90,14 @@ namespace tests
             std::memset(mem(kOut), 0x5a, 0x10);
             const auto image = snap(kSelf, 0x1000);
             const auto out = snap(kOut, 0x10);
+            auto objects = snap(kObj, 0x600); // the six objects are 0x10000 behind kSelf, outside its image
 
+            // C03467: only word +0x70 of the object found changes (to 1)
             Game_MarkSlotByKey_C03467(gptr<void>(kSelf), static_cast<int64_t>(probe));
-            auto expected = image;
             if (found >= 0)
-                std::memcpy(expected.data() + (kObj + found * 0x100u + 0x70 - kSelf), "\x01\x00\x00\x00", 4);
-            GA2T_CHECK(snap(kSelf, 0x1000) == expected);
+                std::memcpy(objects.data() + (found * 0x100u + 0x70u), "\x01\x00\x00\x00", 4);
+            GA2T_CHECK(snap(kObj, 0x600) == objects);
+            GA2T_CHECK(snap(kSelf, 0x1000) == image);
             GA2T_CHECK(snap(kOut, 0x10) == out);
 
             // C03478: the same lookup, the two words +0x1c / +0x20 copied out, 1 / 0 returned, nothing else written
@@ -103,6 +105,7 @@ namespace tests
             const int32_t result = Game_GetSlotPairByKey_C03478(gptr<void>(kSelf), static_cast<int64_t>(probe), gptr<float>(kOut), gptr<float>(kOut + 4));
             GA2T_CHECK(result == (found >= 0 ? 1 : 0));
             GA2T_CHECK(snap(kSelf, 0x1000) == image);
+            GA2T_CHECK(snap(kObj, 0x600) == objects);
             auto expectedOut = out;
             if (found >= 0)
             {

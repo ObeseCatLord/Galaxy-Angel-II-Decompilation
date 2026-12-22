@@ -47,12 +47,13 @@ uint64_t Common_HashTableFind_C04470(gptr<void> table, uint64_t key, uint64_t ou
             const uint32_t branch = kAddr_Common_HashTableFind_C04470 + 0x44u;
             ctx->lo = UINT64_MAX;
             ctx->hi = sign154(index);
+            const uint32_t savedPc = ctx->pc; // put back: the scheduler looks the pc up at a later checkpoint
             ctx->branch_pc = branch;
             ctx->pc = branch + 4u;
             ctx->in_delay_slot = true;
             ::ga2::g_env.runtime->handleBreak(::ga2::g_env.rdram, ctx);
             ctx->in_delay_slot = false;
-            ctx->pc = branch + 8u;
+            ctx->pc = savedPc;
         }
     }
     else

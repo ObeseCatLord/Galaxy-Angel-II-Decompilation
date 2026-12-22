@@ -1,0 +1,22 @@
+name	zettai_addr	note
+Str_AssertFmt_t164	2dbd50	assert format "ASSERT: %s:%u: %s: EXPR='%s'\n" (C00782)
+Str_AssertFile_t164	2dbd70	file name string axl/ee/include/axl_clump.h (C00782)
+Str_AssertFunc_t164	2dbd38	function name string AxlFrameGetLocal (C00782)
+Str_AssertExpr_t164	2dbd90	expression string pFrame != NULL (C00782)
+Str_WarnFmt_t164	2ec2f0	format "WARNING: %s: " (C04899, C04900)
+Str_SetHierName_t164	2ec3f0	string AxlAnimSetHierarchyFlag (C04899)
+Str_RangeFmt_t164	2ec408	format " Out of range :  [%d]\n" (C04899, C04900)
+Str_GetHierName_t164	2ec420	string AxlAnimGetHierarchyFlag (C04900)
+Str_StreamFmt_t164	2e8970	format STREAM[%d] (C04444)
+Str_BufSizeFmt_t164	2e8980	format BUFSIZE (C04444)
+Str_SpuChFmt_t164	2e8998	format SPU CH (C04444)
+Str_SpuAddrFmt_t164	2e89b0	format SPU ADDR (C04444)
+Str_SpuSizeFmt_t164	2e89c8	format SPU BUFSIZE (C04444)
+Ptr_C02289_Holder_t164	2b6640	word C02289 reads to get the object whose +4 word is the list passed to C00429
+Obj_C06315_t164	4e65b0	user_type_info object of C06315 (RTTI name hint __tf11CHGObjAnime), guard word at +0
+Str_C06315_Name_t164	2e4330	name string of the C06315 type_info object
+Obj_CslgCamera_t164	838d68	type_info object of __tf10CSLGCamera (parent of C06495 / C06510)
+Obj_C06495_t164	838eb8	si_type_info object of C06495 (RTTI name hint __tf14CMapViewCamera)
+Str_C06495_Name_t164	2e3138	name string of the C06495 type_info object
+Obj_C06510_t164	838f28	si_type_info object of C06510 (RTTI name hint __tf18CHyperWeaponCamera)
+Str_C06510_Name_t164	2e3740	name string of the C06510 type_info object

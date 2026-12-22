@@ -1,9 +1,10 @@
-// Axl texture entry creation from explicit parameters (N6, fast-path native, group F): the sibling of Axl_AllocTextureEntry
-// (N5): the same pool, entry layout and list. The recompiled original runs the declined call.
+// Axl texture entry creation from explicit parameters (N6, group F): the sibling of Axl_AllocTextureEntry (N5): the same
+// pool, entry layout and list.
 #include "ga2gen.h"
 
 #include "ga2/data_addr_n4_a.h"
 #include "ga2/data_addr_n5_c.h"
+#include "ga2/data_addr_wave_fp.h"
 #include "ga2/field.h"
 
 GA2_BEGIN_DISC_NS
@@ -49,19 +50,20 @@ namespace
 // (list node at +0x1c) at the tail of the circular node list (kData_NodeList_7fb700). Returns the entry. Descriptive
 // name. The doubleword layouts are the code's: +0 = p5 | h-class << 30 | p6 << 14 | a1 << 20 | w-class << 26 | 1 << 34 |
 // p7 << 37 | 1 << 61; +0x10 = (w - 1) << 14 | (h - 1) << 34 | 0xa; +8 = (+0x59) << 6 | one flag bit << 5.
-// Decline condition: no entry can be taken from the pool, so that the original calls the assert handler (C05648) and
-// returns 0: the free count (+0xc) is 0, or the free list head (+0x10) is 0 (Alloc would then return 0 after counting
-// down). Hoisting: both words are read at entry, before the Alloc call, which is the original's first effect; an entry
-// address that is not RAM also declines. Everything after the Alloc follows the original's store order.
+// When the pool gives no entry, two printf calls report it and 0 is returned.
 gptr<void> Axl_CreateTextureEntry(gptr<const char> name, uint32_t kind, uint64_t w, uint64_t h, uint32_t p5, uint32_t p6, uint64_t p7)
 {
     const gptr<void> pool(kData_TexPool);
-    if (field<int32_t>(pool, 0xc) == 0 || field<uint32_t>(pool, 0x10) == 0u)
-        ::ga2::decline("assert C05648"); // UNVERIFIED: the assert (the pool is empty)
-    const uint32_t first = field<uint32_t>(pool, 0x10);
-    if (Ps2IsSpecialAddress(first) || Ps2IsSpecialAddress(first + 0x5fu))
-        ::ga2::decline("pointer not RAM"); // UNVERIFIED: not RAM
     const gptr<void> e = AxlFixedMemPool_Alloc(pool);
+    if (e.addr == 0u)
+    {
+        const auto word = [](uint32_t x) { return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(x))); };
+        (void)Libc_printf(::ga2::gptr<const char>(kData_Str_TexMgrErrorFormat_fp), word(kData_Str_TexCreateEntryName_fp), 0u, 0u, 0u, 0u,
+                          0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+        (void)Libc_printf(::ga2::gptr<const char>(kData_Str_TexPoolEmptyMessage_fp), 0u, 0u, 0u, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f,
+                          0.0f, 0.0f, 0.0f, 0.0f);
+        return gptr<void>(0u);
+    }
     field<uint8_t>(e, 0x5a) = 3;
     if (name.addr != 0u)
     {

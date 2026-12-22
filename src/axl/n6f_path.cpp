@@ -1,7 +1,9 @@
-// Axl path splitter (N6, fast-path native, group F, axl_pathutil.c). The original asserts (C05648, then `break`) in its
-// inlined CopyString helper on a negative piece length: that call is declined.
+// Axl path splitter (N6, group F, axl_pathutil.c). Its inlined CopyString helper asserts (then `break`) on a destination
+// size below 1 or a negative piece length, and copies anyway.
 #include "ga2gen.h"
 
+#include "ga2/assert_trap.h"
+#include "ga2/data_addr_wave_fp.h"
 #include "ga2/field.h"
 
 GA2_BEGIN_DISC_NS
@@ -10,15 +12,19 @@ using ::ga2::gptr;
 
 namespace
 {
-    // Is the byte range [p, p + len) RAM at both ends (len > 0)?
-    inline bool ramRange(uint32_t p, uint32_t len)
+    // The inlined CopyString: `len` bytes of `src` into a buffer of n bytes: the whole piece with a terminator when it is
+    // shorter than n, else the first n - 1 bytes with a terminator. true: the piece was copied whole. breakSize and
+    // breakLength are the offsets of this expansion's two `break`s.
+    bool copyPiece(uint32_t out, uint32_t src, int32_t len, int32_t n, uint32_t breakSize, uint32_t breakLength)
     {
-        return !Ps2IsSpecialAddress(p) && !Ps2IsSpecialAddress(p + len - 1u);
-    }
-    // CopyString's copy of `len` bytes of `src` into a buffer of n bytes (n >= 1): the whole piece with a terminator when
-    // it is shorter than n, else the first n - 1 bytes with a terminator. true: the piece was copied whole.
-    bool copyPiece(uint32_t out, uint32_t src, int32_t len, int32_t n)
-    {
+        if (n <= 0)
+            trap::assertionFailed({kData_Str_PathAssertFormat_fp, kData_Str_PathAssertFile_fp, 0x77u, kData_Str_PathCopyFunction_fp,
+                                          kData_Str_PathSizeExpression_fp},
+                                         kAddr_Axl_SplitPathParts + breakSize);
+        if (len < 0)
+            trap::assertionFailed({kData_Str_PathAssertFormat_fp, kData_Str_PathAssertFile_fp, 0x78u, kData_Str_PathCopyFunction_fp,
+                                          kData_Str_PathLengthExpression_fp},
+                                         kAddr_Axl_SplitPathParts + breakLength);
         if (len < n)
         {
             Libc_strncpy(gptr<char>(out), gptr<const char>(src), static_cast<uint32_t>(len));
@@ -39,32 +45,23 @@ namespace
 // else 0 (also 0 for n <= 0, and for n == 1, where the four main buffers are just set to ""; the version buffer is not
 // written). The original's inlined CopyString asserts on negative piece lengths (assert strings CopyString /
 // axl_pathutil.c / iDstLen >= 1 / iSrcLen >= 0). Descriptive name.
-// Decline condition: a requested piece has a negative length (UNVERIFIED): only the extension can (a ";1" suffix with no
-// '.' in the name, so that the extension would end before it starts; a negative drive, directory or name length cannot occur,
-// but is tested as well). Hoisting: every length is computed from the path and from pointers found before the first
-// piece is written (the scans read the path only), so the whole condition is decided at entry; the copies then follow
-// the original's order through the same natives, so aliasing between a buffer and the path behaves as in the original.
-// A non-RAM address also declines.
+// Only the extension can have a negative length (a ";1" suffix with no '.' in the name, so that the extension would end
+// before it starts): it asserts and then copies with that length.
 int32_t Axl_SplitPathParts(gptr<const char> path, gptr<char> drive, gptr<char> dir, gptr<char> name, gptr<char> ext, gptr<char> version, int32_t n)
 {
     if (n <= 0)
         return 0;
     if (n == 1)
     {
-        if (Ps2IsSpecialAddress(drive.addr) || Ps2IsSpecialAddress(dir.addr) || Ps2IsSpecialAddress(name.addr) || Ps2IsSpecialAddress(ext.addr))
-            ::ga2::decline("pointer not RAM"); // UNVERIFIED: not RAM
         at<uint8_t>(ext.addr) = 0;
         at<uint8_t>(name.addr) = 0;
         at<uint8_t>(dir.addr) = 0;
         at<uint8_t>(drive.addr) = 0;
         return 0;
     }
+    ::ga2::GuestFrame frame(0x70u);
     const uint32_t src = path.addr;
-    if (Ps2IsSpecialAddress(src))
-        ::ga2::decline("pointer not RAM"); // UNVERIFIED: not RAM
     const uint32_t length = Libc_strlen(path);
-    if (Ps2IsSpecialAddress(src + length) || Ps2IsSpecialAddress(src + length - 2u))
-        ::ga2::decline("pointer not RAM"); // UNVERIFIED: not RAM
     // drive end: after the first ':' when it comes before any separator
     uint32_t driveEnd = src;
     {
@@ -129,30 +126,21 @@ int32_t Axl_SplitPathParts(gptr<const char> path, gptr<char> drive, gptr<char> d
     const int32_t lenName = static_cast<int32_t>(extStart - nameStart);
     const int32_t lenExt = static_cast<int32_t>(extEnd - extStart);
     const int32_t lenVersion = static_cast<int32_t>(end - extEnd);
-    if ((drive.addr != 0u && lenDrive < 0) || (dir.addr != 0u && lenDir < 0) || (name.addr != 0u && lenName < 0) ||
-        (ext.addr != 0u && lenExt < 0) || (version.addr != 0u && lenVersion < 0))
-        ::ga2::decline("assert C05648"); // UNVERIFIED: the assert (a negative piece length)
-    const struct
-    {
-        gptr<char> buf;
-        uint32_t from;
-        int32_t len;
-    } pieces[4] = {{drive, src, lenDrive}, {dir, driveEnd, lenDir}, {name, nameStart, lenName}, {ext, extStart, lenExt}};
-    for (const auto &piece : pieces)
-        if (piece.buf.addr != 0u && !ramRange(piece.buf.addr, static_cast<uint32_t>(n)))
-            ::ga2::decline("pointer not RAM"); // UNVERIFIED: not RAM
-    if (version.addr != 0u && !ramRange(version.addr, 3u))
-        ::ga2::decline("pointer not RAM"); // UNVERIFIED: not RAM
     int32_t result = 1;
-    for (const auto &piece : pieces)
-    {
-        if (piece.buf.addr == 0u)
-            continue;
-        if (!copyPiece(piece.buf.addr, piece.from, piece.len, n))
-            result = 0;
-    }
+    if (drive.addr != 0u && !copyPiece(drive.addr, src, lenDrive, n, 0x1f8u, 0x22cu))
+        result = 0;
+    if (dir.addr != 0u && !copyPiece(dir.addr, driveEnd, lenDir, n, 0x2bcu, 0x2f0u))
+        result = 0;
+    if (name.addr != 0u && !copyPiece(name.addr, nameStart, lenName, n, 0x388u, 0x3bcu))
+        result = 0;
+    if (ext.addr != 0u && !copyPiece(ext.addr, extStart, lenExt, n, 0x460u, 0x494u))
+        result = 0;
     if (version.addr != 0u)
     {
+        if (lenVersion < 0)
+            trap::assertionFailed({kData_Str_PathAssertFormat_fp, kData_Str_PathAssertFile_fp, 0x78u, kData_Str_PathCopyFunction_fp,
+                                          kData_Str_PathLengthExpression_fp},
+                                         kAddr_Axl_SplitPathParts + 0x540u);
         if (lenVersion < 3)
         {
             Libc_strncpy(version, gptr<const char>(extEnd), static_cast<uint32_t>(lenVersion));

@@ -1,13 +1,14 @@
-// The GS texture state packets of the Axl library's texture manager (N6 group P, fast-path natives): a GIF A+D packet of
-// TEXFLUSH, TEX1_n, TEX0_n and CLAMP_n (5 quadwords), or, for a mipmapped texture, TEXFLUSH, TEX1_n, TEX0_n, MIPTBP1_n,
-// MIPTBP2_n and CLAMP_n (7 quadwords). They decline when the packet allocation does (ga2/axl_packet.h); the original's asserts
-// on the packet size ("uiQwc == pPkt - pPktBase", C05648 + break) compare the 5 (7) quadwords it has just allocated and
-// written with the size it asked for: they cannot fail. The mipmap packet builds its MIPTBP words from two six element
-// arrays on the stack (the original overruns its frame for more than 8 textures: declined). Names: from the strings
-// AxlTexSetTextureStateRaw and AxlTexSetMipmapTextureStateRaw (axl_tex.c) where a function has one.
+// The GS texture state packets of the Axl library's texture manager (N6 group P; complete since 2026-12-21, no fast path): a
+// GIF A+D packet of TEXFLUSH, TEX1_n, TEX0_n and CLAMP_n (5 quadwords), or, for a mipmapped texture, TEXFLUSH, TEX1_n,
+// TEX0_n, MIPTBP1_n, MIPTBP2_n and CLAMP_n (7 quadwords). The original's asserts on the packet size ("uiQwc == pPkt -
+// pPktBase", C05648 + break) compare the 5 (7) quadwords it has just allocated and written with the size it asked for: they
+// cannot fail. The mipmap packet builds its MIPTBP words from two six element halfword arrays in its stack frame, and more
+// than 8 textures overrun them (into the other array, the saved registers and the caller's frame), so the arrays are in
+// guest memory here too. Names: from the strings AxlTexSetTextureStateRaw and AxlTexSetMipmapTextureStateRaw (axl_tex.c)
+// where a function has one.
 #include "ga2gen.h"
 
-#include "ga2/axl_packet.h"
+#include "common/w_t114_frame.h"
 #include "ga2/ee.h"
 #include "ga2/field.h"
 
@@ -30,39 +31,6 @@ namespace
         ::ga2::store128(p + 0x40u, _mm_set_epi64x(static_cast<int64_t>(sx(ctx + 8u)), static_cast<int64_t>(clamp)));
     }
 
-    const char *mipStateDeclines(int32_t count)
-    {
-        if (count > 8)
-            return "texture count above 8: the original overruns the two stack arrays"; // UNVERIFIED
-        return axlpacket::allocDeclines(7);
-    }
-
-    // The mipmap packet of AxlTexSetMipmapTextureStateRaw: the miptbp words from the first six textures' level descriptors.
-    void mipStateBody(uint32_t textures, int32_t count, uint32_t ctx, uint64_t tex0, uint64_t tex1, uint64_t clamp)
-    {
-        // the allocation comes first as in the original: its close and flip stores come before the reads of the textures
-        const uint32_t p = axlpacket::allocBody(7);
-        uint16_t pointer[6] = {0, 0, 0, 0, 0, 0}, width[6] = {0, 0, 0, 0, 0, 0};
-        for (int32_t i = 0; i < count && i < 6; ++i)
-        {
-            const uint32_t texture = at<uint32_t>(textures + 4u * static_cast<uint32_t>(i));
-            const uint32_t level = at<uint32_t>(texture + 0x24u);
-            pointer[i] = static_cast<uint16_t>(at<uint16_t>(level + 0x10u) + at<uint16_t>(texture + 0x2cu));
-            width[i] = at<uint8_t>(level + 0x15u);
-        }
-        const uint64_t miptbp1 = static_cast<uint64_t>(pointer[0]) | (static_cast<uint64_t>(width[0]) << 14) | (static_cast<uint64_t>(pointer[1]) << 20) |
-                                 (static_cast<uint64_t>(width[1]) << 34) | (static_cast<uint64_t>(pointer[2]) << 40) | (static_cast<uint64_t>(width[2]) << 54);
-        const uint64_t miptbp2 = static_cast<uint64_t>(pointer[3]) | (static_cast<uint64_t>(width[3]) << 14) | (static_cast<uint64_t>(pointer[4]) << 20) |
-                                 (static_cast<uint64_t>(width[4]) << 34) | (static_cast<uint64_t>(pointer[5]) << 40) | (static_cast<uint64_t>(width[5]) << 54);
-        ::ga2::store128(p, _mm_set_epi64x(0xe, 0x1000000000008006ll));
-        ::ga2::store128(p + 0x10u, _mm_set_epi64x(0x3f, 0));
-        ::ga2::store128(p + 0x20u, _mm_set_epi64x(static_cast<int64_t>(sx(ctx + 0x14u)), static_cast<int64_t>(tex1)));
-        ::ga2::store128(p + 0x30u, _mm_set_epi64x(static_cast<int64_t>(sx(ctx + 6u)), static_cast<int64_t>(tex0)));
-        ::ga2::store128(p + 0x40u, _mm_set_epi64x(static_cast<int64_t>(sx(ctx + 0x34u)), static_cast<int64_t>(miptbp1)));
-        ::ga2::store128(p + 0x50u, _mm_set_epi64x(static_cast<int64_t>(sx(ctx + 0x36u)), static_cast<int64_t>(miptbp2)));
-        ::ga2::store128(p + 0x60u, _mm_set_epi64x(static_cast<int64_t>(sx(ctx + 8u)), static_cast<int64_t>(clamp)));
-    }
-
     // The texture is mipmapped (more than one level in use) when MMIN (TEX1 bits 6-8) >= 2 and MXL (bits 2-4) > 0.
     bool mipmapped(uint64_t tex1)
     {
@@ -73,14 +41,66 @@ namespace
 
 // orig zettai 0x0022ac20, mugen-1 0x00244678, mugen-2 0x0022c6d0, eigou-1 0x00251378, eigou-2 0x002456e8; cluster 4673
 // The texture state packet of a mipmapped texture: TEXFLUSH, TEX1_n = tex1, TEX0_n = tex0, MIPTBP1_n and MIPTBP2_n built from
-// the level descriptors of the first six textures of the array (page base = halfword +0x10 of the descriptor at +0x24 plus the
-// halfword +0x2c, buffer width = byte +0x15; textures from `count` on are 0), CLAMP_n = clamp (ctx + 0x14, 6, 0x34, 0x36, 8 are
-// the register numbers). Result 7. Name from the string AxlTexSetMipmapTextureStateRaw.
+// the level descriptors of the textures of the array (page base = halfword +0x10 of the descriptor at +0x24 plus the halfword
+// +0x2c, buffer width = byte +0x15; entries from `count` up to 6 are 0), CLAMP_n = clamp (ctx + 0x14, 6, 0x34, 0x36, 8 are
+// the register numbers). Result 7. Frame 0x60: page bases at +0, widths at +0x10 (six halfwords each, not bounded by the
+// loop), s0..s5 at +0x20..+0x48, ra at +0x50; the registers are reloaded from the frame, so an overrun shows in them.
+// (A reloaded ra does not redirect the return.) Name from the string AxlTexSetMipmapTextureStateRaw.
 int32_t AxlTexSetMipmapTextureStateRaw(gptr<gptr<void>> textures, int32_t count, int32_t ctx, uint64_t tex0, uint64_t tex1, uint64_t clamp)
 {
-    if (const char *why = mipStateDeclines(count))
-        ::ga2::decline(why);
-    mipStateBody(textures.addr, count, static_cast<uint32_t>(ctx), tex0, tex1, clamp);
+    ::ga2::GuestFrame frame(0x60u);
+    const uint32_t sp = frame.addr();
+    w114::save(frame, 0x28u, w114::kS1);
+    w114::save(frame, 0x20u, w114::kS0);
+    w114::save(frame, 0x30u, w114::kS2);
+    w114::save(frame, 0x38u, w114::kS3);
+    w114::save(frame, 0x40u, w114::kS4);
+    w114::save(frame, 0x48u, w114::kS5);
+    w114::save(frame, 0x50u, w114::kRa);
+    const uint32_t p = Axl_AllocPacketQwords(7).addr;
+    int32_t i = 0;
+    if (count > 0)
+    {
+        uint32_t entry = textures.addr;
+        do
+        {
+            const uint32_t texture = ::ga2::load<uint32_t>(entry);
+            entry += 4u;
+            const uint32_t offset = static_cast<uint32_t>(i) << 1;
+            ++i;
+            const uint32_t level = ::ga2::load<uint32_t>(texture + 0x24u);
+            const uint32_t extra = ::ga2::load<uint16_t>(texture + 0x2cu);
+            const uint32_t base = ::ga2::load<uint16_t>(level + 0x10u);
+            ::ga2::store<uint16_t>(sp + offset, static_cast<uint16_t>(base + extra));
+            ::ga2::store<uint16_t>(sp + 0x10u + offset, ::ga2::load<uint8_t>(level + 0x15u));
+        } while (i < count);
+    }
+    for (; i < 6; ++i)
+    {
+        const uint32_t offset = static_cast<uint32_t>(i) << 1;
+        ::ga2::store<uint16_t>(sp + offset, 0u);
+        ::ga2::store<uint16_t>(sp + 0x10u + offset, 0u);
+    }
+    const auto half = [sp](uint32_t offset) { return static_cast<uint64_t>(::ga2::load<uint16_t>(sp + offset)); };
+    // the original's order of the frame reads around its first two packet stores
+    const uint64_t width2 = half(0x14u), width1 = half(0x12u), base1 = half(0x2u), base0 = half(0x0u), width0 = half(0x10u),
+                   base2 = half(0x4u), width5 = half(0x1au), width4 = half(0x18u), base4 = half(0x8u);
+    ::ga2::store128(p, _mm_set_epi64x(0xe, 0x1000000000008006ll));
+    const uint64_t base5 = half(0xau), base3 = half(0x6u), width3 = half(0x16u);
+    const uint64_t miptbp1 = base0 | (width0 << 14) | (base1 << 20) | (width1 << 34) | (base2 << 40) | (width2 << 54);
+    const uint64_t miptbp2 = base3 | (width3 << 14) | (base4 << 20) | (width4 << 34) | (base5 << 40) | (width5 << 54);
+    const uint32_t c = static_cast<uint32_t>(ctx);
+    ::ga2::store128(p + 0x10u, _mm_set_epi64x(0x3f, 0));
+    ::ga2::store128(p + 0x20u, _mm_set_epi64x(static_cast<int64_t>(sx(c + 0x14u)), static_cast<int64_t>(tex1)));
+    ::ga2::store128(p + 0x30u, _mm_set_epi64x(static_cast<int64_t>(sx(c + 6u)), static_cast<int64_t>(tex0)));
+    ::ga2::store128(p + 0x40u, _mm_set_epi64x(static_cast<int64_t>(sx(c + 0x34u)), static_cast<int64_t>(miptbp1)));
+    ::ga2::store128(p + 0x50u, _mm_set_epi64x(static_cast<int64_t>(sx(c + 0x36u)), static_cast<int64_t>(miptbp2)));
+    ::ga2::store128(p + 0x60u, _mm_set_epi64x(static_cast<int64_t>(sx(c + 8u)), static_cast<int64_t>(clamp)));
+    R5900Context *const registers = ::ga2::g_env.ctx;
+    const unsigned numbers[] = {w114::kS0, w114::kS1, w114::kS2, w114::kS3, w114::kS4, w114::kS5, w114::kRa};
+    const uint32_t offsets[] = {0x20u, 0x28u, 0x30u, 0x38u, 0x40u, 0x48u, 0x50u};
+    for (unsigned r = 0; r < 7u; ++r)
+        ::ga2::abi::setScalarReg(registers->r[numbers[r]], ::ga2::load<uint64_t>(sp + offsets[r]));
     return 7;
 }
 
@@ -95,14 +115,9 @@ int32_t AxlTexSetTextureStateRaw(gptr<void> texture, int32_t ctx)
     const int32_t count = at<uint8_t>(o + 0x5bu);
     if (count != 0 && mipmapped(tex1))
     {
-        if (const char *why = mipStateDeclines(count))
-            ::ga2::decline(why);
-        mipStateBody(at<uint32_t>(o + 0x30u), count, static_cast<uint32_t>(ctx), tex0, tex1, clamp);
-        return 7;
+        return AxlTexSetMipmapTextureStateRaw(gptr<gptr<void>>(at<uint32_t>(o + 0x30u)), count, ctx, tex0, tex1, clamp);
     }
-    if (const char *why = axlpacket::allocDeclines(5))
-        ::ga2::decline(why);
-    emitTextureState(axlpacket::allocBody(5), static_cast<uint32_t>(ctx), tex0, tex1, clamp);
+    emitTextureState(Axl_AllocPacketQwords(5).addr, static_cast<uint32_t>(ctx), tex0, tex1, clamp);
     return 5;
 }
 
@@ -130,14 +145,9 @@ int32_t Axl_TexSetTextureStateModified(gptr<void> texture, int32_t ctx, uint32_t
     const int32_t count = at<uint8_t>(o + 0x5bu);
     if (count != 0 && mipmapped(tex1))
     {
-        if (const char *why = mipStateDeclines(count))
-            ::ga2::decline(why);
-        mipStateBody(at<uint32_t>(o + 0x30u), count, static_cast<uint32_t>(ctx), tex0, tex1, clamp);
-        return 7;
+        return AxlTexSetMipmapTextureStateRaw(gptr<gptr<void>>(at<uint32_t>(o + 0x30u)), count, ctx, tex0, tex1, clamp);
     }
-    if (const char *why = axlpacket::allocDeclines(5))
-        ::ga2::decline(why);
-    emitTextureState(axlpacket::allocBody(5), static_cast<uint32_t>(ctx), tex0, tex1, clamp);
+    emitTextureState(Axl_AllocPacketQwords(5).addr, static_cast<uint32_t>(ctx), tex0, tex1, clamp);
     return 5;
 }
 

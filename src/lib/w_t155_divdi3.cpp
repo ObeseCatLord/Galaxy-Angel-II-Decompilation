@@ -15,12 +15,13 @@ namespace
     {
         if (R5900Context *ctx = ::ga2::g_env.ctx; ctx && ::ga2::g_env.runtime)
         {
+            const uint32_t savedPc = ctx->pc; // put back: the scheduler looks the pc up at a later checkpoint
             ctx->branch_pc = trapBranch;
             ctx->pc = trapBranch + 4u;
             ctx->in_delay_slot = true;
             ::ga2::g_env.runtime->handleBreak(::ga2::g_env.rdram, ctx);
             ctx->in_delay_slot = false;
-            ctx->pc = trapBranch + 8u;
+            ctx->pc = savedPc;
         }
     }
 }

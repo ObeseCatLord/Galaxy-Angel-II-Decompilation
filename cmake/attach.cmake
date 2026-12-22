@@ -34,21 +34,23 @@ if(DEFINED _ga2_builds_json AND EXISTS "${_ga2_builds_json}")
     set(_ga2d_builds_args --builds "${_ga2_builds_json}")
 endif()
 
-# Slice trees: GA2D_SLICE_BASE=<git revision> (or "auto": the merge base with master when the decomp tree is on a
-# translator branch decomp-t<N>) makes ga2gen.h hold only the base revision's names rows, byte for byte what the
-# base generates, and ga2gen_slice.h the rows added since; files that are new since the base get ga2gen_slice.h
-# force-included. Files that already existed then compile exactly as in the base build and hit the compiler cache.
-# Off (empty) by default outside such branches, so the default and the integration builds are unchanged.
+# The header split: ga2gen.h holds only the names rows of a base revision, byte for byte what that revision generates,
+# and ga2gen_slice.h the rows added since. Files that are new since the base get ga2gen_slice.h force-included; files that
+# existed then compile exactly as in the base's build and hit the compiler cache, whatever is added later. An old file that
+# is edited to use a newer name includes "ga2gen_slice.h" itself (it is always generated, empty without a split).
+# GA2D_SLICE_BASE is a revision, empty (no split: every row in ga2gen.h), or "auto" (the default): the revision recorded in
+# cmake/header_base.txt when this repository has it, else no split. The recorded base moves forward every few waves, after
+# a build without the split (docs/MILESTONES.md, "Header base").
 set(GA2D_SLICE_BASE "auto" CACHE STRING "base revision for the ga2gen.h / ga2gen_slice.h split (auto, a revision, or empty)")
 set(_ga2d_base_rev "")
 if(GA2D_SLICE_BASE STREQUAL "auto")
-    execute_process(COMMAND git -C "${GA2D_ROOT}" rev-parse --abbrev-ref HEAD
-                    OUTPUT_VARIABLE _ga2d_branch OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET RESULT_VARIABLE _rc)
-    if(_rc EQUAL 0 AND _ga2d_branch MATCHES "^decomp-t[0-9]+$")
-        execute_process(COMMAND git -C "${GA2D_ROOT}" merge-base HEAD master
-                        OUTPUT_VARIABLE _ga2d_base_rev OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET RESULT_VARIABLE _rc)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${GA2D_ROOT}/cmake/header_base.txt")
+    if(EXISTS "${GA2D_ROOT}/cmake/header_base.txt")
+        file(STRINGS "${GA2D_ROOT}/cmake/header_base.txt" _ga2d_base_rev REGEX "^[0-9a-f]+$" LIMIT_COUNT 1)
+        execute_process(COMMAND git -C "${GA2D_ROOT}" cat-file -e "${_ga2d_base_rev}^{commit}"
+                        OUTPUT_QUIET ERROR_QUIET RESULT_VARIABLE _rc)
         if(NOT _rc EQUAL 0)
-            set(_ga2d_base_rev "")
+            set(_ga2d_base_rev "") # a snapshot without this history (the public export)
         endif()
     endif()
 elseif(GA2D_SLICE_BASE)

@@ -7,6 +7,7 @@
 #include "ga2/data_addr_n6_f.h"
 #include "ga2/fpu.h"
 #include "test_support.h"
+#include "w_fp_support.h"
 
 #include <cmath>
 #include <cstdint>
@@ -54,19 +55,18 @@ namespace tests
                 s.push_back(static_cast<char>(R8(a++)));
             return s;
         }
-        // Does the call decline (throw Declined)?
+        // A divide trap sits in the delay slot of its branch: the runtime records the branch's address.
+        // Runs f on the test machine and checks what it printed, where it hit `break` and whether each one sat in a delay
+        // slot (the divide traps do, the assertion breaks do not).
         template <class F>
-        bool declines(F &&f)
+        void expectReport(F &&f, const std::string &text, const std::vector<uint32_t> &breaks, bool inSlot, int line)
         {
-            try
-            {
-                f();
-            }
-            catch (const ::ga2::abi::Declined &)
-            {
-                return true;
-            }
-            return false;
+            fp::Machine m;
+            f();
+            m.finish();
+            ::ga2test::check(m.out == text, "printed text", GA2_DISC_NAME, line);
+            ::ga2test::check(m.breaks == breaks, "break addresses", GA2_DISC_NAME, line);
+            ::ga2test::check(m.slots == std::vector<bool>(breaks.size(), inSlot), "delay slots", GA2_DISC_NAME, line);
         }
         void setup()
         {
@@ -169,18 +169,25 @@ namespace tests
                 _CalcChannelKey(gptr<float>(out), gptr<void>(chan), gptr<void>(keys), t);
                 GA2T_CHECK(R32(out) == fb(expect));
             }
-            // a key type above 2 on the interpolating path declines and leaves *out alone
+            // a key type above 2 on the interpolating path asserts; *out stays at the 0 it was cleared to
             putKeys(chan, keys, {{0, 0, 1.0f, 0, 0}, {3, 60, 2.0f, 0, 0}});
             WF(out, 99.0f);
-            GA2T_CHECK(declines([&] { _CalcChannelKey(gptr<float>(out), gptr<void>(chan), gptr<void>(keys), 0.5f); }));
-            GA2T_CHECK(RF(out) == 99.0f);
+            expectReport([&] { _CalcChannelKey(gptr<float>(out), gptr<void>(chan), gptr<void>(keys), 0.5f); }, "A|anim|1775|channel|type;",
+                         {kAddr__CalcChannelKey + 0x30cu}, false, __LINE__);
+            GA2T_CHECK(R32(out) == 0u);
             // before the first key the value is the first key's, without looking at the type
             _CalcChannelKey(gptr<float>(out), gptr<void>(chan), gptr<void>(keys), -1.0f);
             GA2T_CHECK(RF(out) == 1.0f);
-            // *out inside the keys (the clearing store could change what is read): declines
+            // *out inside the keys: it is cleared first, so the first key's value reads as 0 (0 + (2 - 0) * 0.5)
             putKeys(chan, keys, {{0, 0, 1.0f, 0, 0}, {0, 60, 2.0f, 0, 0}});
-            GA2T_CHECK(declines([&] { _CalcChannelKey(gptr<float>(keys + 4), gptr<void>(chan), gptr<void>(keys), 0.5f); }));
-            GA2T_CHECK(declines([&] { _CalcChannelKey(gptr<float>(chan + 2), gptr<void>(chan), gptr<void>(keys), 0.5f); }));
+            _CalcChannelKey(gptr<float>(keys + 4), gptr<void>(chan), gptr<void>(keys), 0.5f);
+            GA2T_CHECK(RF(keys + 4) == 1.0f);
+            // *out on the key count: the count reads as 0, so the key before the array is the last one
+            putKeys(chan, keys, {{0, 0, 1.0f, 0, 0}, {0, 60, 2.0f, 0, 0}});
+            W16(keys - 14, 0);
+            WF(keys - 12, 3.25f);
+            _CalcChannelKey(gptr<float>(chan + 2), gptr<void>(chan), gptr<void>(keys), 0.5f);
+            GA2T_CHECK(RF(chan + 2) == 3.25f);
             // a single key
             putKeys(chan, keys, {{1, 10, 7.5f, 1, 1}});
             _CalcChannelKey(gptr<float>(out), gptr<void>(chan), gptr<void>(keys), 100.0f);
@@ -230,15 +237,17 @@ namespace tests
             W32(ring + 0xc, 0xffffffffu);
             GA2T_CHECK(Common_RingTailAddress(gptr<void>(ring), gptr<int32_t>(out)) == 1);
             GA2T_CHECK(R32(out) == 100u);
-            // capacity 0: a zero count returns, anything else declines
+            // capacity 0: a zero count returns; else the divide trap, and the remainder is the dividend
             W32(ring + 8, 0);
             W32(ring + 0xc, 0);
             GA2T_CHECK(Common_RingTailAddress(gptr<void>(ring), gptr<int32_t>(out)) == 0);
             W32(ring + 8, 3);
-            GA2T_CHECK(declines([&] { Common_RingTailAddress(gptr<void>(ring), gptr<int32_t>(out)); }));
+            expectReport([&] { GA2T_CHECK(Common_RingTailAddress(gptr<void>(ring), gptr<int32_t>(out)) == 3); }, "",
+                         {kAddr_Common_RingTailAddress + 0x24u}, true, __LINE__);
+            GA2T_CHECK(R32(out) == 100u + 0x80000002u - 3u);
             W32(ring + 4, 5);
-            GA2T_CHECK(declines([&] { Common_RingAdvance(gptr<void>(ring), 4); }));
-            GA2T_CHECK(R32(ring + 4) == 5u && R32(ring + 8) == 3u);
+            expectReport([&] { Common_RingAdvance(gptr<void>(ring), 4); }, "", {kAddr_Common_RingAdvance + 0xcu}, true, __LINE__);
+            GA2T_CHECK(R32(ring + 4) == 2u && R32(ring + 8) == 0u); // k = 0 - 3
         }
 
         void testFillWrap()
@@ -280,10 +289,15 @@ namespace tests
                 for (uint32_t j = 0; j < 0x12; ++j)
                     GA2T_CHECK(R32(o + 4u * j) == m[j]);
             }
+            // divisor 0: the fill still advances, the trap, then +0x38 takes the dividend
+            W32(o, 0);
+            W32(o + 0x30, 0x26);
+            W32(o + 0x38, 100);
+            W32(o + 0x3c, 200);
+            W32(o + 0x44, 300);
             W32(o + 0x40, 0);
-            const uint32_t before = R32(o + 0x30);
-            GA2T_CHECK(declines([&] { Common_AdvanceFillWrap(gptr<void>(o), 3); }));
-            GA2T_CHECK(R32(o + 0x30) == before);
+            expectReport([&] { Common_AdvanceFillWrap(gptr<void>(o), 3); }, "", {kAddr_Common_AdvanceFillWrap + 0x50u}, true, __LINE__);
+            GA2T_CHECK(R32(o) == 1u && R32(o + 0x30) == 0x28u && R32(o + 0x38) == 101u && R32(o + 0x3c) == 201u && R32(o + 0x44) == 301u);
         }
 
         void testPlugInTable()
@@ -293,7 +307,11 @@ namespace tests
             W32(kOut, 0);
             GA2T_CHECK(AxlPlgGetPlugInTable(gptr<uint32_t>(kOut)) == 0x1234);
             GA2T_CHECK(R32(kOut) == kData_PlugInTable_7fb788);
-            GA2T_CHECK(declines([&] { AxlPlgGetPlugInTable(gptr<uint32_t>(0u)); }));
+            W32(0, 0);
+            expectReport([&] { GA2T_CHECK(AxlPlgGetPlugInTable(gptr<uint32_t>(0u)) == 0x1234); }, "A|plg|669|table|out;",
+                         {kAddr_AxlPlgGetPlugInTable + 0x3cu}, false, __LINE__);
+            GA2T_CHECK(R32(0) == kData_PlugInTable_7fb788);
+            W32(0, 0);
         }
 
         void testSplitWindow()
@@ -326,10 +344,17 @@ namespace tests
                                static_cast<int32_t>(R32(p4)) == d - (cap - pos));
                 }
             }
+            // capacity 0: the trap, then the remainder is the dividend; both paths
+            W32(obj + 0x48, 0x20000);
             W32(obj + 0x4c, 0);
-            W32(p1, 77);
-            GA2T_CHECK(declines([&] { Common_SplitRingWindow(gptr<int32_t>(p1), gptr<int32_t>(p2), gptr<int32_t>(p3), gptr<int32_t>(p4), gptr<void>(obj), 5); }));
-            GA2T_CHECK(R32(p1) == 77u);
+            W32(obj + 0x50, 0x100);
+            const auto split = [&](int32_t pos0) {
+                Common_SplitRingWindow(gptr<int32_t>(p1), gptr<int32_t>(p2), gptr<int32_t>(p3), gptr<int32_t>(p4), gptr<void>(obj), pos0);
+            };
+            expectReport([&] { split(5); }, "", {kAddr_Common_SplitRingWindow + 0x14u}, true, __LINE__);
+            GA2T_CHECK(R32(p1) == 0x20100u && static_cast<int32_t>(R32(p2)) == -0x400 && R32(p3) == 0u && R32(p4) == 0u);
+            expectReport([&] { split(0x2000); }, "", {kAddr_Common_SplitRingWindow + 0x14u}, true, __LINE__);
+            GA2T_CHECK(R32(p1) == 0x20100u && static_cast<int32_t>(R32(p2)) == -0x100 && R32(p3) == 0x20000u && R32(p4) == 0x1900u);
         }
 
         void testRegionAlign()
@@ -346,7 +371,10 @@ namespace tests
                 const int32_t expect = first < end ? static_cast<int32_t>(end - first) : 0;
                 GA2T_CHECK(Common_RegionAlignedRemainder(gptr<void>(kObj), align) == expect);
             }
-            GA2T_CHECK(declines([&] { Common_RegionAlignedRemainder(gptr<void>(kObj), 0); }));
+            W32(kObj + 0x20, 0x100);
+            W32(kObj + 0x24, 0x80);
+            expectReport([&] { GA2T_CHECK(Common_RegionAlignedRemainder(gptr<void>(kObj), 0) == 0x170); }, "",
+                         {kAddr_Common_RegionAlignedRemainder + 0x4u}, true, __LINE__);
             GA2T_CHECK(Common_ShiftedDiv48000(48000 >> 12) == (48000u >> 12 << 12) / 48000u);
             GA2T_CHECK(Common_ShiftedDiv48000(0x12345) == static_cast<int32_t>((0x12345u << 12) / 48000u));
             GA2T_CHECK(Common_ShiftedDiv48000(-5) == static_cast<int32_t>((static_cast<uint32_t>(-5) << 12) / 48000u));
@@ -390,8 +418,18 @@ namespace tests
                 GA2T_CHECK(fb(Common_RampAboveByte(x, m, step, lo, hi)) == fb(rampAbove(x, m, step, lo, hi)));
                 GA2T_CHECK(fb(Common_RampAroundCentre(x, m, step, lo, hi)) == fb(rampCentre(x, m, step, lo, hi)));
             }
-            GA2T_CHECK(declines([&] { Common_RampAboveByte(5, 1, 0, 0.0f, 1.0f); }));
-            GA2T_CHECK(declines([&] { Common_RampAroundCentre(5, 1, 0, 0.0f, 1.0f); }));
+            // step 0: a trap at each division reached; LO is -1 for a dividend >= 0, 1 for a negative one. With no call between two
+            // traps the runtime keeps the second one's address; the calls that divide once show the first.
+            expectReport([&] { GA2T_CHECK(Common_RampAboveByte(5, 1, 0, 0.0f, 1.0f) == 1.0f); }, "",
+                         {kAddr_Common_RampAboveByte + 0x44u}, true, __LINE__);
+            expectReport([&] { GA2T_CHECK(Common_RampAboveByte(0, 1, 0, 0.0f, 1.0f) == 0.0f); }, "",
+                         {kAddr_Common_RampAboveByte + 0x18u}, true, __LINE__);
+            expectReport([&] { GA2T_CHECK(Common_RampAroundCentre(5, 1, 0, 0.0f, 1.0f) == -1.0f); }, "",
+                         {kAddr_Common_RampAroundCentre + 0x50u}, true, __LINE__);
+            expectReport([&] { GA2T_CHECK(Common_RampAroundCentre(200, 1, 0, 0.0f, 1.0f) == 1.0f); }, "",
+                         {kAddr_Common_RampAroundCentre + 0x70u}, true, __LINE__);
+            expectReport([&] { GA2T_CHECK(Common_RampAroundCentre(0x80, 1, 0, 0.0f, 1.0f) == 0.0f); }, "",
+                         {kAddr_Common_RampAroundCentre + 0x20u}, true, __LINE__);
         }
 
         // ---------------------------------------------------------------------------------------- libgcc
@@ -453,12 +491,12 @@ namespace tests
                 GA2T_CHECK(Axl_GetListElementWord0(gptr<void>(kObj), i) == 0x1000u + i);
             GA2T_CHECK(Axl_SetListElementWordC(gptr<void>(kObj), 2, 0xabcdu) == 1u);
             GA2T_CHECK(R32(kHeap + 0x200 + 0xc) == 0xabcdu && R32(kHeap + 0x100 + 0xc) == 0u);
-            GA2T_CHECK(declines([&] { Axl_GetListElementWord0(gptr<void>(kObj), 3); }));
-            GA2T_CHECK(declines([&] { Axl_SetListElementWordC(gptr<void>(kObj), 5, 1); }));
+            expectReport([&] { GA2T_CHECK(Axl_GetListElementWord0(gptr<void>(kObj), 3) == 0u); }, "E:list:index 3 2;", {}, false, __LINE__);
+            expectReport([&] { GA2T_CHECK(Axl_SetListElementWordC(gptr<void>(kObj), 5, 1) == 0u); }, "E:list:index 5 2;", {}, false, __LINE__);
             GA2T_CHECK(R32(kHeap + 0x300 + 0xc) == 0u);
             buildList(kObj, 0); // empty: the head links to itself
-            GA2T_CHECK(declines([&] { Axl_GetListElementWord0(gptr<void>(kObj), 0); }));
-            GA2T_CHECK(declines([&] { Axl_SetListElementWordC(gptr<void>(kObj), 0, 1); }));
+            expectReport([&] { GA2T_CHECK(Axl_GetListElementWord0(gptr<void>(kObj), 0) == 0u); }, "E:list:index 0 -1;", {}, false, __LINE__);
+            expectReport([&] { GA2T_CHECK(Axl_SetListElementWordC(gptr<void>(kObj), 0, 1) == 0u); }, "E:list:index 0 -1;", {}, false, __LINE__);
         }
 
         void testPool()
@@ -489,8 +527,16 @@ namespace tests
             const uint32_t head = R32(pool + 0x10);
             AxlFixedMemPool_Free(gptr<void>(pool), gptr<void>(mem0 + 0x40));
             GA2T_CHECK(R32(mem0 + 0x40) == head && R32(pool + 0x10) == mem0 + 0x40 && R32(pool + 0xc) == 8u);
-            GA2T_CHECK(declines([&] { AxlFixedMemPool_Free(gptr<void>(pool), gptr<void>(mem0 + 3)); }));
-            GA2T_CHECK(R32(pool + 0xc) == 8u);
+            // not a block: the assertion, then the pointer is pushed all the same
+            {
+                const uint32_t top = R32(pool + 0x10);
+                fp::Machine m;
+                AxlFixedMemPool_Free(gptr<void>(pool), gptr<void>(mem0 + 3));
+                m.finish();
+                GA2T_CHECK(m.out == "A|pool|152|free|isblock;");
+                GA2T_CHECK((m.breaks == std::vector<uint32_t>{kAddr_AxlFixedMemPool_Free + 0x4cu}));
+                GA2T_CHECK(R32(mem0 + 3) == top && R32(pool + 0x10) == mem0 + 3 && R32(pool + 0xc) == 9u);
+            }
             // the game wrapper: the pool embedded at +0xd4
             const uint32_t obj = kObj + 0x400;
             clear(obj + 0xd4, 0x20);
@@ -499,14 +545,49 @@ namespace tests
             GA2T_CHECK(R32(obj + 0xd4 + 0xc) == 3u);
             Game_FreePoolBlockD4(gptr<void>(obj), blk);
             GA2T_CHECK(R32(obj + 0xd4 + 0xc) == 4u && R32(obj + 0xd4 + 0x10) == blk.addr);
-            GA2T_CHECK(declines([&] { Game_FreePoolBlockD4(gptr<void>(obj), gptr<void>(mem0)); }));
-            // Init asserts: size < 4, misaligned memory or size, total < size
-            clear(pool, 0x20);
-            GA2T_CHECK(declines([&] { AxlFixedMemPool_Init(gptr<void>(pool), mem0, 0x100, 2); }));
-            GA2T_CHECK(declines([&] { AxlFixedMemPool_Init(gptr<void>(pool), mem0 + 2, 0x100, 8); }));
-            GA2T_CHECK(declines([&] { AxlFixedMemPool_Init(gptr<void>(pool), mem0, 0x100, 6); }));
-            GA2T_CHECK(declines([&] { AxlFixedMemPool_Init(gptr<void>(pool), mem0, 4, 8); }));
-            GA2T_CHECK(R32(pool) == 0u && R32(pool + 8) == 0u);
+            {
+                const uint32_t top = R32(obj + 0xd4 + 0x10);
+                fp::Machine m;
+                Game_FreePoolBlockD4(gptr<void>(obj), gptr<void>(mem0));
+                m.finish();
+                GA2T_CHECK(m.out == "A|pool|152|free|isblock;");
+                GA2T_CHECK((m.breaks == std::vector<uint32_t>{kAddr_AxlFixedMemPool_Free + 0x4cu}));
+                GA2T_CHECK(R32(mem0) == top && R32(obj + 0xd4 + 0x10) == mem0 && R32(obj + 0xd4 + 0xc) == 5u);
+            }
+            // Init asserts: size < 4, misaligned memory or size, total < size; the pool is set up all the same
+            {
+                struct Bad { uint32_t memory; int32_t total, size, count; const char *text; std::vector<uint32_t> offsets; };
+                const Bad bad[] = {{mem0, 0x100, 2, 0x80, "A|pool|72|init|e48;A|pool|74|init|e4a;", {0x7cu, 0xe8u}},
+                                   {mem0 + 2, 0x100, 8, 0x20, "A|pool|73|init|e49;", {0xb4u}},
+                                   {mem0, 0x100, 6, 42, "A|pool|74|init|e4a;", {0xe8u}},
+                                   {mem0, 4, 8, 0, "A|pool|75|init|e4b;", {0x120u}}};
+                for (const Bad &c : bad)
+                {
+                    clear(pool, 0x20);
+                    W32(pool + 0x14, 9);
+                    clear(mem0, 0x200);
+                    std::vector<uint8_t> blocks(0x200, 0);
+                    uint32_t head = 0;
+                    for (int32_t i = 0; i < c.count; ++i) // the pushes, block by block (they may overlap)
+                    {
+                        const uint32_t at = c.memory + static_cast<uint32_t>(i * c.size);
+                        std::memcpy(blocks.data() + (at - mem0), &head, 4);
+                        head = at;
+                    }
+                    fp::Machine m;
+                    AxlFixedMemPool_Init(gptr<void>(pool), c.memory, c.total, c.size);
+                    m.finish();
+                    std::vector<uint32_t> breaks;
+                    for (uint32_t offset : c.offsets)
+                        breaks.push_back(kAddr_AxlFixedMemPool_Init + offset);
+                    GA2T_CHECK(m.out == c.text);
+                    GA2T_CHECK(m.breaks == breaks);
+                    GA2T_CHECK(R32(pool) == c.memory && R32(pool + 4) == static_cast<uint32_t>(c.size) &&
+                               R32(pool + 8) == static_cast<uint32_t>(c.count) && R32(pool + 0xc) == static_cast<uint32_t>(c.count) &&
+                               R32(pool + 0x10) == head && R32(pool + 0x14) == 0u);
+                    GA2T_CHECK(std::memcmp(mem(mem0), blocks.data(), blocks.size()) == 0);
+                }
+            }
             W32(pool + 0x14, 9);
             AxlFixedMemPool_Init(gptr<void>(pool), 0, 0x100, 0x20); // mem 0 clears
             GA2T_CHECK(R32(pool) == 0u && R32(pool + 0x14) == 0u && R32(pool + 8) == 0u && R32(pool + 0xc) == 0u);
@@ -559,14 +640,31 @@ namespace tests
                 for (int i = 0; i < 16; ++i)
                     GA2T_CHECK(fb(got[i]) == fb(expect[i]));
             }
-            // a null frame pointer in the last entry declines before any product is stored
+            // a null frame pointer asserts, and the product takes the matrix at address 0x70
+            putMatrix(0x70, 9.0f);
             clear(array + 0x50, 0x40);
             W32(array + 2 * 0x90 + 4, 0);
-            GA2T_CHECK(declines([&] { Axl_ComputeFrameWorldMatrices(gptr<void>(base)); }));
-            GA2T_CHECK(R32(array + 0x50) == 0u);
-            // the entry array overlapping the header declines
+            expectReport([&] { GA2T_CHECK(Axl_ComputeFrameWorldMatrices(gptr<void>(base)) == 1); }, "A|frame.h|549|world|pFrame;",
+                         {kAddr_Axl_ComputeFrameWorldMatrices + 0x7cu}, false, __LINE__);
+            for (uint32_t k = 0; k < 3; ++k)
+            {
+                const uint32_t e = array + 0x90u * k;
+                float a[16], b[16], expect[16], got[16];
+                readMatrix((k == 2 ? 0u : kHeap + 0x2000u + 0x100u * k) + 0x70u, a);
+                readMatrix(e + 0x10, b);
+                modelMul(a, b, expect);
+                readMatrix(e + 0x50, got);
+                for (int i = 0; i < 16; ++i)
+                    GA2T_CHECK(fb(got[i]) == fb(expect[i]));
+            }
+            clear(0x70, 0x40);
+            // the entry array overlapping the header: the first product (all zero) clears the count, which ends the loop
+            const uint32_t zeroFrame = kHeap + 0x3000u;
+            clear(zeroFrame, 0x100);
             W32(header, header - 0x50);
-            GA2T_CHECK(declines([&] { Axl_ComputeFrameWorldMatrices(gptr<void>(base)); }));
+            W32(header - 0x50 + 4, zeroFrame);
+            expectReport([&] { GA2T_CHECK(Axl_ComputeFrameWorldMatrices(gptr<void>(base)) == 1); }, "", {}, false, __LINE__);
+            GA2T_CHECK(R32(header) == 0u && R32(header + 4) == 0u);
             W32(header + 4, 0);
             W32(header, array);
             GA2T_CHECK(Axl_ComputeFrameWorldMatrices(gptr<void>(base)) == 1);
@@ -621,12 +719,15 @@ namespace tests
             W32(model + 0xd8, 5);
             Common_UpdateAtomicDepth(gptr<void>(obj));
             GA2T_CHECK(R32(obj + 0x10) == 1u && RF(obj + 0xc) == 2.0f * 7.0f + 5.0f);
-            // the frame word 0 on the path that reaches it: declines, nothing written
+            // the frame word 0 on the path that reaches it: asserts, then reads the frame at address 0
             W32(obj + 0x20, 0);
             W32(obj + 0x10, 3);
             WF(obj + 0xc, 42.0f);
-            GA2T_CHECK(declines([&] { Common_UpdateAtomicDepth(gptr<void>(obj)); }));
-            GA2T_CHECK(R32(obj + 0x10) == 3u && RF(obj + 0xc) == 42.0f);
+            W32(0x18, child);
+            expectReport([&] { Common_UpdateAtomicDepth(gptr<void>(obj)); }, "A|atomic|614|frame|pFrame;",
+                         {kAddr_Common_UpdateAtomicDepth + 0xd8u}, false, __LINE__);
+            GA2T_CHECK(R32(obj + 0x10) == 1u && RF(obj + 0xc) == 2.0f * 7.0f + 5.0f);
+            W32(0x18, 0);
             // ... but not on a path that returns before it
             WF(model + 0xd4, 2.0f);
             Common_UpdateAtomicDepth(gptr<void>(obj));
@@ -640,8 +741,12 @@ namespace tests
             W32(model + 0x18, 0);
             WF(model + 0xd4, 0.5f);
             W32(obj2 + 0x10, 5);
-            GA2T_CHECK(declines([&] { Common_UpdateAtomicDepth(gptr<void>(obj2)); }));
-            GA2T_CHECK(R32(obj2 + 0x10) == 5u);
+            Common_UpdateAtomicDepth(gptr<void>(obj2)); // +0xd8 reads the flag just stored; the depth lands on the alpha
+            GA2T_CHECK(R32(obj2 + 0x10) == 1u && RF(obj2 + 0xc) == 2.0f * 7.0f + 5.0f);
+            WF(model + 0xd4, 2.0f);
+            W32(obj2 + 0x10, 5);
+            Common_UpdateAtomicDepth(gptr<void>(obj2));
+            GA2T_CHECK(R32(obj2 + 0x10) == 0u && R32(obj2 + 0xc) == 0xbf800000u);
         }
 
         void testFrameRings()
@@ -791,9 +896,11 @@ namespace tests
             const gptr<void> e2 = Axl_CreateTextureEntry(gptr<const char>(0u), 1, 3, 1000, 0, 0, 0);
             GA2T_CHECK(R8(e2.addr + 0x34) == 0u && R32(head + 4) == e2.addr + 0x1c && R32(e.addr + 0x1c) == e2.addr + 0x1c);
             GA2T_CHECK(R64(e2.addr) == (0x400000000ull | (2ull << 26) | (1ull << 20) | (10ull << 30) | 0x2000000000000000ull));
-            // an empty pool declines
+            // an empty pool is reported
             clear(pool, 0x20);
-            GA2T_CHECK(declines([&] { Axl_CreateTextureEntry(gptr<const char>(0u), 1, 3, 1000, 0, 0, 0); }));
+            expectReport([&] { GA2T_CHECK(Axl_CreateTextureEntry(gptr<const char>(0u), 1, 3, 1000, 0, 0, 0).addr == 0u); },
+                         "E:create:empty;", {}, false, __LINE__);
+            GA2T_CHECK(R32(pool + 0xc) == 0u && R32(pool + 0x10) == 0u);
         }
 
         void testAxo()
@@ -819,9 +926,15 @@ namespace tests
             GA2T_CHECK(AxlAxoGetTextureName(gptr<void>(axo), 3) == 0u);
             GA2T_CHECK(AxlAxoGetTextureNameByTextureId(gptr<void>(axo), 102) == tex + 0x14 + 0x48);
             GA2T_CHECK(AxlAxoGetTextureNameByTextureId(gptr<void>(axo), 7) == 0u);
-            GA2T_CHECK(declines([&] { AxlAxoGetTextureNum(gptr<void>(0u)); }));
-            GA2T_CHECK(declines([&] { AxlAxoGetTextureName(gptr<void>(0u), 0); }));
-            GA2T_CHECK(declines([&] { AxlAxoGetTextureNameByTextureId(gptr<void>(0u), 0); }));
+            // a null model asserts and the chunk search goes on at address 0
+            clear(0, 0x40);
+            W32(0, 0x20444e45u); // END
+            expectReport([&] { GA2T_CHECK(AxlAxoGetTextureNum(gptr<void>(0u)) == 0u); }, "A|axo|328|num|model;",
+                         {kAddr_AxlAxoGetTextureNum + 0x3cu}, false, __LINE__);
+            expectReport([&] { GA2T_CHECK(AxlAxoGetTextureName(gptr<void>(0u), 0) == 0u); }, "A|axo|355|name|model;",
+                         {kAddr_AxlAxoGetTextureName + 0x44u}, false, __LINE__);
+            expectReport([&] { GA2T_CHECK(AxlAxoGetTextureNameByTextureId(gptr<void>(0u), 0) == 0u); }, "A|axo|383|byid|model;",
+                         {kAddr_AxlAxoGetTextureNameByTextureId + 0x44u}, false, __LINE__);
             // no TEX chunk: 0
             W32(tex, 0x20444e45u);
             GA2T_CHECK(AxlAxoGetTextureNum(gptr<void>(axo)) == 0u && AxlAxoGetTextureName(gptr<void>(axo), 0) == 0u);
@@ -843,7 +956,17 @@ namespace tests
             GA2T_CHECK(AxlAxoCheckAxoModel(gptr<void>(model), gptr<uint32_t>(kOut), gptr<uint32_t>(0u), gptr<uint32_t>(0u)) == 0u);
             W32(model, 1);
             GA2T_CHECK(AxlAxoCheckAxoModel(gptr<void>(model), gptr<uint32_t>(kOut), gptr<uint32_t>(0u), gptr<uint32_t>(0u)) == 0u);
-            GA2T_CHECK(declines([&] { AxlAxoCheckAxoModel(gptr<void>(0u), gptr<uint32_t>(0u), gptr<uint32_t>(0u), gptr<uint32_t>(0u)); }));
+            clear(0, 0x40);
+            W32(0, 0x4f464e49u);
+            W32(0x10, 0x5f4f5841u);
+            W32(0x14, 44);
+            expectReport(
+                [&] {
+                    GA2T_CHECK(AxlAxoCheckAxoModel(gptr<void>(0u), gptr<uint32_t>(kOut), gptr<uint32_t>(0u), gptr<uint32_t>(0u)) == 1u);
+                },
+                "A|axo|50|check|model;", {kAddr_AxlAxoCheckAxoModel + 0x54u}, false, __LINE__);
+            GA2T_CHECK(R32(kOut) == 44u);
+            clear(0, 0x40);
             // an output aliasing a later source word: the stores follow the original's order
             W32(model, 0x4f464e49u);
             W32(model + 0x10, 0x5f4f5841u);
@@ -861,16 +984,20 @@ namespace tests
             W32(anim + 0x1c, 0x77);
             AxlAnimSetMotionData(gptr<void>(anim), gptr<void>(data));
             GA2T_CHECK(R32(anim + 0x1c) == data);
+            const auto motion = [&](uint32_t a) { AxlAnimSetMotionData(gptr<void>(a), gptr<void>(data)); };
             W32(data + 0x14, 2);
             W32(anim + 0x1c, 0x77);
-            GA2T_CHECK(declines([&] { AxlAnimSetMotionData(gptr<void>(anim), gptr<void>(data)); }));
-            GA2T_CHECK(R32(anim + 0x1c) == 0x77u);
+            expectReport([&] { motion(anim); }, "W:setmotion:version 2 1;", {}, false, __LINE__);
+            GA2T_CHECK(R32(anim + 0x1c) == 0u);
             W32(data + 0x14, 1);
             W32(data + 0x10, 0);
-            GA2T_CHECK(declines([&] { AxlAnimSetMotionData(gptr<void>(anim), gptr<void>(data)); }));
-            // the clearing store aliasing the tag word declines
+            W32(anim + 0x1c, 0x77);
+            expectReport([&] { motion(anim); }, "W:setmotion:tag;", {}, false, __LINE__);
+            GA2T_CHECK(R32(anim + 0x1c) == 0u);
+            // the clearing store on the tag word: the tag reads as 0
             W32(data + 0x10, 0x5f544d41u);
-            GA2T_CHECK(declines([&] { AxlAnimSetMotionData(gptr<void>(data + 0x10 - 0x1c), gptr<void>(data)); }));
+            expectReport([&] { motion(data + 0x10 - 0x1c); }, "W:setmotion:tag;", {}, false, __LINE__);
+            GA2T_CHECK(R32(data + 0x10) == 0u);
 
             // Axl_CalcClumpSize
             const uint32_t clump = kObj + 0x100, entries = kHeap + 0x1000;
@@ -886,7 +1013,21 @@ namespace tests
             GA2T_CHECK(Axl_CalcClumpSize(gptr<void>(clump)) == (((5u * 5u)) << 4) + 0x20u);
             W32(clump + 0x14, 3);
             W32(clump + 0x10, 0);
-            GA2T_CHECK(declines([&] { Axl_CalcClumpSize(gptr<void>(clump)); }));
+            // a null entry array asserts on every pass and reads from address 0
+            W32(0x58, 1);
+            W32(0xd8, 2);
+            W32(0x158, 3);
+            const std::string top = "A|clump|469|mattex|top;";
+            const uint32_t topBreak = kAddr_Axl_CalcClumpSize + 0xacu;
+            expectReport([&] { GA2T_CHECK(Axl_CalcClumpSize(gptr<void>(clump)) == (((5u * 5u) + 3u * 2u + 6u * 8u) << 4) + 0x20u); },
+                         top + top + top, {topBreak, topBreak, topBreak}, false, __LINE__);
+            // a null clump: its words are those at address 0
+            W32(8, 5);
+            W32(0x10, entries);
+            W32(0x14, 1);
+            expectReport([&] { GA2T_CHECK(Axl_CalcClumpSize(gptr<void>(0u)) == (((5u * 5u) + 2u + 10u * 8u) << 4) + 0x20u); },
+                         "A|clump|468|mattex|pClump;", {kAddr_Axl_CalcClumpSize + 0x7cu}, false, __LINE__);
+            clear(0, 0x200);
             W32(clump + 0x14, 0);
             GA2T_CHECK(Axl_CalcClumpSize(gptr<void>(clump)) == (((5u * 5u)) << 4) + 0x20u); // no entries: the array is not looked at
 
@@ -903,10 +1044,16 @@ namespace tests
             GA2T_CHECK(AxlTexMgrSetTextureAllocator(gptr<void>(0u)) == 1u);
             GA2T_CHECK(R32(blockT + 0x2020) == 0u && R32(blockT + 0x2024) == 0u && R32(blockT + 0x2028) == 0u);
             W32(blockT, 1);
-            GA2T_CHECK(declines([&] { AxlTexMgrSetTextureAllocator(gptr<void>(d)); }));
+            const auto refused = [&](const char *text) {
+                expectReport([&] { GA2T_CHECK(AxlTexMgrSetTextureAllocator(gptr<void>(d)) == 0u); }, text, {}, false, __LINE__);
+                GA2T_CHECK(R32(blockT + 0x2020) == 0u && R32(blockT + 0x2024) == 0u && R32(blockT + 0x2028) == 0u);
+            };
+            refused("E:setalloc:state;");
             W32(blockT, 0);
             W32(blockT + 0x202c, 4);
-            GA2T_CHECK(declines([&] { AxlTexMgrSetTextureAllocator(gptr<void>(d)); }));
+            refused("E:setalloc:used 4;");
+            W32(blockT + 0x202c, 0xffffffffu);
+            refused("E:setalloc:negative -1;");
             W32(blockT + 0x202c, 0);
         }
 
@@ -935,17 +1082,19 @@ namespace tests
                 GA2T_CHECK(AxlMsFileGetSize(handle) == (i >= 2 ? 1000 + i : 0u));
                 GA2T_CHECK(AxlMsFileGetInfo(handle) == (i >= 2 ? table + 0xb8u * i + 0x88u : 0u));
             }
-            // unknown handles: status 0, the others decline (they report the error through the handler)
+            // unknown handles: status 0, the others report the error
             GA2T_CHECK(AxlMsFileGetStatus(0x30009u) == 0u);
             GA2T_CHECK(AxlMsFileGetStatus(0x30000u + 0x10000u) == 0u); // right index, wrong generation
-            GA2T_CHECK(declines([&] { AxlMsFileGetFileId(0x30009u); }));
-            GA2T_CHECK(declines([&] { AxlMsFileGetSize(0x30009u); }));
-            GA2T_CHECK(declines([&] { AxlMsFileGetInfo(0x30009u); }));
+            expectReport([&] { GA2T_CHECK(AxlMsFileGetFileId(0x30009u) == 0xffffffffu); }, "E:id:bad 196617;", {}, false, __LINE__);
+            expectReport([&] { GA2T_CHECK(AxlMsFileGetSize(0x30009u) == 0u); }, "E:size:bad 196617;", {}, false, __LINE__);
+            expectReport([&] { GA2T_CHECK(AxlMsFileGetInfo(0x30009u) == 0u); }, "E:info:bad 196617;", {}, false, __LINE__);
             // a state outside 1..4 asserts in GetStatus
-            W32(table + 0x80, 0);
-            GA2T_CHECK(declines([&] { AxlMsFileGetStatus(0x30000u); }));
-            W32(table + 0x80, 9);
-            GA2T_CHECK(declines([&] { AxlMsFileGetStatus(0x30000u); }));
+            for (const uint32_t state : {0u, 9u})
+            {
+                W32(table + 0x80, state);
+                expectReport([&] { GA2T_CHECK(AxlMsFileGetStatus(0x30000u) == 0u); }, "A|ms|1507|status|state;",
+                             {kAddr_AxlMsFileGetStatus + 0xc4u}, false, __LINE__);
+            }
         }
 
         void testMsQueue()
@@ -969,7 +1118,13 @@ namespace tests
             }
             GA2T_CHECK(R32(q + 0x20) == buf + stride * 2 && R32(q + 0x1c) == buf);
             GA2T_CHECK(R32(buf + stride * 2) == q + 0x1c);
-            GA2T_CHECK(declines([&] { Axl_InitMsQueue(gptr<void>(q), gptr<void>(buf), 0x124, 3, 0, 10); }));
+            // align 0: the trap, the divisions by 4 in its place, and a zero entry size at +0x10
+            clear(q, 0x30);
+            clear(buf, stride * 3);
+            expectReport([&] { Axl_InitMsQueue(gptr<void>(q), gptr<void>(buf), 0x124, 3, 0, 10); }, "", {kAddr_Axl_InitMsQueue + 0x38u},
+                         true, __LINE__);
+            GA2T_CHECK(R32(q) == buf && R32(q + 8) == 3u && R32(q + 0x10) == 0u && R32(q + 0x14) == stride && R32(q + 0x18) == 10u);
+            GA2T_CHECK(R32(q + 0x20) == buf + stride * 2 && R32(q + 0x1c) == buf && R32(buf + stride * 2) == q + 0x1c);
             // count 0: only the control block
             clear(q, 0x30);
             Axl_InitMsQueue(gptr<void>(q), gptr<void>(buf), 0x10, 0, 8, 2);
@@ -1056,10 +1211,18 @@ namespace tests
                     const bool extOk = ee >= es;
                     if (!extOk)
                     {
-                        GA2T_CHECK(declines([&] {
+                        fp::Machine m;
+                        m.stopAtPrint = true;
+                        bool stopped = false;
+                        try
+                        {
                             Axl_SplitPathParts(gptr<const char>(src), gptr<char>(drive), gptr<char>(dir), gptr<char>(name), gptr<char>(ext), gptr<char>(ver), n);
-                        }));
-                        GA2T_CHECK(R8(drive) == 0u && R8(name) == 0u); // nothing was written
+                        }
+                        catch (const fp::Stopped &)
+                        {
+                            stopped = true;
+                        }
+                        GA2T_CHECK(stopped && m.out == "A|path|120|copy|len;");
                         continue;
                     }
                     const int32_t r = Axl_SplitPathParts(gptr<const char>(src), gptr<char>(drive), gptr<char>(dir), gptr<char>(name), gptr<char>(ext), gptr<char>(ver), n);
@@ -1081,9 +1244,27 @@ namespace tests
             GA2T_CHECK(R8(drive) == 'x');
             GA2T_CHECK(Axl_SplitPathParts(gptr<const char>(src), gptr<char>(drive), gptr<char>(dir), gptr<char>(name), gptr<char>(ext), gptr<char>(ver), 1) == 0);
             GA2T_CHECK(R8(drive) == 0u);
-            // a ";1" suffix without a '.' declines only when the extension is requested
+            // a ";1" suffix without a '.' asserts only when the extension is requested. The original then copies with length -2
+            // (some 4 GiB of zeros), so the test stops at the assertion's printf: the pieces before the extension are written.
             putStr(src, "name;1");
-            GA2T_CHECK(declines([&] { Axl_SplitPathParts(gptr<const char>(src), gptr<char>(drive), gptr<char>(dir), gptr<char>(name), gptr<char>(ext), gptr<char>(ver), 16); }));
+            clear(kOut, 0x500);
+            W8(drive, 'x');
+            W8(ext, 'y');
+            {
+                fp::Machine m;
+                m.stopAtPrint = true;
+                bool stopped = false;
+                try
+                {
+                    Axl_SplitPathParts(gptr<const char>(src), gptr<char>(drive), gptr<char>(dir), gptr<char>(name), gptr<char>(ext), gptr<char>(ver), 16);
+                }
+                catch (const fp::Stopped &)
+                {
+                    stopped = true;
+                }
+                GA2T_CHECK(stopped && m.out == "A|path|120|copy|len;");
+                GA2T_CHECK(R8(drive) == 0u && getStr(name) == "name;1" && R8(ext) == 'y');
+            }
             GA2T_CHECK(Axl_SplitPathParts(gptr<const char>(src), gptr<char>(drive), gptr<char>(dir), gptr<char>(name), gptr<char>(0u), gptr<char>(ver), 16) == 1);
         }
 
@@ -1138,15 +1319,20 @@ namespace tests
             W32(H + 4, dst);
             W32(H + 8, 0x1234);
             Axl_UpdateClumpFrames(gptr<void>(clump));
-            // the header words are asserted non-null: each null one declines
+            // the header words are asserted non-null, one by one
+            const auto update = [&] { Axl_UpdateClumpFrames(gptr<void>(clump)); };
             W32(H + 8, 0);
-            GA2T_CHECK(declines([&] { Axl_UpdateClumpFrames(gptr<void>(clump)); }));
+            expectReport(update, "M|clump|453|getframe|frameidx;fidx 0 0;nl;", {kAddr_Axl_UpdateClumpFrames + 0xf8u}, false, __LINE__);
             W32(H + 8, 0x1234);
             W32(H + 4, 0);
-            GA2T_CHECK(declines([&] { Axl_UpdateClumpFrames(gptr<void>(clump)); }));
+            expectReport(update, "A|clump|452|getframe|frametop;", {kAddr_Axl_UpdateClumpFrames + 0xa0u}, false, __LINE__);
             W32(H + 4, dst);
             W32(clump + 0xc, 0);
-            GA2T_CHECK(declines([&] { Axl_UpdateClumpFrames(gptr<void>(clump)); }));
+            W32(4, dst);
+            W32(8, 1);
+            expectReport(update, "A|clump|451|getframe|pClump;", {kAddr_Axl_UpdateClumpFrames + 0x68u}, false, __LINE__);
+            W32(4, 0);
+            W32(8, 0);
             W32(clump + 0xc, H);
 
             // one frame (flag bit 0 clear): dst + 0x30 = (QuatToMatrix(frame + 0x40) * scale) + translation, dst + 0xb0 = word +4
@@ -1189,22 +1375,29 @@ namespace tests
             Axl_UpdateClumpFrames(gptr<void>(clump));
             GA2T_CHECK(R32(dst + 0x30) == 0u);
 
-            // groups: a missing group array declines (and nothing of loop 1 is written)
+            // groups: a missing group array asserts after loop 1; the group record is then the one at address 0
+            const uint32_t g = kHeap + 0x2000, record = kHeap + 0x3000;
             W16(clump + 8, 1);
             W32(frame, 0);
             W16(clump + 0xa, 1);
-            W32(clump + 0x18, kHeap + 0x2000);
+            W32(clump + 0x18, g);
+            clear(g, 0x20);
+            W32(g, 0x66);
+            clear(0, 0x80);
             W32(H + 0x10, 0);
             W32(H + 0x14, 4);
-            GA2T_CHECK(declines([&] { Axl_UpdateClumpFrames(gptr<void>(clump)); }));
-            GA2T_CHECK(R32(dst + 0x30) == 0u);
-            // a group index not below the header's count declines
-            W32(H + 0x10, kHeap + 0x3000);
+            W32(dst + 0xb0, 0);
+            expectReport(update, "A|clump|469|mattex|top;", {kAddr_Axl_UpdateClumpFrames + 0x2c8u}, false, __LINE__);
+            GA2T_CHECK(R32(dst + 0xb0) == 0x5151u && R32(0x10) == 0x66u);
+            clear(0, 0x80);
+            // a group index not below the header's count asserts and the group is still processed
+            clear(record, 0x80);
+            W32(H + 0x10, record);
             W32(H + 0x14, 0);
-            GA2T_CHECK(declines([&] { Axl_UpdateClumpFrames(gptr<void>(clump)); }));
+            expectReport(update, "M|clump|470|mattex|index;idx 0 0;nl;", {kAddr_Axl_UpdateClumpFrames + 0x324u}, false, __LINE__);
+            GA2T_CHECK(R32(record + 0x10) == 0x66u);
             W32(H + 0x14, 1);
             // an empty group (no elements) copies its quadword
-            const uint32_t g = kHeap + 0x2000;
             W32(g + 0x10, 0);
             W32(g, 0x11);
             W32(g + 4, 0x22);
@@ -1212,11 +1405,16 @@ namespace tests
             W32(g + 12, 0x44);
             Axl_UpdateClumpFrames(gptr<void>(clump));
             GA2T_CHECK(R32(kHeap + 0x3000 + 0x10) == 0x11u && R32(kHeap + 0x3000 + 0x1c) == 0x44u);
-            // an element whose list (at record + 0x50) is empty declines
+            // an element whose list (at record + 0x50) is empty is reported; its matrix is stored all the same
+            const uint32_t element = kHeap + 0x4000;
             W32(g + 0x10, 1);
-            W32(g + 0x14, kHeap + 0x4000);
+            W32(g + 0x14, element);
             W32(kHeap + 0x3000 + 0x50, kHeap + 0x3000 + 0x50);
-            GA2T_CHECK(declines([&] { Axl_UpdateClumpFrames(gptr<void>(clump)); }));
+            W32(kHeap + 0x3000 + 0x58, 0);
+            clear(element, 0x40);
+            std::memset(mem(element + 0x40), 0x5a, 0x40);
+            expectReport(update, "E:list:index 0 -1;", {}, false, __LINE__);
+            GA2T_CHECK(R32(element + 0x40) != 0x5a5a5a5au && R32(element + 0x7c) != 0x5a5a5a5au);
 
             // C00643: an object with no clump words does nothing; a null object too
             const uint32_t X = kObj + 0x800;
@@ -1235,14 +1433,17 @@ namespace tests
             W16(clump + 8, 1);
             Common_UpdateObjectFrames(gptr<void>(X));
             GA2T_CHECK(R32(dst2 + 0xb0) == 0x5151u);
-            // a group whose element list is empty declines
+            // a group whose element list is empty is reported; the element matrix is stored all the same
             W16(clump + 0xa, 1);
             W32(node + 8, kHeap + 0x6000);
             W32(node + 0x10, g);
             W32(node + 0x14, kHeap + 0x4000);
             W32(g + 0x10, 1);
             W32(kHeap + 0x6000 + 0x50, kHeap + 0x6000 + 0x50);
-            GA2T_CHECK(declines([&] { Common_UpdateObjectFrames(gptr<void>(X)); }));
+            W32(kHeap + 0x6000 + 0x58, 0);
+            std::memset(mem(kHeap + 0x4000 + 0x40), 0x5a, 0x40);
+            expectReport([&] { Common_UpdateObjectFrames(gptr<void>(X)); }, "E:list:index 0 -1;", {}, false, __LINE__);
+            GA2T_CHECK(R32(kHeap + 0x4000 + 0x40) != 0x5a5a5a5au && R32(kHeap + 0x4000 + 0x7c) != 0x5a5a5a5au);
         }
     } // namespace
 
@@ -1250,42 +1451,29 @@ namespace tests
     {
         installArena();
         const int before = counters().failures;
-        // an accepted-path call that declines unexpectedly (a wrong expectation) must fail one check, not end the test binary
-        const auto guarded = [](void (*test)(), const char *name) {
-            try
-            {
-                test();
-            }
-            catch (const ::ga2::abi::Declined &)
-            {
-                ::ga2test::check(false, name, GA2_DISC_NAME, __LINE__);
-            }
-        };
-#define GA2_N6F_RUN(fn) guarded(fn, "unexpected decline in " #fn)
-        GA2_N6F_RUN(testChannelKey);
-        GA2_N6F_RUN(testRings);
-        GA2_N6F_RUN(testFillWrap);
-        GA2_N6F_RUN(testPlugInTable);
-        GA2_N6F_RUN(testSplitWindow);
-        GA2_N6F_RUN(testRegionAlign);
-        GA2_N6F_RUN(testRamps);
-        GA2_N6F_RUN(testDivisions);
-        GA2_N6F_RUN(testNodeList);
-        GA2_N6F_RUN(testPool);
-        GA2_N6F_RUN(testFrameWorld);
-        GA2_N6F_RUN(testAtomicDepth);
-        GA2_N6F_RUN(testFrameRings);
-        GA2_N6F_RUN(testHeap);
-        GA2_N6F_RUN(testTextureEntry);
-        GA2_N6F_RUN(testAxo);
-        GA2_N6F_RUN(testMotionAndClump);
-        GA2_N6F_RUN(testMsFile);
-        GA2_N6F_RUN(testMsQueue);
-        GA2_N6F_RUN(testStrip);
-        GA2_N6F_RUN(testPath);
-        GA2_N6F_RUN(testComplexCtor);
-        GA2_N6F_RUN(testFrameUpdates);
-#undef GA2_N6F_RUN
+        testChannelKey();
+        testRings();
+        testFillWrap();
+        testPlugInTable();
+        testSplitWindow();
+        testRegionAlign();
+        testRamps();
+        testDivisions();
+        testNodeList();
+        testPool();
+        testFrameWorld();
+        testAtomicDepth();
+        testFrameRings();
+        testHeap();
+        testTextureEntry();
+        testAxo();
+        testMotionAndClump();
+        testMsFile();
+        testMsQueue();
+        testStrip();
+        testPath();
+        testComplexCtor();
+        testFrameUpdates();
         return counters().failures - before;
     }
 } // namespace tests

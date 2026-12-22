@@ -1,9 +1,10 @@
-// Axl animation keyframe and frame helpers (N6, fast-path natives, group F). The originals reach the assert handler
-// (C05648, then `break`: a guest breakpoint exception that fails the thread) on a broken invariant; those cases are
-// declined (the recompiled original runs the call). Names from clusters.tsv name_hint (assert strings of the program).
+// Axl animation keyframe and frame helpers (N6, group F). A broken invariant reaches the assert handler and `break`, after
+// which the code goes on. Names from clusters.tsv name_hint (assert strings of the program).
 #include "ga2gen.h"
 
+#include "ga2/assert_trap.h"
 #include "ga2/data_addr_n6_f.h"
+#include "ga2/data_addr_wave_fp.h"
 #include "ga2/field.h"
 #include "ga2/fpu.h"
 
@@ -13,17 +14,11 @@ using ::ga2::gptr;
 
 namespace
 {
-    // Do the byte ranges [a, a+alen) and [b, b+blen) share a RAM byte (the cached, uncached and kseg0 views alias; the
-    // distances are taken modulo the RAM size)?
-    inline bool overlaps(uint32_t a, uint32_t alen, uint32_t b, uint32_t blen)
-    {
-        return ((a - b) & PS2_RAM_MASK) < blen || ((b - a) & PS2_RAM_MASK) < alen;
-    }
     // A cheap float of a 16-bit time word as the original computes it: lhu, mtc1, cvt.s.w, div.s by 60.0.
     inline float seconds(uint32_t address) { return ::ga2::fdivS(static_cast<float>(static_cast<int32_t>(at<uint16_t>(address))), 60.0f); }
 
-    // _CalcChannelKey's evaluation without any write. false: the original would reach its assert (key type > 2 on the
-    // interpolating path). The reads are those of the original, in its order; `lo`/`hi` collect nothing: the caller bounds them.
+    // _CalcChannelKey's evaluation: the reads of the original. It writes nothing (the original's stores of the four
+    // hermite weights go to its own stack frame). false: a key type above 2 on the interpolating path (the assert).
     bool evalChannelKey(float t, uint32_t chan, uint32_t keys, float &result)
     {
         const int32_t n = at<uint16_t>(chan + 2u); // a1 (re)loaded: the key count
@@ -127,25 +122,18 @@ namespace
 // (seconds). `chan` has the key count (u16 at +2); the keys are 16-byte records at `keys`: u16 interpolation type (0
 // linear, 1 hermite, 2 step), u16 time in 1/60 s, float value at +4, tangent floats at +8 and +0xc. The key is found by
 // binary search (before the first key or at/after the last: that key's value); *out is cleared first, then set.
-// Decline condition: the interpolating path meets a key type above 2 (the assert; UNVERIFIED). Hoisting: the original
-// stores 0 to *out first, then reads; the native evaluates everything read-only and writes at the end. Its writes
-// (*out) could change what it reads, so it also declines when *out overlaps any byte the evaluation can read (the
-// count word and the keys from key[-4] to key[count + 4]), or when any of those addresses is not RAM (scratchpad or hardware).
+// *out is cleared before anything is read. A key type above 2 on the interpolating path asserts, and *out stays 0.
 void _CalcChannelKey(gptr<float> out, gptr<void> chan, gptr<void> keys, float t)
 {
-    if (Ps2IsSpecialAddress(out.addr) || Ps2IsSpecialAddress(out.addr + 3u) || Ps2IsSpecialAddress(chan.addr + 2u) || Ps2IsSpecialAddress(keys.addr))
-        ::ga2::decline("pointer not RAM"); // UNVERIFIED: not RAM
-    const uint32_t n = at<uint16_t>(chan.addr + 2u);
-    const uint32_t lo = keys.addr - 0x40u, len = (n << 4) + 0x80u;
-    if (Ps2IsSpecialAddress(lo) || Ps2IsSpecialAddress(lo + len))
-        ::ga2::decline("pointer not RAM"); // UNVERIFIED: not RAM
-    if (overlaps(out.addr, 4u, chan.addr + 2u, 2u) || overlaps(out.addr, 4u, lo, len))
-        ::ga2::decline("write aliases a hoisted read"); // UNVERIFIED: the clearing store could change what the original reads
-    float result;
-    if (!evalChannelKey(t, chan.addr, keys.addr, result))
-        ::ga2::decline("assert C05648"); // UNVERIFIED: the assert
+    ::ga2::GuestFrame frame(0x20u);
     *out = 0.0f;
-    *out = result;
+    float result;
+    if (evalChannelKey(t, chan.addr, keys.addr, result))
+        *out = result;
+    else
+        trap::assertionFailed({kData_Str_ClumpAssertFormat_fp, kData_Str_AnimAssertFile_fp, 0x6efu, kData_Str_AnimChannelKeyFunction_fp,
+                                      kData_Str_AnimKeyTypeExpression_fp},
+                                     kAddr__CalcChannelKey + 0x30cu);
 }
 
 // orig zettai 0x00242630, mugen-1 0x0025c230, mugen-2 0x002440e0, eigou-1 0x00268f30, eigou-2 0x0025d2a0; cluster 4995
@@ -154,32 +142,28 @@ void _CalcChannelKey(gptr<float> out, gptr<void> chan, gptr<void> keys, float t)
 // (zettai 0x2cf90c); word +0 is the entry array, word +4 the count; each 0x90-byte entry holds a frame pointer at +4, a
 // local matrix at +0x10 and receives the world matrix at +0x50 = sceVu0MulMatrix(parent frame matrix at frame + 0x70,
 // local matrix). Returns 1.
-// Decline condition: some entry has a null frame pointer (the assert; UNVERIFIED). Hoisting: the original asserts inside
-// the loop after earlier entries were multiplied; the native tests the +4 word of every entry first. The multiplications
-// write [entry + 0x50 - 15, entry + 0x90) (the matrix quads are stored at address & ~15), which cannot reach any entry's
-// +4 word (entries are 0x90 apart); it also declines if the entry array overlaps the header words (the count is re-read
-// each iteration), if the array does not fit in RAM, or on a non-RAM address.
+// An entry with a null frame pointer asserts and is multiplied with the matrix at address 0x70. The array pointer is
+// read once, the count after every entry.
 int32_t Axl_ComputeFrameWorldMatrices(gptr<void> base)
 {
+    ::ga2::GuestFrame frame(0x50u);
     const uint32_t header = base.addr + at<uint32_t>(kData_FrameTableOffset_2cf90c);
-    if (Ps2IsSpecialAddress(header) || Ps2IsSpecialAddress(header + 7u))
-        ::ga2::decline("pointer not RAM"); // UNVERIFIED: not RAM
-    const uint32_t array = at<uint32_t>(header);
     const uint32_t count = at<uint32_t>(header + 4u);
+    uint32_t entry = at<uint32_t>(header);
     if (count == 0u)
         return 1;
-    const uint64_t total = static_cast<uint64_t>(count) * 0x90u;
-    if (total >= 0x2000000u || Ps2IsSpecialAddress(array) || Ps2IsSpecialAddress(array + static_cast<uint32_t>(total)))
-        ::ga2::decline("pointer not RAM"); // UNVERIFIED: not RAM
-    if (overlaps(header, 8u, array, static_cast<uint32_t>(total)))
-        ::ga2::decline("write aliases a hoisted read"); // UNVERIFIED: the products could change the count
-    uint32_t entry = array;
-    for (uint32_t i = 0; i < count; ++i, entry += 0x90u)
-        if (at<uint32_t>(entry + 4u) == 0u)
-            ::ga2::decline("assert C05648"); // UNVERIFIED: the assert (pFrame != NULL)
-    entry = array;
-    for (uint32_t i = 0; i < count; ++i, entry += 0x90u)
-        sceVu0MulMatrix(gptr<float>(entry + 0x50u), gptr<float>(at<uint32_t>(entry + 4u) + 0x70u), gptr<float>(entry + 0x10u));
+    uint32_t i = 0;
+    do
+    {
+        const uint32_t owner = at<uint32_t>(entry + 4u);
+        if (owner == 0u)
+            trap::assertionFailed({kData_Str_FrameAssertFormat_fp, kData_Str_FrameAssertFile_fp, 0x225u, kData_Str_FrameWorldFunction_fp,
+                                          kData_Str_FrameExpression_fp},
+                                         kAddr_Axl_ComputeFrameWorldMatrices + 0x7cu);
+        sceVu0MulMatrix(gptr<float>(entry + 0x50u), gptr<float>(owner + 0x70u), gptr<float>(entry + 0x10u));
+        ++i;
+        entry += 0x90u;
+    } while (i < at<uint32_t>(header + 4u));
     return 1;
 }
 

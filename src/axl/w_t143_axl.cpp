@@ -56,12 +56,13 @@ int32_t Axl_HashTakeEntry_C04469(gptr<void> table, gptr<int32_t> keyPtr, uint64_
             // UNVERIFIED: the zero bucket count has not been exercised by the tests (they run without a trap).
             ctx->lo = sext(-1);
             ctx->hi = sext(static_cast<int32_t>(dividend));
+            const uint32_t savedPc = ctx->pc; // put back: the scheduler looks the pc up at a later checkpoint
             ctx->branch_pc = kAddr_Axl_HashTakeEntry_C04469 + kTrapBranch;
             ctx->pc = kAddr_Axl_HashTakeEntry_C04469 + kTrapBranch + 4u;
             ctx->in_delay_slot = true;
             ::ga2::g_env.runtime->handleBreak(::ga2::g_env.rdram, ctx);
             ctx->in_delay_slot = false;
-            ctx->pc = kAddr_Axl_HashTakeEntry_C04469 + kTrapBranch + 8u;
+            ctx->pc = savedPc;
         }
         remainder = dividend; // divu by zero: HI = the dividend
     }

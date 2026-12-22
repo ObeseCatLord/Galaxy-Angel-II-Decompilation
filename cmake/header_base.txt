@@ -1,0 +1,2 @@
+# Base revision of the ga2gen.h split (cmake/attach.cmake). Set by the coordinator after a build without the split.
+8172c05ef7eb4020106d681fe25643e38ced4bf0

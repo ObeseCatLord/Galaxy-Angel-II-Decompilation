@@ -14,6 +14,37 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w46 adds 54 functions from four slices and completes the last 47 fast-path natives: t161 (14 waits and status reads:
+`DelayThread`, `InitAlarm`, `vsprintf`, the to-IPU DMA refill, ring spans, packet slot wait and restart, `_PlgDefCreatePacket`,
+clump copies), t162, t163 (13 each) and t164 (14); their functions are the `w_t161_*` to `w_t164_*` rows of `db/names.tsv`. **No native hands a call back
+to the recompiled code any more:** no `fastpath` flags and no `ga2::decline` calls remain, so callers of those functions can be
+translated. Gate scan, data address audit, five-disc binding comparison and 30,885,016 unit checks with 0 failures on
+runtime affa147.
+
+- **Runtime base is affa147** (`coord/runtime_base.txt`, branch native-base): a retired guest context stays alive until its
+  fiber has unwound, and lockstep replay answers every kernel call from the log. The hold on C00941 and C05199 is lifted.
+- **Header split (docs/MILESTONES.md, "Header base"):** `ga2gen.h` holds the rows of the base revision, `ga2gen_slice.h`
+  the rows since. The base is now the w46 merge. It moves only by its own commit on master, after the full suite passed on a
+  build that sees every name; the gate refuses it inside a wave. After a base move, merge the integration branch into open
+  slices, or they share no compiler cache with it.
+- **Test fixes:** two older tests read or wrote outside their buffers (slot tables on eigou-1, the block range model).
+- **Program counter after a break:** a native that leaves `ctx->pc` behind a `break` can lose its thread at a later
+  checkpoint. Use `include/ga2/assert_trap.h`, which puts it back. Eleven older files were corrected. Still to examine,
+  because they keep the pc by hand: `w_scene_dispatch.cpp`, `w_bigint_alloc.cpp`, `n6f_libgcc.cpp`, `w_rpc_packet_allocator.cpp`.
+- **Faster slices:** `precheck.py <T>` syntax-checks a slice's new files on five discs without the build lane.
+- **Check in the 75% batch:** the w45 list (C05072's repeat arm, `_iSuspendThread` inside an interrupt, C05352's parked
+  wait, the index assertion in `AxlClumpRender`'s loop), plus C04479's write path and C05233's wait, which no test reaches.
+  Rerun the eigou-1 memory-checker recipe (`coord/ASAN.md`) first; the other four discs have never run under it.
+- **Arms checked only against the listing:** the path splitter's length assertions, `AxlMsAudioInit`'s assertion,
+  `Axl_CalcClumpSize`'s index assertion, the null-header assertion in the second loop of `Axl_UpdateClumpFrames`, and
+  C04991 with a count of 0.
+- **Debt:** private assertion helpers in t157 to t160 and t162 to t164 should move to `assert_trap.h`; C04686 and about ten
+  other older natives read arguments from guest registers.
+- **Blocked:** C05795 `VSync2` (the runtime stores INTC_STAT as a plain value: it needs write-one-to-clear and the vblank
+  bits), C05859 (its own `ei`; the helper exists, so it can be retried).
+
+## Previous offline integration
+
 Wave w45 adds 61 functions from five slices: t156 (the ten kernel leaves that block, switch or end threads, tested in the
 real scheduler against a model of the stub), t157 (11: `sprintf`, `vsnprintf`, `acosf`, task group keys, ASN block free,
 `AxlAnimDestroy`, clump and atomic calls, `sifSendCmd`), t158 (13: emitter update C03519, map inserts, script lists,
@@ -1846,10 +1877,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 4306 of 7380 (58.35%) |
-| Native code bytes | 32.66% |
+| Native functions | 4360 of 7380 (59.08%) |
+| Native code bytes | 33.24% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w45 (t156 to t160: 61 natives - ten thread-switching kernel calls (SleepThread, StartThread, ExitThread and so on), sprintf, snprintf, vsnprintf, sin, cos, acosf, powf tail, sifSendCmd, sceSifSyncIop, sceSifResetIop, IPU data feed, clump, atomic, anim and frame calls with their assertions, task group keys, map inserts, effect model frames, emitter update, script searches and dumps, texture page dump, copy flip packet, frame block unpack), 2026-12-21 |
+| Last merged wave | w46 (54 functions (waits and status reads, thread and alarm setup, drawing packets, model data, formatted printing) and the last 47 natives that could still hand calls back to the recompiled code), 2026-12-21 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

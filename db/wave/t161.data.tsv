@@ -1,0 +1,35 @@
+name	zettai_addr	note
+Word_IpuFeedSema_t161	2cfa24	semaphore id C05036, C05029 wait on (word in front of the IPU feed state)
+Obj_IpuFeed_t161	2cfa28	IPU feed state (+0x68 data base, +0x6c limit, +0x70 written end, +0x74 cursor; four bytes later on eigou-1)
+Buf_IpuTags_t161	824cc0	DMA tag buffer C05029 fills for the to-IPU channel
+Obj_PktState_t161	7f8d20	Axl state block (+0x34 slot index, +0x48..+0x5c suspended VIF1 channel registers)
+Str_PktErrorFmt_t161	2e9a80	'ERROR: %s: '
+Str_PktRestartName_t161	2e9a90	'AxlPktRestart'
+Str_PktNotSuspend_t161	2e9aa0	'not suspend!'
+Tbl_AlarmPatch_t161	2d3530	InitAlarm's (number, handler) pairs and patched numbers
+Blk_AlarmPatchCode_t161	2d2dc8	code InitAlarm copies to 0x80076000 (0x740 bytes)
+Blk_AlarmPatchTail_t161	2d3508	words InitAlarm copies to 0x82000 (0x28 bytes)
+Word_PlgKind_t161	2cf7c8	plugin kind C04928 switches on
+Str_PlgAssertFmt_t161	2ec820	assert format
+Str_PlgDefFile_t161	2ec840	'plg_default/plg_default.c'
+Str_PlgDefFunc_t161	2ec860	'_PlgDefCreatePacket'
+Str_PlgDefExpr_t161	2ec878	'FALSE'
+Obj_ClumpPlg_t161	2cf840	plugin globals (+0x48 record size, +0x4c offset of the plugin's record in the clump)
+Str_MtexName_t161	2ed2c8	'CLUMP_MTEX'
+Str_MtexFile_t161	2ed2d8	'plg_multitex/plg_multitex_clump.c'
+Str_MtexAssertFmt_t161	2ed070	assert format
+Str_ClumpHeader_t161	2ed090	'../../../../ee/include/axl_clump.h'
+Str_GetMatTex_t161	2ed170	'AxlClumpGetMatTex'
+Str_ExprClump_t161	2ed0d0	'pClump != NULL'
+Str_ExprMatTexTop_t161	2ed188	'pClump->m_pMatTexTop != NULL'
+Str_MtexAssertFmt2_t161	2ed100	assert format followed by a message
+Str_ExprIdx_t161	2ed1a8	'uiIdx < pClump->m_uiMatTexNum'
+Str_IdxMsg_t161	2ed1c8	'uiIdx %d, pClump->m_uiMatTexNum %d'
+Str_Newline_t161	2ed168	newline
+Obj_SkinPlg_t161	2cf8c0	plugin globals (+0x44 chunk tag, +0x48 record size, +0x4c offset of the plugin's record in the clump)
+Str_SkinName_t161	2ed9a8	'CLUMP_SKIN'
+Str_SkinFile_t161	2ed9b8	'plg_skin/plg_skin_clump.c'
+Str_WarnFmt_t161	2ed9d8	'WARNING: %s: '
+Str_SkinCtor_t161	2ed9e8	'PlgSkinClumpConstructor'
+Str_InvalidFrame_t161	2eda00	'Invalid Frame ID %d'
+Ptr_Reent_t161	2d20a0	the default reent pointer vsprintf stores in its string stream

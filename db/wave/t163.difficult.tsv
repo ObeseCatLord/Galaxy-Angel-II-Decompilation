@@ -1,0 +1,1 @@
+C05795	VSync2: spin loop that polls the INTC_STAT hardware register (0x1000F000) until the VSync start bit or the flag word is set

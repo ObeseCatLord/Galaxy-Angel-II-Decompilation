@@ -1,0 +1,60 @@
+name	zettai_addr	note
+TlbHandlerArg_t162	2d38c8	word SetTLBHandler stores its argument in
+MsState_t162	7f6400	multistream state: +0x8 channel mask, +0x14 count, +0x18/+0x1c buffer, +0x20 next, +0x1a8 entries, +0x1ac count, +0x1b4 stream
+Str_ErrFmtMs_t162	2e88e8	"ERROR: %s: "
+Str_MsIsReading_t162	2e8c90	"AxlMsFileIsReading"
+Str_NoHandle_t162	2e8b28	"no such handle %08x"
+Str_Error_t162	2e88b0	"ERROR: "
+Str_NoSpuBuffer_t162	2e88b8	"no more spu buffer"
+Str_NoSpuChannel_t162	2e88d0	"no free spu channels!"
+Str_ErrFmtTex_t162	2ea2d0	"ERROR: %s: "
+Str_TexReset_t162	2ea3b8	"AxlTexMgrReset"
+Str_WorkVram_t162	2ea3c8	"some left work vram!"
+Str_TexLine_t162	2ea408	texture dump line format
+Str_TexPool_t162	2ea440	"AXL_TEXTURE POOL = %d/%d"
+Str_RasterPool_t162	2ea460	"AXL_RASTER  POOL = %d/%d"
+TexList_t162	7fb700	head of the texture node ring
+TexPool_t162	7fb730	texture pool object
+RasterPool_t162	7fb748	raster pool object
+BlockTable_t162	7f96e8	table of C04686
+AtomicStride_t162	2cf78c	atomic record size
+Str_AssertFmtClump_t162	2eba70	assert format
+Str_ClumpFile_t162	2ebcb8	"axl_clump.c"
+Str_GetAtomic_t162	2ebe48	"AxlClumpGetAtomic"
+Str_ClumpNotNull_t162	2ebad0	"pClump != NULL"
+Str_AtomicIdx_t162	2ebe60	"uiIdx < pClump->m_uiAtomicNum"
+Str_ByUserId_t162	2ebea0	"AxlClumpGetMatTexByUserId"
+Str_ClumpHeader_t162	2eba90	axl_clump.h path
+Str_GetMatTex_t162	2ebb70	"AxlClumpGetMatTex"
+Str_MatTexTop_t162	2ebb88	"pClump->m_pMatTexTop != NULL"
+Str_AssertFmtTail_t162	2ebb00	assert format without newline
+Str_MatTexIdx_t162	2ebba8	index assert expression
+Str_MatTexDetail_t162	2ebbc8	index detail format
+Str_Newline_t162	2ebb68	newline
+Str_AssertFmtPlg_t162	2ed070	assert format
+Str_PlgHeader_t162	2ed090	axl_clump.h path
+Str_PlgGetMatTex_t162	2ed170	"AxlClumpGetMatTex"
+Str_PlgClumpNotNull_t162	2ed0d0	"pClump != NULL"
+Str_PlgMatTexTop_t162	2ed188	"pClump->m_pMatTexTop != NULL"
+Str_PlgFmtTail_t162	2ed100	assert format without newline
+Str_PlgMatTexIdx_t162	2ed1a8	"uiIdx < pClump->m_uiMatTexNum"
+Str_PlgMatTexDetail_t162	2ed1c8	index detail format
+Str_PlgNewline_t162	2ed168	newline
+Str_MultiTexClumpFile_t162	2ed2d8	"plg_multitex/plg_multitex_clump.c"
+Word_MatTexStride_t162	2cf888	material texture record size
+Word_MatTexOffset_t162	2cf88c	offset of the plugin data in a clump
+Str_AxoFmt_t162	2ec498	assert format
+Str_AxoFile_t162	2ec6e0	"axl_axo.c"
+Str_FrameParam_t162	2ec730	"AxlAxoGetFrameParam"
+Str_ModelNotNull_t162	2ec708	"pModel != NULL"
+Str_MaterialParam_t162	2ec760	"AxlAxoGetMaterialParam"
+Str_PlgDefFmt_t162	2ec820	assert format
+Str_PlgDefFile_t162	2ec840	"plg_default/plg_default.c"
+Str_PlgDefFunc_t162	2ec8d8	"_PlgDefGetPacketSize"
+Str_False_t162	2ec878	"FALSE"
+Word_PlgDefMode_t162	2cf7c8	packet mode word
+Str_MtFmt_t162	2ecca0	assert format
+Str_MtFile_t162	2ecf00	multitex source name
+Str_MtFunc_t162	2ecf20	"_PlgMultiTexGetPacketSize"
+Str_MtExpr_t162	2ecf40	assert expression
+Word_MultiTexMode_t162	2cf848	multitexture mode word

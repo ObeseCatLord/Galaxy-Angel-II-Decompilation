@@ -1,10 +1,7 @@
-// Sprite and triangle packets of the common drawing helpers (N6 group P, fast-path natives): GIF A+D packets written through
-// the Axl packet (C04620's register list for C00197, a packet of its own for C00192). They decline when the packet
-// allocation does (ga2/axl_packet.h); the test is the first thing the functions do (they have no effects before the
-// allocation). Floats: plain float operations in the original's order (compiled without contraction), cvt.w.s as ga2::cvtWS.
+// Sprite and triangle packets of the common drawing helpers (N6 group P; complete natives): GIF A+D packets written through
+// the Axl packet (C04620's register list for C00197, a packet of its own for C00192). Floats: plain float operations in the original's order (compiled without contraction), cvt.w.s as ga2::cvtWS.
 #include "ga2gen.h"
 
-#include "ga2/axl_packet.h"
 #include "ga2/axl_packet_p.h"
 #include "ga2/ee.h"
 #include "ga2/field.h"
@@ -33,11 +30,9 @@ namespace
 // Draws a screen sprite as a register list of six writes: PRIM (0x116: a textured sprite with UV coordinates; 0x156 when flag
 // is not 0, with alpha blending), RGBAQ (grey 0x808080, Q 1.0, alpha = cvt(alpha * 128)), UV pairs and XYZ2 corners (x, y: cvt(v * 16);
 // Z = 0xffffff). The eight float arguments are the two corners' coordinates (x0 y0 x1 y1 in f12..f15 and u0 v0 u1 v1 in
-// f16..f19, all scaled by 16 and truncated) and the ninth (stack) the alpha. Declines when the register list does.
+// f16..f19, all scaled by 16 and truncated) and the ninth (stack) the alpha.
 void Common_DrawSprite(int32_t flag, float x0, float y0, float x1, float y1, float u0, float v0, float u1, float v1, float alpha)
 {
-    if (const char *why = axlpacket_p::adListDeclines(6))
-        ::ga2::decline(why);
     const float sixteen = 16.0f, scale128 = 128.0f;
     // the original multiplies f15, f13, f17, f19, f12, f14, f16, f18 by 16 and the stack float by 128 (no observable order)
     const float c13 = y0 * sixteen, c15 = y1 * sixteen, c17 = v0 * sixteen, c19 = v1 * sixteen;
@@ -60,15 +55,13 @@ void Common_DrawSprite(int32_t flag, float x0, float y0, float x1, float y1, flo
 // Writes a GIF A+D packet (NLOOP 3 * count, PRE, PRIM = prim) of count vertices read from `vertices` (0x18 bytes each: x, y, z,
 // an RGBA word, s, t as floats): per vertex ST (s, t bits), RGBAQ (the color word, Q = 1.0) and XYZ2 = the 16 bit x and y of
 // (x + xoff) * 16 and (y + yoff) * 16 (cvt.w.s) in the low word; the Z conversion of the original is dead (its result is cut
-// off) and not computed. Declines when the packet allocation does.
+// off) and not computed.
 void Common_DrawVertices(uint32_t prim, gptr<void> vertices, int32_t count, float xoff, float yoff)
 {
     const int32_t qwords = static_cast<int32_t>(static_cast<uint32_t>(count) * 3u + 1u);
-    if (const char *why = axlpacket::allocDeclines(qwords))
-        ::ga2::decline(why);
     const uint32_t body = static_cast<uint32_t>(count) * 3u;
     const uint64_t tag = static_cast<uint32_t>(body | 0x8000u) | (static_cast<uint64_t>(prim) << 47) | (0x8002ull << 45);
-    uint32_t p = axlpacket::allocBody(qwords);
+    uint32_t p = Axl_AllocPacketQwords(qwords).addr;
     ::ga2::store128(p, _mm_set_epi64x(0xe, static_cast<int64_t>(tag)));
     p += 0x10u;
     uint32_t v = vertices.addr;

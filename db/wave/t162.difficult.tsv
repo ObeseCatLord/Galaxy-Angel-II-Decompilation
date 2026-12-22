@@ -1,0 +1,2 @@
+cluster	reason
+C05859	its own ei instruction (sceSifCmd interrupt handler with sync; ei)
