@@ -1,0 +1,94 @@
+name	zettai_addr	note	override
+Obj_MpegDecoder_t194	2cfa30	mpeg decoder object of C05030	
+Word_AnimCount_t194	2cd9c4	number of animation records	
+Ptr_AnimRecords_t194	2cd9c8	table of 0xa0 byte animation records	
+Buf_DisplayEnv_t194	7f9640	display environment block of C04649	
+Word_SpuPos_t194	2cfc08	two words: half address last written, per core	
+Word_SpuFlagA_t194	2cfc10	two flag words of the first transfer	
+Word_SpuFlagB_t194	2cfc18	two flag words of the second transfer	
+Tab_SpuAddrA_t194	825700	two words	
+Tab_SpuAddrB_t194	825708	two words	
+Byte_SndFlag7_t194	2ce129	byte set to 1 by C04354	
+Word_SndParam7_t194	2cdc50	word C04354 keeps its argument in	
+Str_SndAdd32Error_t194	2e6b68	sound command diagnostic string	
+Str_SndAddStringError_t194	2e6b88	sound command diagnostic string	
+Word_SndChannelLimit_t194	2ce0f4	number of channels	
+Str_SndPlayRange_t194	2e71d8	sound command diagnostic string	
+Str_SndChannelRange_t194	2e7200	sound command diagnostic string	
+Str_SndRangeExit_t194	2e7228	sound command diagnostic string	
+Str_SndSetError_t194	2e7260	sound command diagnostic string	
+Str_SndSetBank_t194	2e7288	sound command diagnostic string	
+Str_SndSetNumber_t194	2e72b0	sound command diagnostic string	
+Str_SndStopError_t194	2e7450	sound command diagnostic string	
+Str_SndStopRange_t194	2e7478	sound command diagnostic string	
+Str_SndStopZero1_t194	2e74a8	sound command diagnostic string	
+Str_SndStopZero2_t194	2e74d0	sound command diagnostic string	
+Str_SndStopZero3_t194	2e7500	sound command diagnostic string	
+Str_SndStopZero4_t194	2e7528	sound command diagnostic string	
+Str_SndVolError_t194	2e6e70	sound command diagnostic string	
+Str_SndVolChannel_t194	2e6e30	sound command diagnostic string	
+Str_SndVolExit_t194	2e6e50	sound command diagnostic string	
+Str_SndAreaError_t194	2e80c0	sound command diagnostic string	
+Str_SndAreaStart_t194	2e80e0	sound command diagnostic string	
+Str_SndAreaExit_t194	2e8118	sound command diagnostic string	
+Str_SndAreaEnd_t194	2e8138	sound command diagnostic string	
+Str_SndAreaEqual_t194	2e8170	sound command diagnostic string	
+Str_SndAreaExitEqual_t194	2e8198	sound command diagnostic string	
+Str_SndBindError_t194	2e6968	sound command diagnostic string	
+Tab_SndVolume_t194	2cdfc0	word per channel	
+Tab_SndVolumeB_t194	2cde40	word per channel	
+Tab_SndVolumeC_t194	2cdf00	word per channel	
+Tab_SndVolumeFlag_t194	2cdd50	byte per channel	mugen-1=2ea350,mugen-2=2cf850,eigou-1=2f8450,eigou-2=2eb410
+Tab_SndChanState_t194	7ed708	byte per channel	
+Tab_SndBankState_t194	2ce130	byte per bank	
+Half_SndBankA_t194	7edde8	halfword of the table C04350 fills	
+Half_SndBankB_t194	7eddec	halfword of the table C04350 fills	
+Word_SndAreaStart_t194	2ce088	two words: the last area	
+Half_SndReverbDepth_t194	2cdc38	word set to 0x28 by C04223; C04232 sends its low half	
+Word_SndSpuTop_t194	2cdc48	word set to 0x5010 by C04223	
+Word_SndInit1_t194	7edd40	word cleared by C04223	
+Word_SndAreaSet_t194	7ed580	word C04232 sets to 1	
+Byte_SndInit2_t194	2ce3fc	byte cleared by C04223	
+Word_SndInit3_t194	7ed500	word cleared by C04223	
+Word_SndInit4_t194	2ce3f8	word cleared by C04223	
+Obj_SndStreamState_t194	2cec40	words +0x14 and +0x18 cleared by C04223	
+Tab_SndChanB_t194	7ed7c8	0x30 bytes	
+Tab_SndChanC_t194	7ed768	0x30 bytes	
+Tab_SndHalfA_t194	2ce190	0x30 halfwords	
+Tab_SndHalfB_t194	2ce1f0	0x30 halfwords	
+Tab_SndChanIndex_t194	2ce160	0x30 bytes, -1	
+Tab_SndChanWord_t194	2ce250	0x30 words	
+Tab_SndCoreA_t194	2ce3d0	4 halfwords, 0x1000	
+Tab_SndCoreB_t194	2ce3d8	4 halfwords, 0x1000	
+Byte_SndQueueRead_t194	2ce419	read index of the lock waiter queue	
+Word_SndArea2_t194	2ce400	two words: the arguments of C04300	
+Vtbl_Obj3540_t194	2d5ee8	vtable +8 of C03540	
+Vtbl_Obj3540Second_t194	2d5f28	vtable +0x24 of C03540	
+Vtbl_Obj3540Third_t194	2d5f10	vtable +0x2c of C03540	
+Vtbl_Obj3560_t194	2d5f40	vtable +8 of C03560	
+Vtbl_Obj3560Second_t194	2d5f80	vtable +0x24 of C03560	
+Vtbl_Obj3560Third_t194	2d5f68	vtable +0x2c of C03560	
+Vtbl_Obj4212_t194	2d6628	vtable +8 of C04212	
+Vtbl_Obj4212Second_t194	2d6668	vtable +0x24 of C04212	
+Vtbl_Obj4212Third_t194	2d6650	vtable +0x2c of C04212	
+Word_CdInitState_t194	2cfda4	sceCdInit: 1 while initialising	
+Word_CdInitCount_t194	2cfddc	sceCdInit call counter	
+Word_CdSemaA_t194	2cfdc8	set to -1 by sceCdInit	
+Word_CdSemaB_t194	2cfdcc	set to -1 by sceCdInit	
+Word_CdSemaC_t194	2cfdbc	set to -1 by sceCdInit	
+Word_CdSemaD_t194	2cfdd4	set to -1 by sceCdInit	
+Word_CdSemaE_t194	2cfdd0	set to -1 by sceCdInit	
+Word_CdFlagF_t194	2cfdb8	set to 0 by sceCdInit	
+Word_CdBoundInit_t194	2cfdd8	-1, then 0 once bound	
+Obj_CdInitClient_t194	825c68	SIF RPC client of sceCdInit	
+Buf_CdInitSend_t194	825cc0	argument word of sceCdInit	
+Buf_CdInitReceive_t194	2d0f80	reply of sceCdInit	
+Word_CdDebugLevel_t194	2cfd90	debug level	
+Str_CdBindError_t194	2ee1e8	sceCdInit diagnostic	
+Str_CdExit_t194	2ee208	sceCdInit diagnostic	
+Word_CdExitA_t194	2cfda8	set to -1 by sceCdInit(5)	
+Word_CdExitB_t194	2cfdac	set to -1 by sceCdInit(5)	
+Word_CdExitC_t194	2cfda0	set to -1 by sceCdInit(5)	
+Word_CdReady_t194	2cfdc4	0 after exit, 1 after init	
+Str_IopRebootPrefix_t194	4e5d40	prefix of the reboot command	
+Str_IopRebootTooLong_t194	4e5d50	sceSifRebootIop diagnostic	

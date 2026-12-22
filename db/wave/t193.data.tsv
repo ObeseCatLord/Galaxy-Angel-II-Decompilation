@@ -1,0 +1,52 @@
+name	zettai_addr	note	override
+Word_SndLimit_t193	2ce0f4	signed bound of the sound ids (C04234 writes it)	
+Arr_SndSize_t193	2cdfc0	word per sound id, set by C04238	
+Arr_SndState_t193	2cde40	word per sound id; C04238 needs it non-zero	
+Arr_SndCapacity_t193	2cdf00	word per sound id: limit of the size C04238 takes	
+Arr_SndFlag_t193	2cdd50	byte per sound id	mugen-1=2ea350,mugen-2=2cf850,eigou-1=2f8450,eigou-2=2eb410
+Word_SndBankA_t193	2ce088	first of two words C04242 alternates between	
+Word_SndBankB_t193	2ce08c	second of the two words	
+Arr_SndSlotEntry_t193	2ce090	word per slot: the entry C04242 last gave it	
+Arr_SndSlotBank_t193	2ce098	word per slot: which of the two words	
+Arr_SndSlotValue_t193	2ce0a0	word per slot: value from the table	
+Tbl_SndEntry_t193	2ce0a8	words indexed by the entry number	
+Str_Snd2e6d60_t193	2e6d60	sound command diagnostic string	
+Str_Snd2e6d80_t193	2e6d80	sound command diagnostic string	
+Str_Snd2e6da0_t193	2e6da0	sound command diagnostic string	
+Str_Snd2e6db8_t193	2e6db8	sound command diagnostic string	
+Str_Snd2e6dd8_t193	2e6dd8	sound command diagnostic string	
+Str_Snd2e6f08_t193	2e6f08	sound command diagnostic string	
+Str_Snd2e6bf8_t193	2e6bf8	sound command diagnostic string	
+Str_Snd2e6c18_t193	2e6c18	sound command diagnostic string	
+Str_Snd2e6f30_t193	2e6f30	sound command diagnostic string	
+Str_Snd2e6f58_t193	2e6f58	sound command diagnostic string	
+Str_Snd2e6f70_t193	2e6f70	sound command diagnostic string	
+Str_Snd2e6f98_t193	2e6f98	sound command diagnostic string	
+Str_Snd2e6fd8_t193	2e6fd8	sound command diagnostic string	
+Str_Snd2e7000_t193	2e7000	sound command diagnostic string	
+Str_Snd2e7028_t193	2e7028	sound command diagnostic string	
+Str_Snd2e7040_t193	2e7040	sound command diagnostic string	
+Str_Snd2e7090_t193	2e7090	sound command diagnostic string	
+Str_Snd2e70a8_t193	2e70a8	sound command diagnostic string	
+Str_Snd2e70c8_t193	2e70c8	sound command diagnostic string	
+Str_Snd2e6b68_t193	2e6b68	sound command diagnostic string	
+Str_Snd2e6b88_t193	2e6b88	sound command diagnostic string	
+Str_Snd2e7540_t193	2e7540	sound command diagnostic string	
+Str_Snd2e7478_t193	2e7478	sound command diagnostic string	
+Str_Snd2e7228_t193	2e7228	sound command diagnostic string	
+Str_Snd2e7570_t193	2e7570	sound command diagnostic string	
+Str_Snd2e74d0_t193	2e74d0	sound command diagnostic string	
+Str_Snd2e7500_t193	2e7500	sound command diagnostic string	
+Str_Snd2e7528_t193	2e7528	sound command diagnostic string	
+Vtbl_SnapMenu_t193	2d4c68	vtable at +8 (CSnapMenu)	
+Vtbl_SnapMenuSecond_t193	2d4c90	vtable at +0x2c	
+Vtbl_SnapMenuThird_t193	2d4ca8	vtable at +0x24	
+Word_MaterialCount_t193	2cd9c4	records in the table of C03352	
+Ptr_MaterialTable_t193	2cd9c8	table of 0xa0-byte records of C03352	
+Arr_VoiceAddrA_t193	825700	word per voice pair: half of the address of 0x1180	
+Arr_VoiceAddrB_t193	825708	word per voice pair: half of the address of 0x1280	
+Arr_VoiceTarget_t193	2cfc08	two target addresses of C07269	
+Arr_VoiceMovedA_t193	2cfc10	word per voice: 0x980 was written	
+Arr_VoiceMovedB_t193	2cfc18	word per voice: 0xa80 was written	
+Arr_DispRate_t193	2d1988	16 words indexed by bits 5..8 of the timing word (C05270)	
+Str_DispImageSize_t193	2ee618	format of the image size error of _dispRefImage and _dispRefImageField	

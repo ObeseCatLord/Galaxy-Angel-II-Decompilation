@@ -1,0 +1,44 @@
+name	zettai_addr	note	override
+Ptr_SceneNodeList_t192	-	C01445 node list pointer (absent on zettai)	mugen-1=2d947c,mugen-2=2bea7c,eigou-1=2e751c,eigou-2=2da524
+Word_HandleSentinel_t192	7EB3B8	C01286 invalid handle value	
+Word_RamblingSentinel_t192	7EB980	C03913 invalid handle value	
+Word_AnimDebugLeft_t192	2B6610	C03913 debug print gate, first word	
+Obj_AnimDebugText_t192	2B6590	C03913 debug text object	
+Str_AnimDebug_t192	2E5BE0	C03913 animation time format	
+Vtbl_Rambling_t192	2D6230	C03857 vtable at +8	
+Vtbl_RamblingSecond_t192	2D6270	C03857 vtable at +0x24	
+Vtbl_RamblingThird_t192	2D6258	C03857 vtable at +0x2c	
+Word_KillErrno_t192	4E6600	C05659 errno	
+Obj_GsKick_t192	7F8D20	C04576 display list state	
+Word_CdSearchSema_t192	2CFDA8	C05205 semaphore id	
+Word_CdSearchBusy_t192	2CFD9C	C05205 busy word	
+Word_CdSearchBound_t192	2CFDCC	C05205 bind flag, negative until bound	
+Word_CdDebug_t192	2CFD90	libcdvd debug level	
+Sif_ClientCdSearch_t192	825C40	C05205 RPC client data	
+Buf_CdSearchSend_t192	825AC0	C05205 send block	
+Buf_CdSearchReceive_t192	825C00	C05205 receive word	
+Str_CdSearchBindErr_t192	2EE0D8	C05205 bind error message	
+Str_CdSearchCmd_t192	2EE0F8	C05205 message	
+Str_CdSearchName_t192	2EE110	C05205 message	
+Str_CdSearchSize_t192	2EE120	C05205 message	
+Str_CdSearchLbn_t192	2EE130	C05205 message	
+Word_CdReadyFlag_t192	2CFDC0	C05213 set to 1	
+Word_CdReadySema_t192	2CFDAC	C05213 semaphore id	
+Word_CdReadyBound_t192	2CFDD0	C05213 bind flag, negative until bound	
+Sif_ClientCdReady_t192	825C90	C05213 RPC client data	
+Buf_CdReadySend_t192	825CD0	C05213 send word	
+Buf_CdReadyReceive_t192	2D0F80	C05213 receive word	
+Str_CdReadyOld_t192	2EE218	C05213 message	
+Str_CdReadyBindErr_t192	2EE230	C05213 bind error message	
+Str_CdReadyEnded_t192	2EE250	C05213 message	
+Str_SndAddLongError_t192	2E6B68	SOUND_AddLongData error	
+Str_SndResizeError_t192	2E6E98	C04237 message	
+Str_SndStreamRange_t192	2E6BF8	C04237 message	
+Str_SndStreamLimit_t192	2E6C18	C04237 message	
+Str_SndSizeLarger_t192	2E6EC0	C04237 message	
+Word_SndMaxStreams_t192	2CE0F4	C04237 stream count	
+Tbl_SndOrigSize_t192	2CDE40	C04237 per stream words	
+Tbl_SndSize_t192	2CDF00	C04237 per stream words	
+Tbl_SndMinSize_t192	2CDFC0	C04237 per stream words	
+Tbl_SndSlotFirst_t192	2CE0A0	C04307 per slot words	
+Tbl_SndSlotSecond_t192	2CE090	C04307 per slot words	

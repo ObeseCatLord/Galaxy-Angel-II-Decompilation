@@ -4746,3 +4746,103 @@ Game_DeleteBgModel_C03358	C03358	void(gptr<void> self, u32 flags)	game/w_t185_bg
 AxlAnimUpdate	C04885	void(gptr<void> self, f32 dt)	axl/w_t185_anim.cpp	literal; name from the assert strings (axl_anim.c, AxlAnimUpdate)	
 AxlClutMgrSetRasterUsed	C04670	i32(gptr<void> self)	axl/w_t185_raster.cpp	literal; name from the assert strings (axl_clutmgr.c)	
 Sce_ExitStub_C00002	C00002	void(u64 status)	sdk/w_t185_exit.cpp	literal; jumps to Exit (C05982), does not return	
+Common_SelectViewObject_C00463	C00463	void(gptr<void> self, i64 index)	common/w_t190_small.cpp	literal; descriptive name	
+Common_ReleaseBankSlot_C01875	C01875	u32(u64 key)	common/w_t190_small.cpp	literal; descriptive name	
+Game_DestroyPanel_C03311	C03311	void(gptr<void> self, u32 flags)	common/w_t190_small.cpp	literal; descriptive name: deleting destructor over C03305	
+Axl_SetRasterTextureState_C04711	C04711	i32(u64 texture, i32 ctx)	common/w_t190_small.cpp	literal; descriptive name	
+Axl_SetRasterTextureStateModified_C04712	C04712	i32(u64 texture, i32 ctx, u32 flags, u32 filter, u32 function, u32 cc, u64 clamp)	common/w_t190_small.cpp	literal; descriptive name	
+Common_DrawColorPoints_C00523	C00523	i32(gptr<void> pointer, i32 kind, gptr<void> points, i64 count)	common/w_t190_small.cpp	literal; descriptive name	
+Common_UpdateModelMotion_C00398	C00398	void(gptr<void> self, f32 dt)	common/w_t190_small.cpp	literal; descriptive name	
+Common_ConstructObjBase_C01461	C01461	gptr<void>(gptr<void> self, u32 group, u64 handler, u32 arg)	common/w_t190_objbase.cpp	literal; descriptive name: CObjBase constructor	
+CObjBase::vfn_1	C01462	u64(gptr<void> self, u64 flags)	common/w_t190_objbase.cpp	literal; name from RTTI class CObjBase: deleting destructor	
+Game_SoundSetVoicePair_C04228	C04228	i32(u32 id, i16 first, i16 second)	common/w_t190_sound.cpp	literal; descriptive name: sound command 2	
+Game_SoundStopVoice_C04230	C04230	i32(i64 id)	common/w_t190_sound.cpp	literal; descriptive name: sound command 5	
+Game_SoundCommand2E_C04325	C04325	i32(i64 value)	common/w_t190_sound.cpp	literal; descriptive name: sound command 0x2e	
+Game_SoundResetStep_C04262	C04262	i32()	common/w_t190_sound.cpp	literal; descriptive name: sound commands 0x37 and 0x35	
+_sceCd_ncmd_prechk	C05207	i32(u64 command)	sdk/w_t190_cdvd.cpp	literal; SDK symbol database match	
+_sceCd_scmd_prechk	C05211	i32(u64 command)	sdk/w_t190_cdvd.cpp	literal; SDK symbol database match	
+Sce_MpegFlushBuffer_C05328	C05328	i32(gptr<void> decoder, u64 command)	sdk/w_t190_fs.cpp	literal; descriptive name: jump to _sceMpegFlushBuf	
+_lf_bind	C05938	i32()	sdk/w_t190_fs.cpp	literal; SDK symbol database match	
+sceFsInit	C05894	i32()	sdk/w_t190_fs.cpp	literal; SDK symbol database match	
+scePadGetDmaStr	C05174	gptr<void>(i32 port, i32 slot, u64 destination)	sdk/w_t190_pad_scream.cpp	literal; SDK symbol database match	
+Sce_ScreamPollCallbacks_C05375	C05375	i32()	sdk/w_t190_pad_scream.cpp	literal; descriptive name	
+Sce_MpegFlushBufThunk_C05307	C05307	i32(gptr<void> dec, u64 command)	sdk/w_t191_sdk.cpp	literal; descriptive name; tail jump to _sceMpegFlushBuf	
+Sce_RpcCallWordForward_C05931	C05931	i32(u32 value)	sdk/w_t191_sdk.cpp	literal; descriptive name	
+Game_SoundStreamRestart_C05062	C05062	i32(gptr<void> self)	sdk/w_t191_sdk.cpp	literal; descriptive name; passes unset t registers on	
+Game_SoundCommand49_C04362	C04362	i32()	common/w_t191_sound.cpp	literal; descriptive name	
+Game_SetKeyedFloatOfNode9D_C01867	C01867	void(u64 object, f32 value)	game/w_t191_game.cpp	cleaned; descriptive name	
+Game_SetScreamBankMatrixSource_C01872	C01872	void(gptr<void> matrix)	game/w_t191_game.cpp	literal; descriptive name	
+Game_DeleteBgModelPair_C03400	C03400	void(gptr<void> self)	game/w_t191_game.cpp	cleaned; descriptive name	
+Game_ReleaseOmakeRecord_C01044	C01044	void()	game/w_t191_game.cpp	cleaned; descriptive name	
+AdvMode_CThumbnailMaker_Construct_C04170	C04170	u32(gptr<void> self, u32 group, u32 source)	game/w_t191_adv.cpp	literal; vtable symbol AdvMode::CThumbnailMaker	
+Game_ReleaseEventModeScene_C03707	C03707	u64(gptr<void> self)	game/w_t191_adv.cpp	cleaned; descriptive name (source eventmode.cpp)	
+Game_ReleaseSceneInterfaceHandles_C03931	C03931	void(gptr<void> self)	game/w_t191_adv.cpp	cleaned; descriptive name	
+Game_SoundCommandStream_C04225	C04225	i64(u32 sound, i64 slot, u32 voice, u32 left, u32 right, u32 extra, u64 mode, u32 base, u32 bank)	common/w_t191_soundcmd.cpp	cleaned; descriptive name	
+Game_SoundCommand1E_C04247	C04247	u64(u64 id, u32 first, u32 second, u32 level, u32 last)	common/w_t191_soundcmd.cpp	cleaned; descriptive name	
+Game_SoundCommandOwnedVoices_C04269	C04269	i32(u64 owner)	common/w_t191_soundcmd.cpp	cleaned; descriptive name	
+Game_SoundSetMode_C04276	C04276	i32(u64 mode)	common/w_t191_soundcmd.cpp	cleaned; descriptive name	
+sceMpegCreate	C05240	i32(gptr<void> mpeg, u32 work, u32 size)	sdk/w_t191_mpegcreate.cpp	cleaned; SDK symbol database name	
+Sce_MpegMotionVector_C05297	C05297	void(gptr<void> dec, gptr<i32> vector, gptr<i32> dmvector, u64 hRSize, u64 vRSize, u64 dmv, u64 mvscale, u64 fullPel)	sdk/w_t191_mpegmotion.cpp	cleaned; descriptive name	
+Axl_InitGsSetupBlock_C04642	C04642	i32()	axl/w_t191_gssetup.cpp	cleaned; descriptive name	
+Sce_McInit_C05342	C05342	i32()	sdk/w_t191_mcinit.cpp	cleaned; descriptive name	
+Game_ReleaseSaveLoadScene_C01343	C01343	void(gptr<void> self)	game/w_t191_saveload.cpp	cleaned; descriptive name (source scene_saveload.cpp)	
+C04233	C04233	i32(u64 id)	common/w_t193_sound_cmd.cpp	literal; owner and symbol unknown; sound command 0xf: clears the records of a sound id and sends it	
+C04234	C04234	i32(u64 count)	common/w_t193_sound_cmd.cpp	literal; owner and symbol unknown; sound command 0x10: sets the bound of the sound ids	
+C04238	C04238	i32(i64 id, u64 size)	common/w_t193_sound_cmd.cpp	literal; owner and symbol unknown; sound command 0x52: id and size rounded up to 64	
+C04242	C04242	i32(u64 slot, i64 entry, u64 arg2, u64 arg3, u64 arg4, u64 arg5)	common/w_t193_sound_cmd.cpp	literal; owner and symbol unknown; sound command 0x13 on one of two slots	
+C04249	C04249	i32(u32 value, gptr<const char> text)	common/w_t193_sound_cmd.cpp	literal; owner and symbol unknown; sound command 0x22: a 32-bit value and a string	
+C04255	C04255	i32(i64 id, u64 value)	common/w_t193_sound_cmd.cpp	literal; owner and symbol unknown; sound command 0x74: id and non-zero 32-bit value	
+C04264	C04264	i32(i64 id, u64 value, u64 mode)	common/w_t193_sound_cmd.cpp	literal; owner and symbol unknown; sound command 0x43: id, 32-bit value, mode 0 or 1	
+C04305	C04305	i32(u32 value)	common/w_t193_sound_cmd.cpp	literal; owner and symbol unknown; sound command 0x19 with one halfword	
+C04317	C04317	i32(u32 value)	common/w_t193_sound_cmd.cpp	literal; owner and symbol unknown; sound command 0x2a with one halfword	
+C04324	C04324	i32(i64 id)	common/w_t193_sound_cmd.cpp	literal; owner and symbol unknown; sound command 0x2f with a bounded sound id	
+C04336	C04336	i32()	common/w_t193_sound_cmd.cpp	literal; owner and symbol unknown; sound command 0x3a without data	
+C04337	C04337	i32()	common/w_t193_sound_cmd.cpp	literal; owner and symbol unknown; sound command 0x3b without data	
+C05069	C05069	i32(gptr<void> obj, u64 unusedA1, u64 unusedA2, u64 arg3, u64 arg4, u64 arg5, u64 arg6, u64 arg7)	common/w_t193_sound_ring.cpp	literal; owner and symbol unknown; sends pending EE ring data to the free part of the IOP ring; a3..t3 go on to sceSdRemote	
+C05075	C05075	i32(gptr<void> obj, u64 address, u64 unusedA2, u64 unusedA3, u64 arg4, u64 arg5, u64 arg6, u64 arg7)	common/w_t193_sound_ring.cpp	literal; owner and symbol unknown; sets two address registers of a voice; t0..t3 go on to sceSdRemote	
+C01317	C01317	void(gptr<void> self)	game/w_t193_game.cpp	literal; owner and symbol unknown; releases the nodes of a scene object	
+C01479	C01479	void(gptr<void> self, u32 group)	game/w_t193_game.cpp	literal; owner and symbol unknown; constructor of the snapshot menu task (CSnapMenu vtables)	
+C03352	C03352	void(gptr<void> self)	game/w_t193_game.cpp	literal; owner and symbol unknown; texture material and motion setup of a background model	
+C07269	C07269	i32(u64 unusedA0, u32 first, u32 second, u64 unusedA3, u64 unusedT0, u64 arg5, u64 arg6, u64 arg7)	common/w_t193_voice.cpp	literal; owner and symbol unknown; steers two voices to two target addresses; a3..t3 go on to sceSdRemote; not on eigou-1	
+_dispRefImage	C05270	u64(u64 mpeg, gptr<void> request)	sdk/w_t193_mpeg.cpp	cleaned; SDK symbol database match: puts a decoded reference picture out	
+_dispRefImageField	C05271	u64(u64 mpeg, gptr<void> first, gptr<void> second)	sdk/w_t193_mpeg.cpp	cleaned; SDK symbol database match: puts a pair of field pictures out	
+Game_SoundCommand20_C04316	C04316	i32(u32 value)	common/w_t194_sound_cmd.cpp	literal; descriptive name: queues sound command 0x20 with one word under the sound lock; returns C04409 result	
+Game_SoundCommand31_C04354	C04354	i32(u32 value)	common/w_t194_sound_cmd.cpp	literal; descriptive name: sound command 0x31 with one word, also kept in a global with a byte flag	
+Game_SoundCommand1D_C04246	C04246	u32(gptr<const char> name)	common/w_t194_sound_cmd.cpp	literal; descriptive name: sound command 0x1d with the counter value and a string; returns the counter value	
+Game_SoundCommandD_C04236	C04236	i32(i64 channel, i64 flag, u32 value)	common/w_t194_sound_cmd.cpp	literal; descriptive name: sound command 0xd for one channel; -1 for a channel of 0x30 or more	
+Game_SoundCommand2B_C04251	C04251	i64(i64 channel, u32 half, u32 value)	common/w_t194_sound_cmd.cpp	literal; descriptive name: sound command 0x2b; a channel at or above the limit word prints and returns the last print result	
+Game_SoundCommand2C_C04252	C04252	i64(i64 channel, u64 bank, u32 number, u32 a3, u32 t0, u32 t1, u32 t2)	common/w_t194_sound_cmd2.cpp	literal; descriptive name: sound command 0x2c (voice start) with three refusals	
+Game_SoundCommand63_C04254	C04254	i32(i64 channel, i64 value)	common/w_t194_sound_cmd2.cpp	literal; descriptive name: sound command 0x63	
+Game_SoundCommand67_C04285	C04285	i32(i64 start, i64 end)	common/w_t194_sound_cmd2.cpp	literal; descriptive name: sound command 0x67 with an address range; -1, -2, -3 refusals	
+Game_SoundCommandC_C04232	C04232	i32(u32 first, u32 second, u32 third)	common/w_t194_sound_cmd2.cpp	literal; descriptive name: sound command 0xc with three halfwords and the reverb depth word	
+Game_SoundInitCommands_C04223	C04223	i32()	common/w_t194_sound_init.cpp	literal; descriptive name: resets the sound command state and binds the sound server RPC client	
+Game_SoundCommand72_C04300	C04300	i32(u32 first, u32 second)	common/w_t194_sound_init.cpp	literal; descriptive name: sound command 0x72 with inlined lock and unlock	
+Game_UpdateModelObject_C03353	C03353	i32(gptr<void> self, f32 dt)	game/w_t194_objects.cpp	cleaned; descriptive name: rotates a model object by its animation record and updates its clump frame	
+Game_ConstructTask_C03540	C03540	u32(gptr<void> self)	game/w_t194_objects.cpp	literal; descriptive name: constructor on CTaskBase group 0x18	
+Game_ConstructTask_C03560	C03560	gptr<void>(gptr<void> self, u32 head)	game/w_t194_objects.cpp	literal; descriptive name: constructor on CTaskBase group 0x19	
+Game_ConstructTask_C04212	C04212	gptr<void>(gptr<void> self, u32 head)	game/w_t194_objects.cpp	literal; descriptive name: constructor on CTaskBase group 0x1a	
+Game_FlipDisplay_C04649	C04649	u64()	axl/w_t194_display.cpp	literal; descriptive name: sends the buffered image and writes the GS display registers	
+Game_ResetIpuInput_C05030	C05030	i32()	sdk/w_t194_sdk.cpp	literal; descriptive name: resets the movie decoder and the toIPU DMA channel	
+Game_UpdateSpuTransferIrq_C05073	C05073	i32()	sdk/w_t194_sdk.cpp	literal; descriptive name: sound driver transfer position check for both cores	
+sceSifRebootIop	C05958	i32(gptr<const char> argument)	sdk/w_t194_sdk.cpp	literal; SDK symbol database match sceSifRebootIop	
+sceCdInit	C05212	i32(i64 mode)	sdk/w_t194_sdk.cpp	literal; SDK symbol database match sceCdInit	
+Common_SelectLightSet_C00457	C00457	void(gptr<void> self, i64 index)	game/w_t192_scene.cpp	literal; descriptive name	
+Game_DeleteSceneNodeList_C01445	C01445	void()	game/w_t192_scene.cpp	literal; descriptive name; absent on zettai	
+Game_DeleteBgModelAt_C03399	C03399	void(gptr<void> self, u64 index)	game/w_t192_scene.cpp	literal; descriptive name	
+Game_ConstructRamblingObj_C03857	C03857	void(gptr<void> self, u32 group)	game/w_t192_scene.cpp	literal; AdvMode::CRamblingObj (RTTI) constructor	
+Game_ReleaseHandleObjects_C01286	C01286	i32(gptr<void> self)	game/w_t192_scene.cpp	literal; descriptive name	
+Game_ReleaseSceneNodes_C01526	C01526	void(gptr<void> self)	game/w_t192_scene.cpp	literal; descriptive name	
+Sound_StartBlockTransfer_C05063	C05063	i32(gptr<void> self)	sdk/w_t192_lib.cpp	literal; descriptive name; passes the caller's t3 to sceSdRemote	
+sceMcMkdir	C05346	i32(u32 port, u32 slot, u64 name)	sdk/w_t192_lib.cpp	literal; SDK function, named from the mode 0x40 request and its command number	
+Libc_kill_r_C05659	C05659	i32(gptr<i32> reent, i64 pid, u64 signal)	sdk/w_t192_lib.cpp	literal; newlib _kill_r	
+Gs_KickPendingList_C04576	C04576	i32(u64 inInterrupt)	axl/w_t192_gs.cpp	literal; descriptive name	
+Axl_SetTexturePairState_C04713	C04713	i32(u64 texture0, u32 flags0, u32 filter0, u32 function0, u32 cc0, u64 clamp0, u64 texture1, u32 flags1, u32 filter1, u32 function1, u32 cc1, u64 clamp1)	axl/w_t192_gs.cpp	literal; descriptive name	
+sceCdLayerSearchFile	C05205	i32(gptr<void> file, gptr<const char> path, u32 layer)	sdk/w_t192_cdvd.cpp	literal; SDK symbol database match	
+sceCdDiskReady_old	C05213	i32(u64 mode)	sdk/w_t192_cdvd.cpp	literal; SDK symbol database match	
+Game_UpdateRamblingObj_C03913	C03913	void(gptr<void> self, f32 dt)	game/w_t192_rambling.cpp	literal; descriptive name	
+Game_SoundResizeStreamBuffer_C04237	C04237	i32(i64 stream, u64 size)	common/w_t192_sound.cpp	literal; SOUND_ResizeStreamBuffer	
+Game_SoundCommand1C_C04245	C04245	i32(u32 value0, i64 value1)	common/w_t192_sound.cpp	literal; descriptive name	
+Game_SoundCommand29_C04250	C04250	i32(u32 value0, u32 value1, u32 value2)	common/w_t192_sound.cpp	literal; descriptive name	
+Game_SoundCommand65_C04282	C04282	i32(u64 first, u64 second)	common/w_t192_sound.cpp	literal; descriptive name	
+Game_SoundCommand66_C04283	C04283	i32(u64 first, u64 second)	common/w_t192_sound.cpp	literal; descriptive name	
+Game_SoundCommand14_C04307	C04307	i32(u32 index)	common/w_t192_sound.cpp	literal; descriptive name	

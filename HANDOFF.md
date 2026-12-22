@@ -14,6 +14,42 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w52 adds 100 functions from five slices: t190 (model motion C00398, panels, `sceFsInit`, `_lf_bind`, the CD prechecks,
+sound resets), t191 (`sceMpegCreate`, the motion vector decoder, the memory card start, sound streams, the save/load scene
+release), t192 (the GS list kick, layer search, disk ready, `sceMcMkdir`, sound commands, scene releases), t193 (`_dispRefImage`
+and its field form, the sound command and ring functions) and t194 (`sceCdInit`, the SPU transfer interrupt, sound start-up,
+display set-up); their functions are the `w_t190_*` to `w_t194_*` rows of `db/names.tsv`. All 100 sources were compared with
+the listings, and every test also passes when the recompiled original runs in place of the native (see origcheck below).
+Gate scan, data address audit, five-disc binding comparison and 31,341,864 unit checks with 0 failures on runtime affa147.
+
+- **New required check, `coord/origcheck.py <tree> [disc ...]`:** runs a slice's tests twice from one binary, with the natives and
+  with the recompiled originals. A failure only with the original means the native and its test share a misreading, or the test
+  asserts something the game does not define. A failure in both is a test fault. It found most of this wave's test faults; review
+  found the two real ones (C00398's skipped matrix steps, C04238's inverted size test). It is part of the translator brief.
+- **origcheck over all landed natives** (`ORIGCHECK_ALL=1`): in progress for zettai. Older suites were not written for it, so many
+  stop on a missing fixture or loop until the time limit; judge value differences first, always from the listing.
+- **Third build lane ("quick"):** rebuilds of a slice that already has a test binary no longer wait for first builds.
+- **Not compared with the original:** a silently refused bind in C05205 (the original waits for ever in the test world);
+  the divide traps in C05069; the heap release line numbers in C01343 (read against all five listings instead).
+- **Callbacks without a native:** `sceMpegCreate` stores zettai 0x24f390 (+0x24) and 0x24f3b8 (+0x30) in the decoder record.
+- **Pad functions the runtime replaces (decide by about 90%):** the recompiled program does not contain the SDK code of 13 pad
+  functions; it calls the runtime's own pad code: scePadInit (C05167), PortOpen (C05172), PortClose (C05173), Read (C05175),
+  GetState (C05176), GetReqState (C05178), InfoAct (C05179), InfoMode (C05180), SetMainMode (C05181), SetActDirect (C05182),
+  SetActAlign (C05183), InfoPressMode (C05185), EnterPressMode (C05186). A literal native would bypass that code and could
+  break controller input. They are on `coord/hold.tsv`, and about 660 other functions wait behind them. Likely answer: thin
+  natives that forward to the runtime's pad functions. `scePadInit2` and `scePadSetDmaCallback` are ordinary recompiled code.
+- **Set aside:** C05528 (`__sjthrow`) loads the stack and frame pointers from a saved context and jumps into another function's
+  handler; natives have no mechanism for that transfer.
+- **Second function in a range:** the RPC call request handler at +0x150 of C05874 (zettai 0x2733a0) is translated and tested as
+  `Sce_RpcRequestCall_C05874`, but has no names row or registered address, so the game does not use it yet.
+- **Uncounted pieces seen:** zettai 0x100250, 0x1e0d98, 0x1e0da8, 0x153c40, 0x231800, 0x24b750, 0x25cdc0, 0x10bd00, 0x24a8a0 (behind
+  C05174), 0x24c5d0 (behind C05211), 0x212920 (behind C04300; no static caller found for these three), 0x246088 and 0x246090
+  (behind C05075).
+- **Frontier after this wave:** 4,847 of 7,380 functions are native (65.7%); 688 more reach 75%. Also stuck: C05967 and what waits
+  for it, C05528, the INTC_STAT fix (C05794, C05795) and the mutual pair C00542/C00585.
+
+## Previous offline integration
+
 Wave w51 adds 98 functions from five slices: t185 (the sound command group C04224/C04231/C04241, the task base constructor and
 destructor, the two animation updates, `sceSdRemote`, `sceSifBindRpc`, the CLUT manager's raster use, the exit stub), t186
 (clump and scene releases, `sceMpegReset`, the IPU colour conversion, timer set-up, light matrices), t187 (`sceSifInitRpc`,
@@ -2029,10 +2065,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 4747 of 7380 (64.32%) |
-| Native code bytes | 40.58% |
+| Native functions | 4847 of 7380 (65.68%) |
+| Native code bytes | 42.42% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w51 (98 functions: sound command group, task base, animation updates, memory card and SIF RPC calls, releases and draws), 2026-12-22 |
+| Last merged wave | w52 (w52: 100 functions (t190-t194: sceMpegCreate, sceFsInit, sceCdInit, sound commands, model motion, GS list kick), all compared with the recompiled originals), 2026-12-22 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

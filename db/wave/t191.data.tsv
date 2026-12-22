@@ -1,0 +1,60 @@
+name	zettai_addr	note	override
+Word_SndCmd_t191	2ce3e4	pending IOP sound command number, -1 none	
+Word_SndCmdCount_t191	2ce3e0	halfwords queued for the pending command	
+Half_SndCmdFull_t191	2ce120	halfword: the command buffer is full	
+Buf_SndCmdData_t191	7ec200	halfwords of the pending command	
+Str_SndStartError_t191	2e6980	C04362 diagnostic	
+Str_SndStartPrevious_t191	2e69a8	C04362 diagnostic (command)	
+Str_SndStartMustEnd_t191	2e69d0	C04362 diagnostic	
+Str_SndAddOver_t191	2e6b68	C04362 buffer-full diagnostic	
+Str_SndAddFull_t191	2e6b38	C04362 buffer-full diagnostic	
+Heap_Default_t191	2b6420	default heap object passed to C00022 / C00024	
+Vtbl_ThumbA_t191	2d65d0	C04170 vtable at +8	
+Vtbl_ThumbB_t191	2d6610	C04170 vtable at +0x24	
+Vtbl_ThumbC_t191	2d65f8	C04170 vtable at +0x2c	
+Str_ThumbName_t191	2e6508	C04170 allocation name	
+Str_ThumbFile_t191	2e64f0	C04170 source file game/adv/thumbnail.cpp	
+Word_HandleTable_t191	2b64c0	lazily built handle table pointer	
+Word_HandleNone_C03707_t191	7eb960	the no-handle value of C03707	
+Str_EventModeFile_t191	2e5468	source file game/adv/eventmode.cpp	
+Word_InterfaceMgr_t191	2d481c	interface manager pointer	
+Word_HandleNone_C03931_t191	7eb988	the no-handle value of C03931	
+Word_OmakeRecord_t191	2bceac	C01044 singleton pointer	
+Word_OmakeSaved_t191	7eb398	value C01044 stores to the record's object +0x10	
+Str_SndAddOver2_t191	2e6b20	single-push buffer-full diagnostic	
+Word_SndVoiceOwner_t191	2ce250	0x30 words: command id that owns each voice	
+Buf_SndVoiceState_t191	2ce130	0x30 bytes: voice state	
+Half_SndVoiceVolumeA_t191	7edde8	halfword pushed by C04269, word read by C04225	
+Half_SndVoiceVolumeB_t191	7eddec	halfword pushed by C04269, word read by C04225	
+Obj_SndMode_t191	2cec40	sound mode record: +0x10 state, +0x14 ready, +0x18 mode	
+Str_SndModeBusy_t191	2e7c90	C04276 diagnostic	mugen-2=2e9930
+Str_SndModeNotReady_t191	2e7cb0	C04276 diagnostic	mugen-2=2e9950
+Str_SndModeBad_t191	2e7cd0	C04276 diagnostic (mode)	mugen-2=2e9970
+Word_SndStreamCount_t191	2ce0f4	number of streams	
+Buf_SndStreamBusy_t191	2cdd50	byte per stream	mugen-1=2ea350,mugen-2=2cf850,eigou-1=2f8450,eigou-2=2eb410
+Buf_SndStreamVoice_t191	2ce160	byte per voice: its stream	
+Half_SndStreamCommand_t191	2cdcf0	halfword per stream	
+Buf_SndStreamState_t191	7ed708	byte per stream	
+Buf_SndStreamFlag_t191	7ed7c8	byte per stream	
+Word_SndStreamSlot_t191	7edc40	word per stream	
+Str_SndNoStream_t191	2e6ba0	C04225 diagnostic	
+Str_SndNoStream2_t191	2e6bb8	C04225 diagnostic	
+Str_SndStreamRange_t191	2e6bd8	C04225 diagnostic	
+Str_SndStreamNumber_t191	2e6bf8	C04225 diagnostic (stream)	
+Str_SndStreamRange2_t191	2e6c18	C04225 diagnostic	
+GsSetupBlock_t191	7f8f40	GS set-up block C04642 fills and sends	
+Word_McSemaphore_t191	2d1bd4	sceMc command semaphore id	
+Word_McTimerSemaphore_t191	2d1bd8	sceMc timer semaphore id	
+Word_McThread_t191	2d1bdc	thread started by C05366	
+Sif_McClient_t191	827080	sceMc RPC client	
+Buf_McSend_t191	827100	sceMc RPC send buffer	
+Buf_McReceive_t191	828640	sceMc RPC receive buffer	
+Str_McSemaName_t191	2eea48	semaphore name	mugen-1=30c1e8,mugen-2=2f06e8,eigou-1=31aa58,eigou-2=30d678
+Str_McTimerName_t191	2eea58	semaphore name	mugen-1=30c1f8,mugen-2=2f06f8,eigou-1=31aa68,eigou-2=30d688
+Str_McBindError_t191	2eea70	C05342 diagnostic	mugen-1=30c210,mugen-2=2f0710,eigou-1=31aa80,eigou-2=30d6a0
+Str_McBindTimeout_t191	2eea88	C05342 diagnostic	mugen-1=30c228,mugen-2=2f0728,eigou-1=31aa98,eigou-2=30d6b8
+Str_McServerOld_t191	2eeaa8	C05342 diagnostic	mugen-1=30c248,mugen-2=2f0748,eigou-1=31aab8,eigou-2=30d6d8
+Str_McModuleOld_t191	2eead0	C05342 diagnostic	mugen-1=30c270,mugen-2=2f0770,eigou-1=31aae0,eigou-2=30d700
+Str_SaveLoadFile_t191	2de158	source file game/scene_saveload.cpp	mugen-1=2faca8,mugen-2=2dfd08,eigou-1=309098,eigou-2=2fbfb8
+Str_MpegWorkSmall_t191	2ee4d8	sceMpegCreate: work area too small	mugen-1=30bc78,mugen-2=2f0178,eigou-1=31a4e8,eigou-2=30d108
+Str_MpegWorkAlign_t191	2ee488	sceMpegCreate: decoder not 64-byte aligned	mugen-1=30bc28,mugen-2=2f0128,eigou-1=31a498,eigou-2=30d0b8

@@ -1,0 +1,58 @@
+name	zettai_addr	note	override
+Vtbl_ObjBaseA_t190	2D4BB8	C01461/C01462 vtable word +8	
+Vtbl_ObjBaseB_t190	2D4BF8	vtable word +0x24	
+Vtbl_ObjBaseC_t190	2D4BE0	vtable word +0x2c	
+Obj_PointTables_t190	2DA3B8	C00523 tables: +0x10 primitive words, +0x30 minimum counts	
+Word_SndValueLimit_t190	2CE0F4	C04325 upper bound of the value	
+Word_SndPairOutA_t190	7EDDE8	C04228 first output of Common_StorePairScaled	
+Word_SndPairOutB_t190	7EDDEC	C04228 second output	
+Buf_SndVoiceMap_t190	2CE160	C04230 byte table cleared with -1	
+Buf_SndVoiceState_t190	7ED708	C04230 byte table set to 3	
+Byte_SndResetMode_t190	2CE0D0	C04262 byte	
+Byte_SndResetArg_t190	2CE0D1	C04262 byte	
+Byte_SndResetSkip_t190	2CE0D2	C04262 byte	
+Word_SndResetSaved_t190	2CE430	C04262 word	
+Word_SndResetResult_t190	2CE42C	C04262 word	
+Word_SndResetValue_t190	2CDC10	C04262 returned word	
+Str_SndResetStart_t190	2E76F8	C04262 message	
+Str_SndResetAgain_t190	2E7740	C04262 message	
+Str_SndResetWarnA_t190	2E7778	C04262 message	
+Str_SndResetWarnB_t190	2E77A8	C04262 message	
+Word_CdNcmdSema_t190	2CFDA8	C05207 semaphore id	
+Word_CdScmdSema_t190	2CFDAC	C05211 semaphore id	
+Word_CdDebug_t190	2CFD90	C05207/C05211 debug level	
+Word_CdNcmdNumber_t190	2CFD9C	C05207 current command	
+Word_CdScmdNumber_t190	2CFD98	C05211 current command	mugen-1=2ec398,mugen-2=2d1898,eigou-1=2fa498,eigou-2=2ed458
+Word_CdNcmdBound_t190	2CFDBC	C05207 negative until bound	
+Word_CdScmdBound_t190	2CFDD4	C05211 negative until bound	
+Sif_ClientCdNcmd_t190	2D0F50	C05207 RPC client	
+Sif_ClientCdScmd_t190	2D1900	C05211 RPC client	
+Str_CdNcmdBusy_t190	2EE148	C05207 message	
+Str_CdNcmdBind_t190	2EE170	C05207 message	
+Str_CdScmdBusy_t190	2EE1A8	C05211 message	mugen-1=30b948,mugen-2=2efe48,eigou-1=31a1b8,eigou-2=30cdd8
+Str_CdScmdBind_t190	2EE1D0	C05211 message	mugen-1=30b970,mugen-2=2efe70,eigou-1=31a1e0,eigou-2=30ce00
+Word_FsCmdPair_t190	833C00	C05894 two words cleared; command handler 0x13 data	
+Buf_FsCmdData_t190	833BC0	C05894 command handler 0x11 data	
+Sif_ClientFs_t190	833B80	sceFsInit RPC client	
+Word_FsSema_t190	2D25C8	C05894 semaphore id	
+Table_FsIob_t190	833980	32 entries of 16 bytes	
+Buf_FsInitReceive_t190	8330C0	C05894 receive buffer	
+Buf_FsInitSend_t190	832440	C05894 two buffer pointers sent	
+Buf_FsInitArea_t190	833100	C05894 first pointer sent	
+Word_FsInitReply_t190	833BA8	C05894 copy of the first reply word	
+Word_FsInitDone_t190	2D25BC	C05894 set to 1	
+Word_FsInitVersion2_t190	2D25C0	C05894 second reply word == 2	
+Word_LfBound_t190	2D25D8	C05938 negative until bound	
+Sif_ClientLf_t190	834040	C05938 RPC client	
+Buf_LfReceive_t190	833E40	C05938 receive buffer	
+Word_LfReply_t190	834068	C05938 copy of the reply word	
+Word_ScreamBatchDone_t190	4E640C	C05375 gp-0x7fe4	
+Ptr_ScreamBatchCallback_t190	4E643C	C05375 gp-0x7fb4	
+Dword_ScreamBatchData_t190	4E6440	C05375 gp-0x7fb0	
+Word_ScreamHold_t190	4E6434	C05375 gp-0x7fbc	
+Word_ScreamLoadPending_t190	4E6438	C05375 gp-0x7fb8	
+Ptr_ScreamRecords_t190	4E6420	C05375 gp-0x7fd0 two record array pointers	
+Word_ScreamBatchArg_t190	82B004	C05375 argument of the batch callback	
+Word_ScreamLoadResult_t190	82FA80	C05375 -1 while the load runs	
+Ptr_ScreamLoadCallback_t190	2D1CE0	C05375 callback and +8 data	
+Ptr_PadDmaTable_t190	825790	C05174 per port/slot table	
