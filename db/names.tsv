@@ -4440,3 +4440,59 @@ AxlAxoGetFrameParam	C04912	i32(u64 self, u64 index, u64 out00, u64 out04, u64 ou
 AxlAxoGetMaterialParam	C04914	i32(u64 self, u64 index, u64 out00, u64 out04, u64 color08, u64 color18, u64 color28, u64 out38, gptr<u32> out3c, gptr<u32> out40)	axl/w_t162_axo.cpp	cleaned: assertion string	
 _PlgDefGetPacketSize	C04931	u32(u64 count)	axl/w_t162_plg.cpp	cleaned: assertion string	
 _PlgMultiTexGetPacketSize	C04951	u32(u64 count)	axl/w_t162_plg.cpp	cleaned: assertion string	
+Axl_FixedMemPoolCreate	C04823	void(gptr<void> pool, gptr<void> allocator, i32 size, i32 count)	axl/w_t171_pool.cpp	literal; descriptive name (axl_mempool.c, allocation name AxlFixedMemPool)	
+Axl_FixedMemPoolDestroy	C04824	void(gptr<void> pool)	axl/w_t171_pool.cpp	literal; descriptive name (axl_mempool.c)	
+Axl_AddDataPacket_C04599	C04599	void(u32 word1, gptr<const void> data, u64 size, u32 word2)	axl/w_t171_packet.cpp	literal; descriptive name (axl_pkt.c; the assert string AxlPktSetCurrentPointer names the inlined setter)	
+Axl_FlushObjectPacket_C04735	C04735	u64(gptr<void> object, u64 renderer)	axl/w_t171_packet.cpp	literal; descriptive name	
+Axl_FinishDeferredPacket_C04842	C04842	void()	axl/w_t171_packet.cpp	literal; descriptive name	
+Axl_SubmitTex2Regs_C04953	C04953	i32(u64 first, u64 second, u64 flag, f32 value)	axl/w_t171_packet.cpp	literal; descriptive name (GS registers 0x16 and 0x17)	
+Axl_DrawRectSprite_C04660	C04660	void(i32 x, i32 y, i32 w, i32 h, u32 r, u32 g, u32 b, u32 a, u32 unk_s8, u32 flagA, u32 flagB)	axl/w_t171_packet.cpp	cleaned; descriptive name	
+Gs_SetScissor	C04635	i32(u64 ctx, u32 a, u32 b, u32 c, u32 d)	axl/w_t171_gs.cpp	literal; descriptive name (GS register 0x40 SCISSOR_1)	
+AxlClumpUpdateFrame	C04856	i32(gptr<void> clump, gptr<f32> matrix)	axl/w_t171_gs.cpp	literal; assert function name in axl_clump.c	
+Axl_SetRenderParam_C04723	C04723	u64(u64 id, u64 data)	axl/w_t171_params.cpp	cleaned; descriptive name	
+Axl_LoadRasters_C04668	C04668	i32(gptr<u32> rasters, i64 count)	axl/w_t171_tex.cpp	literal; descriptive name	
+AxlRasterDestroy	C04672	i32(gptr<void> raster)	axl/w_t171_tex.cpp	literal; assert function name	
+AxlTexMgrInit	C04676	i32(i32 textures, i64 begin, i64 end, i64 clutPages, u64 work, u64 allocator)	axl/w_t171_tex.cpp	cleaned; name from the string it prints	
+AxlTexCreateFromAGI	C04687	gptr<void>(gptr<void> image, u64 name, u64 copy, u64 allocator)	axl/w_t171_agi.cpp	cleaned; name from the string it reports	
+Axl_CopyRecordToPacket_C04783	C04783	gptr<void>()	axl/w_t172_copy.cpp	literal; descriptive; tail call	
+Axl_CopyRecordToPacket_C04786	C04786	gptr<void>()	axl/w_t172_copy.cpp	literal; descriptive; tail call	
+Axl_CopyRecordToPacket_C04799	C04799	gptr<void>()	axl/w_t172_copy.cpp	literal; descriptive; tail call	
+Gs_SetScissorValue	C04633	i32(u64 ctx, u64 value)	axl/w_t172_gs.cpp	literal; descriptive (GS register 0x40/0x41)	
+Gs_SetClamp	C04638	i32(u32 ctx, u64 value)	axl/w_t172_gs.cpp	literal; descriptive (GS register 8/9)	
+Axl_SubmitGsStatePacket_C04663	C04663	void()	axl/w_t172_gs.cpp	literal; descriptive	
+Axl_SetTextureRegisters_C04689	C04689	i32(gptr<void> self, u32 ctx)	axl/w_t172_gs.cpp	cleaned; descriptive	
+Axl_EndPacketRecord_C04605	C04605	gptr<void>(u64 writeTag, u64 mode)	axl/w_t172_packet.cpp	literal; descriptive; inlined AxlPktSetCurrentPointer assert	
+AxlPlgSkinBoneMatrixBegin	C04976	u32(u64 count)	axl/w_t172_packet.cpp	literal; assert name	
+Axl_AllocTexture_C04708	C04708	gptr<void>(gptr<const char> name, u64 kind, u64 width, u64 height)	axl/w_t172_tex.cpp	cleaned; descriptive; jump table read on all discs	
+Axl_RunObjectCallbacks_C04840	C04840	void(u64 object, u64 override)	axl/w_t172_object.cpp	literal; descriptive; jalr	
+AxlAnimCreate	C04883	gptr<void>(gptr<void> clump, u64 allocator)	axl/w_t172_anim.cpp	literal; assert name; jalr	
+AxlClumpClone	C04846	gptr<void>(u64 clump, gptr<void> allocator)	axl/w_t172_clone.cpp	cleaned; assert name; jalr	
+Axl_BuildClumpFromModel_C04845	C04845	gptr<void>(gptr<void> model, gptr<void> allocator)	axl/w_t172_load.cpp	cleaned; descriptive; jalr	
+Game_GetRingSpansForward_C05098	C05098	i32(gptr<void> self, gptr<u32> first, gptr<u32> firstSize, gptr<u32> second, gptr<u32> secondSize)	common/w_t173_small.cpp	literal; tail forward	
+Common_FreeScreamPoolBlock_C00920	C00920	void(gptr<void> p)	common/w_t173_small.cpp	literal; descriptive name	
+Common_InitScreamPool_C00917	C00917	void()	common/w_t173_small.cpp	literal; descriptive name	
+sceCdSync	C05209	i32(u64 mode)	sdk/w_t173_sce.cpp	cleaned; SDK symbol database match	
+sceCdSyncS	C05210	i32(u64 mode)	sdk/w_t173_sce.cpp	cleaned; SDK symbol database match	
+Game_InitIpuFeed_C05011	C05011	i32()	sdk/w_t173_sce.cpp	literal; descriptive name	
+StartThread	C05827	i32(u64 id, u64 arg)	sdk/w_t173_sce.cpp	literal; SDK symbol database match	
+Common_ResizeTextureHeap_C00298	C00298	i32(gptr<void> self, u64 size)	common/w_t173_heap.cpp	cleaned; descriptive name	
+Common_RefFontTexture_C00275	C00275	i32()	common/w_t173_heap.cpp	literal; descriptive name from the string font_tex	
+Axl_CloseSpriteBatch_C04551	C04551	void()	axl/w_t173_batch.cpp	literal; descriptive name	
+Common_FlushRenderQueues_C00424	C00424	i32(gptr<void> self)	common/w_t173_lists.cpp	cleaned; descriptive name	
+Common_ReleaseCgNode_C00549	C00549	void(gptr<void> self, gptr<void> node)	common/w_t173_lists.cpp	cleaned; common/cgman.cpp, descriptive name	
+l_CloneClump	C00639	gptr<void>(gptr<void> src, gptr<void> dst)	common/w_t173_clone.cpp	cleaned; l_CloneClump from the assertion	
+Game_DrawFadeRing_C04176	C04176	void(u32 color, f32 x, f32 y, f32 radius, f32 thickness, f32 scale)	game/w_t173_ring.cpp	cleaned; descriptive name	
+Axl_SubmitTransformPacket_C04555	C04555	i32(u64 src)	axl/w_t174_packet.cpp	literal; descriptive name (t174)	
+Axl_BeginObjectPacket_C04556	C04556	void()	axl/w_t174_packet.cpp	literal; descriptive name (t174)	
+Common_FillRect_C00301	C00301	void(i32 x, i32 y, i32 w, i32 h, u32 color)	common/w_t174_draw.cpp	literal; descriptive name (t174)	
+Common_DrawFadeOverlay_C00710	C00710	void(gptr<void> obj)	common/w_t174_draw.cpp	literal; descriptive name (t174)	
+Common_DrawClumpOpaqueAtomics_C00433	C00433	void(u64 a0, u64 a1, u64 a2)	common/w_t174_draw.cpp	literal; descriptive name (t174)	
+Common_DrawClumpBlendedAtomics_C00434	C00434	void(u64 a0, u64 a1)	common/w_t174_draw.cpp	literal; descriptive name (t174)	
+Common_UploadClippedTiles_C00470	C00470	void(u32 unused, u32 dbp, u32 source)	common/w_t174_draw.cpp	literal; descriptive name (t174)	
+Common_ResumeIpuFeed_C00477	C00477	void()	common/w_t174_draw.cpp	literal; descriptive name (t174)	
+Common_RegisterMsFileName_C00148	C00148	i32(gptr<const char> name, i32 create, gptr<u32> handle)	common/w_t174_file.cpp	literal; descriptive name (t174)	
+Common_FileCacheAlloc_C00205	C00205	gptr<void>(gptr<const char> name, i32 size, i64 pitch)	common/w_t174_file.cpp	literal; descriptive name (t174)	
+Game_WriteTextureRegisters_C01619	C01619	i32(gptr<void> self, u32 base)	game/w_t174_game.cpp	literal; descriptive name (t174)	
+Game_LoadRecordSettings_C02070	C02070	void(gptr<void> self, gptr<CIdxRead> idx)	game/w_t174_game.cpp	literal; descriptive name (t174)	
+Game_FindNamedTextureMaterial_C03350	C03350	gptr<void>(u64 clump, gptr<u32> outIndex)	game/w_t174_game.cpp	literal; descriptive name (t174)	
+Game_FindTextureMaterialByName_C03911	C03911	void(u64 clump, gptr<const char> name, gptr<u32> outMaterial, gptr<u32> outIndex)	game/w_t174_game.cpp	literal; descriptive name (t174)	

@@ -14,6 +14,28 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w48 adds 56 functions from four slices of 14: t171 (packet pools, render parameters, texture manager and AGI loader),
+t172 (GS registers and state packets, texture allocation, clump load and copy, create animation), t173 (render queues,
+texture heap, CG node release, `l_CloneClump`, CD sync, `StartThread`, IPU feed) and t174; their functions are the
+`w_t171_*` to `w_t174_*` rows of `db/names.tsv`. All 56 sources were compared with the zettai listing and with the
+differences between discs. Gate scan, data address audit, five-disc binding comparison and 31,058,403 unit checks with
+0 failures on runtime affa147.
+
+- **Typed arguments were ignored in three wrappers:** C00028, C00229 and C00878 (`w_call_i1.cpp`) read a0.. from the
+  registers whenever a context existed, also when called by name from C++. Fixed with `ga2/native_entry.h`; the new tests
+  point the registers at a decoy object. The other files with an `if (!ctx)` arm were checked and tell the two kinds of
+  call apart, except C05688 (`w_printf_exponent.cpp`), which stays on the register-only list below.
+- **Name:** C04633 is `Gs_SetScissorValue` (takes the packed value); C04635 is `Gs_SetScissor` (four operands).
+- **Runtime question (batch with INTC_STAT):** `_StartThread` returns 0 in the test runtime. Check what a real kernel
+  returns; C05827 `StartThread` passes it through.
+- **Arms checked only against the listing:** C04687's copied palette data, 24-bit and 4-bit sizes and most page-count modes;
+  C04823's wrapping size * count; the assertion arms of C04846, C04845 and C04883 that normal state cannot reach; missing
+  model chunks of C04845 other than CBBX; the index assertions of C03350, C03911 and C00639 (zettai, mugen-2); C00477's
+  real park and wake; a failing second allocator install in C00298; more than one turn of the CD sync waits.
+- **Debt:** `t171ReleaseBlockRange` passes arguments to C04686 through guest registers and restores ctx->pc by hand.
+
+## Previous offline integration
+
 Wave w47 adds 81 functions from six slices: t165, t166, t167 (14 each), t168 (13), t169 (14, the hardware pilot: IPU and
 DMA controller) and t170 (12 that had been blocked: `sceGsSyncPath`, `cbTimerHandler`, `_ch4dma`, `mceDecEccAll`, the VIF1 tag
 interrupt, the cockpit camera, matrix to quaternion); their functions are the `w_t165_*` to `w_t170_*` rows of
@@ -1905,10 +1927,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 4441 of 7380 (60.18%) |
-| Native code bytes | 35.16% |
+| Native functions | 4497 of 7380 (60.93%) |
+| Native code bytes | 36.44% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w47 (81 natives from six slices (t165-t170), including the push-apart fix), 2026-12-21 |
+| Last merged wave | w48 (56 natives from four slices (t171-t174), including the clump loader, and typed arguments for three wrappers), 2026-12-21 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

@@ -1,0 +1,43 @@
+name	zettai_addr	note	override
+Pool_Scream_t173	838aa0	fixed memory pool C00917 initialises and C00920 frees into	
+Word_PoolMemory_t173	2badf4	heap block C00917 gives the pool	
+Word_CdVerbose_t173	2cfd90	message level sceCdSync and sceCdSyncS test	
+Word_CdBusy_t173	2cfdb4	busy word sceCdSync waits on	
+Obj_CdNCmdClient_t173	2d0f50	RPC client sceCdSync polls	
+Obj_CdSCmdClient_t173	2d1900	RPC client sceCdSyncS polls	
+Str_CdNCmdWait_t173	2ee188	'N cmd wait'	
+Str_CdSCmdWait_t173	2ee198	'S cmd wait'	
+Heap_t173	2b6420	default heap C00298 frees into and allocates from	
+Str_HeapFile_t173	2d9bd0	source file name C00298 passes to the heap	
+Str_HeapName_t173	2d9c00	allocation name C00298 passes to C00022	
+Str_HeapTag_t173	2d9c08	tag C00298 passes to C00012	
+Word_FontRefs_t173	2b6540	reference count of the font texture	
+Word_FontBlock_t173	2b653c	texture block of the font texture	
+Str_FontTex_t173	2d9b58	'font_tex'	
+Word_FontTexture_t173	4e9280	entry C04688 created for font_tex	
+Tbl_FontClut_t173	4e9240	16 colour words of the font CLUT	
+Obj_NodePool_t173	2b6490	entry pool C00549 pushes releases to	
+Word_CgAllocator_t173	2b6688	allocator object of common/cgman.cpp	
+Pool_CgNodes_t173	2b6690	fixed memory pool of CG nodes	
+Str_CgManFile_t173	2da290	source file name of common/cgman.cpp	
+Obj_SpriteObject_t173	2cee60	object C04551 requires Axl_GetObjectPtr to return	
+Word_BatchPacket_t173	2ceedc	packet object pointer of the open batch	
+Word_BatchMark_t173	2ceee0	packet cursor saved where the batch header goes	
+Word_BatchCount_t173	2ceee4	element count of the open batch	
+Word_BatchOpen_t173	2ceee8	set while a batch is open	
+Str_CloneAssertFmt_t173	2db7d0	assertion format of the clump clone	
+Str_CloneFile_t173	2dba10	source file of the clump clone	
+Str_CloneFunc_t173	2dbab0	l_CloneClump	mugen-1=2f82c0,eigou-1=306540,eigou-2=2f93c0
+Str_CloneExprSrc_t173	2dbac0	source clump assertion	mugen-1=2f82d0,eigou-1=306550,eigou-2=2f93d0
+Str_CloneExprDst_t173	2dbad8	destination assertion	mugen-1=2f82e8,eigou-1=306568,eigou-2=2f93e8
+Str_CloneExprDstFrame_t173	2dbae8	destination frame list assertion	mugen-1=2f82f8,eigou-1=306578,eigou-2=2f93f8
+Str_CloneExprNode_t173	2dbb10	destination node assertion	
+Str_MatFile_t173	2db7f0	source file of the material accessor (zettai, mugen-2)	mugen-1=0,eigou-1=0,eigou-2=0
+Str_MatFunc_t173	2db8c8	material accessor name (zettai, mugen-2)	mugen-1=0,eigou-1=0,eigou-2=0
+Str_MatExprClump_t173	2db828	clump assertion of the accessor (zettai, mugen-2)	mugen-1=0,eigou-1=0,eigou-2=0
+Str_MatExprList_t173	2db8e0	list assertion of the accessor (zettai, mugen-2)	mugen-1=0,eigou-1=0,eigou-2=0
+Str_MatExprIndex_t173	2db900	index assertion of the accessor (zettai, mugen-2)	mugen-1=0,eigou-1=0,eigou-2=0
+Str_MatIndexFmt_t173	2db858	format of the index assertion (zettai, mugen-2)	mugen-1=0,eigou-1=0,eigou-2=0
+Str_MatIndexValuesFmt_t173	2db920	second line of the index assertion (zettai, mugen-2)	mugen-1=0,eigou-1=0,eigou-2=0
+Str_MatIndexEndFmt_t173	2db8c0	third line of the index assertion (zettai, mugen-2)	mugen-1=0,eigou-1=0,eigou-2=0
+Word_RingFarDistance_t173	2e6568	starting minimum of the corner distances (FLT_MAX)	

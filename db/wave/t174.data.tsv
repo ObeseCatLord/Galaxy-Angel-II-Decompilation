@@ -1,0 +1,39 @@
+name	zettai_addr	note
+Obj_PktBlock_t174	7f8ca0	packet block C04555 submits (Sce_Copy64Bytes destination at +0x10)
+Obj_BeamObj_t174	2cee60	object pointer C04556 compares the current object with
+Ptr_BeamPacket_t174	2ceedc	pointer to the Sce packet C04556 opens
+Word_BeamStart_t174	2ceee0	write position C04556 saves before reserving 0x14 bytes
+Word_BeamCount_t174	2ceee4	word C04556 clears
+Word_BeamOpen_t174	2ceee8	flag C04556 sets while the packet is open
+Word_FeedThread_t174	2b666c	thread id C00477 wakes
+Word_FeedEnd_t174	2b6674	end value C00477 hands Game_SetIpuFeedEnd_C05036
+Word_FeedState_t174	2b667c	state word C00477 switches on
+Word_FeedPending_t174	2b6680	pending flag C00477 clears in state 3
+Obj_UploadClip_t174	2cfa28	state block C00470 reads its size and clip words from
+Obj_MsNameTable_t174	4e88a8	16 entries of 0x84 bytes: name, handle at +0x80 (C00148)
+Obj_CacheHeap_t174	4e90e8	file cache: heap +0, newest +4, oldest +8 (C00205)
+Str_FcacheFile_t174	2d93b0	__FILE__ of common/fcache.c
+Str_FcacheName_t174	2d93c0	allocation name C00205 passes
+Str_SectionA_t174	2e0fa0	C02070 first section
+Str_SectionB_t174	2e0fb8	C02070 second section
+Str_SectionC_t174	2e0fd8	C02070 third section
+Str_SectionD_t174	2e0ff8	C02070 fourth section
+Str_MatFmt_t174	2e4bd8	C03350 assertion format
+Str_MatFile_t174	2e4bf8	C03350 assertion file (axl_clump.h)
+Str_MatFunc_t174	2e4bc0	C03350 assertion function (AxlClumpGetMatTex)
+Str_MatExprClump_t174	2e4c18	C03350 first expression
+Str_MatExprArray_t174	2e4c28	C03350 second expression
+Str_MatWarnFmt_t174	2e4c48	C03350 third format
+Str_MatExprIndex_t174	2e4c68	C03350 third expression
+Str_MatIndexFmt_t174	2e4c88	C03350 index/count message
+Str_MatEnd_t174	2e4cb0	C03350 last message
+Str_MatTexName_t174	2e4cb8	texture name C03350 looks for
+Str_Mat2Fmt_t174	2e5ac8	C03911 assertion format
+Str_Mat2File_t174	2e5ae8	C03911 assertion file (axl_clump.h)
+Str_Mat2Func_t174	2e5ab0	C03911 assertion function
+Str_Mat2ExprClump_t174	2e5b08	C03911 first expression
+Str_Mat2ExprArray_t174	2e5b18	C03911 second expression
+Str_Mat2WarnFmt_t174	2e5b38	C03911 third format
+Str_Mat2ExprIndex_t174	2e5b58	C03911 third expression
+Str_Mat2IndexFmt_t174	2e5b78	C03911 index/count message
+Str_Mat2End_t174	2e5ba0	C03911 last message

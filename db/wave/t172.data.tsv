@@ -1,0 +1,52 @@
+name	zettai_addr	note	override
+Pkt_2cf4a0_t172	2cf4a0	record copied by C04799	mugen-1=2ebaa0,mugen-2=2d0fa0,eigou-1=2f9ba0,eigou-2=2ecb60
+Pkt_2cf5f0_t172	2cf5f0	record copied by C04783	mugen-1=2ebbf0,mugen-2=2d10f0,eigou-1=2f9cf0,eigou-2=2eccb0
+Pkt_2cf630_t172	2cf630	record copied by C04786	mugen-1=2ebc30,mugen-2=2d1130,eigou-1=2f9d30,eigou-2=2eccf0
+Word_2cf93c_t172	2cf93c	skin packet cursor written by C04976	mugen-1=2ebf3c,mugen-2=2d143c,eigou-1=2fa03c,eigou-2=2ecffc
+Str_SkinAssertFormat_t172	2ed370	assert format C04976	mugen-1=30ab10,mugen-2=2ef010,eigou-1=319380,eigou-2=30bfa0
+Str_SkinAssertFile_t172	2ed660	file name C04976	mugen-1=30ae00,mugen-2=2ef300,eigou-1=319670,eigou-2=30c290
+Str_SkinAssertFunction_t172	2ed678	function name C04976	mugen-1=30ae18,mugen-2=2ef318,eigou-1=319688,eigou-2=30c2a8
+Str_SkinAssertExpression_t172	2ed698	expression C04976	mugen-1=30ae38,mugen-2=2ef338,eigou-1=3196a8,eigou-2=30c2c8
+Str_TexErrorFormat_t172	2ea2d0	ERROR prefix C04708	mugen-1=307a70,mugen-2=2ebf70,eigou-1=3162e0,eigou-2=308f00
+Str_TexAllocName_t172	2eaaf8	name in the C04708 messages	mugen-1=308298,mugen-2=2ec798,eigou-1=316b08,eigou-2=309728
+Str_TexNoBlockMessage_t172	2eab10	no block message C04708	mugen-1=3082b0,mugen-2=2ec7b0,eigou-1=316b20,eigou-2=309740
+Str_TexNoEntryMessage_t172	2ea838	no entry message C04708	mugen-1=307fd8,mugen-2=2ec4d8,eigou-1=316848,eigou-2=309468
+Str_AnimAllocFile_t172	2ec288	file name C04883	mugen-1=309a28,mugen-2=2edf28,eigou-1=318298,eigou-2=30aeb8
+Str_AnimCreateFunction_t172	2ec298	function name C04883	mugen-1=309a38,mugen-2=2edf38,eigou-1=3182a8,eigou-2=30aec8
+Str_AnimAllocExpression_t172	2ec2a8	expression C04883	mugen-1=309a48,mugen-2=2edf48,eigou-1=3182b8,eigou-2=30aed8
+Str_AnimAllocName_t172	2ec2b8	allocation name C04883	mugen-1=309a58,mugen-2=2edf58,eigou-1=3182c8,eigou-2=30aee8
+Word_AtomicStride_t172	2cf78c	clump plugin word C04845/C04846	mugen-1=2ebd8c,mugen-2=2d128c,eigou-1=2f9e8c,eigou-2=2ece4c
+Word_AtomicSize_t172	2cf790	clump plugin word C04845/C04846	mugen-1=2ebd90,mugen-2=2d1290,eigou-1=2f9e90,eigou-2=2ece50
+Word_AtomicBase_t172	2cf794	clump plugin word C04845/C04846	mugen-1=2ebd94,mugen-2=2d1294,eigou-1=2f9e94,eigou-2=2ece54
+Word_AtomicCtor_t172	2cf798	clump plugin word C04845/C04846	mugen-1=2ebd98,mugen-2=2d1298,eigou-1=2f9e98,eigou-2=2ece58
+Word_AtomicCopy_t172	2cf7a0	clump plugin word C04845/C04846	mugen-1=2ebda0,mugen-2=2d12a0,eigou-1=2f9ea0,eigou-2=2ece60
+Word_ClumpExtra_t172	2cf7a4	clump plugin word C04845/C04846	mugen-1=2ebda4,mugen-2=2d12a4,eigou-1=2f9ea4,eigou-2=2ece64
+Word_ClumpSize_t172	2cf7a8	clump plugin word C04845/C04846	mugen-1=2ebda8,mugen-2=2d12a8,eigou-1=2f9ea8,eigou-2=2ece68
+Word_ClumpBase_t172	2cf7ac	clump plugin word C04845/C04846	mugen-1=2ebdac,mugen-2=2d12ac,eigou-1=2f9eac,eigou-2=2ece6c
+Word_ClumpCtor_t172	2cf7b0	clump plugin word C04845/C04846	mugen-1=2ebdb0,mugen-2=2d12b0,eigou-1=2f9eb0,eigou-2=2ece70
+Word_ClumpCopy_t172	2cf7b8	clump plugin word C04845/C04846	mugen-1=2ebdb8,mugen-2=2d12b8,eigou-1=2f9eb8,eigou-2=2ece78
+Str_ClumpAssertFormat_t172	2eba70	string of axl_clump.c C04845/C04846	mugen-1=309210,mugen-2=2ed710,eigou-1=317a80,eigou-2=30a6a0
+Str_ClumpMatTexFile_t172	2eba90	string of axl_clump.c C04845/C04846	mugen-1=309230,mugen-2=2ed730,eigou-1=317aa0,eigou-2=30a6c0
+Str_ClumpPointerExpression_t172	2ebad0	string of axl_clump.c C04845/C04846	mugen-1=309270,mugen-2=2ed770,eigou-1=317ae0,eigou-2=30a700
+Str_ClumpMessageFormat_t172	2ebb00	string of axl_clump.c C04845/C04846	mugen-1=3092a0,mugen-2=2ed7a0,eigou-1=317b10,eigou-2=30a730
+Str_ClumpNewline_t172	2ebb68	string of axl_clump.c C04845/C04846	mugen-1=309308,mugen-2=2ed808,eigou-1=317b78,eigou-2=30a798
+Str_ClumpMatTexFunction_t172	2ebb70	string of axl_clump.c C04845/C04846	mugen-1=309310,mugen-2=2ed810,eigou-1=317b80,eigou-2=30a7a0
+Str_ClumpMatTexTopExpression_t172	2ebb88	string of axl_clump.c C04845/C04846	mugen-1=309328,mugen-2=2ed828,eigou-1=317b98,eigou-2=30a7b8
+Str_ClumpIndexExpression_t172	2ebba8	string of axl_clump.c C04845/C04846	mugen-1=309348,mugen-2=2ed848,eigou-1=317bb8,eigou-2=30a7d8
+Str_ClumpIndexMessage_t172	2ebbc8	string of axl_clump.c C04845/C04846	mugen-1=309368,mugen-2=2ed868,eigou-1=317bd8,eigou-2=30a7f8
+Str_ClumpAtomicRenderFunction_t172	2ebbf0	string of axl_clump.c C04845/C04846	mugen-1=309390,mugen-2=2ed890,eigou-1=317c00,eigou-2=30a820
+Str_ClumpAtomicExpression_t172	2ebc08	string of axl_clump.c C04845/C04846	mugen-1=3093a8,mugen-2=2ed8a8,eigou-1=317c18,eigou-2=30a838
+Str_ClumpFile_t172	2ebcb8	string of axl_clump.c C04845/C04846	mugen-1=309458,mugen-2=2ed958,eigou-1=317cc8,eigou-2=30a8e8
+Str_ClumpGetAtomicFunction_t172	2ebcc8	string of axl_clump.c C04845/C04846	mugen-1=309468,mugen-2=2ed968,eigou-1=317cd8,eigou-2=30a8f8
+Str_ClumpMaterialFunction_t172	2ebcd8	string of axl_clump.c C04845/C04846	mugen-1=309478,mugen-2=2ed978,eigou-1=317ce8,eigou-2=30a908
+Str_ClumpMaterialExpression_t172	2ebce8	string of axl_clump.c C04845/C04846	mugen-1=309488,mugen-2=2ed988,eigou-1=317cf8,eigou-2=30a918
+Str_ClumpErrorFormat_t172	2ebcf8	string of axl_clump.c C04845/C04846	mugen-1=309498,mugen-2=2ed998,eigou-1=317d08,eigou-2=30a928
+Str_ClumpLoadName_t172	2ebd58	string of axl_clump.c C04845/C04846	mugen-1=3094f8,mugen-2=2ed9f8,eigou-1=317d68,eigou-2=30a988
+Str_ClumpBadModelMessage_t172	2ebd68	string of axl_clump.c C04845/C04846	mugen-1=309508,mugen-2=2eda08,eigou-1=317d78,eigou-2=30a998
+Str_ClumpBadVersionMessage_t172	2ebd80	string of axl_clump.c C04845/C04846	mugen-1=309520,mugen-2=2eda20,eigou-1=317d90,eigou-2=30a9b0
+Str_ClumpAllocName_t172	2ebdb0	string of axl_clump.c C04845/C04846	mugen-1=309550,mugen-2=2eda50,eigou-1=317dc0,eigou-2=30a9e0
+Str_ClumpNoMemoryMessage_t172	2ebdb8	string of axl_clump.c C04845/C04846	mugen-1=309558,mugen-2=2eda58,eigou-1=317dc8,eigou-2=30a9e8
+Str_ClumpNoTextureNameMessage_t172	2ebdd8	string of axl_clump.c C04845/C04846	mugen-1=309578,mugen-2=2eda78,eigou-1=317de8,eigou-2=30aa08
+Str_ClumpNoTextureMessage_t172	2ebdf8	string of axl_clump.c C04845/C04846	mugen-1=309598,mugen-2=2eda98,eigou-1=317e08,eigou-2=30aa28
+Str_ClumpCloneName_t172	2ebe10	string of axl_clump.c C04845/C04846	mugen-1=3095b0,mugen-2=2edab0,eigou-1=317e20,eigou-2=30aa40
+Str_ClumpCloneExpression_t172	2ebe20	string of axl_clump.c C04845/C04846	mugen-1=3095c0,mugen-2=2edac0,eigou-1=317e30,eigou-2=30aa50

@@ -1,0 +1,56 @@
+name	zettai_addr	note
+Str_PoolFile_t171	2eb7d0	axl_mempool.c
+Str_PoolName_t171	2eb8b0	allocation name AxlFixedMemPool
+PacketState_t171	7f8d80	packet block +0x60 of the Axl state block
+RegShadow_t171	7f8e40	shadow of the SCISSOR registers, 0x50 bytes per context
+Obj_7fb780_t171	7fb780	current renderer object, +0x48 flag
+DeferredPacket_t171	2cf780	record pointer of C04842, then the packet words +4 +8
+Str_ClumpFmt_t171	2eba70	assert format of axl_clump.c
+Str_ClumpFile_t171	2ebcb8	axl_clump.c
+Str_ClumpUpdateFn_t171	2ebee0	AxlClumpUpdateFrame
+Str_ClumpExpr_t171	2ebad0	pClump != NULL
+SlotTable_t171	7f96e8	raster slot table (512 entries of 16 bytes)
+Str_RasterFmt_t171	2e9ec8	assert format of axl_clutmgr.c / axl_tex.c
+Str_TexFile_t171	2e9f60	axl_tex.c
+Str_RasterDestroyFn_t171	2ea150	AxlRasterDestroy
+Str_RasterRefExpr_t171	2ea168	!"ref count <= 0"
+Str_ClutFile_t171	2e9ee8	axl_clutmgr.c
+Str_ClutUnregFn_t171	2e9f28	AxlClutMgrUnregisterRaster
+Str_ClutUnregExpr_t171	2e9f10	!"not cached raster!"
+ClutCache_t171	7fb718	clut cache: +8 entries, +0xc base
+RasterOwner_t171	7fb708	default allocator object of the texture manager (+0 context, +4 alloc, +8 free, +0x202c count at -0x2020)
+RasterPool_t171	7fb748	raster pool object
+TexPool_t171	7fb730	texture pool object
+ClutPool_t171	7fb760	clut cache entry pool object
+TexList_t171	7fb700	head of the texture node ring
+Str_MgrError_t171	2ea1e0	"ERROR: "
+Str_MgrRange_t171	2ea1e8	invalid page range
+Str_MgrClutSize_t171	2ea210	invalid clut page size
+Str_MgrNoWork_t171	2ea230	no work buffer
+Str_MgrWorkName_t171	2ea270	TEXMGR_WORK
+Str_MgrPrefix_t171	2ea280	"%s: "
+Str_MgrInitName_t171	2ea288	AxlTexMgrInit
+Str_MgrInitDone_t171	2ea298	Initialized(...)
+Str_AgiError_t171	2ea2d0	"ERROR: %s: "
+Str_AgiName_t171	2ea730	AxlTexCreateFromAGI
+Str_AgiNoName_t171	2ea728	empty default name
+Str_AgiWidth_t171	2ea748	invalid image width
+Str_AgiSize_t171	2ea778	invalid image data size
+Str_AgiClutWidth_t171	2ea7c0	invalid clut width
+Str_AgiClutSize_t171	2ea7f0	invalid clut data size
+Str_AgiNoTexture_t171	2ea838	texture pool empty
+Str_AgiNoRaster_t171	2ea858	raster pool empty
+Str_ImagePrefix_t171	2e9f48	"I:"
+Str_ClutPrefix_t171	2e9f50	"C:"
+Tbl_PsmNames_t171	2e9fd8	5 x 8 name pointers
+Tex2Packet_t171	7fe180	packet of C04953
+Param_7fb7d0_t171	7fb7d0	packet of C04723 id 1, data at +0x10
+Param_7fb830_t171	7fb830	packet of C04723 id 0, three matrices at +0x10 +0x50 +0x90
+Param_7fb910_t171	7fb910	packet of C04723 id 3
+Param_7fb970_t171	7fb970	packet of C04723 id 4
+Param_7fb9d0_t171	7fb9d0	packet of C04723 id 2
+Param_7fba00_t171	7fba00	packet of C04723 ids 0 and 6
+Param_7fba30_t171	7fba30	packet of C04723 id 8
+Param_7fba60_t171	7fba60	packet of C04723 id 7
+ViewMatrices_t171	2cf020	matrices and vector read by C04723 id 0
+InverseSource_t171	2cefa0	matrix inverted by C04723 id 8

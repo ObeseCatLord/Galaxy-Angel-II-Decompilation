@@ -121,6 +121,45 @@ namespace tests
         GA2T_CHECK(low(29) == kStack && low(31) == kRet && ctx.pc == kRet);
         GA2T_CHECK(ctx.branch_pc == kAddr_Common_ReleaseStoredIndex_C00229 + 0x34u);
 
+        // Called by name from C++ with a context: the typed arguments count, not the registers, and the caller's guest
+        // state stays as it was. The registers point at a decoy object.
+        {
+            constexpr uint32_t decoy = 0x00a00000u, pc = 0x00123450u, node = 0x00901000u;
+            const auto unchanged = [&](const R5900Context &was) {
+                bool same = ctx.pc == was.pc && ctx.branch_pc == was.branch_pc && ctx.f[12] == was.f[12] && ctx.f[0] == was.f[0];
+                for (unsigned r = 0; r < 32; ++r)
+                    same = same && _mm_movemask_epi8(_mm_cmpeq_epi32(ctx.r[r], was.r[r])) == 0xffff;
+                return same;
+            };
+            setup(ctx, pc, decoy);
+            ctx.f[0] = 7.5f;
+            ::ga2::at<uint32_t>(decoy) = 5u;
+            ::ga2::at<uint32_t>(base) = 3u;
+            R5900Context was = ctx;
+            Common_ReleaseStoredIndex_C00229(::ga2::gptr<uint32_t>(base));
+            GA2T_CHECK(::ga2::at<uint32_t>(base) == 0xffffffffu && ::ga2::at<uint32_t>(decoy) == 5u);
+            GA2T_CHECK(unchanged(was));
+
+            was = ctx;
+            Common_ConstructSoundSourceShotBase_C00878(::ga2::gptr<void>(base), 0x4d2u, 1, 3.25f);
+            GA2T_CHECK(::ga2::at<uint32_t>(base) == perDisc(0x2d4158u, 0x2f0758u, 0x2d5c58u, 0x2fe858u, 0x2f1818u));
+            GA2T_CHECK(::ga2::at<uint32_t>(base + 0x10u) == 0x4d2u && ::ga2::at<uint32_t>(base + 0x14u) == 1u);
+            GA2T_CHECK(::ga2::at<float>(base + 0x18u) == 3.25f && ::ga2::at<uint32_t>(decoy) == 5u);
+            GA2T_CHECK(unchanged(was));
+
+            // One free block of 0x40 bytes in the real heap, none in the decoy; the registers hold size 1 and align 0.
+            ::ga2::at<uint32_t>(base + 0x20u) = 0u;
+            ::ga2::at<uint32_t>(base + 0x28u) = node;
+            ::ga2::at<uint32_t>(node + 4u) = 0u;
+            ::ga2::at<uint32_t>(node + 8u) = 0u;
+            ::ga2::at<uint32_t>(node + 0xcu) = 0x40u;
+            ::ga2::at<uint32_t>(decoy + 0x28u) = 0u;
+            was = ctx;
+            GA2T_CHECK(Common_HeapFindBlockA_C00028(::ga2::gptr<void>(base), 0x30u, 8u) == 1u && unchanged(was));
+            GA2T_CHECK(Common_HeapFindBlockA_C00028(::ga2::gptr<void>(base), 0x50u, 8u) == 0u && unchanged(was));
+            GA2T_CHECK(Common_HeapFindBlockA_C00028(::ga2::gptr<void>(decoy), 0x30u, 8u) == 0u && unchanged(was));
+        }
+
         ::ga2::g_env.ctx = nullptr;
         return counters().failures - before;
     }

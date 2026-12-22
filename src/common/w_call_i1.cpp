@@ -103,9 +103,9 @@ namespace
     }
 }
 
-// orig zettai 0x00102558, mugen-1 0x001025b8, mugen-2 0x001025e0, eigou-1 0x001025b8, eigou-2 0x001025b8; cluster C00028
-// Finds a heap block through C00006 and converts its pointer result to the original 64-bit unsigned predicate.
-uint32_t Common_HeapFindBlockA_C00028(::ga2::gptr<void> heap, uint32_t size, uint32_t align)
+namespace
+{
+uint32_t heapFindBlockABody(::ga2::gptr<void> heap, uint32_t size, uint32_t align)
 {
     auto *ctx = ::ga2::g_env.ctx;
     const uint32_t entry = kAddr_Common_HeapFindBlockA_C00028;
@@ -129,6 +129,28 @@ uint32_t Common_HeapFindBlockA_C00028(::ga2::gptr<void> heap, uint32_t size, uin
     set64(2, r64(2) != 0u); // sltu v0,zero,v0
     parentReturn(entry, 0x10u, 0u, 0u, false, 0x18u);
     return static_cast<uint32_t>(r64(2));
+}
+} // namespace
+
+// orig zettai 0x00102558, mugen-1 0x001025b8, mugen-2 0x001025e0, eigou-1 0x001025b8, eigou-2 0x001025b8; cluster C00028
+// Finds a heap block through C00006 and converts its pointer result to the original 64-bit unsigned predicate.
+// Entered as the guest function (ctx->pc at its entry or its resume point) it works on the registers; called from C++ with
+// a context it passes the typed arguments and leaves the caller's guest state as it was.
+uint32_t Common_HeapFindBlockA_C00028(::ga2::gptr<void> heap, uint32_t size, uint32_t align)
+{
+    namespace ne = ::ga2::native_entry;
+    constexpr uint32_t entry = kAddr_Common_HeapFindBlockA_C00028;
+    auto *now = ::ga2::g_env.ctx;
+    if (!now || now->pc == entry || now->pc == entry + 0x10u)
+        return heapFindBlockABody(heap, size, align);
+    const ne::Saved saved;
+    saved.arg(4u, heap.addr);
+    saved.arg(5u, size);
+    saved.arg(6u, align);
+    saved.enter(entry);
+    const uint32_t result = heapFindBlockABody(heap, size, align);
+    saved.restore();
+    return result;
 }
 
 // orig zettai 0x00131f50, mugen-1 0x001328d0, mugen-2 0x00132610, eigou-1 0x00132a30, eigou-2 0x001328d0; cluster C00894
@@ -177,9 +199,9 @@ void Common_SetGlobalMatrixSource_C00894()
     parentReturn(entry, 0x10u, 0u, 0u, false, 0x2cu);
 }
 
-// orig zettai 0x00131ad8, mugen-1 0x00132458, mugen-2 0x00132198, eigou-1 0x001325b8, eigou-2 0x00132458; cluster C00878
-// Constructs the sound source control, then stores its disc-specific shot-base vtable.
-void Common_ConstructSoundSourceShotBase_C00878(::ga2::gptr<void> self, uint32_t a, int32_t b, float c)
+namespace
+{
+void constructShotBaseBody(::ga2::gptr<void> self, uint32_t a, int32_t b, float c)
 {
     auto *ctx = ::ga2::g_env.ctx;
     if (!ctx)
@@ -234,10 +256,39 @@ void Common_ConstructSoundSourceShotBase_C00878(::ga2::gptr<void> self, uint32_t
     ctx->in_delay_slot = false;
     ctx->pc = ret;
 }
+} // namespace
 
-// orig zettai 0x0010dc98, mugen-1 0x0010dd00, mugen-2 0x0010dd18, eigou-1 0x0010dd00, eigou-2 0x0010dd00; cluster C00229
-// If the stored signed index is nonnegative, drops its C00219 reference and clears the slot.
-void Common_ReleaseStoredIndex_C00229(::ga2::gptr<uint32_t> slot)
+// orig zettai 0x00131ad8, mugen-1 0x00132458, mugen-2 0x00132198, eigou-1 0x001325b8, eigou-2 0x00132458; cluster C00878
+// Constructs the sound source control, then stores its disc-specific shot-base vtable.
+// Entered as the guest function (ctx->pc at its entry or its resume point) it works on the registers; called from C++ with
+// a context it passes the typed arguments and leaves the caller's guest state as it was.
+void Common_ConstructSoundSourceShotBase_C00878(::ga2::gptr<void> self, uint32_t a, int32_t b, float c)
+{
+    namespace ne = ::ga2::native_entry;
+    constexpr uint32_t entry = kAddr_Common_ConstructSoundSourceShotBase_C00878;
+    auto *now = ::ga2::g_env.ctx;
+    if (!now || now->pc == entry || now->pc == entry + 0x14u)
+    {
+        constructShotBaseBody(self, a, b, c);
+        return;
+    }
+    const ne::Saved saved;
+    const float f0 = now->f[0], f12 = now->f[12];
+    saved.arg(4u, self.addr);
+    saved.arg(5u, a);
+    saved.arg(6u, static_cast<uint32_t>(b));
+    now->f[12] = c;
+    saved.enter(entry);
+    constructShotBaseBody(self, a, b, c);
+    saved.restore();
+    now = ::ga2::g_env.ctx;
+    now->f[0] = f0;
+    now->f[12] = f12;
+}
+
+namespace
+{
+void releaseStoredIndexBody(::ga2::gptr<uint32_t> slot)
 {
     auto *ctx = ::ga2::g_env.ctx;
     if (!ctx)
@@ -284,6 +335,28 @@ void Common_ReleaseStoredIndex_C00229(::ga2::gptr<uint32_t> slot)
         ctx->pc = entry + 0x2cu;
     }
     parentReturn(entry, 0x10u, 8u, 0u, true, 0x34u);
+}
+} // namespace
+
+// orig zettai 0x0010dc98, mugen-1 0x0010dd00, mugen-2 0x0010dd18, eigou-1 0x0010dd00, eigou-2 0x0010dd00; cluster C00229
+// If the stored signed index is nonnegative, drops its C00219 reference and clears the slot.
+// Entered as the guest function (ctx->pc at its entry or its resume point) it works on the registers; called from C++ with
+// a context it passes the typed arguments and leaves the caller's guest state as it was.
+void Common_ReleaseStoredIndex_C00229(::ga2::gptr<uint32_t> slot)
+{
+    namespace ne = ::ga2::native_entry;
+    constexpr uint32_t entry = kAddr_Common_ReleaseStoredIndex_C00229;
+    auto *now = ::ga2::g_env.ctx;
+    if (!now || now->pc == entry || now->pc == entry + 0x24u)
+    {
+        releaseStoredIndexBody(slot);
+        return;
+    }
+    const ne::Saved saved;
+    saved.arg(4u, slot.addr);
+    saved.enter(entry);
+    releaseStoredIndexBody(slot);
+    saved.restore();
 }
 
 namespace
