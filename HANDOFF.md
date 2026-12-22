@@ -14,6 +14,41 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w50 adds 88 functions from five slices: t180 (texture pair and CLUT set-up, texture release, `AxlAddMatrix`, scene and
+thumbnail releases), t181 (start-up steps, entry texture load, strip vertex writer, page releases), t182 (model pools and
+clone, CLUT attach, ring writers, batch sprite, screen flash), t183 (image loading job, clump texture records, cleared
+render targets, scene release, `InitThread`, the path utilities' self test) and t184 (the frontier's blockers: the GS
+environment block builder C04643, `InitTLB32MB`, `InitTLB`, `Exit` and the three C++ handler callers); their functions are
+the `w_t180_*` to `w_t184_*` rows of `db/names.tsv`. All 88 sources were compared with the listings and with the
+differences between discs. Gate scan, data address audit, five-disc binding comparison and 31,205,125 unit checks with
+0 failures on runtime affa147.
+
+- **Calls that do not return:** C05515, C05586 and C05588 call the C++ terminate and unexpected handlers. A handler that
+  returns stops the native with a fatal error. Their tests abort in a forked child; the child turns core dumps off
+  (`PR_SET_DUMPABLE`), because each dump cost about five seconds.
+- **Kernel call 0x56 (runtime follow-up):** the runtime treats it as `WaitEventFlag`, but `InitTLB32MB` passes an index and
+  the four words of a TLB table entry, so it is probably SetTLBEntry (the number was not checked against a kernel
+  reference). Today the call fails the event flag's argument checks and returns an error, which is harmless. C06049's
+  native carries the event-flag name and takes four of the five arguments; `InitTLB32MB` puts the fifth in t0. The
+  lockstep log does not compare t0. Handle it together with the INTC_STAT fix.
+- **Thread priority 0 (runtime follow-up):** `InitThread` returns -1 on the current runtime, because its `CreateThread` refuses
+  the priority 0 that the function asks for. The success path is tested with `CreateThread` overridden.
+- **Not translated on purpose:** the TLB exception handlers behind `InitTLB32MB`'s `jr ra` (only the kernel enters them) and
+  the unreferenced ExecPS2 wrapper at C05980 +8.
+- **Kept from the original:** the path utilities' self test (C04821) reports one error of its own, at line 565: C04819 puts a
+  backslash behind `cdrom0:` and the expected string has none. C01001 with selector 1 reads its clump pointers from the words
+  it also uses as turning speeds.
+- **Arms checked only against the listing:** the owner passed to the CG node release in the release functions; the two
+  discarded reads of C00918; C04553's argument order (its callers are still recompiled); C04175 and C02274 are compared as
+  memory, not as a picture.
+- **Outside the 7,380 list:** blocks behind C04748 and C04738, and two character-search leaves behind C04821 (zettai
+  0x236ec0, 0x236f18), have no call or pointer. They belong to the uncounted-pieces question.
+- **Frontier after this wave:** 7,345 of 7,380 functions are reachable (6,773 before), 427 of them in the first level. The 35
+  stuck ones wait for C00002 (own kernel call, holds up 26), C05967 (needs a model of the kernel image, 2) and the INTC_STAT
+  fix (C05794, C05795). Two groups of functions that call each other are left: C04224/C04231/C04241 and C00542/C00585.
+
+## Previous offline integration
+
 Wave w49 adds 64 functions from five slices: t175 (`sceSifCallRpc`, timer and DMAC handlers, hash table inserts, unit
 aim), t176 (SIF command set-up and request execution, IPU waits and restarts, channel quaternions), t177 (`InitTimer`,
 `sceGsResetGraph`, boundary steering, history overlay), t178 (packet helpers, IPU and ring feeds, sound transfer to the
@@ -1961,10 +1996,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 4561 of 7380 (61.80%) |
-| Native code bytes | 37.75% |
+| Native functions | 4649 of 7380 (62.99%) |
+| Native code bytes | 39.10% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w49 (Integrate 64 offline-tested routines including SIF command set-up and dispatch, GS image read-back, boundary steering and unit aim), 2026-12-22 |
+| Last merged wave | w50 (88 offline-tested routines including the GS environment block, TLB set-up and exit, texture and scene releases, the image loading job and the path utilities' self test), 2026-12-22 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

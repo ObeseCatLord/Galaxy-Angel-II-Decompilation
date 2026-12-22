@@ -1,0 +1,17 @@
+name	zettai_addr	note	override
+Heap_t181	2b6420	default heap	mugen-1=2d2920,mugen-2=2b7f20,eigou-1=2e09a0,eigou-2=2d39a0
+Str_TexName_C00304	2d9bf0	C00304 allocation name	mugen-1=2f6400,mugen-2=2db770,eigou-1=304680,eigou-2=2f7500
+Str_FrameworkFile_C00304	2d9bd0	C00304 source file name	mugen-1=2f63c0,mugen-2=2db750,eigou-1=304640,eigou-2=2f74c0
+Stack_C00483	837a20	C00483 thread stack	mugen-1=555560,mugen-2=8396a0,eigou-1=563de0,eigou-2=5569e0
+Word_ThreadId_C00483	2b666c	C00483 thread id	mugen-1=2d2b6c,mugen-2=2b816c,eigou-1=2e0bec,eigou-2=2d3bec
+Stack_C00942	7e93f0	C00942 thread stack	mugen-1=506f30,mugen-2=7eb070,eigou-1=5157b0,eigou-2=5083b0
+Word_ThreadId_C00942	2bca60	C00942 thread id	mugen-1=2d8f60,mugen-2=2be560,eigou-1=2e6fe0,eigou-2=2d9fe0
+Word_Request_C00942	2bca64	C00942 word cleared before the thread starts	mugen-1=2d8f64,mugen-2=2be564,eigou-1=2e6fe4,eigou-2=2d9fe4
+Word_Status_C00942	2bca68	C00942 word cleared before the thread starts	mugen-1=2d8f68,mugen-2=2be568,eigou-1=2e6fe8,eigou-2=2d9fe8
+Mat_Identity_C00851	2bada0	C00851 matrix	mugen-1=2d72a0,mugen-2=2bc8a0,eigou-1=2e5320,eigou-2=2d8320
+Vec_Zero_C00851	2bade0	C00851 zero triple, matrix source mode	mugen-1=2d72e0,mugen-2=2bc8e0,eigou-1=2e5360,eigou-2=2d8360
+Ptr_Holder_C03349	2b6640	C03349 object whose +4 is the tree	mugen-1=2d2b40,mugen-2=2b8140,eigou-1=2e0bc0,eigou-2=2d3bc0
+Str_File_C03349	2e4ba8	C03349 source file name	mugen-1=302278,mugen-2=2e6848,eigou-1=3109f0,eigou-2=3036a8
+Str_File_C03501	2e4e10	C03501 source file name	mugen-1=3024e0,mugen-2=2e6ab0,eigou-1=310c58,eigou-2=303910
+Str_TexName_C01350	2de798	C01350 texture name	mugen-1=2fb2f8,mugen-2=2e0348,eigou-1=3096e8,eigou-2=2fc718
+Obj_Chunks_C04762	7fd7f0	C04762 vertex chunk stream state	mugen-1=51b330,mugen-2=7ff470,eigou-1=529bb0,eigou-2=51c7b0

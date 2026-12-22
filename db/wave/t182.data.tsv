@@ -1,0 +1,9 @@
+name	zettai_addr	note	override
+Obj_ProjectionParams_t182	2cef90	object whose +0x1d0..+0x1f0 words C04745 fills and passes to render parameter 2	
+Obj_AxlFlush_t182	7fd7f0	object C04764 counts in (+0x14, limit +0xc) and flushes	
+Obj_Ring_t182	2cfae8	ring buffer object C05049 writes into	
+Word_RingPadding_t182	2edb10	four bytes C05104 copies and appends	
+Str_ClutErrorFmt_t182	2ea2d0	"ERROR: %s: "	
+Str_ClutFunction_t182	2eace8	'AxlTexAttachClutImage'	
+Str_ClutAlign_t182	2ead00	clut alignment message	
+Pool_ClutRaster_t182	7fb748	fixed pool C04693 takes the clut raster block from	

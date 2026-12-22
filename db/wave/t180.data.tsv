@@ -1,0 +1,22 @@
+name	zettai_addr	note	override
+Pool_Scream_t180	838aa0	fixed memory pool C00918 destroys	
+Word_ScreamPoolBlock_t180	2badf4	heap block of that pool, released by C00918	
+Ptr_GameHolder_t180	2cca6c	global game holder object C02831 reads	
+Pool_TexSlots_t180	7fb760	fixed memory pool C04710 returns its word array to	
+Pool_Textures_t180	7fb730	fixed memory pool of texture entries C04692 returns to	
+Str_TexBanner_t180	2ea2d0	first printf format of the C04692 refcount failure	
+Str_TexDestroyName_t180	2eacb0	function name string C04692 prints and asserts with	
+Str_TexRefFmt_t180	2eacc0	format of the name and count printed by C04692	
+Str_AssertFormat_t180	2e9ec8	assertion format of axl_tex.c	
+Str_TexFile_t180	2e9f60	file string of the C04692 assertion	
+Str_TexExpr_t180	2ea168	expression string of the C04692 assertion	
+Str_ClutFile_t180	2e9ee8	file string of the C04669 assertion	
+Str_ClutFunc_t180	2e9ef8	function string AxlClutMgrSetRasterUsed of the C04669 assertion	
+Str_ClutExpr_t180	2e9f10	expression string of the C04669 assertion	
+Str_LoadFail1_t180	2ea078	first message when C04668 loads fewer rasters	
+Str_LoadFail2_t180	2ea088	second message when C04668 loads fewer rasters	
+Obj_ClutMgr_t180	7fb718	CLUT manager: list head +0/+4, slot array +8, base page +0xc	
+Obj_MatrixState_t180	2cef90	flags word and matrices of AxlAddMatrix (C04738)	
+Obj_PktState_t180	7f8d20	Axl packet state block C04603 reads and restores	
+Heap_Omake_t180	-	heap C01122 releases its block to (eigou-1 only)	eigou-1=2e09a0
+Str_OmakeFile_t180	-	file string C01122 passes to C00024 (eigou-1 only)	eigou-1=308580

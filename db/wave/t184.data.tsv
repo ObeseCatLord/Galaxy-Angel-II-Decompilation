@@ -1,0 +1,8 @@
+name	zettai_addr	note
+Ptr_TerminateHandler_t184	2d1cf8	C++ runtime terminate handler pointer (initially C05514, which jumps to abort)
+Ptr_UnexpectedHandler_t184	2d1d10	C++ runtime unexpected handler pointer (initially C05587, the default that calls terminate)
+Obj_TlbEntryTables_t184	2d3bc8	InitTLB32MB: entry counts at +0 +4 +8, wired count out at +0xc, entry table pointers at +0x10 +0x14 +0x18
+Str_TlbLayout_t184	4e5d98	"# TLB spad=0 kernel=1:%d default=%d:%d extended=%d:%d"
+Str_TlbOverflow1_t184	4e5dd0	"# TLB over flow (1)"
+Str_TlbOverflow2_t184	4e5de8	"# TLB over flow (2)"
+Str_TlbOverflow3_t184	4e5e00	"# TLB over flow (3)"

@@ -4560,3 +4560,91 @@ _sceSifCmdIntrHdlr	C05859	i32()	sdk/w_t179_sif.cpp	literal; SDK symbol
 CRearViewCamera::vfn_3	C02632	void(gptr<void> self)	game/w_t179_camera.cpp	literal; RTTI vtable slot 3	
 sceGsExecStoreImage	C05125	i32(u32 image, u32 dest)	sdk/w_t179_gsstore.cpp	literal; SDK symbol database match; polls VIF1/GS	
 GsExecStoreImageSleeping_C00937	C00937	i32(u32 image, u32 dest)	sdk/w_t179_gsstore.cpp	literal; descriptive name; sleeps on the GS and VIF1 interrupts	
+Common_RefFontTextureTail_C00285	C00285	i32()	common/w_t180_common.cpp	literal; descriptive name: tail call of C00275	
+Common_ReleaseUnflaggedCgNodes_C00550	C00550	void(gptr<void> list)	common/w_t180_common.cpp	cleaned; descriptive name	
+Common_DestroyScreamPool_C00918	C00918	void()	common/w_t180_common.cpp	literal; descriptive name	
+Common_AddStoreImage_C00943	C00943	void(i16 sbp, i16 sbw, i16 spsm, i16 x, i16 y, i16 w, i16 h, u32 first, u32 second, u32 third)	common/w_t180_common.cpp	literal; descriptive name	
+Game_ReleaseOmakeSceneNodes_C01106	C01106	void(gptr<void> self)	game/w_t180_release.cpp	cleaned; descriptive name	
+Game_ReleaseOmakeSceneBlocks_C01122	C01122	void(gptr<void> self)	game/w_t180_release.cpp	cleaned; descriptive name	
+Game_ReleaseCgSlots_C02831	C02831	u64(gptr<void> self, u64 flags)	game/w_t180_release.cpp	cleaned; descriptive name: deleting destructor	
+Game_ReleaseEventSlots_C03640	C03640	void(gptr<void> self)	game/w_t180_release.cpp	cleaned; descriptive name	
+Game_ReleaseSceneNodes_C06740	C06740	void(gptr<void> self)	game/w_t180_release.cpp	cleaned; descriptive name	
+Game_ReleaseRecordList_C04087	C04087	void(gptr<void> self)	game/w_t180_release.cpp	cleaned; descriptive name	
+Game_ReleaseThumbnailEntry_C04140	C04140	void(gptr<void> self, u64 index)	game/w_t180_release.cpp	literal; descriptive name	
+Game_ReleaseThumbnailEntries_C04141	C04141	void(gptr<void> self)	game/w_t180_release.cpp	cleaned; descriptive name	
+Axl_EndDeferredState_C04603	C04603	u32()	axl/w_t180_axl.cpp	literal; descriptive name (axl_pkt.c)	
+Axl_ReleaseTextureFrames_C04710	C04710	i32(gptr<void> texture)	axl/w_t180_axl.cpp	cleaned; descriptive name	
+Axl_ReleaseTexture_C04692	C04692	i32(gptr<void> texture)	axl/w_t180_axl.cpp	literal; descriptive name (axl_tex.c)	
+AxlAddMatrix	C04738	void(u64 id, gptr<f32> matrix)	axl/w_t180_axl.cpp	cleaned; assert function name (axl_matrix.c)	
+Axl_SetRenderParam7_C04746	C04746	u64(u64 data)	axl/w_t180_axl.cpp	literal; descriptive name	
+Axl_SetRenderParam8_C04748	C04748	u64(u64 data)	axl/w_t180_axl.cpp	literal; descriptive name	
+Axl_CopyRecordTail_C04798	C04798	gptr<void>()	axl/w_t180_axl.cpp	literal; descriptive name: tail call of C04799	
+Axl_UseTexturePair_C04669	C04669	i32(u64 first, u64 second)	axl/w_t180_clut.cpp	cleaned; descriptive name (the assert string AxlClutMgrSetRasterUsed names the inlined slot step)	
+Common_CreateTexManager_C00304	C00304	i32(gptr<void> self)	common/w_t181_init.cpp	literal; descriptive name (t181)	
+CGameFrame::vfn_3	C00318	i32(gptr<void> self)	common/w_t181_init.cpp	literal; vtable name (t181)	
+Common_StartThread_C00483	C00483	i32()	common/w_t181_init.cpp	literal; descriptive name (t181)	
+Common_DestroyPoolPair_C00645	C00645	void(gptr<void> self)	common/w_t181_init.cpp	literal; descriptive name (t181)	
+Common_InitScreamBank_C00851	C00851	void(gptr<void> self)	common/w_t181_init.cpp	literal; descriptive name (t181)	
+Common_StartThread_C00942	C00942	i32(i32 priority)	common/w_t181_init.cpp	literal; descriptive name (t181)	
+Game_ReleaseSceneNodes_C01062	C01062	void(gptr<void> self)	game/w_t181_release.cpp	literal; descriptive name (t181)	
+Game_ReleaseScorePage_C01141	C01141	void(gptr<void> self)	game/w_t181_pages.cpp	cleaned; descriptive name (t181)	
+Game_ReleaseOmakePage_C01163	C01163	void(gptr<void> self)	game/w_t181_pages.cpp	cleaned; descriptive name (t181)	
+Game_ReleaseBgmPlayer_C01180	C01180	void(gptr<void> self)	game/w_t181_release.cpp	literal; descriptive name (t181)	
+Game_ReleaseSoundTest_C01204	C01204	void(gptr<void> self)	game/w_t181_release.cpp	literal; descriptive name (t181)	
+Game_ReleaseNodePair_C01293	C01293	void(gptr<void> self)	game/w_t181_release.cpp	literal; descriptive name (t181)	
+Game_LoadEntryTexture_C01350	C01350	i32(gptr<void> self, i64 mode, i32 index)	game/w_t181_entry.cpp	cleaned; descriptive name (t181)	
+Game_ReleaseBgModel_C03349	C03349	void(gptr<void> self)	game/w_t181_release.cpp	literal; descriptive name (t181)	
+Game_ReleaseAdvEffect_C03501	C03501	u64(gptr<void> self, gptr<void> cg)	game/w_t181_release.cpp	literal; descriptive name (t181)	
+Game_ResetMatEffect_C03505	C03505	void(gptr<void> self)	game/w_t181_release.cpp	literal; descriptive name (t181)	
+Game_ReleaseInfoWinNode_C03669	C03669	void(gptr<void> self)	game/w_t181_release.cpp	literal; descriptive name (t181)	
+Game_UpdateClumpAt_C03691	C03691	i32(gptr<void> self)	game/w_t181_pages.cpp	literal; descriptive name (t181)	
+Game_ReleaseRmbPhase_C04157	C04157	void(gptr<void> self)	game/w_t181_release.cpp	literal; descriptive name (t181)	
+Axl_AddChunkVertex_C04762	C04762	i32(f32 x, f32 y, f32 z, f32 w)	axl/w_t181_chunks.cpp	cleaned; descriptive name (t181)	
+Game_ReleaseNodeAndReader_C01408	C01408	void(gptr<void> self)	game/w_t182_release.cpp	literal; descriptive name	
+Game_ReleaseNodeTable_C01535	C01535	void(gptr<void> self)	game/w_t182_release.cpp	literal; descriptive name	
+Game_ReleaseEffectNode_C03396	C03396	void(gptr<void> self)	game/w_t182_release.cpp	literal; descriptive name	
+Game_ReleaseNodePair_C03582	C03582	void(gptr<void> self)	game/w_t182_release.cpp	literal; descriptive name; mugen-1 and the eigou discs	
+Game_ReleaseNode4C_C04073	C04073	void(gptr<void> self)	game/w_t182_release.cpp	literal; descriptive name	
+Game_ReleaseNode24_C06732	C06732	void(gptr<void> self)	game/w_t182_release.cpp	literal; descriptive name; zettai and mugen-2	
+Game_ReleaseFlaggedSlots_C04142	C04142	void(gptr<void> self)	game/w_t182_release.cpp	cleaned; descriptive name	
+Game_ReplaceSortedNode_C03360	C03360	gptr<void>(gptr<void> self, gptr<void> head, u32 key)	game/w_t182_release.cpp	literal; descriptive name	
+Axl_SetScaledParam7_C04747	C04747	u64(gptr<void> data, f32 scale)	axl/w_t182_params.cpp	literal; descriptive name	
+Axl_SetDepthParams_C04745	C04745	u64(f32 a, f32 b, f32 c, f32 d)	axl/w_t182_params.cpp	literal; descriptive name	
+Axl_CountAndFlush_C04764	C04764	u64()	axl/w_t182_params.cpp	literal; descriptive name	
+Common_ForwardRingTotal_C05103	C05103	i32(gptr<void> self)	common/w_t182_ring.cpp	literal; descriptive name; tail forward to C05089	
+Common_PadRing_C05104	C05104	i32(gptr<void> self)	common/w_t182_ring.cpp	literal; descriptive name	
+Common_RingWritePending_C05049	C05049	i32(gptr<void> unused, gptr<void> state, gptr<void> input)	common/w_t182_ring.cpp	literal; descriptive name	
+Game_DrawTimedRing_C04175	C04175	void(gptr<void> self)	game/w_t182_fade.cpp	literal; descriptive name	
+Common_CreateModelPools_C00644	C00644	void(gptr<void> pools, gptr<void> allocator, i32 bytes, i32 animBytes)	common/w_t182_model.cpp	literal; descriptive name	
+Common_CloneModel_C00641	C00641	gptr<void>(gptr<void> pools, gptr<void> desc)	common/w_t182_model.cpp	cleaned; descriptive name	
+AxlTexAttachClutImage	C04693	i32(gptr<void> texture, gptr<void> image)	axl/w_t182_tex.cpp	cleaned; name from the error message string	
+Axl_AddBatchSprite_C04553	C04553	void(u32 alpha, f32 f0, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6)	axl/w_t182_sprite.cpp	literal; descriptive name	
+Game_DrawScreenFlash_C02274	C02274	i32(gptr<void> self)	game/w_t182_flash.cpp	literal; descriptive name	
+Axl_BuildGsEnvBlock_C04643	C04643	void()	axl/w_t184_gsenv.cpp	literal; descriptive name; reads stale stack bytes of its own frame into the block, as the original does	
+Libc_CallTerminateHandler_C05515	C05515	void()	lib/w_t184_cxxrt.cpp	literal; descriptive name: C++ runtime handler call that never returns	
+Libc_StdTerminate_C05586	C05586	void()	lib/w_t184_cxxrt.cpp	literal; descriptive name: C++ runtime handler call that never returns	
+Libc_StdUnexpected_C05588	C05588	void()	lib/w_t184_cxxrt.cpp	literal; descriptive name: C++ runtime handler call that never returns	
+InitTLB32MB	C06052	i32()	sdk/w_t184_tlb.cpp	literal; SDK symbol database match InitTLB32MB; the exception handlers after its jr ra are not translated	
+InitTLB	C06051	i32()	sdk/w_t184_tlb.cpp	literal; SDK symbol database match InitTLB	
+Sce_JumpInitTLB_C05980	C05980	i32()	sdk/w_t184_tlb.cpp	literal; descriptive name: j InitTLB; the unreferenced routine at +8 of the range is not translated	
+Sce_Exit_C05982	C05982	void(u64 status)	sdk/w_t184_tlb.cpp	literal; descriptive name: libkernel Exit (InitTLB then _Exit); does not return	
+Common_CreateCgNodePool_C00575	C00575	void(gptr<void> allocator, i32 count)	common/w_t183_small.cpp	literal; descriptive name: stores the allocator word and creates the CG node fixed pool (0x80 byte blocks)	
+Common_CreateTexturePairOnce_C00283	C00283	void()	common/w_t183_small.cpp	literal; descriptive name: creates two textures from AGI images unless the first pointer is set	
+Game_ReleaseOwnedCgNode_C03735	C03735	void(gptr<void> self)	common/w_t183_small.cpp	literal; descriptive name: C00549 of (self[0], self[4]) and clears both words	
+Game_ReleaseOwnedCgNodeIfOwned_C03742	C03742	void(gptr<void> self)	common/w_t183_small.cpp	literal; descriptive name: C03735 skipped entirely when self[0] is zero	
+Game_SaveIpuStateIfActive_C05053	C05053	i32()	common/w_t183_small.cpp	literal; descriptive name: C05085 on the IPU object when the holder word is 1; returns 1	
+Game_RestoreIpuStateIfActive_C05054	C05054	i32()	common/w_t183_small.cpp	literal; descriptive name: C05086 counterpart of C05053; returns 1	
+Game_UpdateTwoSpinningClumps_C01001	C01001	void(gptr<void> self, f32 dt)	game/w_t183_small.cpp	literal; descriptive name: advances two wrapped angles and rotates the two selected clumps	
+Game_ReleaseCgNodeAndEntry_C02548	C02548	void(gptr<void> self)	game/w_t183_small.cpp	literal; descriptive name: releases the CG node at +0x60 and conditionally the entry id at +0x90	
+Game_ApplyMatchingCgEntry_C03460	C03460	void(gptr<void> self, gptr<void> obj, u64 match)	game/w_t183_small.cpp	literal; descriptive name: finds the entry whose +8 word equals match; queues it and releases its CG node; mugen-1 and eigou only	
+Game_ReleaseAllCgNodes_C03188	C03188	void(gptr<void> self)	game/w_t183_small.cpp	literal; descriptive name: releases all CG nodes of the object and deletes the global object; mugen-1 and eigou only	
+Game_ReleaseSceneHoldings_C01277	C01277	void(gptr<void> self)	game/w_t183_scene.cpp	literal; descriptive name: releases buffers, CG nodes, tree entries and pool nodes of a scene object	
+Game_CreateClearedTarget_C01272	C01272	gptr<void>(u64 width, u64 height)	game/w_t183_draw.cpp	literal; descriptive name: allocates a texture, sets the GS context to it and clears it	
+Game_CreateClearedDepthTarget_C03309	C03309	gptr<void>(u64 unused, u64 width, u64 height)	game/w_t183_draw.cpp	literal; descriptive name: C01272 variant at the depth buffer block; mugen-1 and eigou only	
+Game_DrawAnimatedBar_C03379	C03379	void(gptr<void> self)	game/w_t183_draw.cpp	literal; descriptive name: draws the three quads of an animated bar turned about (320, 240)	
+Game_StepImageLoadJob_C04129	C04129	i32(u64 unused, gptr<void> source, u64 state, gptr<void> pool, gptr<void> job)	game/w_t183_load.cpp	literal; descriptive name: loads one texture per call or releases the job by state	
+Axl_DrawFullScreenRect_C04662	C04662	void(u32 r, u32 g, u32 b, u32 a, u32 unk_s8, u32 flagA, u32 flagB)	axl/w_t183_axl.cpp	literal; descriptive name: C04660 over the screen size of the state member	
+Axl_BuildClumpTextureRecords_C04968	C04968	i32(u64 clump, gptr<void> model, gptr<void> allocator)	axl/w_t183_axl.cpp	literal; descriptive name: clump plugin record table from the model's texture chunk	
+Sce_StartC05366Thread_C05366	C05366	i32()	sdk/w_t183_threads.cpp	literal; descriptive name: creates and starts a thread of priority 0x68	
+InitThread	C05822	i32()	sdk/w_t183_threads.cpp	literal; SDK libkernel InitThread identified by its code (CreateSema, CreateThread, StartThread, ChangeThreadPriority)	
+Axl_PathUtilSelfTest_C04821	C04821	void()	axl/w_t183_pathtest.cpp	literal; descriptive name: self test of the path utilities, no caller	

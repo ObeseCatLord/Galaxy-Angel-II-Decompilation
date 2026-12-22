@@ -1,0 +1,40 @@
+name	zettai_addr	note	override
+Word_CgNodeAllocator_t183	2b6688	allocator word C00575 stores	
+Pool_CgNodes_t183	2b6690	CG node pool C00575 creates	
+Word_TexPair_t183	2b6544	two texture pointers C00283 creates	
+Image_TexPairA_t183	4de0d0	first AGI image of C00283	
+Name_TexPairA_t183	2d9b38	its texture name	
+Image_TexPairB_t183	4e2140	second AGI image of C00283	
+Name_TexPairB_t183	2d9b48	its texture name	
+GamePtr_t183	2cca6c	global game object pointer	
+Word_EntryOwner_t183	2cca70	word C02548 passes to C01821	
+Name_C05366Thread_t183	2eeb18	name of the thread C05366 starts	
+Word_InitThreadId_t183	2d2524	thread id InitThread keeps	
+Word_InitThreadSema_t183	8300a0	semaphore InitThread creates	
+Buf_InitThreadArgs_t183	8300a8	two words InitThread passes to StartThread	
+Name_InitThread_t183	4e57d8	thread and semaphore name	
+Word_IpuObject_t183	2cfa28	IPU stream object holder C05053 and C05054 read	
+Ptr_SceneGlobal_t183	2b6640	global C01277 walks to the tree and the slot object	
+Ptr_SceneRecord_t183	2b68e0	global C01277 passes to C00662	
+Plugin_C04968_t183	2cf840	plugin globals C04968 reads	
+Str_AllocName_t183	2ed2c8	allocation name of C04968	
+Str_AllocFile_t183	2ed2d8	allocation file of C04968	
+Str_Report_t183	2ed300	report format of C04968	
+Str_NoNode_t183	2ed330	node missing message	
+Str_NoName_t183	2ed348	texture name missing message	
+Str_AssertFormat_t183	2ed070	assert format of C04968	
+Str_AssertFile_t183	2ed090	assert file of C04968	
+Str_AssertFunction_t183	2ed170	assert function of C04968	
+Str_AssertClump_t183	2ed0d0	assert expression 1	
+Str_AssertAtomics_t183	2ed188	assert expression 2	
+Str_AssertIndex_t183	2ed1a8	assert expression 3	
+Str_AssertIndexFormat_t183	2ed100	assert format of the index check	
+Str_IndexReport_t183	2ed1c8	index report	
+Str_IndexTail_t183	2ed168	index report tail	
+Heap_Default_t183	2b6420	default heap	
+Str_Agi_t183	2e6410	.agi suffix	
+Str_Empty_t183	2e6418	empty string	
+Str_C04129File_t183	2e6440	file string of C04129	
+Str_TmpBuf_t183	2e6458	buffer name of C04129	
+Ptr_C03188Global_t183	-	object C03188 releases through its vtable	mugen-1=5093f4,eigou-1=517c84,eigou-2=50a874
+Str_PathUtil_t183	2eb570	C04821 string block, from "axl_pathutil.c"	
