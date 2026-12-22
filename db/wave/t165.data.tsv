@@ -1,0 +1,12 @@
+name	zettai_addr	note	override
+Word_SoundLockOwner_t165	2ce414	thread id owning the sound lock (-1 free)	
+Byte_SoundLockCount_t165	2ce418	waiting-thread queue write index	
+Obj_SoundLockQueue_t165	7edfc8	waiting thread ids	
+Ptr_SoundList_t165	2ce438	array of 20-byte entries, entry 0 is the list head	
+Half_SoundListCount_t165	7ee3c8	used entries	
+Word_SoundListFree_t165	7ee3cc	index of the first free entry	
+Str_SoundNoListA_t165	2e83f0	message 1, list pointer null	mugen-1=305b80,mugen-2=2ea090,eigou-1=3143e8,eigou-2=307010
+Str_SoundNoListB_t165	2e8310	message 2, list pointer null	mugen-1=305aa0,mugen-2=2e9fb0,eigou-1=314308,eigou-2=306f30
+Str_SoundError_t165	2e8410	message, empty list and unknown id	mugen-1=305ba0,mugen-2=2ea0b0,eigou-1=314408,eigou-2=307030
+Str_SoundEmpty_t165	2e8420	message, empty list	mugen-1=305bb0,mugen-2=2ea0c0,eigou-1=314418,eigou-2=307040
+Str_SoundUnknown_t165	2e8448	message, unknown id (a1)	mugen-1=305bd8,mugen-2=2ea0e8,eigou-1=314440,eigou-2=307068

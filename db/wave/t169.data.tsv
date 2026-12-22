@@ -1,0 +1,5 @@
+name	zettai_addr	note
+Obj_DmaResetFlags_t169	2EDEC8	ten words read by sceDmaReset, one per channel
+Obj_DmaChannelTable_t169	2CFC90	ten channel register base pointers of sceDmaReset
+Str_ClearOnce_t169	2EE470	message passed to _sceMpegError by _clearOnce
+Obj_IpuInitTables_t169	2D1B50	IPU matrix and table quadwords written by sceIpuInit

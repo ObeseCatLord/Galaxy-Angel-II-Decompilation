@@ -1,0 +1,32 @@
+name	zettai_addr	note
+Id_C00944	2bca60	thread id word read and reset by C00944
+Flag_C00944	2bca64	flag word C00944 waits on
+Obj_Gs_C04608	7f8d20	DMA and GS state block of C04608 and C04573
+Ptr_Scene_C02666	2cca6c	holder of the current camera view index
+Heap_C03910	2b6420	default repalloc heap
+Ptr_Holder_C03910	2b6640	word +4 names the tree owner passed to C00431
+Str_File_C03910	2e5a90	source file string of the release
+Arr_Object_C03910	8390d8	12 object words
+Arr_Pair_C03910	839108	6 (7 on three discs) x 2 x 6 pairs of pool nodes
+Arr_Buffer_C03910	839348	12 heap payload words
+Arr_Node_C03910	839378	6 pool node words
+Obj_Dma_C04573	7f8d20	state of the VIF1 DMA tag interrupt
+Str_Overflow_C04573	2e9948	"DMA(Ch.%d): CALL STACK OVERFLOW"
+Str_Status_C04573	2e9970	channel register dump format
+Str_Asr_C04573	2e99b0	ASR0/ASR1 dump format
+Str_Underflow_C04573	2e99c8	"DMA(Ch.%d): CALL STACK UNDERFLOW"
+Str_StuckD1_C05122	2edb48	sceGsSyncPath message
+Str_StuckD2_C05122	2edc28	sceGsSyncPath message
+Str_StuckVif1_C05122	2edc58	sceGsSyncPath message
+Str_StuckVu1_C05122	2edc88	sceGsSyncPath message
+Str_StuckGif_C05122	2edcb0	sceGsSyncPath message
+Str_D1Chcr_C05122	2edb78	sceGsSyncPath message
+Str_D1Tadr_C05122	2edb88	sceGsSyncPath message
+Str_D1Madr_C05122	2edb98	sceGsSyncPath message
+Str_D1Qwc_C05122	2edba8	sceGsSyncPath message
+Str_D2Chcr_C05122	2edbb8	sceGsSyncPath message
+Str_D2Tadr_C05122	2edbc8	sceGsSyncPath message
+Str_D2Madr_C05122	2edbd8	sceGsSyncPath message
+Str_D2Qwc_C05122	2edbe8	sceGsSyncPath message
+Str_Vif1Stat_C05122	2edbf8	sceGsSyncPath message
+Str_GifStat_C05122	2edc10	sceGsSyncPath message

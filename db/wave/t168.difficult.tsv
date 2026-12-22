@@ -1,0 +1,2 @@
+cluster	reason
+C00937	hardware: polls D1_CHCR and VIF1_STAT, programs VIF1 DMA / GS registers and reads VIF1_FIFO; needs a hardware slice

@@ -4305,6 +4305,87 @@ l_CloneAnim	C00640	gptr<void>(gptr<void> desc, gptr<void> memory)	common/w_t160_
 Common_InsertRevivalVector_C06332	C06332	void(gptr<void> self, u64 position, gptr<void> value)	common/w_t160_vectors.cpp	cleaned; descriptive name: vector<vector<RevivalUnitParam>> insert (eigou-1 only); effect-free destructor walks not written	
 AxlFBufCreateCopyFlipPacket	C04646	i32()	axl/w_t160_fbuf.cpp	literal; name from the assertion function string; returns the tail call FlushCache(0)	
 Game_UnpackFrameBlock_C04239	C04239	void()	game/w_t160_unpack.cpp	cleaned; descriptive name: unpacks the frame block into the statics	
+DisableIntc	C05813	i32(u64 cause)	sdk/w_t165_sce.cpp	literal; descriptive name: interrupt-safe wrapper of _DisableIntc (as libkernel DisableIntc): DIntr when Status.EIE is set, the leaf, EIntr	
+EnableIntc	C05814	i32(u64 cause)	sdk/w_t165_sce.cpp	literal; descriptive name: interrupt-safe wrapper of _EnableIntc (as libkernel EnableIntc)	
+sceSifSendCmd	C05857	i32(u64 command, gptr<void> packet, u64 size, gptr<void> src, gptr<void> dest, i64 length)	sdk/w_t165_sce.cpp	literal; SDK symbol database match: _sceSifSendCmd with mode 0	
+isceSifSendCmd	C05858	i32(u64 command, gptr<void> packet, u64 size, gptr<void> src, gptr<void> dest, i64 length)	sdk/w_t165_sce.cpp	literal; SDK symbol database match: _sceSifSendCmd with mode 1	
+Common_AppendFormattedText_C00291	C00291	void(gptr<void> self, gptr<const char> format, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18, f32 f19)	common/w_t165_text.cpp	literal; descriptive name: variadic form of C00294: vsnprintf into a 0x400 frame buffer, append, adjust	
+Common_UpdateTaskGroupMembership_C00133	C00133	void(gptr<void> list, u32 key, gptr<const u32> before, gptr<const u32> after)	common/w_t165_text.cpp	literal; descriptive name: erases/inserts key in the per-group sets for the bits that left/entered the membership set	
+C04410	C04410	i32()	common/w_t165_sound_lock.cpp	literal; owner and symbol unknown; thread-id lock: queues and sleeps when another thread owns it (C04409 releases)	
+C04290	C04290	i32(u64 id)	common/w_t165_sound_lock.cpp	literal; owner and symbol unknown; removes the entry with key id from the sorted sound entry list under the C04410 lock	
+Common_RehashPrimeTable_C07244	C07244	void(gptr<void> table)	common/w_t165_rehash.cpp	literal; descriptive name: grows the prime-sized hash table and rehashes its chains (sibling of Common_NewPrimeTable_C07237)	
+Common_RehashPrimeTable_C04460	C04460	void(gptr<void> table)	common/w_t165_rehash.cpp	literal; descriptive name: the asn/st.c instance of C07244	
+Common_BuildAlignRotation_C00067	C00067	i32(gptr<f32> out, gptr<f32> from, gptr<f32> to, f32 maxAngle)	common/w_t165_align.cpp	literal; descriptive name: rotation matrix from two directions limited to a largest angle	
+Game_TrackTargetDirection_C06891	C06891	void(gptr<void> self, gptr<f32> target, f32 dt)	game/w_t165_track.cpp	literal; descriptive name: turns the object direction and matrix towards a target point, then the swing step	
+Game_TrackTargetDirection_C02148	C02148	void(gptr<void> self, gptr<f32> target, f32 dt)	game/w_t165_track.cpp	literal; descriptive name: turns the object direction and matrix towards a target point, then the swing step	
+Axl_QuatSlerp_C04807	C04807	void(gptr<f32> out, gptr<f32> q0, gptr<f32> q1, f32 t)	axl/w_t165_slerp.cpp	literal; descriptive name: spherical interpolation of two quaternions	
+DisableDmac	C05815	i32(u64 channel)	sdk/w_t166_sdk.cpp	literal; descriptive name (libkernel): DIntr / _DisableDmac / EIntr	
+EnableDmac	C05816	i32(u64 channel)	sdk/w_t166_sdk.cpp	literal; descriptive name (libkernel): DIntr / _EnableDmac / EIntr	
+sceMpegAddBs	C05249	i32(gptr<void> mpeg, u32 address, i32 size)	sdk/w_t166_sdk.cpp	literal; SDK symbol database match sceMpegAddBs	
+Common_InsertKeyInMaskedGroups_C00132	C00132	void(gptr<void> self, u32 key, gptr<const u32> mask)	common/w_t166_taskgroups.cpp	literal; descriptive name: C06110 into every mask-selected tree of the vector at +4	
+Common_EraseKeyFromMaskedGroups_C00140	C00140	void(gptr<void> self, u32 key, gptr<const u32> mask)	common/w_t166_taskgroups.cpp	literal; descriptive name: C06111 from every mask-selected tree of the vector at +4	
+Asn_ForEachEntry_C07240	C07240	void(gptr<void> table, u32 callback, u64 user)	common/w_t166_hashwalk.cpp	cleaned; descriptive name: chained table walk with a jalr callback (stop / unlink and free / revalidate)	
+Asn_ForEachEntry_C04471	C04471	void(gptr<void> table, u32 callback, u64 user)	common/w_t166_hashwalk.cpp	cleaned; descriptive name (string asn/st.c): chained table walk with a jalr callback	
+AxlFrameAttach	C04867	void(u64 child, u64 parent)	axl/w_t166_frame.cpp	literal; assert-def function string AxlFrameAttach	
+Game_GetClumpFrameByUserId_C01933	C01933	gptr<void>(gptr<void> self, u64 id)	game/w_t166_game.cpp	literal; descriptive name: AxlClumpGetFrameByUserId of the current record clump	
+Game_OpenVariantSection_C01625	C01625	i32(gptr<CIdxRead> idx, u64 a1, u64 a2, i32 flag)	game/w_t166_game.cpp	literal; descriptive name: opens section "%02d%02d00s" when flag, else or failing "%02d%02d00"	
+Game_IsAdvNodeStateOne_C04209	C04209	i32(gptr<void> self)	game/w_t166_game.cpp	literal; descriptive name: state of the named resource node is 1	
+Game_InsertKeyedRecord_C03883	C03883	void(gptr<void> tree, u32 key, u32 variant, gptr<const void> record)	game/w_t166_game.cpp	cleaned; descriptive name: inserts (key | variant<<16, 0x104 byte record) into the record map	
+Game_SetupRandomBurst_C02722	C02722	i32(gptr<void> out)	game/w_t166_float.cpp	literal; descriptive name: random table row plus the view direction angle and size	
+Game_StepPolarOffset_C02940	C02940	void(gptr<void> self)	game/w_t166_float.cpp	literal; descriptive name: interpolated radius/yaw/pitch to a vector at +0x170	
+Asn_ReleaseAllNodes_C04520	C04520	void(gptr<void> self)	common/w_t167_asn.cpp	literal; descriptive (asn/asn_vm.c): unlinks and frees every node of the list at self+0x34
+Asn_ReleaseAllNodes_C07249	C07249	void(gptr<void> self)	common/w_t167_asn.cpp	literal; descriptive (asn/asn_vm.c): the C04520 loop on the discs without file/line arguments
+Axl_RegisterEntry_C04728	C04728	void(u64 entry)	axl/w_t167_entry.cpp	literal; descriptive: append to the plug-in entry table (max 16, unique key), then init callback +0x14
+Game_GetUserIdFramePart_C02040	C02040	gptr<void>(gptr<void> self)	game/w_t167_small.cpp	literal; descriptive: clump frame by global user id, address +0x70
+Common_SifSendSplit_C05071	C05071	i32(u32 dest1, i64 size1, u32 dest2, i32 size2, u32 src1, i64 len1, u32 src2, i64 len2)	game/w_t167_small.cpp	literal; descriptive: two source pieces into two destination pieces by SIF DMA
+Axl_ResetEntryTable_C04722	C04722	void()	axl/w_t167_entry.cpp	literal; descriptive: empties the plug-in entry table, registers and selects the built-in entry, writes tag words
+InitExecPS2	C05975	void()	sdk/w_t167_exec.cpp	literal; SDK symbol database match InitExecPS2
+Common_ReleaseTimerState_C04581	C04581	void()	game/w_t167_small.cpp	literal; descriptive: release the handler once, mark -1
+Game_LoadTableRecords_C01805	C01805	void(gptr<void> self, gptr<CIdxRead> reader, u64 table, gptr<void> tree)	game/w_t167_loaders.cpp	literal; descriptive: size the record vector at self+4 to 0x32/0x38 and load the sections TBL%02d_%02d
+Game_LoadPadVibration_C01839	C01839	void(gptr<CIdxRead> reader)	game/w_t167_loaders.cpp	literal; descriptive: the five VIBRATE_PAD_* record vectors (0x14 byte records)
+Game_LoadRevivalEntry_C01682	C01682	void(gptr<void> self, gptr<void> out, gptr<CIdxRead> reader, gptr<const char> section)	game/w_t167_loaders.cpp	literal; descriptive (RA:RevivalUnitParam): revival groups of 0x28 byte unit records (eigou-1 only)
+Game_ChapFlowVectorInsertFill_C06545	C06545	void(gptr<void> self, u64 position, u64 count, gptr<const void> value)	game/w_t167_chapflow.cpp	literal; descriptive (RA_ChapFlowData): vector insert of count copies of a 0x38 byte record with three sub-vectors
+Game_PushApart_C02151	C02151	void(gptr<void> self, f32 dt)	game/w_t167_push.cpp	literal; descriptive: push the object off the manager objects it overlaps (mugen-1, eigou-2, eigou-1)	
+Game_PushApart_C06894	C06894	void(gptr<void> self, f32 dt)	game/w_t167_push.cpp	literal; descriptive: zettai/mugen-2 form of Game_PushApart_C02151	
+Asn_DestroyChainTable_C07242	C07242	i32(gptr<void> self)	common/w_t168_asn.cpp	literal; descriptive name (asn group): frees every chain, the array and the table; v0 = the last release count	
+Asn_VmFreeOperand_C07248	C07248	i32(gptr<void> self, gptr<void> block)	common/w_t168_asn.cpp	literal; descriptive name (asn/asn_vm.c group): releases a1, returns 0; entry routine only, the rest of the gap range has its own entries	
+Asn_VmFreeOperand_C04518	C04518	i32(gptr<void> self, gptr<void> block)	common/w_t168_asn.cpp	literal; descriptive name (asn/asn_vm.c): releases a1, returns 0 (file and line arguments not read by C04487); entry routine only	
+Game_FormatDiscarded_C01402	C01402	i32(u64 a0, u64 a1, gptr<const char> format, u64 a3, u64 a4, u64 a5, u64 a6, u64 a7, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18, f32 f19)	game/w_t168_small.cpp	literal; descriptive name: variadic vsnprintf into a 0x400 byte stack buffer handed to the empty C00300	
+Game_ReleaseAnimRecords_C03918	C03918	void(gptr<void> self)	game/w_t168_small.cpp	literal; descriptive name: releases 16 slots of records (12 objects by virtual slot, 12 animations)	
+CEnemyUnitModel::vfn_1	C02329	void(gptr<void> self, u32 flags)	game/w_t168_small.cpp	literal; cluster name hint vtable slot 1: destructor	
+Game_PairMapInsertHint_C06482	C06482	u64(u64 result, gptr<void> tree, gptr<void> hint, gptr<const void> key)	game/w_t168_small.cpp	literal; descriptive name: std::map hinted insert, signed key (insert_unique C06485, node insertion C06484)	
+Game_TurnMatrixByStep_C03070	C03070	void(gptr<f32> out, gptr<f32> in, gptr<f32> from, gptr<f32> to, f32 limit)	game/w_t168_aim.cpp	literal; descriptive name: turns a matrix about row3 x (to - from) by limit	
+Game_TurnMatrixToward_C03129	C03129	void(gptr<f32> out, gptr<f32> in, gptr<f32> from, gptr<f32> to, f32 limit)	game/w_t168_aim.cpp	literal; descriptive name: turns a matrix toward a target by at most limit	
+Game_FindNearestInCone_C03130	C03130	u64(gptr<void> self, u64 exclude, gptr<f32> pos, gptr<f32> view, f32 maxAngle)	game/w_t168_aim.cpp	literal; descriptive name: nearest flagged object within an angle; exclude compared as a whole register	
+Game_LoadCameraVibrateDefines_C01838	C01838	void(gptr<CIdxRead> self)	game/w_t168_params.cpp	literal; descriptive name (callee C06425 and the templates of C02012): loads the named vibration sections into 16-byte vector headers of 0x38 byte elements	
+Common_SlerpQuat_C00748	C00748	void(gptr<f32> q, gptr<f32> p, f32 t)	common/w_t168_slerp.cpp	literal; descriptive name: quaternion slerp into q; entry routine only, the rest of the gap range has its own entries	
+CCameraViewCamera::vfn_3	C02708	void(gptr<void> self)	game/w_t168_camera.cpp	literal; cluster name hint vtable slot 3: eye point and view matrices of the unit view camera	
+sceIpuSync	C05339	i32(i64 mode)	sdk/w_t169_ipu.cpp	literal; SDK symbol database match: mode 0 waits for IPU_CTRL.BUSY, mode 1 returns it	
+setD3_CHCR	C05335	i32(u32 value)	sdk/w_t169_dma.cpp	literal; SDK symbol database match: D3_CHCR = value with the DMA controller suspended	
+setD4_CHCR_C05336	C05336	i32(u32 value)	sdk/w_t169_dma.cpp	literal; SDK symbol database match setD4_CHCR (second copy; C05340 has the name): D4_CHCR = value with the DMA controller suspended	
+sceDmaPause	C05143	i32(gptr<u32> channel)	sdk/w_t169_dma.cpp	literal; SDK symbol database match: clears STR of the channel with DMA suspended, returns the old CHCR	
+sceDmaReset	C05133	i32(i64 mode)	sdk/w_t169_dma.cpp	literal; SDK symbol database match	
+_ch3dmaCSC	C05276	i32(i32 cause, gptr<void> work)	sdk/w_t169_dma.cpp	literal; SDK symbol database match: from-IPU DMA handler of the colour conversion	
+_cpr8	C05269	i32(gptr<void> dec, gptr<void> request)	sdk/w_t169_dma.cpp	cleaned; SDK symbol database match: plane copies through the scratchpad by DMA	
+sceIpuInit	C05341	i32()	sdk/w_t169_ipu.cpp	literal; SDK symbol database match	
+_clearOnce	C05239	u64(u64 mpeg)	sdk/w_t169_ipu.cpp	literal; SDK symbol database match	
+_sceMpegWaitIpuIdle	C05301	i32(gptr<void> dec)	sdk/w_t169_ipu.cpp	cleaned; SDK symbol database match: waits for the IPU, dispatching the no-data callback	
+Game_InitIpuStream_C05080	C05080	i32(gptr<void> self, u32 base, u32 tags, u32 blocks)	game/w_t169_ipu_stream.cpp	literal; descriptive name	
+Game_SaveIpuState_C05085	C05085	i32(gptr<void> self)	game/w_t169_ipu_stream.cpp	literal; descriptive name: stops the IPU stream and saves its DMA and IPU state	
+Game_RestoreIpuState_C05086	C05086	i32(gptr<void> self)	game/w_t169_ipu_stream.cpp	cleaned; descriptive name: restarts the IPU stream from the saved state	
+Game_ShutdownIpuStream_C05087	C05087	i32(gptr<void> self)	game/w_t169_ipu_stream.cpp	literal; descriptive name	
+Common_AwaitFlagWakeThread_C00944	C00944	i32()	common/w_t170_small.cpp	literal; no symbol, descriptive name: waits for the flag word, wakes the stored thread id; unreferenced flag getter at +0x60 not written	
+Common_DmaTagInterrupt_C04572	C04572	i32(u32 channel, gptr<void> self)	common/w_t170_small.cpp	literal; DMA handler registered by C04565 (descriptive name)	
+Common_MatrixToQuaternion_C00066	C00066	void(gptr<f32> out, gptr<const f32> matrix)	common/w_t170_quat.cpp	literal; name describes the arithmetic, no symbol	
+Sce_Ch4dma_C05277	C05277	i32(u32 channel, gptr<u32> state)	sdk/w_t170_ch4dma.cpp	literal; SDK symbol match _ch4dma	
+Axl_GsFinishHandler_C04608	C04608	i32()	axl/w_t170_gsfinish.cpp	literal; descriptive name: GS FINISH handler that stamps the elapsed ticks	
+Sce_mceDecEccAll_C05369	C05369	i32(i64 size, gptr<u8> data, gptr<const u8> ecc)	sdk/w_t170_ecc.cpp	literal; SDK symbol match mceDecEccAll	
+Vu0_BuildRolledViewMatrix_C00749	C00749	void(u64 out, gptr<f32> eye, gptr<f32> target, f32 angle)	common/w_t170_vumatrix.cpp	literal; descriptive name: view matrix from eye, target and roll	
+CCockpitViewCamera::vfn_3	C02666	void(gptr<void> self)	common/w_t170_vumatrix.cpp	literal; name from RTTI class CCockpitViewCamera (vtable slot 3): view matrix at +0x20 and its inverse at +0x60	
+Game_ReleaseRenderArrays_C03910	C03910	i32()	game/w_t170_release.cpp	literal; descriptive name	
+cbTimerHandler	C06000	i32(u64 a0, u64 a1, u64 a2)	sdk/w_t170_timer.cpp	literal; libkernel: SDK symbol database match	
+Common_Vif1TagInterrupt_C04573	C04573	i32(u64 channel)	common/w_t170_vifdma.cpp	literal; VIF1 DMA tag interrupt (descriptive name)	
+sceGsSyncPath	C05122	i32(u64 mode)	sdk/w_t170_syncpath.cpp	literal; SDK symbol database match	
 Common_GetU16_54_C00569	C00569	u32(gptr<void> self)	common/w_t163_common.cpp	literal; descriptive name: tail jump to Axl_GetU16_54 (the unreferenced words after it, with the CalcDisplayListBufferSize assert, are not part of it)	
 Common_AxlFrameCopyLocal_C00780	C00780	gptr<void>(u64 frame, gptr<const void> matrix)	common/w_t163_common.cpp	literal; descriptive name (inlined AxlFrameGetLocal assert): copies the 64 byte matrix to frame + 0x30 and returns that address; frame is a whole register	
 Game_PrintScriptCommand_C03261	C03261	void(gptr<void> self)	game/w_t163_script.cpp	literal; descriptive name from the printed formats: SCRIPT / RMB / NEXT by the kind word	

@@ -1,0 +1,31 @@
+name	zettai_addr	note	override
+ClumpDesc_t167	0x2cf7c0	C04722 plugin descriptor	
+TimerReleaseState_t167	0x7f8d20	C04581 object (+0x94 handler state, +0x98 releaser)	
+ExecPatchTable_t167	0x2d2da8	C05975 syscall patch table	
+ExecPatchCode_t167	0x2d2600	C05975 patch code copied to 0x80074000	
+UserFrameId_t167	0x2ccfe4	C02040 frame user id	
+Str_TblFmt_t167	0x2e02a8	C01805 section name format	
+Ptr_VibrateTables_t167	0x4e659c	C01839 pointer to the five vectors	
+PadNames_t167	0x2e0518	C01839 five pad section names	
+Str_VibTimeFmt_t167	0x2e03f0	C01839	
+Str_VibDistFmt_t167	0x2e0410	C01839	
+Str_VibStrongFmt_t167	0x2e0530	C01839	
+Str_VibWeakFmt_t167	0x2e0540	C01839	
+Str_RevivalTime_t167	-	C01682	eigou-1=0x30b7c0
+Str_VoiceId_t167	-	C01682	eigou-1=0x30adf8
+Str_Fixed_t167	-	C01682	eigou-1=0x30b7d0
+Str_RevivalFmt_t167	-	C01682 section name format	eigou-1=0x30b7d8
+Float_RevivalDefault_t167	-	C01682 default for the start position (largest float)	eigou-1=0x30b7e4
+Str_StartPosX_t167	-	C01682	eigou-1=0x30aff0
+Str_StartPosY_t167	-	C01682	eigou-1=0x30b000
+Str_StartPosZ_t167	-	C01682	eigou-1=0x30b010
+Str_StartRot_t167	-	C01682	eigou-1=0x30b020
+Str_StartCmd_t167	-	C01682	eigou-1=0x30b168
+Str_StartOpt0_t167	-	C01682	eigou-1=0x30b178
+Str_StartOpt1_t167	-	C01682	eigou-1=0x30b188
+Str_StartOpt2_t167	-	C01682	eigou-1=0x30b198
+Ptr_RevivalTag_t167	-	C01682 allocation label pointer (RA:RevivalUnitParam)	eigou-1=0x2f7050
+Str_RepallocFile_t167	-	C01682 allocation file string	eigou-1=0x309fe0
+Ptr_ChapFlowTempTag_t167	0x2cd9ac	C06545 allocation label pointer of the temporary sub-vectors	
+Ptr_ChapFlowTag_t167	0x2cd9b0	C06545 allocation label pointer of the record storage	
+Str_ChapFlowFile_t167	0x2e4560	C06545 allocation file string	

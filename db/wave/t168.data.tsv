@@ -1,0 +1,14 @@
+name	zettai_addr	note	override
+Vtable_EnemyUnitModel_t168	2d57b8	class table stored first by CEnemyUnitModel::vfn_1 (C02329)	mugen-1=2f1f90,mugen-2=2d7300,eigou-1=3001d0,eigou-2=2f3050
+Vtable_SLGModel_t168	2d4fa0	base class table stored last by C02329	mugen-1=2f1698,mugen-2=2d6ae8,eigou-1=2ff828,eigou-2=2f2758
+Heap_EnemyModel_t168	2b6420	heap C02329 releases the buffer at +8 to	mugen-1=2d2920,mugen-2=2b7f20,eigou-1=2e09a0,eigou-2=2d39a0
+Str_Repalloc_t168	2e2268	file string passed with line 0x86 by C02329 (common/repalloc.h)	mugen-1=2ff7d8,mugen-2=2e3f08,eigou-1=30dd38,eigou-2=300c08
+Ptr_SharedNode_t168	2cd370	shared pool node of CEnemyUnitModel, released once by C02329 (zettai and mugen-2 only)	mugen-2=2cee90,mugen-1=0,eigou-1=0,eigou-2=0
+Word_SharedAnimA_t168	838e70	first shared animation C02329 destroys (zettai and mugen-2 only)	mugen-2=83ab00,mugen-1=0,eigou-1=0,eigou-2=0
+Word_SharedAnimB_t168	838e80	second shared animation C02329 destroys (zettai and mugen-2 only)	mugen-2=83ab10,mugen-1=0,eigou-1=0,eigou-2=0
+Ptr_AimManager_t168	-	pointer C03130 reads: word +0x2B8 (+0x308 on eigou-1) is the last object index; also passed to C07294 (mugen-1, eigou-1, eigou-2)	mugen-1=2e8fbc,eigou-1=2f7070,eigou-2=2ea06c
+Float_AimBest_t168	-	float constant C03130 starts its best squared distance with (mugen-1, eigou-1, eigou-2)	mugen-1=301640,eigou-1=30fc48,eigou-2=302a70
+Table_VibrateSections_t168	2e03d8	section name pointers of C01838 (5 or 6), its key format strings follow from +0x18	mugen-1=2fd6e0,mugen-2=2e2078,eigou-1=30bd10,eigou-2=2feb10
+Vec_VibrateDefines_t168	4e6598	array of the vector headers C01838 fills, 16 bytes apart	mugen-1=504120,mugen-2=4e8218,eigou-1=5129a0,eigou-2=5055a0
+Double_SlerpThreshold_t168	2dbd30	double constant C00748 compares |angle| with	mugen-1=2f8540,mugen-2=2dd8b0,eigou-1=3067c0,eigou-2=2f9640
+Ptr_GameManager_t168	2cca6c	pointer C02708 reads: the camera owner is the word +0x28 of the object at its +0x514 (+0x524, +0x5c4)	mugen-1=2e8fbc,mugen-2=2ce58c,eigou-1=2f7070,eigou-2=2ea06c

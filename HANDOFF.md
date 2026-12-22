@@ -14,6 +14,34 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w47 adds 81 functions from six slices: t165, t166, t167 (14 each), t168 (13), t169 (14, the hardware pilot: IPU and
+DMA controller) and t170 (12 that had been blocked: `sceGsSyncPath`, `cbTimerHandler`, `_ch4dma`, `mceDecEccAll`, the VIF1 tag
+interrupt, the cockpit camera, matrix to quaternion); their functions are the `w_t165_*` to `w_t170_*` rows of
+`db/names.tsv`. Gate scan, data address audit, five-disc binding comparison and 31,016,973 unit checks with 0 failures on
+runtime affa147.
+
+- **Hardware functions can be tested now:** `tests/w_t169_support.h` has a `World` with `record()` (live devices, ordered
+  access log), `replay()` (scripted register history) and `run()` (a waiter and a writer thread, 20 s limit, one World per
+  run). It cannot see interrupt masking order, `sync`, or the order of RAM stores against register accesses. Next for it:
+  C05292, C00937 (VIF1 and GS FIFO) and the other device waits in `db/wave/*.difficult.tsv`.
+- **Branch targets and neutral test values:** the review found a multiply that the original's `bc1tl` skips, in the push-apart
+  helper of `w_t167_push.cpp`; its test used a time step of 1.0 and could not see it. Fixed before the merge, with a test that
+  fails on the old code. Compute every branch target, and never test with a factor of 1, an offset of 0 or equal inputs.
+  Natives merged earlier have not been searched for the same mistake.
+- **Open question for 100%:** the recompiler's output has 1,273 (zettai) to 1,404 (eigou-1) pieces per disc that start at no
+  address in `db/functions-<disc>.tsv` (`coord/uncounted.py`). Most look like continuations or padding, but zettai 0x2178f0,
+  0x217930 and 0x217970 are real functions. Sort them before claiming 100%.
+- **Runtime change wanted (batch it with others):** INTC_STAT 0x1000f000 needs write-one-to-clear and the vblank bits 2 and 3.
+  It unblocks C05794 `VSync` and C05795 `VSync2`.
+- **Can be retried:** C02632 (rear view camera; four stack bytes nobody writes reach the output: read the same guest bytes),
+  C05859 (its own `ei`; the helper exists).
+- **Arms checked only against the listing:** `DIntr` in DisableIntc and EnableIntc, the tiny-divisor arm (C00067, C06891),
+  C04573's bus error return, C06000's third overflow block, C05122's channel 2 timeout, C02329 with a queued model, final VU0
+  registers of t168's functions.
+- **Program counter by hand:** C04290 joins the four files listed under w46.
+
+## Previous offline integration
+
 Wave w46 adds 54 functions from four slices and completes the last 47 fast-path natives: t161 (14 waits and status reads:
 `DelayThread`, `InitAlarm`, `vsprintf`, the to-IPU DMA refill, ring spans, packet slot wait and restart, `_PlgDefCreatePacket`,
 clump copies), t162, t163 (13 each) and t164 (14); their functions are the `w_t161_*` to `w_t164_*` rows of `db/names.tsv`. **No native hands a call back
@@ -1877,10 +1905,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 4360 of 7380 (59.08%) |
-| Native code bytes | 33.24% |
+| Native functions | 4441 of 7380 (60.18%) |
+| Native code bytes | 35.16% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w46 (54 functions (waits and status reads, thread and alarm setup, drawing packets, model data, formatted printing) and the last 47 natives that could still hand calls back to the recompiled code), 2026-12-21 |
+| Last merged wave | w47 (81 natives from six slices (t165-t170), including the push-apart fix), 2026-12-21 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
