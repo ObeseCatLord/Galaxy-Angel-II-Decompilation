@@ -1,0 +1,28 @@
+name	zettai_addr	note	override
+Ptr_Game_t212	2cca6c	global game object pointer	mugen-1=2e8fbc,mugen-2=2ce58c,eigou-1=2f7070,eigou-2=2ea06c
+Ptr_ModelSet_t212	2b6640	global resource holder pointer	mugen-1=2d2b40,mugen-2=2b8140,eigou-1=2e0bc0,eigou-2=2d3bc0
+Word_ObjectCount_t212	2bceb8	CSlgObj live count	mugen-1=2d93b8,mugen-2=2be9b8,eigou-1=2e7438,eigou-2=2da460
+Vtbl_SlgObjA_t212	2d4e90	CSlgObj vtable at +8	mugen-1=2f1588,mugen-2=2d69d8,eigou-1=2ff718,eigou-2=2f2648
+Vtbl_SlgObjB_t212	2d4ed0	CSlgObj vtable at +0x24	mugen-1=2f15c8,mugen-2=2d6a18,eigou-1=2ff758,eigou-2=2f2688
+Vtbl_SlgObjC_t212	2d4eb8	CSlgObj vtable at +0x2c	mugen-1=2f15b0,mugen-2=2d6a00,eigou-1=2ff740,eigou-2=2f2670
+Vtbl_Axo_t212	2d4008	CAxo vtable at +8	mugen-1=2f0608,mugen-2=2d5b08,eigou-1=2fe708,eigou-2=2f16c8
+Vtbl_EndingA_t212	2d6628	CEndingMgr vtable at +8	mugen-1=2f2e40,mugen-2=2d8170,eigou-1=301080,eigou-2=2f3f00
+Vtbl_EndingB_t212	2d6668	CEndingMgr vtable at +0x24	mugen-1=2f2e80,mugen-2=2d81b0,eigou-1=3010c0,eigou-2=2f3f40
+Vtbl_EndingC_t212	2d6650	CEndingMgr vtable at +0x2c	mugen-1=2f2e68,mugen-2=2d8198,eigou-1=3010a8,eigou-2=2f3f28
+Vtbl_TextDispA_t212	2d5f40	CAdvTextDispMgr vtable at +8	mugen-1=2f2758,mugen-2=2d7a88,eigou-1=300998,eigou-2=2f3818
+Vtbl_TextDispB_t212	2d5f80	CAdvTextDispMgr vtable at +0x24	mugen-1=2f2798,mugen-2=2d7ac8,eigou-1=3009d8,eigou-2=2f3858
+Vtbl_TextDispC_t212	2d5f68	CAdvTextDispMgr vtable at +0x2c	mugen-1=2f2780,mugen-2=2d7ab0,eigou-1=3009c0,eigou-2=2f3840
+Vtbl_ThumbnailA_t212	2d65d0	CThumbnailMaker vtable at +8	mugen-1=2f2de8,mugen-2=2d8118,eigou-1=301028,eigou-2=2f3ea8
+Vtbl_ThumbnailB_t212	2d6610	CThumbnailMaker vtable at +0x24	mugen-1=2f2e28,mugen-2=2d8158,eigou-1=301068,eigou-2=2f3ee8
+Vtbl_ThumbnailC_t212	2d65f8	CThumbnailMaker vtable at +0x2c	mugen-1=2f2e10,mugen-2=2d8140,eigou-1=301050,eigou-2=2f3ed0
+Vtbl_AdvCtrlA_t212	2d6338	CAdvCtrl vtable at +8	mugen-1=2f2b50,mugen-2=2d7e80,eigou-1=300d90,eigou-2=2f3c10
+Vtbl_AdvCtrlB_t212	2d6378	CAdvCtrl vtable at +0x24	mugen-1=2f2b90,mugen-2=2d7ec0,eigou-1=300dd0,eigou-2=2f3c50
+Vtbl_AdvCtrlC_t212	2d6360	CAdvCtrl vtable at +0x2c	mugen-1=2f2b78,mugen-2=2d7ea8,eigou-1=300db8,eigou-2=2f3c38
+Word_AdvCtrl_t212	2cdb80	word cleared by CAdvCtrl destructor	mugen-1=2ea1b0,mugen-2=2cf6a0,eigou-1=2f82b0,eigou-2=2eb260
+Heap_Thumbnail_t212	2b6420	heap object given to C00024	mugen-1=2d2920,mugen-2=2b7f20,eigou-1=2e09a0,eigou-2=2d39a0
+Str_ThumbnailFile_t212	2e64f0	game/adv/thumbnail.cpp	mugen-1=303c80,mugen-2=2e8190,eigou-1=3124e0,eigou-2=305110
+Str_ChromaFormat_t212	2ee8c0	_chroma_format needs to be 1: 420	mugen-1=30c060,mugen-2=2f0560,eigou-1=31a8d0,eigou-2=30d4f0
+Str_ProfileLevel_t212	2ee8e8	Unsupported profile/level	mugen-1=30c088,mugen-2=2f0588,eigou-1=31a8f8,eigou-2=30d518
+Flt_PictureAlpha_t212	2cd5f8	alpha of C07134 (float)	mugen-1=0,mugen-2=2cf118,eigou-1=0,eigou-2=0
+Word_TrailParam_t212	2cef80	render parameter of C06982	mugen-1=0,mugen-2=2d0a80,eigou-1=0,eigou-2=0
+Tab_MarkerColour_t212	2e3200	marker colours of C07015	mugen-1=0,mugen-2=2e4ea0,eigou-1=0,eigou-2=0

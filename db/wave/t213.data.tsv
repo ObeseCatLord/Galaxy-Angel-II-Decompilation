@@ -1,0 +1,38 @@
+name	zettai_addr	note	override
+Vtbl_SnapMenuA_t213	2d4c68	CSnapMenu vtable at +8	
+Vtbl_SnapMenuB_t213	2d4ca8	CSnapMenu vtable at +0x24	
+Vtbl_SnapMenuC_t213	2d4c90	CSnapMenu vtable at +0x2c	
+Vtbl_BgMgrA_t213	2d5d00	CBgMgr vtable at +8	
+Vtbl_BgMgrB_t213	2d5d40	CBgMgr vtable at +0x24	
+Vtbl_BgMgrC_t213	2d5d28	CBgMgr vtable at +0x2c	
+Vtbl_EyeCatchA_t213	2d60f8	CEyeCatch vtable at +8	
+Vtbl_EyeCatchB_t213	2d6138	CEyeCatch vtable at +0x24	
+Vtbl_EyeCatchC_t213	2d6120	CEyeCatch vtable at +0x2c	
+Vtbl_MatPlayMgrA_t213	2d6520	CMatPlayMgr vtable at +8	
+Vtbl_MatPlayMgrB_t213	2d6560	CMatPlayMgr vtable at +0x24	
+Vtbl_MatPlayMgrC_t213	2d6548	CMatPlayMgr vtable at +0x2c	
+Vtbl_RamblingA_t213	2d6230	CRamblingObj vtable at +8	
+Vtbl_RamblingB_t213	2d6270	CRamblingObj vtable at +0x24	
+Vtbl_RamblingC_t213	2d6258	CRamblingObj vtable at +0x2c	
+Vtbl_EventCharaA_t213	2d5d58	CEventCharaMgr vtable at +8	
+Vtbl_EventCharaB_t213	2d5d98	CEventCharaMgr vtable at +0x24	
+Vtbl_EventCharaC_t213	2d5d80	CEventCharaMgr vtable at +0x2c	
+Pool_EventChara_t213	2cda08	fixed memory pool of the event characters	
+Vtbl_EventMode_t213	2d61c0	CEventMode vtable at +0	
+Ptr_Game_t213	2cca6c	global game object pointer	mugen-1=2e8fbc,mugen-2=2ce58c,eigou-1=2f7070,eigou-2=2ea06c
+Ptr_ModelSystem_t213	2b6640	model system pointer: +0xc camera pointers	
+Word_RenderTexture_t213	2cef80	word given to Axl_SetRenderParam7	
+Tbl_LineUv_t213	2e3e78	four uv pairs of the line quad	mugen-1=300f48,mugen-2=2e5b18,eigou-1=30f550,eigou-2=302378
+Tbl_BeamUv_t213	2e4008	four uv pairs of the beam quad	mugen-1=3010d8,mugen-2=2e5ca8,eigou-1=30f6e0,eigou-2=302508
+Word_BeamRangeSet_t213	-	set once the range static is initialised	mugen-1=2e98a8,eigou-1=2f7958,eigou-2=2ea958
+Tbl_BeamImageIndex_t213	-	texture index by the object kind word +8	mugen-1=2e98b0,eigou-1=2f7960,eigou-2=2ea960
+Static_BeamRange_t213	-	function static: the longest camera distance drawn	mugen-1=509100,eigou-1=517980,eigou-2=50a580
+Tbl_RangedBeamUv_t213	-	four uv pairs of the ranged beam quad	mugen-1=2ffbd8,eigou-1=30e138,eigou-2=301008
+Float_ShotDetail_t213	-	first model of the shot drawn while this float is below 2	mugen-1=2e9f80,eigou-1=2f8070,eigou-2=2eb030,zettai=2cd5f0,mugen-2=2cf110
+Tbl_SpriteImage_t213	2cd380	image indices of the sprite effect kinds (two per kind)	mugen-1=2ffd40,mugen-2=2ceea0,eigou-1=30e2a0,eigou-2=301170
+Tbl_SpriteUv_t213	2e27c0	four uv pairs of the sprite effect quad	mugen-1=2ffcd8,mugen-2=2e4460,eigou-1=30e238,eigou-2=301108
+Word_HomingTexture_t213	-	texture of the homing effect trail	zettai=2cd370,mugen-2=2cee90
+Tbl_HomingUv_t213	-	four uv pairs of the homing effect trail	zettai=2e2830,mugen-2=2e44d0
+Word_HomingRangeSet_t213	-	set once the static camera range of the homing effect is taken	mugen-1=2e98c0,eigou-1=2f7970,eigou-2=2ea970
+Static_HomingRange_t213	-	static camera range of the homing effect	mugen-1=509128,eigou-1=5179a8,eigou-2=50a5a8
+Tbl_HomingUvB_t213	-	four uv pairs of the homing effect trail (mugen-1, eigou)	mugen-1=2ffd88,eigou-1=30e2e8,eigou-2=3011b8

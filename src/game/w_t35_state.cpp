@@ -31,14 +31,17 @@ namespace
 // dt (f12) <= 0 everything is loaded at once and +0x1a4 becomes -1.0; otherwise the change is skipped when the same state and
 // variant are already selected (and force is 0), the old record's Cg object (word +0xe0 as an index into the pointers from +0x50)
 // is hidden (Cg_SetVisible with the manager at +0x48) and the new records are set up, with the fade (+0x1a0 = dt, +0x1a4 = 0)
-// restarted. state, variant and force (compared / tested as whole 64-bit registers) is raised to 1 for the states 0xb .. 0xe and for a previous state 0xb .. 0xf.
+// restarted. state, variant and force (compared / tested as whole 64-bit registers) is raised to 1 for the states 0xb .. 0xe and for a previous state
+// 0xb .. 0xf (eigou-1: 0xd .. 0x12 and 0xd .. 0x13).
 void Game_SelectStateRecords_C03287(float dt, gptr<void> self, int64_t state, int64_t variant, int64_t force)
 {
     // eigou-1 has +0x18 more bytes in front of the record fields (every field from +0xe0 on moves)
 #if GA2_DISC_IS(EIGOU_1)
     constexpr uint32_t kShift = 0x18u;
+    constexpr uint32_t kFirstForced = 0xdu, kForcedStates = 6u; // 0x1f0db0 .. 0x1f0dcc
 #else
     constexpr uint32_t kShift = 0u;
+    constexpr uint32_t kFirstForced = 0xbu, kForcedStates = 4u; // zettai 0x1cf358 .. 0x1cf374
 #endif
     const uint32_t s0 = self.addr;
     const uint32_t rec1 = kData_Table_2e46a8;
@@ -70,7 +73,8 @@ void Game_SelectStateRecords_C03287(float dt, gptr<void> self, int64_t state, in
         return;
     field<uint32_t>(self, 0x1a8 + kShift) = 1u;
     bool keep = force != 0;
-    if (static_cast<uint32_t>(state) - 0xbu < 4u || static_cast<uint32_t>(field<int32_t>(self, 0x1ac + kShift)) - 0xbu < 5u)
+    if (static_cast<uint32_t>(state) - kFirstForced < kForcedStates ||
+        static_cast<uint32_t>(field<int32_t>(self, 0x1ac + kShift)) - kFirstForced < kForcedStates + 1u)
         keep = true;
     const bool raised = keep;
     hideOld();

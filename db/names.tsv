@@ -5166,3 +5166,121 @@ sceCdStStop	C05226	i32()	sdk/w_t206_sif.cpp	literal
 sceSifInitIopHeap	C05927	i32()	sdk/w_t206_sif.cpp	literal	
 sceSdRemoteInit	C05232	i32()	sdk/w_t206_sif.cpp	literal	
 _send_to_iop	C05171	i32(u32 port, u32 slot)	sdk/w_t206_sif.cpp	literal	
+Common_StopFlaggedSound_C06705	C06705	i32(gptr<void> self)	common/w_t210_bgm.cpp	cleaned; descriptive; shares its body with C00700	
+Common_StopFlaggedSound_C00700	C00700	i32(gptr<void> self)	common/w_t210_bgm.cpp	cleaned; descriptive; shares its body with C06705	
+Common_QueueSoundPair65_C00706	C00706	void(gptr<void> self)	common/w_t210_bgm.cpp	cleaned; descriptive	
+Common_QueueSoundPair66_C00707	C00707	void(gptr<void> self)	common/w_t210_bgm.cpp	cleaned; descriptive	
+Common_ResetMovieState_C00479	C00479	i32()	common/w_t210_movie.cpp	literal; descriptive	
+Sce_ScreamCommand14_C05422	C05422	i32()	sdk/w_t210_sdk.cpp	literal; descriptive	
+Sce_ScreamCommand42_C05425	C05425	i32(u32 value)	sdk/w_t210_sdk.cpp	literal; descriptive	
+Sce_ScreamCommand15_C05427	C05427	i32(u32 value, u64 callback, u64 userData)	sdk/w_t210_sdk.cpp	literal; descriptive	
+scePadEnd	C05170	i32()	sdk/w_t210_sdk.cpp	literal; SDK symbol match	
+scePadSetButtonInfo	C05184	i32(u32 port, u32 slot, u32 info)	sdk/w_t210_sdk.cpp	literal; SDK symbol match	
+Libc_exit_C05617	C05617	void(u64 status)	sdk/w_t210_sdk.cpp	literal; SDK symbol match exit (prefixed to keep the host exit free)	
+Game_ReleaseSaveLoadGlobals_C06773	C06773	void()	game/w_t210_small.cpp	literal; descriptive	
+Common_CreateModelObjectByIndex_C06978	C06978	gptr<void>(i32 index, gptr<void> matrix, u32 value, f32 f)	game/w_t210_small.cpp	literal; descriptive	
+Game_CopyMatrixAndUpdateModel_C02039	C02039	void(gptr<void> self, f32 dt)	game/w_t210_small.cpp	literal; descriptive	
+Game_ConstructRmbChara_C04118	C04118	void(gptr<void> self, u32 character)	game/w_t210_small.cpp	literal; AdvMode::CRmbChara (RTTI) constructor	
+Game_ReleaseQueueAndNode_C02962	C02962	u64(gptr<void> self, u64 flags)	game/w_t210_small.cpp	literal; descriptive	
+Game_NewSlgSlotObject_C02263	C02263	gptr<void>(u32 value)	game/w_t210_small.cpp	literal; descriptive	
+Game_UpdateRamblingEntries_C03922	C03922	void(gptr<void> self, f32 dt)	game/w_t210_small.cpp	literal; descriptive	
+Game_ReleaseOmakeHoldings_C06738	C06738	void(gptr<void> self)	game/w_t210_small.cpp	literal; descriptive	
+Game_SetModelStateAndUpdate_C02300	C02300	void(gptr<void> self, f32 dt)	game/w_t210_small.cpp	literal; descriptive	
+Game_DrawSpriteOnCondition_C02308	C02308	void(u64 unused0, u64 unused1, u32 kind, gptr<void> sprite, gptr<void> self)	game/w_t210_small.cpp	cleaned; descriptive; the jump table as a switch	
+CThruster_vfn_2	C01902	void(gptr<void> self, f32 dt)	game/w_t210_thruster.cpp	cleaned; CThruster (RTTI) vtable slot 2	
+Game_DrawBeamTrail_C01904	C01904	i32(gptr<void> self)	game/w_t210_c01904.cpp	cleaned; descriptive	
+Game_DrawBeamTrail_C06838	C06838	i32(gptr<void> self)	game/w_t210_c06838.cpp	cleaned; descriptive	
+Game_DrawRemainingTimeDigit_C02764	C02764	void(u64 unused0, u64 unused1, u32 kind, gptr<void> sprite, gptr<void> self)	game/w_t210_small.cpp	cleaned; descriptive; the jump table as branches	
+Game_DrawSpriteIfWord170_C01885	C01885	void(u32 unused_a0, u32 unused_a1, u32 unused_a2, gptr<void> sprite, gptr<void> object)	game/w_t211_drawcb.cpp	literal; name descriptive	
+Game_DrawSpriteByGameFlags_C02769	C02769	void(u32 unused_a0, u32 unused_a1, u32 unused_a2, gptr<void> sprite)	game/w_t211_drawcb.cpp	literal; name descriptive	
+Game_DrawSpriteForUnitKind_C02316	C02316	void(u32 unused_a0, u32 unused_a1, i64 which, gptr<void> sprite, gptr<void> object)	game/w_t211_drawcb.cpp	literal; name descriptive	
+Game_DrawSpriteForUnitMode_C02319	C02319	void(u32 unused_a0, u32 unused_a1, i64 which, gptr<void> sprite, gptr<void> object)	game/w_t211_drawcb.cpp	literal; name descriptive	
+Game_DrawSpriteForUnitGauge_C02320	C02320	void(u32 unused_a0, u32 unused_a1, i64 which, gptr<void> sprite, gptr<void> object)	game/w_t211_drawcb.cpp	literal; name descriptive	
+Game_DrawSpriteForIndex_C02321	C02321	void(u32 unused_a0, u32 unused_a1, i64 which, gptr<void> sprite, gptr<void> object)	game/w_t211_drawcb.cpp	literal; name descriptive	
+Game_DrawPortraitWindowCallback_C03302	C03302	void(u32 unused_a0, u32 unused_a1, u32 unused_a2, u32 unused_a3, gptr<void> object)	game/w_t211_drawcb.cpp	literal; name descriptive	
+Game_DrawCrossfadeCallback_C03432	C03432	void(u32 unused_a0, u32 unused_a1, u32 unused_a2, u32 unused_a3, gptr<void> object)	game/w_t211_drawcb.cpp	literal; name descriptive	
+Game_DrawCrossfadeWindowCallback_C03433	C03433	void(u32 unused_a0, u32 unused_a1, u32 unused_a2, gptr<void> sprite, gptr<void> object)	game/w_t211_drawcb.cpp	literal; name descriptive	
+Game_DrawSpriteWithClutByFrame_C02202	C02202	void(u32 unused_a0, u32 unused_a1, u32 unused_a2, gptr<void> sprite, gptr<void> object)	game/w_t211_sprites.cpp	literal; name descriptive	
+Game_DrawSpriteWhenGaugeFull_C02641	C02641	void(u32 unused_a0, u32 unused_a1, u32 unused_a2, gptr<void> sprite, gptr<void> object)	game/w_t211_sprites.cpp	literal; name descriptive	
+Game_DrawMovedSprite_C01019	C01019	void(gptr<void> self, u32 unused_a1, u32 unused_a2, u32 unused_a3, gptr<void> sprite)	game/w_t211_motion.cpp	literal; name descriptive	
+Game_CreateScreenCopyTexture_C03405	C03405	void(gptr<void> self)	game/w_t211_motion.cpp	literal; name descriptive	
+Game_DrawFourTexts_C03567	C03567	void(gptr<void> self)	game/w_t211_motion.cpp	literal; name descriptive	
+AdvMode::CEventCharaMgr::vfn_2	C03417	void(gptr<void> self, f32 dt)	game/w_t211_motion.cpp	literal; name from RTTI class AdvMode::CEventCharaMgr slot 2 (db/vtables.tsv)	
+AdvMode::CBgMgr::vfn_2	C03372	void(gptr<void> self, f32 dt)	game/w_t211_advbg.cpp	literal; name from RTTI class AdvMode::CBgMgr slot 2 (db/vtables.tsv)	
+Game_DrawPictureChange_C03380	C03380	void(gptr<void> self)	game/w_t211_advbg.cpp	literal; name descriptive	
+Game_UpdateUnitMarker_C07017	C07017	void(gptr<void> self)	game/w_t211_marker.cpp	literal; name descriptive	
+Game_PlaceMapModels_C02256	C02256	void(gptr<void> self, f32 dt)	game/w_t211_mapmodels.cpp	literal; name descriptive	
+Game_StepDriftingModel_C02302	C02302	void(gptr<void> self, f32 dt)	game/w_t211_mapmodels.cpp	literal; name descriptive	
+CSLGEffectFlip::vfn_2	C01828	void(gptr<void> self, f32 dt)	game/w_t211_effects.cpp	literal; name from RTTI class CSLGEffectFlip slot 2 (db/vtables.tsv)	
+Game_DrawScaledGlow_C02284	C02284	u32(gptr<void> self)	game/w_t211_blendquad.cpp	literal; name descriptive	
+Game_DrawGaugeShade_C02307	C02307	void(u32 unused_a0, u32 unused_a1, i64 which, gptr<void> sprite, gptr<void> object)	game/w_t211_gaugequads.cpp	literal; name descriptive	
+Game_DrawPulsingSprite_C02763	C02763	void(u32 unused_a0, u32 unused_a1, u32 unused_a2, gptr<void> sprite)	game/w_t211_gaugequads.cpp	literal; name descriptive	
+Game_DrawTrailRibbon_C02407	C02407	u32(gptr<void> self)	game/w_t211_ribbon.cpp	literal; name descriptive	
+Game_DrawSpriteIfFlag_C01426	C01426	void(u64 unused0, u64 unused1, u64 unused2, gptr<void> sprite, gptr<void> object)	game/w_t212_sprite.cpp	cleaned; descriptive name	
+Game_DrawSpriteIfNoFlag_C01427	C01427	void(u64 unused0, u64 unused1, u64 unused2, gptr<void> sprite, gptr<void> object)	game/w_t212_sprite.cpp	cleaned; descriptive name	
+Game_DrawSpriteWithObjectTexture1C_C01428	C01428	void(u64 unused0, u64 unused1, u64 unused2, gptr<void> sprite, gptr<void> object)	game/w_t212_sprite.cpp	literal; descriptive name	
+Game_DrawSpriteWithObjectTexture18_C01429	C01429	void(u64 unused0, u64 unused1, u64 unused2, gptr<void> sprite, gptr<void> object)	game/w_t212_sprite.cpp	literal; descriptive name	
+Game_DrawSpriteWithObjectTexture20_C01430	C01430	void(u64 unused0, u64 unused1, u64 unused2, gptr<void> sprite, gptr<void> object)	game/w_t212_sprite.cpp	literal; descriptive name	
+Game_DrawSelectionBarText_C01881	C01881	void(u64 unused0, u64 unused1, u64 unused2, gptr<void> sprite, gptr<void> object)	game/w_t212_sprite.cpp	literal; descriptive name	
+Game_DrawTintedPicture_C07134	C07134	void(u64 unused0, u64 unused1, u64 unused2, gptr<void> sprite)	game/w_t212_sprite.cpp	literal; descriptive name; zettai and mugen-2 only	
+Game_DrawSpriteInMode3_C02770	C02770	void(u64 unused0, u64 unused1, u64 unused2, gptr<void> sprite)	game/w_t212_sprite.cpp	literal; descriptive name; mugen-1 and eigou only	
+Game_UpdateTargetMarker_C07015	C07015	void(gptr<void> self)	game/w_t212_marker.cpp	cleaned; descriptive name; zettai and mugen-2 only	
+Game_DrawTriangleTrail_C06982	C06982	i32(gptr<void> self)	game/w_t212_trail.cpp	literal; descriptive name; zettai and mugen-2 only	
+_sequenceExtension	C05322	i32(gptr<void> dec)	sdk/w_t212_mpeg.cpp	literal; SDK symbol database match _sequenceExtension	
+_sequenceDisplayExtension	C05332	i32(gptr<void> dec)	sdk/w_t212_mpeg.cpp	literal; SDK symbol database match _sequenceDisplayExtension	
+CAxo::vfn_1	C00513	u64(gptr<void> self, u64 flags)	common/w_t212_dtors.cpp	literal; RTTI class CAxo: deleting destructor	
+CSlgObj::vfn_1	C06381	u64(gptr<void> self, u64 flags)	common/w_t212_dtors.cpp	literal; RTTI class CSlgObj: deleting destructor	
+Game_DeleteSceneAdvTask_C06280	C06280	u64(gptr<void> self, u64 flags)	common/w_t212_dtors.cpp	literal; name hint CDelegateTask<CScene_Adv>::vfn_1	
+Game_DeleteRamblingModeTask_C06610	C06610	u64(gptr<void> self, u64 flags)	common/w_t212_dtors.cpp	literal; name hint CDelegateTask<AdvMode::CRamblingMode>::vfn_1	
+AdvMode::CEndingMgr::vfn_1	C04213	u64(gptr<void> self, u64 flags)	common/w_t212_dtors.cpp	literal; RTTI class AdvMode::CEndingMgr: deleting destructor	
+AdvMode::CAdvTextDispMgr::vfn_1	C03561	u64(gptr<void> self, u64 flags)	common/w_t212_dtors.cpp	cleaned; RTTI class AdvMode::CAdvTextDispMgr: deleting destructor	
+AdvMode::CThumbnailMaker::vfn_1	C04171	u64(gptr<void> self, u64 flags)	common/w_t212_dtors.cpp	literal; RTTI class AdvMode::CThumbnailMaker: deleting destructor; the second body in the listing stays recompiled	
+AdvMode::CAdvCtrl::vfn_1	C04055	u64(gptr<void> self, u64 flags)	common/w_t212_dtors.cpp	literal; RTTI class AdvMode::CAdvCtrl: deleting destructor	
+CSLGMapViewManager::vfn_3	C02558	void(gptr<void> self)	game/w_t212_view.cpp	cleaned; RTTI class CSLGMapViewManager vtable slot 3	
+Game_GlobalCtor_C02325	C02325	void()	game/w_t212_view.cpp	literal; descriptive name: static initialiser	
+Game_GlobalCtor_C02655	C02655	void()	game/w_t212_view.cpp	literal; descriptive name: static initialiser	
+Game_GlobalCtor_C02695	C02695	void()	game/w_t212_view.cpp	literal; descriptive name: static initialiser	
+Game_GlobalCtor_C02772	C02772	void()	game/w_t212_view.cpp	literal; descriptive name: static initialiser	
+CSnapMenu::vfn_1	C01480	u64(gptr<void> self, u32 flags)	game/w_t213_dtors.cpp	literal; deleting destructor (vtable name hint); v0 is the base destructor's unless bit 0 of flags frees self	
+AdvMode::CBgMgr::vfn_1	C03382	u64(gptr<void> self, u32 flags)	game/w_t213_dtors.cpp	literal; deleting destructor (vtable name hint); v0 is the base destructor's unless bit 0 of flags frees self	
+AdvMode::CEyeCatch::vfn_1	C03678	u64(gptr<void> self, u32 flags)	game/w_t213_dtors.cpp	literal; deleting destructor (vtable name hint); v0 is the base destructor's unless bit 0 of flags frees self	
+AdvMode::CMatPlayMgr::vfn_1	C04135	u64(gptr<void> self, u32 flags)	game/w_t213_dtors.cpp	literal; deleting destructor (vtable name hint); v0 is the base destructor's unless bit 0 of flags frees self	
+AdvMode::CRamblingPointer::vfn_1	C06595	u64(gptr<void> self, u32 flags)	game/w_t213_dtors.cpp	literal; deleting destructor (vtable name hint); v0 is the base destructor's unless bit 0 of flags frees self	
+AdvMode::CEventCharaMgr::vfn_1	C03451	u64(gptr<void> self, u32 flags)	game/w_t213_dtors.cpp	literal; deleting destructor (vtable name hint); v0 is the base destructor's unless bit 0 of flags frees self	
+AdvMode::CEventMode::vfn_1	C03717	u64(gptr<void> self, u32 flags)	game/w_t213_dtors.cpp	literal; deleting destructor (vtable name hint); v0 is the base destructor's unless bit 0 of flags frees self	
+Game_DeleteDelegateTask_C06288	C06288	u64(gptr<void> self, u32 flags)	game/w_t213_dtors.cpp	literal; deleting destructor (vtable name hint); v0 is the base destructor's unless bit 0 of flags frees self	
+Game_DeleteDelegateTask_C06591	C06591	u64(gptr<void> self, u32 flags)	game/w_t213_dtors.cpp	literal; deleting destructor (vtable name hint); v0 is the base destructor's unless bit 0 of flags frees self	
+Game_GlobalCtor_C06943	C06943	void()	game/w_t213_dtors.cpp	literal; descriptive name: global constructor calling Game_StaticInit_C02314(1, 0xffff)	
+Game_DrawLineEffect_C03000	C03000	i32(gptr<void> self)	game/w_t213_line.cpp	literal; descriptive name: draws the line effect of the matrix task, returns 1	
+Game_DrawBeamEffect_C03026	C03026	i32(gptr<void> self)	game/w_t213_line.cpp	literal; descriptive name: draws a beam effect (point, model or camera-facing quad), returns 1	
+Game_DrawRangedBeam_C02360	C02360	i32(gptr<void> self)	game/w_t213_line.cpp	literal; descriptive name: draws a beam within a static camera range, returns 1	
+Game_DrawShotEffect_C03145	C03145	i32(gptr<void> self)	game/w_t213_shot.cpp	literal; descriptive name: draws the shot effect, returns 1	
+Game_DrawSpriteEffect_C02377	C02377	i32(gptr<void> self)	game/w_t213_sprite.cpp	literal; descriptive name: draws a sprite effect on screen or in the world, returns 1	
+Game_DrawShotEffect_C07080	C07080	i32(gptr<void> self)	game/w_t213_shot.cpp	literal; descriptive name: draws the shot effect (zettai, mugen-2), returns 1	
+Game_DrawHomingEffect_C06968	C06968	i32(gptr<void> self)	game/w_t213_homing.cpp	literal; descriptive name: steers and draws the homing shot effect (zettai, mugen-2), returns 1	
+Game_DrawHomingEffect_C02392	C02392	i32(gptr<void> self)	game/w_t213_homing.cpp	literal; descriptive name: steers and draws the homing shot effect (mugen-1, eigou), returns 1	
+Game_DrawModelMarker_C07032	C07032	i32(gptr<void> self)	game/w_t214_marker.cpp	literal	
+Game_DrawModelMarker_C07092	C07092	i32(gptr<void> self)	game/w_t214_marker.cpp	literal	
+Game_DrawModelMarker_C03014	C03014	i32(gptr<void> self)	game/w_t214_marker.cpp	literal	
+Game_DrawModelMarkerAndClump_C03020	C03020	i32(gptr<void> self)	game/w_t214_marker.cpp	literal	
+Game_DrawModelBeam_C02993	C02993	i32(gptr<void> self)	game/w_t214_beam.cpp	literal	
+Game_DrawModelClumps_C07062	C07062	i32(gptr<void> self)	game/w_t214_clump.cpp	literal	
+Game_DrawViewClumps_C07068	C07068	i32(gptr<void> self)	game/w_t214_clump.cpp	literal	
+Game_DrawViewClump_C02443	C02443	i32(gptr<void> self)	game/w_t214_clump.cpp	literal	
+Game_DrawModelOrFlash_C02472	C02472	i32(gptr<void> self)	game/w_t214_clump.cpp	literal	
+Game_UpdateAndDrawSets_C06994	C06994	i32(gptr<void> self)	game/w_t214_scene.cpp	literal	
+Game_UpdateAndDrawMarker_C07128	C07128	i32(gptr<void> self)	game/w_t214_scene.cpp	literal	
+Game_UpdateAndDrawSets_C02419	C02419	i32(gptr<void> self)	game/w_t214_scene.cpp	literal	
+Game_DrawFadingSet_C02399	C02399	i32(gptr<void> self)	game/w_t214_effects.cpp	literal	
+Game_DrawSizedSet_C03163	C03163	i32(gptr<void> self)	game/w_t214_effects.cpp	literal	
+Game_DrawBeam_C02237	C02237	i32(gptr<void> self)	game/w_t214_effects.cpp	literal	
+Game_SetVoiceAngle_C00653	C00653	void(gptr<void> self, u32 id, i32 angle)	common/w_t214_voice.cpp	literal	
+Game_DrawStateAtomic_C00436	C00436	i32(gptr<void> self)	common/w_t214_atomic.cpp	literal	
+Game_DrawGaugeSprite_C02676	C02676	void(u32 a0, u32 a1, u32 kind, gptr<void> sprite, gptr<void> self)	game/w_t214_gauge.cpp	literal	
+Game_SoundStartVoice_C04227	C04227	i32(u32 data, u32 id, i32 left, i32 right, u32 p5, u32 pitch, u32 bank, u32 last)	common/w_t214_soundcmd.cpp	literal	
+Game_SoundCommand5F_C04279	C04279	i32(u32 first, u32 second, u32 a, u32 b, u32 c)	common/w_t214_soundcmd.cpp	literal	
+Game_UnitAimAhead_C02085	C02085	void(gptr<void> self, f32 dt)	game/w_t214_aim.cpp	literal	
+Game_DrawLockFrame_C02674	C02674	void(u32 a0, u32 a1, u32 kind, gptr<void> sprite, gptr<void> self)	game/w_t214_gauge.cpp	literal	
+Game_DrawTracer_C06949	C06949	i32(gptr<void> self)	game/w_t214_tracer.cpp	literal	
+Game_DrawBeam_C06929	C06929	i32(gptr<void> self)	game/w_t214_tracer.cpp	literal	
+Game_DrawFadingBeam_C03033	C03033	i32(gptr<void> self)	game/w_t214_fadebeam.cpp	literal	

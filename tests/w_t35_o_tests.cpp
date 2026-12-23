@@ -180,14 +180,26 @@ namespace tests
         setWord(e, 0x1a0 + kS, 0x3e800000u);
         setWord(e, 0x1a4 + kS, 0);
         GA2T_CHECK(std::memcmp(m, e, 0x1b4 + kS) == 0);
-        // the keep path is left (reload) when the old or new state is in the fast ranges: new 0xb..0xe, old 0xb..0xf
-        for (uint32_t oldState : {3u, 0xbu, 0xfu, 0x10u})
+        // The keep path is left (reload) when the old or the new state is in the forced ranges. The listings: new state - 0xb < 4,
+        // old state - 0xb < 5 (zettai 0x1cf358 .. 0x1cf374); eigou-1 new state - 0xd < 6, old state - 0xd < 7 (0x1f0db0 .. 0x1f0dcc).
+#if GA2_DISC_IS(EIGOU_1)
+        const uint32_t firstForced = 0xdu, lastNew = 0x12u, lastOld = 0x13u;
+#else
+        const uint32_t firstForced = 0xbu, lastNew = 0xeu, lastOld = 0xfu;
+#endif
+        const auto reloaded = [] { return at<uint32_t>(S + 0x120 + kS) == 0u && at<uint32_t>(S + 0x124 + kS) == 0u; };
+        for (uint32_t oldState : {3u, 0xau, 0xbu, 0xcu, 0xdu, 0xeu, 0xfu, 0x10u, 0x12u, 0x13u, 0x14u})
         {
             build(1.0f, 2.0f, oldState, 3, 1, 0);
-            // states above the table: the table is only 6 entries here, so use state 1 for the new one
             Game_SelectStateRecords_C03287(0.25f, self, 1, 9, 0);
-            const bool fast = oldState - 0xbu < 5u;
-            GA2T_CHECK((at<uint32_t>(S + 0x120 + kS) == 0u && at<uint32_t>(S + 0x124 + kS) == 0u) == fast);
+            GA2T_CHECK(reloaded() == (oldState >= firstForced && oldState <= lastOld));
+        }
+        // the new state's record lies past the six seeded ones; only the path taken is checked
+        for (uint32_t newState : {3u, 0xau, 0xbu, 0xcu, 0xdu, 0xeu, 0xfu, 0x12u, 0x13u})
+        {
+            build(1.0f, 2.0f, 3, 3, 1, 0);
+            Game_SelectStateRecords_C03287(0.25f, self, newState, 9, 0);
+            GA2T_CHECK(reloaded() == (newState >= firstForced && newState <= lastNew));
         }
         return counters().failures - before;
     }

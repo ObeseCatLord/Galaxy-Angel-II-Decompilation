@@ -1,0 +1,28 @@
+name	zettai_addr	note	override
+Ptr_ObjMgr_t214	2cca6c	word: the game object	mugen-1=2e8fbc,mugen-2=2ce58c,eigou-1=2f7070,eigou-2=2ea06c
+Ptr_RenderParam_t214	2cef80	word: the render parameter	mugen-1=2eb580,mugen-2=2d0a80,eigou-1=2f9680,eigou-2=2ec640
+Ptr_ModelSystem_t214	2b6640	word: the model system	mugen-1=2d2b40,mugen-2=2b8140,eigou-1=2e0bc0,eigou-2=2d3bc0
+Table_MarkerUv_C03014_t214	2e3f30	8 floats C03014	mugen-1=301000,mugen-2=2e5bd0,eigou-1=30f608,eigou-2=302430
+Table_MarkerUv_C03020_t214	2e3fa0	8 floats C03020	mugen-1=301070,mugen-2=2e5c40,eigou-1=30f678,eigou-2=3024a0
+Table_BeamUv_C02993_t214	2e3e10	8 floats C02993	mugen-1=300ee0,mugen-2=2e5ab0,eigou-1=30f4e8,eigou-2=302310
+Table_MarkerUv_C07092_t214	2e3aa0	8 floats C07092	mugen-2=2e5740,mugen-1=0,eigou-1=0,eigou-2=0
+Table_MarkerUv_C07032_t214	2e37a0	8 floats C07032	mugen-2=2e5440,mugen-1=0,eigou-1=0,eigou-2=0
+Table_MarkerUv_C07128_t214	2e3c60	8 floats C07128	mugen-2=2e5900,mugen-1=0,eigou-1=0,eigou-2=0
+Table_BeamUv_C02237_t214	-	8 floats C02237	mugen-1=2ff378,eigou-1=30d8c8,eigou-2=3007a8
+Word_PanLaw_t214	2b68e4	pan law word; the stereo switch follows C00653	mugen-1=2d2de4,mugen-2=2b83e4,eigou-1=2e0e64,eigou-2=2d3e64
+Table_PanCircle_t214	2bae40	720 float pairs C00653	mugen-1=2d7340,mugen-2=2bc940,eigou-1=2e53c0,eigou-2=2d83c0
+Word_GaugeColour_C02676_t214	2cd4fc	two warning colours (kind 8, kind 9) C02676	mugen-1=2e99c4,mugen-2=2cf01c,eigou-1=2f7a74,eigou-2=2eaa74
+Table_GaugeIndex_C02676_t214	2e3530	256 palette indices C02676	mugen-1=300a68,mugen-2=2e51d0,eigou-1=30f008,eigou-2=301e98
+Buf_SndVoiceKind_t214	2ce130	C04227 byte per voice	mugen-1=2ea730,mugen-2=2cfc30,eigou-1=2f8830,eigou-2=2eb7f0
+Buf_SndVoiceData_t214	2cdd80	C04227 word per voice	mugen-1=2ea380,mugen-2=2cf880,eigou-1=2f8480,eigou-2=2eb440
+Str_SndAddError32_t214	2e6b68	C04227 message	mugen-1=3042f8,mugen-2=2e8808,eigou-1=312b60,eigou-2=305788
+Float_LockFade_C02674_t214	2cd4d4	C02674 lock frame state	mugen-1=2e99ac,mugen-2=2ceff4,eigou-1=2f7a5c,eigou-2=2eaa5c
+Float_LockSlide_C02674_t214	2cd4d8	C02674 lock frame state	mugen-1=2e99b0,mugen-2=2ceff8,eigou-1=2f7a60,eigou-2=2eaa60
+Word_LockHold_C02674_t214	2cd4e4	C02674 lock frame state	mugen-1=2e99b4,mugen-2=2cf004,eigou-1=2f7a64,eigou-2=2eaa64
+Word_LockStarted_C02674_t214	2cd4f0	C02674 lock frame state	mugen-1=2e99b8,mugen-2=2cf010,eigou-1=2f7a68,eigou-2=2eaa68
+Word_LockAlpha_C02674_t214	2cd4f4	C02674 lock frame state	mugen-1=2e99bc,mugen-2=2cf014,eigou-1=2f7a6c,eigou-2=2eaa6c
+Word_LockRising_C02674_t214	2cd4f8	C02674 lock frame state	mugen-1=2e99c0,mugen-2=2cf018,eigou-1=2f7a70,eigou-2=2eaa70
+Float_LockSpeed_C02674_t214	7eb6d0	C02674 lock frame state	mugen-1=509240,mugen-2=7ed360,eigou-1=517ac8,eigou-2=50a6c0
+Table_TracerUv_C06949_t214	2e26b8	8 floats C06949	mugen-1=0,mugen-2=2e4358,eigou-1=0,eigou-2=0
+Table_BeamUv_C06929_t214	2e1d48	8 floats C06929	mugen-1=0,mugen-2=2e39e8,eigou-1=0,eigou-2=0
+Table_BeamUv_C03033_t214	2e4070	8 floats C03033	mugen-1=301140,mugen-2=2e5d10,eigou-1=30f748,eigou-2=302570

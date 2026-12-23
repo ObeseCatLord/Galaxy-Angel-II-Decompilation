@@ -1,0 +1,13 @@
+name	zettai_addr	note	override
+Ptr_Game_t211	2cca6c	global game object pointer	mugen-1=2e8fbc,mugen-2=2ce58c,eigou-1=2f7070,eigou-2=2ea06c
+Tab_ValueByIndex_t211	2cd220	C02321 words indexed by object +0x3C	mugen-1=2e97a8,mugen-2=2ced40,eigou-1=2f7858,eigou-2=2ea858
+Tab_ValueByMode_t211	2e21f0	C02319 words indexed by the game word +0x2F4	mugen-1=2ff760,mugen-2=2e3e90,eigou-1=30dcc0,eigou-2=300b90
+Str_CopyTexName_t211	2e4d08	C03405 texture name	mugen-1=3023d8,mugen-2=2e69a8,eigou-1=310b50,eigou-2=303808
+PanelPool_t211	2cda08	C03417 fixed pool object of the character records	mugen-1=2ea038,mugen-2=2cf528,eigou-1=2f8138,eigou-2=2eb0e8
+Tab_EntryByCursor_t211	-	C01019 entry number by page and cursor (mugen-1 / eigou)	mugen-1=2f9b20,eigou-1=307da0,eigou-2=2fae50
+Ptr_HandleTable_t211	2b64c0	C03372 RA handle table object (made on demand)	mugen-1=2d29c0,mugen-2=2b7fc0,eigou-1=2e0a40,eigou-2=2d3a40
+Ptr_EventMode_t211	2d4814	C03372 AdvMode::CEventMode object (made on demand)	mugen-1=2f0e68,mugen-2=2d6314,eigou-1=2feff8,eigou-2=2f1f28
+Ptr_MapTable_t211	2b6640	object whose word +0xC is the table of positions by state (C02256, C02302, C07017)	mugen-1=2d2b40,mugen-2=2b8140,eigou-1=2e0bc0,eigou-2=2d3bc0
+Word_PulseColour_t211	-	C02307 colour cycled by the zettai / mugen-2 gauges (zettai 2cd2a8; anchored on mugen-2, whose object covers it)	mugen-2=2cedc8
+Float_PulsePhase_t211	-	C02763 angle whose cosine scales the alpha	mugen-1=2e9af0,eigou-1=2f7ba0,eigou-2=2eaba0
+Word_RibbonTexture_t211	-	C02407 texture of the ribbon	mugen-1=2eb580,eigou-1=2f9680,eigou-2=2ec640

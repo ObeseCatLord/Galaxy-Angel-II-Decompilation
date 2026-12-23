@@ -1,0 +1,27 @@
+name	zettai_addr	note	override
+Ptr_Game_t210	2cca6c	global game object pointer (C02300, C02764, C02962, C06978, C01902, C06838, C01904)	mugen-1=2e8fbc,mugen-2=2ce58c,eigou-1=2f7070,eigou-2=2ea06c
+Ptr_Reent_t210	2d20a0	default reent pointer exit (C05617) reads	mugen-1=2ee6a0,mugen-2=2d3ba0,eigou-1=2fc7a0,eigou-2=2ef760
+Word_PadEndState_t210	2cfd10	scePadEnd word tested and cleared	mugen-1=2ec310,mugen-2=2d1810,eigou-1=2fa410,eigou-2=2ed3d0
+Word_PadEndState2_t210	2cfd1c	scePadEnd word cleared	mugen-1=2ec31c,mugen-2=2d181c,eigou-1=2fa41c,eigou-2=2ed3dc
+Word_MovieThread_t210	2b666c	movie thread id C00479 deletes	mugen-1=2d2b6c,mugen-2=2b816c,eigou-1=2e0bec,eigou-2=2d3bec
+Word_Movie6670_t210	2b6670	C00479 set to -1	mugen-1=2d2b70,mugen-2=2b8170,eigou-1=2e0bf0,eigou-2=2d3bf0
+Word_Movie6674_t210	2b6674	C00479 cleared	mugen-1=2d2b74,mugen-2=2b8174,eigou-1=2e0bf4,eigou-2=2d3bf4
+Word_Movie667c_t210	2b667c	C00479 cleared	mugen-1=2d2b7c,mugen-2=2b817c,eigou-1=2e0bfc,eigou-2=2d3bfc
+Word_Movie6680_t210	2b6680	C00479 cleared	mugen-1=2d2b80,mugen-2=2b8180,eigou-1=2e0c00,eigou-2=2d3c00
+Word_Movie6684_t210	2b6684	C00479 cleared	mugen-1=2d2b84,mugen-2=2b8184,eigou-1=2e0c04,eigou-2=2d3c04
+Word_SaveLoadScene_t210	2bcf40	C06773 scene released through C01343	mugen-2=2bea40
+Word_SaveLoadList_t210	2bcf3c	C06773 node list released through C00578	mugen-2=2bea3c
+Word_ObjSerial_t210	2bceb8	C02263 object count	mugen-1=2d93b8,mugen-2=2be9b8,eigou-1=2e7438,eigou-2=2da460
+Vtbl_SlgObj8_t210	2d4e90	C02263 vtable at +8	mugen-1=2f1588,mugen-2=2d69d8,eigou-1=2ff718,eigou-2=2f2648
+Vtbl_SlgObj2c_t210	2d4eb8	C02263 vtable at +0x2c	mugen-1=2f15b0,mugen-2=2d6a00,eigou-1=2ff740,eigou-2=2f2670
+Vtbl_SlgObj24_t210	2d4ed0	C02263 vtable at +0x24	mugen-1=2f15c8,mugen-2=2d6a18,eigou-1=2ff758,eigou-2=2f2688
+Vtbl_RmbChara8_t210	2d64c8	AdvMode::CRmbChara vtable at +8 (C04118)	mugen-1=2f2ce0,mugen-2=2d8010,eigou-1=300f20,eigou-2=2f3da0
+Vtbl_RmbChara24_t210	2d6508	AdvMode::CRmbChara vtable at +0x24	mugen-1=2f2d20,mugen-2=2d8050,eigou-1=300f60,eigou-2=2f3de0
+Vtbl_RmbChara2c_t210	2d64f0	AdvMode::CRmbChara vtable at +0x2c	mugen-1=2f2d08,mugen-2=2d8038,eigou-1=300f48,eigou-2=2f3dc8
+Float_ThrusterIdle_t210	-	C01902 value of +0x248 that selects the idle update	mugen-1=2fd8ec,eigou-1=30bf1c,eigou-2=2fed1c
+Word_BeamBudgetCount_t210	-	C01904 running count against the limit (other views)	mugen-1=2e9548,eigou-1=2f75f8,eigou-2=2ea5f8
+Word_BeamBudgetLimit_t210	-	C01904 limit of that count	mugen-1=2e9544,eigou-1=2f75f4,eigou-2=2ea5f4
+Word_BeamRenderParam_t210	2cef80	word passed to C04746 (C06838, C01904)	mugen-1=2eb580,mugen-2=2d0a80,eigou-1=2f9680,eigou-2=2ec640
+Mat_BeamPlaneBasis_t210	2cefe0	matrix whose transpose turns the plane (C06838, C01904)	mugen-1=2eb5e0,mugen-2=2d0ae0,eigou-1=2f96e0,eigou-2=2ec6a0
+Ptr_GlowTable_t210	-	C06838 pointer to the record holding the per-mode camera matrices	zettai=2b6640,mugen-2=2b8140
+Uv_GlowCorners_t210	-	C06838 four texture coordinate pairs	zettai=2e05e8,mugen-2=2e2288

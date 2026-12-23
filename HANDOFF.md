@@ -14,6 +14,36 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w56 adds 118 functions from five slices: t210 (thrusters, beams, game objects, SDK exit and file calls), t211 (draw
+callbacks, markers, scenes and screens), t212 (trails, the target marker, the ending), t213 (lines, homing shots, shots and
+destructors) and t214 (clump and gauge drawing, state steps, sound); their functions are the `w_t210_*` to `w_t214_*` rows of
+`db/names.tsv`. All 118 sources were read against the listings, and their tests also pass with the recompiled original on all
+five discs. Gate scan, data address audit, five-disc binding comparison and 31,575,277 unit checks with 0 failures on runtime
+affa147.
+
+- **Two eigou-1 faults fixed:** C03026 (this wave) chose the beam colour by kind 0x37 on every disc; eigou-1 has 0x41. C03287
+  (landed in wave t35) used the forced states 0xb to 0xe on every disc; eigou-1 has 0xd to 0x12. The old test of C03287 had
+  the same wrong range, so it passed. A test's numbers must come from the listing of each disc, not from the native.
+- **New check, `coord/constcheck.py <decomp tree> [tNNN|cluster] [--offsets]`:** lists natives whose machine code has a number
+  on some disc that the source never names. Most hits are computed values, address halves or code behind the function; each
+  needs a look. Run it on every slice before its review.
+- **New check, `coord/famcheck.py <decomp tree> [path part]`:** eigou-1 is family C, not B. `#if GA2_FAMILY_IS(B) ... #else`
+  gives it the zettai branch, and constcheck cannot see that. Its hits in older code are being read for wave 57.
+- **Handlers called through a pointer:** `replay` records such a call without running it, but the original runs it. Register
+  every handler the test installs (`original200` in `tests/w_t200_sdk_tests.cpp`), or the whole suite aborts in origcheck.
+- **Not covered by tests:** C01904 and C06838 after the first GS call; C01902's matrix ring refill and range check; C03922 with
+  its rambling objects set; VU0 state in C02302 and C02407; C03372's call of C03353; C07017's point drawing; C02676's divide by
+  zero; C02085's model task; the zero length guards of the t213 lines and beams, its sprite effect slot result, and a homing
+  shot with only its head out of camera range.
+- **Check in the 75% batch:** the list above and the lists in the earlier sections below. Rerun `coord/ASAN.md` first; four of
+  the five discs never ran under the address sanitizer.
+- **Pad functions the runtime replaces (decide by about 90%):** C05167, C05172, C05173, C05175, C05176, C05178 to C05183,
+  C05185 and C05186 (`coord/hold.tsv`); about 670 other functions wait behind them.
+- **Frontier after this wave:** 5,285 of 7,380 functions are native (71.6%); 250 more reach 75%. Also stuck: C05967 and what
+  waits for it, C05528, the INTC_STAT fix (C05794, C05795) and the mutual pair C00542/C00585.
+
+## Previous offline integration
+
 Wave w55 adds 122 functions from five slices: t205 (units, effects, drawing, the frame end, the movie slice decoder, Scream
 and stream file calls), t206 (models, shots, the module loader, the sound thread, SIF and Scream calls), t207 (CD reads,
 memory card, movie decoder and text), t208 (display start, the board, panels, list pools, the ring and quad drawing) and t209
@@ -2169,10 +2199,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 5167 of 7380 (70.01%) |
-| Native code bytes | 48.87% |
+| Native functions | 5285 of 7380 (71.61%) |
+| Native code bytes | 52.57% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w55 (122 offline-tested routines: display start, board and ring drawing, models and shots, CD and memory card calls, movie slices, sound commands and stream wait, SIF and Scream calls), 2026-12-22 |
+| Last merged wave | w56 (units, effects, scenes, sound, files (t210-t214)), 2026-12-22 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
