@@ -1,0 +1,69 @@
+name	zettai_addr	note	override
+Ptr_GameSystem_t225	2cca6c	C07056 object holding the game system word
+Word_RenderParam_t225	2cef80	C07056 render parameter word
+Pool_MipArray_t225	7fb760	C04694 fixed pool of the mip arrays
+Str_ErrorPrefix_t225	2ea2d0	C04694 assert style prefix format
+Str_AttachMipmap_t225	2ead48	C04694 function name string
+Str_MipPoolEmpty_t225	2ead68	C04694 message
+Mtx_Inverse_t225	2cefa0	C04943 matrix that is inverted
+Buf_ModePacket_t225	7fe0e0	C04943 packet built for mode 5; +0x80 the head of mode 9
+Pkt_2cf510_t225	2cf510	C04774 four quadword record
+Pkt_2cf550_t225	2cf550	C04775 five quadword record
+Word_McSema_t225	2d1bd4	C05343 semaphore id, -1 when the library is not started
+Word_McSema2_t225	2d1bd8	C05343 second semaphore id
+Word_McThread_t225	2d1bdc	C05343 thread id of the RPC server, -1 when none
+Sif_McQueue_t225	828680	C05343 RPC queue
+Sif_McServer_t225	828698	C05343 RPC server data
+Word_ScreamLoadPending_t225	4e6438	C05381 gp-0x7fb8, a load is running
+Word_ScreamUnk7fe8_t225	4e6408	C05381 gp-0x7fe8, error code
+Word_ScreamQuiet_t225	4e6450	C05381 gp-0x7fa0, nonzero suppresses messages
+Word_ScreamBankSend_t225	82b080	C05381 RPC send block: value word and name
+Word_ScreamBankResult_t225	82fa80	C05381 RPC answer word, -1 until it arrives
+Sif_ClientScreamBank_t225	82fa40	C05381 RPC client data
+Str_BankLoadBusy_t225	4e4640	C05381 message
+Str_BankLoadCollision_t225	4e4670	C05381 message
+Str_BankLoadFailed_t225	4e4690	C05381 message
+Vtbl_EnemyA_t225	2d5730	C02124 vtable stored at +8	eigou-1=300118
+Vtbl_EnemyB_t225	2d5788	C02124 vtable stored at +0x24	eigou-1=3001a0
+Vtbl_EnemyC_t225	2d5770	C02124 vtable stored at +0x2c	eigou-1=300188
+Word_NullHandle_t225	-	C02124 eigou-1 word holding the empty handle	eigou-1=517900
+Ptr_HandleTables_t225	-	C02124 eigou-1 pointer to the handle tables object	eigou-1=2e0a40
+Pool_TexA_t225	7fb730	C04679 first fixed pool of the texture manager
+Pool_TexB_t225	7fb748	C04679 second fixed pool
+Pool_TexC_t225	7fb760	C04679 third pool (the mip arrays), checked but not destroyed
+List_TexSentinel_t225	7fb718	C04679 sentinel of the texture list
+Obj_TexBlock_t225	7f96e8	C04679 flags word, buffer at +0x2014, heap functions at +0x2020
+Str_TexMgrTerm_t225	2ea3e0	C04679 function name string
+Str_TexLeft_t225	2ea3f0	C04679 message
+Str_AxlTexFile_t225	2e9f60	C04679 file name passed to the free function
+Obj_SifRpcPackets_t225	832400	C05870 packet table
+Str_GetOtherDataSema_t225	4e5a48	C05870 semaphore name
+Buf_FioPacket_t225	832480	C05914 RPC send packet	mugen-1=54ffc0,mugen-2=834100,eigou-1=55e840,eigou-2=551440
+Buf_FioReply_t225	8330c0	C05914 RPC receive word	mugen-1=550c00,mugen-2=834d40,eigou-1=55f480,eigou-2=552080
+Table_FioIob_t225	833980	C05914 file table	mugen-1=5514c0,mugen-2=835600,eigou-1=55fd40,eigou-2=552940
+Sif_ClientFio_t225	833b80	C05914 RPC client	mugen-1=5516c0,mugen-2=835800,eigou-1=55ff40,eigou-2=552b40
+Word_FioInit_t225	2d25bc	C05914 sceFsInit done	mugen-1=2eebbc,mugen-2=2d40bc,eigou-1=2fccbc,eigou-2=2efc7c
+Str_SceDcloseSema_t225	4e5c28	C05914 semaphore name
+McClient_t225	827080	C05362 memory card RPC client block
+Word_McPending_t225	2d1bd0	C05362 function number of the outstanding call
+Word_ScreamLocSend_t225	82fac0	C05383 RPC send block: two words
+Str_BankLocBusy_t225	4e46f8	C05383 message
+Str_BankLocFailed_t225	4e4728	C05383 message
+Vtbl_ModelObjA_t225	-	C03205 vtable stored at +8	mugen-1=2f1588,eigou-1=2ff718,eigou-2=2f2648
+Vtbl_ModelObjB_t225	-	C03205 vtable stored at +0x2c	mugen-1=2f15b0,eigou-1=2ff740,eigou-2=2f2670
+Vtbl_ModelObjC_t225	-	C03205 vtable stored at +0x24	mugen-1=2f15c8,eigou-1=2ff758,eigou-2=2f2688
+Word_ModelObjCount_t225	-	C03205 count of objects	mugen-1=2d93b8,eigou-1=2e7438,eigou-2=2da460
+Vtbl_ModelBlock_t225	-	C03205 vtable of the 0x28 byte record	mugen-1=2f0528,eigou-1=2fe628,eigou-2=2f15e8
+Ptr_DrawRoot_t225	-	C03205 object whose +4 is the draw list	mugen-1=2d2b40,eigou-1=2e0bc0,eigou-2=2d3bc0
+Str_LabelSpecial_t225	-	C02773 name that gets the larger size	mugen-1=300da0,eigou-1=30f340,eigou-2=3021d0
+Ptr_LabelIdx_t225	-	C02773 Idx reader of the label strings	mugen-1=5092e4,eigou-1=517b6c,eigou-2=50a764
+Str_SndAddLongError_t225	2e6b68	C04382 message
+Word_SndLongTotal_t225	2ce424	C04407 running sum of the values
+Ptr_SndBlocks_t225	2ce438	C04287 block records of the sound memory allocator
+Word_SndBlockCount_t225	7ee3d0	C04287 block count argument
+Word_SndBlockUsed_t225	7ee3cc	C04287 set to 2
+Half_SndBlockFlag_t225	7ee3c8	C04287 cleared
+Str_SndAllocError_t225	2e8240	C04287 message
+Str_SndAllocTwice_t225	2e8260	C04287 message
+Str_SndAllocTooLarge_t225	2e82a8	C04287 message
+Str_SndAllocLargest_t225	2e82c8	C04287 message

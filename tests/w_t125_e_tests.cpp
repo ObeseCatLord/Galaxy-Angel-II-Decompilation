@@ -58,7 +58,7 @@ namespace tests
             {kS, 0x84, true, true, true, 0x100000000ull, kChunkA + 8u, 0, 0, 0, 1},                  // low word zero but positive
             {kS, 0x04, true, true, true, 0, kChunkB + 8u, kS + 0x40u, kChunkA + 8u, 0, 1},           // no bit 7: buffer kept; the embedded buffer is not freed; second freed
             {0x100000000ull, 0, false, true, false, 0, 0, 0, 0, 0, 0},                               // the whole register is not zero: the stream at address 0
-            {kS, 0x08, true, true, false, 0, 0, kS + 0x40u, 0, 8, 0},                                 // bit 3 with no buffer: fflush returns 8
+            {kS, 0x08, true, true, false, 0, 0, kS + 0x40u, 0, 0, 0},                                 // bit 3 with no buffer: fflush returns 0
             {kS, 0x8000, true, true, false, 0, 0, 0, 0, 0, 0},                                       // negative halfword flags
         };
         for (bool guest : {true, false})

@@ -155,8 +155,8 @@ namespace tests
         };
         const Case cases[] = {
             {kStream, 0x0004u, 0u, 5u, kBuffer, 0u, {}, 0u, 0u},                                  // bit 3 clear
-            {kStream, 0x0008u, 0u, 5u, 0u, 4u, {}, 8u, 0u},                                       // no buffer: v0 = flags & 8
-            {kStream, 0x8018u, kOwn, 5u, 0u, 4u, {}, 8u, 0u},                                     // lh negative; v0 = 8 (the masked flags)
+            {kStream, 0x0008u, 0u, 5u, 0u, 4u, {}, 0u, 0u},                                       // no buffer
+            {kStream, 0x8018u, kOwn, 5u, 0u, 4u, {}, 0u, 0u},                                     // lh negative, no buffer
             {kStream, 0x0008u, 0u, 5u, kBuffer, 0u, {}, 0u, 0u},                                  // nothing pending
             {kStream, 0x0008u, 0u, 5u, kBuffer, 0xfffffff0u, {}, 0u, 0u},                         // negative pending
             {kStream, 0x0008u, 0u, 5u, kBuffer, 10u, {10u}, 0u, 1u},

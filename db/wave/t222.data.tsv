@@ -1,0 +1,66 @@
+name	zettai_addr	note	override
+Obj_SoundList_t222	2b9558	C00804 list head, end, free list, count
+Obj_SoundPool_t222	2ba178	C00804 second list
+Table_SoundIds_t222	2bc4c0	C00804 word per index
+Ptr_FlaggedSound_t222	2b68f0	C03845 flagged sound manager pointer
+Ptr_Game_t222	2cca6c	C02985 game manager pointer
+Obj_SpriteParam_t222	2cf1c0	C02985 render parameter
+Ptr_HandleOwner_t222	-	C03095 owner of the list at +4	mugen-1=2d2b40,eigou-1=2e0bc0,eigou-2=2d3bc0
+Ptr_HandleTables_t222	-	C03095 cached handle tables	mugen-1=2d29c0,eigou-1=2e0a40,eigou-2=2d3a40
+Word_NullHandle_t222	-	C03095 the null handle	mugen-1=509380,eigou-1=517c08,eigou-2=50a800
+Word_NullHandleB_t222	-	C03183 the null handle	eigou-1=517c78
+Word_EffectParam_t222	2cef80	C02478 render parameter word	
+Word_BankOwner_t222	2ce43c	C04296	
+Word_BankCount_t222	2cdc04	C04296	
+Table_Banks_t222	7ed200	C04296	
+Word_BankSum_t222	2ce424	C04296	
+Word_BankDirty_t222	2ce420	C04296	
+Word_BankSerial_t222	2ce3e4	C04296	
+Word_BankCursor_t222	2ce3e0	C04296	
+Half_BankMode_t222	2ce120	C04296	
+Buf_BankRing_t222	7ec200	C04296	
+Word_BankDivisor_t222	2cdc08	C04296	
+Str_BankLoadA_t222	2e6980	C04296	
+Str_BankLoadB_t222	2e69a8	C04296	
+Str_BankLoadC_t222	2e69d0	C04296	
+Str_BankModeA_t222	2e6b20	C04296	
+Str_BankModeB_t222	2e6b38	C04296	
+Str_BankMissing_t222	2e8620	C04296	
+Str_Lseek64Sema_t222	4e5cd0	C05923 semaphore name	
+Str_RenameSema_t222	4e5c88	C05918 semaphore name	
+Str_CdDiskReady_t222	2ee268	C05214 diagnostic	
+Buf_CdDiskReceive_t222	2d1800	C05214 RPC answer	
+Word_CdCallbackSema_t222	2cfda0	C05199	
+Word_CdCallbackThread_t222	2cfde0	C05199	
+Word_CdCallbackBusy_t222	2cfdb4	C05199	
+Word_CdCallbackStarted_t222	2cfd94	C05199	
+Word_CdCallbackExit_t222	825a54	C05199	
+Ptr_CdCallback_t222	825a40	C05199	
+Word_CdCallbackArg_t222	2cfde4	C05199	
+Word_CdCallbackGp_t222	825a44	C05199	
+Str_CdCallback_t222	2ee050	C05199	
+Str_BankModeC_t222	2e6b68	C04292 C04248 trace	
+Str_BankModeD_t222	2e6b88	C04248 trace	
+Str_VoiceKindA_t222	2e8488	C04292 diagnostic	
+Str_VoiceKindB_t222	2e84a8	C04292 diagnostic	
+F32_HomeAge_t222	2ccff8	C02016 tuning	
+F32_HomeRateScale_t222	2cd070	C02016 tuning	
+F32_HomeRateFloor_t222	2cd078	C02016 tuning	
+F32_HomeSpeedScale_t222	2cd07c	C02016 tuning	
+F32_HomeSpeedFloor_t222	2cd080	C02016 tuning	
+F32_HomeLowest_t222	2cd088	C02016 tuning	
+F32_HomeNear_t222	2cd08c	C02016 tuning	
+F32_HomeNearFloor_t222	2cd084	C02016 tuning	
+F32_HomeDistanceScale_t222	2cd074	C02016 tuning	
+F32_HomeTurnLow_t222	2cd000	C02016 tuning	
+F32_HomeTurnHigh_t222	2cd004	C02016 tuning	
+F32_HomeMark_t222	2cd008	C02016 tuning	
+Buf_StreamCommand_t222	7edd40	C04272 command block, its first word the sequence number	
+Word_StreamSequence_t222	2cdc0c	C04272	
+F32_AimRangeFar_t222	2cd168	C02084	
+F32_AimRangeNear_t222	2cd16c	C02084	
+F32_AimRangeScale_t222	2cd170	C02084	
+F32_AimRangeFloor_t222	2cd174	C02084	
+Word_AimTargetLimit_t222	2cd178	C02084	
+Str_CountFormat_t222	-	C01110 sprintf format	eigou-1=3084b0
+Str_NameFormat_t222	-	C01110 sprintf format	eigou-1=3084b8

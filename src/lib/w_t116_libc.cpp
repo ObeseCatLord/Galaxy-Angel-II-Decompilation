@@ -17,8 +17,8 @@ GA2_BEGIN_DISC_NS
 // buffer base (+0x10) is nonzero: the pending bytes (write cursor +0 minus base, 32 bits) are written through the stream's write
 // function (+0x24, called with the cookie at +0x1c, the cursor, the count; ga2::call, the whole v0 is tested) after the cursor is
 // reset to the base and the word +8 is set to the buffer size (+0x14) when (flags & 3) == 0, else 0; a write result <= 0 sets bit
-// 6 (0x40) of the flags and returns -1, a short write advances and repeats. Returns 0, or 8 when the flags have bit 3 but the
-// buffer base is zero (v0 still holds the masked flags). Frame 0x20: s0 +0, s1 +8, s2 +0x10, ra +0x18.
+// 6 (0x40) of the flags and returns -1, a short write advances and repeats. Returns 0 otherwise, also when the buffer base is
+// zero (the delay slot of the flag test has cleared v0). Frame 0x20: s0 +0, s1 +8, s2 +0x10, ra +0x18.
 uint64_t Libc_fflush(uint64_t fp)
 {
     using ::ga2::field;
@@ -48,7 +48,7 @@ uint64_t Libc_fflush(uint64_t fp)
                 return 0u;
             const uint32_t base = field<uint32_t>(stream, 0x10u); // s2
             if (base == 0u)
-                return 8u; // v0 = flags & 8
+                return 0u;
             const uint32_t cursor = field<uint32_t>(stream, 0);
             field<uint32_t>(stream, 0) = base;
             int32_t pending = static_cast<int32_t>(cursor - base); // s0

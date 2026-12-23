@@ -5400,3 +5400,141 @@ Game_DrawAimLine_C02519	C02519	i32(gptr<void> self)	game/w_t219_ray.cpp	literal;
 Common_LoadWholeFile_C05112	C05112	i32(gptr<char> path, gptr<void> destination, gptr<i32> size)	common/w_t219_loadfile.cpp	literal; descriptive name: reads a whole file from disc or through the file RPC	
 Common_AllocSoundBlock_C04289	C04289	i32(i64 kind)	common/w_t219_sndalloc.cpp	literal; descriptive name: takes a sound memory block for a bank kind	
 Game_SoundVoiceCommand_C04265	C04265	i32(i64 voice, u32 value, i64 left, i64 right)	common/w_t219_sound.cpp	literal; descriptive name: sound command 0x40 with a voice, a channel and the two volumes	
+Game_DrawTargetRangeMarker_C02643	C02643	void(gptr<void> manager, u32 unused_a1, i64 kind, gptr<void> sprite, gptr<void> object)	game/w_t220_range_marker.cpp	literal; descriptive name: draw callback of the marker over the target of a ship, with the distance text	
+Game_DrawHomingBeam_C02367	C02367	i32(gptr<void> self)	game/w_t220_homing_beam.cpp	literal; descriptive name: draw routine of a homing beam (launch quads, steering, strip); not on zettai and mugen-2	
+Game_DrawCrossBeam_C03064	C03064	i32(gptr<void> self)	game/w_t220_cross_beam.cpp	literal; descriptive name: draw routine of a beam with a square at its start turned with the owner; not on zettai and mugen-2	
+Game_DrawCrossBeamWithModel_C03094	C03094	i32(gptr<void> self)	game/w_t220_cross_model.cpp	literal; descriptive name: draw routine of a beam with a square at its start and a model object at its end; not on zettai and mugen-2	
+Game_DrawFlashBeamEffect_C06956	C06956	i32(gptr<void> self)	game/w_t221_flashbeam.cpp	cleaned; descriptive name: draw routine of a homing beam effect with a flash at its source	
+Game_DrawClippedBeamEffect_C07178	C07178	i32(gptr<void> self)	game/w_t221_clipbeam.cpp	cleaned; descriptive name: draw routine of a beam effect cut off at a plane and capped with crossed quads	
+Game_DrawClippedModelBeamEffect_C03182	C03182	i32(gptr<void> self)	game/w_t221_modelbeam.cpp	cleaned; descriptive name: draw routine of a clipped beam effect with a model at its end	
+Game_DrawClippedPairBeamEffect_C07044	C07044	i32(gptr<void> self)	game/w_t221_pairbeam.cpp	cleaned; descriptive name: draw routine of a clipped beam effect with an animated model (made by Game_CreatePairModelEffect_C07046)	
+Common_C00804	C00804	void(gptr<void> self, i32 stop)	common/w_t222_soundlist.cpp	literal; per-frame pass over the sound entry list	
+Game_C03845	C03845	u32(u64 unk_a0, u64 unk_a1, u64 unk_a2, u64 unk_a3)	game/w_t222_small.cpp	literal; only a3 is read	
+Game_DrawSpriteList_C02985	C02985	i32(gptr<void> self)	game/w_t222_sprites.cpp	literal; descriptive; draws the sprite list	
+Game_ReleaseEffectHandles_C03095	C03095	void(gptr<void> self)	game/w_t222_handles.cpp	literal; descriptive; releases four handles, the list entry, object and clumps	
+Game_ReleaseEffectHandles_C03183	C03183	void(gptr<void> self)	game/w_t222_handles.cpp	literal; descriptive; C03095 with other offsets	
+Game_DrawFollowModel_C02478	C02478	i32(gptr<void> self)	game/w_t222_model.cpp	literal; descriptive; same code as C02484	
+Game_DrawFollowModel_C02484	C02484	i32(gptr<void> self)	game/w_t222_model.cpp	literal; descriptive; same code as C02478	
+Game_SoundSendBankBlock_C04296	C04296	i32(i64 id, u32 source, u64 wait)	common/w_t222_bank.cpp	literal; descriptive; block upload for a bank entry	
+sceLseek64	C05923	i64(u64 fd, i64 offset, i32 whence)	sdk/w_t222_lseek64.cpp	literal; SDK symbol database match	
+sceRename	C05918	i32(gptr<const char> from, gptr<const char> to)	sdk/w_t222_sce.cpp	literal; SDK symbol database match	
+sceSifStopModule	C05942	i32(i32 id, i64 argLength, gptr<const void> args, gptr<i32> result)	sdk/w_t222_sce.cpp	literal; SDK symbol database match	
+sceCdDiskReady	C05214	i32(u64 mode)	sdk/w_t222_cdvd.cpp	literal; SDK symbol database match	
+Sce_CdCallbackThread_C05199	C05199	void()	sdk/w_t222_cdvd.cpp	literal; the loop of the libcdvd callback thread	
+_pictureCodingExtension	C05325	i32(gptr<void> dec)	sdk/w_t222_picext.cpp	literal; SDK symbol database match	
+Axl_DrawTexturedClump_C04971	C04971	i32(gptr<void> self)	axl/w_t222_clump.cpp	literal; descriptive name	
+Game_SoundCommand6A_C04292	C04292	i32(u32 first, u64 kind, u32 address)	common/w_t222_soundcmd.cpp	literal; descriptive name	
+Game_SoundCommand1F_C04248	C04248	i32(i32 id, gptr<const char> name, u32 value)	common/w_t222_soundcmd.cpp	literal; descriptive name	
+Game_DrawSpriteBatch_C02984	C02984	i32(gptr<void> self)	game/w_t222_sprites.cpp	literal; descriptive name	
+Game_HomeOnModel_C02016	C02016	void(gptr<void> self, f32 dt)	game/w_t222_steer.cpp	literal; descriptive name	
+Game_SoundResetStreams_C04272	C04272	i32(i64 skip)	common/w_t222_soundcmd.cpp	literal; descriptive name	
+Game_DrawRollingDigits_C06765	C06765	void(gptr<void> self, u64 a1, u64 a2, i32 place, gptr<void> params)	game/w_t222_rolldigits.cpp	literal; descriptive name	
+Game_UpdateModelTask_C06972	C06972	void(gptr<void> self, f32 dt)	game/w_t222_modeltask.cpp	literal; descriptive name	
+Game_GatherTargets_C02084	C02084	void(gptr<void> self)	game/w_t222_gather.cpp	literal; descriptive name	
+Game_DrawChoiceLabels_C01110	C01110	void(gptr<void> self, u64 a1, u64 a2, u64 a3, gptr<void> params)	game/w_t222_counttext.cpp	literal; descriptive name	
+CUnitCrest_vfn_9_C01958	C01958	void(gptr<void> self, f32 dt)	game/w_t222_crest.cpp	literal; vtable name	
+CUnit_vfn_9_C02144	C02144	void(gptr<void> self, f32 dt)	game/w_t222_crest.cpp	literal; vtable name	
+Game_SoundThreeWordCommand_C04261	C04261	i32(u32 first, u32 second, u32 third)	common/w_t223_sound.cpp	literal; descriptive name: sound command 0x34 with three words; returns C04409 result	
+Game_SoundAddressCommand_C04268	C04268	i32(u64 address, u64 mode)	common/w_t223_sound.cpp	literal; descriptive name: sound command 0x4d with an aligned address and mode 0 or 2	
+Game_SoundStreamValueCommand_C04281	C04281	i32(i64 channel, u64 value)	common/w_t223_sound.cpp	literal; descriptive name: sound command 0x64 for one stream channel	
+Common_AllocSoundBytes_C04288	C04288	i32(u32 size)	common/w_t223_sound.cpp	literal; descriptive name: takes a sound memory block of a size from the used list	
+Game_SoundThreeHalfCommand_C04299	C04299	i32(u64 first, u64 second, u64 third)	common/w_t223_sound.cpp	literal; descriptive name: sound command 0x6e with three range checked halfwords	
+Game_SoundPairCommand_C04240	C04240	i32(u64 first, u64 second, u32 third)	common/w_t223_sound.cpp	literal; descriptive name: sound command 0x11 with three halfwords	
+Game_SoundTwoHalfCommand_C04384	C04384	i32(u32 first, u32 second)	common/w_t223_sound.cpp	literal; descriptive name: sound command 0x5e with two halfwords; returns C04409 result	
+sceSymlink	C05925	i32(gptr<const char> existing, gptr<const char> link)	sdk/w_t223_fs.cpp	literal; SDK symbol database match sceSymlink	
+sceReadlink	C05926	i32(gptr<const char> path, gptr<void> buffer, u64 size)	sdk/w_t223_fs.cpp	literal; SDK symbol database match sceReadlink	
+sceIoctl2	C05905	i32(u64 fd, u32 command, u64 argument, u64 length, u32 buffer, u64 bufferLength)	sdk/w_t223_fs.cpp	literal; SDK symbol database match sceIoctl2	
+Common_DiscStatusText_C00149	C00149	gptr<char>()	common/w_t223_disktext.cpp	cleaned; descriptive name: "status(disk type)" text of the drive, comparisons and jump table as switches	
+Axl_CopyFloatBlock5ToPacket_C04778	C04778	gptr<void>()	axl/w_t223_axl.cpp	literal; descriptive name: copies five quadwords of a float block to the packet (tail call)	
+Game_SoundResetAndFlush_C04442	C04442	i32()	common/w_t223_soundreset.cpp	literal; descriptive name: sound command sequence with two flushes	
+sceMcSetFileInfo	C05361	i32(u32 port, u32 slot, u64 name, gptr<const void> info, u32 flags)	sdk/w_t223_mc.cpp	literal; SDK symbol database match sceMcSetFileInfo	
+Game_UpdateAndDrawEffect_C06988	C06988	i32(gptr<void> self)	game/w_t223_effects.cpp	cleaned; descriptive name: places a single-model effect and draws it	
+Game_UpdateAndDrawEffect_C02413	C02413	i32(gptr<void> self)	game/w_t223_effects.cpp	cleaned; descriptive name: C06988 for mugen-1 and the eigou discs	
+Game_UpdateAndDrawAdditiveEffect_C02490	C02490	i32(gptr<void> self)	game/w_t223_effects.cpp	cleaned; descriptive name: C06988 with additive blending	
+Game_UpdateAttachedEffect_C07007	C07007	void(gptr<void> self, f32 delta)	game/w_t223_effects.cpp	cleaned; descriptive name: effect model composed with a game object's matrix	
+Game_UpdateEffectWithSprite_C02465	C02465	void(gptr<void> self, f32 delta)	game/w_t223_effects.cpp	cleaned; descriptive name: effect update that adds one sprite	
+Game_UpdateTimedEffect_C02471	C02471	void(gptr<void> self, f32 delta)	game/w_t223_effects.cpp	cleaned; descriptive name: effect update with a timer that stops at 2.0	
+Game_DrawGlowSprite_C07020	C07020	void(u64 unused_a0, u64 unused_a1, i64 mode, gptr<void> sprite, gptr<void> object)	game/w_t223_glow.cpp	cleaned; descriptive name: draw callback swapping in a glow texture	
+Game_DrawUnitGlowSprite_C02677	C02677	void(u64 unused_a0, u64 unused_a1, i64 mode, gptr<void> sprite, gptr<void> object)	game/w_t223_glow.cpp	cleaned; descriptive name: draw callback swapping in the unit glow texture by gauge progress	
+Game_DestroySceneConfig_C01045	C01045	u64(gptr<void> self, u32 flags)	game/w_t223_sceneconfig.cpp	cleaned; CScene_Config::vfn_7: destructor	
+Game_DrawModelInView_C03354	C03354	void(gptr<void> self)	game/w_t223_viewdraw.cpp	cleaned; descriptive name: model render in a camera record's view	
+Game_DrawNumberSprites_C01326	C01326	void(gptr<u32> textures, i32 count, i32 value, f32 x, f32 y, f32 step, f32 ratio, f32 alpha)	game/w_t223_digits.cpp	cleaned; descriptive name: digit sprites (eigou-1: one picture, other use of the arguments)	
+Game_DrawEntryPanel_C02673	C02673	void(u64 unused_a0, u64 unused_a1, u64 unused_a2, gptr<void> entry, gptr<void> object)	game/w_t223_panel.cpp	cleaned; descriptive name: draw callback for a textured or plain rectangle	
+Game_SoundCommand6DValue6_C04297	C04297	i32(u64 first, u64 second)	common/w_t224_soundcmd.cpp	literal; descriptive name: sound command 0x6d with 0, 6 and first|second<<1	
+Game_SoundCommand6DValue7_C04298	C04298	i32(u64 value)	common/w_t224_soundcmd.cpp	literal; descriptive name: sound command 0x6d with 0, 7 and value	
+Game_SoundCommand45_C04267	C04267	i32(u32 first, u32 second, u32 third)	common/w_t224_soundcmd.cpp	literal; descriptive name: sound command 0x45 with three halfwords	
+Game_SoundCommand15_C04243	C04243	i32(u32 first, u32 second, u32 third)	common/w_t224_soundcmd.cpp	literal; descriptive name: sound command 0x15 with three halfwords; returns the release's -1	
+Game_SoundSetStreamStartPosition_C04270	C04270	i32(i64 channel, u32 position)	common/w_t224_soundcmd.cpp	literal; name from the printed string SOUND_SetStreamStartPosition	
+Game_SoundCommand42_C04263	C04263	i32(i64 channel, u32 value)	common/w_t224_soundcmd.cpp	literal; descriptive name: sound command 0x42 with a channel and a long value	
+Game_SoundCommand44_C04266	C04266	i32(i64 channel, u64 value)	common/w_t224_soundcmd.cpp	literal; descriptive name: sound command 0x44 with a channel and 0 or 1	
+Game_SoundSetFastLoadNext_C04286	C04286	i32(i64 channel)	common/w_t224_soundcmd.cpp	literal; name from the printed string SOUND_SetFastLoadNext	
+Game_SoundCommand33_C04260	C04260	i32(u32 value)	common/w_t224_soundcmd.cpp	literal; descriptive name: sound command 0x33 with a sequence byte and a long value	
+sceMkdir	C05908	i32(gptr<const char> name, i32 mode)	sdk/w_t224_fs.cpp	literal; name from its semaphore string SceStdioMkdirSema	
+sceGetstat	C05916	i32(gptr<const char> name, gptr<void> status)	sdk/w_t224_fs.cpp	literal; name from its semaphore string SceStdioGetstatSema	
+sceSync	C05920	i32(gptr<const char> name, i32 flag)	sdk/w_t224_fs.cpp	literal; name from its semaphore string SceStdioSyncSema	
+Common_HashTablePut_C07231	C07231	i32(gptr<void> table, u64 key, u32 value)	common/w_t224_hashtable.cpp	literal; descriptive name: insert or update in the prime-sized hash table (growth C07244)	
+Common_HashTablePut_C04459	C04459	i32(gptr<void> table, u64 key, u32 value)	common/w_t224_hashtable.cpp	literal; descriptive name: insert or update, asn/st.c instance (growth C04460)	
+Common_HashTableClone_C04461	C04461	gptr<void>(gptr<void> source)	common/w_t224_hashtable.cpp	literal; descriptive name: copies a hash table and its nodes	
+Common_HashTableRemove_C04462	C04462	i32(gptr<void> table, gptr<u32> key, gptr<u32> value)	common/w_t224_hashtable.cpp	literal; descriptive name: removes an entry, returning its key and value	
+Common_SpawnRandomTasks_C00095	C00095	u32(gptr<void> self)	common/w_t224_taskgroups.cpp	literal; descriptive name: 128 tasks in random groups with random key masks, then sweep and queue passes	
+Axl_CopyRecordToPacket_C04776	C04776	gptr<void>()	axl/w_t224_packet.cpp	literal; descriptive name: copies a four quadword record into the packet	
+Axl_CopyRecordToPacket_C04777	C04777	gptr<void>()	axl/w_t224_packet.cpp	literal; descriptive name: copies a five quadword record into the packet	
+Axl_SubmitRecordPacket_C04964	C04964	i32(i64 type, u64 source)	axl/w_t224_packet.cpp	literal; descriptive name: packet head of type 9/10 plus a 0x30 byte record, then a new packet base	
+AxlFBufSaveScreenShot	C04658	i32(u64 second, u32 buffer, u64 size)	axl/w_t224_screenshot.cpp	literal; name from the printed string AxlFBufSaveScreenShot	
+Game_UpdateAttachedModel_C02477	C02477	void(gptr<void> self, f32 dt)	game/w_t224_models.cpp	literal; descriptive name: model follows the object's matrix, or small at its position	
+Game_UpdateAttachedModel_C02483	C02483	void(gptr<void> self, f32 dt)	game/w_t224_models.cpp	literal; descriptive name: same code as C02477	
+Game_UpdateTimedModel_C02489	C02489	void(gptr<void> self, f32 dt)	game/w_t224_models.cpp	literal; descriptive name: C02477 with a half second timer that clears two words	
+Game_ApproachFollowed_C02018	C02018	void(gptr<void> self, f32 dt)	game/w_t224_approach.cpp	literal; descriptive name: per-frame move towards the followed object	
+Game_DrawModelAtomics_C03124	C03124	i32(gptr<void> self)	game/w_t224_draw.cpp	literal; descriptive name: draws a model's clump and atomics with additive blending	
+Game_DrawModelEffect_C07056	C07056	i32(gptr<void> self)	game/w_t225_effect.cpp	literal; descriptive name: draw of the model effect	
+Game_DrawTextureAlpha_C01189	C01189	gptr<void>(gptr<void> self, f32 x, f32 y, f32 alpha)	game/w_t225_effect.cpp	cleaned; descriptive name: whole texture at (x, y) with alpha	
+Game_DrawTextureAlpha_C01197	C01197	gptr<void>(gptr<void> self, f32 x, f32 y, f32 alpha)	game/w_t225_effect.cpp	cleaned; descriptive name: whole texture at (x, y) with alpha	
+Game_DrawSpriteList_C01622	C01622	void(gptr<const f32> points, i64 count, u64 u, u64 v, f32 scale, f32 alpha, f32 dx, f32 dy, f32 width, f32 height)	game/w_t225_spritelist.cpp	cleaned; descriptive name: equal sprites at a list of points	
+Asn_RemoveEntry_C07233	C07233	u32(gptr<void> table, gptr<u32> key, gptr<u32> value)	common/w_t225_hashremove.cpp	cleaned; descriptive name: removal from the chained table	
+AxlTexAttachMipmapTextures	C04694	u32(gptr<void> texture, gptr<u32> mips, u64 count)	axl/w_t225_mip.cpp	literal; name: the string the assert print passes	
+Axl_SubmitModePacket_C04943	C04943	i32(u64 mode, gptr<void> src)	axl/w_t225_packet.cpp	cleaned; descriptive name	
+Axl_CopyRecordToPacket_C04774	C04774	gptr<void>()	axl/w_t225_packet.cpp	literal; descriptive; tail call; the unreferenced routines after it in the range are not translated	
+Axl_CopyRecordToPacket_C04775	C04775	gptr<void>()	axl/w_t225_packet.cpp	literal; descriptive; tail call; the unreferenced routines after it in the range are not translated	
+sceMcEnd	C05343	i32()	sdk/w_t225_sce.cpp	literal; SDK symbol database match	
+snd_BankLoad	C05381	i32(gptr<const char> name, u32 value)	sdk/w_t225_sce.cpp	cleaned; name from the program message	
+CUnitEnemy::vfn_1	C02124	void(gptr<void> self, u32 flags)	game/w_t225_unit.cpp	literal; name from RTTI class CUnitEnemy slot 1	
+Game_DrawTextureEntry_C03312	C03312	gptr<void>(gptr<void> entry, u32 target, u64 mirrored, f32 x, f32 y)	game/w_t225_unit.cpp	cleaned; descriptive name; the unreferenced routine after it is not translated	
+AxlTexMgrTerm	C04679	i32()	axl/w_t225_texterm.cpp	cleaned; name: the string the assert print passes	
+sceSifGetOtherData	C05870	i32(gptr<void> rd, u32 src, u32 dest, u32 size, u32 mode)	sdk/w_t225_fio.cpp	literal; SDK symbol database match	
+sceDclose	C05914	i32(u64 fd)	sdk/w_t225_fio.cpp	literal; SDK symbol database match	
+sceMcRename	C05362	i32(u32 port, u32 slot, u64 name, u64 newName)	sdk/w_t225_rpc.cpp	literal; SDK symbol database match	
+snd_BankLoadByLoc	C05383	i32(u32 first, u32 second)	sdk/w_t225_rpc.cpp	cleaned; name from the program message	
+Game_DrawEntryLabel_C02773	C02773	void(gptr<void> mgr, u32 unused, i32 index, gptr<void> box, gptr<void> info)	game/w_t225_label.cpp	cleaned; descriptive name	
+Game_CreateModelObject_C03205	C03205	gptr<void>(u32 owner)	game/w_t225_label.cpp	literal; descriptive name	
+Game_SoundCommand3_C04229	C04229	i32(u64 voice, u32 value)	common/w_t225_sound.cpp	cleaned; descriptive name	
+Game_SoundCommand30_C04257	C04257	i32(i64 id, u32 value)	common/w_t225_sound.cpp	cleaned; descriptive name	
+Game_SoundCommand48_C04356	C04356	i32(u32 first, u32 second)	common/w_t225_sound.cpp	cleaned; descriptive name; the unreferenced routine after it is not translated	
+Game_SoundCommand5B_C04382	C04382	i32(u32 voice, u32 value)	common/w_t225_sound.cpp	cleaned; descriptive name	
+Game_SoundCommand70_C04407	C04407	i32(u32 value)	common/w_t225_sound.cpp	cleaned; descriptive name; the unreferenced routines after it are not translated	
+SOUND_MemAllocInit	C04287	i32(u32 blocks, u64 ramEnd)	common/w_t225_sound.cpp	cleaned; name from the program message	
+Game_DrawMarkedModelAtomics_C02496	C02496	i32(gptr<void> self)	game/w_t226_scene.cpp	literal; descriptive name	
+Game_DrawModelAtomicsRestoring_C03203	C03203	i32(gptr<void> self)	game/w_t226_scene.cpp	literal; descriptive name	
+CScene_SlgNowLoading::vfn_7	C01416	u64(gptr<void> self, u32 flags)	game/w_t226_scene.cpp	literal; vtable name	
+Game_ReleaseSalvo_C03072	C03072	void(gptr<void> self)	game/w_t226_scene.cpp	literal; descriptive name	
+Game_SoundCloseFastLoad_C04277	C04277	i32()	common/w_t226_sound.cpp	literal; descriptive name from its diagnostic	
+Game_SoundSetThreadPriority_C04280	C04280	i32(u64 priority)	common/w_t226_sound.cpp	literal; descriptive name from its diagnostic	
+sceDread	C05915	i32(u64 fd, gptr<void> buffer)	sdk/w_t226_fio.cpp	literal; SDK symbol database name	
+Game_SoundStreamIgnoreVagPitch_C04273	C04273	i32(i64 stream)	common/w_t226_sound.cpp	literal; descriptive name from its diagnostic	
+Game_SoundSetMibBufferSizes_C04293	C04293	i32(i64 stream, u64 size, u32 count)	common/w_t226_sound.cpp	literal; descriptive name from its diagnostic	
+Axl_InterpolateNodePoses_C04897	C04897	void(gptr<void> out, gptr<void> from, gptr<void> to, f32 t)	axl/w_t226_axl.cpp	literal; descriptive name	
+Axl_SetTexturePairStates_C04695	C04695	i32(gptr<void> first, gptr<void> second)	axl/w_t226_axl.cpp	cleaned; descriptive name	
+Axl_CopyScreenBlockToPacket_C04773	C04773	gptr<void>()	axl/w_t226_axl.cpp	literal; descriptive name, first entry of the cluster's range	
+Axl_RestartDisplay_C04831	C04831	i32(gptr<const void> description)	axl/w_t226_axl.cpp	literal; descriptive name	
+Axl_DrawObjectWithMaterial_C04947	C04947	i32(gptr<void> self)	axl/w_t226_axl.cpp	literal; descriptive name	
+sceSdRemoteCallbackQuit	C05236	i32()	sdk/w_t226_sdremote.cpp	literal; SDK symbol database name	
+Game_SoundCommand46_C04346	C04346	i32(u32 first, u32 second)	common/w_t226_sound.cpp	literal; descriptive name	
+Sce_ScreamBankLoadFromEe_C05385	C05385	i32(u64 address)	sdk/w_t226_scream.cpp	cleaned; descriptive name from its diagnostic	
+Sce_ScreamBankLoadFromIop_C05387	C05387	i32(u64 address)	sdk/w_t226_scream.cpp	cleaned; descriptive name from its diagnostic	
+Common_CloneHashTable_C07232	C07232	gptr<void>(gptr<const void> source)	common/w_t226_table.cpp	literal; descriptive name	
+sceFsSetIopBuf	C05897	i32(u64 address, u64 size)	sdk/w_t226_fio.cpp	literal; SDK symbol database name	
+Game_DrawModelAtomics_C07008	C07008	i32(gptr<void> self)	game/w_t226_scene.cpp	literal; descriptive name	
+Game_DrawFadingSprite_C01478	C01478	void(u32 unused_a0, u32 unused_a1, u32 unused_a2, gptr<void> sprite, gptr<f32> clock)	game/w_t226_scene.cpp	literal; descriptive name, first entry of the cluster's range	
+Game_DrawTextureAt_C01221	C01221	void(gptr<void> self, u64 flipped, f32 x, f32 y, f32 alpha)	game/w_t226_scene.cpp	cleaned; descriptive name	
+CScene_3DEffectTest_vfn_3	C01398	void(gptr<void> self)	game/w_t226_scene.cpp	literal; vtable name, first entry of the cluster's range	
+Game_DrawSpriteRegisters_C02287	C02287	void(u64 translucent, u32 z, f32 x0, f32 y0, f32 x1, f32 y1, f32 u0, f32 v0, f32 u1, f32 v1, f32 alpha)	game/w_t226_scene.cpp	cleaned; descriptive name	
+Game_ApproachTargetPoint_C02020	C02020	void(gptr<void> self, f32 dt)	game/w_t226_scene.cpp	literal; descriptive name	

@@ -75,7 +75,7 @@ namespace tests
             {kS, 0x2010, true, true, kBuf, 0, 0, 3, false, 0, 0x14, 3, kBuf, true, 0},              // bit 13 is cleared after the read
             {0xabcd000000000000ull | kS, 0x10, true, true, kBuf, 0, 0, 9, false, 0, 0x14, 9, kBuf, true, 0}, // only the low word addresses the stream
             {kS, 0x18, true, true, kBuf, 0, 0, 3, false, 0, 0x14, 3, kBuf, true, 0},                // bit 3: fflush (nothing pending), bit 3 cleared
-            {kS, 0x18, true, true, 0, 0, 0, 3, false, -1, 0x18, 0, kBuf, false, 0},          // bit 3 without a buffer: fflush answers 8
+            {kS, 0x1a, true, true, 0, 0, 0, 4, true, 0, 0x16, 4, kS + 0x43u, true, 0},              // bit 3 without a buffer: fflush answers 0, the embedded buffer is set up
             {kS, 0x04, true, true, kBuf, 0, 0, 5, false, 0, 0x04, 5, kBuf, true, 0},                // ungetc state without the +0x30 buffer
             {kS, 0x04, true, true, kBuf, kS + 0x40u, 5, 5, false, 0, 0x04, 5, 0x00943008u, false, 0}, // embedded buffer kept, count +0x3c, cursor +0x38
             {kS, 0x04, true, true, kBuf, kS + 0x40u, 0, 6, false, 0, 0x04, 6, kBuf, true, 0},       // +0x3c zero: the read goes on

@@ -85,7 +85,7 @@ uint32_t Game_GetRecordFlag1_C01593(gptr<void> self, int64_t idx)
 // orig zettai 0x0015a340, mugen-1 0x00160cf8, mugen-2 0x0015bde0, eigou-2 0x00161770; cluster C06796
 // Bit 0 of the flag byte of the three-byte record idx (record base +0x89e4, +0x8554 on mugen-1 / eigou-2; the index mapping
 // of Game_SetRecordFlag1): idx itself below the limit (6, or 8 on mugen-1 / eigou-2), idx - bias for 0x33..0x38, else -1.
-// The listing applies the 0x33..0x38 test (on the low 32 bits) after the limit test, so it wins for such an idx; 0 for -1.
+// The limit test (the whole register) comes first and skips the 0x33..0x38 test (on the low 32 bits); 0 for -1.
 uint32_t Game_GetRecordFlag1(gptr<void> self, int64_t idx)
 {
 #if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_2)
@@ -98,8 +98,10 @@ uint32_t Game_GetRecordFlag1(gptr<void> self, int64_t idx)
     constexpr uint32_t kBase = 0x89E4;
 #endif
     const uint32_t lo = static_cast<uint32_t>(idx);
-    int64_t sel = idx < kLimit ? idx : -1;
-    if (lo - 0x33u < 6u)
+    int64_t sel = -1;
+    if (idx < kLimit)
+        sel = idx;
+    else if (lo - 0x33u < 6u)
         sel = static_cast<int64_t>(static_cast<int32_t>(lo - kBias));
     if (sel == -1)
         return 0u;

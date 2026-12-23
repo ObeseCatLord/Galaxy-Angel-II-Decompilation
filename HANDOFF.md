@@ -14,6 +14,51 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w58 adds 138 functions from seven slices: t220 and t221 (homing, cross, clipped, flash and model beams), t222 (labels,
+units, sprite and clump drawing, sound entries, CD and file calls), t223 (glow effects, object release, sound reset, file
+calls), t224 (task and model objects, hash tables, shots, file calls), t225 (textures, units, colour levels, file calls) and
+t226 (objects, texture pairs, streams, sound and file calls); their functions are the `w_t220_*` to `w_t226_*` rows of
+`db/names.tsv`. The 138 functions also ran as the original code under the same tests on five discs (`coord/origcheck.py`).
+Gate scan, data address audit, five-disc binding comparison and 31,665,578 unit checks with 0 failures on runtime affa147.
+
+- **The comparison with the originals found one fault:** `sceLseek64` (C05923) asked for an 8 byte reply, the original for 4
+  (the test had the same mistake; the requests of all other callers of C05887 were compared and match). C04296 printed 0
+  where the original prints its argument. Now no difference is left on any disc.
+- **All-natives comparison on mugen-1 is judged too:** no fault with an effect. `Game_GetRecordFlag1` (C06796) tests the
+  limit first now, as the original does. Left: mugen-2, eigou-2 and the rest of zettai's list.
+- **`Libc_fflush` also corrects `__srefill` (C05651):** a stream with flag bit 3 and no buffer returned -1 (end of input);
+  now it gets a buffer and reads. The t127 test had the same mistake.
+- **Waits in comparison runs:** `tests/w_t176_support.h` hands a due checkpoint on to the scheduler there. Without that an
+  original stops at its first checkpoint for good. The scheduler resumes a thread only at an address with a function: the
+  test registers one there, else the thread is dropped and the test ends at its time limit on both sides (C04831).
+- **Known harmless difference:** the bank load wait (C05381, C05383) prints "collision" on every round. The native makes one
+  round per scheduler event, the original hundreds, so the original prints the line more often.
+- **Ten text checks of t222 / t226 fail on both sides** of a comparison: the game's own messages replace the test's there.
+  The printed text was compared and is identical on every disc.
+- **All-natives comparison on eigou-1 is finished** (`coord/origcheck.py` with ORIGCHECK_ALL=1): seven faults in older code,
+  six fixed in w57, the last here: `Libc_fflush` (C05619) returns 0 for a stream without a buffer (it returned 8). C01610
+  also sign-extends its index now. Two "harmless" rows were judged without their listings: sceGsExecStoreImage and C05275.
+- **`sceFsSifCallRpc` (C05887) returns 0 or 1, never a negative value:** its callers' `bgez` is always taken, so a request
+  that finds no free packet goes on with the old reply word, and waits when that word is not 0. Their failed-call paths
+  cannot run.
+- **Test gap closed:** every primitive writes its vertices at the same address, so the beam and shot tests of t213, t220 and
+  t221 compared only the last one. `tests/w_t213_support.h` now logs the vertices of each primitive.
+- **Tests need `GA2_GS=cpu`:** without it runW206Sdk fails or crashes. The gate sets it now.
+- **Not covered by tests:** C07044's uncut path; the exact edges of C02367's cone and fades; C03094's other modes; C04296's
+  prints for bank mode 1; C04272's wait loop; C05214's failed bind and fallback; C05942 unbound; handle table allocation in
+  C03095 and C03183; C02084's rejection on zettai and mugen-2; C01958 and C02144 without an owner word; C07020 and C02677
+  with a zero total; the file system start in C05925, C05926, C05905 and C05897; C04442's second round; C00095 returning 0;
+  the zero bucket counts in t224 and C07233; C05870's -2 and -3; a reply that is already there in C05381, C05383, C05385 and
+  C05387; the leftover arguments C05236 passes to sceSdRemote.
+- **Check in the 75% batch (due now):** the list above and the lists in the earlier sections below, C04241's wait, and saves
+  (C00946 changed in w57). Rerun `coord/ASAN.md` first; four of the five discs never ran under the address sanitizer.
+- **Pad functions the runtime replaces (decide by about 90%):** C05167, C05172, C05173, C05175, C05176, C05178 to C05183,
+  C05185 and C05186 (`coord/hold.tsv`); about 670 other functions wait behind them.
+- **Frontier after this wave:** 5,539 of 7,380 functions are native (75.05%). Also stuck: C05967 and what waits for it,
+  C05528, the INTC_STAT fix (C05794, C05795) and C05295.
+
+## Previous offline integration
+
 Wave w57 adds 116 functions from five slices: t215 (exception helpers, voice entries, sound start-up and streams, SDK), t216
 (game events, maps, movie stream start, IOP start-up, file calls), t217 (map lines, menus, text, sound commands), t218 (model
 drawing and cloning, bars, strips, textures, sound flush) and t219 (sound allocation, model and effect drawing, file calls);
@@ -2240,10 +2285,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 5401 of 7380 (73.18%) |
-| Native code bytes | 55.79% |
+| Native functions | 5539 of 7380 (75.05%) |
+| Native code bytes | 59.86% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w57 (exception helpers, voices, movies, maps, menus, models, sound and SDK file calls), 2026-12-23 |
+| Last merged wave | w58 (beams, labels, units, glow effects, textures, streams, sound and SDK file calls), 2026-12-23 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

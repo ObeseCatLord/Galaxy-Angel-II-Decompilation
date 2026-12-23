@@ -1,0 +1,53 @@
+name	zettai_addr	note	override
+Ptr_GameObject_t226	2cca6c	game object pointer word read by C02496 and C03072	
+Ptr_RenderParam_t226	2cef80	render parameter word of the model draws C02496 / C03203	
+Vtbl_SlgNowLoading_t226	2d4b70	class table C01416 stores first	
+Vtbl_Scene_t226	2d3c68	base class table C01416 stores last	
+Ptr_SalvoOwner_t226	-	object whose +4 list C03072 removes its key from	mugen-1=2d2b40,eigou-1=2e0bc0,eigou-2=2d3bc0
+Word_HandleNone_t226	-	handle word value of an empty handle (C03072)	mugen-1=509360,eigou-1=517be8,eigou-2=50a7e0
+Ptr_RaHandles_t226	-	handle table singleton pointer (C03072)	mugen-1=2d29c0,eigou-1=2e0a40,eigou-2=2d3a40
+Word_BankSlot_t226	-	bank slot key word released by C03072	mugen-1=2e9f78,eigou-1=2f8068,eigou-2=2eb028
+Str_CloseFastLoadError_t226	2e7ce8	SOUND_CloseFastLoad diagnostic	
+Str_RemoveRpcFailed_t226	2e7d10	SOUND_CloseFastLoad diagnostic	
+Str_TerminateFailed_t226	2e7d28	SOUND_CloseFastLoad diagnostic	
+Str_DeleteFailed_t226	2e7d48	SOUND_CloseFastLoad diagnostic	
+Str_CloseFastLoadNotStarted_t226	2e7d60	SOUND_CloseFastLoad diagnostic	
+Str_PriorityError_t226	2e7f18	SOUND_SetThreadPriority diagnostic	
+Str_PriorityRange_t226	2e7f40	SOUND_SetThreadPriority diagnostic	
+Str_PriorityValues_t226	2e7f68	SOUND_SetThreadPriority diagnostic	
+Obj_FastLoadServer_t226	7ede08	SIF RPC server data of the fast load server	
+Obj_FastLoadQueue_t226	7eddf0	SIF RPC queue of the fast load server	
+Word_FastLoadThread_t226	7edfc4	thread id of the fast load server	
+StrDreadSema_t226	4e5c40	semaphore name of sceDread	
+Word_StreamCount_t226	2ce0f4	number of sound streams	
+Arr_StreamSize_t226	2cde40	buffer size word per stream	
+Str_IgnorePitchError_t226	2e7a70	SOUND_StreamIgnoreVAGPitch diagnostic	
+Str_StreamChannelRange_t226	2e7108	stream channel range diagnostic	
+Str_StreamLimit_t226	2e6c18	SOUND_SetMaxStreamLimit diagnostic	
+Str_MibError_t226	2e84c8	SOUND_SetMIBBufferSizes diagnostic	
+Str_StreamRange_t226	2e6bf8	stream range diagnostic	
+Str_StreamValues_t226	2e6da0	stream values diagnostic	
+Str_StreamNotAllocated_t226	2e84e8	SOUND_SetMIBBufferSizes diagnostic	
+Str_MibRequired_t226	2e8508	SOUND_SetMIBBufferSizes diagnostic	
+Str_MibAllocated_t226	2e8538	SOUND_SetMIBBufferSizes diagnostic	
+Obj_ScreenBlock_t226	2cf380	3 quadword block C04773 copies to the packet	
+Str_DisplayBusyFormat_t226	2eba28	C04831 print format	
+Str_DisplayBusyName_t226	2eba38	C04831 print argument	
+Str_DisplayBusy_t226	2eba50	C04831 second print	
+Regs_DisplayRestart_t226	2eb910	ten register writes C04831 sends	
+Word_SdCallbackThread_t226	2d1974	thread id of the SD remote callback thread, negative when none	
+Obj_SdCallbackQueue_t226	826e00	SIF RPC queue of the callback thread	
+Obj_SdCallbackServer_t226	826e18	SIF RPC server data of the callback thread	
+Str_BankLoadEeBusy_t226	4e4760	snd_BankLoadFromEE diagnostic	
+Str_BankLoadEeFailed_t226	4e4790	snd_BankLoadFromEE diagnostic	
+Str_BankLoadIopBusy_t226	4e4808	snd_BankLoadFromIOP diagnostic	
+Str_BankLoadIopFailed_t226	4e4838	snd_BankLoadFromIOP diagnostic	
+Float_ApproachArrive_t226	2cd0b8	C02020 arrival distance	
+Float_ApproachSpeedScale_t226	2cd090	C02020	
+Float_ApproachSpeedFloor_t226	2cd0a0	C02020	
+Float_ApproachHighScale_t226	2cd0a8	C02020	
+Float_ApproachHighFloor_t226	2cd0b0	C02020	
+Float_ApproachRate_t226	2cd098	C02020	
+Float_ApproachBrake_t226	2cd008	C02020	
+Float_ApproachTurn_t226	2cd0bc	C02020	
+Float_ApproachLowest_t226	2cd0b4	C02020	

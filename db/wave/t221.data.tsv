@@ -1,0 +1,7 @@
+name	zettai_addr	note	override
+Tbl_FlashUv_t221	-	four uv pairs of the camera flash quad of C06956	zettai=2e2728,mugen-2=2e43c8
+Tbl_FlashBeamUv_t221	-	four uv pairs of the beam quad of C06956	zettai=2e2750,mugen-2=2e43f0
+Mtx_ClipView_t221	2cefe0	matrix (64 bytes) whose transpose turns the clip plane of C07178	
+Tbl_ClipBeamUv_t221	-	four uv pairs of the cap quads of C07178	zettai=2e42a0,mugen-2=2e5f40
+Tbl_PairBeamUv_t221	-	four uv pairs of the cap quads of C07044	zettai=2e3848,mugen-2=2e54e8
+Tbl_EigouBeamUv_t221	-	four uv pairs of the cap quads of C03182	eigou-1=30feb0

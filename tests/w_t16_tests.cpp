@@ -339,9 +339,13 @@ namespace tests
                     W8(kObj + kBase + 3 * r, static_cast<uint8_t>(0xF0 | ((kPat >> r) & 1u)));
                 GA2T_CHECK(Game_GetRecordFlag1(gptr<void>(kObj), static_cast<int64_t>(0xFFFFFFFF00000003ull)) == ((kPat >> 3) & 1u));
                 GA2T_CHECK(Game_GetRecordFlag1(gptr<void>(kObj), static_cast<int64_t>(0xFFFFFFFF00000001ull)) == ((kPat >> 1) & 1u));
-                // the 0x33..0x38 test is on the low half and wins over the limit test
+                // the 0x33..0x38 test is on the low half; an index below the limit skips it
                 GA2T_CHECK(Game_GetRecordFlag1(gptr<void>(kObj), 0x100000034ll) == ((kPat >> (0x34 - kBias)) & 1u));
-                GA2T_CHECK(Game_GetRecordFlag1(gptr<void>(kObj), static_cast<int64_t>(0xFFFFFFFF00000035ull)) == ((kPat >> (0x35 - kBias)) & 1u));
+                for (const uint32_t flag : {0u, 1u})
+                {
+                    W8(kObj + kBase + 3 * 0x35, static_cast<uint8_t>(0xF0u | flag));
+                    GA2T_CHECK(Game_GetRecordFlag1(gptr<void>(kObj), static_cast<int64_t>(0xFFFFFFFF00000035ull)) == flag);
+                }
                 // large positive values with a low half in 0..limit-1 are not below the limit: 0
                 for (uint32_t r = 0; r < 16; ++r)
                     W8(kObj + kBase + 3 * r, 0xF1);

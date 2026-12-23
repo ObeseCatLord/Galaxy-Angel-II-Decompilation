@@ -1,0 +1,29 @@
+name	zettai_addr	note	override
+Word_SndLimit_t224	2ce0f4	signed stream channel count	
+Byte_SndSequence_t224	2ce3fc	byte counter C04260 returns and advances	
+Obj_SndState_t224	2cec40	sound state record; word +0x14 running	
+Str_SndAddLongError_t224	2e6b68	Error: SOUND_AddLongData	
+Str_SndStreamStartError_t224	2e79f0	Error: SOUND_SetStreamStartPosition	
+Str_SndStreamRange_t224	2e7108	Stream Channel (%d) out of range	
+Str_SndStreamLimit_t224	2e6c18	Call SOUND_SetMaxStreamLimit to allow more	
+Str_SndFastLoadError_t224	2e81c8	Error: SOUND_SetFastLoadNext	mugen-2=2e9e68
+Str_SceMkdirSema_t224	4e5be0	SceStdioMkdirSema	
+Str_SceGetstatSema_t224	4e5c58	SceStdioGetstatSema	
+Str_SceSyncSema_t224	4e5ca0	SceStdioSyncSema	
+Pkt_Record4_t224	2cf3b0	four quadword record C04776 copies	
+Pkt_Record5_t224	2cf3f0	five quadword record C04777 copies	
+Pkt_Head9_t224	7fe1d0	packet head of type 9	
+Pkt_Head10_t224	7fe1e0	packet head of type 10	
+Str_ErrorPrefix_t224	2e9d88	ERROR: %s: 	
+Str_ShotName_t224	2e9e48	AxlFBufSaveScreenShot	
+Str_ShotAlignment_t224	2e9e60	work buf alignment error	
+Str_ShotTooSmall_t224	2e9e80	too small work buf size	
+Ptr_EffectOwner_t224	2cca6c	object whose word +0x448 (+0x450, +0x4f0) the effect model tasks test	
+Float_ApproachSpeed_t224	2cd010	speed of the approach (C02018)	
+Float_SteerLowest_t224	2cd020	C02036 lowest	
+Float_SteerHighest_t224	2cd018	C02036 highest	
+Float_SteerRate_t224	2cd028	C02036 rate	
+Float_SteerSpeedUp_t224	2cd02c	C02036 speedUpFrom	
+Float_SteerBrake_t224	2cd030	C02036 brakeBelow	
+Float_SteerTurn_t224	2cd034	C02036 turnRate	
+Word_DrawParam_t224	2cef80	word passed to C04746 (C03124)	mugen-1=2eb580,mugen-2=2d0a80,eigou-1=2f9680,eigou-2=2ec640

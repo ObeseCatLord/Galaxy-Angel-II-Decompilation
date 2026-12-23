@@ -98,8 +98,28 @@ namespace t213test
         identity(at + 0x10u);
     }
 
+    // Each primitive's vertices start at the same address, so only the last primitive's would remain to be compared. The
+    // renderer's stubs run between the primitives (Axl_BeginPrimitive_C04761 calls the pipeline's +0x34): every stub call
+    // appends the vertices of the current chunk record to a log in compared memory.
+    constexpr uint32_t kVertexLog = 0x00690000u, kVertexLogSize = 0x10000u, kVertexSize = 0x70u;
+    inline void logVertices(unsigned, R5900Context *)
+    {
+        const uint32_t record = get32(kData_Obj_Chunks_C04762 + 4u);
+        const uint32_t base = get32(record + 8u), count = get32(record + 0xcu), used = get32(kVertexLog);
+        if (count == 0u)
+            return;
+        const bool fits = count <= 64u && used + count * kVertexSize <= kVertexLogSize;
+        GA2T_CHECK(fits);
+        if (!fits)
+            return;
+        std::memcpy(mem(kVertexLog + 0x10u + used), mem(base), count * kVertexSize);
+        put32(kVertexLog, used + count * kVertexSize);
+    }
+
     inline void seedDraw()
     {
+        std::memset(mem(kVertexLog), 0, kVertexLogSize + 0x10u);
+        stubs().effect = &logVertices;
         std::memset(mem(kSelf), 0, 0x10000u);
         std::memset(mem(kScratch), 0, kScratchSize);
         t172test::openPacketState(kDrawBuffer);

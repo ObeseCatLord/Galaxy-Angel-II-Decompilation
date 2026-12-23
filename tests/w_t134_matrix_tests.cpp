@@ -126,6 +126,8 @@ namespace tests
             inputs.push_back(d);
             Mat e = {1e-3f, -2e-3f, 3e-3f, 4e-3f, 5e3f, -6e3f, 7e3f, 8e3f, -9.0f, 10.0f, -11.0f, 12.0f, 13.0f, -14.0f, 15.0f, -16.0f};
             inputs.push_back(e);
+            Env env; // the rotations are built in guest memory
+            env.prepare();
             inputs.push_back(mulMat(rotation(AxisX, 0.7f), rotation(AxisY, -1.2f)));
         }
         for (int which = 0; which < 2; ++which)

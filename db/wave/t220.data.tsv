@@ -1,0 +1,11 @@
+name	zettai_addr	note	override
+Ptr_Game_t220	2cca6c	pointer variable: the game manager C02643 reads	
+Ptr_ModelSystem_t220	2b6640	pointer variable: the model system (+0xc: table whose entry 1 is the camera position) of C02643	
+Str_RangeFormat_t220	2e3368	format string of the range text of C02643	mugen-1=300890,eigou-1=30ee30,eigou-2=301cc0
+Word_RenderTexture_t220	2cef80	word C02367 gives to Axl_SetRenderParam7	
+Table_AuraUv_C02367_t220	-	texture coordinate pairs of the second quad of C02367 (32 bytes)	mugen-1=2ffc48,eigou-1=30e1a8,eigou-2=301078
+Table_BeamUv_C02367_t220	-	texture coordinate pairs of the beam of C02367 (32 bytes)	mugen-1=2ffc68,eigou-1=30e1c8,eigou-2=301098
+Word_RangeSet_C02367_t220	-	guard word of the once-set range limit of C02367	mugen-1=2e98bc,eigou-1=2f796c,eigou-2=2ea96c
+Float_Range_C02367_t220	-	the once-set range limit of C02367 (bss)	mugen-1=509110,eigou-1=517990,eigou-2=50a590
+Table_BeamUv_C03064_t220	-	texture coordinate pairs of the two end quads of C03064 (32 bytes)	mugen-1=301370,eigou-1=30f978,eigou-2=3027a0
+Table_BeamUv_C03094_t220	-	texture coordinate pairs of the two end quads of C03094 (32 bytes)	mugen-1=301490,eigou-1=30fa98,eigou-2=3028c0

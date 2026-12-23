@@ -1,0 +1,71 @@
+name	zettai_addr	note	override
+Str_SndStartError_t223	2e6980	sound diagnostic string	
+Str_SndStartNumber_t223	2e69a8	sound diagnostic string	
+Str_SndStartEnd_t223	2e69d0	sound diagnostic string	
+Str_SndAddLongError_t223	2e6b68	sound diagnostic string	
+Str_SndAddOver_t223	2e6b38	sound diagnostic string	
+Str_SndAddDataError_t223	2e6b20	sound diagnostic string	
+Str_SndAddrError_t223	2e77d0	sound diagnostic string	
+Str_SndAddrLow_t223	2e77f0	sound diagnostic string	
+Str_SndAddrAlign_t223	2e7828	sound diagnostic string	
+Str_SndAddrMode_t223	2e7850	sound diagnostic string	
+Str_SndArgError_t223	2e7fe8	sound diagnostic string	
+Str_SndStreamRange_t223	2e7108	sound diagnostic string	
+Str_SndStreamLimit_t223	2e6c18	sound diagnostic string	
+Str_SndPanRange_t223	2e8010	sound diagnostic string	
+Str_SndPanLimit_t223	2e8040	sound diagnostic string	
+Str_SndNoInitA_t223	2e82f0	sound diagnostic string	
+Str_SndNoInitB_t223	2e8310	sound diagnostic string	
+Str_SndFullA_t223	2e8340	sound diagnostic string	
+Str_SndFullB_t223	2e8360	sound diagnostic string	
+Str_SndNoRoom_t223	2e8370	sound diagnostic string	
+Word_SndCmd_t223	2ce3e4	sound command state	
+Word_SndCmdCount_t223	2ce3e0	sound command state	
+Half_SndCmdFull_t223	2ce120	sound command state	
+Buf_SndCmdData_t223	7ec200	sound command state	
+Word_SndMode_t223	2ce118	sound command state	
+Word_SndStreamCount_t223	2ce0f4	sound command state	
+Table_SndStreamHalf_t223	2cdcf0	sound command state	
+Ptr_SndBlocks_t223	2ce438	sound command state	
+Half_SndBlockCount_t223	7ee3c8	sound command state	
+Word_SndBlockFree_t223	7ee3cc	sound command state	
+Word_SndBlockLimit_t223	7ee3d0	sound command state	
+StrIoctl2Sema_t223	4E5BB0	name of the request semaphore of sceIoctl2	
+StrSymlinkSema_t223	4E5D00	name of the request semaphore of sceSymlink	
+StrReadlinkSema_t223	4E5D18	name of the request semaphore of sceReadlink	
+Ptr_CdStatusNames_t223	2B64E8	table of eight drive status names	
+Buf_CdDiskText_t223	4E7008	text buffer	
+Str_CdUnknownType_t223	2d8948	format of an unnamed disk type	
+Str_CdDiskTextFmt_t223	2d8950	format of the text	
+StrDiskNoDisc_t223	2d88d8	disk type name	
+StrDiskDetecting_t223	2d88e0	disk type name	
+StrDiskUnknown_t223	2d88f0	disk type name	
+StrDiskPsCd_t223	2d88f8	disk type name	
+StrDiskPsCdda_t223	2d8900	disk type name	
+StrDiskPs2Cd_t223	2d8908	disk type name	
+StrDiskPs2Cdda_t223	2d8910	disk type name	
+StrDiskPs2Dvd_t223	2d8920	disk type name	
+StrDiskCdda_t223	2d8928	disk type name	
+StrDiskDvdVideo_t223	2d8930	disk type name	
+StrDiskIllegal_t223	2d8940	disk type name	
+FloatBlock5_t223	2cf5a0	float block C04778 copies	
+Ptr_GameGlobal_t223	2cca6c	pointer to the game object	
+Ptr_RenderParam7_t223	2cef80	word the effect draws pass to Axl_SetRenderParam7	
+Ptr_SceneRoot_t223	2b6640	object whose +0xc is the table of objects by index	
+Word_GlowOn_t223	-	C07020 set while the glow texture is in use (mode 0x10)	zettai=2cd4b8,mugen-2=2cefd8
+Word_GlowOnSecond_t223	-	C07020 the same of mode 0x11	zettai=2cd4bc,mugen-2=2cefdc
+Word_GlowSaved_t223	-	C07020 saved sprite texture (mode 0x10)	zettai=2cd4c0,mugen-2=2cefe0
+Word_GlowSavedSecond_t223	-	C07020 the same of mode 0x11	zettai=2cd4c4,mugen-2=2cefe4
+Ptr_CgOwner_t223	2bceac	two words: the Cg manager and the object C01045 hides	
+Vtbl_SceneConfig_t223	2d4528	CScene_Config vtable	
+Vtbl_SceneConfigBase_t223	2d3c68	vtable of its base	
+Word_NoHandle_t223	7eb398	the invalid resource handle	
+Ptr_RaHandleTables_t223	2b64c0	resource handle tables, made on first use	
+Ptr_ConfigPool_t223	2b68e0	word C01045 passes to C00662	
+Word_ViewCameraCount_t223	2cd9c4	C03354 number of camera records	
+Ptr_ViewCameras_t223	2cd9c8	camera records, 0xa0 bytes each	
+Word_ViewPoseCount_t223	2cd9cc	number of pose records	
+Ptr_ViewPoses_t223	2cd9d0	pose records, 0x30 bytes each	
+Str_FrameCopyName_t223	2e4cc8	name of the frame buffer copy texture	
+Float_PanelHidden_t223	2cd4d4	C02673 draws only while this is zero	
+Word_PanelSuppress_t223	-	C02673 zettai and mugen-2: no draw while set	zettai=2cd4e8,mugen-2=2cf008

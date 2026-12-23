@@ -74,7 +74,7 @@ void Game_C01568(gptr<void> self)
 void Game_C01610(gptr<void> self, uint32_t index, uint64_t enabled)
 {
     auto *c = direct(kAddr_Game_C01610);
-    const uint64_t t0 = c ? get(5u) : static_cast<uint64_t>(index);
+    const uint64_t t0 = c ? get(5u) : static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(index)));
     const uint64_t t1 = c ? get(4u) : static_cast<uint64_t>(self.addr);
     const uint64_t flag = c ? get(6u) : enabled;
     const uint32_t t0Low = static_cast<uint32_t>(t0);
