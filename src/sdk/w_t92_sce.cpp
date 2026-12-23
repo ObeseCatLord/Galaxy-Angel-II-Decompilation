@@ -6,6 +6,7 @@
 #include "ga2gen.h"
 
 #include "ga2/data_addr_wave_t92.h"
+#include "ga2/ee.h"
 #include "ga2/field.h"
 #include "ga2/guest.h"
 #include "ps2_runtime_macros.h"
@@ -23,13 +24,11 @@ namespace
     // LQ / SQ ignore the low four bits of the address.
     __m128i loadQuad(uint32_t address)
     {
-        __m128i value;
-        std::memcpy(&value, &at<uint8_t>(address & ~0xFu), 16);
-        return value;
+        return ::ga2::load128(address);
     }
     void storeQuad(uint32_t address, __m128i value)
     {
-        std::memcpy(&at<uint8_t>(address & ~0xFu), &value, 16);
+        ::ga2::store128(address, value);
     }
 
     // LD (the address is used as it is) into the low doubleword of a register.

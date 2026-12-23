@@ -159,6 +159,9 @@ int32_t sceSifRebootIop(gptr<const char> argument)
 // Frame 0xb0: the ninth RPC argument at +0, s0..s2 +0x10..+0x30, s3 +0x40, s4..s7 +0x50..+0x80, fp +0x90, ra +0xa0.
 int32_t sceCdInit(int64_t mode)
 {
+    // the port serves this SDK entry itself: a direct call from another native must not go around that
+    if (::ga2::native::replaced(kAddr_sceCdInit))
+        return ::ga2::abi::callout<int32_t>(kAddr_sceCdInit, mode);
     ::ga2::GuestFrame frame(0xb0u);
     w114::save(frame, 0x40, w114::kS3);
     w114::save(frame, 0xa0, w114::kRa);

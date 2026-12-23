@@ -149,6 +149,13 @@ if(TARGET ga2_fixture_check)
         target_sources(ga2_fixture_check PRIVATE $<TARGET_OBJECTS:ga2d_${_id}>)
         add_dependencies(ga2_fixture_check ga2d_${_id})
     endforeach()
+    # A function table for the opaque functions (without one no fixture of a disc that has any can be checked).
+    if(EXISTS "${GA2D_ROOT}/tests/w_t80_table.cpp")
+        add_library(ga2d_check_table OBJECT "${GA2D_ROOT}/tests/w_t80_table.cpp")
+        target_compile_definitions(ga2d_check_table PRIVATE GA2_DISC=0)
+        target_link_libraries(ga2d_check_table PRIVATE ps2_runtime)
+        target_sources(ga2_fixture_check PRIVATE $<TARGET_OBJECTS:ga2d_check_table>)
+    endif()
 endif()
 
 # The art-free tests of this tree (tests/*.cpp): disc_tests.cpp is compiled once per disc, with that disc's data addresses

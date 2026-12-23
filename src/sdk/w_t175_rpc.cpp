@@ -27,6 +27,10 @@ namespace
 int32_t sceSifCallRpc(gptr<void> client, uint32_t function, uint32_t mode, uint64_t send, int64_t sendSize,
                       uint64_t receive, int64_t receiveSize, uint64_t endFunction, uint32_t endParameter)
 {
+    // the port serves this SDK entry itself: a direct call from another native must not go around that
+    if (::ga2::native::replaced(kAddr_sceSifCallRpc))
+        return ::ga2::abi::callout<int32_t>(kAddr_sceSifCallRpc, client, function, mode, send, sendSize, receive,
+                                             receiveSize, endFunction, endParameter);
     ::ga2::GuestFrame frame(0xc0u);
     w114::save(frame, 0x30, w114::kS1);
     w114::save(frame, 0xa0, 30u);

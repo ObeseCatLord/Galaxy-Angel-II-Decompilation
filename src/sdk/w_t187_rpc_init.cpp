@@ -31,6 +31,9 @@ namespace
 // the IOP side: unless its register is already set, sends the init command and waits for the answer flag. Frame 0x40.
 int32_t sceSifInitRpc_C05861()
 {
+    // the port serves this SDK entry itself: a direct call from another native must not go around that
+    if (::ga2::native::replaced(kAddr_sceSifInitRpc_C05861))
+        return ::ga2::abi::callout<int32_t>(kAddr_sceSifInitRpc_C05861);
     {
         ::ga2::GuestFrame frame(0x40u);
         (void)DIntr();

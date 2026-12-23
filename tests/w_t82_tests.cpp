@@ -549,8 +549,8 @@ namespace tests
     GA2T_REGISTER(runW82VisitTypedTree);
 
     // ------------------------------------------------------------------------------------------------ C04541
-    // No stores either. The delay loop of an even depth > 0 never ends: tests use the odd tested values (depth - 1 even) and the
-    // levels below a start depth of -2 (the depths -2, -1, 0, 1).
+    // No stores either. The delay loop of a depth > 0 counts down by one and ends for every depth (start depths of both parities;
+    // the children are walked at the next depth). No depth with a big low word: the original's delay would take a while.
     int runW82WalkChildList()
     {
         CtxGuard82 guard;
@@ -579,14 +579,14 @@ namespace tests
         setChildren(5, {}, 0x0000);
         setChildren(6, {}, 0x0002);
         const auto image = snap(kBase, 0x4000);
-        for (int64_t depth : {-2ll, -5ll, -0x100000002ll, -0x80000000ll})
+        for (int64_t depth : {-2ll, -5ll, -0x100000002ll, -0x80000000ll, 0ll, 1ll, 2ll, 3ll, 8ll})
         {
             Game_WalkChildList_C04541(gptr<void>(node(0)), depth);
             GA2T_CHECK(snap(kBase, 0x4000) == image);
         }
-        // the leaves at the delay-loop depths: 1, 3, 5 (low word depth - 1 even), a big depth whose low word is 1, 0 and the
+        // the leaves at the delay-loop depths: small ones of both parities, big ones whose low word is small, 0 and the
         // negative ones (the delay loop is skipped for depth <= 0, a whole register test)
-        const int64_t leafDepths[] = {1, 3, 5, 0x7F, 0x100000001ll, 0x100000003ll, 0x7FFFFFFFFFFFFFFFll, 0, -1, -0x100000000ll, INT64_MIN};
+        const int64_t leafDepths[] = {1, 2, 3, 4, 5, 0x7F, 0x80, 0x100000001ll, 0x100000002ll, 0x100000003ll, 0, -1, -0x100000000ll, INT64_MIN};
         for (const int64_t depth : leafDepths)
         {
             Game_WalkChildList_C04541(gptr<void>(node(5)), depth); // flag clear

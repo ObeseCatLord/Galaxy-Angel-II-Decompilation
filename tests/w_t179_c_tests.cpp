@@ -1,6 +1,8 @@
 // t179: CRearViewCamera::vfn_3 (C02632). The expected matrices are computed here with scalar arithmetic from the listing
 // (all inputs are small dyadic numbers, so every step is exact); the fourth float of the local vector is the stale stack
 // word at entry sp - 0x80 + 0xc, which several values are written to.
+#include "ga2gen.h"
+
 #include "ga2/data_addr_wave_t170.h"
 #include "ga2/data_addr_wave_t179.h"
 #include "w_t36_support.h"

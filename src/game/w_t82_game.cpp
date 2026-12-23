@@ -207,19 +207,10 @@ void Game_VisitTypedTree_C04115(gptr<void> node)
 // orig zettai 0x00221a20, mugen-1 0x0023b478, mugen-2 0x002234d0, eigou-1 0x00248178, eigou-2 0x0023c4e8; cluster C04541
 // descriptive name: a walk with no effect over the circular child list (sentinel at +0x10, links in the first word) of every
 // node whose halfword +8 has bit 1, passing sext32(depth + 1). depth is a whole signed register. Before the walk a depth > 0
-// runs a register delay loop: v = low32(depth) - 1; the BNEZ tests v, its delay slot subtracts 1, and every taken turn
-// subtracts 1 more, so the tested values step by two: it ends after v / 2 turns when v is even and never when v is odd.
-// UNVERIFIED: the never-ending case (depth even) is only spun, as the original does with its scheduler checkpoints.
+// runs a register delay loop without an effect: v = low32(depth) - 1, the BNEZ goes back behind that first subtraction (entry +
+// 0x20) and its delay slot subtracts 1, so it ends after v turns.
 void Game_WalkChildList_C04541(gptr<void> node, int64_t depth)
 {
-    if (depth > 0)
-    {
-        if (((static_cast<uint32_t>(depth) - 1u) & 1u) != 0u)
-        {
-            for (;;)
-                ::ga2::abi::spin(32u);
-        }
-    }
     if ((field<uint16_t>(node, 8) & 2u) == 0u)
         return;
     const uint32_t sentinel = node.addr + 0x10u;

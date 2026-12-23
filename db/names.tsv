@@ -213,7 +213,7 @@ Sce_Packet_Init	C05193	void(gptr<void> pk, u32 base)	sdk/n4c_sce.cpp	descriptive
 Sce_Packet_Reset	C05194	u32(gptr<void> pk)	sdk/n4c_sce.cpp	descriptive: packet buffer reset; returns the base (v0 as left)	
 Sce_Packet_AlignQw	C05195	u32(gptr<void> pk)	sdk/n4c_sce.cpp	descriptive: pad to a quadword, close the open tag; returns the write pointer	
 Sce_Packet_OpenTag	C05196	u32(gptr<void> pk, u32 tagBits)	sdk/n4c_sce.cpp	descriptive: align and open a tag (tagBits | 0x10000000); returns the write pointer	
-sceSifCheckStatRpc	C05876	i32(gptr<void> cd)	sdk/n4c_sce.cpp	name hint of the cluster (SDK name)	
+sceSifCheckStatRpc	C05876	i32(gptr<void> cd)	sdk/n4c_sce.cpp	name hint of the cluster (SDK name)	replaced
 Mpeg_SkipSystemHeader	C05279	i32(gptr<void> st)	sdk/n4c_mpeg.cpp	descriptive: MPEG-2 PS system header skip (bit layout), 2nd argument unused	
 Mpeg_ReadPackHeader	C05280	i32(gptr<void> st, gptr<void> out)	sdk/n4c_mpeg.cpp	descriptive: MPEG-2 PS pack header reader (bit layout, 0x1bb start code test)	
 Libgcc_pack_d	C05604	u64(gptr<void> p)	lib/softfloat.cpp	libgcc fp-bit.c pack_d (class/sign/exp/fraction structure, fraction cut without rounding); name by structure and behaviour, the program has no symbols	
@@ -4496,7 +4496,7 @@ Game_WriteTextureRegisters_C01619	C01619	i32(gptr<void> self, u32 base)	game/w_t
 Game_LoadRecordSettings_C02070	C02070	void(gptr<void> self, gptr<CIdxRead> idx)	game/w_t174_game.cpp	literal; descriptive name (t174)	
 Game_FindNamedTextureMaterial_C03350	C03350	gptr<void>(u64 clump, gptr<u32> outIndex)	game/w_t174_game.cpp	literal; descriptive name (t174)	
 Game_FindTextureMaterialByName_C03911	C03911	void(u64 clump, gptr<const char> name, gptr<u32> outMaterial, gptr<u32> outIndex)	game/w_t174_game.cpp	literal; descriptive name (t174)	
-sceSifCallRpc	C05875	i32(gptr<void> client, u32 function, u32 mode, u64 send, i64 sendSize, u64 receive, i64 receiveSize, u64 endFunction, u32 endParameter)	sdk/w_t175_rpc.cpp	cleaned; SDK symbol match: SIF RPC call	
+sceSifCallRpc	C05875	i32(gptr<void> client, u32 function, u32 mode, u64 send, i64 sendSize, u64 receive, i64 receiveSize, u64 endFunction, u32 endParameter)	sdk/w_t175_rpc.cpp	cleaned; SDK symbol match: SIF RPC call	replaced
 Sce_WaitDma_C05128	C05128	i32(gptr<u32> channel)	sdk/w_t175_rpc.cpp	cleaned; SDK symbol match WaitDma: waits for a DMA channel to stop	
 Sce_WaitIpuIdle_C05306	C05306	i32(gptr<void> dec)	sdk/w_t175_rpc.cpp	literal; SDK symbol match _waitIpuIdle	
 Common_StartTimerInterrupt_C04565	C04565	u32(gptr<void> self, u32 value, i64 enable, u64 count)	sdk/w_t175_intr.cpp	cleaned; descriptive name: install the timer handler and program the timer mode	
@@ -4677,7 +4677,7 @@ sceFsSifCallRpc_C05887	C05887	i32(gptr<void> client, u32 function, u32 mode, u64
 sceSifAllocIopHeap_C05928	C05928	u32(u32 size)	sdk/w_t187_sdk.cpp	literal; IOP heap allocation RPC	
 _sceMpegPeepBit_C05304	C05304	u32(gptr<void> decoder, i64 n)	sdk/w_t187_sdk.cpp	literal; peeks n stream bits	
 sceDmaSendN_C05136	C05136	void(gptr<u32> channel, u32 address, u32 count)	sdk/w_t187_sdk.cpp	literal; normal DMA send	
-sceSifInitRpc_C05861	C05861	i32()	sdk/w_t187_rpc_init.cpp	literal; SIF RPC initialisation	
+sceSifInitRpc_C05861	C05861	i32()	sdk/w_t187_rpc_init.cpp	literal; SIF RPC initialisation	replaced
 Game_EventModeReleaseThumbnailCommand_C03820	C03820	i32(u64 unk_a0, u64 unk_a1, u64 flags, i64 count, gptr<u32> args)	game/w_t187_event.cpp	literal; event command	
 Game_EventModeReleaseThumbnailsCommand_C03821	C03821	i32(u64 unk_a0, u64 unk_a1, u64 flags, i64 count)	game/w_t187_event.cpp	literal; event command	
 Game_UnitRetarget_C06858	C06858	void(gptr<void> self, f32 dt)	game/w_t187_target.cpp	literal; zettai and mugen-2 only	
@@ -4719,7 +4719,7 @@ Libc_TakeCaughtException_C05595	C05595	i32()	game/w_t189_small.cpp	literal; desc
 scePadGetModVersion	C05190	i32()	sdk/w_t189_sdk.cpp	cleaned; SDK symbol database match
 sceMcClose	C05347	i32(u32 fd)	sdk/w_t189_sdk.cpp	cleaned; SDK symbol database match
 sceMcFormat	C05358	i32(u32 port, u32 slot)	sdk/w_t189_sdk.cpp	cleaned; SDK symbol database match
-LoadExecPS2	C05981	i32(u64 name, i64 count, gptr<void> argv)	sdk/w_t189_sdk.cpp	literal; SDK symbol database match
+LoadExecPS2	C05981	i32(u64 name, i64 count, gptr<void> argv)	sdk/w_t189_sdk.cpp	literal; SDK symbol database match	replaced
 Axl_InstallRenderParams_C07256	C07256	i32()	axl/w_t189_params.cpp	cleaned; descriptive name
 Axl_InstallRenderParamsAndAxes_C04929	C04929	i32()	axl/w_t189_params.cpp	cleaned; descriptive name
 Game_DrawModelAtomics_C06935	C06935	i32(gptr<void> self)	game/w_t189_draw.cpp	cleaned; descriptive name
@@ -4740,7 +4740,7 @@ Common_ReleaseFontTexture_C00287	C00287	i32()	common/w_t185_wrappers.cpp	literal
 Common_ApplyViewObject_C00448	C00448	void(gptr<void> self)	common/w_t185_wrappers.cpp	literal; view screen, virtual call, matrix	
 Game_SteerToPoint_C02036	C02036	void(gptr<void> self, gptr<f32> target, f32 dt, f32 lowest, f32 highest, f32 rate, f32 speedUpFrom, f32 brakeBelow, f32 turnRate)	common/w_t185_wrappers.cpp	literal; unit vector to the point, then C02037	
 Sce_WriteBackDataCacheRange_C05809	C05809	u32(u64 first, u64 last)	sdk/w_t185_sif.cpp	literal; DIntr, _sceSDC, EIntr	
-sceSifBindRpc	C05874	i32(gptr<void> client, u32 sid, u64 mode)	sdk/w_t185_sif.cpp	literal; SDK symbol database match sceSifBindRpc	
+sceSifBindRpc	C05874	i32(gptr<void> client, u32 sid, u64 mode)	sdk/w_t185_sif.cpp	literal; SDK symbol database match sceSifBindRpc	replaced
 sceDmaSend	C05135	u32(gptr<void> channel, u32 address)	sdk/w_t185_dma.cpp	literal; SDK symbol database match sceDmaSend	
 Game_DeleteBgModel_C03358	C03358	void(gptr<void> self, u32 flags)	game/w_t185_bgmodel.cpp	literal; C03349 then optional delete	
 AxlAnimUpdate	C04885	void(gptr<void> self, f32 dt)	axl/w_t185_anim.cpp	literal; name from the assert strings (axl_anim.c, AxlAnimUpdate)	
@@ -4825,7 +4825,7 @@ Game_FlipDisplay_C04649	C04649	u64()	axl/w_t194_display.cpp	literal; descriptive
 Game_ResetIpuInput_C05030	C05030	i32()	sdk/w_t194_sdk.cpp	literal; descriptive name: resets the movie decoder and the toIPU DMA channel	
 Game_UpdateSpuTransferIrq_C05073	C05073	i32()	sdk/w_t194_sdk.cpp	literal; descriptive name: sound driver transfer position check for both cores	
 sceSifRebootIop	C05958	i32(gptr<const char> argument)	sdk/w_t194_sdk.cpp	literal; SDK symbol database match sceSifRebootIop	
-sceCdInit	C05212	i32(i64 mode)	sdk/w_t194_sdk.cpp	literal; SDK symbol database match sceCdInit	
+sceCdInit	C05212	i32(i64 mode)	sdk/w_t194_sdk.cpp	literal; SDK symbol database match sceCdInit	replaced
 Common_SelectLightSet_C00457	C00457	void(gptr<void> self, i64 index)	game/w_t192_scene.cpp	literal; descriptive name	
 Game_DeleteSceneNodeList_C01445	C01445	void()	game/w_t192_scene.cpp	literal; descriptive name; absent on zettai	
 Game_DeleteBgModelAt_C03399	C03399	void(gptr<void> self, u64 index)	game/w_t192_scene.cpp	literal; descriptive name	

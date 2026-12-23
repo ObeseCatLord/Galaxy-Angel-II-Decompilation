@@ -166,6 +166,9 @@ with `GA2_DIFF_FATAL=1`).
   does not re-execute it for the native run: it answers from the log (arguments compared, results and guest-memory writes
   replayed). Unmarked recompiled callees are simply executed again by the native run, so they must be repeatable.
   A native function that calls an unmarked function cannot be replayed from a fixture without the game.
+- Mark with `replaced` a native that the port replaces at run time with host code (the SIF RPC calls, `sceCdInit`,
+  `LoadExecPS2`). A checked call logs the replacement once, as for `opaque`. The native itself starts with
+  `if (::ga2::native::replaced(kAddr_X)) return callout(...)`, because a direct C++ call goes around the program table.
 - Fibers are off, so while a sample runs the scheduler defers its checkpoints and the IOP's cycle grants (the **checkpoint
   hold**); both fire at the first safe point after it. A diff run is therefore not a timing reference. An original that
   still comes back with `pc` not at its return address (a blocking kernel call, a tail jump) is dropped without restoring

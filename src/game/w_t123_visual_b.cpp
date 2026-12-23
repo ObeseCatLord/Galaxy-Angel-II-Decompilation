@@ -38,6 +38,12 @@ namespace
         const t115::Slot s = t115::slotOf(object, slot);
         return static_cast<uint32_t>(::ga2::call<uint64_t(gptr<void>)>(s.function, gptr<void>(s.self)));
     }
+    // Slot 0x48 (GetAddr68Elem) takes an index in a1; the listing passes 0.
+    uint32_t callSlotIndex(uint32_t object, uint32_t slot, uint32_t index)
+    {
+        const t115::Slot s = t115::slotOf(object, slot);
+        return static_cast<uint32_t>(::ga2::call<uint64_t(gptr<void>, uint32_t)>(s.function, gptr<void>(s.self), index));
+    }
     void callUpdate(uint32_t object, float dt)
     {
         const t115::Slot s = t115::slotOf(object, 0x20u);
@@ -132,7 +138,7 @@ elseBlock: // 18f0c8
     v1 = S(kCopyA);           // a0
     a2 = S(kSubWord);         // read before the store
     at<uint32_t>(v0) = v1;
-    v0 = callSlot(a2, 0x48u);
+    v0 = callSlotIndex(a2, 0x48u, 0u);
     v1 = S(kCopyB);
     at<uint32_t>(v0) = v1;
     if (self == 0u)

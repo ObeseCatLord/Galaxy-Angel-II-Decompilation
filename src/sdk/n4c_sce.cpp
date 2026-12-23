@@ -122,6 +122,9 @@ uint32_t Sce_Packet_OpenTag(gptr<void> pk, uint32_t tagBits)
 // server and bit 0 of the word at +0x10 of the server is set; else 0.
 int32_t sceSifCheckStatRpc(gptr<void> cd)
 {
+    // the port serves this SDK entry itself: a direct call from another native must not go around that
+    if (::ga2::native::replaced(kAddr_sceSifCheckStatRpc))
+        return ::ga2::abi::callout<int32_t>(kAddr_sceSifCheckStatRpc, cd);
     const uint32_t serve = field<uint32_t>(cd, 0);
     if (serve == 0u)
         return 0;

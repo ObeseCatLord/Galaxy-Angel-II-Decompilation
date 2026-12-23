@@ -12,6 +12,41 @@ for ordinary source waves and coord/milestone.sh for live verification at 50%, 7
 Keep the sealed low-level harness unchanged. Do not launch legacy gameplay queues between milestones.
 The main measure is merged native functions. Preserve all gaps until valid L1 evidence is reviewed.
 
+## Latest fixes: first game boots of the 75% code
+
+The unit tests passed, but the 5,539 natives did not start in the game. Fixed here (no new functions; needs the runtime of
+`coord/runtime_base.txt`). 31,689,818 unit checks with 0 failures; all five discs play their comparison script to the end:
+
+- **Startup hang:** natives call each other directly in C++ and so went around the functions the port replaces after the
+  program table is built (SIF RPC, CD init, LoadExec). Such rows carry the flag `replaced` in `db/names.tsv` (CONVENTIONS);
+  the native starts with `if (::ga2::native::replaced(kAddr_X)) return callout…`.
+- **Calls by address (`ga2::call`)** go through the target's own argument decoding now (registers loaded, result read back):
+  63 natives read their arguments from guest registers, and a caller may know a narrower type than the callee.
+- **C04541 (child list walk) never ended** for an even depth: a misread branch. The w_t90 test for C04006 had relied on it.
+- **A dropped argument in C06915 and C02211** (found by the comparison on mugen-2): slot 0x48 (`CLODModel::GetAddr68Elem`)
+  takes an index in a1, the listing passes 0, the natives passed nothing, so a word went to a wrong address. The unit tests'
+  reference had the same mistake. Two checks for this kind of error: `[native] short call` lines on stderr (a call by address
+  that sets fewer argument registers than its native target takes; once per place; judge by hand, `addr2line` on the offsets),
+  and `coord/jalrargs.py <tree>` (listing against source; its 41 rows are judged, none is an error). The game runs printed nine, all harmless: Game_CallMemberDelegate_C06289
+  and CObjBase::vfn_2 are forwarders that leave f12 as it came in, as the originals do.
+- **`ga2_fixture_check` has a function table now**: before, it refused every fixture of a disc with opaque functions. It still
+  cannot follow a native that calls another function by address.
+- **Judge a game run by the last `I iter=… vsync=…` line of its trace** and by VU1 runs per second: the vsync count goes on
+  and the exit code is 0 when the main loop is frozen.
+- **Comparison (GA2_DIFF):** a sample whose thread goes to sleep in the original is given up at once (it held the IOP clock
+  for good); unused kernel call arguments are not compared; a result passed on from a function that returns nothing is not
+  compared, using it is caught; VU0 registers a logged callee changes are replayed (not stored in fixtures).
+- **Two game runs at a time:** `gamerun.sh` has a second slot when 9 GB are available.
+- **New check scripts** in `coord/`: `regonly.py` (natives that read registers), `delayloops.py` (loops without an exit),
+  `fxdump.py` (what a recorded call did).
+- **AddressSanitizer:** all five discs clean at a1ccb704 (31,665,578 checks). It needs `ulimit -s 262144`.
+- **Differences without an effect in play (no receipt possible):** C05356, C05104 and C05090 (the recompiled code signals the
+  semaphore without the log seeing it); C05073, C05075, C07269 (leftover registers sent to the sound driver, which does not
+  read them); C04947 and C00557 on mugen-1, eigou-1, eigou-2 (C04929 sends a matrix whose last row was never set).
+- **Port hooks wrap about 40 natives** (listed at the start of each comparison run). Native callers go past them in C++, so
+  the hooked feature does not apply there: C00448 loses the wide view of Common_SetViewScreenFromObject. Runs for evidence
+  use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
+
 ## Latest integration
 
 Wave w58 adds 138 functions from seven slices: t220 and t221 (homing, cross, clipped, flash and model beams), t222 (labels,
@@ -51,7 +86,7 @@ Gate scan, data address audit, five-disc binding comparison and 31,665,578 unit 
   the zero bucket counts in t224 and C07233; C05870's -2 and -3; a reply that is already there in C05381, C05383, C05385 and
   C05387; the leftover arguments C05236 passes to sceSdRemote.
 - **Check in the 75% batch (due now):** the list above and the lists in the earlier sections below, C04241's wait, and saves
-  (C00946 changed in w57). Rerun `coord/ASAN.md` first; four of the five discs never ran under the address sanitizer.
+  (C00946 changed in w57).
 - **Pad functions the runtime replaces (decide by about 90%):** C05167, C05172, C05173, C05175, C05176, C05178 to C05183,
   C05185 and C05186 (`coord/hold.tsv`); about 670 other functions wait behind them.
 - **Frontier after this wave:** 5,539 of 7,380 functions are native (75.05%). Also stuck: C05967 and what waits for it,

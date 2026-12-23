@@ -120,8 +120,14 @@ namespace tests
             for (const uint32_t c : children)
                 W32(c + 8, 0u);
             W32(children[1] + 8, 2u);
-            W32(children[1] + 0x10u, children[1] + 0x10u);   // flagged child with an empty list: a flagged child with children
-            W32(children[0] + 0x10u, children[0] + 0x10u);   // would be walked at depth 2, which C04541 never leaves (UNVERIFIED hang)
+            const uint32_t grand = kChild + 0x400u;          // flagged child with a child of its own, walked at depth 2, and one below
+            W32(children[1] + 0x10u, grand);                 // that, walked at depth 3
+            W32(grand, children[1] + 0x10u);
+            W32(grand + 8, 2u);
+            W32(grand + 0x10u, grand + 0x100u);
+            W32(grand + 0x100u, grand + 0x10u);
+            W32(grand + 0x108u, 0u);
+            W32(children[0] + 0x10u, children[0] + 0x10u);
             W32(children[2] + 0x10u, 0x00700000u);           // unflagged child: its list is not looked at
         };
         for (const uint16_t flags : {static_cast<uint16_t>(2), static_cast<uint16_t>(0xffff), static_cast<uint16_t>(0x0102)})

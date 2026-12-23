@@ -3,6 +3,7 @@
 // (dossier lines "SDK symbol database match") and are used as they are.
 #include "ga2gen.h"
 
+#include "ga2/ee.h"
 #include "ga2/field.h"
 #include "ga2/guest.h"
 
@@ -38,12 +39,15 @@ namespace
 
     void loadQuad(uint32_t address, uint8_t (&out)[16])
     {
-        std::memcpy(out, &at<uint8_t>(address & ~15u), 16);
+        const __m128i value = ::ga2::load128(address);
+        std::memcpy(out, &value, 16);
     }
 
     void storeQuad(uint32_t address, const uint8_t (&in)[16])
     {
-        std::memcpy(&at<uint8_t>(address & ~15u), in, 16);
+        __m128i value;
+        std::memcpy(&value, in, 16);
+        ::ga2::store128(address, value);
     }
 
     uint16_t half(const uint8_t (&v)[16], unsigned lane)

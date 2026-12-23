@@ -404,6 +404,9 @@ namespace tests
                 GA2T_CHECK(seenFunction.size() == seenReference.size());
                 for (size_t n = 0; n < seenFunction.size() && n < seenReference.size(); ++n)
                 {
+                    // slot 0x48 (this + 0x50) takes an index: a1 = 0
+                    if (seenFunction[n].stub == 2u && static_cast<uint32_t>(seenFunction[n].a0) == kSub + 0x50u)
+                        GA2T_CHECK(seenFunction[n].a1 == 0u);
                     GA2T_CHECK(seenFunction[n].stub == seenReference[n].stub && seenFunction[n].a0 == seenReference[n].a0);
                     if (seenFunction[n].stub == 3u)
                         GA2T_CHECK(seenFunction[n].f12 == seenReference[n].f12);

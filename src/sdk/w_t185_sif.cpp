@@ -38,6 +38,9 @@ uint32_t Sce_WriteBackDataCacheRange_C05809(uint64_t first, uint64_t last)
 // Frame 0x70: the semaphore parameter at +0, s0..s3 at +0x20..+0x50, ra at +0x60.
 int32_t sceSifBindRpc(gptr<void> client, uint32_t sid, uint64_t mode)
 {
+    // the port serves this SDK entry itself: a direct call from another native must not go around that
+    if (::ga2::native::replaced(kAddr_sceSifBindRpc))
+        return ::ga2::abi::callout<int32_t>(kAddr_sceSifBindRpc, client, sid, mode);
     ::ga2::GuestFrame frame(0x70u);
     w114::save(frame, 0x30u, w114::kS1);
     w114::save(frame, 0x50u, 19u);

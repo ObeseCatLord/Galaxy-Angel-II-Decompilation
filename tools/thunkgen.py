@@ -20,6 +20,8 @@ names.tsv (tab separated, header line, '#' lines ignored):
                 abi::callinFast, it is charged the original's mean over accepted calls (db/cycles_accepted.tsv when
                 recorded), its registry entry has no function pointer, and no other source file may name it (a direct
                 C++ call could not fall back); every function defined in a file that calls ga2::decline must be fastpath.
+                `replaced` marks a native the port replaces at run time with its own code (SDK calls served by the host):
+                the harness logs and replays the replacement like an opaque function when it is in place.
                 `selftimed` marks a native charging all of its EE cycles at explicit checkpoints. Its thunk adds no cycles.
                 `zero-cycles` marks a native whose stock body has no cycle-charging instruction or call.
                 `fragments` registers the native's scheduler continuation owners. The implementation defines
@@ -51,7 +53,7 @@ NAME_RE = re.compile(r'^[A-Za-z_][A-Za-z0-9_]*(::[A-Za-z_~][A-Za-z0-9_]*)*$')
 IDENT_RE = re.compile(r'^[A-Za-z_][A-Za-z0-9_]*$')
 
 
-KNOWN_FLAGS = {'opaque', 'fastpath', 'selftimed', 'zero-cycles', 'fragments'}
+KNOWN_FLAGS = {'opaque', 'replaced', 'fastpath', 'selftimed', 'zero-cycles', 'fragments'}
 
 
 class SigError(Exception):
@@ -229,6 +231,8 @@ def load_names(db, clusters, src_root, errors):
                     raise SigError("unknown flag '%s' (known: %s)" % (f, ', '.join(sorted(KNOWN_FLAGS))))
             if 'opaque' in flags and src:
                 raise SigError("an opaque function is recompiled or host code: it cannot have a src")
+            if 'replaced' in flags and not src:
+                raise SigError("a replaced function is a native the port replaces: it needs a src (else use opaque)")
             if 'fastpath' in flags and not src:
                 raise SigError("a fastpath function is a native: it needs a src")
             if 'selftimed' in flags and (not src or 'fastpath' in flags):
@@ -468,11 +472,12 @@ def gen_source(disc, di, rows, clusters, cycles, ident):
             if 'fragments' in r.flags:
                 scheduler = ', true, &%s_Fragments' % r.ident
             else:
-                scheduler = ', true' if r.checkpoint_fibers else ''
-            o.append('     %s, %s%s},' % (ptr, callouts, scheduler))
+                scheduler = ', %s, nullptr' % ('true' if r.checkpoint_fibers else 'false')
+            run = 'nullptr, 0u' if fast else '&::ga2::abi::runNative<&%s>, ::ga2::abi::argRegistersOf<&%s>()' % (r.ident, r.ident)
+            o.append('     %s, %s%s, %s},' % (ptr, callouts, scheduler, run))
         o.append('};')
     n = len(entries)
-    opaques = [r for r in rows if 'opaque' in r.flags and clusters[r.cluster][disc] is not None]
+    opaques = [r for r in rows if ('opaque' in r.flags or 'replaced' in r.flags) and clusters[r.cluster][disc] is not None]
     if opaques:
         o.append('const ::ga2::diff::OpaqueFn kOpaque[] = {')
         for r in opaques:

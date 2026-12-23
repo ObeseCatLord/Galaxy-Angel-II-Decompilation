@@ -113,6 +113,9 @@ int32_t sceMcFormat(uint32_t port, uint32_t slot)
 // tail-calls _LoadExecPS2 (kernel call 6) with the copies; returns what that returns (on the console it does not).
 int32_t LoadExecPS2(uint64_t name, int64_t count, gptr<void> argv)
 {
+    // the port serves this SDK entry itself: a direct call from another native must not go around that
+    if (::ga2::native::replaced(kAddr_LoadExecPS2))
+        return ::ga2::abi::callout<int32_t>(kAddr_LoadExecPS2, name, count, argv);
     uint64_t copied;
     {
         ::ga2::GuestFrame frame(0x30u);

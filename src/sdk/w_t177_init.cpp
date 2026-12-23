@@ -93,7 +93,12 @@ int32_t InitTimer(uint64_t mode)
         Sce_SetTimer2Count_C05990(0u);
         Sce_SetTimer2Compare_C05992(0xffffu);
     }
+    // SetT2 behind it returns through ErrorEPC, where the return address stays: the original's is the one of this call.
+    auto &ra = ::ga2::g_env.ctx->r[31];
+    const __m128i savedRa = ra;
+    ::ga2::abi::setScalarReg(ra, kAddr_InitTimer + 0x118u);
     Sce_SetTimer2Mode_C05991(value);
+    ra = savedRa;
     (void)EnableIntc(11u);
     if (wasEnabled != 0)
         (void)EIntr();

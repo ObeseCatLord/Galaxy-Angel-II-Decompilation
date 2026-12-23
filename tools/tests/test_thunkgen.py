@@ -168,7 +168,7 @@ class GenerationTests(Tmp):
         self.assertEqual(self.run_gen(), 0)
         zettai = read(self.d + '/out/zettai/ga2gen.cpp')
         self.assertIn('std::span<const ::ga2::native::Fragment> Odd_Thing_Fragments();', zettai)
-        self.assertIn('reinterpret_cast<void *>(&Odd_Thing), "", true, &Odd_Thing_Fragments}', zettai)
+        self.assertIn('reinterpret_cast<void *>(&Odd_Thing), "", true, &Odd_Thing_Fragments, &::ga2::abi::runNative<&Odd_Thing>, ::ga2::abi::argRegistersOf<&Odd_Thing>()}', zettai)
         self.assertNotIn('Odd_Thing_Fragments', read(self.d + '/out/mugen-1/ga2gen.cpp'))
 
     def test_generate(self):
@@ -182,7 +182,7 @@ class GenerationTests(Tmp):
         self.assertIn('kAddr_Odd_Thing = 0x00100200u', h)
         self.assertIn('struct CIdxRead;', h)
         self.assertIn('&::ga2::abi::callin<&CIdxRead_Find, 16u>', c)           # no profile: the default charge
-        self.assertIn('"CIdxRead::Hash"}', c)                                   # the callouts string of Find
+        self.assertIn('"CIdxRead::Hash", false, nullptr, &::ga2::abi::runNative<&CIdxRead_Find>, ::ga2::abi::argRegistersOf<&CIdxRead_Find>()}', c)                                   # the callouts string of Find
         self.assertIn('{"zettai", "SLXX_000.01", 0x00100008u, kEntries, 2u}', c)
         # a function that does not exist on a disc: no entry, a loud stub
         h2 = read(self.d + '/out/mugen-1/ga2gen.h')
@@ -216,6 +216,20 @@ class GenerationTests(Tmp):
         text = '\n'.join(errors)
         self.assertIn('cannot have a src', text)
         self.assertIn("unknown flag 'bogus'", text)
+
+    def test_replaced_flag(self):
+        # a native the port replaces: it keeps its entry and is in the opaque table too; without a src it is an error
+        write(self.d + '/db/names.tsv', 'name\tcluster\tsignature\tsrc\tnotes\tflags\n'
+              'CIdxRead::Hash\tC00002\tu32(gptr<const char> s)\tgame/odd.cpp\t\treplaced\n')
+        self.assertEqual(self.run_gen(), 0)
+        c = read(self.d + '/out/zettai/ga2gen.cpp')
+        self.assertIn('{"CIdxRead::Hash", 0x00100100u, "w(w)"},', c)
+        self.assertIn('callin<&CIdxRead_Hash', c)
+        self.assertIn('kEntries, 1u, kOpaque, 1u};', c)
+        write(self.d + '/db/names.tsv', 'name\tcluster\tsignature\tsrc\tnotes\tflags\n'
+              'CIdxRead::Hash\tC00002\tu32(gptr<const char> s)\t\t\treplaced\n')
+        rows, errors = DatabaseTests.load(self)
+        self.assertIn('needs a src', '\n'.join(errors))
 
     def test_cycles_are_used(self):
         write(self.d + '/db/cycles.tsv', 'cluster\tdisc\taddress\tentries\tmean_cycles\nC00001\tzettai\t100000\t7\t123.4\n')

@@ -166,7 +166,7 @@ namespace tests
 
     // ------------------------------------------------------------------------------------------------ C04006
     // C04538 (the call on a sum mismatch) has no effect of its own, so the call is judged by what it must not do: a list whose node
-    // has the flag bit and a child of its own would make the walk spin (Game_WalkChildList_C04541 at depth 2) when it is called.
+    // has the flag bit and a child that is its own next one (never the sentinel) would make the walk endless when it is called.
     int runW90ListValueSum()
     {
         const int before = counters().failures;
@@ -226,13 +226,12 @@ namespace tests
             W32(kSelf + 0x10, static_cast<uint32_t>(stored));
             if (stored == sum && nodes != 0)
             {
-                // the trap: C04538 would walk the first node's own children (spinning); it must not be called
+                // the trap: C04538 would walk the first node's own children for ever; it must not be called
                 W16(kList + 8, 2);
                 W16(node[0] + 8, 2);
                 W32(node[0] + 0x10, kGrand);
-                W32(kGrand, node[0] + 0x10);
-                W16(kGrand + 8, 2);
-                W32(kGrand + 0x10, kGrand);                       // the grandchild's own list is empty
+                W32(kGrand, kGrand);                              // the child is its own next one
+                W16(kGrand + 8, 0);
             }
             const auto image = snap(0x00800000u, 0x8000);
             Game_CheckListValueSum_C04006(gptr<void>(kSelf));
