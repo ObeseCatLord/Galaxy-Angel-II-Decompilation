@@ -83,7 +83,7 @@ namespace tests
 #if GA2_DISC_IS(EIGOU_1)
         constexpr uint32_t globalModel = 0x2f7070u, srcModel = 0x658u, dstModel = 0x2b8u;
 #else
-        constexpr uint32_t globalModel = 0x2e8fbcu, srcModel = 0x5acu, dstModel = 0x2a8u;
+        constexpr uint32_t globalModel = GA2_DISC_IS(EIGOU_2) ? 0x2ea06cu : 0x2e8fbcu, srcModel = 0x5acu, dstModel = 0x2a8u;
 #endif
         constexpr uint32_t model = 0x00120000u;
         at<uint32_t>(globalModel) = model;
@@ -158,7 +158,7 @@ namespace tests
         constexpr uint32_t globalObject = 0x2f7070u;
         constexpr uint32_t clear28 = 0xd84u;
 #else
-        constexpr uint32_t globalObject = 0x2e8fbcu;
+        constexpr uint32_t globalObject = GA2_DISC_IS(EIGOU_2) ? 0x2ea06cu : 0x2e8fbcu;
         constexpr uint32_t clear28 = 0xb98u;
 #endif
         constexpr uint32_t object = 0x00130000u;

@@ -54,6 +54,8 @@ namespace
     constexpr uint32_t kGlobalModel =
 #if GA2_DISC_IS(EIGOU_1)
         0x002f7070u;
+#elif GA2_DISC_IS(EIGOU_2)
+        0x002ea06cu;
 #else
         0x002e8fbcu;
 #endif
@@ -61,8 +63,10 @@ namespace
 
 #if GA2_DISC_IS(ZETTAI)
     constexpr uint32_t kGlobalObject = 0x002cca6cu;
-#elif GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_2)
+#elif GA2_DISC_IS(MUGEN_1)
     constexpr uint32_t kGlobalObject = 0x002e8fbcu;
+#elif GA2_DISC_IS(EIGOU_2)
+    constexpr uint32_t kGlobalObject = 0x002ea06cu;
 #elif GA2_DISC_IS(MUGEN_2)
     constexpr uint32_t kGlobalObject = 0x002ce58cu;
 #else

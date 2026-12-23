@@ -12,6 +12,29 @@ for ordinary source waves and coord/milestone.sh for live verification at 50%, 7
 Keep the sealed low-level harness unchanged. Do not launch legacy gameplay queues between milestones.
 The main measure is merged native functions. Preserve all gaps until valid L1 evidence is reviewed.
 
+## Latest milestone: 75% gameplay batch (complete)
+
+Measured on 5,539 of 7,380 natives (decomp a325c4bb, reruns on 0b8d0778) with the five comparison scripts, each played to its
+end on a hidden display without sound: zA:20 m1A:20 m2A:100 e2A:400 e1A:800. A corrupt control (HandleTable_GetValue on zA)
+gave 96 mismatches, so the comparison catches a wrong native. 5,338 (cluster, disc) pairs passed; only passes were imported:
+`db/verified.tsv` has 9,710 pass rows and the all-disc verified meter went from 1,284 to 1,698 functions (23.0%). 31,689,818 unit
+checks with 0 failures. The manifest's SHA-256 is in `db/gameplay_batches.tsv`. Next batch: 100%.
+
+- **Layered runs:** a native called from another native in C++ gets no receipt. `coord/layers.py <tree> <gate dir> <out>`
+  splits the natives by call depth and `coord/layer_run.sh <lane> <percent> <first> <last> <id:sample>...` runs one group with
+  the rest as the original code. The six `replaced` functions must be in every selection.
+- **One decomp fault found:** C01947, C02893 and C02919 used Mugen 1's game object address on Eigou 2 (their test too).
+  `coord/literalcheck.py [tree]` compares every plain address in the sources with each disc's code; no question is left.
+- **Two faults in the comparison, fixed in the runtime (f1c006d):** kernel calls the recompiled code makes by a direct jump to
+  the port's handler were not logged (C05036, C05049, C05090, C05098, C05104, C05119, C05356 failed for that; all pass now),
+  and five kernel calls were logged with a wrong argument count.
+- **Differences without an effect in play (no receipt):** C05073, C05075, C07269 (leftover registers sent to the sound driver);
+  C04947 and C00557 on mugen-1, eigou-1, eigou-2 (a matrix row that is never set); C02909 on mugen-2 (the reference drops a
+  store at 0x1c0000).
+- **Coverage is the limit:** 1,561 natives (28%) got a pass in this batch. Of the 88 functions on the "check in the 75%
+  batch" lists below only seven ran (C01838, C01977, C02211, C03426, C03480, C05294, C05352; no failure). The rest, the saves
+  and C04241's wait stay open for the 100% batch, which needs scripts that go further into the games.
+
 ## Latest fixes: first game boots of the 75% code
 
 The unit tests passed, but the 5,539 natives did not start in the game. Fixed here (no new functions; needs the runtime of
@@ -40,9 +63,8 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
 - **New check scripts** in `coord/`: `regonly.py` (natives that read registers), `delayloops.py` (loops without an exit),
   `fxdump.py` (what a recorded call did).
 - **AddressSanitizer:** all five discs clean at a1ccb704 (31,665,578 checks). It needs `ulimit -s 262144`.
-- **Differences without an effect in play (no receipt possible):** C05356, C05104 and C05090 (the recompiled code signals the
-  semaphore without the log seeing it); C05073, C05075, C07269 (leftover registers sent to the sound driver, which does not
-  read them); C04947 and C00557 on mugen-1, eigou-1, eigou-2 (C04929 sends a matrix whose last row was never set).
+- **Differences without an effect in play (no receipt possible):** C05073, C05075, C07269 (leftover registers sent to the sound
+  driver, which does not read them); C04947 and C00557 on mugen-1, eigou-1, eigou-2 (C04929 sends a matrix whose last row was never set).
 - **Port hooks wrap about 40 natives** (listed at the start of each comparison run). Native callers go past them in C++, so
   the hooked feature does not apply there: C00448 loses the wide view of Common_SetViewScreenFromObject. Runs for evidence
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
@@ -85,7 +107,7 @@ Gate scan, data address audit, five-disc binding comparison and 31,665,578 unit 
   with a zero total; the file system start in C05925, C05926, C05905 and C05897; C04442's second round; C00095 returning 0;
   the zero bucket counts in t224 and C07233; C05870's -2 and -3; a reply that is already there in C05381, C05383, C05385 and
   C05387; the leftover arguments C05236 passes to sceSdRemote.
-- **Check in the 75% batch (due now):** the list above and the lists in the earlier sections below, C04241's wait, and saves
+- **Check in the 75% batch:** the list above and the lists in the earlier sections below, C04241's wait, and saves
   (C00946 changed in w57).
 - **Pad functions the runtime replaces (decide by about 90%):** C05167, C05172, C05173, C05175, C05176, C05178 to C05183,
   C05185 and C05186 (`coord/hold.tsv`); about 670 other functions wait behind them.
@@ -787,7 +809,7 @@ C04956, C04980, C04704: all correct; new formatter and selector tests). Gate sca
   (WaitSema/SignalSema), plus the earlier lists.
 - UNVERIFIED: C05891's parked-wait branch; C06220's parked-JAL passes.
 
-## Latest milestone: 50% gameplay batch (complete)
+## Earlier milestone: 50% gameplay batch (complete)
 
 Measured revision 0230e5f (3,706 of 7,380 natives) on runtime ccb3529, run with coord/milestone.sh on a fresh lane:
 sampled L1 lockstep of the five gate scenarios (zA:20 m1A:20 m2A:100 e2A:400 e1A:800), one game at a time, hidden
