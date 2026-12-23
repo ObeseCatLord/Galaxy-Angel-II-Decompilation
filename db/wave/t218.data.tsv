@@ -1,0 +1,46 @@
+name	zettai_addr	note	override
+Str_SndAddLongError_t218	2e6b68	SOUND_AddLongData diagnostic	
+Str_SndSetBufferError_t218	2e6e08	SOUND_SetStreamBuffer diagnostic	
+Str_SndStreamRange_t218	2e6e30	C04235 message	
+Str_SndStreamLimits_t218	2e6e50	C04235 message	
+Str_SndStreamMore_t218	2e6c18	C04244 message	
+Str_SndChainError_t218	2e70e0	SOUND_ChainStreams diagnostic	
+Str_SndChannelRange_t218	2e7108	C04244 message	
+Str_SndCountRange_t218	2e7130	C04244 message	
+Str_SndCountLimits_t218	2e7150	C04244 message	
+Str_SndWaitError_t218	2e7a20	SOUND_WaitforFileToLoad diagnostic	
+Str_SndWaitRange_t218	2e7a48	C04271 message	
+Buf_SndStreamExtra_t218	2cdfc0	C04235 words per stream	
+Buf_SndStreamSizeA_t218	2cde40	C04235 words per stream	
+Buf_SndStreamSizeB_t218	2cdf00	C04235 words per stream	
+Buf_SndStreamLoop_t218	2cdd50	C04235 bytes per stream	mugen-1=2ea350,mugen-2=2cf850,eigou-1=2f8450,eigou-2=2eb410
+Word_SndParamChannel_t218	2cdc3c	C04294 parameter 2 channel	
+Buf_SndLoadEvent_t218	7edd40	C04271 words the sound processor writes	
+Word_SndLoadSeen_t218	2cdc0c	C04271 last event seen	
+Word_SndResetClear_t218	2ce3f8	C04291 word cleared	
+Ptr_SndBlock_t218	2ce438	C04291 block freed by the reset	
+Word_FlashColour_t218	2cd460	C02642 stepped colour (zettai, mugen-2)	
+Vec_StripColours_t218	2ead88	C04696 five RGBA colours	
+Obj_MessageLines_t218	7f96e8	C04696 line table	
+Obj_Heap_t218	2b6420	C00396 heap	
+Str_VectorFile_t218	2d9d90	C00396 file name passed to the release	
+Vtbl_ContainerObject_t218	2d3e80	C00396 own vtable	
+Vtbl_ContainerBase_t218	2d3ea0	C00396 base vtable	
+Str_MenuTitle_t218	2e61d8	C04093 title	
+Str_MenuNumber_t218	2e61e8	C04093 %d	
+Str_MenuNoChoice_t218	2e6148	C04093 text of a missing choice	
+Str_MenuOn_t218	2e61f0	C04093 ON	
+Str_MenuOff_t218	2e61f8	C04093 OFF	
+Str_CloneAssertFormat_t218	2ec040	C04884 assertion / allocation string	
+Str_CloneClumpHeader_t218	2ec060	C04884 assertion / allocation string	
+Str_CloneAnimFile_t218	2ec288	C04884 assertion / allocation string	
+Str_CloneAllocatorExpr_t218	2ec2a8	C04884 assertion / allocation string	
+Str_CloneAnimTag_t218	2ec2b8	C04884 assertion / allocation string	
+Str_CloneCloneFunction_t218	2ec2c8	C04884 assertion / allocation string	
+Str_CloneClumpExpr_t218	2ec0a0	C04884 assertion / allocation string	
+Str_CloneMatTexFunction_t218	2ec140	C04884 assertion / allocation string	
+Str_CloneMatTexExpr_t218	2ec158	C04884 assertion / allocation string	
+Str_CloneIndexExpr_t218	2ec178	C04884 assertion / allocation string	
+Str_CloneAssertMoreFormat_t218	2ec0d0	C04884 assertion / allocation string	
+Str_CloneIndexDetail_t218	2ec198	C04884 assertion / allocation string	
+Str_CloneNewline_t218	2ec138	C04884 assertion / allocation string	

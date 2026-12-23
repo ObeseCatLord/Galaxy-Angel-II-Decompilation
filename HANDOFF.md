@@ -14,6 +14,47 @@ The main measure is merged native functions. Preserve all gaps until valid L1 ev
 
 ## Latest integration
 
+Wave w57 adds 116 functions from five slices: t215 (exception helpers, voice entries, sound start-up and streams, SDK), t216
+(game events, maps, movie stream start, IOP start-up, file calls), t217 (map lines, menus, text, sound commands), t218 (model
+drawing and cloning, bars, strips, textures, sound flush) and t219 (sound allocation, model and effect drawing, file calls);
+their functions are the `w_t215_*` to `w_t219_*` rows of `db/names.tsv`. The 116 functions also ran as the original code under the same tests on five discs (`coord/origcheck.py`); the faults it found are fixed (below). Gate scan, data address audit, five-disc
+binding comparison and 31,601,892 unit checks with 0 failures on runtime affa147.
+
+- **Fault fixed in older code:** `CLODModel::vfn_5` (C01782) ignored its index argument and used register a1. C02330 and
+  C02343 (mugen-1, eigou-1, eigou-2) pass 0 from C++, so the entry depended on what a1 held. Both tests now leave 1 in a1.
+- **Faults the comparison with the originals found (tests had the same mistakes):** C01283 read its second array at +0x100,
+  not +0x108, on mugen-1 and eigou-2; C02309 hid a label on eigou-1 that the original draws; C02606, C03132 and C06973 used
+  0.001 rounded (0x3a83126f), the original has 0x3a83126e. In older code: C00083 returned 4 for an object already queued (the
+  original returns 1), C03714 had its mode test the wrong way round, C01799 ended its range at the last entry and not at the
+  first score above the threshold, C03074 cleared a word for events other than 1, C00946 overwrote the state word 0x39
+  after a save record difference (the code that writes save files), C04991 returned 1 without its chunk (original 0). The other differences are effects of the test world (C04271, C02671, the CUnitOC
+  constructors).
+- **New check, `coord/floatcheck.py <decomp tree> [tNNN]`:** decimal literals that C++ rounds to another value than the
+  original has. Clean over all natives after the fixes above.
+- **Two wrong callees in this wave:** C01364 called C06709, which only zettai has; the others call C00705. C02615 used the
+  accessor of mugen-1 and eigou-2 on eigou-1 (harmless: both read the same word there, so no test can tell them apart).
+- **New check, `coord/callcheck.py <decomp tree> [tNNN|cluster] [k/n]`:** compares the direct calls of each disc's code with
+  the functions the source names there. A call through a landed helper is listed as MISSING; look at each.
+- **New check, `coord/argcheck.py <decomp tree>`:** natives that read an argument register their C++ parameter should give.
+  A C++ caller must load the register for them (C04686, C02022).
+- **New script, `coord/suites.sh <wN> <slice number> ...`:** builds in the quick lane and runs the slices' suites on five
+  discs; it stops on a build failure. `precheck.py` now skips files that passed and did not change.
+- **VU0 field masks:** write `vu0::X | vu0::Y`, never a number (X=1, Y=2, Z=4, W=8). Two numbers were wrong in t219.
+- **Handed back:** C05295 (`_sceMpegPictureData0`), which loops on IPU, GIF and DMA registers.
+- **Not covered by tests:** C00624's SIF handshake after a reboot; C05329's abort flag while skipping; C04413's assertion;
+  C01412's extra instructions at zettai 0x155450; C00375's number formatting (the test's format is `%lx`); C05904's -11 path;
+  C07004's model reload; C04093's trap for zero rows and its limit of 20; C04884's assertions; C04271's initial wait; C04291
+  with a full buffer; C02526's vtable stores; C05917's call that is not sent; the draw state of C01289, C04696 and C02642.
+- **Check in the 75% batch:** the list above and the lists in the earlier sections below; also a sound flush that waits inside
+  C04241 (in a test the scheduler looked for the caller's return address instead of a native's entry). Rerun `coord/ASAN.md`
+  first; four of the five discs never ran under the address sanitizer.
+- **Pad functions the runtime replaces (decide by about 90%):** C05167, C05172, C05173, C05175, C05176, C05178 to C05183,
+  C05185 and C05186 (`coord/hold.tsv`); about 670 other functions wait behind them.
+- **Frontier after this wave:** 5,401 of 7,380 functions are native (73.2%); 134 more reach 75%. Also stuck: C05967 and what
+  waits for it, C05528 and the INTC_STAT fix (C05794, C05795).
+
+## Previous offline integration
+
 Wave w56 adds 118 functions from five slices: t210 (thrusters, beams, game objects, SDK exit and file calls), t211 (draw
 callbacks, markers, scenes and screens), t212 (trails, the target marker, the ending), t213 (lines, homing shots, shots and
 destructors) and t214 (clump and gauge drawing, state steps, sound); their functions are the `w_t210_*` to `w_t214_*` rows of
@@ -2199,10 +2240,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 5285 of 7380 (71.61%) |
-| Native code bytes | 52.57% |
+| Native functions | 5401 of 7380 (73.18%) |
+| Native code bytes | 55.79% |
 | Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w56 (units, effects, scenes, sound, files (t210-t214)), 2026-12-22 |
+| Last merged wave | w57 (exception helpers, voices, movies, maps, menus, models, sound and SDK file calls), 2026-12-23 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

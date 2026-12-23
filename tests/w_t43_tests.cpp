@@ -189,7 +189,7 @@ namespace tests
             GA2T_CHECK(Common_QueueHandleObject_C00083(gptr<void>(self), hA, 0x1234u) == 1);
             GA2T_CHECK(rd(objA + 0x38) == 0x1234u && rd(objA + 0x3c) == 4u);
             GA2T_CHECK(rd(list) == objA + 0x28 && rd(list + 4) == objA + 0x28 && rd(list + 8) == 1u && rd(objA + 0x28) == 0u);
-            GA2T_CHECK(Common_QueueHandleObject_C00083(gptr<void>(self), hA, 0x99u) == 4); // already queued
+            GA2T_CHECK(Common_QueueHandleObject_C00083(gptr<void>(self), hA, 0x99u) == 1); // already queued
             GA2T_CHECK(rd(objA + 0x38) == 0x99u && rd(list + 8) == 1u);
             GA2T_CHECK(Common_QueueHandleObject_C00083(gptr<void>(self), hB, 7u) == 1);
             GA2T_CHECK(rd(list) == objA + 0x28 && rd(list + 4) == objB + 0x28 && rd(list + 8) == 2u);

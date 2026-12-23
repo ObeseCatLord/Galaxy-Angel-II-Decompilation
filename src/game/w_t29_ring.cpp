@@ -13,7 +13,8 @@ namespace
 }
 
 // orig eigou-1 0x00176488; cluster C01799
-// Selects the highest entry score not above the selected threshold, then folds the selected range with flag/ring filtering.
+// Selects the highest entry score not above the selected threshold, looking no further than the first score above it (the
+// range ends there), then folds the selected range with flag/ring filtering.
 int64_t Game_SelectPostEffectEntryRange_C01799(gptr<void> self,
                                                uint64_t selection,
                                                gptr<uint32_t> outFirst,
@@ -34,11 +35,15 @@ int64_t Game_SelectPostEffectEntryRange_C01799(gptr<void> self,
     const int32_t threshold = at<int32_t>(kData_Thresholds_C01799 + static_cast<uint32_t>(selection) * 4u);
     int32_t bestScore = -1;
     int32_t bestIndex = -1;
+    uint32_t last = count;
     for (uint32_t i = 0; i < count; ++i)
     {
         const int32_t score = field<uint8_t>(gptr<void>(begin + i * 0x24u), 0x1F);
         if (score > threshold)
+        {
+            last = i;
             break;
+        }
         if (bestScore < score)
         {
             bestScore = score;
@@ -49,11 +54,11 @@ int64_t Game_SelectPostEffectEntryRange_C01799(gptr<void> self,
         return 0;
 
     field<uint32_t>(outFirst, 0) = static_cast<uint32_t>(bestIndex);
-    field<uint32_t>(outEnd, 0) = count;
+    field<uint32_t>(outEnd, 0) = last;
     uint32_t sumAll = 0;
     uint32_t sumKept = 0;
     uint32_t hasBit1 = 0;
-    for (uint32_t i = static_cast<uint32_t>(bestIndex); i < count; ++i)
+    for (uint32_t i = static_cast<uint32_t>(bestIndex); i < last; ++i)
     {
         const uint32_t record = field<uint32_t>(self, 0xC) + i * 0x24u;
         uint8_t flags = field<uint8_t>(gptr<void>(record), 0x20);

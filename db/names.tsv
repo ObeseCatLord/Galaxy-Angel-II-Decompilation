@@ -5284,3 +5284,119 @@ Game_DrawLockFrame_C02674	C02674	void(u32 a0, u32 a1, u32 kind, gptr<void> sprit
 Game_DrawTracer_C06949	C06949	i32(gptr<void> self)	game/w_t214_tracer.cpp	literal	
 Game_DrawBeam_C06929	C06929	i32(gptr<void> self)	game/w_t214_tracer.cpp	literal	
 Game_DrawFadingBeam_C03033	C03033	i32(gptr<void> self)	game/w_t214_fadebeam.cpp	literal	
+Common_CreateVoiceMgrOnce_C00654	C00654	void()	common/w_t216_small.cpp	literal	
+Common_CreateBgmMgrOnce_C00689	C00689	void()	common/w_t216_small.cpp	literal	
+Common_LoadIopModules_C00624	C00624	i32(u64 reboot,u64 media,u64 loadFirst)	common/w_t216_small.cpp	literal	
+CScene_SaveLoad::vfn_3	C01384	void(gptr<void> self)	game/w_t216_small.cpp	literal	
+CScene_Title::vfn_3	C01017	void(gptr<void> self)	game/w_t216_small.cpp	literal	
+Game_StopBgmTimed_C03784	C03784	i32(u64 a0,u64 a1,u64 skip,i64 count,gptr<i32> milliseconds)	game/w_t216_small.cpp	literal	
+CUnitOCLucky::CUnitOCLucky	C02102	void(gptr<void> self)	game/w_t216_small.cpp	literal	
+CUnitOCSharp::CUnitOCSharp	C02082	void(gptr<void> self)	game/w_t216_small.cpp	literal	
+Game_InitEventFlashRect_C03734	C03734	void(gptr<void> self,gptr<void> manager)	game/w_t216_events.cpp	literal	
+Game_InitEventFadeRect_C03741	C03741	void(gptr<void> self,gptr<void> manager)	game/w_t216_events.cpp	literal	
+Game_StopEventBgm_C03945	C03945	void(gptr<void> self)	game/w_t216_events.cpp	literal	
+Common_StartMovieStreams_C05015	C05015	i32()	common/w_t216_stream.cpp	literal	
+Common_ProbeStreamHeader_C05118	C05118	i32(gptr<const char> path,u32 dest)	common/w_t216_stream.cpp	literal	
+Axl_MsRequestLoad_C04449	C04449	i32(gptr<void> self,gptr<const void> source,u64 size,gptr<const char> path,u64 count,u64 offset,u64 deferred)	common/w_t216_stream.cpp	literal	
+Game_DrawMenuRowText_C01300	C01300	void(gptr<void> self,u64 a1,u64 a2,u64 a3,gptr<void> position)	game/w_t216_text.cpp	literal	
+Game_DrawUnitNameLabel_C02317	C02317	void(u64 a0,u64 a1,u64 a2,gptr<void> rect,gptr<void> object)	game/w_t216_text.cpp	literal	
+Game_DrawUnitKindLabel_C02318	C02318	void(u64 a0,u64 a1,u64 a2,gptr<void> rect,gptr<void> object)	game/w_t216_text.cpp	literal	
+Game_DrawTextLines_C03586	C03586	i32(u32 color,i64 lines,gptr<const u8> text,f32 x,f32 y)	game/w_t216_text.cpp	literal	
+Game_DrawChoiceList_C03588	C03588	void(gptr<void> self)	game/w_t216_text.cpp	literal	
+Game_UpdateMapDirectionLine_C02615	C02615	void(gptr<void> self)	game/w_t216_map.cpp	literal	
+_sceMpegNextHeader	C05329	i32(gptr<void> decoder)	sdk/w_t216_mpeg.cpp	literal	
+Common_StartFileLoad_C00157	C00157	i32(gptr<const char> name,u32 dst,i64 capacity,u32 owner,u32 user)	common/w_t216_queue.cpp	literal	
+Game_DrawUnitStatusValue_C02309	C02309	void(u64 a0,u64 a1,i32 line,gptr<void> rect,gptr<void> object)	game/w_t216_slg.cpp	literal	
+Game_DrawSaveList_C01352	C01352	void(gptr<void> self,u64 a1,u64 a2,u64 a3,gptr<void> sprite)	game/w_t216_scene.cpp	literal	
+Game_DrawTensionRing_C01283	C01283	void(gptr<void> self)	game/w_t216_ring.cpp	literal	
+CScene_SlgNowLoading::vfn_3	C01422	void(gptr<void> self)	game/w_t217_small.cpp	literal	
+Common_ScreamBankCommandReordered_C00792	C00792	void(i64 command, i64 unused, gptr<void> self)	game/w_t217_small.cpp	literal	
+CScene_DiscChange::vfn_3	C01442	void(gptr<void> self)	game/w_t217_small.cpp	literal	
+Game_FadeBgmByTable_C02889	C02889	i32(gptr<u32> self)	game/w_t217_small.cpp	literal	
+Game_DrawSlotTitle_C01431	C01431	void(u32 unused0, u32 unused1, u32 unused2, gptr<void> window, gptr<void> item)	game/w_t217_loadtext.cpp	cleaned	
+Game_DrawSlotLines40_C01432	C01432	void(u32 unused0, u32 unused1, u32 unused2, gptr<void> window, gptr<void> item)	game/w_t217_loadtext.cpp	cleaned	
+Game_DrawSlotLines4C_C01433	C01433	void(u32 unused0, u32 unused1, u32 unused2, gptr<void> window, gptr<void> item)	game/w_t217_loadtext.cpp	cleaned	
+Common_DrawSettingsList_C00375	C00375	void(gptr<void> self, u64 x, u64 y)	common/w_t217_menulist.cpp	literal	
+Game_DrawPointQuadB4_C03087	C03087	i32(gptr<void> self)	game/w_t217_quads.cpp	cleaned	
+Game_DrawPointQuadBC_C03157	C03157	i32(gptr<void> self)	game/w_t217_quads.cpp	cleaned	
+Game_DrawPointQuadB8_C03175	C03175	i32(gptr<void> self)	game/w_t217_quads.cpp	cleaned	
+Game_DrawUnitClumps_C03132	C03132	i32(gptr<void> self)	game/w_t217_clumps.cpp	cleaned	
+Game_SoundStartVoice_C04226	C04226	i32(u32 word, u32 id, u32 left, u32 right, u32 tag, u32 base, u32 bank)	common/w_t217_soundcmd.cpp	cleaned	
+Game_DrawStateModel_C06973	C06973	i32(gptr<void> self)	game/w_t217_model.cpp	cleaned	
+Game_DrawPartModel_C07004	C07004	i32(gptr<void> self)	game/w_t217_model.cpp	cleaned	
+Sce_FileIoctl_C05904	C05904	i32(u64 fd, i64 command, u64 buffer)	sdk/w_t217_fs.cpp	cleaned	
+Game_StepMapLine_C02606	C02606	void(gptr<void> self)	game/w_t217_mapline.cpp	cleaned	
+__eh_alloc	C05525	gptr<void>(u64 bytes)	lib/w_t215_eh.cpp	literal; libgcc exception allocator	
+get_reg_addr	C05534	u32(i32 reg, gptr<void> state)	lib/w_t215_eh.cpp	literal	
+decode_stack_op	C05567	gptr<const u8>(gptr<const u8> op, gptr<void> state)	lib/w_t215_eh.cpp	literal	
+__deregister_frame_info	C05560	gptr<void>(u64 begin)	lib/w_t215_eh.cpp	literal	
+Game_ReleaseVoiceManager_C00658	C00658	u32(gptr<void> self)	common/w_t215_small.cpp	literal; descriptive name	
+Game_CloseSoundSource_C05113	C05113	i32(gptr<void> self)	common/w_t215_small.cpp	literal; descriptive name	
+Game_StartVoiceEntry_C00805	C00805	i32(u32 unusedA0, gptr<void> entry)	common/w_t215_small.cpp	literal; descriptive name	
+Game_ReleaseVoiceEntry_C00807	C00807	i32(gptr<void> mgr, gptr<void> slot, u64 detach)	common/w_t215_small.cpp	literal; descriptive name	
+Game_FadeBgmOnEvent_C01364	C01364	void(u32 unusedA0, u32 unusedA1, u64 event)	common/w_t215_small.cpp	literal; descriptive name	
+Common_NewCgNode_C00585	C00585	gptr<void>(gptr<void> head, u64 source, u64 flag)	common/w_t215_cg.cpp	literal; descriptive name: CG node by template type	
+Common_NewCgModelNode_C00542	C00542	gptr<void>(gptr<void> head, gptr<void> src, u64 flag)	common/w_t215_cg.cpp	literal; descriptive name: CG model node with one child per part	
+Game_DrawSaveLoadHelp_C01412	C01412	void()	game/w_t215_draw.cpp	literal; descriptive name	
+Game_DrawIconLabel_C03303	C03303	void(gptr<void> self, u32 color, gptr<const u8> text, f32 x, f32 y)	game/w_t215_draw.cpp	literal; descriptive name	
+Game_DrawGlyphRows_C04195	C04195	void(gptr<void> self)	game/w_t215_draw.cpp	literal; descriptive name	
+Game_PumpPssStream_C05022	C05022	i32(u64 mode, u32 flags)	common/w_t215_stream.cpp	literal; descriptive name	
+AxlMsInit	C04413	i32(i64 count, gptr<void> entries, u32 value, u32 word10, i64 master, u32 word20, u32 word1c, u32 priority, i32 mode)	common/w_t215_sound.cpp	literal; name from its assertion	
+Game_SoundStreamWithParameter_C04353	C04353	i64(u64 mode, i64 slot, u32 sound, u64 value)	common/w_t215_sound.cpp	literal; descriptive name	
+Game_StartBgmEntry_C06698	C06698	u64(gptr<void> self, i32 index, u32 left, u32 right, u64 once, f32 fade)	common/w_t215_sound.cpp	literal; descriptive name; zettai only	
+Game_StartBgmEntry_C00686	C00686	u64(gptr<void> self, i32 index, u32 left, u32 right, u64 once, f32 fade)	common/w_t215_sound.cpp	literal; descriptive name; non-zettai form of C06698	
+Game_DrawLayeredImage_C01618	C01618	void(gptr<void> self)	game/w_t215_draw.cpp	literal; descriptive name	
+Common_PlaySoundOnFreeStream_C00652	C00652	u32(gptr<void> self, i64 number, i32 volume, i32 pan, u64 pause)	common/w_t215_voice.cpp	literal; descriptive name	
+Game_DrawNoticePanel_C06744	C06744	void(gptr<void> self)	game/w_t215_panel.cpp	literal; descriptive name; zettai and mugen-2 only	
+end_fde_sort	C05555	u32(gptr<void> accu, u64 count)	lib/w_t215_fde_sort.cpp	literal; libgcc frame.c	
+Game_DrawNoticePanel_C01137	C01137	void(gptr<void> self)	game/w_t215_panel2.cpp	literal; descriptive name; mugen-1, eigou-1 and eigou-2 only	
+Game_SoundCommand5C_C04383	C04383	i32(u32 first, u32 second)	common/w_t218_sound.cpp	literal; queues sound command 0x5c	
+Game_SoundSetStreamBuffer_C04235	C04235	i32(i64 stream, u32 start, u32 size, u64 loop, u32 extra)	common/w_t218_sound.cpp	cleaned; name from its diagnostic SOUND_SetStreamBuffer	
+Game_SoundChainStreams_C04244	C04244	i32(i64 channel, i64 count, gptr<const u32> values)	common/w_t218_sound.cpp	cleaned; name from its diagnostic SOUND_ChainStreams	
+Game_SoundCommand6D_C04294	C04294	i32(i64 channel, i64 parameter, u64 value)	common/w_t218_sound.cpp	cleaned; queues sound command 0x6d	
+Game_SoundWaitForFileToLoad_C04271	C04271	i32(u32 channel, u64 keep)	common/w_t218_sound.cpp	cleaned; name from its diagnostic SOUND_WaitforFileToLoad	
+Game_SoundResetAll_C04291	C04291	i32()	common/w_t218_sound.cpp	cleaned; resets the sound server's streams and voices	
+Game_DrawViewModel_C07098	C07098	i32(gptr<void> self)	game/w_t218_models.cpp	cleaned; draws one model set	
+Game_DrawOwnViewModel_C07104	C07104	i32(gptr<void> self)	game/w_t218_models.cpp	cleaned; draws one model set	
+Game_DrawOwnViewModel_C07074	C07074	i32(gptr<void> self)	game/w_t218_models.cpp	cleaned; draws one model set	
+Game_DrawStateModel_C03118	C03118	i32(gptr<void> self)	game/w_t218_models.cpp	cleaned; draws one model set by state	
+Game_DrawOwnViewModel_C03139	C03139	i32(gptr<void> self)	game/w_t218_models.cpp	cleaned; draws one model set	
+Game_DrawAttachedModel_C02457	C02457	i32(gptr<void> self)	game/w_t218_models.cpp	cleaned; draws a model set attached to an owner	
+Game_DrawTintedModel_C02466	C02466	i32(gptr<void> self)	game/w_t218_models.cpp	cleaned; draws a model set and tints its nodes	
+Game_DrawGaugeQuad_C02948	C02948	gptr<void>(u32 a0, u32 a1, u32 a2, gptr<void> record, gptr<void> object)	game/w_t218_sprites.cpp	cleaned; textured gauge quad	
+Game_DrawCentredTexture_C01289	C01289	u32(u64 texture, u32 context, f32 x, f32 y, f32 scaleX, f32 scaleY, f32 alpha)	game/w_t218_sprites.cpp	cleaned; centred texture quad	
+Game_DrawRemainderBar_C02642	C02642	void(u32 a0, u32 a1, i64 kind, gptr<void> record, gptr<void> object)	game/w_t218_sprites.cpp	cleaned; shrinking bar	
+Game_DrawSpriteGlyphs_C01129	C01129	void(gptr<void> self, u32 a1, u32 a2, u32 code, gptr<void> sprite)	game/w_t218_sprites.cpp	cleaned; sprite with two glyphs	
+Game_DrawMapLines_C03891	C03891	u64(gptr<void> self, i32 layer)	game/w_t218_sprites.cpp	cleaned; line segments of a point set	
+Game_DrawMessageStrips_C04696	C04696	u32(u32 x, u32 y)	game/w_t218_sprites.cpp	cleaned; fading strips per message line	
+Common_BuildSuffixedPaths_C00571	C00571	gptr<char>(gptr<char> path, gptr<char> label, gptr<const char> source, gptr<const char> stem, gptr<const char> suffix)	common/w_t218_misc.cpp	cleaned; builds two suffixed paths	
+Common_DestroyContainerObject_C00396	C00396	u64(gptr<void> self, u32 flags)	common/w_t218_misc.cpp	cleaned; destructor of a three-container object	
+Game_DrawOptionMenu_C04093	C04093	void(gptr<void> self)	common/w_t218_misc.cpp	cleaned; draws a debug option menu	
+Axl_AddBatchSprite_C04552	C04552	void(u32 red, u32 green, u32 blue, u32 alpha, f32 x, f32 y, f32 z, f32 u0, f32 v0, f32 u1, f32 v1)	axl/w_t218_batch.cpp	descriptive; appends a sprite to the open batch, closes at 32	
+AxlAnimClone_C04884	C04884	gptr<void>(gptr<const void> source, gptr<const void> allocator)	axl/w_t218_clone.cpp	named from its assertion strings (AxlAnimClone); clone with per-material 0x80 byte tails	
+Game_UpdateGatedViewModel_C02262	C02262	void(gptr<void> self, f32 dt)	game/w_t218_update.cpp	descriptive; view-gated model matrix update, table-entry attachment on three discs	
+Game_DrawSpriteGroups_C01623	C01623	void(gptr<void> self, i64 width, i64 height, i64 u1, i64 v1, f32 x, f32 y, f32 scale, f32 alphaScale)	game/w_t219_sprites.cpp	literal; descriptive name: groups of sprites at listed points	
+Game_DrawNumber_C06767	C06767	void(gptr<void> self, u64 unused1, u64 unused2, u64 unused3, gptr<f32> rect)	game/w_t219_sprites.cpp	literal; descriptive name: the decimal digits of +0xa8 as sprites	
+sceFormat	C05910	i32(gptr<const char> device, gptr<const char> blockDevice, gptr<void> argument, i64 length)	sdk/w_t219_fio.cpp	literal; SDK symbol database	
+sceChstat	C05917	i32(gptr<const char> name, gptr<void> status, i32 bits)	sdk/w_t219_fio.cpp	literal; SDK symbol database	
+sceMount	C05921	i32(gptr<const char> fileSystem, gptr<const char> blockDevice, i32 flag, gptr<void> argument, i64 length)	sdk/w_t219_fio.cpp	literal; SDK symbol database	
+sceDevctl	C05924	i32(gptr<const char> device, u64 command, gptr<void> argument, u64 length, gptr<void> buffer, u64 bufferLength)	sdk/w_t219_fio.cpp	literal; SDK symbol database	
+Game_DrawHoverSprite_C02671	C02671	void(u64 unused0, u64 unused1, i64 state, gptr<void> sprite, gptr<void> owner)	game/w_t219_hover.cpp	literal; descriptive name: a sprite drawn when the cursor box touches it	
+Game_DrawScrolledQuad_C02952	C02952	gptr<void>(u64 texture, u32 color, u32 context, f32 x, f32 imageTop, f32 w, f32 imageHeight, f32 quadTop, f32 quadHeight)	game/w_t219_stripe.cpp	literal; descriptive name: a textured quad showing a vertical slice of an image	
+Common_DrawCardStatus_C00952	C00952	void()	common/w_t219_debugtext.cpp	literal; descriptive name: debug text page of the memory card state	
+CSLGVoiceReportManager::vfn_1	C02526	u64(gptr<void> self, u64 flags)	game/w_t219_voice.cpp	literal; name hint vtable slot 1: deleting destructor	
+Game_DrawOwnerEffectModel_C07086	C07086	i32(gptr<void> self)	game/w_t219_model.cpp	literal; descriptive name: the draw of the owner effect task	
+Game_DrawUnitModel_C07172	C07172	i32(gptr<void> self)	game/w_t219_model.cpp	literal; descriptive name: the draw of the unit task	
+Game_DrawUnitModel_C03058	C03058	i32(gptr<void> self)	game/w_t219_model.cpp	literal; descriptive name: the later discs' draw of the unit task	
+Game_DrawBusyEffectModel_C03151	C03151	i32(gptr<void> self)	game/w_t219_model.cpp	literal; descriptive name: the later discs' draw of the busy effect task	
+Game_UpdatePlacedEffect_C02398	C02398	void(gptr<void> self, f32 dt)	game/w_t219_effects.cpp	literal; descriptive name: update of a placed effect model task	
+Game_DrawPlacedEffect_C03100	C03100	i32(gptr<void> self)	game/w_t219_effects.cpp	literal; descriptive name: draw of a placed effect model task	
+Game_DrawTeamColourBar_C02231	C02231	i32(gptr<void> self)	game/w_t219_gauge.cpp	literal; descriptive name: a bar in the colour of a unit's kind	
+Game_DrawScanlineBackdrop_C03531	C03531	i32(gptr<void> self)	game/w_t219_scanlines.cpp	literal; descriptive name: a gradient and scan lines over the screen	
+Game_DrawWaveEffect_C01613	C01613	void()	game/w_t219_wave.cpp	literal; descriptive name: the wave post effect packet	
+Game_SoundStreamCommand_C04295	C04295	i64(u64 buffer, i64 second, i64 third)	common/w_t219_sound.cpp	literal; descriptive name: sound command 0x6f with a buffer and two halfwords	
+Game_SoundBufferCommand_C04399	C04399	i32(u64 buffer)	common/w_t219_sound.cpp	literal; descriptive name: sound command 0x68 with a buffer address	
+Game_DrawAimLine_C02519	C02519	i32(gptr<void> self)	game/w_t219_ray.cpp	literal; descriptive name: red line along a placed task's direction (eigou-1 only)	
+Common_LoadWholeFile_C05112	C05112	i32(gptr<char> path, gptr<void> destination, gptr<i32> size)	common/w_t219_loadfile.cpp	literal; descriptive name: reads a whole file from disc or through the file RPC	
+Common_AllocSoundBlock_C04289	C04289	i32(i64 kind)	common/w_t219_sndalloc.cpp	literal; descriptive name: takes a sound memory block for a bank kind	
+Game_SoundVoiceCommand_C04265	C04265	i32(i64 voice, u32 value, i64 left, i64 right)	common/w_t219_sound.cpp	literal; descriptive name: sound command 0x40 with a voice, a channel and the two volumes	

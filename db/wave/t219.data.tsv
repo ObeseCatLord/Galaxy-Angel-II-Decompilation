@@ -1,0 +1,71 @@
+name	zettai_addr	note	override
+StrFormatSema_t219	4E5BF8	semaphore name of sceFormat
+StrChstatSema_t219	4E5C70	semaphore name of sceChstat
+StrMountSema_t219	4E5CB8	semaphore name of sceMount
+StrDevctlSema_t219	4E5CE8	semaphore name of sceDevctl
+Word_ModeObject_t219	2CCA6C	pointer to the object C02671, C07086 and C07172 ask	
+Table_HoverTextures_t219	-	C02671: texture words picked by two bits (zettai and mugen-2 only in use)	zettai=7EB788
+Vtbl_VoiceReportA_t219	2D5860	C02526 vtable at +8	
+Vtbl_VoiceReportB_t219	2D58A0	C02526 vtable at +0x24	
+Vtbl_VoiceReportC_t219	2D5888	C02526 vtable at +0x2c	
+Heap_VoiceReport_t219	2B6420	C02526 heap of the tree head	
+StrVoiceReportFile_t219	2E2DD8	C02526 file string of the release	
+Word_McFlags_t219	2BCA8C	C00952 first number of line 1	
+Word_McRootEntries_t219	2BCAAC	C00952 second number of line 1	
+Str_McDirName_t219	2BCCA0	C00952 directory name	
+Word_McDirFree_t219	2BCAA8	C00952	
+Word_McSysRead_t219	2BCABC	C00952	
+Word_McType_t219	2BCA90	C00952	
+Word_McFree_t219	2BCA94	C00952	
+Word_McFormat_t219	2BCA98	C00952	
+Word_McState_t219	2BCA84	C00952 index into the state names	
+Word_McSlot_t219	2BCA88	C00952	
+Table_McStateNames_t219	2BCAC8	C00952 pointers to the state names	
+Word_McFileCount_t219	2BCAA4	C00952	
+Table_McFiles_t219	7EA420	C00952 records of 0x40: size at +0x70, name at +0x80	
+Ptr_McEntries_t219	2BCEA0	C00952 pointer to entries of 0x30	
+Table_McWords_t219	2BCB60	C00952 sixty words	
+FmtFlags_t219	2DC828	C00952 string	
+FmtDir_t219	2DC840	C00952 string	
+FmtSysRead_t219	2DC858	C00952 string	
+FmtType_t219	2DC868	C00952 string	
+FmtState_t219	2DC888	C00952 string	
+FmtFile_t219	2DC898	C00952 string	
+FmtEntry_t219	2DC8A8	C00952 string	
+FmtWord_t219	2DC8C0	C00952 string	
+PostBuffers_t219	2BD020	C01613 two packet buffers of 0x7d00 bytes	
+Word_SndRate_t219	2CDC08	C04295 word set to the third argument	
+Word_SndCmd_t219	2CE3E4	C04295 pending IOP sound command number, -1 none	
+Word_SndCmdCount_t219	2CE3E0	C04295 halfwords queued	
+Half_SndCmdFull_t219	2CE120	C04295 halfword 1 = verbose	
+Buf_SndCmdData_t219	7EC200	C04295 halfword buffer	
+Buf_SndStream_t219	7ED500	C04295 address queued as two halfwords	
+Str_SndStartError_t219	2E6980	C04295 diagnostic	
+Str_SndStartNumber_t219	2E69A8	C04295 diagnostic with the pending number	
+Str_SndStartEnd_t219	2E69D0	C04295 diagnostic	
+Str_SndAddLongError_t219	2E6B68	C04295 buffer-full diagnostic	
+Str_SndAddOver_t219	2E6B38	C04295 buffer-full diagnostic, second line	
+Str_SndAddDataError_t219	2E6B20	C04295 buffer-full diagnostic of a halfword	
+Str_CdDevice_t219	2EDB18	C05112 Str_CdDevice	
+Str_CdSuffixNone_t219	2EDB20	C05112 Str_CdSuffixNone	
+Str_CdSuffixVersion_t219	2EDB28	C05112 Str_CdSuffixVersion	
+Str_CdPathFormat_t219	2EDB30	C05112 Str_CdPathFormat	
+Str_DevicePathFormat_t219	2EDB38	C05112 Str_DevicePathFormat	
+Str_HostDevice_t219	2EDB40	C05112 Str_HostDevice	
+Table_SndBankSizes_t219	2CE0A8	C04289 Table_SndBankSizes	
+Ptr_SndBlocks_t219	2CE438	C04289 Ptr_SndBlocks	
+Half_SndBlockCount_t219	7EE3C8	C04289 Half_SndBlockCount	
+Word_SndBlockFree_t219	7EE3CC	C04289 Word_SndBlockFree	
+Word_SndBlockLimit_t219	7EE3D0	C04289 Word_SndBlockLimit	
+Str_SndBankRange_t219	2E8220	C04289 Str_SndBankRange	
+Str_SndBankNumber_t219	2E70C8	C04289 Str_SndBankNumber	
+Str_SndAllocFail_t219	2E82F0	C04289 Str_SndAllocFail	
+Str_SndAllocKind_t219	2E8380	C04289 Str_SndAllocKind	
+Str_SndAllocNoInit_t219	2E8310	C04289 Str_SndAllocNoInit	
+Str_SndAllocFull_t219	2E8340	C04289 Str_SndAllocFull	
+Str_SndAllocFullTwo_t219	2E8360	C04289 Str_SndAllocFullTwo	
+Str_SndAllocNoRoom_t219	2E83A0	C04289 Str_SndAllocNoRoom	
+Str_SndAllocNoRoomTwo_t219	2E8370	C04289 Str_SndAllocNoRoomTwo	
+Word_SndVoiceCount_t219	2CE0F4	C04265 Word_SndVoiceCount	
+Word_SndVolumeLeft_t219	7EDDE8	C04265 Word_SndVolumeLeft	
+Word_SndVolumeRight_t219	7EDDEC	C04265 Word_SndVolumeRight	

@@ -11,7 +11,7 @@ namespace
 }
 
 // orig zettai 0x001e7b28, mugen-1 0x00200208, mugen-2 0x001e95d0, eigou-1 0x0020abb0, eigou-2 0x00200e08; cluster C03714
-// Hides or starts the selected CG entry using its color word, sorted-list key and per-state fade duration.
+// Hides the selected CG entry (state 0, or while the word +0xC of the pair is 1) or starts it using its color word, sorted-list key and per-state fade duration.
 uint32_t Game_UpdateRamblingCgEntry_C03714(gptr<void> self, gptr<void> state)
 {
 #if GA2_DISC_IS(EIGOU_1)
@@ -33,10 +33,11 @@ uint32_t Game_UpdateRamblingCgEntry_C03714(gptr<void> self, gptr<void> state)
     const uint32_t color = field<uint32_t>(state, 0xC);
     const uint32_t mode = field<uint32_t>(pair, 0xC);
     const uint32_t duration = stateCode == 1 ? 0x76Cu : 0xFA0u;
-    if (mode != 1u)
+    if (mode == 1u)
     {
-        Cg_SetVisible(gptr<void>(manager), gptr<void>(entry), 0);
+        const uint32_t result = Cg_SetVisible(gptr<void>(manager), gptr<void>(entry), 0);
         field<uint32_t>(pair, 0xC) = 0;
+        return result;
     }
 
     field<uint32_t>(pair, 0x10) = duration;

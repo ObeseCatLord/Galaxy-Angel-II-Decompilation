@@ -670,7 +670,7 @@ namespace tests
 
                 const uint64_t got = invoke<&Axl_BuildClumpSkinEntries_C04991>(
                     env, guest, kAddr_Axl_BuildClumpSkinEntries_C04991, gptr<void>(self), gptr<void>(kChunks), gptr<void>(kHeap));
-                GA2T_CHECK(got == 1u);
+                GA2T_CHECK(got == (noChunk ? 0u : 1u));
                 GA2T_CHECK(!guest || env.preserved());
                 const auto &seen = stubs().seen;
                 if (noChunk)

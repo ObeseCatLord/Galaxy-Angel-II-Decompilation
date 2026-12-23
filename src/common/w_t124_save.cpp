@@ -30,8 +30,8 @@ namespace
 // at the "icon.sys" string unless the lookup gives 0x3c4 (buffer = the pending buffer, value 0x3c4), (3) the name at base +0x15c unless
 // the lookup equals base +0x1c0 (buffer = base +0x1bc, value = base +0x1c0), (4) the name at base +0x20 unless it equals base +0x1d4
 // (buffer = base +0x1e0, value = base +0x1d4). Phase 3: for each of the base +0x1dc records (names at the record start) the same
-// test against base +0x1d8 (buffer = base +0x1e8): the first difference stores the index to +0x114 and ends with the state word =
-// the state record's word +0. Without any difference the state word is the state record's word +0. v0 is not meaningful.
+// test against base +0x1d8 (buffer = base +0x1e8): the first difference stores the index to +0x114 and ends with the state word
+// 0x39. Without any difference the state word is the state record's word +0. v0 is not meaningful.
 // Frame 0x50: s0 .. s7 at +0 .. +0x38, fp +0x40, ra +0x48.
 void Common_SyncSaveSlotRecord_C00946()
 {
@@ -121,7 +121,7 @@ void Common_SyncSaveSlotRecord_C00946()
         }
     }
     // (5) the records: the same test of every record's name against base +0x1d8 (buffer base +0x1e8); the first difference
-    // stores its index to state +0x114 and ends with the state word = the state record's word +0 (as without a difference).
+    // stores its index to state +0x114 and ends with the state word 0x39; without one it gets the state record's word +0.
     if (field<int32_t>(gptr<void>(base), 0x1dc) > 0)
     {
         int32_t index2 = 0;
@@ -138,7 +138,6 @@ void Common_SyncSaveSlotRecord_C00946()
             {
                 update(recordAddr, buffer, value, false);
                 setWord(state, 0x114, static_cast<uint32_t>(index2));
-                setWord(stateWord, 0, word(state, 0));
                 return;
             }
             ++index2;

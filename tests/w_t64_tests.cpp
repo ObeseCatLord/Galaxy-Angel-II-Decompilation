@@ -518,7 +518,7 @@ namespace tests
                 W32(entry, 0x100u + i);
                 W32(entry + 4u, 0x200u + i);
                 W32(entry + 0x1Cu, 7u + i * 2u);
-                W8(entry + 0x1Fu, static_cast<uint8_t>(i == 0u ? 1u : i + 3u));
+                W8(entry + 0x1Fu, static_cast<uint8_t>(i == 0u ? 1u : 4u)); // no score above the threshold
                 W8(entry + 0x20u, 0);
             }
             W8(kEnt + kStride + 0x20u, 1u);

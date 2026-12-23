@@ -1,0 +1,17 @@
+name	zettai_addr	note	override
+Table_ScreamGroupVolume_t215	2bc4c0	C00805 word table indexed by +0x18	
+Obj_VoiceEntryLists_t215	2ba178	C00807 list pointer +4, free list +0xc, count +0x18	
+Word_BgmManager_t215	2b68f0	C01364 object handed to the BGM fade-out	
+Table_SaveLoadHelpText_t215	2dea40	C01412 six text pointers	
+Word_StreamStopSuppress_t215	-	C05113 eigou-1 only word that suppresses the RPC call	eigou-1=2fa17c
+Str_SoundBadModeA_t215	2e6c48	C04353 message	
+Str_SoundBadModeB_t215	2e6c60	C04353 message	
+Obj_PssStream_t215	2cfa28	C05022 movie stream block	
+Word_FrameObjectSema_t215	2d25fc	C05560 semaphore id	
+Ptr_FrameObjects_t215	82fc98	C05560 list head	
+Str_MsInitFormat_t215	2e8640	C04413 assertion format	
+Str_MsInitFile_t215	2e8880	C04413 assertion file	
+Str_MsInitFunction_t215	2e8898	C04413 assertion function	
+Str_MsInitExpression_t215	2e88a8	C04413 assertion expression	
+Buf_SoundThreadStack_t215	7ee400	C04413 stack of the sound thread	
+Obj_MsSystem_t215	7f6400	C04413 multistream system block	

@@ -329,12 +329,12 @@ uint32_t Game_ClearEventWord_C02777(int64_t event, int64_t kind)
 }
 
 // orig mugen-1 0x1d0630, eigou-1 0x1d7d78, eigou-2 0x1d11c8; cluster C03074
-// When kind matches, always clears the first word and clears the second only for event == 1.
+// With kind 0xFFFF and event 1 clears both words and returns 0x510000 (left in v0); otherwise returns 0xFFFF.
 uint32_t Game_ClearEventWords_C03074(int64_t event, int64_t kind)
 {
-    if (kind != 0xFFFF) return 0xFFFFu;
+    if (kind != 0xFFFF || event != 1) return 0xFFFFu;
     field<uint32_t>(gptr<void>(kData_GlobalEventClear_C03074_First), 0) = 0;
-    if (event == 1) field<uint32_t>(gptr<void>(kData_GlobalEventClear_C03074_Second), 0) = 0;
+    field<uint32_t>(gptr<void>(kData_GlobalEventClear_C03074_Second), 0) = 0;
     return 0x00510000u;
 }
 

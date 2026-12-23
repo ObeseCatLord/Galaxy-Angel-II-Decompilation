@@ -1,0 +1,1 @@
+C05295	_sceMpegPictureData0: busy loop on IPU/GIF/DMA registers 0x1000b020, 0x10002010, 0x1000d400; hardware wait, not a plain native

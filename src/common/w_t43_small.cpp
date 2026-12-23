@@ -129,9 +129,9 @@ int32_t Common_SelectLowestKey_C00553(gptr<void> unused, uint64_t obj)
 }
 
 // orig zettai 0x105320, mugen-1 0x105380, mugen-2 0x1053a8, eigou-1 0x105380, eigou-2 0x105380; cluster C00083
-// Looks the handle up, stores value at +0x38 of the object, and unless bit 2 of its +0x3c is already set (returns 4) queues
+// Looks the handle up, stores value at +0x38 of the object, and unless bit 2 of its +0x3c is already set queues
 // the node at +0x28 of the object on the list (head +0x1430, tail +0x1434, count +0x1438) of self. An object whose
-// flag test (Common_TestFlagBits3C) is true is not queued. Sets bit 2 and returns 1; returns 0 for an unknown handle.
+// flag test (Common_TestFlagBits3C) is true is not queued. Sets bit 2 and returns 1, also when the bit was set before; returns 0 for an unknown handle.
 int32_t Common_QueueHandleObject_C00083(gptr<void> self, uint32_t handle, uint32_t value)
 {
     const gptr<void> slot = HandleTable_Get(self, handle);
@@ -144,7 +144,7 @@ int32_t Common_QueueHandleObject_C00083(gptr<void> self, uint32_t handle, uint32
     const uint32_t flagsBefore = field<uint32_t>(object, 0x3c) & 4u;
     field<uint32_t>(object, 0x38) = value;
     if (flagsBefore != 0u)
-        return static_cast<int32_t>(flagsBefore);
+        return 1;
     if (Common_TestFlagBits3C(object) == 0u)
     {
         const gptr<void> list(self.addr + 0x1430u);

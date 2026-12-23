@@ -198,6 +198,11 @@ namespace tests
         const int64_t bit1Result = Game_SelectPostEffectEntryRange_C01799(
             gptr<void>(object), 1u, gptr<uint32_t>(outFirst), gptr<uint32_t>(outEnd), gptr<int32_t>(outSum), 0u);
         GA2T_CHECK(bit1Result == -1);
+        // the third score (5) is above the threshold: the range ends there
+        GA2T_CHECK(R32(outFirst) == 1u && R32(outEnd) == 2u && R32(outSum) == 9u);
+        *mem(entries + 2u * entryStride + 0x1Fu) = 4u; // none above it: the range goes to the last entry
+        GA2T_CHECK(Game_SelectPostEffectEntryRange_C01799(gptr<void>(object), 1u, gptr<uint32_t>(outFirst),
+                                                         gptr<uint32_t>(outEnd), gptr<int32_t>(outSum), 0u) == -1);
         GA2T_CHECK(R32(outFirst) == 1u && R32(outEnd) == 3u && R32(outSum) == 20u);
 
         // A nonzero high 32-bit ring argument must take the ring path even though its low pointer bits are zero.
@@ -401,6 +406,8 @@ namespace tests
         GA2T_CHECK(R32(pair + 0x10u) == 4000u && RF(pair + 0x14u) == 1.0f && RF(pair + 0x18u) == 1.0f);
 
         W32(pair + 0xCu, 1u); *mem(state + 0xBu) = 1u;
+        GA2T_CHECK(Game_UpdateRamblingCgEntry_C03714(gptr<void>(self), gptr<void>(state)) == 0u);
+        GA2T_CHECK(R32(pair + 0x10u) == 4000u && R32(pair + 0xCu) == 0u); // hidden, not started
         GA2T_CHECK(Game_UpdateRamblingCgEntry_C03714(gptr<void>(self), gptr<void>(state)) == 0u);
         GA2T_CHECK(R32(pair + 0x10u) == 1900u && R32(pair + 0xCu) == 2u);
         return 0;

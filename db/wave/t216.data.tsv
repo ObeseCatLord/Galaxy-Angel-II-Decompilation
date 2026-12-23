@@ -1,0 +1,47 @@
+name	zettai_addr	note	override
+Ptr_VoiceMgr_t216	2b68e0	C00654 manager pointer	
+Ptr_BgmMgr_t216	2b68f0	C00689 / C03784 / C03945 BGM manager pointer	
+Table_IopFirstModule_t216	2b67a8	C00624 two module path pointers	
+Table_IopImage_t216	2b67b0	C00624 two IOP image pointers	
+Table_IopModules_t216	2b67b8	C00624 nine rows of 0x10: two paths, argument length, arguments	
+Ptr_SaveLoadList_t216	2bcf3c	C01384 sprite list pointer	
+Ptr_SceneRoot_t216	2b6640	C03945 / C02615 scene root pointer	
+Ptr_StateOwner_t216	2cdb80	C03945 object handed to the material name setter	
+Table_AdvLineTop_t216	2cda30	C03588 first line y per line count	mugen-1=2ea060,mugen-2=2cf550,eigou-1=2f8160,eigou-2=2eb110
+Str_AdvLine_t216	2e50d8	C03588 line mark string	mugen-1=3027a8,mugen-2=2e6d78,eigou-1=310f18,eigou-2=303bd8
+Table_SlgLabels_t216	2cd268	C02309 label pointers: +0 two, +8 two, +0x10 two (zettai family)	mugen-1=0,mugen-2=2ced88,eigou-1=0,eigou-2=0
+Table_SlgDigits_t216	2cd280	C02309 ten two-byte digit pointers	mugen-1=2e97c0,mugen-2=2ceda0,eigou-1=2f7870,eigou-2=2ea870
+Str_SlgPercent_t216	2e2118	C02309 percent template (rewritten in place)	mugen-1=2ff688,mugen-2=2e3db8,eigou-1=30dbd8,eigou-2=300ab8
+Table_SlgNames_t216	2cd238	C02318 name pointers by unit number (zettai family)	mugen-1=0,mugen-2=2ced58,eigou-1=0,eigou-2=0
+Obj_Movie_t216	2cfa28	C05015 movie state object; flag word at -0x18	
+Ptr_LoadPool_t216	7f65f0	C04449 ring pool	
+Word_LoadTag_t216	7f65b0	C04449 word copied into the record	
+List_FreeLoads_t216	4e8898	C00157 count, head, tail of free load records	
+List_DoneLoads_t216	4e8888	C00157 count, head, tail of queued load records	
+Hook_PathLoad_t216	2b64d0	C00157 optional loader: function, user word	
+Word_DeferMissing_t216	2b64d8	C00157 queue missing files	
+Obj_LoadHeap_t216	2b6420	C00157 heap for the work buffer	
+Str_LoadBufferName_t216	2d8a28	C00157 allocation name	
+Str_LoadBufferFile_t216	2d89f8	C00157 allocation file	
+Ptr_GameTables_t216	-	C02102 / C02082 / C02309 / C02318 / C02615 table object pointer (not zettai)	mugen-1=2e8fbc
+Word_LuckyIndex_t216	-	C02102 index word	mugen-1=2e9758
+Vt_LuckyMain_t216	-	C02102 table stored at +8	mugen-1=2f1db8
+Vt_LuckyB_t216	-	C02102 table stored at +0x24	mugen-1=2f1e40
+Vt_LuckyC_t216	-	C02102 table stored at +0x2c	mugen-1=2f1e28
+Word_SharpIndex_t216	-	C02082 index word	mugen-1=2e9708
+Vt_SharpMain_t216	-	C02082 table stored at +8	mugen-1=2f1d18
+Vt_SharpB_t216	-	C02082 table stored at +0x24	mugen-1=2f1da0
+Vt_SharpC_t216	-	C02082 table stored at +0x2c	mugen-1=2f1d88
+Str_SlotNoData_t216	2de7c8	C01352 unused slot text	mugen-1=2fb328,mugen-2=2e0378,eigou-1=309718,eigou-2=2fc748
+Str_SlotFinal_t216	2de7d8	C01352 final chapter format	mugen-1=2fb338,mugen-2=2e0388,eigou-1=309728,eigou-2=2fc758
+Str_SlotActStar_t216	2de7e8	C01352 chapter and act format with a mark	mugen-1=2fb348,mugen-2=2e0398,eigou-1=309738,eigou-2=2fc768
+Str_SlotAct_t216	2de800	C01352 chapter and act format	mugen-1=2fb360,mugen-2=2e03b0,eigou-1=309750,eigou-2=2fc780
+Str_SlotNumber_t216	2de810	C01352 %u	mugen-1=2fb370,mugen-2=2e03c0,eigou-1=309760,eigou-2=2fc790
+Str_SlotNumber2_t216	2de818	C01352 %2u	mugen-1=2fb378,mugen-2=2e03c8,eigou-1=309768,eigou-2=2fc798
+Str_SlotNumber02_t216	2de820	C01352 %02u	mugen-1=2fb380,mugen-2=2e03d0,eigou-1=309770,eigou-2=2fc7a0
+Str_SlotBroken_t216	2de828	C01352 damaged slot text	mugen-1=2fb388,mugen-2=2e03d8,eigou-1=309778,eigou-2=2fc7a8
+Str_SlotExtra_t216	2de838	C01352 %d	mugen-1=2fb398,mugen-2=2e03e8,eigou-1=309788,eigou-2=2fc7b8
+Table_RippleStart_t216	2ddbf0	C01283 three ripple start times	mugen-1=2fa6e0,mugen-2=2df7a0,eigou-1=308ac0,eigou-2=2fb9f0
+Obj_TensionText_t216	2b6590	C01283 debug text object	mugen-1=2d2a90,mugen-2=2b8090,eigou-1=2e0b10,eigou-2=2d3b10
+Word_TensionShown_t216	2b6610	C01283 the text is written while this word equals the one after it	mugen-1=2d2b10,mugen-2=2b8110,eigou-1=2e0b90,eigou-2=2d3b90
+Str_Tension_t216	2ddd80	C01283 TENSION = %d	mugen-1=2fa870,mugen-2=2df930,eigou-1=308c78,eigou-2=2fbb80

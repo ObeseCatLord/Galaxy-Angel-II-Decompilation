@@ -642,7 +642,6 @@ namespace tests
                         {
                             update(recordNames[i], kSrc, 0x55u);
                             m.w32(state + 0x114u, static_cast<uint32_t>(i));
-                            m.w32(kData_Word_C00946_State_t124, m.r32(state));
                             done = true;
                             break;
                         }

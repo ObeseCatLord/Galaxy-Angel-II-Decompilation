@@ -1,0 +1,26 @@
+name	zettai_addr	note	override
+Word_SpriteList_t217	-	the common sprite list pointer of C01442	mugen-1=2d947c,mugen-2=2bea7c,eigou-1=2e751c,eigou-2=2da524
+Word_BgmMgr_t217	2b68f0	the manager C02889 fades	mugen-1=2d2df0,mugen-2=2b83f0,eigou-1=2e0e70,eigou-2=2d3e70
+Str_ListMarkSelected_t217	2d9ca8	string of the settings list of C00375	mugen-1=2f64b8,mugen-2=2db828,eigou-1=304738,eigou-2=2f75b8
+Str_ListMarkOther_t217	2d9cb0	string of the settings list of C00375	mugen-1=2f64c0,mugen-2=2db830,eigou-1=304740,eigou-2=2f75c0
+Str_ListFmtText_t217	2d9cb8	string of the settings list of C00375	mugen-1=2f64c8,mugen-2=2db838,eigou-1=304748,eigou-2=2f75c8
+Str_ListOn_t217	2d9cc8	string of the settings list of C00375	mugen-1=2f64d8,mugen-2=2db848,eigou-1=304758,eigou-2=2f75d8
+Str_ListOff_t217	2d9cd0	string of the settings list of C00375	mugen-1=2f64e0,mugen-2=2db850,eigou-1=304760,eigou-2=2f75e0
+Str_ListFmtInt_t217	2d9cd8	string of the settings list of C00375	mugen-1=2f64e8,mugen-2=2db858,eigou-1=304768,eigou-2=2f75e8
+Str_ListFmtFloat_t217	2d9ce8	string of the settings list of C00375	mugen-1=2f64f8,mugen-2=2db868,eigou-1=304778,eigou-2=2f75f8
+Str_ListFmtName_t217	2d9cf8	string of the settings list of C00375	mugen-1=2f6508,mugen-2=2db878,eigou-1=304788,eigou-2=2f7608
+Word_QuadGame_t217	-	the game object pointer of the point quads	mugen-1=2e8fbc,eigou-1=2f7070,eigou-2=2ea06c
+Word_QuadDrawParam_t217	-	draw parameter word	mugen-1=2eb580,eigou-1=2f9680,eigou-2=2ec640
+Word_QuadViews_t217	-	view table pointer	mugen-1=2d2b40,eigou-1=2e0bc0,eigou-2=2d3bc0
+Arr_QuadUvB4_t217	-	texture coordinates of C03087	mugen-1=301428,eigou-1=30fa30,eigou-2=302858
+Arr_QuadUvBC_t217	-	texture coordinates of C03157	mugen-1=301750,eigou-1=30fd58,eigou-2=302b80
+Arr_QuadUvB8_t217	-	texture coordinates of C03175	mugen-1=301840,eigou-1=30fe48,eigou-2=302c70
+Buf_SndVoiceWord_t217	2cdd80	0x30 words: the word of each voice (C04226)	mugen-1=2ea380,mugen-2=2cf880,eigou-1=2f8480,eigou-2=2eb440
+Word_ScreenOwner_t217	2cca6c	the object whose word +0x448 is the screen state (C06973)	mugen-2=2ce58c
+Word_ModelDrawParam_t217	2cef80	draw parameter word (C06973)	mugen-2=2d0a80
+Word_UnitTable_t217	2b6640	the object whose word +0xc is the unit table (C07004)	mugen-2=2b8140
+FsUserBuffer_t217	832448	the caller buffer of the ioctl (C05904)	mugen-1=54ff88,mugen-2=8340c8,eigou-1=55e808,eigou-2=551408
+FsRecordIndex_t217	2d25b8	current record index (C05904)	mugen-1=2eebb8,mugen-2=2d40b8,eigou-1=2fccb8,eigou-2=2efc78
+FsRecords_t217	833110	0x440 byte records (C05904)	mugen-1=550c50,mugen-2=834d90,eigou-1=55f4d0,eigou-2=5520d0
+Str_FsIoctlSema_t217	4e5b98	semaphore name (C05904)	mugen-1=503768,mugen-2=4e7838,eigou-1=511fd8,eigou-2=504bf8
+Arr_MapLineColors_t217	-	colours of the map line by unit kind (C02606)	mugen-1=300788,eigou-1=30ed28,eigou-2=301bb8

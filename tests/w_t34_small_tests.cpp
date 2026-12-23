@@ -456,6 +456,7 @@ namespace tests
             ::ga2::store<uint32_t>(e1 + 8, 0u);
             ::ga2::store<uint32_t>(e0 + 0x90, 0x11111111u);
             ::ga2::store<uint32_t>(e1 + 0x90, 0x22222222u);
+            ::ga2::abi::setScalarReg(ctx->r[5], 1u); // the index of vfn_5 is the native's 0, not what a1 held
             Game_ResetLodModelList_C02330(gptr<void>(self));
             GA2T_CHECK(::ga2::load<uint32_t>(self + scaleOff) == 0x40000000u);
             for (uint32_t e : {e0, e1})

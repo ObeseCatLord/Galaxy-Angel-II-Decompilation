@@ -162,7 +162,7 @@ int32_t Axl_CopyClumpMatTex_C04970(uint64_t self, gptr<void> src, gptr<void> hea
 // matrix +0x10 (the identity or the inverse of the frame's matrix, times the frame's transform +0x70; a frame given by the
 // item word uses whatever the scratch matrix at the frame base holds) and the identity at +0x50. Then the entries are linked
 // (+8, while the next one has a non-zero first word; a count of 0 makes that limit -1 as in the original) and every chain's
-// entries get the chain's length at +0xc. v0 = 1. Frame 0x90: scratch matrix +0, s0 .. s7 +0x40 .. +0x78, fp +0x80, ra +0x88.
+// entries get the chain's length at +0xc. v0 = 1, 0 without the chunk. Frame 0x90: scratch matrix +0, s0 .. s7 +0x40 .. +0x78, fp +0x80, ra +0x88.
 int32_t Axl_BuildClumpSkinEntries_C04991(gptr<void> self, gptr<void> src, gptr<void> heap)
 {
     constexpr uint32_t kGlobals = kData_Obj_SkinPlg_t161;
@@ -180,7 +180,7 @@ int32_t Axl_BuildClumpSkinEntries_C04991(gptr<void> self, gptr<void> src, gptr<v
     {
         store<uint32_t>(record, 0u);
         store<uint32_t>(record + 4u, 0u);
-        return 1;
+        return 0; // Axl_FindChunk's result, left in v0
     }
     uint32_t array;
     {

@@ -250,9 +250,9 @@ namespace tests
             wr(kData_GlobalEventClear_C03074_Second, 0x22222222);
             GA2T_CHECK(Game_ClearEventWords_C03074(1, 0x10000) == 0xFFFF);
             GA2T_CHECK(rd(kData_GlobalEventClear_C03074_First) == 0x11111111);
-            GA2T_CHECK(Game_ClearEventWords_C03074(0x100000002LL, 0xFFFF) == 0x00510000);
-            GA2T_CHECK(rd(kData_GlobalEventClear_C03074_First) == 0 && rd(kData_GlobalEventClear_C03074_Second) == 0x22222222);
-            wr(kData_GlobalEventClear_C03074_First, 0x11111111);
+            GA2T_CHECK(Game_ClearEventWords_C03074(0x100000002LL, 0xFFFF) == 0xFFFF);
+            GA2T_CHECK(rd(kData_GlobalEventClear_C03074_First) == 0x11111111 && rd(kData_GlobalEventClear_C03074_Second) == 0x22222222);
+            GA2T_CHECK(Game_ClearEventWords_C03074(0x100000001LL, 0xFFFF) == 0xFFFF);
             GA2T_CHECK(Game_ClearEventWords_C03074(1, 0xFFFF) == 0x00510000);
             GA2T_CHECK(rd(kData_GlobalEventClear_C03074_First) == 0 && rd(kData_GlobalEventClear_C03074_Second) == 0);
 #endif

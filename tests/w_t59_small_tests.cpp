@@ -228,6 +228,7 @@ namespace tests
             };
             // one entry in the list of the object at +8 of the element + 4's word: CLODModel_vfn_5(element + 4, 0) runs
             prepare();
+            ::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[5], 1u); // the index of vfn_5 is the native's 0, not what a1 held
             Game_ResetLodModelElement_C02343(gptr<void>(e));
             checkElement();
             GA2T_CHECK(w59(o0 + 0x50) == 0u && w59(o0 + 0x100) == 0u);
