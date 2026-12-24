@@ -73,6 +73,13 @@ void lookup(bool guest) {
     put32(description+state,43);
     put32(description+0x170,2);
     GA2T_CHECK(run(43)==0x12345678);
+    // Search across a hole, including the last usable slot but no further.
+    constexpr uint32_t slotsToRead=GA2_DISC_IS(EIGOU_1)?13u:7u;
+    put32(self+0x17c,0);
+    put32(self+0x17c+4*slotsToRead,owner);
+    GA2T_CHECK(run(42)==0);
+    put32(self+0x17c+4*(slotsToRead-1),owner);
+    GA2T_CHECK(run(42)==0x12345678);
     GA2T_CHECK(!guest || e.preserved());
 }
 #endif

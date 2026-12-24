@@ -6663,3 +6663,27 @@ Game_SelectSceneEntry_C01125	C01125	u32(gptr<void> self, i32 step)	game/w_t338_s
 Game_UpdateSceneFlags_C01344	C01344	void(gptr<void> self)	game/w_t338_scene.cpp	literal; update scene flags	
 Game_SetEventResource_C03578	C03578	void(gptr<void> unused, u32 key, u32 word, u64 suffix)	game/w_t338_scene.cpp	literal; set event resource	
 Game_ProcessStaffRollRequests_C04205	C04205	void(gptr<void> self)	game/w_t338_scene.cpp	literal; process staff roll requests	
+Game_ClaimCurrentSceneRecord_C06848	C06848	void(gptr<void> self, u64 value)	game/w_t340_scene.cpp	cleaned; forward nonnegative scene index
+Game_ClaimPostEffectSceneRecord_C01722	C01722	void(gptr<void> self, i64 index, u64 value)	game/w_t340_scene.cpp	cleaned; claim enabled scene record
+Game_CreateAdvEffect_C03407	C03407	gptr<void>(u64 key, u64 flags)	game/w_t340_effect.cpp	cleaned; create effect from resource
+Game_CreateModelEffect_C07194	C07194	gptr<void>(u64 key, u64 flags)	game/w_t340_effect.cpp	cleaned; create model effect from resource
+Game_ClassifySceneWord_C01674	C01674	u32(gptr<void> unused, i32 index)	game/w_t341_scene.cpp	cleaned; scene transition	
+Game_AdvanceVisiblePart_C01009	C01009	void(gptr<void> self)	game/w_t341_scene.cpp	cleaned; scene transition	
+Game_SelectPostEffect_C04044	C04044	u32(gptr<void> self, i64 kind, i64 key, i64 index)	game/w_t341_scene.cpp	cleaned; scene transition	
+C01236	C01236	u32()	game/w_t343_scene.cpp	cleaned; scene resource selection and interface transitions	
+C01678	C01678	void(gptr<void> self, i64 index)	game/w_t343_scene.cpp	cleaned; scene resource selection and interface transitions	
+C06814	C06814	void(gptr<void> self, i64 index)	game/w_t343_scene.cpp	cleaned; scene resource selection and interface transitions	
+C04051	C04051	void(gptr<void> self, gptr<void> object, i64 mode)	game/w_t343_scene.cpp	cleaned; scene resource selection and interface transitions	
+C01755	C01755	void(gptr<const char> path)	game/w_t342_game.cpp	cleaned	
+C02546	C02546	gptr<void>(u32 owner, u64 texture, u32 visible, u32 arg, u32 extra)	game/w_t342_game.cpp	cleaned	
+C03375	C03375	void(gptr<void> self, i32 index, u64 rectangle)	game/w_t342_game.cpp	cleaned	
+C06763	C06763	void(gptr<void> self)	game/w_t342_game.cpp	cleaned	
+Game_UpdateSceneComponents_C01643	C01643	void(gptr<void> self)	game/w_t345_scene.cpp	literal; scene component updates
+Game_LoadSceneNamedRecords_C04086	C04086	void(gptr<void> self)	game/w_t345_records.cpp	literal; scene record loading
+Game_UpdateSelectionIndicators_C03190	C03190	void(gptr<void> self, i32 group, i32 index, i32 x, i32 y)	game/w_t345_indicators.cpp	literal; selection indicator layout
+Game_TransformAndRenderModel_C03914	C03914	void(gptr<void> self, gptr<void> basis)	game/w_t345_model.cpp	literal; model transform and rendering
+Game_AdvanceCollisionEffect_C06844	C06844	void(f32 delta, f32 value, gptr<void> info, gptr<void> self)	game/w_t341_effect.cpp	cleaned; advance collision effect with VU direction and state dispatch	
+C01150	C01150	void(f32 dt, gptr<void> self)	game/w_t344_scene.cpp	cleaned; scene stack and fades	
+C02310	C02310	void(f32 dt, gptr<void> self)	game/w_t344_lists.cpp	cleaned; CG list transitions	
+C06941	C06941	void(f32 dt, gptr<void> self)	game/w_t344_lists.cpp	cleaned; model list transitions	
+C07023	C07023	void(f32 dt, gptr<void> self)	game/w_t344_camera.cpp	cleaned; cursor actions	

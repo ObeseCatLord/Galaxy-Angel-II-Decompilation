@@ -164,5 +164,8 @@ int main()
     if (only)
         std::printf("ga2d_tests: GA2T_ONLY=%s (partial run)\n", only);
     std::printf("ga2d_tests: %d checks, %d failed\n", ga2test::counters().checks, ga2test::counters().failures);
+    // Some registered suites report failures through GA2T_CHECK alone.
+    if (ga2test::counters().failures)
+        return 1;
     return failed ? 1 : 0;
 }

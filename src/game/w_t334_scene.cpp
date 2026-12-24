@@ -55,15 +55,16 @@ uint32_t C01675(gptr<void> self,uint64_t key) {
     w114::save(f,0,16); w114::save(f,8,17); w114::save(f,0x10,18);
     w114::save(f,0x18,19); w114::save(f,0x20,31);
 #if GA2_DISC_IS(EIGOU_1)
-    constexpr uint32_t state=0x760, limit=14, words=0x30b788;
+    constexpr uint32_t state=0x760, limit=13, words=0x30b788;
 #elif GA2_DISC_IS(MUGEN_1)
-    constexpr uint32_t state=0x680, limit=8, words=0x2fd1a8;
+    constexpr uint32_t state=0x680, limit=7, words=0x2fd1a8;
 #else
-    constexpr uint32_t state=0x680, limit=8, words=0x2fe5d8;
+    constexpr uint32_t state=0x680, limit=7, words=0x2fe5d8;
 #endif
+    // The original starts its loop counter at one and skips null slots.
     for(uint32_t i=0;i<limit;++i) {
         const uint32_t entry=load<uint32_t>(self.addr+0x17c+4*i);
-        if(!entry) return 0;
+        if(!entry) continue;
         if(signed334(load<uint32_t>(entry+state))!=key) continue;
         const uint32_t index=load<uint32_t>(entry+0x170);
         if(index-1u>=6u) return 2;
