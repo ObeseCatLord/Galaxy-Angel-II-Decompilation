@@ -6871,3 +6871,27 @@ C06764	C06764	void(gptr<void> self, f32 dt)	game/w_t389_scene.cpp	cleaned; updat
 C07200	C07200	void(gptr<void> self, gptr<void> records)	game/w_t389_scene.cpp	cleaned; apply panel records
 C01029	C01029	void(gptr<void> self)	game/w_t389_scene.cpp	cleaned; apply scene configuration
 C03755	C03755	u32(gptr<void> self, u64 unused, u64 pending, u64 opcode, i64 count, gptr<const u32> words)	game/w_t389_event.cpp	cleaned; request event resources and transition panels
+CUnitCrest::vfn_2	C01966	void(gptr<void> self, f32 dt)	game/w_t394_unit.cpp	cleaned; update unit crest
+C01321	C01321	void(gptr<void> self, f32 dt)	game/w_t394_scene.cpp	cleaned; number-display scene state update
+C03592	C03592	void(gptr<void> self, i64 force, i64 immediate)	game/w_t394_event.cpp	cleaned; update event interface visibility and timing
+C02164	C02164	void(f32 dt, gptr<void> self)	game/w_t394_emitter.cpp	cleaned; assign targets and update emitters
+C01687	C01687	void(gptr<void> self, f32 dt)	game/w_t395_small.cpp	cleaned; advance state after event update
+C02061	C02061	void(f32 time, gptr<void> self, gptr<void> target)	game/w_t395_small.cpp	cleaned; forward paired update
+C03766	C03766	u32(gptr<void> self, u64 unused, u64 mode, i64 opcode, i64 count, gptr<const u32> words)	game/w_t395_event.cpp	cleaned; decode event command records
+C03974	C03974	void(gptr<void> records, u64 skipBgm)	game/w_t395_event.cpp	cleaned; apply event scene records
+C02053	C02053	i32(gptr<void> self)	game/w_t396_unit.cpp	cleaned; request target with range check
+C02078	C02078	void(f32 time, f32 dt, gptr<void> target, gptr<void> self)	game/w_t396_unit.cpp	cleaned; directional test wrapper
+CUnitEnemy::vfn_2	C02132	void(gptr<void> self, f32 dt)	game/w_t396_unit.cpp	cleaned; enemy aim and base unit update
+CEnemyUnitModel::vfn_4	C02334	void(gptr<void> self, f32 dt)	game/w_t396_model.cpp	cleaned; update enemy model and attachments
+CUnitEnemy::vfn_4	C06882	void(gptr<void> self, f32 dt)	game/w_t397_enemy.cpp	cleaned; enemy state and steering update
+C07133	C07133	void(u64 first, u64 reference, i32 selector, gptr<void> sprite, gptr<void> glyphs)	game/w_t397_digits.cpp	cleaned; select scene value digit and draw sprite
+C02762	C02762	void(u64 first, u64 reference, i32 selector, gptr<void> sprite, gptr<void> glyphs)	game/w_t397_digits.cpp	cleaned; select scene value digit and draw sprite
+AdvMode::CEyeCatch::vfn_2	C03673	void(gptr<void> self, f32 dt)	game/w_t397_eyecatch.cpp	cleaned; update eye-catch state and effects
+CUnitCrest::vfn_4	C01954	void(gptr<void> self, f32 dt)	game/w_t398_crest.cpp	cleaned; dispatch active unit update and animation state
+CUnitCrest::vfn_8	C01956	void(gptr<void> self, f32 dt)	game/w_t398_crest.cpp	cleaned; update target distance and animation
+CScene_Slg::vfn_2	C01235	void(gptr<void> self)	game/w_t398_slg.cpp	cleaned; select scene transition
+CScene_Title::vfn_2	C01008	void(gptr<void> self, f32 dt)	game/w_t398_title.cpp	cleaned; update title scene states
+C02650	C02650	void(u64 unused0, u64 unused1, u64 unused2, gptr<void> sprite, gptr<void> owner)	game/w_t399_sprite.cpp	cleaned; adjust and draw sprite	
+C02527	C02527	void(gptr<void> self)	game/w_t399_voice.cpp	cleaned; update voice report visibility	
+C01882	C01882	void(f32 dt, gptr<void> self)	game/w_t399_tbox.cpp	cleaned; update text box selection and fade	
+C02559	C02559	void(gptr<void> self, f32 dt)	game/w_t399_map.cpp	cleaned; update tactical map selection and view
