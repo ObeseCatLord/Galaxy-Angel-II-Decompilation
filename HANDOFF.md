@@ -4,10 +4,10 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 72
+## In progress — wave 73
 
-Wave 71 passed offline on 2026-12-24. There are 981 functions left. The next gameplay batch is at 100%.
-Wave 72 draws from t287, t288, and t290 through t292.
+Wave 72 passed offline on 2026-12-24. There are 952 functions left. The next gameplay batch is at 100%.
+Wave 73 draws from t293 through t297.
 Two nonlocal transfers C05539 and C05540 remain open.
 The controller hold list still serves the private comparison adapter.
 
@@ -77,6 +77,15 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 72 adds 29 routines from t287, t288 and t290 through t292. All 112 applicable function and
+disc pairs ran against the original code, with 2,166 checks on each path and no interrupted suites.
+Tests exercise menu effects, controller packets, record insertion, handle selection and unit dispatch.
+The offset-shot checks distinguish the position from the direction. Turning shots interpolate using
+elapsed time with the correct duration address on Eigou 1.
+The full offline suite passed 31,849,360 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 71 adds 29 routines from t283 through t286 and t289, including model collection constructors,
 placed shots, common requests, controller setup and SDK initialization. All 114 applicable function
@@ -2543,10 +2552,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 6399 of 7380 (86.71%) |
-| Native code bytes | 67.98% |
+| Native functions | 6428 of 7380 (87.10%) |
+| Native code bytes | 68.53% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w71 (t283 through t286 and t289, model collections, placed shots, common requests, controller setup and SDK initialization), 2026-12-24 |
+| Last merged wave | w72 (t287, t288 and t290 through t292, menu effects, controller polling, record insertion, model dispatch, shot movement and unit operations), 2026-12-24 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

@@ -6398,3 +6398,32 @@ Common_CancelNamedFile_C00728	C00728	u32(gptr<void> cache, gptr<const char> name
 Common_ReleaseScreamBank_C00787	C00787	void(gptr<void> bank, u64 flags)	common/w_t286_common.cpp	literal; release a Scream bank	
 Common_InitControllerPads_C00630	C00630	void()	common/w_t286_common.cpp	literal; initialize controller pads	
 Common_InitControllerPads_C06695	C06695	void()	common/w_t286_common.cpp	literal; initialize controller pads and slots	
+Game_CreateTimedEffectsForList_C01938	C01938	void(gptr<void> self, gptr<void> source, f32 x, f32 y)	game/w_t287_game.cpp	literal: create timed effects for matching list entries	
+Game_EmitIndexedCollisionEffect_C02055	C02055	void(gptr<void> self, gptr<void> index)	game/w_t287_game.cpp	literal: dispatch indexed collision effect	
+Game_CreateMappedModelEffect_C02462	C02462	gptr<void>(gptr<void> matrix, u32 word, gptr<void> parent, u32 tag, f32 min, f32 max)	game/w_t287_game.cpp	literal: map word to model effect index	
+Game_CreateTransformedBudgetEffect_C06938	C06938	void(gptr<void> source, gptr<void> owner)	game/w_t287_game.cpp	literal: transform and create budget effect	
+Game_UpdateMovingEffect_C02019	C02019	void(gptr<void> self, f32 dt)	game/w_t287_game.cpp	literal: advance moving effect	
+CSnapMenu_vfn_2	C01475	void(gptr<void> self, f32 dt)	game/w_t287_game.cpp	literal: update snap menu	
+Game_AdvanceModelCollectionEffect_C02068	C02068	void(gptr<void> self, f32 dt)	game/w_t288_game.cpp	literal; descriptive name
+Game_SetPostEffectRecord_C01358	C01358	void(gptr<void> self, u32 a, u32 b, u32 c)	game/w_t288_game.cpp	literal; descriptive name
+Game_UpdatePostEffectWhenReady_C01361	C01361	void(gptr<void> self)	game/w_t288_game.cpp	literal; descriptive name
+CScene_Slg::vfn_4	C01242	void(gptr<void> self, u64 mode)	game/w_t288_game.cpp	literal; descriptive name
+Game_SetInterfaceSceneReordered_C04065	C04065	void(gptr<void> object, u64 mode, gptr<void> self)	game/w_t288_game.cpp	literal; descriptive name
+Axl_PollPadSlot_C05007	C05007	gptr<void>(u64 port, u64 slot)	axl/w_t290_pad.cpp	cleaned; advance controller slot negotiation
+Common_VectorFillInsert11C_C06196	C06196	void(gptr<void> self, u64 position, u64 count, gptr<const void> value)	common/w_t290_vector.cpp	cleaned; insert repeated records in repalloc vector
+Game_MoveModelSlot_C01649	C01649	void(gptr<void> self, i32 index, u64 active)	game/w_t291_models.cpp	literal; Move and initialize the indexed model slot.	
+Game_MoveModelSlot_C06805	C06805	void(gptr<void> self, i32 index, u64 active)	game/w_t291_models.cpp	literal; Move the indexed model between lists.	
+Game_MoveModelSlot_C07291	C07291	void(gptr<void> self, i32 index, u64 active)	game/w_t291_models.cpp	literal; Move the indexed model between lists.	
+Game_DispatchModelState_C02562	C02562	void(gptr<void> self, gptr<void> other, u64 mode)	game/w_t291_models.cpp	literal; Dispatch a model state transition.	
+Game_DispatchModelUpdate_C02698	C02698	void(gptr<void> self, gptr<void> other, u64 mode)	game/w_t291_models.cpp	literal; Update the selected model and its virtual callback.	
+Game_DispatchRaState_C03947	C03947	void(gptr<void> self, gptr<void> other, u64 mode)	game/w_t291_models.cpp	literal; Dispatch handle state and search the handle list.	
+Game_CreateRotatedParamTask_C02248	C02248	void(gptr<void> src, gptr<void> parent)	game/w_t291_models.cpp	literal; Rotate and scale the position for a parameter task.	
+Game_StepModelCollision_C02114	C02114	void(gptr<void> self, f32 dt)	game/w_t291_models.cpp	literal; Step model collision and invoke the adjusted callback.	
+Game_FinishOffsetShot_C06873	C06873	void(gptr<void> self)	game/w_t292_state.cpp	literal; finish offset shot	
+Game_RequestOffsetState_C02031	C02031	void(f32 dt, gptr<void> self, u32 value)	game/w_t292_state.cpp	literal; request offset state	
+Game_CreateIndexedPair_C03068	C03068	gptr<void>(gptr<void> parent, u64 word, gptr<void> matrix)	game/w_t292_state.cpp	literal; forward indexed pair	
+CUnitFriend::vfn_8	C02121	void(gptr<void> self)	game/w_t292_state.cpp	literal; RTTI virtual method	
+Game_StepRandomBurst_C02424	C02424	void(f32 dt, gptr<void> self)	game/w_t292_burst.cpp	literal; emit timed random burst	
+Game_UpdateTurningModel_C03044	C03044	void(f32 dt, gptr<void> self)	game/w_t292_turn.cpp	literal; rotate and steer model	
+Game_StartOffsetShot_C02017	C02017	void(f32 dt, gptr<void> self)	game/w_t292_start.cpp	literal; initialize offset shot	
+Game_DispatchUnitOperation_C07302	C07302	u64(gptr<void> unit, gptr<void> self)	game/w_t292_dispatch.cpp	literal; dispatch indexed unit operation	
