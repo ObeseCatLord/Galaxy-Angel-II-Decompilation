@@ -6819,7 +6819,55 @@ C01925	C01925	void(gptr<void> self)	game/w_t380_scene.cpp	cleaned; submit select
 CUnit::vfn_4	C02140	void(gptr<void> self, f32 dt)	game/w_t380_scene.cpp	cleaned; dispatch unit state	
 C07198	C07198	void(gptr<void> self, i64 index, i32 type, u64 key, u64 flags, i32 order)	game/w_t380_scene.cpp	cleaned; select and order effect slots	
 C02139	C02139	void(gptr<void> self, f32 dt)	game/w_t380_unit.cpp	literal; unit update	
+C01119	C01119	void(gptr<void> self, f32 dt)	game/w_t383_texture.cpp	cleaned; update texture view
+C03758	C03758	u32(gptr<void> self, u64 unused, u64 flag, i64 mode, gptr<i32> args)	game/w_t383_event.cpp	cleaned; event resource transition
+C03224	C03224	u32(gptr<void> self, gptr<const char> prefix, gptr<const char> path)	game/w_t383_records.cpp	cleaned; load resource index
+C01320	C01320	void(gptr<void> self)	game/w_t383_scene.cpp	cleaned; select scene CG references
+C03763	C03763	u32(gptr<void> self, u64 unused, i64 poll, i64 count, gptr<u32> args)	game/w_t384_event.cpp	cleaned	
+C01319	C01319	void(gptr<void> self, f32 dt)	game/w_t384_scene.cpp	cleaned	
+C03977	C03977	void(gptr<void> out)	game/w_t384_summary.cpp	cleaned	
+C01124	C01124	u32(gptr<void> self, i64 step)	game/w_t384_navigation.cpp	cleaned	
+C06727	C06727	void(gptr<void> self)	game/w_t385_settings.cpp	cleaned; sound settings update
+C01123	C01123	u32(gptr<void> self)	game/w_t385_scene.cpp	cleaned; select available scene entry
+C03979	C03979	void(gptr<void> out)	game/w_t385_summary.cpp	cleaned; populate event summary
+C03642	C03642	void(gptr<void> self)	game/w_t385_history.cpp	cleaned; history sound selection
+C02163	C02163	void(gptr<void> self, gptr<void> source, gptr<void> emitter, gptr<void> config, f32 value, f32 dt)	game/w_t386_emitter.cpp	cleaned; emitter range and cooldown	
+C07220	C07220	void(gptr<void> self, u64 mode, gptr<const char> text)	game/w_t386_events.cpp	cleaned; event text command	
+C03778	C03778	void(gptr<void> self, u64 mode, gptr<const char> text)	game/w_t386_events.cpp	cleaned; event text command	
+C06766	C06766	void(gptr<void> self)	game/w_t386_scene.cpp	cleaned; configure scene CG references	
 C01005	C01005	void(gptr<void> self)	game/w_t381_scene.cpp	cleaned; initialize title scene
 C03761	C03761	i32(gptr<void> self, u64 unused, u64 flag, i64 count, gptr<u32> params)	game/w_t381_scene.cpp	cleaned; apply BGM command
 C06861	C06861	void(gptr<void> self)	game/w_t381_scene.cpp	cleaned; construct crest unit
 C01646	C01646	void(gptr<void> self, f32 dt)	game/w_t381_update.cpp	cleaned; update scene, camera, records and events
+C01258	C01258	void(gptr<void> self)	game/w_t382_scene.cpp	cleaned; initialize scene and apply sound settings	
+C03420	C03420	void(gptr<void> self, i64 index, u64 type, u64 key, u64 flags, i32 order)	game/w_t382_scene.cpp	cleaned; select and order effect slots	
+C03775	C03775	u32(gptr<void> self, u64 unused, u64 retain, i64 count, gptr<i32> args, gptr<i32> result)	game/w_t382_scene.cpp	cleaned; update event selection and input	
+C06736	C06736	void(gptr<void> self, gptr<const char> path)	game/w_t382_loader.cpp	cleaned; load index resource lists	
+C02160	C02160	void(gptr<void> self, gptr<void> owner, gptr<void> config, gptr<void> source)	game/w_t387_direction.cpp	cleaned; direction-gated vector effect
+C02162	C02162	void(f32 value, f32 elapsed, gptr<void> self, gptr<void> owner, gptr<void> config, gptr<void> source)	game/w_t387_direction.cpp	cleaned; direction-gated model effect
+C01921	C01921	void(gptr<void> self, u64 flag)	game/w_t387_dispatch.cpp	cleaned; dispatch effect records
+C03933	C03933	void()	game/w_t387_settings.cpp	cleaned; load event display settings
+CUnit::vfn_2	C01929	void(gptr<void> self, f32 dt)	game/w_t388_unit.cpp	cleaned; unit update dispatch	
+C02161	C02161	void(gptr<void> self, gptr<void> source, gptr<void> emitter, gptr<void> config)	game/w_t388_unit.cpp	cleaned; directional emitter	
+C03572	C03572	u32(gptr<void> self, u32 type, u32 key)	game/w_t388_events.cpp	cleaned; update event resources	
+C03765	C03765	u32(gptr<void> self, u64 mode, gptr<void> entries, i64 count, u64 flags)	game/w_t388_events.cpp	cleaned; update event resources	
+C03378	C03378	void(gptr<void> self, gptr<void> records)	game/w_t390_models.cpp	cleaned	
+C03425	C03425	void(gptr<void> self, gptr<void> records)	game/w_t390_panels.cpp	cleaned	
+C06842	C06842	void(gptr<void> self, u64 alternate)	game/w_t390_unit.cpp	cleaned	
+C06724	C06724	void(gptr<void> self, f32 dt)	game/w_t390_fade.cpp	cleaned	
+C01345	C01345	void()	game/w_t391_flags.cpp	cleaned; copy scene bits
+C03825	C03825	u32(u64 unused0, u64 unused1, u64 unused2, i64 count, gptr<u32> args)	game/w_t391_flags.cpp	cleaned; update scene event flags
+C01233	C01233	void(gptr<void> self)	game/w_t391_scene.cpp	cleaned; initialize scene manager
+C06722	C06722	void(gptr<void> self, f32 dt)	game/w_t391_scene.cpp	cleaned; fade state and input
+C03568	C03568	void(gptr<void> self, gptr<void> entries)	game/w_t392_game.cpp	cleaned; apply packed text entries
+C06874	C06874	void(gptr<void> self)	game/w_t392_game.cpp	cleaned; initialize OCSharp state
+C03926	C03926	i32(gptr<void> self, u32 handle)	game/w_t392_game.cpp	cleaned; allocate render slot
+C03826	C03826	u32(u64 a0, u64 a1, u64 a2, u64 count, gptr<const u32> index, gptr<u32> out)	game/w_t392_game.cpp	cleaned; decode scene flags
+C01152	C01152	void(gptr<void> self)	game/w_t393_game.cpp	cleaned; initialize scene sound settings	
+C01455	C01455	void(gptr<void> self)	game/w_t393_game.cpp	cleaned; initialize tutorial sound settings	
+C06877	C06877	void(gptr<void> self)	game/w_t393_game.cpp	cleaned; construct OCLucky unit	
+C02965	C02965	u64(gptr<void> self, i64 index, u64 arg2, u64 arg3)	game/w_t393_game.cpp	cleaned; select target overlay	
+C06764	C06764	void(gptr<void> self, f32 dt)	game/w_t389_scene.cpp	cleaned; update timed selection
+C07200	C07200	void(gptr<void> self, gptr<void> records)	game/w_t389_scene.cpp	cleaned; apply panel records
+C01029	C01029	void(gptr<void> self)	game/w_t389_scene.cpp	cleaned; apply scene configuration
+C03755	C03755	u32(gptr<void> self, u64 unused, u64 pending, u64 opcode, i64 count, gptr<const u32> words)	game/w_t389_event.cpp	cleaned; request event resources and transition panels

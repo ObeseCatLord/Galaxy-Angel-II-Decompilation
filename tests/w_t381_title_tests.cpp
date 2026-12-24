@@ -14,7 +14,7 @@ namespace tests {
 namespace {
 using namespace t194test;
 using ::ga2::gptr;
-constexpr uint32_t title=0x900000, galaxy=0x910000, scene=0x920000;
+constexpr uint32_t title=0xb00000, galaxy=0xb10000, scene=0xb20000;
 constexpr uint32_t sound=0xa00000, stereo=0xa10000, pad=0xa20000, movie=0xa30000;
 constexpr uint32_t send=0xa40000, records=0xa42000;
 void title381(bool guest)
@@ -68,6 +68,7 @@ void title381(bool guest)
     GA2T_CHECK(half(at)==0x37 && half(at+2)==4 && get32(at+4)==34); at+=8;
     for(uint32_t i=0;i<15;++i,at+=12)
         GA2T_CHECK(half(at)==6 && half(at+2)==8 && get32(at+4)==i && get32(at+8)==512);
+    GA2T_CHECK(get32(sound)==1 && get32(stereo)==1);
     GA2T_CHECK(half(kData_Tab_GroupVolumeLeft_t198)==614 && half(kData_Tab_GroupVolumeRight_t198)==614);
     GA2T_CHECK(half(kData_Tab_GroupVolumeLeft_t198+2)==2048 && half(kData_Tab_GroupVolumeRight_t198+2)==2048);
     GA2T_CHECK(get32(movie+8)==8191 && get32(pad+8)==1);
