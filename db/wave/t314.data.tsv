@@ -1,0 +1,5 @@
+name	zettai_addr	note	override
+Path01407	2de958	Index path for C01407	mugen-1=2fb4b8,mugen-2=2e0508,eigou-1=3098a8,eigou-2=2fc8d8
+Count03359	2cd9c4	Background model count	mugen-1=2e9ff4,mugen-2=2cf4e4,eigou-1=2f80e4,eigou-2=2eb0a4
+Table03359	2cd9c8	Background model table pointer	mugen-1=2e9ff8,mugen-2=2cf4e8,eigou-1=2f80e8,eigou-2=2eb0a8
+Idx389	2e59f0	First section format of C03889	mugen-1=3030f0,mugen-2=2e7690,eigou-1=311930,eigou-2=304570

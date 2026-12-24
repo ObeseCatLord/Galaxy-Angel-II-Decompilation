@@ -6527,3 +6527,37 @@ C00510	C00510	u32(gptr<u32> self, gptr<const char> path)	common/w_t309_common.cp
 C00522	C00522	gptr<void>(gptr<const char> path, gptr<const char> name)	common/w_t309_common.cpp	literal; find or load named texture	
 C00784	C00784	void(gptr<void> self, u64 arg, u32 index)	common/w_t309_common.cpp	literal; process bank completion	
 C04478	C04478	gptr<void>(gptr<const char> path)	common/w_t309_common.cpp	literal; allocate and read a file	
+C00191	C00191	gptr<void>(gptr<const char> path, u64 suffix)	common/w_t312_common.cpp	literal; Load or retain a named texture from an AGI path
+C00252	C00252	u32(gptr<void> self, gptr<const char> prefix, gptr<const char> path, u64 async)	common/w_t312_common.cpp	literal; Read an index using a path and suffix
+C00727	C00727	gptr<void>(gptr<void> heap, gptr<const char> name, u64 async, gptr<void> allocHeap, u64 user)	common/w_t312_common.cpp	literal; Copy cached entry data to a new allocation
+C00735	C00735	u32(gptr<void> heap, gptr<const char> name, u64 async, u64 user, u32 queued, u64 unused, u64 callback, u64 arg9, u32 arg10)	common/w_t312_common.cpp	literal; Request a cache entry with mode zero
+Game_QueueModelPair_C01837	C01837	void(gptr<void> self, i32 group, u64 target)	game/w_t313_game.cpp	literal; queue the two model entries subject to priority and distance	
+Game_ResetModelPair_C01846	C01846	void(gptr<void> self)	game/w_t313_game.cpp	literal; reset the matrix and queue pending entries	
+Game_RequestAdvResource_C03545	C03545	void(gptr<void> self, i64 id)	game/w_t313_game.cpp	literal; request an adventure resource by section entry	
+Game_LoadPaletteTriples_C03684	C03684	void(gptr<void> supplied)	game/w_t313_game.cpp	literal; load palette triples from the index reader	
+Game_InitRamblingRender_C03912	C03912	void(gptr<void> self, u32 arg1, u32 arg2)	game/w_t313_game.cpp	literal; initialize the rambling render objects	
+C00736	C00736	void(gptr<void> heap, gptr<const char> name, u64 async, u64 user, u64 queued, u64 unused, u64 callback, u32 arg9, u32 arg10)	common/w_t315_common.cpp	literal; resolved cache request	
+C00791	C00791	void(gptr<void> self)	common/w_t315_common.cpp	literal; stop bank and load pending request	
+C00927	C00927	void(gptr<void> self, gptr<const char> path)	common/w_t315_common.cpp	cleaned; load indexed 20-byte records	
+C06717	C06717	void(gptr<void> self, gptr<const char> path)	common/w_t315_common.cpp	cleaned; load indexed 16-byte records	
+Game_LoadInitSection_C01243	C01243	void(u64 a0, u64 a1)	game/w_t310_sections.cpp	literal; format and cache init section	
+Game_LoadTextureSection_C01249	C01249	void(u64 a0, u64 a1)	game/w_t310_sections.cpp	literal; format and cache texture section	
+Game_LoadRollText_C04198	C04198	void(gptr<void> self, gptr<const char> path)	game/w_t310_sections.cpp	literal; load and parse staff roll text	
+Game_ChangeEventSelection_C07316	C07316	u32(gptr<void> self, u64 unused, i64 direction, i64 count, gptr<i32> range, gptr<i32> out)	game/w_t310_selection.cpp	literal; change event selection and colors
+Game_UpdateViewShake_C06981	C06981	void(f32 dt, gptr<void> self)	game/w_t310_shake.cpp	literal; update view shake
+Game_UpdateViewShake_C02406	C02406	void(f32 dt, gptr<void> self)	game/w_t310_shake.cpp	literal; update view shake
+Game_UpdateMapViewCamera_C02580	C02580	void(f32 dt, gptr<void> self)	game/w_t310_camera.cpp	literal; CMapViewCamera virtual slot 2, from vtable	
+Game_InitSlgManager_C01641	C01641	void(gptr<void> self, u32 arg1, u32 arg2)	game/w_t310_slghub.cpp	literal; constructs and registers the SLG manager
+CScene_Movie::vfn_2	C01391	void(gptr<void> self)	game/w_t311_scene.cpp	literal: advance movie scene	
+Game_SeekStreamIfListKey_C02782	C02782	u32(gptr<u32> self)	game/w_t311_scene.cpp	literal: seek when list key exists	
+CSLGRearViewManager::vfn_4	C02622	void(gptr<void> self)	game/w_t311_rear.cpp	cleaned: rear view manager update	
+Game_UpdateInterfaceEventMode_C03699	C03699	void(gptr<void> self)	game/w_t311_interface.cpp	literal: interface event state transitions	
+COmakeTopPage::vfn_2	C01103	void(gptr<void> self)	game/w_t311_omake.cpp	literal: top page input transitions	
+Game_UpdateCollisionEffect_C02545	C02545	void(f32 seconds, gptr<void> self)	game/w_t311_effect.cpp	literal: collision effect state update	
+Game_DrawCollisionEffect_C02544	C02544	void(u64 a0, u64 a1, u64 a2, gptr<void> sprite, gptr<void> owner)	game/w_t311_draw.cpp	literal: collision sprite passes	
+CCameraViewCamera::vfn_2	C02707	void(f32 delta, gptr<void> self)	game/w_t311_camera.cpp	literal: camera input and transition update	
+C01407	C01407	u32(gptr<void> self)	game/w_t314_game.cpp	literal; release and load index	
+C03359	C03359	void(gptr<void> self, i64 index)	game/w_t314_game.cpp	literal; clone indexed background clump	
+C03889	C03889	u32(gptr<void> self, gptr<const char> path)	game/w_t314_routes.cpp	literal; load navigation records	
+C03888	C03888	u32(gptr<void> self, gptr<const char> path)	game/w_t314_routes.cpp	literal; load indexed banks	
+C04105	C04105	u32(gptr<void> self, gptr<const char> path)	game/w_t314_conditions.cpp	literal; load condition records	

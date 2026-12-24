@@ -4,10 +4,10 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 76
+## In progress — wave 77
 
-Wave 75 passed offline on 2026-12-24. There are 852 functions left. The next gameplay batch is at 100%.
-Wave 76 draws from t310 through t315.
+Wave 76 passed offline on 2026-12-24. There are 818 functions left. The next gameplay batch is at 100%.
+Wave 77 draws from t316 through t321.
 Two nonlocal transfers C05539 and C05540 remain open.
 The controller hold list still serves the private comparison adapter.
 
@@ -77,6 +77,15 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 76 adds 34 routines from t310 through t315. All 157 applicable function and disc pairs ran
+against the original code, with 3,136 checks on each side and no interrupted suites or stand-in runtime.
+Coverage includes the staff roll, camera and movie scenes, model queues, palette parsing, event
+conditions, cache and bank handling. All five discs passed both insertion and shrinking of condition
+vectors. The private comparison build now uses the stock-size test registry for high text addresses.
+The full offline suite passed 31,859,450 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 75 adds 31 routines from t305 through t309. All 139 applicable function and disc pairs ran
 against the original code with 1,656 checks on each side, no interrupted suites and no stand-in runtime.
@@ -2579,10 +2588,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 6528 of 7380 (88.46%) |
-| Native code bytes | 70.15% |
+| Native functions | 6562 of 7380 (88.92%) |
+| Native code bytes | 71.45% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w75 (t305 through t309, cache management, event dispatch, texture loading, model and movie startup), 2026-12-24 |
+| Last merged wave | w76 (t310 through t315, camera and scene updates, staff roll, model queues, event conditions, textures and banks), 2026-12-24 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
