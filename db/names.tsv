@@ -6797,5 +6797,29 @@ C03212	C03212	u32(gptr<void> dest, gptr<const char> prefix, gptr<const char> pat
 C04134	C04134	void(gptr<void> self, u64 value)	game/w_t373_resources.cpp	cleaned; indexed names and event effects	
 C03393	C03393	void(gptr<void> self, u64 rectangle)	game/w_t373_resources.cpp	cleaned; indexed names and event effects	
 C03411	C03411	void(gptr<void> self, i64 flags, i64 key)	game/w_t373_resources.cpp	cleaned; indexed names and event effects	
+C06849	C06849	void(gptr<void> self)	game/w_t376_scene.cpp	cleaned; update scene slot	
+C01945	C01945	void(gptr<void> self)	game/w_t376_scene.cpp	cleaned; update scene slot	
+C02170	C02170	void(gptr<void> self, f32 dt)	game/w_t376_scene.cpp	cleaned; steer around scene boundary	
+C01961	C01961	void(gptr<void> self, f32 dt)	game/w_t376_scene.cpp	cleaned; advance target ticks	
+C01347	C01347	void(gptr<void> self)	game/w_t379_scene.cpp	cleaned; scene settings and cache
+C02685	C02685	gptr<void>(gptr<CIdxRead> reader)	game/w_t379_scene.cpp	cleaned; scene settings and cache
+C07026	C07026	gptr<void>(gptr<CIdxRead> reader)	game/w_t379_scene.cpp	cleaned; scene settings and cache
+C03409	C03409	void(gptr<void> self, u32 value, i64 mode, u64 key, u64 resource, u64 flags)	game/w_t379_scene.cpp	cleaned; scene settings and cache
 C02190	C02190	void(gptr<void> self)	game/w_t374_hud.cpp	cleaned; scene HUD projection and list updates	
 Game_UpdateSceneMarker_C06902	C06902	void(gptr<void> self)	game/w_t375_cgscene.cpp	cleaned; project and animate scene CG lists
+C02766	C02766	gptr<void>()	game/w_t377_scene.cpp	cleaned; scene resource and interface state
+C02535	C02535	void(gptr<void> self, gptr<u32> paths, i64 count)	game/w_t377_scene.cpp	cleaned; scene resource and interface state
+C03384	C03384	void(gptr<void> self, u64 enabled)	game/w_t377_scene.cpp	cleaned; scene resource and interface state
+C03932	C03932	u32(gptr<void> self, i64 advance)	game/w_t377_scene.cpp	cleaned; select scene interface page
+C02290	C02290	void(gptr<void> self, gptr<const char> path)	game/w_t378_flow.cpp	cleaned; conditional texture reference	
+C02533	C02533	void(gptr<void> self, gptr<const char> path)	game/w_t378_flow.cpp	cleaned; texture reference	
+C07313	C07313	void(gptr<void> self, u64 tableIndex, u64 key)	game/w_t378_flow.cpp	cleaned; effect transition	
+C03260	C03260	void(gptr<void> self, gptr<const char> prefix, gptr<const char> path)	game/w_t378_flow.cpp	cleaned; load chapter flow sections	
+C01925	C01925	void(gptr<void> self)	game/w_t380_scene.cpp	cleaned; submit selected post effect record	
+CUnit::vfn_4	C02140	void(gptr<void> self, f32 dt)	game/w_t380_scene.cpp	cleaned; dispatch unit state	
+C07198	C07198	void(gptr<void> self, i64 index, i32 type, u64 key, u64 flags, i32 order)	game/w_t380_scene.cpp	cleaned; select and order effect slots	
+C02139	C02139	void(gptr<void> self, f32 dt)	game/w_t380_unit.cpp	literal; unit update	
+C01005	C01005	void(gptr<void> self)	game/w_t381_scene.cpp	cleaned; initialize title scene
+C03761	C03761	i32(gptr<void> self, u64 unused, u64 flag, i64 count, gptr<u32> params)	game/w_t381_scene.cpp	cleaned; apply BGM command
+C06861	C06861	void(gptr<void> self)	game/w_t381_scene.cpp	cleaned; construct crest unit
+C01646	C01646	void(gptr<void> self, f32 dt)	game/w_t381_update.cpp	cleaned; update scene, camera, records and events
