@@ -4,11 +4,12 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 65
+## In progress — wave 68
 
-Wave 64 passed offline on 2026-12-24. There are 1,144 functions left. The next gameplay batch is at 100%.
-The next six slices are t262 through t267. Integrate against wave 64 and review each test against the original code.
-The private pad pilot recovered all 65 original listings. Preserve host controller bindings before adding those 13 natives.
+Wave 67 passed offline on 2026-12-24. There are 1,076 functions left. The next gameplay batch is at 100%.
+Wave 68 is testing t273, t274, t276 and t279. The other slices t275, t277, t278 and t280 to t284 follow separately.
+Two nonlocal transfers C05539 and C05540 remain open.
+The controller hold list still serves the private comparison adapter.
 
 ## Current workflow
 
@@ -76,6 +77,37 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 67 adds 19 functions across t265 to t267 and t272. They cover scene, CG and voice updates,
+streaming, thread suspension and TLB setup. The two difficult exception entries stay out of the count.
+The comparison exercised all 79 applicable function and disc pairs. Each path passed 1,313 checks.
+The tests cover the per-disc interface fields, the signed Eigou 1 addresses and the register
+written by the disabled queue's branch delay slot. The frame review checked the shared save loop
+against each original prologue. No port changes were required.
+The full offline suite passed 31,839,326 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
+
+Wave 66 adds 13 controller routines from t268 through t270 and host binding tests from t271.
+Runtime 2926261 keeps its controller handlers when installed. The offline tests cover all, selective and
+disabled native installation. No runtime files changed. The data audit checked 24,413 uses.
+The generated reference functions are port stubs. The private comparison rebuilt 65 reference bodies
+from the five original ELFs and checked their instruction words. Native and original paths each passed
+1,705 checks. Host routing passed 1,380 further checks across the five discs.
+The full offline suite passed 31,838,013 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
+
+Wave 65 adds 36 functions from t262 through t264. They cover queue and draw callbacks, sound commands,
+exception records, display lists and library functions. The runtime remains 2926261.
+All 36 passed the frame audit. The data audit checked 24,373 uses. The generated bindings matched on five discs.
+Fifteen targeted runs passed 4,624 checks. Comparison reached all 173 applicable function and disc pairs.
+Native and original paths each passed 4,624 checks with no interrupted suites or stand-in runtimes.
+The six queue wrappers save the nested link at entry + 0x10. C05589 dereferences the active exception pointer
+before adding eight. The C01290 fixture checks both pool records and their backing allocations.
+The full offline suite passed 31,834,928 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 64 adds 82 functions from t256 through t261, including dialog controls, scene and model callbacks,
 multistream requests, exception handling and SCREAM commands. The runtime remains 2926261.
@@ -2474,10 +2506,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 6236 of 7380 (84.50%) |
-| Native code bytes | 65.25% |
+| Native functions | 6304 of 7380 (85.42%) |
+| Native code bytes | 65.76% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w64 (t256 to t261, controller menus, scene and model callbacks, multistream requests, exception handling and SCREAM commands), 2026-12-24 |
+| Last merged wave | w67 (t265 to t267 and t272, scene and voice updates, CG changes, streaming, thread suspension and TLB setup), 2026-12-24 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

@@ -6235,3 +6235,71 @@ Axl_MsRequestRange_C04448	C04448	i32(gptr<void> self, gptr<const char> path, u64
 Libgcc_RegisterFrame_C05557	C05557	void(gptr<const void> frameInfo)	lib/w_t259_eh.cpp	literal; Allocate a frame registration node and pass it to the registration routine.	
 Libc_lflush_C05650	C05650	u64(u64 fp)	lib/w_t259_stdio.cpp	literal; Flush the stream when both bits of the 0x9 mask are set.	
 throw_helper	C05538	u32(gptr<void> exception, u64 pc, gptr<void> context, gptr<u64> adjustment)	lib/w_t259_eh.cpp	literal; SDK symbol database match: throw_helper	
+Game_ForwardQueueTreeOfWord30_C02396	C02396	void(u64 self)	game/w_t262_queue.cpp	Descriptive: forwards a0 to the queue of the handle at +0x30.	
+Game_ForwardQueueTreeOfWord30_C02997	C02997	void(u64 self)	game/w_t262_queue.cpp	Descriptive: forwards a0 to the queue of the handle at +0x30.	
+Game_ForwardQueueTreeOfWord30_C03004	C03004	void(u64 self)	game/w_t262_queue.cpp	Descriptive: forwards a0 to the queue of the handle at +0x30.	
+Game_ForwardQueueTreeOfWord30_C03011	C03011	void(u64 self)	game/w_t262_queue.cpp	Descriptive: forwards a0 to the queue of the handle at +0x30.	
+Game_ForwardQueueTreeOfWord30_C03030	C03030	void(u64 self)	game/w_t262_queue.cpp	Descriptive: forwards a0 to the queue of the handle at +0x30.	
+Game_ForwardQueueTreeOfWord30_C03037	C03037	void(u64 self)	game/w_t262_queue.cpp	Descriptive: forwards a0 to the queue of the handle at +0x30.	
+Game_DrawSpriteFromA3_C02649	C02649	void(u64 a0, u64 a1, u64 a2, u64 sprite)	game/w_t262_draw.cpp	Descriptive: draws the sprite supplied in a3.	
+Game_DrawSpriteFromA3_C02689	C02689	void(u64 a0, u64 a1, u64 a2, u64 sprite)	game/w_t262_draw.cpp	Descriptive: draws the sprite supplied in a3.	
+Game_DrawSpriteFromA3_C02740	C02740	void(u64 a0, u64 a1, u64 a2, u64 sprite)	game/w_t262_draw.cpp	Descriptive: draws the sprite supplied in a3.	
+Game_DrawSpriteFromA3_C02741	C02741	void(u64 a0, u64 a1, u64 a2, u64 sprite)	game/w_t262_draw.cpp	Descriptive: draws the sprite supplied in a3.	
+Game_DrawSpriteFromA3_C02778	C02778	void(u64 a0, u64 a1, u64 a2, u64 sprite)	game/w_t262_draw.cpp	Descriptive: draws the sprite supplied in a3.	
+Game_DrawCursorCrossFadeFromT0_C07201	C07201	void(u64 a0, u64 a1, u64 a2, u64 a3, u64 cursor)	game/w_t262_draw.cpp	Descriptive: draws the cursor cross fade supplied in t0.	
+Sce_ScreamWait2C_C05463	C05463	i32(u64 a0)	sdk/w_t263_scream.cpp	literal; Send command 0x2c and wait; payload size 4 bytes.	
+Libgcc_GetDynamicHandlerChain_C05527	C05527	u32()	lib/w_t263_eh.cpp	literal; SDK __get_dynamic_handler_chain: call the shared exception context function and add 4.	
+Common_MatchExceptionValue_C05609	C05609	i32(u64 a0, u64 a1, u64 a2)	common/w_t263_match.cpp	literal; Return the output word from the type match when the match succeeds.	
+Sce_ScreamWait1_C05376	C05376	i32()	sdk/w_t263_scream.cpp	literal; Send command 0x1 and wait; payload size 0 bytes.	
+Sce_ScreamWait26_C05377	C05377	i32()	sdk/w_t263_scream.cpp	literal; Send command 0x26 and wait; payload size 0 bytes.	
+Sce_ScreamWait9_C05397	C05397	i32()	sdk/w_t263_scream.cpp	literal; Send command 0x9 and wait; payload size 0 bytes.	
+Sce_ScreamWait3D_C05410	C05410	i32(gptr<const void> source)	sdk/w_t263_scream.cpp	literal; Send command 0x3d and wait; payload size 48 bytes.	
+Sce_ScreamWait22_C05444	C05444	i32()	sdk/w_t263_scream.cpp	literal; Send command 0x22 and wait; payload size 0 bytes.	
+Sce_ScreamWait28_C05458	C05458	i32()	sdk/w_t263_scream.cpp	literal; Send command 0x28 and wait; payload size 0 bytes.	
+Sce_ScreamWait2F_C05466	C05466	i32()	sdk/w_t263_scream.cpp	literal; Send command 0x2f and wait; payload size 0 bytes.	
+Sce_ScreamWait30_C05468	C05468	i32()	sdk/w_t263_scream.cpp	literal; Send command 0x30 and wait; payload size 0 bytes.	
+Libc_CpExceptionInfo_C05589	C05589	u32()	lib/w_t263_eh.cpp	literal; SDK __cp_exception_info: follow the active exception pointer and skip its two header words.	
+Game_SetHexagonPanel_C01290	C01290	void(gptr<void> self, u32 value)	game/w_t264_game.cpp	cleaned; translated from disc listings	
+Game_FlushSoundEntry_C04301	C04301	i32(u64 mode)	common/w_t264_common.cpp	cleaned; translated from disc listings	
+Common_StringSlotsDifferent_C06655	C06655	u32(u64 slotA, u64 slotB)	common/w_t264_common.cpp	cleaned; translated from disc listings	
+Sce_ScreamCommandEntry_C05437	C05437	i32(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5)	sdk/w_t264_sce.cpp	cleaned; translated from disc listings	
+Sce_ScreamPollEntry_C05452	C05452	i32()	sdk/w_t264_sce.cpp	cleaned; translated from disc listings	
+Sce_LoadModuleEntry_C05950	C05950	i32(gptr<const char> path, i64 length, gptr<const void> args, gptr<i32> result)	sdk/w_t264_sce.cpp	cleaned; translated from disc listings	
+Libc_AbortEntry_C05514	C05514	void()	lib/w_t264_lib.cpp	cleaned; translated from disc listings	
+Libc_EhInfoWord_C05590	C05590	u32()	lib/w_t264_lib.cpp	cleaned; translated from disc listings	
+Libc_vsnprintf_r_C05690	C05690	i32(gptr<void> reent, gptr<char> out, u64 size, gptr<const char> format, gptr<void> args)	lib/w_t264_lib.cpp	cleaned; translated from disc listings	
+Libc_vsprintf_r_C05692	C05692	i32(gptr<void> reent, gptr<char> out, gptr<const char> format, gptr<void> args)	lib/w_t264_lib.cpp	cleaned; translated from disc listings	
+Libc_SetlocaleEntry_C05702	C05702	gptr<const char>(u64 category, u64 locale)	lib/w_t264_lib.cpp	cleaned; translated from disc listings	
+Libc_CallAdjustedEntry_C06664	C06664	u64(gptr<void> self, i64 index, u64 unused, u64 a3, u64 t0)	lib/w_t264_lib.cpp	cleaned; translated from disc listings	
+scePadRead	C05175	i32(i32 port, i32 slot, gptr<void> destination)	sdk/w_t269_pad.cpp	literal; SDK symbol database match, original libpad body; port serves live input	replaced
+scePadGetState	C05176	i32(i32 port, i32 slot)	sdk/w_t269_pad.cpp	literal; SDK symbol database match, original libpad body; port serves live input	replaced
+scePadGetReqState	C05178	i32(i32 port, i32 slot)	sdk/w_t269_pad.cpp	literal; SDK symbol database match, original libpad body; port serves live input	replaced
+scePadInfoAct	C05179	i32(i32 port, i32 slot, i64 actuator, i64 mode)	sdk/w_t269_pad.cpp	literal; SDK symbol database match, original libpad body; port serves live input	replaced
+scePadInfoMode	C05180	i32(i32 port, i32 slot, i64 mode, i64 index)	sdk/w_t269_pad.cpp	literal; SDK symbol database match, original libpad body; port serves live input	replaced
+scePadInfoPressMode	C05185	i32(i32 port, i32 slot)	sdk/w_t269_pad.cpp	literal; SDK symbol database match, original libpad body; port serves live input	replaced
+scePadInit	C05167	i32(u64 mode)	sdk/w_t268_pad.cpp	literal; SDK symbol database match	replaced
+scePadPortOpen	C05172	i32(i32 port, i32 slot, gptr<void> dma)	sdk/w_t268_pad.cpp	literal; SDK symbol database match	replaced
+scePadPortClose	C05173	i32(i32 port, i32 slot)	sdk/w_t268_pad.cpp	literal; SDK symbol database match	replaced
+scePadSetMainMode	C05181	i32(u32 port, u32 slot, u32 mode, u32 lock)	sdk/w_t270_pad.cpp	literal; SDK symbol database match	replaced
+scePadSetActDirect	C05182	u32(u32 port, u32 slot, gptr<const u8> data)	sdk/w_t270_pad.cpp	literal; SDK symbol database match	replaced
+scePadSetActAlign	C05183	i32(u32 port, u32 slot, gptr<const u8> data)	sdk/w_t270_pad.cpp	literal; SDK symbol database match	replaced
+scePadEnterPressMode	C05186	i32(u32 port, u32 slot)	sdk/w_t270_pad.cpp	literal; SDK symbol database match	replaced
+Common_RequestBgmStream_C00684	C00684	i32(gptr<void> self, gptr<const char> first, gptr<const char> second)	common/w_t267_bgm.cpp	literal; Format and resolve the two names and request the BGM stream.	
+Axl_MsService_C04415	C04415	void()	common/w_t267_ms.cpp	literal; Service the pause transition and pending streams.	
+Game_UpdatePendingScene_C01362	C01362	void(gptr<void> self)	game/w_t265_game.cpp	literal; descriptive name	
+Game_UpdateVoiceReference_C01873	C01873	void(gptr<void> self, u64 flag)	game/w_t265_game.cpp	literal; descriptive name	
+Game_UpdateModelVoice_C06833	C06833	void(gptr<void> self, u64 flag)	game/w_t265_game.cpp	literal; descriptive name	
+Game_CreateVoiceObject_C01866	C01866	gptr<void>(gptr<void> self, u64 params, gptr<void> list)	game/w_t265_game.cpp	literal; descriptive name	
+Game_UpdateGroupReferences_C01474	C01474	void(gptr<void> self)	game/w_t265_game.cpp	literal; descriptive name	
+Game_UpdateGroupReferences_C06775	C06775	void(gptr<void> self)	game/w_t265_game.cpp	literal; descriptive name	
+Game_SetInterfaceScene_C04050	C04050	void(gptr<void> self, gptr<void> object, u64 mode)	game/w_t265_game.cpp	literal; descriptive name	
+Game_UpdateSlotAndMode_C01705	C01705	u32(gptr<void> self, u64 mode, u64 sound)	game/w_t265_game.cpp	literal; descriptive name	
+Game_AdvanceCgChange_C01351	C01351	void(gptr<void> self)	game/w_t266_state.cpp	Advance the slot change.	
+Game_AdvanceSmallCgChange_C01437	C01437	void(gptr<void> self)	game/w_t266_state.cpp	Advance the small slot change.	
+Game_UpdateCgAndMusic_C01348	C01348	void(gptr<void> self)	game/w_t266_state.cpp	Update CG and music change.	
+Game_SetReferenceMode_C01662	C01662	void(gptr<void> self, i64 mode)	game/w_t266_state.cpp	Change BGM reference mode.	
+Game_AcquireSoundEntry_C01874	C01874	u32(u64 index, u64 params)	game/w_t266_state.cpp	Acquire a sound entry.	
+Game_AcquireSoundEntry4_C06834	C06834	u32(u64 index, u64 params)	game/w_t266_state.cpp	Acquire a sound entry with four floats.	
+Game_ResetSceneInterface_C03806	C03806	i32()	game/w_t266_state.cpp	Reset the scene interface slots.	
+SetTLBEntry	C06050	i64(u64 index, u64 bits, u64 mode, u64 result)	sdk/w_t272_tlb_entry.cpp	literal; SDK symbol match; admits low word indices 13 through 47 and calls syscall 0x56 with the incoming registers	
+iSuspendThread	C05825	i64(u64 id)	sdk/w_t272_suspend.cpp	literal; SDK symbol match; queries syscall -0x2f, suspends a different ID or queues and signals for the current ID	
