@@ -2734,7 +2734,7 @@ Game_SaveCurrentRecordWord4_C01785	C01785	void(gptr<void> self)	common/w_call_h4
 Game_SetModelColumnWord_C02137	C02137	void(gptr<void> self, u32 value)	common/w_call_h4.cpp	literal; calls Game_SetWord_C02357 on the disc-specific model-column object	selftimed
 Game_StartTutorialBlend_C01458	C01458	void()	common/w_call_h4.cpp	literal; Mugen-1/Eigou tutorial blend setup via Common_SetBlendDefault mode 1 restart 1	selftimed
 Game_SetSceneBlend_C01226	C01226	void(gptr<void> self, u32 value)	common/w_call_h4.cpp	literal; stores value and state bit then sets the disc-specific blend in mode 2	selftimed
-Game_ClearProjectedItemsForState_C02223	C02223	void(gptr<void> self)	common/w_call_h5.cpp	literal; selector-gated direct call to C02355 with live output/count registers	selftimed
+Game_ClearProjectedItemsForState_C02223	C02223	void(gptr<void> self, gptr<void> output, i64 count)	common/w_call_h5.cpp	literal; selector-gated direct call to C02355 with live output/count registers	selftimed
 Game_TestVisibleOfMembers_C03671	C03671	u32(gptr<void> self)	common/w_call_h5.cpp	literal tail jump to Cg_TestVisible with members +0x48/+0x4c	zero-cycles
 Game_TestVisibleOfRecord_C01891	C01891	u32(gptr<void> self)	common/w_call_h5.cpp	literal tail jump to Cg_TestVisible using the disc-specific manager global	zero-cycles
 Abi_C05607	C05607	i32(gptr<const void> lhs, gptr<const void> rhs)	common/w_call_h6.cpp	before type-info comparator; compares pointed-to names	selftimed
@@ -5824,3 +5824,159 @@ CSpaceSoundSourceControlShot2::vfn_3	C06218	void(gptr<void> self, u64 flags)	com
 Common_ConstructShotSource1_C00849	C00849	void(gptr<void> self, u32 a, i32 b, gptr<void> params, f32 c)	common/w_t237_source.cpp	literal	
 Common_ConstructShotSource2_C00850	C00850	void(gptr<void> self, u32 a, i32 b, gptr<void> params0, gptr<void> params1, f32 c)	common/w_t237_source.cpp	literal	
 Common_CopyAndAcquireEntry_C00907	C00907	i32(gptr<void> self, gptr<const void> source)	common/w_t237_source.cpp	literal	
+CUnitOCSharp::vfn_1	C02088	void(gptr<void> self, u32 flags)	game/w_t238_dtors.cpp	literal	
+CUnitOCLucky::vfn_1	C02103	void(gptr<void> self, u32 flags)	game/w_t238_dtors.cpp	literal	
+CUnitFriend::vfn_1	C02117	void(gptr<void> self, u32 flags)	game/w_t238_dtors.cpp	literal	
+AdvMode::CTvEffect::vfn_1	C03534	void(gptr<void> self, u32 flags)	game/w_t238_dtors.cpp	literal	
+COmakeChapterSelectPage::vfn_1	C01172	void(gptr<void> self, u32 flags)	game/w_t238_dtors.cpp	literal	
+COmakeSoundTest::vfn_1	C01203	void(gptr<void> self, u32 flags)	game/w_t238_dtors.cpp	literal	
+Game_ReleaseShotModel_C03008	C03008	i32(gptr<void> self)	game/w_t238_release.cpp	literal	
+Game_ReleaseShotModel_C03021	C03021	void(gptr<void> self)	game/w_t238_release.cpp	literal	
+Game_ReleaseModelEffectAndBlock_C03125	C03125	u64(gptr<void> self)	game/w_t238_release.cpp	literal	
+Game_UpdateEffectModel_C02461	C02461	void(gptr<void> self, f32 dt)	game/w_t238_release.cpp	literal	
+Game_ReleaseCounterModel_C07099	C07099	void(gptr<void> self)	game/w_t238_release.cpp	literal	
+Game_ReleaseModelEffect_C07105	C07105	void(gptr<void> self)	game/w_t238_release.cpp	literal	
+Game_DrawSpriteCallback_C02771	C02771	void(u64 unk_a0, u64 unk_a1, u64 unk_a2, gptr<void> sprite)	game/w_t238_draw.cpp	literal	
+Game_DrawSpriteWhenFull_C02692	C02692	void(u64 unk_a0, u64 unk_a1, u64 unk_a2, gptr<void> sprite, gptr<void> owner)	game/w_t238_draw.cpp	literal	
+Game_DrawFadingPanel_C03515	C03515	void(gptr<void> self)	game/w_t238_draw.cpp	literal	
+Game_DrawHistoryPanelCallback_C03659	C03659	void(u64 unk_a0, u64 unk_a1, u64 unk_a2, u64 unk_a3, gptr<void> self)	game/w_t238_draw.cpp	literal	
+Game_DrawNumberOnSprite_C01328	C01328	void(gptr<void> self, u64 unk_a1, u64 unk_a2, u64 unk_a3, gptr<void> sprite)	game/w_t238_draw.cpp	literal	
+Game_SwitchSceneBgm_C01080	C01080	void(gptr<void> self)	game/w_t238_sound.cpp	literal	
+Game_SwitchSceneBgm_C01090	C01090	void(gptr<void> self)	game/w_t238_sound.cpp	literal	
+Game_SwitchSceneBgm_C06729	C06729	void(gptr<void> self)	game/w_t238_sound.cpp	literal	
+AdvMode::CAdvSeMgr::vfn_2	C03541	void(gptr<void> self, f32 dt)	game/w_t238_sound.cpp	literal	
+Game_StartSoundChannel_C03542	C03542	void(gptr<void> self, u64 index, i64 clip, u64 level, i64 angle, f32 time)	game/w_t238_sound.cpp	literal	
+Game_PlaySoundOnIdleSlot_C03550	C03550	void(gptr<void> self, i64 clip, u64 a2, i64 angle)	game/w_t238_sound.cpp	literal	
+Game_StopAllSounds_C03552	C03552	void(gptr<void> self)	game/w_t238_sound.cpp	literal	
+Game_ChangeSoundChannelCommand_C03787	C03787	i32(u64 unk_a0, u64 unk_a1, i64 flags, i64 count, gptr<u32> args)	game/w_t238_event.cpp	literal	
+Game_StopSoundChannelCommand_C03788	C03788	i32(u64 unk_a0, u64 unk_a1, i64 flags, i64 count, gptr<u32> args)	game/w_t238_event.cpp	literal	
+CConfigWin0::vfn_1	C01050	u64(gptr<void> self, u64 flags)	game/w_t239_dtors.cpp	literal; deleting destructor (RTTI slot name from the dossier): class vtable, release, base vtable, free with flags bit 0; v0 is the base vtable address without the free	
+CConfigWin1::vfn_1	C01060	u64(gptr<void> self, u64 flags)	game/w_t239_dtors.cpp	literal; deleting destructor (RTTI slot name from the dossier): class vtable, release, base vtable, free with flags bit 0; v0 is the base vtable address without the free	
+CConfigWin2::vfn_1	C01072	u64(gptr<void> self, u64 flags)	game/w_t239_dtors.cpp	literal; deleting destructor (RTTI slot name from the dossier): class vtable, release, base vtable, free with flags bit 0; v0 is the base vtable address without the free	
+CConfigWin3::vfn_1	C01082	u64(gptr<void> self, u64 flags)	game/w_t239_dtors.cpp	literal; deleting destructor (RTTI slot name from the dossier): class vtable, release, base vtable, free with flags bit 0; v0 is the base vtable address without the free	
+COmakeTopPage::vfn_1	C01162	u64(gptr<void> self, u64 flags)	game/w_t239_dtors.cpp	literal; deleting destructor (RTTI slot name from the dossier): class vtable, release, base vtable, free with flags bit 0; v0 is the base vtable address without the free	
+COmakeBgmPlayer::vfn_1	C01179	u64(gptr<void> self, u64 flags)	game/w_t239_dtors.cpp	literal; deleting destructor (RTTI slot name from the dossier): class vtable, release, base vtable, free with flags bit 0; v0 is the base vtable address without the free	
+COmakeScoreAttackPage::vfn_1	C01214	u64(gptr<void> self, u64 flags)	game/w_t239_dtors.cpp	literal; deleting destructor (RTTI slot name from the dossier): class vtable, release, base vtable, free with flags bit 0; v0 is the base vtable address without the free	
+CScene_AngelSelect::vfn_7	C01304	u64(gptr<void> self, u64 flags)	game/w_t239_dtors.cpp	literal; deleting destructor (RTTI slot name from the dossier): class vtable, release, base vtable, free with flags bit 0; v0 is the base vtable address without the free	
+Game_ReleaseClumpEffect_C02393	C02393	void(gptr<void> self)	game/w_t239_releases.cpp	literal; descriptive name: object +0x60 leaves the model list (C00429), is deleted through slot +8 with 3 (jalr), clump +0x64 released (C00646)	
+Game_ReleaseClumpEffect_C02400	C02400	void(gptr<void> self)	game/w_t239_releases.cpp	literal; descriptive name: object +0x60 leaves the model list (C00429), is deleted through slot +8 with 3 (jalr), clump +0x64 released (C00646)	
+Game_ReleaseClumpEffect_C02431	C02431	void(gptr<void> self)	game/w_t239_releases.cpp	literal; descriptive name: object +0x60 leaves the model list (C00429), is deleted through slot +8 with 3 (jalr), clump +0x64 released (C00646)	
+Game_ReleaseClumpEffect_C02437	C02437	void(gptr<void> self)	game/w_t239_releases.cpp	literal; descriptive name: object +0x60 leaves the model list (C00429), is deleted through slot +8 with 3 (jalr), clump +0x64 released (C00646)	
+Game_ReleaseClumpEffect_C02444	C02444	void(gptr<void> self)	game/w_t239_releases.cpp	literal; descriptive name: object +0x60 leaves the model list (C00429), is deleted through slot +8 with 3 (jalr), clump +0x64 released (C00646)	
+Game_ReleaseClumpEffect_C02452	C02452	void(gptr<void> self)	game/w_t239_releases.cpp	literal; descriptive name: object +0x60 leaves the model list (C00429), is deleted through slot +8 with 3 (jalr), clump +0x64 released (C00646)	
+Game_ReleaseClumpEffect_C02467	C02467	void(gptr<void> self)	game/w_t239_releases.cpp	literal; descriptive name: object +0x60 leaves the model list (C00429), is deleted through slot +8 with 3 (jalr), clump +0x64 released (C00646)	
+Game_ReleaseClumpEffect_C02473	C02473	void(gptr<void> self)	game/w_t239_releases.cpp	literal; descriptive name: object +0x60 leaves the model list (C00429), is deleted through slot +8 with 3 (jalr), clump +0x64 released (C00646)	
+Game_ReleaseClumpEffect_C02479	C02479	void(gptr<void> self)	game/w_t239_releases.cpp	literal; descriptive name: object +0x60 leaves the model list (C00429), is deleted through slot +8 with 3 (jalr), clump +0x64 released (C00646)	
+Game_ReleaseClumpEffect_C02485	C02485	void(gptr<void> self)	game/w_t239_releases.cpp	literal; descriptive name: object +0x60 leaves the model list (C00429), is deleted through slot +8 with 3 (jalr), clump +0x64 released (C00646)	
+Game_ReleaseClumpEffect_C02491	C02491	void(gptr<void> self)	game/w_t239_releases.cpp	literal; descriptive name: object +0x60 leaves the model list (C00429), is deleted through slot +8 with 3 (jalr), clump +0x64 released (C00646)	
+Game_ReleaseTreeEffect_C02381	C02381	void(gptr<void> self)	game/w_t239_releases.cpp	literal; descriptive name: object +0x60 removed and deleted, then the tree word +0x110 queued (C00090)	
+Game_ReleaseOptionalClumpEffect_C03027	C03027	void(gptr<void> self)	game/w_t239_releases.cpp	literal; descriptive name: as the clump effects, the clump released only when word +0x64 is set	
+Game_ReleaseClumpEffect_C07057	C07057	void(gptr<void> self)	game/w_t239_releases.cpp	literal; descriptive name: as the clump effects with C01910 on the object of +0xe4 before the clump	
+Game_DrawShiftedSprite_C01169	C01169	void(gptr<void> self, u32 unusedA1, u32 unusedA2, u32 unusedA3, gptr<void> sprite)	game/w_t239_draw.cpp	literal; descriptive name	
+CScene_Slg::vfn_3	C01241	void(gptr<void> self)	game/w_t239_draw.cpp	literal; RTTI slot name from the dossier	
+Game_DrawSpriteOnCgRect_C01382	C01382	void(gptr<void> self, u32 unusedA1, u32 unusedA2, u32 unusedA3, gptr<void> sprite)	game/w_t239_draw.cpp	literal; descriptive name	
+Game_DrawGaugeSprite_C02690	C02690	void(u32 unusedA0, u32 unusedA1, u64 kind, gptr<void> sprite, gptr<void> owner)	game/w_t239_draw.cpp	literal; descriptive name	
+Game_ReleaseModelEffect_C02497	C02497	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C02502	C02502	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C02508	C02508	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C02514	C02514	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C03059	C03059	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C03107	C03107	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C03112	C03112	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C03152	C03152	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C03204	C03204	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C06936	C06936	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C06969	C06969	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C06974	C06974	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C06999	C06999	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C07005	C07005	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C07038	C07038	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C07050	C07050	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C07075	C07075	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C07087	C07087	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C07110	C07110	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C07116	C07116	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C07122	C07122	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReleaseModelEffect_C07129	C07129	void(gptr<void> self)	game/w_t240_release.cpp	literal; descriptive name: the word +0x60 leaves the model system list, the object it names is deleted through vtable slot +8 (a1 = 3), the clump +0x64 is released	
+Game_ReplacePartOverlay_C02964	C02964	gptr<void>(gptr<void> self, i32 index)	game/w_t240_misc.cpp	literal; descriptive name: drops the overlay of +4 (C02959), creates one (C02950) for the owner word self+4*index, sets flag 0x20 of the game manager (C01664)	
+Game_SetSlotObjectBit0ByKey_C03472	C03472	void(gptr<void> self, i64 key, i64 set)	game/w_t240_misc.cpp	literal; descriptive name: C03313 on the object of the first slot entry whose word +8 is key	
+AdvMode::CMatEffect::vfn_1	C03504	u64(gptr<void> self, u32 flags)	game/w_t240_misc.cpp	literal; RTTI virtual slot 1 of AdvMode::CMatEffect: deleting destructor; bit 0 of flags tail-calls C00060(self), else v0 = the base vtable address	
+Game_SjisLineLength_C03600	C03600	i32(gptr<u8> text)	game/w_t240_misc.cpp	literal; descriptive name: bytes before the first NUL or newline of a Shift-JIS text	
+Sce_ScreamCommand41_C05395	C05395	i32(u32 value, u64 data)	sdk/w_t241_scream.cpp	literal; descriptive name: driver command 0x41 with one word and 0x18 bytes of data (-1, -1 without)	
+Sce_ScreamCommand3D_C05407	C05407	i32(u64 first, u64 second, u64 quad, u32 word8, u32 wordC, u32 half20, u32 half22)	sdk/w_t241_scream.cpp	literal; descriptive name: driver command 0x3D; the upper half of the a2 register goes into the block	
+Sce_ScreamCommand3D_C05409	C05409	i32(u64 first, u64 second, u64 quad, u32 word8, u32 wordC, u32 half20, u32 half22, u64 callback, u64 userData)	sdk/w_t241_scream.cpp	literal; descriptive name: driver command 0x3D with callback; user data on the stack	
+Sce_ScreamCommand3E_C05416	C05416	i32(u32 word0, u32 word4, u64 callback, u64 userData)	sdk/w_t241_scream.cpp	literal; descriptive name: driver command 0x3E	
+Sce_ScreamCommand44_C05419	C05419	i32(u32 value, u64 callback, u64 userData)	sdk/w_t241_scream.cpp	literal; descriptive name: driver command 0x44	
+Sce_ScreamCommand31_C05473	C05473	i32(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u64 callback, u64 userData)	sdk/w_t241_scream.cpp	literal; descriptive name: driver command 0x31 with seven words	
+__frame_state_for	C05569	gptr<void>(u64 pc, gptr<void> out)	lib/w_t241_eh.cpp	cleaned; SDK symbol database match	
+eh_context_initialize	C05522	u64()	lib/w_t241_eh.cpp	literal; SDK symbol database match	
+eh_context_specific	C05524	gptr<void>()	lib/w_t241_eh.cpp	literal; SDK symbol database match	
+Libc_signal_C05658	C05658	gptr<void>(u64 number, u64 handler)	lib/w_t241_signal.cpp	literal; newlib signal: tail call of the reentrant form with the default reent pointer	
+Common_CheckedRunThunksAndQuery_C05611	C05611	i32(u64 first, u64 second, u64 present, u64 a3, u64 third, u64 t1)	common/w_t241_query.cpp	literal; descriptive name	
+Game_DrawAtomicAlphaTested_C06183	C06183	void(u64 atomic)	common/w_t241_draw.cpp	literal; descriptive name: atomic render with alpha test and blend	
+Game_DrawAtomicAlphaTested_C06184	C06184	void(u64 atomic)	common/w_t241_draw.cpp	literal; descriptive name: atomic render with alpha test and blend	
+Game_DrawAtomicAlphaTested_C06186	C06186	void(u64 atomic)	common/w_t241_draw.cpp	literal; descriptive name: atomic render with alpha test and blend	
+CSLGCGManTask::vfn_1	C06358	u64(gptr<void> self, u32 flags)	game/w_t241_dtors.cpp	literal; deleting destructor (vtable name hint)	
+AdvMode::CRamblingObj::vfn_1	C06594	u64(gptr<void> self, u32 flags)	game/w_t241_dtors.cpp	literal; deleting destructor (vtable name hint)	
+AdvMode::CDebugMenuBase::vfn_1	C06619	u64(gptr<void> self, u32 flags)	game/w_t241_dtors.cpp	literal; deleting destructor (vtable name hint)	
+AdvMode::CRmbChara::vfn_1	C06633	u64(gptr<void> self, u32 flags)	game/w_t241_dtors.cpp	literal; deleting destructor (vtable name hint)	
+Game_SoundSendTableEntry_C04321	C04321	i32(u64 index, u32 value, gptr<void> table, u32 base)	common/w_t241_sound.cpp	literal; descriptive name	
+Game_SoundRpcThread_C04372	C04372	void()	common/w_t241_sound.cpp	literal; descriptive name: thread routine of the sound RPC server	
+Game_StoreSettledHeaderWords_C04371	C04371	i32(gptr<void> self)	game/w_t241_header.cpp	literal; descriptive name	
+Axl_SubmitFixedPacketOnce_C04557	C04557	i32()	axl/w_t241_packet.cpp	literal; descriptive name	
+Axl_QueueTenWhenIdle_C04559	C04559	i32()	axl/w_t241_packet.cpp	literal; descriptive name	
+Common_RemoveDmacAndGsHandlers_C04578	C04578	void()	sdk/w_t241_intr.cpp	literal; descriptive name	
+Game_OpenMovieIfProgramStream_C05019	C05019	i32(gptr<const char> path, u32 dest)	common/w_t241_movie.cpp	literal; descriptive name	
+__tf6CLight	C06187	gptr<void>()	common/w_t241_rtti.cpp	literal; RTTI name __tf6CLight; lazily initializes the typeinfo object	selftimed
+CSpaceSoundSourceControlKeep1::vfn_4	C00847	void(gptr<void> self, f32 dt)	common/w_t242_source_update.cpp	cleaned; vtable slot 4: start delay, then release/change/restart of the kept voice	
+CSpaceSoundSourceControlKeep2::vfn_4	C00848	void(gptr<void> self, f32 dt)	common/w_t242_source_update.cpp	cleaned; vtable slot 4: as Keep1 for two voices	
+CSpaceSoundSourceControlShot1::vfn_4	C00880	void(gptr<void> self, f32 dt)	common/w_t242_source_update.cpp	literal; vtable slot 4: delayed start	
+CSpaceSoundSourceControlShot2::vfn_4	C00885	void(gptr<void> self, f32 dt)	common/w_t242_source_update.cpp	literal; vtable slot 4: delayed start of two voices	
+Common_ConstructSoundSourceKeep1_C00867	C00867	void(gptr<void> self, u32 a, u64 flag, u64 b, gptr<void> params, u32 threshold, f32 c)	common/w_t242_source_create.cpp	cleaned; descriptive name: constructor of CSpaceSoundSourceControlKeep1	
+Common_ConstructSoundSourceKeep2_C00873	C00873	void(gptr<void> self, u32 a, u64 flag, u64 b, gptr<void> params0, gptr<void> params1, u32 threshold, f32 c)	common/w_t242_source_create.cpp	cleaned; descriptive name: constructor of CSpaceSoundSourceControlKeep2	
+Common_CreateKeepSource_C00853	C00853	gptr<void>(u32 unusedA0, u32 position, u64 flag, gptr<void> params0, u64 params1, u64 b, f32 delay)	common/w_t242_source_create.cpp	cleaned; descriptive name: allocates and links a kept source	
+Common_CreateShotSource_C00854	C00854	gptr<void>(u32 unusedA0, u32 position, gptr<void> params0, u64 params1, u64 b, f32 delay)	common/w_t242_source_create.cpp	cleaned; descriptive name: allocates and links an audible shot source	
+Game_SetVoiceWord1c_C00839	C00839	void(gptr<void> slot, i64 value, u64 start)	common/w_t242_voice.cpp	literal; descriptive name: changes the entry word +0x1c	
+Game_SetVoiceWord20_C00840	C00840	void(gptr<void> slot, i64 value, u64 start)	common/w_t242_voice.cpp	literal; descriptive name: changes the entry word +0x20	
+Game_StartChangedVoice_C00841	C00841	void(gptr<void> slot)	common/w_t242_voice.cpp	literal; descriptive name: starts a changed voice entry	
+Game_StartFreeVoiceSlot_C00843	C00843	i32(i64 clip, u64 volume, i64 angle, u64 pitch, u64 word20)	common/w_t242_voice.cpp	literal; descriptive name: starts a sound on the first free manager slot	
+Game_DeleteVoiceManager_C00824	C00824	void()	common/w_t242_voice.cpp	literal; descriptive name: virtual delete of the voice manager	
+Common_WalkList_C00558	C00558	void(gptr<void> self)	common/w_t242_small.cpp	literal; descriptive name: list walk with no effect but its frame	
+Common_CloseMsNameRecords_C00159	C00159	void()	common/w_t242_small.cpp	literal; descriptive name: closes the files of the name table	
+Common_ApplyValueToHandleTree_C00105	C00105	void(u64 table, i32 value, u32 handle)	common/w_t242_small.cpp	literal; descriptive name: C06106 on the node of a handle	
+Common_QueueTreesOfHandleList_C00103	C00103	void(gptr<void> table, u32 handle)	common/w_t242_small.cpp	literal; descriptive name: C00090 on the list members of a handle node	
+Axl_FrameGetWorld_C00781	C00781	gptr<void>(u64 frame)	common/w_t242_small.cpp	literal; name hint AxlFrameGetWorld (assert-inl)	
+Common_RemoveAndDeleteListed_C00427	C00427	void(gptr<void> self, u64 object)	common/w_t242_small.cpp	literal; descriptive name: list removal and virtual delete	
+Common_RemoveAndDeleteListed_C00428	C00428	void(gptr<void> self, u64 object)	common/w_t242_small.cpp	literal; descriptive name: same code as C00427	
+Common_FetchThroughSlot88_C04513	C04513	i32(gptr<void> self, u64 argument, gptr<u32> out)	common/w_t242_small.cpp	literal; asn/asn_vm.c; descriptive name	
+Common_FetchThroughSlot90_C04516	C04516	i32(gptr<void> self, u64 argument, gptr<u32> out)	common/w_t242_small.cpp	literal; asn/asn_vm.c; descriptive name	
+Common_ReleaseFontTextures_C00284	C00284	void()	common/w_t242_small.cpp	literal; descriptive name: releases the two font textures	
+CMovieManager::vfn_1	C00472	u64(gptr<void> self, u64 flags)	common/w_t242_classes.cpp	literal; vtable slot 1: deleting destructor	
+Common_DestroyVoiceHolder_C06714	C06714	void(gptr<void> self, u64 flags)	common/w_t242_classes.cpp	literal; descriptive name: destructor of an object with a voice slot; zettai and mugen-2	
+__tf10CAtomicObj_C06182	C06182	gptr<void>()	common/w_t242_classes.cpp	literal; RTTI name hint __tf10CAtomicObj; guarded type_info initializer	
+sceDeci2Close	C06033	i32(u32 socket)	sdk/w_t243_deci2.cpp	literal; SDK symbol database match	
+sceDeci2GrpOpen	C06036	i32(u32 unk_a0, u32 unk_a1, u32 unk_a2)	sdk/w_t243_deci2.cpp	literal; SDK symbol database match	
+sceDeci2GrpClose	C06037	i32(u32 unk_a0)	sdk/w_t243_deci2.cpp	literal; SDK symbol database match	
+sceDeci2ExLock	C06040	i32(u32 unk_a0)	sdk/w_t243_deci2.cpp	literal; SDK symbol database match	
+sceDeci2ExUnLock	C06041	i32(u32 unk_a0)	sdk/w_t243_deci2.cpp	literal; SDK symbol database match	
+sceCdStSeekF	C05224	i32(u32 lbn)	sdk/w_t243_cd.cpp	literal; SDK symbol database match	
+sceCdStSeek	C05225	i32(u32 lbn)	sdk/w_t243_cd.cpp	literal; SDK symbol database match	
+sceCdStResume	C05229	i32()	sdk/w_t243_cd.cpp	literal; SDK symbol database match	
+_sceCd_Poff_Intr	C05203	void()	sdk/w_t243_cd.cpp	literal; SDK symbol database match	
+sceDmaRecv	C05138	void(gptr<u32> channel)	sdk/w_t243_dma.cpp	literal; SDK symbol database match	
+sceDmaWatch	C05142	i32(gptr<u32> channel, u64 address, u64 mode, u64 limit)	sdk/w_t243_dma.cpp	literal; SDK symbol database match	
+scePadGetPortMax	C05188	i32()	sdk/w_t243_dma.cpp	literal; SDK symbol database match	
+_pad_intr_hdr	C05168	void(gptr<void> packet, u64 data)	sdk/w_t243_dma.cpp	literal; SDK symbol database match	
+sceMpegSetBuffType	C05256	i32(gptr<void> mpeg, u64 type)	sdk/w_t243_mpeg.cpp	literal; SDK symbol database match	
+Sce_MpegDemuxPss_C05283	C05283	i32(u64 mpeg, gptr<void> data, i32 bytes)	sdk/w_t243_mpeg.cpp	literal; descriptive name: demultiplex without a ring buffer	
+Sce_MpegStopDmaCallback_C05267	C05267	i32(gptr<void> mpeg)	sdk/w_t243_mpeg.cpp	literal; descriptive name: sceMpegCreate callback that stops the IPU DMA	
+Sce_MpegRestartDmaCallback_C05268	C05268	i32(gptr<void> mpeg)	sdk/w_t243_mpeg.cpp	literal; descriptive name: sceMpegCreate callback that restarts the IPU DMA	
+sceSifIsAliveIop	C05956	i32()	sdk/w_t243_sif.cpp	literal; SDK symbol database match	
+Sce_SifLoadElfPart_C05952	C05952	i32(gptr<const char> path, gptr<const char> section, gptr<u32> out)	sdk/w_t243_sif.cpp	literal; descriptive name: _sceSifLoadElfPart with function 1; the unreferenced routine at +0x20 is not translated	
+_alarm_rdata	C05868	i32(u64 unk_id, u64 unk_time, u64 unk_a2, gptr<void> packet)	sdk/w_t243_sif.cpp	literal; SDK symbol database match	
+_alarm_bind	C05872	i32(u64 unk_id, u64 unk_time, u64 unk_a2, gptr<void> packet)	sdk/w_t243_sif.cpp	literal; SDK symbol database match	
+_sceFs_Poff_Intr	C05893	void(u64 unk_a0, gptr<u32> record)	sdk/w_t243_sif.cpp	literal; SDK symbol database match	
+GetSystemCallEntry	C05966	i32(u32 number)	sdk/w_t243_kernel.cpp	literal; SDK symbol database match	
+ExecOSD	C05983	i32(i64 count, gptr<void> argv)	sdk/w_t243_kernel.cpp	literal; SDK symbol database match	
+StopTimerCounter	C06012	i32(i64 id)	sdk/w_t243_kernel.cpp	literal; descriptive name: the SDK interrupt-safe form of iStopTimerCounter	
+Sce_TimerAlarmHandler_C06024	C06024	i64(u64 id, u64 unk_a1, u64 unk_a2, gptr<u32> record)	sdk/w_t243_kernel.cpp	literal; descriptive name: the timer handler behind SetTimerAlarm	

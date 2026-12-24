@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## In progress — wave 62
+
+Wave 61 passed offline on 2026-12-24. There are 1,399 functions left. The next gameplay batch is at 100%.
+
+The private t244 and t245 checkouts have 22 new functions and tests that passed five-disc syntax checks only.
+t244 has nine AXL functions and C04437. Its two remaining claims, C04426 and C04427, need implementation.
+t245 has all 12. Integrate both on the latest master and review their tests before counting them.
+Check the port runtime fixes from release 0.14.3 before the next wave build. The 13 pad functions in the coordinator's
+hold list still need a decision by about 90%.
+
 ## Current workflow
 
 Follow docs/MILESTONES.md. This schedule supersedes earlier instructions to run gameplay before
@@ -70,6 +80,35 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave w61 adds 156 functions from six slices: t238 (releases of models and effects, fading panels, scenes), t239 (clump effect
+releases, scene and frame set-up), t240 (model effects, event commands), t241 (GS packets, atomic drawing, the sound RPC thread,
+exception contexts, SCREAM commands, deleting destructors), t242 (the sound source classes and their per-frame updates, voice
+slots, the movie manager, font textures) and t243 (SDK: CD, DMA, file and kernel calls); their functions are the `w_t238_*` to
+`w_t243_*` rows of `db/names.tsv`. Every function was read against its original listing before the first build.
+The offline comparison ran every applicable original function on each disc (678 function and disc pairs).
+The native and original runs each passed 35,770 checks, with no interrupted suites or stand-in runtimes.
+For reproduction use ORIGCHECK_CALLEES="C00646 C00849 C00850 C00878 C00904 C04826 C05574" to include the original
+clump release, pool free, sound constructors and type-info constructor. C03125 now preserves the previous return
+register when the heap block is null. The original sound constructors test the whole flag register. Older typed
+helpers narrow it to 32 bits, so the new callers normalize it first. Checkpoint injection is tested in the normal
+native suite. The original RTTI comparison exercises cold and warm guest state without injecting a scheduler stop.
+Gate scan, data address audit, five-disc binding comparison and 31,816,711 unit checks with 0 failures on runtime 2926261.
+
+- **Audit of the older functions with two bodies, finished** (one body for recompiled callers, which lockstep checks, and one for
+  C++ callers). `src/axl` and `src/common`: two faults, both corrected here with tests of the C++ body. C02916 flagged
+  memory inside the manager instead of the object it points to; C02223 did nothing (it now takes output and count, as the
+  original passes a1 and a2 on to C02355). Neither had a C++ caller. About 45 of these ~570 functions were compared only with their
+  guest path, not with a listing; in `src/game`, `src/lib` and `src/sdk` only 45 were compared with a listing.
+- **No C++ body, or one that ignores its arguments:** C05607, C05516, C05806, C05807, C06389, C06785, C07230, C04898, C03052,
+  C03266, C05088, C05089; C06406 and C06409 ignore typed arguments. Write the body before a native calls one of them.
+- **Not covered by tests:** C01328 with a negative number; event commands with only one singleton missing; the table stores a base
+  destructor overwrites (OCSharp, OCLucky, UnitFriend, C06358, C06594, C06619, C06633); sceDmaWatch with limit 0; the arguments of
+  C05522's last indirect call; C05569 with a description that starts after pc; C00284 with only the second word 0; the limits of
+  C00854's second block.
+- **Routines without a cluster of their own, still recompiled:** behind C02692, C02771, C05952, C05256 and C00558 (zettai 0x120730).
+
+## Previous offline integration
 
 Wave w60 adds 156 functions from six slices: t232 (background music, the history panel, placed models, scenes), t233 (model
 sets and caches, cameras, scenes, labels), t234 (model effects and window destructors), t235 (sound commands, movie opening, the
@@ -2402,10 +2441,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 5825 of 7380 (78.93%) |
-| Native code bytes | 63.04% |
+| Native functions | 5981 of 7380 (81.04%) |
+| Native code bytes | 64.00% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w60 (156 functions: music, voices, model effects and sets, window destructors, sound commands and sources, SIF, pad and memory card calls, file queue), 2026-12-23 |
+| Last merged wave | w61 (t238 to t243, model and scene releases, drawing, sound sources, voices, SCREAM, CD, DMA and kernel calls), 2026-12-24 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

@@ -103,32 +103,38 @@ namespace
 }
 
 // orig mugen-1 0x00192978, eigou-1 0x00198000, eigou-2 0x001934d8; cluster C02223
-// Dispatches the word-array clear for selector 10 (0x14 on Eigou-1).
-void Game_ClearProjectedItemsForState_C02223(::ga2::gptr<void> self)
+// Dispatches the word-array clear for selector 10 (0x14 on Eigou-1): `count` words at `output`, which pass through to C02355.
+void Game_ClearProjectedItemsForState_C02223(::ga2::gptr<void> self, ::ga2::gptr<void> output, int64_t count)
 {
 #if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
-    if (!direct(kAddr_Game_ClearProjectedItemsForState_C02223)) return;
-    const Frame f = begin(kAddr_Game_ClearProjectedItemsForState_C02223);
 #if GA2_DISC_IS(EIGOU_1)
     constexpr uint32_t selector = 0x14u, child = 0x790u;
 #else
     constexpr uint32_t selector = 0x0au, child = 0x6b0u;
 #endif
+    if (!direct(kAddr_Game_ClearProjectedItemsForState_C02223))
+    {
+        if (::ga2::field<uint32_t>(self, 0x16cu) == selector)
+            Game_ClearWordArray_C02355(static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(self.addr + child))),
+                                       output, count);
+        return;
+    }
+    const Frame f = begin(kAddr_Game_ClearProjectedItemsForState_C02223);
     const uint32_t state = ::ga2::field<uint32_t>(self, 0x16cu) ^ selector;
     set32(2, state);
     set32(4, self.addr + child);
     if (state == 0u)
     {
         const uint64_t unused = reg(4);
-        const auto output = ::ga2::gptr<void>(low(5));
-        const int64_t count = static_cast<int64_t>(reg(6));
+        const auto liveOutput = ::ga2::gptr<void>(low(5));
+        const int64_t liveCount = static_cast<int64_t>(reg(6));
         jal(f, 0x18u, kAddr_Game_ClearWordArray_C02355, [&] {
-            Game_ClearWordArray_C02355(unused, output, count);
+            Game_ClearWordArray_C02355(unused, liveOutput, liveCount);
         });
     }
     finish(f, 0x24u);
 #else
-    (void)self;
+    (void)self, (void)output, (void)count;
 #endif
 }
 

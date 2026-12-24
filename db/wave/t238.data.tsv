@@ -1,0 +1,20 @@
+name	zettai_addr	note	override
+Ptr_ModelSystem_t238	2b6640	pointer whose word +4 is the list passed to C00429 and word +0xc the view list	
+Ptr_Game_t238	2cca6c	game manager pointer	
+Ptr_Bgm_t238	2b68f0	background music manager pointer	
+Word_RaHandleTable_t238	2b64c0	pointer word of the 0x144c byte RA handle table object	
+Ptr_EventMode_t238	2d4814	pointer word of the event mode object	
+Vtbl_OCSharpA_t238	2d55a0	OCSharp vtable word at +8	
+Vtbl_OCSharpB_t238	2d5618	OCSharp vtable word at +0x24	
+Vtbl_OCSharpC_t238	2d5600	OCSharp vtable word at +0x2c	
+Vtbl_OCLuckyA_t238	2d5630	OCLucky vtable word at +8	
+Vtbl_OCLuckyB_t238	2d56a8	OCLucky vtable word at +0x24	
+Vtbl_OCLuckyC_t238	2d5690	OCLucky vtable word at +0x2c	
+Vtbl_UnitFriendA_t238	2d56c0	UnitFriend vtable word at +8	
+Vtbl_UnitFriendB_t238	2d5718	UnitFriend vtable word at +0x24	
+Vtbl_UnitFriendC_t238	2d5700	UnitFriend vtable word at +0x2c	
+Vtbl_TvEffect_t238	2d5eb0	vtable AdvMode::CTvEffect stored at +0x18	
+Vtbl_AdvEffectBase_t238	2d5e78	vtable AdvMode::CAdvEffectBase stored at +0x18	
+Vtbl_OmakeChapterPage_t238	-	vtable COmakeChapterSelectPage stored at +0x10	eigou-1=2fee88
+Vtbl_OmakeSoundTest_t238	-	vtable COmakeSoundTest stored at +0x10	eigou-1=2fedb0
+Vtbl_OmakePageBase_t238	-	vtable COmakePageBase stored at +0x10	eigou-1=2fef60

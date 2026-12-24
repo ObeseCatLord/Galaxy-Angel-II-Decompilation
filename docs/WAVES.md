@@ -84,3 +84,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w58 | 2026-12-23 | beams, labels, units, glow effects, textures, streams, sound and SDK file calls | 138 | Offline build and unit tests passed | 5539 | Gameplay follows the milestone schedule. |
 | w59 | 2026-12-23 | voices, movies, model parts, sprites, screens, panels, sound commands and SDK calls | 130 | Offline build and unit tests passed | 5669 | Gameplay follows the milestone schedule. |
 | w60 | 2026-12-23 | 156 functions: music, voices, model effects and sets, window destructors, sound commands and sources, SIF, pad and memory card calls, file queue | 156 | Offline build and unit tests passed | 5825 | Gameplay follows the milestone schedule. |
+| w61 | 2026-12-24 | t238 to t243, model and scene releases, drawing, sound sources, voices, SCREAM, CD, DMA and kernel calls | 156 | Offline build and unit tests passed | 5981 | Gameplay follows the milestone schedule. |

@@ -1,0 +1,5 @@
+name	zettai_addr	note
+Str_ExecOsdName_t243	4e5d90	C05983 name string given to the kernel argument copy (empty)
+Word_SyscallTable_t243	2d25e0	C05966 address of the system call table
+Word_FsPoffGp_t243	833c40	C05893 gp the power off callback runs under
+Str_CdStResume_t243	2ee390	C05229 message "sceCdStResume call"

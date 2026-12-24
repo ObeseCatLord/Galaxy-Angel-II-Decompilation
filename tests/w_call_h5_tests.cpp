@@ -1,5 +1,6 @@
 #include "ga2gen.h"
 #include "test_support.h"
+#include "w_t115_support.h"
 #include "ga2/abi.h"
 
 #include <cstdint>
@@ -24,6 +25,13 @@ namespace tests
             set(c, 29, kSp); set(c, 31, 0x001fffc0u); return c;
         }
 
+#if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
+        void clearTwoFromCpp()
+        {
+            Game_ClearProjectedItemsForState_C02223(gptr<void>(kSelf), gptr<void>(0x00940000u), 2);
+        }
+#endif
+
         void testStateGates()
         {
             installArena();
@@ -32,7 +40,7 @@ namespace tests
             constexpr uint32_t child = GA2_DISC_IS(EIGOU_1) ? 0x790u : 0x6b0u;
             auto &b = entry(kAddr_Game_ClearProjectedItemsForState_C02223);
             write32(kSelf + 0x16cu, selector + 1u);
-            GA2T_CHECK((Game_ClearProjectedItemsForState_C02223(gptr<void>(kSelf)), true));
+            GA2T_CHECK((Game_ClearProjectedItemsForState_C02223(gptr<void>(kSelf), gptr<void>(0u), 0), true));
             GA2T_CHECK(uint32_t(get(b, 2)) == 1u && uint32_t(get(b, 4)) == kSelf + child);
             GA2T_CHECK(uint32_t(get(b, 29)) == kSp && b.branch_pc == kAddr_Game_ClearProjectedItemsForState_C02223 + 0x24u);
 
@@ -40,11 +48,29 @@ namespace tests
             write32(kSelf + 0x16cu, selector);
             write32(0x00940000u, 0xdeadbeefu);
             set(bcall, 5, 0x00940000u); set(bcall, 6, 0u);
-            Game_ClearProjectedItemsForState_C02223(gptr<void>(kSelf));
+            Game_ClearProjectedItemsForState_C02223(gptr<void>(kSelf), gptr<void>(0x00940000u), 0);
             GA2T_CHECK(uint32_t(get(bcall, 4)) == kSelf + child && uint32_t(get(bcall, 5)) == 0x00940000u);
             GA2T_CHECK(uint32_t(get(bcall, 29)) == kSp && bcall.branch_pc == kAddr_Game_ClearProjectedItemsForState_C02223 + 0x24u);
             GA2T_CHECK(read32(0x00940000u) == 0xdeadbeefu);
 
+            // A C++ caller needs a live native call for the clear loop's cycle charge.
+            ::t115test::Env env;
+            GA2T_CHECK(env.ok);
+            if (!env.ok)
+                return;
+            const auto call = [&] {
+                env.prepare();
+                env.ctx.pc = 0x00100000u;
+                ::ga2::abi::callin<&clearTwoFromCpp, 0u>(::ga2::g_arena, &env.ctx, &env.scope.runtime);
+            };
+            write32(kSelf + 0x16cu, selector);
+            write32(0x00940000u, 0xdeadbeefu);
+            write32(0x00940004u, 0xdeadbeefu); write32(0x00940008u, 0xdeadbeefu);
+            call();
+            GA2T_CHECK(read32(0x00940000u) == 0u && read32(0x00940004u) == 0u && read32(0x00940008u) == 0xdeadbeefu);
+            write32(kSelf + 0x16cu, selector + 1u); write32(0x00940000u, 0xdeadbeefu);
+            call();
+            GA2T_CHECK(read32(0x00940000u) == 0xdeadbeefu);
 #endif
         }
 

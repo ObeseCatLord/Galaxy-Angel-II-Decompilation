@@ -1,0 +1,12 @@
+name	zettai_addr	note	override
+Word_FontTextureA_t242	2b6544	Latin font texture pointer C00284 releases (t197 name)	
+Word_FontTextureB_t242	2b6548	second font texture word C00284 releases	
+Obj_MsNameTable_t242	4e88a8	16 records of 0x84 bytes: name, Ms handle at +0x80	
+Str_AssertFormat_t242	2dbd50	assert format of C00781	
+Str_AssertFile_t242	2dbd70	axl/ee/include/axl_clump.h	
+Str_FrameWorldFunc_t242	2dbda0	function name string of C00781 (t197 has this address as DisplayListFmt)	
+Str_FrameExpr_t242	2dbd90	pFrame != NULL	
+Vtbl_CMovieManager_t242	2d3fc0	vtable C00472 stores	
+Obj_AtomicObjTypeInfo_t242	837a00	__tf10CAtomicObj type_info object	
+Str_AtomicObjTypeName_t242	2da060	its name string	
+Obj_DrawObjTypeInfo_t242	4e64c8	parent type_info (CDrawObj)	

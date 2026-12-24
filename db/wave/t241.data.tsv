@@ -1,0 +1,9 @@
+name	zettai_addr	note	override
+Str_SndEntryRange_t241	2e7168	C04321 first diagnostic: entry index not below the table count	
+Vtbl_CgManTaskA_t241	2d4d70	CSLGCGManTask vtable word at +8	
+Vtbl_CgManTaskB_t241	2d4db0	CSLGCGManTask vtable word at +0x24	
+Vtbl_CgManTaskC_t241	2d4d98	CSLGCGManTask vtable word at +0x2c	
+Word_QueueTenBusy_t241	2cee70	C04559 queues only while this word is 0	
+Data_FixedPacket_t241	299560	C04557 fixed GS packet submitted as a call tag	
+Buf_SoundRpcRecv_t241	7edec0	C04372 receive buffer of the registered service 0x12344321	
+Tbl_EhContextByThread_t241	839450	eh_context_specific: one context pointer per thread id	

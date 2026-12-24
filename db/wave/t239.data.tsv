@@ -1,0 +1,11 @@
+name	zettai_addr	note	override
+Vtbl_ConfigWin0_t239	2d44d8	CConfigWin0 vtable word at +0x18	
+Vtbl_ConfigWin1_t239	2d4488	CConfigWin1 vtable word at +0x18	
+Vtbl_ConfigWin2_t239	2d4438	CConfigWin2 vtable word at +0x18	
+Vtbl_ConfigWinBase_t239	2d4570	CConfigWinBase vtable word at +0x18	
+Vtbl_OmakeTopPage_t239	2d46f0	COmakeTopPage vtable word at +0x10	
+Vtbl_OmakeBgmPlayer_t239	2d4660	COmakeBgmPlayer vtable word at +0x10	
+Vtbl_OmakeScorePage_t239	2d4618	COmakeScoreAttackPage vtable word at +0x10	
+Vtbl_OmakePageBase_t239	2d4780	base vtable of the omake pages at +0x10	
+Vtbl_AngelSelect_t239	2d4978	CScene_AngelSelect vtable word at +4	
+Vtbl_ConfigWin3_t239	-	CConfigWin3 vtable word at +0x18 (not on zettai, mugen-2)	mugen-1=2f0a38,eigou-1=2feb38,eigou-2=2f1af8

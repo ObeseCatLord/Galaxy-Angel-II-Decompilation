@@ -340,7 +340,8 @@ uint64_t Game_C02916()
     auto *ctx = ::ga2::g_env.ctx;
     if (!ctx || ctx->pc != kAddr_Game_C02916)
     {
-        Game_SetFlagBit1(gptr<void>(::ga2::at<uint32_t>(global) + childOffset), 1);
+        // the child is the object the word at manager + childOffset names
+        Game_SetFlagBit1(gptr<void>(::ga2::load<uint32_t>(::ga2::at<uint32_t>(global) + childOffset)), 1);
         return 0u;
     }
     const uint32_t entry = kAddr_Game_C02916;

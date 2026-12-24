@@ -275,6 +275,16 @@ namespace tests
             GA2T_CHECK(get(ctx, 2u) == 0u && get(ctx, 3u) == sx(0x002f0000u));
             GA2T_CHECK(get(ctx, 4u) == sx(child) && get(ctx, 5u) == sx(1u));
             GA2T_CHECK(ctx.pc == ra && ctx.branch_pc == kAddr_Game_C02916 + 0x24u);
+
+            // a C++ caller: the flag of the child, not of the manager's own memory
+            ::ga2::store<uint32_t>(child + 0x198u, 0x105u);
+            ::ga2::store<uint32_t>(manager + childOffset + 0x198u, 0x105u);
+            ctx = R5900Context{};
+            set(ctx, 29u, stack); set(ctx, 31u, ra);
+            ctx.pc = 0x00100000u;
+            GA2T_CHECK(Game_C02916() == 0u);
+            GA2T_CHECK(::ga2::load<uint32_t>(child + 0x198u) == 0x107u);
+            GA2T_CHECK(::ga2::load<uint32_t>(manager + childOffset + 0x198u) == 0x105u);
         }
 #endif
     }
