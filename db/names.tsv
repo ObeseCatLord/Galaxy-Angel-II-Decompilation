@@ -6711,3 +6711,27 @@ Game_UpdateSceneStatus_C01922	C01922	void(gptr<void> self, f32 dt)	game/w_t351_s
 Game_ClaimScenePostEffect_C01946	C01946	void(gptr<void> self, u64 value)	game/w_t351_scene.cpp	cleaned; claim post effect and copy timer	
 Game_SelectNearbyUnit_C06887	C06887	void(gptr<void> self, f32 dt)	game/w_t351_scene.cpp	cleaned; select nearby units	
 Game_UpdateBoundarySteering_C06888	C06888	void(gptr<void> self, f32 dt)	game/w_t351_scene.cpp	cleaned; update steering near boundary	
+Game_FindCurrentModelCol_C01796	C01796	void(gptr<u32> out, gptr<const char> path)	game/w_t353_scene.cpp	cleaned; resolve current model collision	
+Game_RefreshSceneSelection_C01144	C01144	void(gptr<void> self)	game/w_t353_scene.cpp	cleaned; refresh scene selection	
+Game_EvaluateSceneFlags_C04107	C04107	u32(gptr<void> self, i64 index)	game/w_t353_scene.cpp	cleaned; evaluate scene flags	
+Game_RenderSceneGroups_C03917	C03917	void(gptr<void> self)	game/w_t353_scene.cpp	cleaned; render scene groups	
+C06757	C06757	void(gptr<void> self)	game/w_t354_events.cpp	cleaned; scene reference selection	
+C03750	C03750	void(gptr<void> self, i32 slot, i64 packed, u32 word)	game/w_t354_events.cpp	cleaned; event resource selection	
+C03760	C03760	u32(u64 unused0, u64 unused1, u64 unused2, i32 count, gptr<u32> args)	game/w_t354_events.cpp	cleaned; event command dispatch	
+C07314	C07314	void(gptr<void> self, u64 key, i64 force)	game/w_t354_events.cpp	cleaned; effect transition	
+Game_SelectSceneMaterial_C03771	C03771	u32(u64 a0, u64 a1, u64 a2, u64 mode, gptr<void> config)	game/w_t355_event.cpp	Scene material selection
+Game_EnsureGalaxyScene_C03811	C03811	u32()	game/w_t355_event.cpp	Ensure galaxy scene
+Game_DispatchSceneEvent_C03834	C03834	u64(gptr<void> self)	game/w_t355_event.cpp	Release slot and dispatch scene event
+Game_RequestSceneEvent_C03847	C03847	u32(u64 a0, u64 a1, u64 a2, u64 mode, gptr<void> config)	game/w_t355_event.cpp	Request scene event resource
+C01116	C01116	void(gptr<void> self, u64 section)	game/w_t352_game.cpp	cleaned; load scene records	
+C02530	C02530	gptr<void>(gptr<void> owner, u64 displayOwner, u64 texture, u32 arg, u64 key)	game/w_t352_game.cpp	cleaned; create collision display	
+C03376	C03376	void(f32 duration, f32 angle, gptr<void> self, i64 index, u64 mode, i64 levels)	game/w_t352_game.cpp	cleaned; resource transition	
+CUnitCrestPC::vfn_8	C06864	void(f32 dt, gptr<void> self)	game/w_t352_game.cpp	cleaned; collision response	
+C01960	C01960	void(gptr<void> self, f32 dt)	game/w_t357_scene.cpp	cleaned; scene transition	
+C03078	C03078	void(gptr<void> self)	game/w_t357_scene.cpp	cleaned; scene claim dispatch	
+C03079	C03079	void(gptr<void> self)	game/w_t357_scene.cpp	cleaned; paired scene claim dispatch	
+C03851	C03851	u32(u64 unused0, u64 unused1, u64 unused2, u64 count, gptr<u32> args)	game/w_t357_scene.cpp	cleaned; scene flag command	
+C02047	C02047	i32(gptr<void> self, i64 force)	game/w_t356_target.cpp	cleaned; request nearby offset states	
+C02071	C02071	void(f32 time, f32 dt, gptr<void> target, gptr<void> self)	game/w_t356_target.cpp	cleaned; test projected direction	
+C03045	C03045	void(f32 time, gptr<void> target, gptr<void> self)	game/w_t356_target.cpp	cleaned; test direction and assign scene target	
+C06843	C06843	void(gptr<void> self)	game/w_t356_target.cpp	cleaned; advance scene progress states	
