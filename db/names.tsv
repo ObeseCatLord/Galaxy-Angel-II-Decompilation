@@ -6324,3 +6324,48 @@ Game_CreateTimedEffect_C02232	C02232	gptr<void>(gptr<void> owner, gptr<void> sou
 Game_CreateModelEffect_C02474	C02474	gptr<void>(u32 value, u32 tag)	game/w_t276_game.cpp	literal: clone model into effect record
 Game_CreateBudgetEffect_C06930	C06930	gptr<void>(gptr<void> source, u32 tag, f32 x, f32 y, f32 z, f32 w, f32 u, f32 v)	game/w_t276_game.cpp	literal: construct effect and charge source cost
 Game_CreateRandomModelEffect_C02459	C02459	gptr<void>(gptr<void> matrix, u32 word, i32 index, gptr<void> parent, u32 tag, f32 min, f32 max)	game/w_t276_game.cpp	literal: clone and place random model effect
+Game_FindGroupReference_C01496	C01496	void(gptr<void> self, i64 id)	game/w_t275_model.cpp	literal; translation of instruction listing	
+Game_CreateOffsetShot_C02027	C02027	void(gptr<void> self)	game/w_t275_model.cpp	literal; translation of instruction listing	
+Game_CreateIndexedModelTask_C02445	C02445	gptr<void>(gptr<void> matrix, i64 index)	game/w_t275_model.cpp	literal; translation of instruction listing	
+Game_CreateFixedModelTask_C02498	C02498	gptr<void>(gptr<void> matrix)	game/w_t275_model.cpp	literal; translation of instruction listing	
+Game_CreateModelTask_C07010	C07010	gptr<void>(gptr<void> matrix, i64 index, gptr<void> source)	game/w_t275_model.cpp	literal; translation of instruction listing	
+Game_CreateTransformedTask_C03066	C03066	gptr<void>(gptr<void> parent, u64 word, gptr<void> matrix, i64 index, i64 tag)	game/w_t275_model.cpp	literal; translation of instruction listing	
+Game_CreatePairTask_C03184	C03184	gptr<void>(gptr<void> source, gptr<void> parent, i64 index)	game/w_t275_model.cpp	literal; translation of instruction listing	
+Game_CreateParamTask_C02238	C02238	gptr<void>(gptr<void> parent, gptr<void> source, u64 tag)	game/w_t275_model.cpp	literal; translation of instruction listing	
+Game_SetGroupValue_C01490	C01490	void(gptr<void> self, u64 value, i64 mode)	game/w_t278_groups.cpp	literal; set the matching group word to the clamped mode	
+Game_SetGroupBit_C06778	C06778	void(gptr<void> self, u64 value, u64 mode)	game/w_t278_groups.cpp	literal; set or clear the matching group bit	
+Game_CreateModelGroupTask_C02421	C02421	gptr<void>(u64 mode, f32 x, f32 y, f32 z)	game/w_t278_create.cpp	literal; constructs a group of model clones	
+Game_CreateEffectRecordTask_C03102	C03102	gptr<void>(gptr<void> owner, u32 word, gptr<void> src, gptr<void> vec, u32 t0, i64 flag, u32 t2, u32 t3)	game/w_t278_create.cpp	literal; constructs an effect record and model	
+Game_CreateModelPairTask_C03141	C03141	gptr<void>(gptr<void> owner, gptr<void> matrix, gptr<void> src, gptr<void> vec, u64 extra, u32 word, u32 word2, u32 bytes, f32 value)	game/w_t278_create.cpp	literal; constructs a model and two records	
+Game_CreateShotModelTask_C07058	C07058	gptr<void>(gptr<void> owner, u32 word, gptr<void> src, gptr<void> target, u64 flag)	game/w_t278_create.cpp	literal; constructs a model and shot	
+Game_CreateTrailModelTask_C07076	C07076	gptr<void>(gptr<void> owner, u32 word, gptr<void> src, gptr<void> vec, u64 unused, u64 flag, f32 value)	game/w_t278_create.cpp	literal; constructs a model with vectors	
+Game_CreateRotatedModelTask_C07106	C07106	gptr<void>(gptr<void> owner, u32 word, gptr<void> src, gptr<void> vec, u64 flag)	game/w_t278_create.cpp	literal; constructs and rotates a model	
+Game_UnitAimUpdate_C01955	C01955	void(gptr<void> self, f32 dt, f32 distance)	game/w_t277_game.cpp	cleaned; unit aim update	
+Game_UnitAimUpdate_C06855	C06855	void(gptr<void> self, f32 dt, f32 distance)	game/w_t277_game.cpp	cleaned; unit aim update	
+Game_CreateModelAtQuad_C07006	C07006	gptr<void>(gptr<void> position)	game/w_t277_game.cpp	cleaned; model constructor	
+Game_CreateScaledVoiceEffect_C02441	C02441	gptr<void>(gptr<f32> position)	game/w_t277_game.cpp	literal	
+Game_CreateModelAtValues_C03028	C03028	gptr<void>(gptr<void> parent, gptr<void> other, i64 index, f32 x, f32 y, f32 z, f32 r, f32 g, f32 b)	game/w_t277_game.cpp	cleaned; model constructor	
+Game_CreateModelFromObject_C02492	C02492	gptr<void>(gptr<void> other)	game/w_t277_game.cpp	cleaned; model constructor	
+Game_StopVoiceIfEmpty_C02571	C02571	void(gptr<void> self)	game/w_t277_game.cpp	literal	
+Game_SetGroupBitByKey_C01489	C01489	void(gptr<void> self, i64 key, u64 on)	game/w_t277_game.cpp	cleaned	
+Game_NewModelShotTask_C03126	C03126	gptr<void>(gptr<void> owner, u32 word, gptr<void> src, gptr<void> vec, u32 arg, i64 flag)	game/w_t280_create.cpp	literal; Clone a model and construct the recorded shot.	
+Game_NewRecordedShotTask_C03158	C03158	gptr<void>(gptr<void> owner, u32 word, gptr<void> src, gptr<void> vec, u32 arg, i64 flag)	game/w_t280_create.cpp	literal; Construct a shot with an effect record.	
+Game_NewRecordedMatrixShotTask_C03176	C03176	gptr<void>(gptr<void> owner, u32 word, gptr<void> src, gptr<void> vec, u32 arg, i64 flag)	game/w_t280_create.cpp	literal; Construct a recorded shot with its additional matrix flag.	
+Game_NewModelBurstTask_C06996	C06996	gptr<void>(f32 x, f32 y, f32 z, u64 extra)	game/w_t280_create.cpp	literal; Clone effect models and initialize their position.	
+Game_NewCostedShotTask_C07033	C07033	gptr<void>(gptr<void> owner, u32 word, gptr<void> src, gptr<void> vec, u64 flag)	game/w_t280_create.cpp	literal; Construct a shot and subtract its cost.	
+Game_NewVectorShotTask_C07093	C07093	gptr<void>(gptr<void> owner, u32 word, gptr<void> src, gptr<void> vec, u64 flag)	game/w_t280_create.cpp	literal; Construct a shot with a copied vector.	
+Game_NewModelCostTask_C07130	C07130	gptr<void>(gptr<void> owner, u32 word, gptr<void> src)	game/w_t280_create.cpp	literal; Clone a model and subtract its cost.	
+Game_SetGroupFloatCC_C01492	C01492	void(gptr<void> self, u64 key, f32 value)	game/w_t281_groups.cpp	literal; indexed float setter	
+Game_SetGroupFloatF4_C01493	C01493	void(gptr<void> self, u64 key, f32 value)	game/w_t281_groups.cpp	literal; indexed float setter	
+Game_SetGroupFloat11C_C01494	C01494	void(gptr<void> self, u64 key, f32 value)	game/w_t281_groups.cpp	literal; indexed float setter	
+Game_CreateModelTask_C06990	C06990	gptr<void>(gptr<void> input)	game/w_t281_objects.cpp	literal; model task with supplied descriptor	
+Game_CreateEffectTask_C03088	C03088	gptr<void>(gptr<void> owner, u32 a1, gptr<void> src, gptr<void> a3, gptr<void> t0, i32 flag)	game/w_t281_objects.cpp	literal; effect task with shot and voice records	
+Game_CreateGroupEffect_C02373	C02373	gptr<void>(f32 x, f32 y, f32 z, f32 a, f32 b, f32 c, gptr<void> owner, gptr<void> source, u32 value, u64 flag)	game/w_t281_objects.cpp	literal; constructs the group effect and optional shot	
+Game_StepGroupEffect_C01684	C01684	void(f32 delta, gptr<void> self)	game/w_t281_objects.cpp	literal; advances the group effect state	
+Game_CreatePositionVoice_C02368	C02368	gptr<void>(gptr<void> input, u32 selector, gptr<void> link, gptr<void> matrix, f32 value)	game/w_t282_game.cpp	literal; descriptive name
+Game_CreatePositionModel_C02394	C02394	gptr<void>(gptr<void> input, u32 selector, gptr<void> link, gptr<void> matrix, f32 value, f32 extra)	game/w_t282_game.cpp	literal; descriptive name
+Game_CreateLinkedModel_C02415	C02415	gptr<void>(gptr<void> input)	game/w_t282_game.cpp	literal; descriptive name
+Game_CreatePositionVoiceA_C06957	C06957	gptr<void>(gptr<void> input, u32 selector, gptr<void> link, gptr<void> matrix, f32 value)	game/w_t282_game.cpp	literal; descriptive name
+Game_CreateRandomVoice_C06962	C06962	gptr<void>(gptr<void> input, u32 selector, gptr<void> range, u32 randomize, f32 a, f32 b, f32 c, f32 d, f32 e, f32 fval)	game/w_t282_game.cpp	literal; descriptive name
+Game_CreatePositionModelA_C06970	C06970	gptr<void>(gptr<void> input, u32 selector, gptr<void> link, gptr<void> matrix, f32 value, f32 extra)	game/w_t282_game.cpp	literal; descriptive name
+Game_CreateRotatedModels_C07070	C07070	gptr<void>(gptr<void> matrix)	game/w_t282_game.cpp	literal; descriptive name

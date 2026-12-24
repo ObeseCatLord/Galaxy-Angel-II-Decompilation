@@ -4,10 +4,10 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 69
+## In progress — wave 71
 
-Wave 68 passed offline on 2026-12-24. There are 1,055 functions left. The next gameplay batch is at 100%.
-Wave 69 draws from t275, t277, t278 and t280 through t284.
+Wave 70 passed offline on 2026-12-24. There are 1,010 functions left. The next gameplay batch is at 100%.
+Wave 71 draws from t283 through t290.
 Two nonlocal transfers C05539 and C05540 remain open.
 The controller hold list still serves the private comparison adapter.
 
@@ -77,6 +77,24 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 70 adds 14 group, model, voice and effect routines from t281 and t282. All 35 applicable function
+and disc pairs ran against the original code, with 1,091 checks on each path and no interrupted suites.
+The synthetic task queue binds CTaskBase_vfn_3 to the corresponding guest table slot. Model allocation
+tests distinguish the inline model field from the draw record and check floating-point restoration.
+The full offline suite passed 31,843,131 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
+
+Wave 69 adds 31 group, aiming, model and shot routines from t275, t277, t278 and t280.
+All 92 applicable function and disc pairs ran against the original code, including the formerly
+unreached guest entry calls. The native and original runs each passed 1,850 checks.
+Review of the six frame warnings confirmed the save loops and helper layouts. The aiming tests
+distinguish the child from the target and exercise live floating-point registers in a callback.
+The constructors use disc-specific matrix and budget fields and skip both optional models in zero mode.
+The full offline suite passed 31,842,040 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 68 adds 21 functions from t273, t274, t276 and t279. The frame review passed and the data audit
 checked 24,558 uses. All 100 applicable function and disc pairs ran against the original code.
@@ -2516,10 +2534,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 6325 of 7380 (85.70%) |
-| Native code bytes | 66.06% |
+| Native functions | 6370 of 7380 (86.31%) |
+| Native code bytes | 67.45% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w68 (t273, t274, t276 and t279, controller slots, file service, scene transitions and syscall table initialization), 2026-12-24 |
+| Last merged wave | w70 (t281 and t282, group values, effect tasks, voice and model constructors), 2026-12-24 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

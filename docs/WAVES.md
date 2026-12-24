@@ -92,3 +92,5 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w66 | 2026-12-24 | t268 to t271, controller initialization, ports, data reads, mode and actuator requests, host bindings | 13 | Offline build and unit tests passed | 6285 | Gameplay follows the milestone schedule. |
 | w67 | 2026-12-24 | t265 to t267 and t272, scene and voice updates, CG changes, streaming, thread suspension and TLB setup | 19 | Offline build and unit tests passed | 6304 | Gameplay follows the milestone schedule. |
 | w68 | 2026-12-24 | t273, t274, t276 and t279, controller slots, file service, scene transitions and syscall table initialization | 21 | Offline build and unit tests passed | 6325 | Gameplay follows the milestone schedule. |
+| w69 | 2026-12-24 | t275, t277, t278 and t280, group selection, aiming, model creation and shot effects | 31 | Offline build and unit tests passed | 6356 | Gameplay follows the milestone schedule. |
+| w70 | 2026-12-24 | t281 and t282, group values, effect tasks, voice and model constructors | 14 | Offline build and unit tests passed | 6370 | Gameplay follows the milestone schedule. |
