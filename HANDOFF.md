@@ -4,10 +4,10 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 74
+## In progress — wave 75
 
-Wave 73 passed offline on 2026-12-24. There are 921 functions left. The next gameplay batch is at 100%.
-Wave 74 draws from t298 through t304.
+Wave 74 passed offline on 2026-12-24. There are 883 functions left. The next gameplay batch is at 100%.
+Wave 75 draws from t305 through t311.
 Two nonlocal transfers C05539 and C05540 remain open.
 The controller hold list still serves the private comparison adapter.
 
@@ -77,6 +77,15 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 74 adds 38 routines from t298 through t304. All 158 applicable function and disc pairs ran
+against the original code, with 2,785 checks on each path and no interrupted suites.
+Coverage includes common file loading, resource maps, gallery and model operations and movie controls.
+C00296 is checked through the initial CD service wait on all five discs. Later framework startup
+and full boot remain for gameplay verification at 100%.
+The full offline suite passed 31,854,658 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 73 adds 31 routines from t293 through t297. All 138 applicable function and disc pairs ran
 against the original code, with 2,963 checks on each path and no interrupted suites.
@@ -2561,10 +2570,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 6459 of 7380 (87.52%) |
-| Native code bytes | 69.03% |
+| Native functions | 6497 of 7380 (88.04%) |
+| Native code bytes | 69.64% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w73 (t293 through t297, cache and file service, controller startup, map and model loading, movie commands and manager cleanup), 2026-12-24 |
+| Last merged wave | w74 (t298 through t304, framework startup, common file loading, movie controls, resource maps, gallery and model operations), 2026-12-24 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

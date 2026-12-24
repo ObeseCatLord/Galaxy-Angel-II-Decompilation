@@ -93,6 +93,16 @@ bool setup296() {
   put32(kData_Hook_PathLoad_t216, 0u);
   put32(kData_List_FreeLoads_t216, 0u);
   put32(kData_Ptr_FileStream_t237, 0u);
+  put32(kData_Word_TextFd_t205, 0xffffffffu);
+  put32(kData_GlobalObjectPtr, 0u);
+  put32(kData_Flag1CC, 0xffffffffu);
+  put32(kData_Flag1D0, 0xffffffffu);
+  constexpr uint32_t msEnabled[] = {0x2b64d8u, 0x2d29d8u, 0x2b7fd8u,
+                                    0x2e0a58u, 0x2d3a58u};
+  put32(msEnabled[GA2_DISC], 0u);
+  put32(kData_List_DoneLoads_t216, 0u);
+  put32(kData_List_DoneLoads_t216 + 4u, 0u);
+  put32(kData_List_DoneLoads_t216 + 8u, 0u);
   return true;
 }
 } // namespace
@@ -107,11 +117,6 @@ int runW296Load() {
         return counters().failures - before;
       setup296();
       env.prepare();
-      put32(kData_GlobalObjectPtr, 0u);
-      put32(kData_Flag1CC, 0xffffffffu);
-      put32(kData_Flag1D0, 0xffffffffu);
-      put32(kData_Word_TextFd_t205, 0xffffffffu);
-      put32(kData_List_DoneLoads_t216, 0u);
       std::memcpy(mem(path296), "DIR/", 5u);
       const auto run = [&]() {
         if (which == 0)
@@ -144,6 +149,7 @@ int runW296Load() {
       std::memcpy(mem(data296), "abcde", 5u);
       put32(kData_List_FreeLoads_t216, 1u);
       put32(kData_List_FreeLoads_t216 + 4u, loadRec);
+      put32(kData_List_FreeLoads_t216 + 8u, loadRec);
       const uint64_t result = run();
       const uint32_t p = static_cast<uint32_t>(result);
       GA2T_CHECK(p >= heapBlock296 && p < heapBlock296 + 0x40000u &&

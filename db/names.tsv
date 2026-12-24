@@ -6458,3 +6458,41 @@ Common_StepMovieCommandsAndInterval_C00486	C00486	void(gptr<void> self, f32 dt)	
 Common_LoadFileAllocated_C00402	C00402	gptr<void>(gptr<const char> path)	common/w_t297_common.cpp	literal; translation of instruction listing	
 Common_LoadAxoAllocated_C00511	C00511	gptr<void>(gptr<const char> path)	common/w_t297_common.cpp	literal; translation of instruction listing	
 Common_ChangeFileRequest_C00720	C00720	void(i64 mode, u64 unused, gptr<void> request)	common/w_t297_common.cpp	literal; translation of instruction listing	
+Game_DispatchSystemModel_C01703	C01703	void(gptr<void> other, u64 mode)	game/w_t298_dispatch.cpp	literal; dispatch system model	
+Game_SwapCollisionEffect_C02054	C02054	void(gptr<void> index, gptr<void> self)	game/w_t298_dispatch.cpp	literal; swap effect arguments	
+Game_ReadRenderState_C03971	C03971	u32(gptr<void> self, gptr<void> out)	game/w_t298_dispatch.cpp	literal; read render state	
+Game_FinishLinkedShot_C02021	C02021	void(gptr<void> self)	game/w_t298_dispatch.cpp	literal; finish linked shot	
+Game_SelectModelSlot_C02868	C02868	u64(gptr<void> self)	game/w_t298_slots.cpp	literal; select model slot	
+Game_DeselectModelSlot_C02869	C02869	u64(gptr<void> self)	game/w_t298_slots.cpp	literal; deselect model slot	
+Game_ActivateIndexedModel_C07159	C07159	u64(gptr<void> self)	game/w_t298_slots.cpp	literal; activate indexed model	
+Game_DeactivateIndexedModel_C07160	C07160	u64(gptr<void> self)	game/w_t298_slots.cpp	literal; deactivate indexed model	
+C00515	C00515	gptr<void>(gptr<const char> path)	common/w_t299_common.cpp	literal: load file	
+C00786	C00786	void(gptr<void> self, u64 count)	common/w_t299_common.cpp	literal: initialize scream bank	
+C00789	C00789	void(gptr<void> entry, u64 flags)	common/w_t299_common.cpp	literal: release scream entry	
+C00802	C00802	void()	common/w_t299_common.cpp	literal: release global scream bank	
+C00627	C00627	void()	common/w_t299_common.cpp	cleaned: update pad histories	
+Common_LoadCacheEntry_C00722	C00722	gptr<void>(gptr<void> heap, gptr<const char> name, u64 async, u32 user, u32 queued, u64 callback, u32 arg9, u32 arg10)	common/w_t302_common.cpp	literal; translation of instruction listing	
+Common_LoadResolvedCacheEntry_C00723	C00723	gptr<void>(gptr<void> heap, gptr<const char> name, u64 async, u32 user, u32 queued, u64 callback, u32 arg9, u32 arg10)	common/w_t302_common.cpp	literal; translation of instruction listing	
+C00182	C00182	u32(gptr<const char> path)	common/w_t302_common.cpp	literal; translation of instruction listing	
+C00152	C00152	i32(gptr<const char> path)	common/w_t302_common.cpp	literal; translation of instruction listing	
+COmakeGalleryPage::vfn_1	C01193	u64(gptr<void> self, u64 flags)	game/w_t303_gallery.cpp	literal; gallery deleting destructor	
+C02833	C02833	void(gptr<gptr<void>> out, gptr<const char> path)	game/w_t303_load.cpp	literal; forwards to C00496	
+C03780	C03780	u64(u64 a0, u64 a1, u64 a2, i64 enabled, gptr<i32> count)	game/w_t303_movie.cpp	literal; conditional pad commands	
+C03848	C03848	u64(u64 a0, u64 a1, u64 a2, i64 enabled, gptr<i32> count)	game/w_t303_movie.cpp	literal; conditional pad commands	
+C03850	C03850	u64(u64 a0, u64 a1, u64 a2, i64 enabled, gptr<i32> count)	game/w_t303_movie.cpp	literal; conditional pad commands	
+CFramework_Init_C00296	C00296	void(gptr<void> self)	common/w_t300_framework.cpp	literal; CFramework constructor from source-name and RTTI evidence	
+Common_ReadPath_C00151	C00151	i32(gptr<const char> path, gptr<void> dst, i64 capacity)	common/w_t300_file.cpp	literal; read a path through the registered reader and resource tables	
+Common_SetCachedPath_C00227	C00227	u32(gptr<u32> slot, gptr<const char> path, gptr<void> heap, u64 async, u64 queued)	common/w_t300_file.cpp	literal; release and replace a cached path index	
+C00785	C00785	u32(gptr<void> entry, gptr<const char> name, u64 async, u64 force)	common/w_t300_file.cpp	literal; load a scream bank entry (common/screambank.cpp)	
+Game_QueuePadTableEntry_C01861	C01861	void(i64 target)	game/w_t301_cache.cpp	Reset pad commands and queue table entry	
+Game_QueueVibrationTableEntry_C06832	C06832	void(i64 target)	game/w_t301_cache.cpp	Reset vibration commands and queue table entry	
+Game_ReleaseHeapPair_C03244	C03244	void(gptr<void> pair, u64 flags)	game/w_t301_cache.cpp	Release heap pair	
+Game_SetMoviePadValue_C03849	C03849	u32(u64 unused0, u64 unused1, u64 unused2, i64 select, gptr<const i32> value)	game/w_t301_movie.cpp	Set and clear movie pad commands	
+Game_ApplyDirectSoundSettings_C06783	C06783	void(gptr<const u8> settings)	game/w_t301_sound.cpp	Apply direct sound controls	
+Game_ApplySoundSettings_C01559	C01559	void(gptr<const u8> settings)	game/w_t301_sound.cpp	Apply sound mode tables and controls	
+Common_LoadByKey_C06165	C06165	gptr<void>(gptr<void> self, gptr<const char> path)	common/w_t304_resource.cpp	literal; translation of instruction listing	
+CGameFrame::vfn_2	C00315	i32(gptr<void> self, f32 dt)	common/w_t304_resource.cpp	literal; translation of instruction listing	
+Game_LoadModelColForKey_C06372	C06372	gptr<void>(gptr<void> self, gptr<const char> path)	game/w_t304_game.cpp	literal; translation of instruction listing	
+Game_CancelStaleCacheEntries_C04143	C04143	void(gptr<void> self)	game/w_t304_game.cpp	literal; translation of instruction listing	
+Game_UpdateCgAndCancelCaches_C01262	C01262	void(f32 dt, gptr<void> self)	game/w_t304_game.cpp	literal; translation of instruction listing	
+Game_SelectModelFromIndex_C02929	C02929	i32(gptr<void> self)	game/w_t304_game.cpp	literal; translation of instruction listing	
