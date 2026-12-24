@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+MsStepTable_t244	2e8cd0	C04426 state dispatch table	mugen-1=306460,mugen-2=2ea970,eigou-1=314cd0,eigou-2=3078f0
+MsReadRangeMessage_t244	2e8d48	C04427 range error message	mugen-1=3064d8,mugen-2=2ea9e8,eigou-1=314d48,eigou-2=307968
+MsStepOpenMessage_t244	2e8ca8	C04426 file size exceeds request capacity	mugen-1=306438,mugen-2=2ea948,eigou-1=314ca8,eigou-2=3078c8

@@ -4,15 +4,11 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 62
+## In progress — wave 63
 
-Wave 61 passed offline on 2026-12-24. There are 1,399 functions left. The next gameplay batch is at 100%.
-
-The private t244 and t245 checkouts have 22 new functions and tests that passed five-disc syntax checks only.
-t244 has nine AXL functions and C04437. Its two remaining claims, C04426 and C04427, need implementation.
-t245 has all 12. Integrate both on the latest master and review their tests before counting them.
-Check the port runtime fixes from release 0.14.3 before the next wave build. The 13 pad functions in the coordinator's
-hold list still need a decision by about 90%.
+Wave 62 passed offline on 2026-12-24. There are 1,303 functions left. The next gameplay batch is at 100%.
+The next six slices are t250 through t255. Integrate against wave 62 and review each test against the original code.
+The 13 pad functions in the coordinator's hold list still need a decision by about 90%.
 
 ## Current workflow
 
@@ -80,6 +76,19 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 62 adds 96 functions from t244 through t249. These cover multistream I/O, AXL packets, model and scene
+cleanup, sound management, callbacks, stack unwinding and SCREAM. The port runtime is 2926261 with the
+0.14.3 graphics dependency at 051b645. The frame audit covered all 96 functions. The data audit checked
+24,185 uses and the generated bindings matched on all five discs.
+All 30 targeted runs passed 5,750 checks. The comparison reached all 416 applicable function and disc pairs,
+with 6,630 checks each on the native and original paths, zero failures and no interrupted suites.
+The comparison harness supplied a runtime for 30 calls per disc in t244. The stream tests simulate IOP
+completion on vertical sync. C04832 stores the semaphore at handler + 4. C00561 and C00562 pass the manager's
+first word as the callback context. C03549 destroys both voice slot arrays before calling the base destructor.
+The full offline suite passed 31,822,461 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave w61 adds 156 functions from six slices: t238 (releases of models and effects, fading panels, scenes), t239 (clump effect
 releases, scene and frame set-up), t240 (model effects, event commands), t241 (GS packets, atomic drawing, the sound RPC thread,
@@ -2441,10 +2450,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 5981 of 7380 (81.04%) |
-| Native code bytes | 64.00% |
+| Native functions | 6077 of 7380 (82.34%) |
+| Native code bytes | 64.59% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w61 (t238 to t243, model and scene releases, drawing, sound sources, voices, SCREAM, CD, DMA and kernel calls), 2026-12-24 |
+| Last merged wave | w62 (t244 to t249, multistream I/O, model and scene cleanup, sound commands, callback dispatch and stack unwinding), 2026-12-24 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

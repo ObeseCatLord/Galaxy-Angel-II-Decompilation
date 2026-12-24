@@ -5980,3 +5980,99 @@ GetSystemCallEntry	C05966	i32(u32 number)	sdk/w_t243_kernel.cpp	literal; SDK sym
 ExecOSD	C05983	i32(i64 count, gptr<void> argv)	sdk/w_t243_kernel.cpp	literal; SDK symbol database match	
 StopTimerCounter	C06012	i32(i64 id)	sdk/w_t243_kernel.cpp	literal; descriptive name: the SDK interrupt-safe form of iStopTimerCounter	
 Sce_TimerAlarmHandler_C06024	C06024	i64(u64 id, u64 unk_a1, u64 unk_a2, gptr<u32> record)	sdk/w_t243_kernel.cpp	literal; descriptive name: the timer handler behind SetTimerAlarm	
+AxlAxoGetFrameNum	C04911	u32(u64 axo)	axl/w_t245_axo.cpp	literal	
+AxlAxoGetMaterialNum	C04913	u32(u64 axo)	axl/w_t245_axo.cpp	literal	
+Game_RampStickAxis_C01842	C01842	f32(i32 x)	game/w_t245_model.cpp	literal	
+Game_ResetCollection_C01983	C01983	void(gptr<void> self)	game/w_t245_model.cpp	literal	
+Game_RampStickAxis_C02635	C02635	f32(i32 x)	game/w_t245_model.cpp	literal	
+Game_DrawSpriteForMode_C02653	C02653	void(u64 a0, u64 a1, u64 value, gptr<void> sprite, gptr<void> object)	game/w_t245_model.cpp	literal	
+Game_ReleaseCollection_C02654	C02654	void(gptr<void> self)	game/w_t245_model.cpp	literal	
+Game_CopyTablePosition_C02884	C02884	u64(gptr<u32> self)	game/w_t245_model.cpp	literal	
+Game_SeekStreamToTableWordIfFloatLe_C02920	C02920	u64(gptr<u32> self)	game/w_t245_model.cpp	literal	
+Game_DrawAndUpdateCollectionPosition_C02953	C02953	void(u64 a0, u64 a1, u64 a2, gptr<void> sprite, gptr<void> object)	game/w_t245_model.cpp	literal	
+Game_ReleaseCollectionParts_C07173	C07173	void(gptr<void> self)	game/w_t245_model.cpp	literal	
+Axl_InitMultiTextureParams_C07262	C07262	u32()	axl/w_t245_params.cpp	literal	
+Axl_SubmitTag1_C04610	C04610	i32(gptr<const void> src, u64 count)	axl/w_t244_tags.cpp	literal; descriptive: DMA tag writer	
+Axl_SubmitTag2_C04611	C04611	i32(gptr<const void> src, u64 count, u32 upper)	axl/w_t244_tags.cpp	literal; descriptive: DMA tag writer	
+Axl_SubmitTag5_C04615	C04615	i32(gptr<const void> src, u64 count, u32 upper)	axl/w_t244_tags.cpp	literal; descriptive: DMA tag writer	
+Axl_SubmitTag6_C04616	C04616	i32(gptr<const void> src, u64 count)	axl/w_t244_tags.cpp	literal; descriptive: DMA tag writer	
+Axl_SubmitTag7_C04617	C04617	i32(gptr<const void> src, u64 count)	axl/w_t244_tags.cpp	literal; descriptive: DMA tag writer	
+Axl_SubmitFixedTag_C04640	C04640	void()	axl/w_t244_tags.cpp	literal; descriptive: DMA tag writer	
+Axl_InitPoolInterrupt_C04832	C04832	void()	axl/w_t244_state.cpp	literal; descriptive: initializes the pool semaphore and interrupt	
+Axl_SelectMultiTexPacket_C04955	C04955	i32()	axl/w_t244_state.cpp	literal; descriptive: selects a multi texture packet	
+Axl_SelectSkinPacket_C04979	C04979	i32()	axl/w_t244_state.cpp	literal; descriptive: selects a skin packet	
+Axl_CopyMsFileInfo_C04437	C04437	u32(u64 handle, gptr<void> out)	axl/w_t244_ms.cpp	literal; status 2 copies a path or a word and the common file fields	
+Axl_MsReadRequest_C04427	C04427	i32(gptr<void> self, gptr<const char> path, u64 offset, u64 count)	axl/w_t244_msread.cpp	literal; opens, reads and closes a multistream file	
+Axl_MsStepRequest_C04426	C04426	u32(gptr<void> self)	axl/w_t244_msstep.cpp	literal; advances the multistream request state and reports its result	
+Game_ClearModelWords_C02260	C02260	void(gptr<void> self)	game/w_t246_game.cpp	literal; descriptive name	
+Game_ReleaseModelFlag_C03017	C03017	i32(gptr<void> self)	game/w_t246_game.cpp	literal; descriptive name	
+Game_ReleaseModelBlock_C03090	C03090	u64(gptr<void> self)	game/w_t246_game.cpp	literal; descriptive name	
+Game_ReleaseModelBlock_C03160	C03160	u64(gptr<void> self)	game/w_t246_game.cpp	literal; descriptive name	
+Game_ReleaseModelBlock_C03178	C03178	u64(gptr<void> self)	game/w_t246_game.cpp	literal; descriptive name	
+Game_ReleaseModelFlag_C07035	C07035	i32(gptr<void> self)	game/w_t246_game.cpp	literal; descriptive name	
+Game_NextRandom_C03783	C03783	i32(gptr<u64> self)	game/w_t246_game.cpp	literal; descriptive name	
+Game_SeekStreamIfCurrent_C02915	C02915	u32(gptr<u32> self)	game/w_t246_game.cpp	literal; descriptive name	
+Game_SeekStreamIfBit_C02936	C02936	u32(gptr<u32> stream, gptr<void> other)	game/w_t246_game.cpp	literal; descriptive name	
+Game_SeekStreamIfTime_C07161	C07161	u32(gptr<u32> self)	game/w_t246_game.cpp	literal; descriptive name	
+Game_DrawTimedCg_C07029	C07029	void(u64 a0, u64 a1, u64 a2, gptr<void> sprite, gptr<void> self)	game/w_t246_game.cpp	literal; descriptive name	
+Game_StopSoundsCommand_C03789	C03789	u32(u64 a0, u64 a1, i64 flags)	game/w_t246_game.cpp	literal; descriptive name	
+Game_PlaySoundCommand_C07222	C07222	u32(u64 a0, u64 a1, i64 flags, i64 count, gptr<u32> args)	game/w_t246_game.cpp	literal; descriptive name	
+Game_StartSoundCommand_C07223	C07223	i32(u64 a0, u64 a1, i64 flags, i64 count, gptr<u32> args)	game/w_t246_game.cpp	literal; descriptive name	
+Game_PlaySoundOrSetEvent_C03786	C03786	u32(gptr<void> self, u64 a1, i64 flags, i64 count, gptr<u32> args)	game/w_t246_game.cpp	literal; descriptive name	
+Game_StartSoundOrSetEvent_C03762	C03762	i32(gptr<void> self, u64 a1, i64 flags, i64 count, gptr<u32> args)	game/w_t246_game.cpp	literal; descriptive name	
+Game_SetSoundChannels_C03547	C03547	void(gptr<void> self, gptr<void> records)	game/w_t246_game.cpp	literal; descriptive name	
+Game_DestroySoundManager_C03549	C03549	u64(gptr<void> self, u64 flags)	game/w_t246_game.cpp	literal; descriptive name	
+Common_C00053	C00053	u64(gptr<void> self, u64 a1, u64 unusedA2, u64 a3)	common/w_t247_dispatch.cpp	literal	
+Common_C00561	C00561	u64(u64 a0, u64 a1, u64 a2, u64 a3, u64 t0)	common/w_t247_dispatch.cpp	literal	
+Common_C00562	C00562	u64(u64 a0, u64 a1, u64 a2)	common/w_t247_dispatch.cpp	literal	
+Common_C00655	C00655	void()	common/w_t247_dispatch.cpp	literal	
+Common_C04512	C04512	i32(gptr<void> self, u64 a1, gptr<u32> a2)	common/w_t247_dispatch.cpp	literal	
+Common_C04515	C04515	i32(gptr<void> self, u64 a1, gptr<u32> a2)	common/w_t247_dispatch.cpp	literal	
+Common_C00135	C00135	u32(gptr<void> tree, u32 key)	common/w_t247_state.cpp	literal	
+Common_C00482	C00482	void()	common/w_t247_state.cpp	literal	
+Common_C00938	C00938	u32(u32 arg)	common/w_t247_state.cpp	literal	
+Common_C00939	C00939	u32()	common/w_t247_state.cpp	literal	
+Common_C00940	C00940	u32()	common/w_t247_state.cpp	literal	
+Common_C00872	C00872	i32(gptr<void> self, gptr<const void> first, gptr<const void> second)	common/w_t247_source.cpp	literal	
+Common_C00842	C00842	i32(i64 clip)	common/w_t247_source.cpp	literal	
+Common_C00895	C00895	u32(u32 a0, u32 position, u64 flag, gptr<void> params, u64 params1, u64 b, u64 word, f32 delay)	common/w_t247_source.cpp	literal	
+Common_C00896	C00896	u32(u32 a0, u32 position, gptr<void> params, u64 params1, u64 b, f32 delay)	common/w_t247_source.cpp	literal	
+Common_C00897	C00897	u32(u32 a0, u32 position, u64 flag, gptr<void> params, u64 params1, u64 b, u64 word, f32 delay)	common/w_t247_source.cpp	literal	
+Common_C00898	C00898	u32(u32 a0, u32 position, gptr<void> params, u64 params1, u64 b, f32 delay)	common/w_t247_source.cpp	literal	
+CSpaceSoundSourceControlImp_vfn_3	C00905	void(gptr<void> self, u64 flags)	common/w_t247_source.cpp	literal; vtable symbol	
+Common_SifDmaPollOnce_C04366	C04366	i32()	common/w_t248_sound.cpp	literal; Polls the pending DMA id; clears the pending word on completion.	
+Common_ClearSoundHandle_C04400	C04400	i32()	common/w_t248_sound.cpp	literal; Releases the pending sound handle under the sound lock.	
+Common_StreamStep_C05105	C05105	i32(gptr<void> unused, gptr<void> self)	common/w_t248_sound.cpp	literal; Checks the MPEG word before advancing the ring.	
+Sce_ScreamCommandWait3D_C05405	C05405	i32(u64 a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)	sdk/w_t248_scream.cpp	literal; Builds the command block and waits for command 0x3d.	
+Sce_ScreamCommandE_C05406	C05406	i32(u64 a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)	sdk/w_t248_scream.cpp	literal; Sends the command with words taken from argument registers.	
+Sce_ScreamCommand3D_C05411	C05411	i32(u64 a0, u64 a1, u64 a2)	sdk/w_t248_scream.cpp	literal; Sends command 0x3d with a caller supplied block.	
+Sce_ScreamCommand3A_C05414	C05414	i32(u64 a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)	sdk/w_t248_scream.cpp	literal; Sends command 0x3a with the register block and callback.	
+Sce_ScreamCommand40_C05417	C05417	i32(u64 a0, gptr<const u32> a1)	sdk/w_t248_scream.cpp	literal; Sends command 0x40 with four words from the second argument.	
+Sce_ScreamCommand31_C05472	C05472	i32(u64 a0, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)	sdk/w_t248_scream.cpp	literal; Sends the command with words taken from argument registers.	
+Libc_EhRuntimeMatch_C05530	C05530	i32(u64 value)	lib/w_t248_eh.cpp	literal; Calls the runtime match callback from the exception information.	
+UserTypeInfo_vfn_2_C05577	C05577	u32(u64 self, u64 flags, u64 type, u64 value, gptr<u32> out)	lib/w_t248_eh.cpp	literal; RTTI match fills the result record when the type slots compare equal.	
+Libc_MatchException_C05592	C05592	u32(gptr<void> self, u64 callback, gptr<void> type)	lib/w_t248_eh.cpp	literal; Checks the type tag and resolves the exception object for type matching.	
+Libc_printf_r_C05647	C05647	i32(gptr<void> reent, gptr<const char> format, u64 a2, u64 a3, u64 t0, u64 t1, u64 t2, u64 t3, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18, f32 f19)	lib/w_t248_eh.cpp	literal; Newlib reentrant printf wrapper; saves integer and floating argument registers.	
+Game_DeleteSoundKeepControl_C06206	C06206	void(gptr<void> self, u64 flags)	common/w_t248_objects.cpp	literal; Restores the sound control vtable; bit zero frees the object (vtable slot 3).	
+Game_DeleteSoundShotControl_C06213	C06213	void(gptr<void> self, u64 flags)	common/w_t248_objects.cpp	literal; Restores the sound control vtable; bit zero frees the object (vtable slot 3).	
+Game_DeleteSceneConfigTask_C06251	C06251	u64(gptr<void> self, u64 flags)	common/w_t248_objects.cpp	literal; Task base destructor, then optionally releases self (vtable slot 1).	
+Game_DeleteSceneOmakeTask_C06275	C06275	u64(gptr<void> self, u64 flags)	common/w_t248_objects.cpp	literal; Task base destructor, then optionally releases self (vtable slot 1).	
+next_stack_level	C05536	gptr<void>(u64 pc, gptr<void> previous, gptr<void> out)	lib/w_t248_eh.cpp	cleaned; SDK symbol next_stack_level: advances the frame base using the frame rules and saved register	
+Game_ReleaseListedObject_C02234	C02234	void(gptr<void> self)	game/w_t249_release.cpp	literal	
+Game_ReleaseListedObject_C02241	C02241	void(gptr<void> self)	game/w_t249_release.cpp	literal	
+Game_ReleaseListedObject_C02277	C02277	void(gptr<void> self)	game/w_t249_release.cpp	literal	
+Game_ReleaseListedObject_C02363	C02363	void(gptr<void> self)	game/w_t249_release.cpp	literal	
+Game_ReleaseListedObject_C02370	C02370	void(gptr<void> self)	game/w_t249_release.cpp	literal	
+Game_ReleaseListedObject_C02410	C02410	void(gptr<void> self)	game/w_t249_release.cpp	literal	
+Game_ReleaseListedObject_C02523	C02523	void(gptr<void> self)	game/w_t249_release.cpp	literal	
+Game_ReleaseListedObject_C02996	C02996	void(gptr<void> self)	game/w_t249_release.cpp	literal	
+Game_ReleaseListedObject_C03003	C03003	void(gptr<void> self)	game/w_t249_release.cpp	literal	
+Game_ReleaseListedObject_C03036	C03036	void(gptr<void> self)	game/w_t249_release.cpp	literal	
+Game_ReleaseListedObject_C03172	C03172	void(gptr<void> self)	game/w_t249_release.cpp	literal	
+Game_ReleaseListedObject_C07095	C07095	void(gptr<void> self)	game/w_t249_release.cpp	literal	
+Game_DrawInterpolatedSprite_C01477	C01477	void(u64 a0, u64 a1, u64 a2, gptr<void> sprite, gptr<f32> fraction)	game/w_t249_scene.cpp	literal	
+AdvMode::CRamblingMode::vfn_1	C03950	u64(gptr<void> self, u64 flags)	game/w_t249_scene.cpp	literal	
+Game_SetSceneBlendAndFadeBgm_C04059	C04059	void(gptr<void> self)	game/w_t249_scene.cpp	literal	
+Game_SetSceneBlendAndStopBgm_C07372	C07372	void(gptr<void> self)	game/w_t249_scene.cpp	literal	
+Game_HasSceneSuffix_C04133	C04133	i32(gptr<const char> name)	game/w_t249_scene.cpp	literal	
+__tf20CScene_SlgNowLoading	C06302	gptr<void>()	game/w_t249_scene.cpp	literal	
