@@ -6619,3 +6619,23 @@ CUnitCrest_Init_C06860	C06860	void(gptr<void> self)	game/w_t326_unit.cpp	literal
 Game_UpdateUnitModelTasks_C06841	C06841	void(gptr<void> self, gptr<void> vectors, i32 count)	game/w_t326_unit.cpp	cleaned; create model tasks for unit entries	
 Game_RequestStaffRollResource_C04204	C04204	u32(gptr<void> unused, i32 index, u64 user)	game/w_t326_resource.cpp	literal; request an advanced mode resource	
 Game_UpdateAdvCgFromHit_C03937	C03937	void(gptr<void> self)	game/w_t326_resource.cpp	cleaned; update interface Cg from hit record	
+Game_InitSceneParts_C01525	C01525	void(gptr<void> self)	game/w_t328_game.cpp	literal; load scene parts and link the sorted node	
+Game_LoadCachedSceneTexture_C01118	C01118	u32(gptr<void> self, gptr<const char> path, u64 arg, gptr<gptr<void>> out)	game/w_t328_game.cpp	literal; resolve or load the formatted texture name	
+Game_SnapshotModel_C02745	C02745	void(gptr<void> self)	game/w_t328_game.cpp	literal; snapshot selected model values	
+CSLGCamera_vfn_2	C01844	void(gptr<void> self)	game/w_t329_resource.cpp	literal; update camera model state	
+Game_SetAdvResourceSlot_C03419	C03419	void(gptr<void> self, i64 key, i64 value, u64 user)	game/w_t329_resource.cpp	literal; update a keyed resource slot	
+Game_RequestAdvEventResource_C03374	C03374	void(gptr<void> self, i32 key, u64 user)	game/w_t329_resource.cpp	literal; request resource and reset event pairs	
+CUnitFriend_CUnitFriend	C02116	void(gptr<void> self)	game/w_t331_events.cpp	literal; CUnitFriend constructor	
+Game_EventModeSetParameters_C03829	C03829	i32(gptr<void> self, u64 unused, u64 flag, i64 count, gptr<void> args)	game/w_t331_events.cpp	literal; descriptive name: copy event parameter words	
+Game_EventModeSetRateCommand_C03831	C03831	u64(gptr<void> self, u64 unused1, u64 unused2, u64 selector, gptr<i32> args)	game/w_t331_events.cpp	literal; descriptive name: set event rate and dispatch	
+C03794	C03794	u64(gptr<void> self, u64 unused, u64 flag, i64 count, gptr<i32> config)	game/w_t330_event.cpp	literal; timed event command	
+C03833	C03833	u64(gptr<void> self)	game/w_t330_event.cpp	literal; dispatch by event mode slot	
+C07209	C07209	void(gptr<void> unused, u64 category, i32 index, u64 user)	game/w_t330_event.cpp	literal; request a formatted resource name	
+Common_C04477	C04477	void()	common/w_t332_common.cpp	literal; translation of instruction listing
+Common_LoadAxoByKey_C06164	C06164	gptr<void>(gptr<void> self, gptr<const char> path)	common/w_t332_common.cpp	literal; translation of instruction listing
+Game_GetModelColByKey_C06369	C06369	gptr<void>(gptr<void> self, gptr<const char> path)	game/w_t332_game.cpp	literal; translation of instruction listing
+Game_LoadIdxReadByKey_C06335	C06335	gptr<void>(gptr<void> self, gptr<const char> path)	game/w_t332_game.cpp	literal; translation of instruction listing
+Game_ProbeThenIntersect_C01693	C01693	void(gptr<void> self, gptr<void> probe)	game/w_t333_small.cpp	literal; probe before intersection	
+Game_RequestThumbnail_C04138	C04138	void(gptr<void> self, u64 unused, u64 nameArg, u64 user)	game/w_t333_small.cpp	literal; descriptive name: format and link thumbnail request	
+Game_LoadImageRecord_C03306	C03306	u64(gptr<void> self, gptr<const char> first, gptr<const char> second)	game/w_t333_cache.cpp	literal; image record parser	
+Game_UpdateCollisionCursor_C02680	C02680	void(f32 dt, gptr<void> self)	game/w_t333_camera.cpp	literal; collision cursor transitions and effects	

@@ -102,3 +102,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w76 | 2026-12-24 | t310 through t315, camera and scene updates, staff roll, model queues, event conditions, textures and banks | 34 | Offline build and unit tests passed | 6562 | Gameplay follows the milestone schedule. |
 | w77 | 2026-12-24 | t316 through t321, scene control and title release, model and emitter tasks, event setup, cache and bank handling | 32 | Offline build and unit tests passed | 6594 | Gameplay follows the milestone schedule. |
 | w78 | 2026-12-24 | t322 through t327, galaxy scene initialization, effect and particle tasks, file and interface updates | 26 | Offline build and unit tests passed | 6620 | Gameplay follows the milestone schedule. |
+| w79 | 2026-12-24 | t328 through t333, scene setup, adventure requests, events, cursor updates and thumbnails | 20 | Offline build and unit tests passed | 6640 | Gameplay follows the milestone schedule. |
