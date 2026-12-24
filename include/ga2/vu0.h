@@ -142,11 +142,18 @@ namespace ga2::vu0
         const Vec ftZxy = _mm_shuffle_ps(ft, ft, _MM_SHUFFLE(3, 1, 0, 2));
         return blend<XYZ>(fd, _mm_sub_ps(acc, _mm_mul_ps(fsYzx, ftZxy)));
     }
-    // vmax/vmini (the generated _mm_max_ps/_mm_min_ps with fs first: a NaN in either gives ft)
+    // vmax/vmini compare the raw bits as sign-magnitude integers and copy one operand unchanged (integers, denormals and NaNs
+    // included), like the runtime's PS2_VMAX/PS2_VMINI
+    inline __m128i magnitudeOrder(Vec v)
+    {
+        const __m128i bits = _mm_castps_si128(v);
+        return _mm_xor_si128(bits, _mm_srli_epi32(_mm_srai_epi32(bits, 31), 1));
+    }
+    inline Vec greater(Vec a, Vec b) { return _mm_castsi128_ps(_mm_cmpgt_epi32(magnitudeOrder(a), magnitudeOrder(b))); }
     template <unsigned D>
-    inline Vec max(Vec fd, Vec fs, Vec ft) { return blend<D>(fd, _mm_max_ps(fs, ft)); }
+    inline Vec max(Vec fd, Vec fs, Vec ft) { return blend<D>(fd, _mm_blendv_ps(ft, fs, greater(fs, ft))); }
     template <unsigned D>
-    inline Vec mini(Vec fd, Vec fs, Vec ft) { return blend<D>(fd, _mm_min_ps(fs, ft)); }
+    inline Vec mini(Vec fd, Vec fs, Vec ft) { return blend<D>(fd, _mm_blendv_ps(fs, ft, greater(fs, ft))); }
 
     // ------------------------------------------------------------------ moves
     template <unsigned D>

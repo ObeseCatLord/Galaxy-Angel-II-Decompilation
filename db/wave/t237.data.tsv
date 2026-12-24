@@ -1,0 +1,25 @@
+name	zettai_addr	note	override
+Word_VoiceManager_t237	2b6950	voice manager pointer word	
+Obj_SoundList_t237	2b9558	list object of the voice entries (+0 first node, +4 end, +0x18 count)	
+Ptr_HandleList_t237	2badf0	word holding the pointer to the handle list object / keyed slot table	
+Pool_CgNode_t237	2b6690	fixed pool object C00560 allocates from	
+Heap_Default_t237	2b6420	default heap object passed to C00024	
+Ptr_Global_t237	2b6640	global object pointer word C00399 reads	
+Word_StoreState_t237	2bca64	state word of the store image thread (1 request, 2 exit)	
+Word_StoreStatus_t237	2bca68	status word the store image thread clears	
+Word_StoreRequest_t237	2bca6c	pointer word of the current store image request	
+Pool_SoundSource_t237	838aa0	fixed pool the sound source controls are released to	
+Ptr_FileStream_t237	4e888c	pointer word of the current file stream request (+4 of the queue header)	
+Obj_FileQueue_t237	4e8888	file request queue header: count, current, tail	
+Obj_FileDone_t237	4e8898	finished file request list: count, head, tail	
+Table_MsNames_t237	4e88a8	sixteen 0x84-byte file name records; word +0x80 the handle	
+Vtbl_SourceImp_t237	2d4278	vtable of CSpaceSoundSourceControlImp	
+Vtbl_SourceKeep1_t237	2d41e8	vtable C06209 stores	
+Vtbl_SourceKeep2_t237	2d41a0	vtable C06211 stores	
+Vtbl_SourceShotBase_t237	2d4158	vtable of the shot source base class	
+Vtbl_SourceShot1_t237	2d4110	vtable of CSpaceSoundSourceControlShot1	
+Vtbl_SourceShot2_t237	2d40c8	vtable of CSpaceSoundSourceControlShot2	
+Vtbl_ScreamMngImp_t237	2d4038	vtable of CScreamSoundServiceMngImp	
+Vtbl_ScreamMng_t237	2d4080	vtable of its base CScreamSoundServiceMng	
+Str_MovieFile_t237	2da0b8	file string C00469 passes to C00024	
+Str_FileIoFile_t237	2d89f8	file string C00155 passes to C00024	

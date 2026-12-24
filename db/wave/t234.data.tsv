@@ -1,0 +1,43 @@
+name	zettai_addr	note	override
+Ptr_ModelSystem_t234	2b6640	pointer whose word +4 is the list passed to C00429	
+Ptr_Game_t234	2cca6c	game manager pointer	
+Word_ModelCount_t234	2cd3a8	D05997 count C07009 and C02458 lower by one (cleared by C02463)	
+Vtbl_AngelSelectorA_t234	2d4920	AngelSelector vtable word at +8	
+Vtbl_AngelSelectorB_t234	2d4960	AngelSelector vtable word at +0x24	
+Vtbl_AngelSelectorC_t234	2d4948	AngelSelector vtable word at +0x2c	
+Vtbl_Obj3dBaseA_t234	2d4c10	Obj3dBase vtable word at +8	
+Vtbl_Obj3dBaseB_t234	2d4c50	Obj3dBase vtable word at +0x24	
+Vtbl_Obj3dBaseC_t234	2d4c38	Obj3dBase vtable word at +0x2c	
+Vtbl_SysMenuA_t234	2d4cc0	SysMenu vtable word at +8	
+Vtbl_SysMenuB_t234	2d4d00	SysMenu vtable word at +0x24	
+Vtbl_SysMenuC_t234	2d4ce8	SysMenu vtable word at +0x2c	
+Vtbl_SysDialogA_t234	2d4d18	SysDialog vtable word at +8	
+Vtbl_SysDialogB_t234	2d4d58	SysDialog vtable word at +0x24	
+Vtbl_SysDialogC_t234	2d4d40	SysDialog vtable word at +0x2c	
+Vtbl_SlgEffectFlipA_t234	2d5048	SlgEffectFlip vtable word at +8	
+Vtbl_SlgEffectFlipB_t234	2d5088	SlgEffectFlip vtable word at +0x24	
+Vtbl_SlgEffectFlipC_t234	2d5070	SlgEffectFlip vtable word at +0x2c	
+Vtbl_PlaceBoardA_t234	2d5ca8	PlaceBoard vtable word at +8	
+Vtbl_PlaceBoardB_t234	2d5ce8	PlaceBoard vtable word at +0x24	
+Vtbl_PlaceBoardC_t234	2d5cd0	PlaceBoard vtable word at +0x2c	
+Vtbl_FaceWinA_t234	2d5f98	FaceWin vtable word at +8	
+Vtbl_FaceWinB_t234	2d5fd8	FaceWin vtable word at +0x24	
+Vtbl_FaceWinC_t234	2d5fc0	FaceWin vtable word at +0x2c	
+Vtbl_MsgWinA_t234	2d5ff0	MsgWin vtable word at +8	
+Vtbl_MsgWinB_t234	2d6030	MsgWin vtable word at +0x24	
+Vtbl_MsgWinC_t234	2d6018	MsgWin vtable word at +0x2c	
+Vtbl_LogWinA_t234	2d6048	LogWin vtable word at +8	
+Vtbl_LogWinB_t234	2d6088	LogWin vtable word at +0x24	
+Vtbl_LogWinC_t234	2d6070	LogWin vtable word at +0x2c	
+Vtbl_RmbInfoWinA_t234	2d60a0	RmbInfoWin vtable word at +8	
+Vtbl_RmbInfoWinB_t234	2d60e0	RmbInfoWin vtable word at +0x24	
+Vtbl_RmbInfoWinC_t234	2d60c8	RmbInfoWin vtable word at +0x2c	
+Vtbl_SimViewerA_t234	2d6390	SimViewer vtable word at +8	
+Vtbl_SimViewerB_t234	2d63d0	SimViewer vtable word at +0x24	
+Vtbl_SimViewerC_t234	2d63b8	SimViewer vtable word at +0x2c	
+Vtbl_RmbPhaseA_t234	2d6578	RmbPhase vtable word at +8	
+Vtbl_RmbPhaseB_t234	2d65b8	RmbPhase vtable word at +0x24	
+Vtbl_RmbPhaseC_t234	2d65a0	RmbPhase vtable word at +0x2c	
+Vtbl_SlgAdvancedA_t234	-	CSlgAdvanced vtable word at +8	mugen-1=2f2388,eigou-1=3005c8,eigou-2=2f3448
+Vtbl_SlgAdvancedB_t234	-	CSlgAdvanced vtable word at +0x24	mugen-1=2f23c8,eigou-1=300608,eigou-2=2f3488
+Vtbl_SlgAdvancedC_t234	-	CSlgAdvanced vtable word at +0x2c	mugen-1=2f23b0,eigou-1=3005f0,eigou-2=2f3470

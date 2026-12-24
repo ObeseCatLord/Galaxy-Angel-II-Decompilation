@@ -1,0 +1,22 @@
+name	zettai_addr	note	override
+Str_ScriptListFmt_t233	0x002e4608	C03263 format printed before each script list	
+Ptr_GameHolder_t233	0x002cca6c	D05929 global game holder pointer (older name of the same word)	
+Ptr_Handles_t233	0x002b6640	D05863 pointer word whose +4 word holds the key list	
+Table_EffectWords_t233	-	D04739 five texture words C07025 releases (older name kData_Table_HoverTextures_t219)	zettai=0x007eb788
+Word_ClassifyPlanes_t233	0x002cdb14	D00502 word C03694 tests to classify against the planes	
+Word_ZSelect_t233	0x002cdb10	D00501 word C03694 tests to choose the depth-test state	
+Word_CountOn_t233	0x002cdb18	D06061 counter with the depth test on	
+Word_CountOff_t233	0x002cdb1c	D06062 counter with the depth test off	
+Pool_Panels_t233	0x002cda08	D00495 fixed memory pool of the panel records	
+Str_CameraFmt_t233	0x002e58d8	C03871 text format of the three camera values	
+Obj_DebugText_t233	0x002b6590	D00047 debug text window	
+Word_DebugA_t233	0x002b6610	D00048 text window word +0x80	
+Word_DebugB_t233	0x002b6614	D00049 text window word +0x84	
+Tbl_Labels_t233	0x002e65d8	C04200 table of 14 text label records of 0x2a bytes	
+Vtbl_Flyer_t233	0x002d5398	D06237 COCTrickFlyer table stored at +8	
+Vtbl_FlyerB_t233	0x002d53d8	D06239 COCTrickFlyer table stored at +0x24	
+Vtbl_FlyerC_t233	0x002d53c0	D06238 COCTrickFlyer table stored at +0x2c	
+Vtbl_ParticleEffect_t233	0x002d5e08	D01466 vtable AdvMode::CParticleEffect	
+Vtbl_AdvEffectBase_t233	0x002d5e78	vtable AdvMode::CAdvEffectBase	
+Vtbl_TutorialA_t233	-	CScene_Tutorial table stored at +4	mugen-1=0x002f1250
+Vtbl_TutorialB_t233	-	base table stored at +4 before the delete	mugen-1=0x002f0268

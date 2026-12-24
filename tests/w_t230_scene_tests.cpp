@@ -792,7 +792,7 @@ namespace tests
                             put32(kObj230 + 0x60u, present ? kBody : 0u);
                             put32(kObj230 + 0x74u, present ? kTree : 0u);
                             put32(kTree + 0x30u, 0x1234u);
-                            AxlFixedMemPool_Init(gptr<void>(kGame + kClumps230), kClumpPool230, 8, 0x40);
+                            AxlFixedMemPool_Init(gptr<void>(kGame + kClumps230), kClumpPool230, 0x200, 0x40);
                             std::memset(mem(kClumpPool230), 0, 0x200u);
                             for (uint32_t i = 0; i < 4u; ++i)
                             {

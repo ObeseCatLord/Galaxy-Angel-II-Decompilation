@@ -1,0 +1,23 @@
+name	zettai_addr	note	override
+Ptr_Game_t232	2cca6c	game object pointer	
+Ptr_Bgm_t232	2b68f0	background music manager pointer	
+Ptr_HistoryMgr_t232	2d4818	history manager pointer	
+Ptr_HandleTables_t232	2b64c0	handle tables pointer	
+Ptr_InterfaceMgr_t232	2d481c	interface manager pointer	
+Ptr_HandleOwner_t232	2b6640	handle owner pointer	
+Heap_Default_t232	2b6420	default heap object	
+Str_OCHappyFile_t232	2e0f88	file name passed to the free	
+Vt_SlgtBoxA_t232	2d50c8	CSLGTBoxManager vtable at +8	
+Vt_SlgtBoxB_t232	2d5108	CSLGTBoxManager vtable at +0x24	
+Vt_SlgtBoxC_t232	2d50f0	CSLGTBoxManager vtable at +0x2c	
+Vt_OCHappyA_t232	2d5510	CUnitOCHappy vtable at +8	
+Vt_OCHappyB_t232	2d5588	CUnitOCHappy vtable at +0x24	
+Vt_OCHappyC_t232	2d5570	CUnitOCHappy vtable at +0x2c	
+Vt_ClawA_t232	2d5b58	COCKungFuClaw vtable at +8	
+Vt_ClawB_t232	2d5b98	COCKungFuClaw vtable at +0x24	
+Vt_ClawC_t232	2d5b80	COCKungFuClaw vtable at +0x2c	
+Vt_GuideA_t232	2d5c50	CGuideWin vtable at +8	
+Vt_GuideB_t232	2d5c90	CGuideWin vtable at +0x24	
+Vt_GuideC_t232	2d5c78	CGuideWin vtable at +0x2c	
+Vt_GameOver_t232	2d49c0	CScene_GameOver vtable	
+Vt_Scene_t232	2d3c68	CScene vtable	

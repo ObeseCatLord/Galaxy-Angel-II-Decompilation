@@ -435,7 +435,7 @@ uint32_t C03526(gptr<void> self)
     }
     const float low = field<float>(self, 0x24u);
     if (low < 0.0f || field<float>(self, 0x20u) < low)
-        return field<uint32_t>(self, 0x1cu);
+        return 0u;
     return field<uint32_t>(self, 0x1cu) == 0u ? 1u : 0u;
 }
 

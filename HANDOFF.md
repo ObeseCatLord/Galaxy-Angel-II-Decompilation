@@ -69,6 +69,43 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   the hooked feature does not apply there: C00448 loses the wide view of Common_SetViewScreenFromObject. Runs for evidence
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
+## Latest integration
+
+Wave w60 adds 156 functions from six slices: t232 (background music, the history panel, placed models, scenes), t233 (model
+sets and caches, cameras, scenes, labels), t234 (model effects and window destructors), t235 (sound commands, movie opening, the
+exception frame search, static destructors), t236 (SIF, DMA, pad, memory card and file calls) and t237 (voice slots, the sound
+service manager, sound sources, the file request queue, the movie release, the image store thread); their functions are the
+`w_t232_*` to `w_t237_*` rows of `db/names.tsv`. The functions
+also ran as the original code under the same tests on five discs (`coord/origcheck.py`): all 138 or 139 of a disc were reached
+and no difference is left.
+Gate scan, data address audit, five-disc binding comparison and 31,781,208 unit checks with 0 failures on runtime 2926261.
+
+- **First wave on the runtime `native-rt60`** (2926261, `P/generated53`): function ends, delay slots, raw-bit VU MAX/MINI, DMA and
+  IOP cases. `include/ga2/vu0.h` compares max and min the same way (sign and magnitude of the raw bits).
+- **One fault found by the comparison with the originals, in an older function:** the C++ path of C03526 (is a particle emitter
+  finished?) returned the live count instead of 0 while the emitter still has lifetime. Its guest path was right, so lockstep
+  never saw it; only C++ callers (C03511, now C03513) were affected. `runW233Misc` now covers the lifetimes.
+- **Older functions with two bodies are a blind spot.** About 300 test `ctx->pc` and have one body for recompiled callers, which
+  lockstep checks, and one for C++ callers, which only their unit tests check. The files in `src/game`, `src/lib` and `src/sdk` were
+  read once: no fault, but only 45 functions against a listing. `src/axl` and `src/common` are still being read. Fragile:
+  C05697, C05687, C03812, C03835 and C03838 take values from guest registers instead of parameters (their present C++ callers set
+  them); `rd::vectorInsertAux` copies the value earlier than the original; C01554 converts NaN by another routine.
+- **Set-ups that misled the new tests:** the SCREAM send buffer holds 0x1000 bytes (seed the free word with 0xff0); the arctangent
+  needs its constants (`kData_AtanTable`); `kData_V2ce420_C04239_t160` is the mode word itself, not a pointer; a task from the base
+  constructor has no function at +0x18 of its table; a call-out runs the callee 0x10 below the native's frame. For origcheck: a
+  test that compares memory images must call `::origcheck::readOnlyData()`, a function passed by address is not redirected (wrap
+  it in a lambda), and the original sees the game's own gp. The value C00060 leaves in v0 is a timer count: never compare it.
+- **Test corrected:** t230's clump pool was initialised with 8 bytes; the third argument of `AxlFixedMemPool_Init` is the size of
+  the memory in bytes, not a count.
+- **Routines without a cluster of their own, still recompiled** (they are not in the 7,380): behind C04368 and C04381 (+0x88),
+  behind C04389 (+0x18, sound command 0x27) and C04391 (+0x18), zettai 0x157350 (second callback C06774 passes for C06776), zettai
+  0x200510, 0x200538, 0x200548 and 0x200558 (behind C04095), and those behind C02582, C02711, C02855 and C03049.
+- **Not covered by tests:** C05565 with a null first list and with a sortable array of lists; C05020's bit 1; the managers C03649
+  creates when missing; C07157 and C02855 with an invalid script index; the table stores of CLogWin, CRmbPhase and
+  CSLGEffectFlip; C00155 with a name record whose handle is 0; C00399 with a change of light set or view object.
+
+## Previous offline integration
+
 Wave w59 adds 130 functions from five slices: t227 (voices, background music fades, the movie player, exception frames, file
 read, event drawing), t228 (events, sprites, model drawing, list screens, gauges, sound stream control, CMatEffect), t229
 (model parts and followers, atomics, screen capture, sound slots and commands, memory card and sound driver calls), t230 (model
@@ -2365,10 +2402,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 5669 of 7380 (76.82%) |
-| Native code bytes | 61.71% |
+| Native functions | 5825 of 7380 (78.93%) |
+| Native code bytes | 63.04% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w59 (voices, movies, model parts, sprites, screens, panels, sound commands and SDK calls), 2026-12-23 |
+| Last merged wave | w60 (156 functions: music, voices, model effects and sets, window destructors, sound commands and sources, SIF, pad and memory card calls, file queue), 2026-12-23 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

@@ -1,0 +1,5 @@
+name	zettai_addr	note	override
+Ptr_StaticDtorCursor_t235	2d1cf0	C05510 cursor into the list of static destructors	
+Word_StaticDtorsDone_t235	2d1cf4	C05510 set once the unwind frame info is deregistered	
+Str_SoundNoListA_t235	2e83d0	C04401 message 1, sound block list pointer null	
+Buf_SliceData_t235	828780	C05371 slice staging buffer (0x1000 written back)	

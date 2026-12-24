@@ -1,0 +1,4 @@
+name	zettai_addr	note
+Buf_SdCallbackRecv_t236	826dc0	C05237 receive buffer of the SD remote callback server
+Buf_McServerRecv_t236	828700	C05365 receive buffer of the memory card server
+Str_McNewCardFail_t236	2eeaf8	C05354 message "sceMcUdCheckNewCard RPC faild"
