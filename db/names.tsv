@@ -6561,3 +6561,35 @@ C03359	C03359	void(gptr<void> self, i64 index)	game/w_t314_game.cpp	literal; clo
 C03889	C03889	u32(gptr<void> self, gptr<const char> path)	game/w_t314_routes.cpp	literal; load navigation records	
 C03888	C03888	u32(gptr<void> self, gptr<const char> path)	game/w_t314_routes.cpp	literal; load indexed banks	
 C04105	C04105	u32(gptr<void> self, gptr<const char> path)	game/w_t314_conditions.cpp	literal; load condition records	
+C01115	C01115	void(gptr<void> self, gptr<const char> path)	game/w_t316_game.cpp	literal; count and allocate scene index resources
+C03242	C03242	void()	game/w_t316_game.cpp	literal; release singleton heap pair
+CGalaxyAngel2::vfn_2	C00989	i32(gptr<void> self, f32 dt)	game/w_t316_game.cpp	literal; tick fade and update frame
+CScene_Title::vfn_7	C01006	void(gptr<void> self, u64 flags)	game/w_t316_game.cpp	literal; release title resources
+C01859	C01859	void(gptr<void> self, f32 dt)	game/w_t316_game.cpp	literal; advance pad table entry
+CScene_Omake::vfn_7	C01153	u64(gptr<void> self, u64 flags)	game/w_t317_game.cpp	literal; release Omake scene resources	
+CScene_GameOver::vfn_2	C01310	void(gptr<void> self, f32 dt)	game/w_t317_game.cpp	literal; step game over CG state	
+AdvMode::CVarMenu::vfn_2	C04088	void(gptr<void> self)	game/w_t317_game.cpp	literal; step variable menu	
+Game_StepSlgModel_C06830	C06830	void(f32 dt, gptr<void> self)	game/w_t317_game.cpp	literal; step model commands	
+Game_StepSlgModelCg_C07169	C07169	void(f32 dt, gptr<void> self)	game/w_t317_game.cpp	literal; step model CG	
+C00533	C00533	gptr<void>(gptr<void> owner, gptr<const char> name, gptr<void> texture, u64 extra, u32 value, u32 flags)	common/w_t318_common.cpp	literal; fixed pool texture record with optional companion textures	
+C04489	C04489	gptr<void>(gptr<void> self, gptr<const char> name, u64 lookupOnly)	common/w_t318_common.cpp	literal; lookup and move or create a file list node	
+C00685	C00685	void(gptr<void> self, gptr<const char> path)	common/w_t318_common.cpp	literal; load paired indexed BGM streams	
+C00313	C00313	void(gptr<void> self)	common/w_t318_common.cpp	literal; initialize framework projection and services	
+C00929	C00929	void(gptr<void> self)	common/w_t318_common.cpp	literal; load and apply keyed sound records on three discs	
+Game_RequestFileCacheEntry_C03247	C03247	u32(gptr<void> self, i32 index, gptr<const char> name, u64 user)	game/w_t319_game.cpp	literal: requests the selected file cache entry	
+CSLGCamera::vfn_1	C01836	void(gptr<void> self, u64 flags)	game/w_t319_game.cpp	literal: camera destructor, releases shared record tables and optionally self	
+CUnit_Construct_C06839	C06839	void(gptr<void> self)	game/w_t319_game.cpp	literal: CUnit constructor on zettai and mugen-2	
+Game_StepUnitEntry_C06808	C06808	void(gptr<void> self, gptr<i32> params)	game/w_t319_game.cpp	literal: advances unit entries and queues model transitions on zettai and mugen-2	
+Game_LoadCachedTexture_C03239	C03239	gptr<void>(gptr<void> self, i32 index, gptr<const char> path, u64 suffix, u64 user)	game/w_t319_game.cpp	literal: finds or loads a texture from the selected cache	
+Game_ChangeAdvResource_C03338	C03338	void(gptr<void> self, i32 index)	game/w_t319_game.cpp	literal: updates adventure resource names and references	
+CScene_vfn_6	C00047	void()	common/w_t321_scene.cpp	literal; CScene vtable slot 6	
+CSceneControl_vfn_9	C00052	void(gptr<void> self, f32 dt)	common/w_t321_scene.cpp	literal; CSceneControl vtable slot 9	
+C00675	C00675	u32(gptr<const char> path)	common/w_t321_scene.cpp	literal; aligned file buffer and count record	
+C00790	C00790	void(u64 arg, u64 packed)	common/w_t321_scene.cpp	literal; unpack bank callback	
+C06719	C06719	void(gptr<void> self)	common/w_t321_scene.cpp	literal; load bank and dispatch keyed records	
+Game_FindIntersectedSlot_C01653	C01653	gptr<void>(gptr<void> self, gptr<void> request)	game/w_t320_game.cpp	cleaned; search intersected slots and handles	
+Game_TransferSlotAmount_C01654	C01654	void(gptr<void> self, gptr<void> request)	game/w_t320_game.cpp	cleaned; transfer slot amounts	
+Game_EmitTransformedShot_C02155	C02155	void(gptr<void> self, gptr<void> input, gptr<void> params, gptr<void> other)	game/w_t320_game.cpp	literal; transform shot offset	
+Game_EmitDirectedShot_C02156	C02156	void(gptr<void> self, gptr<void> input, gptr<void> params, gptr<void> other)	game/w_t320_game.cpp	literal; emit directed shot	
+Game_EmitDirectedObject_C02157	C02157	void(gptr<void> self, gptr<void> input, gptr<void> params, gptr<void> other)	game/w_t320_game.cpp	literal; emit directed object	
+Game_UpdateRangeEmitters_C06897	C06897	void(f32 dt, gptr<void> self)	game/w_t320_range.cpp	literal; update the range emitter list	

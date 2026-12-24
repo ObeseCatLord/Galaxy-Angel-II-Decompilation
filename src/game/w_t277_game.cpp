@@ -19,7 +19,7 @@ constexpr uint32_t vt277=0x2d4e90, va277=0x2d4eb8, vb277=0x2d4ed0, drawvt277=0x2
 constexpr uint32_t game277=0x2e8fbc, pool277=0x2d2b40, count277=0x2d93b8;
 constexpr uint32_t vt277=0x2f1588, va277=0x2f15b0, vb277=0x2f15c8, drawvt277=0x2f0528;
 #elif GA2_DISC_IS(MUGEN_2)
-constexpr uint32_t game277=0x2ce58c, pool277=0x2c8140, count277=0x2be9b8;
+constexpr uint32_t game277=0x2ce58c, pool277=0x2b8140, count277=0x2be9b8;
 constexpr uint32_t vt277=0x2d69d8, va277=0x2d6a00, vb277=0x2d6a18, drawvt277=0x2d5a28;
 #elif GA2_DISC_IS(EIGOU_1)
 constexpr uint32_t game277=0x2f7070, pool277=0x2e0bc0, count277=0x2e7438;
@@ -45,7 +45,7 @@ gptr<void> base277(uint32_t handler,uint32_t destroy,uint32_t drawcb,unsigned ze
     store<uint32_t>(draw.addr,3);
     store<uint32_t>(draw.addr+0x1c,drawvt277);
     store<uint32_t>(obj.addr+0x60,draw.addr);
-    C00422(gptr<void>(addr277(pool277+4)),draw.addr);
+    C00422(gptr<void>(addr277(addr277(pool277)+4)),draw.addr);
     store<uint32_t>(draw.addr+0x20,drawcb);
     store<uint32_t>(draw.addr+0x24,obj.addr);
     return obj;
