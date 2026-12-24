@@ -6153,3 +6153,85 @@ Sce_ScreamWait36_C05470	C05470	void()	sdk/w_t255_scream.cpp	literal; clears the 
 Libc_TerminateEntry_C05587	C05587	void()	lib/w_t255_lib.cpp	literal; calls std::terminate	
 Libc_UncaughtException_C05600	C05600	u32()	lib/w_t255_lib.cpp	literal; SDK symbol uncaught_exception: returns 1 when the current exception record exists and its caught flag is zero	
 Libc_FlushStreams_C05623	C05623	u64(gptr<void> reent)	lib/w_t255_lib.cpp	literal; walks streams with fflush	
+C00101	C00101	void(u64 a0, gptr<void> node)	common/w_t256_common.cpp	literal; Queue node with stack frame	
+C00136	C00136	i32(gptr<void> tree, u32 key)	common/w_t256_common.cpp	literal; Erase stack key	
+C00165	C00165	i32(gptr<const char> text)	common/w_t256_common.cpp	literal; Forward text	
+CDisplaylistObj::vfn_2	C00415	u32(gptr<void> self)	common/w_t256_common.cpp	literal; Submit display list; name from vtable	
+C00559	C00559	void()	common/w_t256_common.cpp	literal; Destroy fixed pool	
+C00576	C00576	void()	common/w_t256_common.cpp	literal; Destroy fixed pool and clear allocator	
+C00779	C00779	void(u64 child, u64 parent)	common/w_t256_common.cpp	literal; Forward frame attachment	
+C00930	C00930	u32(gptr<void> self, i32 index, gptr<const void> position)	common/w_t256_common.cpp	literal; Check flag and start shot	
+C00931	C00931	u32(gptr<void> self, i32 index, u64 params, u64 owner)	common/w_t256_common.cpp	literal; Start kept source	
+C00932	C00932	void(gptr<void> self, i32 index)	common/w_t256_common.cpp	literal; Start free voice if flag clear	
+CConfigWinBase::vfn_3	C05513	void(gptr<void> self)	common/w_t256_common.cpp	literal; Forward terminate handler; name from vtable	
+C06720	C06720	u32(gptr<void> self, i32 index, gptr<const void> position)	common/w_t256_common.cpp	literal; Check flag and start kept source	
+C06721	C06721	u32(gptr<void> self, i32 index, u64 params, u64 owner)	common/w_t256_common.cpp	literal; Start kept source	
+Game_RotateSelection_C01194	C01194	void(gptr<void> self, i64 direction, u64 sound)	game/w_t257_game.cpp	literal; descriptive from instruction listing	
+Game_RotateMaskedSelection_C01483	C01483	void(gptr<void> self, u64 forward)	game/w_t257_game.cpp	literal; descriptive from instruction listing	
+Game_RotateSixEntries_C06749	C06749	void(gptr<void> self, i64 direction, u64 sound)	game/w_t257_game.cpp	literal; descriptive from instruction listing	
+Game_SkipMarkedEntries_C06750	C06750	void(gptr<void> self, i32 stride)	game/w_t257_game.cpp	literal; descriptive from instruction listing	
+Game_ResetSlotsAndPlay_C03951	C03951	void(gptr<void> self)	game/w_t257_game.cpp	literal; descriptive from instruction listing	
+Game_SetFlagsAndPlay_C03970	C03970	void(gptr<void> self, u32 word)	game/w_t257_game.cpp	literal; descriptive from instruction listing	
+Game_StartSlotAndNotify_C01517	C01517	void(gptr<void> self, u64 sound)	game/w_t257_game.cpp	literal; descriptive from instruction listing	
+Game_ClearSelectionBits_C01330	C01330	void(gptr<void> self)	game/w_t257_game.cpp	literal; descriptive from instruction listing	
+Game_BeginCgSlotChange_C01530	C01530	void(gptr<void> self, i32 index, i32 count, u64 sound)	game/w_t257_game.cpp	literal; descriptive from instruction listing	
+Game_UpdateCgSlotChange_C01529	C01529	void(gptr<void> self)	game/w_t257_game.cpp	literal; descriptive from instruction listing	
+Game_UpdateSysMenu_C01511	C01511	void(gptr<void> self)	game/w_t257_game.cpp	literal; descriptive from instruction listing	
+Game_StepNumberDisplay_C01318	C01318	void(f32 dt, gptr<void> self, i64 fast)	game/w_t257_game.cpp	literal; descriptive from instruction listing	
+Game_BeginHistoryTransition_C03645	C03645	i32(gptr<void> self)	game/w_t257_game.cpp	literal; descriptive from instruction listing	
+CScene_GameOver_vfn_3	C01313	void(gptr<void> self)	game/w_t260_scene.cpp	literal; translation of the instruction listing	
+Game_DrawOmakeCrossFade_C01199	C01199	void(gptr<void> self)	game/w_t260_scene.cpp	literal; translation of the instruction listing	
+CScene_Omake_vfn_4	C01230	void(gptr<void> self)	game/w_t260_scene.cpp	literal; translation of the instruction listing	
+Game_DrawSpriteListAt4_C01333	C01333	void(gptr<void> self)	game/w_t260_scene.cpp	literal; translation of the instruction listing	
+CScene_Result_vfn_3	C01336	void(gptr<void> self)	game/w_t260_scene.cpp	literal; translation of the instruction listing	
+Game_FadeBgmReordered_C01363	C01363	void(u64 a0, u64 a1, u64 a2)	game/w_t260_scene.cpp	literal; translation of the instruction listing	
+CScene_MatTest_vfn_3	C01414	void(gptr<void> self)	game/w_t260_scene.cpp	literal; translation of the instruction listing	
+Game_DrawSpriteIfWord24Zero_C01425	C01425	void(u64 a0, u64 a1, u64 a2, gptr<void> sprite, gptr<void> object)	game/w_t260_scene.cpp	literal; translation of the instruction listing	
+CScene_Tutorial_vfn_3	C01457	void(gptr<void> self)	game/w_t260_scene.cpp	literal; translation of the instruction listing	
+Game_DrawSpriteFromArg3_C02315	C02315	void(u64 a0, u64 a1, u64 a2, gptr<void> sprite)	game/w_t260_scene.cpp	literal; translation of the instruction listing	
+Game_StartIndexedVoice_C02856	C02856	u64(gptr<void> self)	game/w_t260_scene.cpp	literal; translation of the instruction listing	
+Game_SetHolderFlag80_C02878	C02878	u64()	game/w_t260_scene.cpp	literal; translation of the instruction listing	
+Game_ClearHolderFlag80_C02879	C02879	u64()	game/w_t260_scene.cpp	literal; translation of the instruction listing	
+Game_DestroyPanelPool_C03429	C03429	void()	game/w_t260_scene.cpp	literal; translation of the instruction listing	
+Libgcc_RegisterFrame_C05559	C05559	void(u64 frameInfo)	lib/w_t261_frame.cpp	literal; Allocate and register frame information.	
+Sce_ScreamCommand26_C05378	C05378	i32(u64 callback, u64 userData)	sdk/w_t261_scream.cpp	literal; Scream command wrapper from the instruction listing.	
+Sce_ScreamCommand9_C05398	C05398	i32(u64 callback, u64 userData)	sdk/w_t261_scream.cpp	literal; Scream command wrapper from the instruction listing.	
+Sce_ScreamWait16_C05402	C05402	i32(u64 a0, u64 a1)	sdk/w_t261_scream.cpp	literal; Scream command wrapper from the instruction listing.	
+Sce_ScreamWait18_C05429	C05429	i32(u64 a0, u64 a1)	sdk/w_t261_scream.cpp	literal; Scream command wrapper from the instruction listing.	
+Sce_ScreamCommand22_C05445	C05445	i32(u64 callback, u64 userData)	sdk/w_t261_scream.cpp	literal; Scream command wrapper from the instruction listing.	
+Sce_ScreamWait29_C05459	C05459	i32(u64 a0, u64 a1)	sdk/w_t261_scream.cpp	literal; Scream command wrapper from the instruction listing.	
+Sce_ScreamCommand2B_C05461	C05461	i32()	sdk/w_t261_scream.cpp	literal; Scream command wrapper from the instruction listing.	
+Sce_ScreamCommand2F_C05467	C05467	i32(u64 callback, u64 userData)	sdk/w_t261_scream.cpp	literal; Scream command wrapper from the instruction listing.	
+Sce_ScreamCommand30_C05469	C05469	i32(u64 callback, u64 userData)	sdk/w_t261_scream.cpp	literal; Scream command wrapper from the instruction listing.	
+Sce_ScreamWait7_C05393	C05393	i32(u64 a0)	sdk/w_t261_scream.cpp	literal; Scream command wrapper from the instruction listing.	
+Sce_ScreamWait15_C05426	C05426	i32(u64 a0)	sdk/w_t261_scream.cpp	literal; Scream command wrapper from the instruction listing.	
+Sce_ScreamWait19_C05431	C05431	i32(u64 a0)	sdk/w_t261_scream.cpp	literal; Scream command wrapper from the instruction listing.	
+Sce_ScreamWait27_C05446	C05446	i32(u64 a0)	sdk/w_t261_scream.cpp	literal; Scream command wrapper from the instruction listing.	
+CConfigWin0::vfn_3	C01053	void(gptr<void> self, u64 selection)	game/w_t258_scene.cpp	literal	
+CConfigWin2::vfn_3	C01075	void(gptr<void> self, u64 selection)	game/w_t258_scene.cpp	literal	
+CConfigWin3::vfn_3	C01085	void(gptr<void> self, u64 selection)	game/w_t258_scene.cpp	literal	
+CScene_Config::vfn_3	C01093	void()	game/w_t258_scene.cpp	literal	
+Game_ReleaseKeyAt60_C01877	C01877	u32(gptr<void> self)	game/w_t258_model.cpp	literal	
+Game_CentreRamp16_C02688	C02688	f32(i32 x)	game/w_t258_model.cpp	literal	
+Game_DrawSpriteByModelWord_C02691	C02691	void(u64 unused0, u64 unused1, u64 unused2, gptr<void> sprite, gptr<void> self)	game/w_t258_model.cpp	literal	
+Game_DrawSpriteByIndexedWord_C02829	C02829	void(u64 unused0, u64 unused1, u32 index, gptr<void> sprite, gptr<void> self)	game/w_t258_model.cpp	literal	
+Game_CallModelDraw_C02988	C02988	u64(gptr<void> self)	game/w_t258_model.cpp	literal	
+Game_CentreRamp40_C03861	C03861	f32(i32 x)	game/w_t258_model.cpp	literal	
+Game_SetScene7AndFadeBgm_C01334	C01334	void(gptr<void> self)	game/w_t258_sound.cpp	literal	
+Game_SetSceneObjects_C06768	C06768	u32(gptr<void> self)	game/w_t258_sound.cpp	literal	
+Game_StopBgmNow_C07158	C07158	u64()	game/w_t258_sound.cpp	literal	
+Game_SetFullScissor_C03200	C03200	i32()	game/w_t258_scissor.cpp	literal	
+Sce_ScreamCommand07_C05394	C05394	i32(u32 value, u64 callback, u64 userData)	sdk/w_t259_scream.cpp	literal; Send the word at the frame base with command 0x7.	
+Sce_ScreamCommand43_C05401	C05401	i32(u32 value)	sdk/w_t259_scream.cpp	literal; Send the word at the frame base with command 0x43.	
+Sce_ScreamCommand44_C05418	C05418	i32(u32 value)	sdk/w_t259_scream.cpp	literal; Send the word at the frame base with command 0x44.	
+Sce_ScreamCommand12_C05423	C05423	i32(u32 value)	sdk/w_t259_scream.cpp	literal; Send the word at the frame base with command 0x12.	
+Sce_ScreamCommand13_C05424	C05424	i32(u32 value)	sdk/w_t259_scream.cpp	literal; Send the word at the frame base with command 0x13.	
+Sce_ScreamCommand19_C05432	C05432	i32(u32 value, u64 callback, u64 userData)	sdk/w_t259_scream.cpp	literal; Send the word at the frame base with command 0x19.	
+Sce_ScreamCommand23_C05443	C05443	i32(u32 value)	sdk/w_t259_scream.cpp	literal; Send the word at the frame base with command 0x23.	
+Sce_ScreamCommand2A_C05460	C05460	i32(u32 value)	sdk/w_t259_scream.cpp	literal; Send the word at the frame base with command 0x2a.	
+Common_CallbackStart_C05051	C05051	i32() 	sdk/w_t259_misc.cpp	literal; Call the stored function with 1 and 0 if present; return 1.	
+Axl_PollMsRequest_C04446	C04446	void()	common/w_t259_stream.cpp	literal; Advance the first multistream record and release the list entry for states 6 and 7.	
+Axl_MsRequestRange_C04448	C04448	i32(gptr<void> self, gptr<const char> path, u64 offset, u64 count, gptr<const char> source, u64 count2, u64 offset2, u64 deferred)	common/w_t259_stream.cpp	literal; Read and make a request immediately, or queue the two paths and ranges in a pool record.	
+Libgcc_RegisterFrame_C05557	C05557	void(gptr<const void> frameInfo)	lib/w_t259_eh.cpp	literal; Allocate a frame registration node and pass it to the registration routine.	
+Libc_lflush_C05650	C05650	u64(u64 fp)	lib/w_t259_stdio.cpp	literal; Flush the stream when both bits of the 0x9 mask are set.	
+throw_helper	C05538	u32(gptr<void> exception, u64 pc, gptr<void> context, gptr<u64> adjustment)	lib/w_t259_eh.cpp	literal; SDK symbol database match: throw_helper	

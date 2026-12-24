@@ -4,11 +4,11 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 64
+## In progress — wave 65
 
-Wave 63 passed offline on 2026-12-24. There are 1,226 functions left. The next gameplay batch is at 100%.
-The next six slices are t256 through t261. Integrate against wave 63 and review each test against the original code.
-The 13 pad functions in the coordinator's hold list still need a decision by about 90%.
+Wave 64 passed offline on 2026-12-24. There are 1,144 functions left. The next gameplay batch is at 100%.
+The next six slices are t262 through t267. Integrate against wave 64 and review each test against the original code.
+The private pad pilot recovered all 65 original listings. Preserve host controller bindings before adding those 13 natives.
 
 ## Current workflow
 
@@ -76,6 +76,19 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 64 adds 82 functions from t256 through t261, including dialog controls, scene and model callbacks,
+multistream requests, exception handling and SCREAM commands. The runtime remains 2926261.
+The data audit checked 24,368 uses. The frame scan covered 82 functions. C01529 saves s0, s1 and ra in 0x20 bytes.
+The scanner includes the following prologue on Eigou disc 1. The last delay slot is at 0x161374.
+Generated bindings matched on five discs. Targeted runs passed 4,252 checks, including 765 from the older
+C04259 suite selected by the numeric filter. W259 alone passed 115 checks per disc.
+The comparison reached all 381 applicable function and disc pairs. Native and original paths each passed 3,487
+checks with no interrupted suites or stand-in runtimes. C05402 sends two words. C05538 advances before its
+first handler lookup. C01529 checks both selection and count on Mugen disc 1 and both Eigou discs.
+The full offline suite passed 31,830,304 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 63 adds 77 functions from t250 through t255, including scene callbacks, graphics packets, SCREAM commands,
 file service and interrupt wrappers, table traversal and exception helpers. The runtime remains 2926261.
@@ -2461,10 +2474,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 6154 of 7380 (83.39%) |
-| Native code bytes | 64.82% |
+| Native functions | 6236 of 7380 (84.50%) |
+| Native code bytes | 65.25% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w63 (t250 to t255, scene and model operations, AXL packets, SCREAM, interrupt and file wrappers, table traversal and exceptions), 2026-12-24 |
+| Last merged wave | w64 (t256 to t261, controller menus, scene and model callbacks, multistream requests, exception handling and SCREAM commands), 2026-12-24 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
