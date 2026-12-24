@@ -6593,3 +6593,29 @@ Game_EmitTransformedShot_C02155	C02155	void(gptr<void> self, gptr<void> input, g
 Game_EmitDirectedShot_C02156	C02156	void(gptr<void> self, gptr<void> input, gptr<void> params, gptr<void> other)	game/w_t320_game.cpp	literal; emit directed shot	
 Game_EmitDirectedObject_C02157	C02157	void(gptr<void> self, gptr<void> input, gptr<void> params, gptr<void> other)	game/w_t320_game.cpp	literal; emit directed object	
 Game_UpdateRangeEmitters_C06897	C06897	void(f32 dt, gptr<void> self)	game/w_t320_range.cpp	literal; update the range emitter list	
+Game_CreateRandomPointModel_C02158	C02158	void(gptr<void> self, gptr<void> config, gptr<void> source)	game/w_t322_effects.cpp	literal; transform randomized point and create model and sprite
+Game_CreateRandomPointVector_C02153	C02153	void(gptr<void> self, gptr<void> config, gptr<void> source)	game/w_t322_effects.cpp	literal; transform randomized point and create vector task
+Game_CreateMatrixAndSprite_C02154	C02154	void(gptr<void> self, gptr<void> config, gptr<void> source)	game/w_t322_effects.cpp	literal; create matrix task and sprite
+Game_CreateOwnedAndSprite_C02159	C02159	void(gptr<void> self, gptr<void> config, gptr<void> source)	game/w_t322_effects.cpp	literal; create owned effect and sprite
+Game_LoadSceneBackground_C01099	C01099	void(gptr<void> self, gptr<CIdxRead> reader)	game/w_t322_scene.cpp	literal; read BG resources, colors and word pairs
+Game_RequestCacheEntry_C03248	C03248	u32(gptr<u32> heaps, i32 index, gptr<const char> name, u64 user, u64 callback, u32 arg9, u32 arg10)	game/w_t323_cache.cpp	literal: request indexed cache entry	
+Game_CopyCacheEntry_C03250	C03250	gptr<void>(gptr<u32> heaps, i32 index, gptr<const char> name, u64 async, gptr<void> allocHeap, u64 user)	game/w_t323_cache.cpp	literal: copy indexed cache entry	
+Game_LoadParticleParameters_C03523	C03523	void(gptr<CIdxRead> reader, gptr<void> self)	game/w_t323_particle.cpp	literal: load particle parameters	
+Game_CreateModelTasks_C01920	C01920	void(gptr<void> self, gptr<void> matrix, gptr<u32> vectors, i32 count)	game/w_t323_model.cpp	literal: dispatch model tasks	
+Game_LoadResourceCache_C01808	C01808	void(gptr<void> self, gptr<const char> path, u64 mode)	game/w_t323_resource.cpp	literal: load resource cache records	
+C00541	C00541	gptr<void>(gptr<void> head, gptr<void> owner, gptr<const char> name, u64 extra, u32 key, u32 flags)	common/w_t324_common.cpp	literal; insert a texture record in key order	
+OpenGObj	C00547	gptr<void>(gptr<void> head, gptr<const char> path, gptr<void> texture, u64 extra, u32 key)	common/w_t324_common.cpp	literal; cgman.cpp assert string	
+C04504	C04504	u32(gptr<void> self, gptr<const char> name, u64 motionName, u64 count, gptr<void> words)	common/w_t324_common.cpp	literal; find a motion set and start its entry	
+C00467	C00467	void(gptr<void> self, gptr<const char> path, i32 width, u64 height, u64 value0, u64 value1, u64 streaming)	common/w_t324_common.cpp	literal; initialize movie input from a path	
+C00534	C00534	gptr<void>(gptr<const char> path, gptr<const char> name, u64 flag, u32 value)	common/w_t327_files.cpp	literal; CG panel record	
+C00564	C00564	gptr<void>(gptr<const char> path)	common/w_t327_files.cpp	literal; aligned file allocation	
+C04480	C04480	u32(gptr<void> self, gptr<const char> path)	common/w_t327_files.cpp	literal; ASN file initialization, saves incoming s4	
+C00677	C00677	u32(gptr<void> self, gptr<const char> path)	common/w_t327_files.cpp	literal; voice animation data initialization	
+Game_UpdateInterfaceCg_C03371	C03371	void(gptr<void> self)	game/w_t325_adv.cpp	literal; resolve interface manager and switch CG state
+Game_SetAdvResourceSlot_C03418	C03418	void(gptr<void> self, i32 slot, u32 key, u32 word, u64 suffix)	game/w_t325_adv.cpp	literal; update resource slot and request formatted cache entry
+Game_ProbeSlotAndQueue_C06807	C06807	u32(gptr<void> self, gptr<void> request)	game/w_t325_probe.cpp	literal; probe slot table and queue the selected hit
+Game_InitGalaxyScene_C00986	C00986	void(gptr<void> self)	game/w_t325_scene.cpp	literal; initialize scene framework, caches and factory
+CUnitCrest_Init_C06860	C06860	void(gptr<void> self)	game/w_t326_unit.cpp	literal; CUnitCrest constructor extension	
+Game_UpdateUnitModelTasks_C06841	C06841	void(gptr<void> self, gptr<void> vectors, i32 count)	game/w_t326_unit.cpp	cleaned; create model tasks for unit entries	
+Game_RequestStaffRollResource_C04204	C04204	u32(gptr<void> unused, i32 index, u64 user)	game/w_t326_resource.cpp	literal; request an advanced mode resource	
+Game_UpdateAdvCgFromHit_C03937	C03937	void(gptr<void> self)	game/w_t326_resource.cpp	cleaned; update interface Cg from hit record	
