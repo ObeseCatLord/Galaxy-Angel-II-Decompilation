@@ -6496,3 +6496,34 @@ Game_LoadModelColForKey_C06372	C06372	gptr<void>(gptr<void> self, gptr<const cha
 Game_CancelStaleCacheEntries_C04143	C04143	void(gptr<void> self)	game/w_t304_game.cpp	literal; translation of instruction listing	
 Game_UpdateCgAndCancelCaches_C01262	C01262	void(f32 dt, gptr<void> self)	game/w_t304_game.cpp	literal; translation of instruction listing	
 Game_SelectModelFromIndex_C02929	C02929	i32(gptr<void> self)	game/w_t304_game.cpp	literal; translation of instruction listing	
+C00801	C00801	void(u64 count)	common/w_t305_common.cpp	literal: initialize global bank	
+C00303	C00303	u32(gptr<void> self)	common/w_t305_common.cpp	literal: service frame and dispatch	
+COCTrickFlyer::vfn_2	C02014	void(gptr<void> self, f32 dt)	game/w_t305_flyer.cpp	literal: flyer state update	
+C00190	C00190	gptr<void>(gptr<const char> path, u64 async, gptr<void> heap)	common/w_t306_files.cpp	literal; allocate and read a path	
+C00234	C00234	u32(gptr<void> self, gptr<const char> path, u64 async)	common/w_t306_files.cpp	literal; load an index text file	
+C00270	C00270	u32(gptr<void> self, gptr<const char> path)	common/w_t306_files.cpp	literal; load and split text lines	
+C00514	C00514	void(gptr<void> src, gptr<void> dst)	common/w_t306_files.cpp	literal; clone a clump with the framework allocator	
+C00725	C00725	u32(gptr<void> heap, u64 mode, gptr<const char> name, u64 async, u64 user, u32 queued, u64 unused, u64 callback, u32 arg9, u32 arg10)	common/w_t306_files.cpp	literal; find or load a cache entry	
+C00799	C00799	u32(gptr<void> vec, i32 index, gptr<const char> name, u64 async, u64 force)	common/w_t306_files.cpp	literal; request a bank by vector index	
+Game_DispatchEventKey_C03721	C03721	u32(gptr<void> self)	game/w_t307_event.cpp	literal; dispatch the event key when flagged	
+Game_DispatchAndClearEventKey_C03722	C03722	u64(gptr<void> self, u64 mode)	game/w_t307_event.cpp	literal; dispatch and clear the event flag	
+Game_EventCgPair_C03757	C03757	u32(u64 unused0, u64 unused1, u64 flag, i64 mode, gptr<void> config)	game/w_t307_event.cpp	literal; set or query the event CG pair	
+Game_RetireEventPanel_C03767	C03767	u32(gptr<void> self, u64 unused, u64 flag, i64 mode, gptr<void> config, u64 unused2, u64 skip)	game/w_t307_event.cpp	literal; retire the event panel slot	
+Game_EventCgFade_C03799	C03799	u32(gptr<void> self, u64 unused, u64 flag, i64 mode, gptr<void> config, u64 unused2, i64 bits)	game/w_t307_event.cpp	literal; start or query the timed CG fade	
+Game_LayoutEventCgPair_C03938	C03938	void(gptr<void> self)	game/w_t307_event.cpp	literal; position the event CG pair	
+Game_InitEventPanelPool_C04126	C04126	void(gptr<void> self)	game/w_t307_event.cpp	literal; initialize the event panel pool	
+Game_FillIndexedColors_C06909	C06909	void(gptr<void> self, i32 index, i32 count, u64 flags)	game/w_t307_event.cpp	literal; fill indexed color entries	
+C01114	C01114	gptr<void>(gptr<const char> path, gptr<const char> format, gptr<u32> cursor)	game/w_t308_game.cpp	literal cluster name; wave 75 listing	
+C01246	C01246	void(u64 a, u64 b)	game/w_t308_game.cpp	literal cluster name; wave 75 listing	
+C01281	C01281	void(gptr<void> self)	game/w_t308_game.cpp	literal cluster name; wave 75 listing	
+C02408	C02408	gptr<void>(u32 owner)	game/w_t308_game.cpp	literal cluster name; wave 75 listing	
+C03415	C03415	void(gptr<void> self, u32 arg)	game/w_t308_game.cpp	literal cluster name; wave 75 listing	
+C03768	C03768	u32(gptr<void> self, u64 unused, u64 check, u64 value, gptr<u32> arg)	game/w_t308_game.cpp	literal cluster name; wave 75 listing	
+C03798	C03798	u32(gptr<void> self, u64 unused, u64 check, u64 unused3, gptr<u32> arg)	game/w_t308_game.cpp	literal cluster name; wave 75 listing	
+C06983	C06983	gptr<void>(u32 owner)	game/w_t308_game.cpp	literal cluster name; wave 75 listing	
+C00225	C00225	u32(gptr<u32> slot, gptr<const char> path, gptr<void> heap, u64 async, u64 queued)	common/w_t309_common.cpp	literal; initializes and loads a cached index	
+C00468	C00468	void(gptr<void> self, gptr<const char> path, i32 width, i32 height)	common/w_t309_common.cpp	literal; movie manager initialization	
+C00510	C00510	u32(gptr<u32> self, gptr<const char> path)	common/w_t309_common.cpp	cleaned; load model and its textures	
+C00522	C00522	gptr<void>(gptr<const char> path, gptr<const char> name)	common/w_t309_common.cpp	literal; find or load named texture	
+C00784	C00784	void(gptr<void> self, u64 arg, u32 index)	common/w_t309_common.cpp	literal; process bank completion	
+C04478	C04478	gptr<void>(gptr<const char> path)	common/w_t309_common.cpp	literal; allocate and read a file	
