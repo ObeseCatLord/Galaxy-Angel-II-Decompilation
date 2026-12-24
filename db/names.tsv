@@ -6781,3 +6781,21 @@ C01924	C01924	void(gptr<void> self, i32 lookupIndex)	game/w_t368_scene.cpp	clean
 C01943	C01943	void(gptr<void> self)	game/w_t368_scene.cpp	cleaned; apply selected record pair	
 C01013	C01013	void(f32 step, gptr<void> self)	game/w_t368_scene.cpp	cleaned; advance spinning scene	
 C03940	C03940	void(gptr<void> self, i64 selection, i64 apply)	game/w_t368_render.cpp	cleaned; update scene records	
+C01706	C01706	void(gptr<void> self, gptr<const char> path)	game/w_t370_scene.cpp	cleaned; append map attribute resource
+C03464	C03464	void(gptr<void> self, u64 key, i64 value, u64 apply)	game/w_t370_scene.cpp	cleaned; update matching effect
+C01237	C01237	u32(u64 first, u64 second, i32 index)	game/w_t370_scene.cpp	cleaned; load scene resource sections
+C07196	C07196	void(gptr<void> self, u64 owner, i32 type, u64 key, u64 flags, u64 direction)	game/w_t370_scene.cpp	cleaned; initialize model effect entry
+C06883	C06883	void(gptr<void> self)	game/w_t371_game.cpp	literal; initializes unit extension	selftimed
+C07210	C07210	u32(gptr<void> self, i32 group, i32 index)	game/w_t371_game.cpp	literal; selects cached texture	selftimed
+C01942	C01942	void(gptr<void> self, u64 value)	game/w_t371_game.cpp	literal; claims selected scene record	selftimed
+C01238	C01238	u32(u64 formatArg, u64 sectionArg)	game/w_t371_game.cpp	literal; loads scene index sections	selftimed
+C03524	C03524	void(gptr<CIdxRead> reader, gptr<void> self)	game/w_t372_scene.cpp	cleaned; load particle parameters	
+C01341	C01341	void(gptr<void> self, u64 mode)	game/w_t372_scene.cpp	cleaned; initialize save/load scene	
+C07218	C07218	u32(gptr<void> self, u64 unused, i64 poll, u64 count, gptr<u32> args)	game/w_t372_scene.cpp	cleaned; sound command	
+C07315	C07315	u32(u64 unused0, u64 unused1, u64 poll, i64 count, gptr<u32> args)	game/w_t372_scene.cpp	cleaned; BGM command	
+C03212	C03212	u32(gptr<void> dest, gptr<const char> prefix, gptr<const char> path, u64 section)	game/w_t373_resources.cpp	cleaned; indexed names and event effects	
+C04134	C04134	void(gptr<void> self, u64 value)	game/w_t373_resources.cpp	cleaned; indexed names and event effects	
+C03393	C03393	void(gptr<void> self, u64 rectangle)	game/w_t373_resources.cpp	cleaned; indexed names and event effects	
+C03411	C03411	void(gptr<void> self, i64 flags, i64 key)	game/w_t373_resources.cpp	cleaned; indexed names and event effects	
+C02190	C02190	void(gptr<void> self)	game/w_t374_hud.cpp	cleaned; scene HUD projection and list updates	
+Game_UpdateSceneMarker_C06902	C06902	void(gptr<void> self)	game/w_t375_cgscene.cpp	cleaned; project and animate scene CG lists

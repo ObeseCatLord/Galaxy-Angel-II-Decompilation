@@ -4,17 +4,17 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 86
+## In progress — wave 87
 
-Wave 85 passed offline on 2026-12-24. There are 598 functions left. The next gameplay batch is at 100%.
-Wave 86 draws from t370 through t375.
+Wave 86 passed offline on 2026-12-24. There are 580 functions left. The next gameplay batch is at 100%.
+Wave 87 draws from t376 through t381.
 Two nonlocal transfers C05539 and C05540 remain open.
 The controller hold list still serves the private comparison adapter.
 
 ## Current workflow
 
 Follow docs/MILESTONES.md. This schedule supersedes earlier instructions to run gameplay before
-each merge. Continue independent Luna translation and offline testing. Use coord/implementation.sh
+each merge. Use six GPT-6.1 Terra workers for parallel translation and offline testing. Use coord/implementation.sh
 for ordinary source waves and coord/milestone.sh for live verification at 50%, 75% and 100%.
 Keep the sealed low-level harness unchanged. Do not launch legacy gameplay queues between milestones.
 The main measure is merged native functions. Preserve all gaps until valid L1 evidence is reviewed.
@@ -77,6 +77,14 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 86 adds 18 routines from t370 through t375. All 66 applicable function and disc pairs ran
+against the original code, with 1,990 checks on each side and no interrupted suites or stand-in runtime.
+Coverage includes panel initialization, quoted titles, HUD projection and selection, and scene markers.
+Comparisons corrected unit vector initialization, texture cache keys, Eigou-2 selection and the color count clamp.
+The full offline suite passed 31,877,385 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 85 adds 22 routines from t364 through t369. All 81 applicable function and disc pairs ran
 against the original code, with 1,202 checks on each side and no interrupted suites or stand-in runtime.
@@ -2669,10 +2677,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 6782 of 7380 (91.90%) |
-| Native code bytes | 77.38% |
+| Native functions | 6800 of 7380 (92.14%) |
+| Native code bytes | 78.01% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w85 (t364 through t369, scene diagnostics, collision updates, render targets and indexed names), 2026-12-24 |
+| Last merged wave | w86 (t370 through t375, HUD updates, marker selection, scene resources and effect dispatch), 2026-12-24 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
