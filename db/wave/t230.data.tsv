@@ -1,0 +1,43 @@
+name	zettai_addr	note	override
+Ptr_GameHolder_t230	2cca6c	global game holder object pointer	
+Ptr_RenderParam_t230	2cef80	data word passed to render parameter 7	
+Ptr_Cameras_t230	2b6640	global camera and list owner object pointer	
+Vt_BalloonA_t230	2d5bf8	CBalloonWin vtable word for +8	
+Vt_BalloonB_t230	2d5c38	CBalloonWin vtable word for +0x24	
+Vt_BalloonC_t230	2d5c20	CBalloonWin vtable word for +0x2c	
+Vt_EffectMgrA_t230	2d5db0	CAdvEffectMgr vtable word for +8	
+Vt_EffectMgrB_t230	2d5df0	CAdvEffectMgr vtable word for +0x24	
+Vt_EffectMgrC_t230	2d5dd8	CAdvEffectMgr vtable word for +0x2c	
+Vt_VarMenuA_t230	2d63e8	CVarMenu vtable word for +8	
+Vt_VarMenuB_t230	2d6440	CVarMenu vtable word for +0x24	
+Vt_VarMenuC_t230	2d6428	CVarMenu vtable word for +0x2c	
+Vt_VarMenuBaseA_t230	2d6458	CVarMenu base vtable word for +8	
+Vt_VarMenuBaseB_t230	2d64b0	CVarMenu base vtable word for +0x24	
+Vt_VarMenuBaseC_t230	2d6498	CVarMenu base vtable word for +0x2c	
+Heap_Default_t230	2b6420	default heap object passed to C00024	
+Str_EffectMgrFile_t230	2e4d98	file name string C03483 passes to C00024	
+Str_VarMenuFile_t230	2e6130	file name string C04085 passes to C00024	
+Ptr_HandleTables_t230	2b64c0	lazily created RA handle table pointer	
+Ptr_EventMode_t230	2d4814	lazily created CEventMode pointer	
+Ptr_InterfaceMgr_t230	2d481c	lazily created CIntefaceMgr pointer	
+State_Plugin_t230	2cf8c0	plugin state block C04974 reads	
+Word_FsInit_t230	2d25bc	sceFs initialised flag	
+Buf_FsPrioSend_t230	832480	sceFsSetIopPrio send buffer	
+Buf_FsPrioReply_t230	8330c0	sceFsSetIopPrio receive buffer	
+Obj_FsClient_t230	833b80	sceFs SIF client	
+Word_IopHeapReady_t230	2d25d4	IOP heap service gate word	
+Buf_LoadHeapSend_t230	833d40	sceSifLoadIopHeap send buffer	
+Obj_LoadHeapClient_t230	833c80	sceSifLoadIopHeap SIF client	
+Buf_LoadHeapReply_t230	833cc0	sceSifLoadIopHeap receive buffer	
+Buf_GetIopSend_t230	833e40	sceSifGetIopAddr buffer	
+Obj_GetIopClient_t230	834040	sceSifGetIopAddr SIF client	
+Word_SndCmd_t230	2ce3e4	pending IOP sound command number, -1 none	
+Word_SndCmdCount_t230	2ce3e0	halfwords queued for the pending command	
+Half_SndCmdFull_t230	2ce120	halfword: the command buffer is full	
+Buf_SndCmdData_t230	7ec200	halfwords of the pending command	
+Str_SndStartError_t230	2e6980	SOUND_StartCommand error	
+Str_SndStartPrevious_t230	2e69a8	previous command not completed	
+Str_SndStartMustEnd_t230	2e69d0	end it with SOUND_EndCommand	
+Str_SndAddError_t230	2e6b20	SOUND_AddData error	
+Str_SndAddFull_t230	2e6b38	RPC buffer full	
+Str_PanelNumber_t230	-	C06755 number format	zettai=2dd8d8,mugen-2=2df488

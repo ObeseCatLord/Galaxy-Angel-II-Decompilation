@@ -1,0 +1,26 @@
+name	zettai_addr	note	override
+Ptr_Game_t229	2cca6c	global game object pointer read by the model draws and C02412	
+Ptr_RenderParam_t229	2cef80	render parameter pointer of the model draws	
+Tbl_C03040_t229	2cd918	member pointer table of COCKungFuClaw::vfn_2, 8 bytes per state	
+Str_C04166_TextureName_t229	2e6528	texture name of C04166	
+Tab_SndSlotState_t229	2ce130	state byte per sound slot (0 free, 3 taken)	
+Word_SndSlotMask_t229	2ce400	two words: allowed slots 0..23 and 24..47	
+Obj_C04950_t229	2cf840	record C04950 reads: row at +8, column at +0x10	
+Obj_C00810_List_t229	2b9558	list head of C00810: first node at +0, pointer to the end cell at +4	
+Vtbl_CrestPC_t229	2d5278	CUnitCrestPC vtable word at +8	mugen-1=2f19a0,mugen-2=2d6dc0,eigou-1=2ffb50,eigou-2=2f2a60
+Vtbl_CrestPCSecond_t229	2d52f0	CUnitCrestPC vtable word at +0x24	mugen-1=2f1a28,mugen-2=2d6e38,eigou-1=2ffbe8,eigou-2=2f2ae8
+Vtbl_CrestPCThird_t229	2d52d8	CUnitCrestPC vtable word at +0x2c	mugen-1=2f1a10,mugen-2=2d6e20,eigou-1=2ffbd0,eigou-2=2f2ad0
+Str_C04499_File_t229	-	file name C04499 passes to the allocator and the free	mugen-1=306b20
+Word_SdRemoteThread_t229	2d1974	sceSdRemoteCallbackInit: thread id, negative before the first call	
+Tab_SdRemoteWords_t229	2d1950	nine words cleared by sceSdRemoteCallbackInit	
+Buf_SdRemoteStack_t229	825dc0	stack of the sceSd remote callback thread	
+Str_SdRemoteOption_t229	2ee428	word stored in the option field of the thread parameters	
+Str_SdRemoteThreadFail_t229	2ee440	sceSdRemoteCallbackInit diagnostic	
+Word_ScreamBankStarted_t229	4e6438	gp-0x7fb8: set once C05388 has sent its request	
+Word_ScreamBankClear_t229	4e6408	gp-0x7fe8: cleared by C05388	
+Obj_ScreamBankArgs_t229	2d1ce0	C05388: word a1 at +0, doubleword a2 at +8	
+Buf_ScreamBankSend_t229	82fac0	send word of the C05388 RPC	
+Buf_ScreamBankReceive_t229	82fa80	receive word of the C05388 RPC	
+Obj_ScreamBankClient_t229	82fa40	SIF RPC client of C05388	
+Str_ScreamBankBusy_t229	4e4670	C05388 busy message	
+Str_ScreamBankAlready_t229	4e4878	C05388 message when the request was already sent	

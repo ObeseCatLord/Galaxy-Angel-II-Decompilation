@@ -1,0 +1,41 @@
+name	zettai_addr	note	override
+Ptr_VoiceMgr_t228	2b6950	manager of the voice entries C00816 releases	
+Dbl_AxisEpsilon_t228	2dbdb8	smallest squared length of a quaternion vector part, C00765	
+Table_RegisterSizes_t228	82fc18	byte size per register number, C05535 / copy_reg	
+Ptr_GameManager_t228	2b6640	game manager pointer read by C03007 and C03119	
+Word_NullHandle_t228	-	handle value meaning none, C03119	mugen-1=5093a0
+Ptr_RaHandlePool_t228	2b64c0	RA handle table object, C01287 / C03119	
+Ptr_GameObject_t228	2cca6c	game object pointer word	
+Ptr_RenderParam_t228	2cef80	render parameter word of the model draws	
+Str_AngelSelectImage_t228	2dde20	name string of the angel select image, 12 bytes, C01287	
+Vtbl_OCTrickPrimary_t228	2d53f0	CUnitOCTrick class table stored at +8, C02044	
+Vtbl_OCTrickSecond_t228	2d5468	class table at +0x24	
+Vtbl_OCTrickThird_t228	2d5450	class table at +0x2c	
+Heap_OCTrick_t228	2b6420	heap object of the release, C02044	
+Str_OCTrickFile_t228	2e0e78	source file string of the release	
+Ptr_PanelTextures_t228	2bceb0	pointer to the three panel textures, C06746	mugen-1=0,eigou-1=0,eigou-2=0
+Str_ScoreLong_t228	-	format of the score line with a high part, C01147	mugen-1=2fa3d0,eigou-1=308758,eigou-2=2fb6c0
+Buf_AddDrvPacket_t228	832480	request packet of sceAddDrv	
+Word_FioInit_t228	2d25bc	file service initialised flag, C05911	
+Str_AddDrvSema_t228	4e5c10	semaphore name of sceAddDrv	
+Buf_AddDrvReply_t228	8330c0	reply buffer of sceAddDrv	
+Sif_ClientFio_t228	833b80	client data of the file service	
+Sif_ClientScreamRequest_t228	82fa40	client data of C05384's server	
+Buf_ScreamRequest_t228	82fac0	send buffer of C05384	
+Buf_ScreamRequestReply_t228	82fa80	receive buffer of C05384	
+Buf_ScreamRequestBlock_t228	2d1ce0	word and dword block of C05384	
+Str_ScreamRequestWait_t228	4e4670	message while waiting, C05384	
+Str_ScreamRequestBusy_t228	4e46f8	message when a request is in flight, C05384	
+Word_ScreamRequestResult_t228	4e6408	C05384 gp-0x7fe8	
+Word_ScreamRequestBusy_t228	4e6438	C05384 gp-0x7fb8	
+Word_ScreamRequestQuiet_t228	4e6450	C05384 gp-0x7fa0	
+Obj_StreamState_t228	2cfa28	state block of the movie stream, C05052	
+Word_StreamSteps_t228	2cfa1c	step counter of the movie stream	
+Ptr_StreamCallback_t228	2cfa18	callback of the movie stream	
+Obj_MultiStream_t228	7f6400	multistream request table (+0x1a8 records, +0x1ac count), C04436	
+Str_MultiStreamNoRecord_t228	2e88e8	first message of C04436	
+Str_MultiStreamName_t228	2e8ad8	string argument of the first message	
+Str_MultiStreamLimit_t228	2e8a10	second message of C04436	
+Str_MultiStreamTag_t228	2e8af0	12-byte name copied into a new record	
+Word_ParamFeatures_t228	-	render feature word, C04949	mugen-1=2ebe44,eigou-1=2f9f44,eigou-2=2ecf04
+Obj_ParamState_t228	-	render parameter state block, C04949	mugen-1=2eb590,eigou-1=2f9690,eigou-2=2ec650

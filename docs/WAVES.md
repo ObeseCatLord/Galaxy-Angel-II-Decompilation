@@ -82,3 +82,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w56 | 2026-12-22 | units, effects, scenes, sound, files (t210-t214) | 118 | Offline build and unit tests passed | 5285 | Gameplay follows the milestone schedule. |
 | w57 | 2026-12-23 | exception helpers, voices, movies, maps, menus, models, sound and SDK file calls | 116 | Offline build and unit tests passed | 5401 | Gameplay follows the milestone schedule. |
 | w58 | 2026-12-23 | beams, labels, units, glow effects, textures, streams, sound and SDK file calls | 138 | Offline build and unit tests passed | 5539 | Gameplay follows the milestone schedule. |
+| w59 | 2026-12-23 | voices, movies, model parts, sprites, screens, panels, sound commands and SDK calls | 130 | Offline build and unit tests passed | 5669 | Gameplay follows the milestone schedule. |

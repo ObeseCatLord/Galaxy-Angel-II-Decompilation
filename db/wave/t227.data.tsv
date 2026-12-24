@@ -1,0 +1,30 @@
+name	zettai_addr	note	override
+Word_VoiceManager_t227	002b6950	voice manager pointer word	
+Obj_SoundList_t227	002b9558	list object of the voice entries	
+Table_ScreamGroupVolume_t227	002bc4c0	word table indexed by entry +0x18	
+Table_VoiceMasks_t227	002bad98	two 24-bit voice masks	
+Word_VoiceReportLeft_t227	002b6610	report pair first word	
+Word_VoiceReportRight_t227	002b6614	report pair second word	
+Obj_DebugText_t227	002b6590	formatted text object	
+Str_VoiceReport_t227	002dbe10	report format	
+Word_SoundListCount_t227	002b9570	count of the voice list	
+Word_VoiceFreeCount_t227	002ba190	count word of the entry pool	
+Str_VoiceAllocFile_t227	002db070	file string of the allocation	
+Str_VoiceAllocFunc_t227	002db080	function string of the allocation	
+Obj_PssStream_t227	002cfa28	movie stream block	
+Word_MovieSema_t227	002cfa24	semaphore id of the movie stream	
+Word_MovieSdArgument_t227	002cfa14	fourth sceSdRemote argument of the movie shutdown	
+Obj_MsSystem_t227	007f6400	multistream system block	
+Str_FileReadHeader_t227	002e88e8	header format of the read messages	mugen-1=306078,mugen-2=2ea588,eigou-1=3148e8,eigou-2=307508
+Str_FileReadFunction_t227	002e8be0	function name string of the read messages	mugen-1=306370,mugen-2=2ea880,eigou-1=314be0,eigou-2=307800
+Str_FileReadBadHandle_t227	002e8b28	unknown handle message	mugen-1=3062b8,mugen-2=2ea7c8,eigou-1=314b28,eigou-2=307748
+Str_FileReadBusy_t227	002e8bf0	file already reading message	mugen-1=306380,mugen-2=2ea890,eigou-1=314bf0,eigou-2=307810
+Str_FileReadNotOpen_t227	002e8c10	file not open message	mugen-1=3063a0,mugen-2=2ea8b0,eigou-1=314c10,eigou-2=307830
+Str_FileReadUnaligned_t227	002e8c30	unaligned buffer message	mugen-1=3063c0,mugen-2=2ea8d0,eigou-1=314c30,eigou-2=307850
+Str_FileReadPending_t227	002e8c58	another read pending message	mugen-1=3063e8,mugen-2=2ea8f8,eigou-1=314c58,eigou-2=307878
+Str_FileReadAssertFormat_t227	002e8640	assertion format	mugen-1=305dd0,mugen-2=2ea2e0,eigou-1=314640,eigou-2=307260
+Str_FileReadAssertFile_t227	002e8880	assertion file	mugen-1=306010,mugen-2=2ea520,eigou-1=314880,eigou-2=3074a0
+Str_FileReadAssertExpression_t227	002e8a68	assertion expression	mugen-1=3061f8,mugen-2=2ea708,eigou-1=314a68,eigou-2=307688
+Str_ScrollListTitle_t227	002de970	discarded title format of the scroll list	
+Str_LogNoAnswer_t227	002e51e0	line of a choice without a matching answer	
+Str_LogItemFormat_t227	002e51f0	number format of a log item	

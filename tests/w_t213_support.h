@@ -25,6 +25,7 @@
 #include "w_t197_support.h"
 #include "ga2/data_addr_wave_t182.h"
 
+#include <cstdio>
 #include <cstring>
 #include <functional>
 #include <vector>
@@ -252,7 +253,17 @@ namespace t213test
             want = image();
             GA2T_CHECK(calls == stubs().seen.size());
         }
-        GA2T_CHECK(got == want);
+        const bool equal = got == want;
+        GA2T_CHECK(equal);
+        for (size_t i = 0, shown = 0; !equal && i < got.size() && shown < 8u; i += 4u) // where they differ
+            if (std::memcmp(&got[i], &want[i], 4u) != 0)
+            {
+                uint32_t a, b;
+                std::memcpy(&a, &got[i], 4u);
+                std::memcpy(&b, &want[i], 4u);
+                std::fprintf(stderr, "  0x%06zx: native 0x%08x, model 0x%08x\n", i, a, b);
+                ++shown;
+            }
     }
 
     // The draw functions under test: one guest call that returns 1.

@@ -69,7 +69,30 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   the hooked feature does not apply there: C00448 loses the wide view of Common_SetViewScreenFromObject. Runs for evidence
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
-## Latest integration
+Wave w59 adds 130 functions from five slices: t227 (voices, background music fades, the movie player, exception frames, file
+read, event drawing), t228 (events, sprites, model drawing, list screens, gauges, sound stream control, CMatEffect), t229
+(model parts and followers, atomics, screen capture, sound slots and commands, memory card and sound driver calls), t230 (model
+atomics, colour points, labels, panels, window destructors, SIF calls) and t231 (sound commands, MPEG and memory card
+calls, sound bank load, tasks and scenes); their functions are the `w_t227_*` to `w_t231_*` rows of `db/names.tsv`. The functions also
+ran as the original code under the same tests on five discs (`coord/origcheck.py`): no difference is left.
+Gate scan, data address audit, five-disc binding comparison and 31,739,058 unit checks with 0 failures on runtime f1c006d.
+
+- **One fault found in review:** `Sce_StreamStep_C05052` left out two calls in mode 2, the original only the padding.
+  Fixed, with tests of state 1.
+- **One fault found by the comparison with the originals:** `Game_AdvancePanel_C03391` made the event mode object 0x100 bytes
+  on Mugen 2, the original 0xf8 (its test had the same size). All other places that make this object were checked. The message
+  for an unaligned buffer in `AxlMsFileRead` gets no argument in the original; the text has no placeholder.
+- **C04303 and C04335 are sound commands** (number 0x17, and SOUND_StartCommand), not a queue of sound ids as first named.
+  The code was right; names, notes and test are corrected. `Game_SoundEndCommand_C04224` stages the command behind the used
+  part of the buffer and clears the pending number and count, so a test must look at the staged record.
+- **Test set-ups that misled the new tests:** a t169 `World` runs its scheduler once (reset it before a second run); a native
+  called directly inside `world.run` needs `g_env.ctx`; `t181test::freedCg` gives nodes whose own words are links by then
+  (compare with the fixed addresses). `same()` in `tests/w_t213_support.h` prints the first eight words that differ.
+- **Not covered by tests:** which text `_quantMatrixExtension` hands to its first error report.
+- **Runtime for the next wave:** branch `native-rt60` has the port's fixes of 2026-12-23 (function ends, delay slots, raw-bit
+  VU MAX/MINI, DMA and IOP cases) and needs the newer generated code; `mkwork.sh` picks the set that fits a tree's runtime.
+
+## Previous offline integration
 
 Wave w58 adds 138 functions from seven slices: t220 and t221 (homing, cross, clipped, flash and model beams), t222 (labels,
 units, sprite and clump drawing, sound entries, CD and file calls), t223 (glow effects, object release, sound reset, file
@@ -2342,10 +2365,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 5539 of 7380 (75.05%) |
-| Native code bytes | 59.86% |
-| Verified on every applicable disc (L1) | 1284 functions, 7.43% of bytes |
-| Last merged wave | w58 (beams, labels, units, glow effects, textures, streams, sound and SDK file calls), 2026-12-23 |
+| Native functions | 5669 of 7380 (76.82%) |
+| Native code bytes | 61.71% |
+| Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
+| Last merged wave | w59 (voices, movies, model parts, sprites, screens, panels, sound commands and SDK calls), 2026-12-23 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
