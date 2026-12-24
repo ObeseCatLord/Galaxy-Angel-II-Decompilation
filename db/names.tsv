@@ -6895,3 +6895,27 @@ C02650	C02650	void(u64 unused0, u64 unused1, u64 unused2, gptr<void> sprite, gpt
 C02527	C02527	void(gptr<void> self)	game/w_t399_voice.cpp	cleaned; update voice report visibility	
 C01882	C01882	void(f32 dt, gptr<void> self)	game/w_t399_tbox.cpp	cleaned; update text box selection and fade	
 C02559	C02559	void(gptr<void> self, f32 dt)	game/w_t399_map.cpp	cleaned; update tactical map selection and view
+CUnitOldCrest::vfn_2	C02008	void(gptr<void> self, f32 dt)	game/w_t400_unit.cpp	cleaned; forward old crest update
+C03609	C03609	void(gptr<void> self, i64 immediate, u64 release)	game/w_t400_event.cpp	cleaned; reset interface flags and refresh visibility
+C03598	C03598	void(gptr<void> self, i32 key, i32 subkey, gptr<void> texts, i64 count, u64 shuffle, i64 immediate)	game/w_t400_choices.cpp	cleaned; prepare event choice strings
+C03597	C03597	void(gptr<void> self, i64 key, u64 flags, i64 subkey, u32 style, gptr<const u8> text, i64 voice, u32 extra, i64 immediate, u32 extraA, u32 extraB, u64 skipRelease, f32 duration)	game/w_t400_dialog.cpp	cleaned; prepare event dialog and timing
+C03591	C03591	void(gptr<void> self, u64 enabled)	game/w_t401_event.cpp	cleaned; propagate interface enable state
+C03611	C03611	void(gptr<void> self)	game/w_t401_event.cpp	cleaned; release and suppress event slots
+C03612	C03612	void(gptr<void> self)	game/w_t401_event.cpp	cleaned; clear event suppression
+C02127	C02127	void(f32 dt, gptr<void> self)	game/w_t401_unit.cpp	cleaned; update timed linked unit effect
+CUnitEnemy::vfn_9	C02126	void(gptr<void> self, f32 dt)	game/w_t402_unit.cpp	cleaned; enemy attack target and callback
+Game_UnitEnemyUpdate_C07297	C07297	void(gptr<void> self, f32 dt)	game/w_t402_unit.cpp	cleaned; enemy movement and retargeting
+Game_UnitCrestUpdate_C06854	C06854	void(gptr<void> self, f32 dt)	game/w_t402_unit.cpp	cleaned; crest state and animation dispatch
+CAngelSelector::vfn_2	C01282	void(gptr<void> self, f32 dt)	game/w_t402_selector.cpp	selector update
+CUnitFriend::vfn_2	C06879	void(gptr<void> self, f32 dt)	game/w_t403_unit.cpp	cleaned; friend and base unit update
+C02171	C02171	void(gptr<void> self, f32 dt)	game/w_t403_unit.cpp	cleaned; update or reset unit target
+C06856	C06856	void(gptr<void> self, f32 dt)	game/w_t403_crest.cpp	cleaned; crest target and animation update
+C02244	C02244	void(gptr<void> self, f32 dt)	game/w_t403_shot.cpp	cleaned; orbiting shot update
+C02311	C02311	void(f32 dt, gptr<void> self)	game/w_t404_dispatch.cpp	cleaned; dispatch list update by mode
+C06942	C06942	void(f32 dt, gptr<void> self)	game/w_t404_dispatch.cpp	cleaned; dispatch model list update by mode
+C07024	C07024	void(f32 dt, gptr<void> self)	game/w_t404_dispatch.cpp	cleaned; dispatch camera update by mode
+CSlgAdvanced::vfn_2	C03193	void(gptr<void> self)	game/w_t404_advanced.cpp	cleaned; update advanced selection panel
+CUnitFriend_vfn_2_C02118	C02118	void(gptr<void> self, f32 dt)	game/w_t405_friend.cpp	cleaned; update friend flag and unit
+CUnitCrestPC::vfn_4	C06863	void(gptr<void> self, f32 dt)	game/w_t405_crest.cpp	cleaned; update crest PC unit
+C02694	C02694	void(gptr<void> self, f32 dt)	game/w_t405_panel.cpp	cleaned; dispatch panel update
+CUnitFriend::vfn_4	C06878	void(gptr<void> self, f32 dt)	game/w_t405_friend_step.cpp	cleaned; update friend tactical state

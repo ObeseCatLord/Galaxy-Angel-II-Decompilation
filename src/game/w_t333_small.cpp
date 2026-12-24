@@ -16,8 +16,12 @@ void Game_ProbeThenIntersect_C01693(gptr<void> self, gptr<void> probe)
     w114::save(f, 0u, 16u);
     w114::save(f, 8u, 17u);
     w114::save(f, 0x10u, 31u);
-    if (Game_FindSlotHitByProbe_C01652(self, probe) == 0u)
-        (void)Game_FindIntersectedSlot_C01653(self, probe);
+    // The registered C++ entry is void. Its guest callers consume the slot
+    // address left in v0 by the successful probe or the fallback search.
+    uint32_t hit = Game_FindSlotHitByProbe_C01652(self, probe);
+    if (!hit)
+        hit = Game_FindIntersectedSlot_C01653(self, probe).addr;
+    ::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[2], hit);
 }
 
 #endif

@@ -4,10 +4,10 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 91
+## In progress — wave 92
 
-Wave 90 passed offline on 2026-12-24. There are 484 functions left. The next gameplay batch is at 100%.
-Wave 91 draws from t400 through t405.
+Wave 91 passed offline on 2026-12-24. There are 460 functions left. The next gameplay batch is at 100%.
+Wave 92 draws from t406 through t411.
 Two nonlocal transfers C05539 and C05540 remain open.
 The controller hold list still serves the private comparison adapter.
 
@@ -77,6 +77,15 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 91 adds 24 routines from t400 through t405. All 76 applicable function and disc pairs ran
+against the original code, with 5,843 checks on each side and no interrupted suites or stand-in runtime.
+The comparison caught an overlapping dialog write that changes a saved register. Tests cover
+empty and populated selection panels, projectile collisions and motion, and the return register
+of the earlier C01693 collision probe.
+The full offline suite passed 31,898,568 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 90 adds 24 routines from t394 through t399. All 106 applicable function and disc pairs ran
 against the original code, with 5,452 checks on each side and no interrupted suites or stand-in runtime.
@@ -2702,10 +2711,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 6896 of 7380 (93.44%) |
-| Native code bytes | 80.73% |
+| Native functions | 6920 of 7380 (93.77%) |
+| Native code bytes | 81.56% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w90 (t394 through t399, tactical map, scene transitions, targeting, events and text boxes), 2026-12-24 |
+| Last merged wave | w91 (t400 through t405, dialog and selector updates, projectile collisions, advanced selection and unit motion), 2026-12-24 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

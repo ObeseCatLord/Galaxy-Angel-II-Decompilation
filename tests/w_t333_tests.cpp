@@ -112,6 +112,7 @@ void probe333(bool guest) {
  invoke<&Game_ProbeThenIntersect_C01693>(e,guest,kAddr_Game_ProbeThenIntersect_C01693,
     gptr<void>(self),gptr<void>(b));
  GA2T_CHECK(get32(b+hit)==0xaabbccdd);
+ GA2T_CHECK(static_cast<uint32_t>(get(e.ctx,2u))==0);
  // The next call hits the first slot, so the intersection search is skipped.
  constexpr uint32_t h=0x990000, rt=0x991000, ent=0x992000, rec=0x993000, obj=0x994000;
  put32(holder+mode,0); put32(holder+0x17c,a);
@@ -126,6 +127,7 @@ void probe333(bool guest) {
  invoke<&Game_ProbeThenIntersect_C01693>(e,guest,kAddr_Game_ProbeThenIntersect_C01693,
     gptr<void>(self),gptr<void>(b));
  GA2T_CHECK(get32(b+hit)==0x1357);
+ GA2T_CHECK(static_cast<uint32_t>(get(e.ctx,2u))==a);
  GA2T_CHECK(!guest || e.preserved());
 }
 void cursor333(bool guest) {

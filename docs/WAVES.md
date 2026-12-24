@@ -113,3 +113,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w87 | 2026-12-24 | t376 through t381, scene updates, effects, repair slots and camera callbacks | 24 | Offline build and unit tests passed | 6824 | Gameplay follows the milestone schedule. |
 | w89 | 2026-12-24 | t382 through t393, waves 88 and 89, scene selection, resource loading, unit motion and event handling | 48 | Offline build and unit tests passed | 6872 | Gameplay follows the milestone schedule. |
 | w90 | 2026-12-24 | t394 through t399, tactical map, scene transitions, targeting, events and text boxes | 24 | Offline build and unit tests passed | 6896 | Gameplay follows the milestone schedule. |
+| w91 | 2026-12-24 | t400 through t405, dialog and selector updates, projectile collisions, advanced selection and unit motion | 24 | Offline build and unit tests passed | 6920 | Gameplay follows the milestone schedule. |
