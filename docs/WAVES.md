@@ -107,3 +107,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w81 | 2026-12-24 | t340 through t345, scene transitions, collision effects, display updates, models and indicators | 24 | Offline build and unit tests passed | 6688 | Gameplay follows the milestone schedule. |
 | w82 | 2026-12-24 | t346 through t351, scene groups, interface events, staff roll, sound settings and scene status | 24 | Offline build and unit tests passed | 6712 | Gameplay follows the milestone schedule. |
 | w83 | 2026-12-24 | t352 through t357, panel transitions, render ordering, scene targeting, material and event selection | 24 | Offline build and unit tests passed | 6736 | Gameplay follows the milestone schedule. |
+| w84 | 2026-12-24 | t358 through t363, scene resources, event flags, ranked selection, effect records and timers | 24 | Offline build and unit tests passed | 6760 | Gameplay follows the milestone schedule. |

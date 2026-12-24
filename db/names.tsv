@@ -6735,3 +6735,27 @@ C02047	C02047	i32(gptr<void> self, i64 force)	game/w_t356_target.cpp	cleaned; re
 C02071	C02071	void(f32 time, f32 dt, gptr<void> target, gptr<void> self)	game/w_t356_target.cpp	cleaned; test projected direction	
 C03045	C03045	void(f32 time, gptr<void> target, gptr<void> self)	game/w_t356_target.cpp	cleaned; test direction and assign scene target	
 C06843	C06843	void(gptr<void> self)	game/w_t356_target.cpp	cleaned; advance scene progress states	
+C03751	C03751	i32(gptr<void> self)	game/w_t359_scene.cpp	cleaned; advance event pair	
+C03752	C03752	i32(gptr<void> self)	game/w_t359_scene.cpp	cleaned; dispatch event pair	
+C03773	C03773	i32(u64 unused0, u64 unused1, u64 unused2, u64 enabled, gptr<i32> index, gptr<i32> output)	game/w_t359_scene.cpp	cleaned; rank scene entries	
+C06813	C06813	void(gptr<void> self, i64 first, u64 value, i64 second, u64 key)	game/w_t359_scene.cpp	cleaned; claim scene record	
+C03756	C03756	u32(gptr<void> self, u64 unused, u64 flag, u64 count, gptr<i32> args)	game/w_t360_events.cpp	cleaned; resource selection and visibility	
+C03412	C03412	void(gptr<void> self, u64 key, i64 force)	game/w_t360_events.cpp	cleaned; effect transition	
+C03830	C03830	u64(u64 self, u64 unused1, u64 unused2, u64 count, gptr<u32> args)	game/w_t360_events.cpp	cleaned; event entry rate	
+C03718	C03718	void(gptr<void> self, gptr<const char> name, u64 motionName, u64 flag)	game/w_t360_events.cpp	cleaned; interface motion	
+C01126	C01126	void(gptr<void> self)	game/w_t358_scene.cpp	Release and reload scene entries on eigou-1
+C04111	C04111	u32(gptr<void> self, i64 selector, gptr<void> output, i64 limit)	game/w_t358_scene.cpp	Collect scene entries with matching flags
+C03759	C03759	u32(u64 a0, u64 a1, u64 a2, i64 mode, gptr<i32> index)	game/w_t358_scene.cpp	Change background model and interface bit
+C03779	C03779	u32(gptr<void> self, u64 unused, u64 mode, i64 count, gptr<void> config)	game/w_t358_scene.cpp	Apply timed event command
+C01723	C01723	void(gptr<void> self, i64 first, u64 firstValue, i64 second, u64 secondValue)	game/w_t361_scene.cpp	cleaned; claim paired scene records	
+C03827	C03827	i32(u64 unused0, u64 unused1, u64 unused2, i64 mode, gptr<u32> selector, gptr<u32> out)	game/w_t361_scene.cpp	cleaned; read scene byte	
+C03843	C03843	i32(u64 unused0, u64 unused1, u64 unused2, i64 mode, gptr<u32> args)	game/w_t361_scene.cpp	cleaned; set BGM levels and flag	
+C03846	C03846	i32(u64 unused0, u64 unused1, u64 unused2, i64 mode, gptr<u32> args)	game/w_t361_scene.cpp	cleaned; resolve resource and set flag	
+C02062	C02062	void(f32 time, gptr<void> self, gptr<void> target)	game/w_t362_scene.cpp	cleaned; update both targets	
+C03777	C03777	i32(u64 unused0, u64 unused1, u64 skip)	game/w_t362_scene.cpp	cleaned; select scene material	
+C03842	C03842	i32(gptr<void> self, u64 unused1, u64 unused2, u64 mode, gptr<i32> time)	game/w_t362_scene.cpp	cleaned; timed event dispatch	
+C07197	C07197	void(gptr<void> self, i64 value, u64 apply)	game/w_t362_scene.cpp	cleaned; replace effect	
+CUnitOCKungFu::CUnitOCKungFu	C02058	void(gptr<void> self)	game/w_t363_scene.cpp	cleaned; CUnitOCKungFu constructor; installs class tables and clears two words	
+Game_TestSceneFlag_C03824	C03824	i32(u64 unused0, u64 unused1, u64 unused2, i64 enabled, gptr<i32> index, gptr<u32> out)	game/w_t363_scene.cpp	cleaned; test a bit of the scene settings word	
+Game_CheckStaffRollNode_C03840	C03840	i32(gptr<void> self, u64 unused, i64 mode, i64 enabled, gptr<i32> index)	game/w_t363_scene.cpp	cleaned; configure and check the selected staff roll node	
+Game_ClearSceneMaterialWords_C03961	C03961	void()	game/w_t363_scene.cpp	cleaned; clear the selected scene material words	
