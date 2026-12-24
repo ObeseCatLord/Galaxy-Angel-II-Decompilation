@@ -6427,3 +6427,34 @@ Game_StepRandomBurst_C02424	C02424	void(f32 dt, gptr<void> self)	game/w_t292_bur
 Game_UpdateTurningModel_C03044	C03044	void(f32 dt, gptr<void> self)	game/w_t292_turn.cpp	literal; rotate and steer model	
 Game_StartOffsetShot_C02017	C02017	void(f32 dt, gptr<void> self)	game/w_t292_start.cpp	literal; initialize offset shot	
 Game_DispatchUnitOperation_C07302	C07302	u64(gptr<void> unit, gptr<void> self)	game/w_t292_dispatch.cpp	literal; dispatch indexed unit operation	
+Common_ReadWholePath_C00150	C00150	i64(gptr<const char> path, gptr<void> buffer, i64 length)	common/w_t293_common.cpp	literal; wave 73 instruction translation	
+Common_LoadCachedPath_C00214	C00214	i32(gptr<const char> path, gptr<void> heap, u64 async, u64 queued)	common/w_t293_common.cpp	literal; wave 73 instruction translation	
+C00485	C00485	void(gptr<void> self, u64 value)	common/w_t293_common.cpp	literal; wave 73 instruction translation	
+C00518	C00518	u32(gptr<u32> self, gptr<const char> path)	common/w_t293_common.cpp	literal; wave 73 instruction translation	
+C00625	C00625	void()	common/w_t293_common.cpp	literal; wave 73 instruction translation	
+C00721	C00721	gptr<void>(gptr<void> heap, gptr<const char> name, u64 size, u64 pitch, gptr<u32> out, u32 user, u32 async, u64 callback, u32 arg9, u32 arg10)	common/w_t293_common.cpp	literal; wave 73 instruction translation	
+C00734	C00734	void(gptr<void> heap, u64 flags)	common/w_t293_common.cpp	literal; wave 73 instruction translation	
+C00496	C00496	void(gptr<gptr<void>> out, gptr<const char> path)	common/w_t294_common.cpp	literal: load named file	
+C00795	C00795	u32(gptr<void> entry, u64 async)	common/w_t294_common.cpp	literal: release scream bank	
+C00489	C00489	void(gptr<void> self, i64 count, f32 value)	common/w_t294_common.cpp	literal: set first movie pad command	
+C00490	C00490	void(gptr<void> self, i64 on, f32 value)	common/w_t294_common.cpp	literal: set second movie pad command	
+C00491	C00491	void(gptr<void> self)	common/w_t294_common.cpp	literal: clear first movie pad command	
+C00492	C00492	void(gptr<void> self)	common/w_t294_common.cpp	literal: clear second movie pad command	
+C00651	C00651	u32(gptr<void> self, u64 arg, u64 selector, u64 deferred)	common/w_t294_common.cpp	literal: load voice resource	
+Game_CancelBackgroundCaches_C03253	C03253	void(gptr<void> caches)	game/w_t295_cache.cpp	literal; cancel both background caches	
+Game_CancelBackgroundCacheEntry_C03255	C03255	u32(gptr<void> caches, i32 index, gptr<const char> name)	game/w_t295_cache.cpp	literal; cancel a named background cache entry	
+Game_SelectModelForObject_C02228	C02228	gptr<void>(gptr<void> self)	game/w_t295_model.cpp	literal; select model constructor	
+Game_LoadModelCol_C01787	C01787	void(gptr<void> out, gptr<const char> path)	game/w_t295_model.cpp	literal; load model collision blocks	
+Game_LoadMapDataSet_C01765	C01765	void(gptr<void> out, gptr<const char> path)	game/w_t295_map.cpp	literal; load map blocks and link grid records	
+C01769	C01769	gptr<void>(gptr<const char> path)	game/w_t296_game.cpp	cleaned; allocate and load map attributes	
+C01791	C01791	gptr<void>(gptr<const char> path)	game/w_t296_game.cpp	cleaned; allocate and load model collision data	
+C01247	C01247	void()	game/w_t296_game.cpp	literal; release the active tree and bank entry	
+C03254	C03254	void(gptr<void> entries)	game/w_t296_game.cpp	literal; release two heaps	
+CSLGManager::vfn_1	C01642	u64(gptr<void> self,u64 flags)	game/w_t296_game.cpp	literal; deleting destructor of CSLGManager	
+Common_SetMovieCommand0_C06692	C06692	void(gptr<void> self, f32 dt, i64 value)	common/w_t297_common.cpp	literal; translation of instruction listing	
+Common_SetMovieCommand1_C06693	C06693	void(gptr<void> self, f32 dt, u64 value)	common/w_t297_common.cpp	literal; translation of instruction listing	
+Common_StepMovieCommands_C06690	C06690	void(gptr<void> self, f32 dt)	common/w_t297_common.cpp	literal; translation of instruction listing	
+Common_StepMovieCommandsAndInterval_C00486	C00486	void(gptr<void> self, f32 dt)	common/w_t297_common.cpp	literal; translation of instruction listing	
+Common_LoadFileAllocated_C00402	C00402	gptr<void>(gptr<const char> path)	common/w_t297_common.cpp	literal; translation of instruction listing	
+Common_LoadAxoAllocated_C00511	C00511	gptr<void>(gptr<const char> path)	common/w_t297_common.cpp	literal; translation of instruction listing	
+Common_ChangeFileRequest_C00720	C00720	void(i64 mode, u64 unused, gptr<void> request)	common/w_t297_common.cpp	literal; translation of instruction listing	
