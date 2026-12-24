@@ -6639,3 +6639,27 @@ Game_ProbeThenIntersect_C01693	C01693	void(gptr<void> self, gptr<void> probe)	ga
 Game_RequestThumbnail_C04138	C04138	void(gptr<void> self, u64 unused, u64 nameArg, u64 user)	game/w_t333_small.cpp	literal; descriptive name: format and link thumbnail request	
 Game_LoadImageRecord_C03306	C03306	u64(gptr<void> self, gptr<const char> first, gptr<const char> second)	game/w_t333_cache.cpp	literal; image record parser	
 Game_UpdateCollisionCursor_C02680	C02680	void(f32 dt, gptr<void> self)	game/w_t333_camera.cpp	literal; collision cursor transitions and effects	
+C06872	C06872	void(gptr<void> self)	game/w_t334_scene.cpp	literal; crest table initialization	
+C01675	C01675	u32(gptr<void> self, u64 key)	game/w_t334_scene.cpp	literal; find matching scene entry	
+C03975	C03975	void(gptr<void> out)	game/w_t334_scene.cpp	literal; scene and event words	
+C01012	C01012	void(gptr<void> self)	game/w_t334_scene.cpp	cleaned; scene part selection	
+Game_CopyOmakeSceneSettings_C01057	C01057	void(gptr<void> self)	game/w_t336_scene.cpp	cleaned; copy scene settings	
+Game_CopyOmakeSceneSettings2_C01089	C01089	void(gptr<void> self)	game/w_t336_scene.cpp	cleaned; copy second scene settings	
+Game_GetSceneMapAttribute_C01721	C01721	u32(u64 unused, i32 index)	game/w_t336_scene.cpp	cleaned; lookup map attribute	
+Game_EndEventParticle_C03675	C03675	void(gptr<void> self, u64 release)	game/w_t336_scene.cpp	cleaned; release nodes or fade audio	
+C01284	C01284	void(gptr<void> self, i32 index)	game/w_t337_scene.cpp	cleaned; descriptive behavior follows the scene and text slot listings	
+C03377	C03377	void(gptr<void> self, i64 index)	game/w_t337_scene.cpp	cleaned; descriptive behavior follows the scene and text slot listings	
+C07208	C07208	void(f32 first, f32 second, gptr<void> self, u64 slot, i32 kind, gptr<const char> text, u32 color, u32 reset, i64 flag, i64 sound, i32 volume, u32 value)	game/w_t337_scene.cpp	cleaned; descriptive behavior follows the scene and text slot listings	
+C03556	C03556	void(f32 first, f32 second, f32 duration, gptr<void> self, u64 slot, i32 kind, gptr<const char> text, u32 color, u32 reset, i64 flag, i64 sound, i32 volume, u32 value)	game/w_t337_scene.cpp	cleaned; descriptive behavior follows the scene and text slot listings	
+Game_RequestEventModeResource_C03976	C03976	void(gptr<const i16> values)	game/w_t335_scene.cpp	cleaned; initialize event mode and request resource	
+Game_ClaimSceneRecord_C06812	C06812	void(gptr<void> self, i64 index, u64 value)	game/w_t335_scene.cpp	cleaned; claim scene record and store value	
+Game_SetBackgroundModel_C03397	C03397	void(gptr<void> self, u64 slot, i64 index, u32 key)	game/w_t335_model.cpp	cleaned; replace background model and update interface	
+Game_UpdateEventSlots_C01813	C01813	void(gptr<void> self, f32 dt)	game/w_t335_events.cpp	cleaned; advance event slots and callbacks	
+Game_ReadSceneDataWords_C01079	C01079	void(gptr<void> self)	game/w_t339_scene.cpp	cleaned; scene data bytes to words
+Game_UpdateSceneWordPairTotal_C01145	C01145	void(gptr<void> self)	game/w_t339_scene.cpp	cleaned; scene word pair totals
+Game_UpdateSceneWordTotal_C06745	C06745	void(gptr<void> self)	game/w_t339_scene.cpp	cleaned; scene word total
+Game_SetSceneHandleWords_C03944	C03944	void(gptr<void> self, i64 index)	game/w_t339_scene.cpp	cleaned; scene handle words
+Game_SelectSceneEntry_C01125	C01125	u32(gptr<void> self, i32 step)	game/w_t338_scene.cpp	literal; search scene entries	
+Game_UpdateSceneFlags_C01344	C01344	void(gptr<void> self)	game/w_t338_scene.cpp	literal; update scene flags	
+Game_SetEventResource_C03578	C03578	void(gptr<void> unused, u32 key, u32 word, u64 suffix)	game/w_t338_scene.cpp	literal; set event resource	
+Game_ProcessStaffRollRequests_C04205	C04205	void(gptr<void> self)	game/w_t338_scene.cpp	literal; process staff roll requests	
