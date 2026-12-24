@@ -1,0 +1,4 @@
+name	zettai_addr	note	override
+FloatBlock_2cf440_t253	2cf440	C04779 and C04780 copy six quadwords	mugen-1=2eba40,mugen-2=2d0f40,eigou-1=2f9b40,eigou-2=2ecb00
+Str_AtomicSetName_t253	2ebef8	C04863 assertion function name	mugen-1=309698,mugen-2=2edb98,eigou-1=317f08,eigou-2=30ab28
+Str_AtomicGetName_t253	2ebf18	C04864 assertion function name	mugen-1=3096b8,mugen-2=2edbb8,eigou-1=317f28,eigou-2=30ab48

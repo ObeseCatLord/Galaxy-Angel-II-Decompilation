@@ -6076,3 +6076,80 @@ Game_SetSceneBlendAndFadeBgm_C04059	C04059	void(gptr<void> self)	game/w_t249_sce
 Game_SetSceneBlendAndStopBgm_C07372	C07372	void(gptr<void> self)	game/w_t249_scene.cpp	literal	
 Game_HasSceneSuffix_C04133	C04133	i32(gptr<const char> name)	game/w_t249_scene.cpp	literal	
 __tf20CScene_SlgNowLoading	C06302	gptr<void>()	game/w_t249_scene.cpp	literal	
+Game_ReleaseListed_C06932	C06932	void(gptr<void> self)	game/w_t250_game.cpp	literal; remove list word and release adjusted virtual object	
+Game_ReleaseListed_C06952	C06952	void(gptr<void> self)	game/w_t250_game.cpp	literal; remove list word and release adjusted virtual object	
+Game_ReleaseListed_C06959	C06959	void(gptr<void> self)	game/w_t250_game.cpp	literal; remove list word and release adjusted virtual object	
+Game_ReleaseListed_C06966	C06966	void(gptr<void> self)	game/w_t250_game.cpp	literal; remove list word and release adjusted virtual object	
+Game_ReleaseListed_C06985	C06985	void(gptr<void> self)	game/w_t250_game.cpp	literal; remove list word and release adjusted virtual object	
+Game_ReleaseListed_C07181	C07181	void(gptr<void> self)	game/w_t250_game.cpp	literal; remove list word and release adjusted virtual object	
+Game_DeleteNodePair_C01291	C01291	void(gptr<void> self, u64 flags)	game/w_t250_game.cpp	literal; release node pair and optionally free	
+Game_ReleaseCgPair_C03330	C03330	void(gptr<void> self)	game/w_t250_game.cpp	literal; release two CG nodes	
+Game_AllocPanel_C03431	C03431	gptr<void>()	game/w_t250_game.cpp	literal; allocate from panel pool	
+AdvMode::CMatEffect::vfn_3	C03507	u64(gptr<void> self)	game/w_t250_game.cpp	literal; vtable name from cluster hint	
+Game_SetModelScissor_C03199	C03199	void(gptr<void> self)	game/w_t250_game.cpp	literal; scissor from flag at 0x1698	
+COmakeSoundTest::vfn_4	C01206	void(gptr<void> self, u64 mode, u64 value)	game/w_t250_game.cpp	literal; vtable name from cluster hint	
+Sce_ScreamCommand1FWords5_C05440	C05440	i32(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0)	sdk/w_t251_scream.cpp	literal; packet or table wrapper from instruction listing	
+Sce_ScreamCommand34Words5_C05455	C05455	i32(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0)	sdk/w_t251_scream.cpp	literal; packet or table wrapper from instruction listing	
+Sce_ScreamWait31Words7_C05471	C05471	i32(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1, u32 t2)	sdk/w_t251_scream.cpp	literal; packet or table wrapper from instruction listing	
+Asn_VisitAndRestoreWord8_C07243	C07243	void(gptr<void> table, u64 user)	common/w_t251_asn.cpp	literal; packet or table wrapper from instruction listing	
+Sce_ScreamCommand33Words3_C05400	C05400	i32(u32 a0, u32 a1, u32 a2)	sdk/w_t251_scream.cpp	literal; packet or table wrapper from instruction listing	
+Sce_ScreamWait13Words6_C05404	C05404	i32(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1)	sdk/w_t251_scream.cpp	literal; packet or table wrapper from instruction listing	
+Sce_ScreamWait3AWords_C05413	C05413	i32(u32 a0, u64 a1, u32 a2, u64 a3, u32 t0)	sdk/w_t251_scream.cpp	literal; packet or table wrapper from instruction listing	
+Sce_ScreamCommand17Words3_C05428	C05428	i32(u32 a0, u32 a1, u32 a2)	sdk/w_t251_scream.cpp	literal; packet or table wrapper from instruction listing	
+Sce_ScreamWait1DWords6_C05436	C05436	i32(u32 a0, u32 a1, u32 a2, u32 a3, u32 t0, u32 t1)	sdk/w_t251_scream.cpp	literal; packet or table wrapper from instruction listing	
+Sce_ScreamCommand1EWords4_C05439	C05439	i32(u32 a0, u32 a1, u32 a2, u32 a3)	sdk/w_t251_scream.cpp	literal; packet or table wrapper from instruction listing	
+Sce_ScreamCommand20Words4_C05441	C05441	i32(u32 a0, u32 a1, u32 a2, u32 a3)	sdk/w_t251_scream.cpp	literal; packet or table wrapper from instruction listing	
+Sce_ScreamCommand21Words4_C05442	C05442	i32(u32 a0, u32 a1, u32 a2, u32 a3)	sdk/w_t251_scream.cpp	literal; packet or table wrapper from instruction listing	
+iEnableIntc	C05817	i32(u64 cause)	sdk/w_t252_sce.cpp	literal; instruction listing: C05817	
+iDisableIntc	C05818	i32(u64 cause)	sdk/w_t252_sce.cpp	literal; instruction listing: C05818	
+iEnableDmac	C05819	i32(u64 cause)	sdk/w_t252_sce.cpp	literal; instruction listing: C05819	
+iDisableDmac	C05820	i32(u64 cause)	sdk/w_t252_sce.cpp	literal; instruction listing: C05820	
+Sce_MpegUnknownExtension_C05324	C05324	u64(u64 mpeg, u64 arg1, u64 arg2, u64 arg3, u64 arg4, u64 arg5, u64 arg6, u64 arg7)	sdk/w_t252_sce.cpp	literal; instruction listing: C05324	
+sceRemove	C05907	i32(gptr<const char> name)	sdk/w_t252_sce.cpp	literal; instruction listing: C05907	
+sceRmdir	C05909	i32(gptr<const char> name)	sdk/w_t252_sce.cpp	literal; instruction listing: C05909	
+sceDelDrv	C05912	i32(gptr<const char> name)	sdk/w_t252_sce.cpp	literal; instruction listing: C05912	
+sceUmount	C05919	i32(gptr<const char> name)	sdk/w_t252_sce.cpp	literal; instruction listing: C05919	
+Sce_FileCode15_C05922	C05922	i32(gptr<const char> name)	sdk/w_t252_sce.cpp	literal; instruction listing: C05922	
+sceSifLoadModuleBuffer	C05946	i32(u32 address, i64 argLength, gptr<const void> args)	sdk/w_t252_sce.cpp	literal; instruction listing: C05946	
+Sce_LoadModuleBufferResult_C05947	C05947	i32(u32 address, i64 argLength, gptr<const void> args, gptr<i32> result)	sdk/w_t252_sce.cpp	literal; instruction listing: C05947	
+Axl_WritePacketWord3_C04612	C04612	i32(u32 first, u32 second)	axl/w_t253_packet.cpp	literal; writes the packet word with 0x30000000	
+Axl_WritePacketWord4_C04613	C04613	i32(u32 first, u32 second)	axl/w_t253_packet.cpp	literal; writes the packet word with 0x40000000	
+Axl_WritePacketWords_C04614	C04614	i32(u32 high, u32 low)	axl/w_t253_packet.cpp	literal; writes two packet words	
+Axl_SendDmaTableChannel_C04621	C04621	u32(u64 index, u32 address, u64 flag)	axl/w_t253_packet.cpp	literal; sets the channel flag and sends DMA	
+Axl_CopyBlock6A_C04779	C04779	gptr<void>()	axl/w_t253_packet.cpp	literal; copies six quadwords	
+Axl_CopyBlock6B_C04780	C04780	gptr<void>()	axl/w_t253_packet.cpp	literal; copies the same six quadwords	
+Axl_CopyBlock8_C04792	C04792	gptr<void>()	axl/w_t253_packet.cpp	literal; copies eight quadwords	
+Axl_RemoveDisplayHandler_C04833	C04833	void()	axl/w_t253_display.cpp	literal; removes the display handler and semaphore	
+AxlAtomicSetRenderCallBack	C04863	void(u64 atomic, u32 callback)	axl/w_t253_display.cpp	literal; name from the assertion string; sets the callback	
+AxlAtomicGetRenderCallBack	C04864	u32(u64 atomic)	axl/w_t253_display.cpp	literal; name from the assertion string; gets the callback	
+Axl_ResetTex2Regs_C04954	C04954	i32()	axl/w_t253_tex.cpp	literal; clears three words and submits zero texture registers	
+Game_DrawOmakeSprite_C01198	C01198	void(gptr<void> self, u64 a1, u64 a2, i32 a3, gptr<void> sprite)	game/w_t254_scene.cpp	literal; translation of the instruction listing	
+Game_DrawOmakeLayers_C01223	C01223	void(gptr<void> self)	game/w_t254_scene.cpp	literal; translation of the instruction listing	
+CScene_Omake_vfn_3	C01229	void(gptr<void> self)	game/w_t254_scene.cpp	literal; translation of the instruction listing	
+CScene_Result_vfn_4	C01337	void(gptr<void> self)	game/w_t254_scene.cpp	literal; translation of the instruction listing	
+Game_SetSceneZState_C01374	C01374	void()	game/w_t254_scene.cpp	literal; translation of the instruction listing	
+Game_RampModelValue_C01843	C01843	f32(i64 x)	game/w_t254_scene.cpp	literal; translation of the instruction listing	
+Game_RampModelValue_C02636	C02636	f32(i64 x)	game/w_t254_scene.cpp	literal; translation of the instruction listing	
+Game_RampModelValue_C02658	C02658	f32(i64 x)	game/w_t254_scene.cpp	literal; translation of the instruction listing	
+Game_ReleaseWord60_C02266	C02266	void(gptr<void> self)	game/w_t254_scene.cpp	literal; translation of the instruction listing	
+Game_ReleaseRangeAndCall_C02779	C02779	void(gptr<void> self)	game/w_t254_scene.cpp	literal; translation of the instruction listing	
+Game_StartCgAndResetFlag_C02917	C02917	u64()	game/w_t254_scene.cpp	literal; translation of the instruction listing	
+Game_SetFlag16AndRefresh_C03965	C03965	void(gptr<void> self, u64 on)	game/w_t254_scene.cpp	literal; translation of the instruction listing	
+Game_WaitAndExpireRecords_C04056	C04056	void()	game/w_t254_scene.cpp	literal; translation of the instruction listing	
+Game_ReleaseCgNode14_C04180	C04180	void(gptr<void> self)	game/w_t254_scene.cpp	literal; translation of the instruction listing	
+Game_ProbeRangeIfKind10_C06919	C06919	u32(gptr<void> self, gptr<void> probe)	game/w_t254_scene.cpp	literal; translation of the instruction listing	
+Axl_SubmitPacket64_C04554	C04554	void(gptr<void> src)	axl/w_t255_packet.cpp	literal; copies 64 bytes into the packet block and submits its header	
+Sce_ScreamWait3E_C05415	C05415	i32(u32 first, u32 second)	sdk/w_t255_scream.cpp	literal; sends command 0x3e and returns the signed reply byte	
+Sce_ScreamCommand18_C05430	C05430	void(u32 first, u32 second, u64 callback, u64 userData)	sdk/w_t255_scream.cpp	literal; queues command 0x18 with 2 words	
+Sce_ScreamCommand1A_C05433	C05433	void(u32 first, u32 second)	sdk/w_t255_scream.cpp	literal; queues command 0x1a with 2 words	
+Sce_ScreamCommand1B_C05434	C05434	void(u32 first, u32 second)	sdk/w_t255_scream.cpp	literal; queues command 0x1b with 2 words	
+Sce_ScreamCommand1C_C05435	C05435	void(u32 first, u32 second)	sdk/w_t255_scream.cpp	literal; queues command 0x1c with 2 words	
+Sce_ScreamCommandA_C05453	C05453	void(u32 first, u32 second)	sdk/w_t255_scream.cpp	literal; queues command 0xa with 2 words	
+Sce_ScreamCommandB_C05454	C05454	void(u32 first, u32 second, u32 third)	sdk/w_t255_scream.cpp	literal; queues command 0xb with 3 words	
+Sce_ScreamCommand35_C05456	C05456	void(u32 first, u32 second)	sdk/w_t255_scream.cpp	literal; queues command 0x35 with 2 words	
+Sce_ScreamCommandC_C05457	C05457	void(u32 first, u32 second, u32 third, u32 fourth)	sdk/w_t255_scream.cpp	literal; queues command 0xc with 4 words	
+Sce_ScreamCommand2E_C05465	C05465	void(u32 first, u32 second)	sdk/w_t255_scream.cpp	literal; queues command 0x2e with 2 words	
+Sce_ScreamWait36_C05470	C05470	void()	sdk/w_t255_scream.cpp	literal; clears the pending word or sends command 0x36 and waits	
+Libc_TerminateEntry_C05587	C05587	void()	lib/w_t255_lib.cpp	literal; calls std::terminate	
+Libc_UncaughtException_C05600	C05600	u32()	lib/w_t255_lib.cpp	literal; SDK symbol uncaught_exception: returns 1 when the current exception record exists and its caught flag is zero	
+Libc_FlushStreams_C05623	C05623	u64(gptr<void> reent)	lib/w_t255_lib.cpp	literal; walks streams with fflush	

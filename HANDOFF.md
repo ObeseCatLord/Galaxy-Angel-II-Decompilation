@@ -4,10 +4,10 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 63
+## In progress — wave 64
 
-Wave 62 passed offline on 2026-12-24. There are 1,303 functions left. The next gameplay batch is at 100%.
-The next six slices are t250 through t255. Integrate against wave 62 and review each test against the original code.
+Wave 63 passed offline on 2026-12-24. There are 1,226 functions left. The next gameplay batch is at 100%.
+The next six slices are t256 through t261. Integrate against wave 63 and review each test against the original code.
 The 13 pad functions in the coordinator's hold list still need a decision by about 90%.
 
 ## Current workflow
@@ -76,6 +76,17 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 63 adds 77 functions from t250 through t255, including scene callbacks, graphics packets, SCREAM commands,
+file service and interrupt wrappers, table traversal and exception helpers. The runtime remains 2926261.
+The frame audit covered 77 functions and the data audit checked 24,296 uses. Generated bindings matched on five discs.
+The 30 targeted runs passed 4,356 checks. The comparison reached all 351 applicable function and disc pairs.
+Native and original paths each passed 4,356 checks with no interrupted suites or stand-in runtimes.
+Use ORIGCHECK_CALLEES=C05132 so the original DMA lookup sees the entire index register. A high word can make
+the index invalid even when the low word is 3. C04612 and C04613 store the tagged second word below the first.
+The full offline suite passed 31,826,817 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 62 adds 96 functions from t244 through t249. These cover multistream I/O, AXL packets, model and scene
 cleanup, sound management, callbacks, stack unwinding and SCREAM. The port runtime is 2926261 with the
@@ -2450,10 +2461,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 6077 of 7380 (82.34%) |
-| Native code bytes | 64.59% |
+| Native functions | 6154 of 7380 (83.39%) |
+| Native code bytes | 64.82% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w62 (t244 to t249, multistream I/O, model and scene cleanup, sound commands, callback dispatch and stack unwinding), 2026-12-24 |
+| Last merged wave | w63 (t250 to t255, scene and model operations, AXL packets, SCREAM, interrupt and file wrappers, table traversal and exceptions), 2026-12-24 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
