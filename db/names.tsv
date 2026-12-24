@@ -6759,3 +6759,25 @@ CUnitOCKungFu::CUnitOCKungFu	C02058	void(gptr<void> self)	game/w_t363_scene.cpp	
 Game_TestSceneFlag_C03824	C03824	i32(u64 unused0, u64 unused1, u64 unused2, i64 enabled, gptr<i32> index, gptr<u32> out)	game/w_t363_scene.cpp	cleaned; test a bit of the scene settings word	
 Game_CheckStaffRollNode_C03840	C03840	i32(gptr<void> self, u64 unused, i64 mode, i64 enabled, gptr<i32> index)	game/w_t363_scene.cpp	cleaned; configure and check the selected staff roll node	
 Game_ClearSceneMaterialWords_C03961	C03961	void()	game/w_t363_scene.cpp	cleaned; clear the selected scene material words	
+C01732	C01732	gptr<void>(gptr<const char> path)	game/w_t364_resources.cpp	cleaned; create texture pair cache
+C01869	C01869	void(gptr<const char> path)	game/w_t364_resources.cpp	cleaned; create model collision cache
+C02073	C02073	void(gptr<void> self)	game/w_t364_resources.cpp	cleaned; Happy unit constructor
+C02050	C02050	void(gptr<void> self)	game/w_t364_resources.cpp	cleaned; Trick unit constructor
+C01011	C01011	void(gptr<void> self, f32 dt)	game/w_t369_scene.cpp	cleaned; advance the scene transition
+C02112	C02112	void(gptr<void> self, f32 dt)	game/w_t369_scene.cpp	cleaned; advance the timed resource cache index
+C02143	C02143	void(gptr<void> self, f32 dt)	game/w_t369_scene.cpp	cleaned; select an eligible slot by squared distance
+C03217	C03217	u32(gptr<void> destination, gptr<const char> prefix, gptr<const char> path)	game/w_t369_records.cpp	cleaned; read scene names and face resource vectors
+C02125	C02125	void(f32 delta, gptr<void> self)	game/w_t367_scene.cpp	cleaned; update scene shape and target selection	
+C01953	C01953	void(f32 delta, gptr<void> self)	game/w_t367_scene.cpp	cleaned; advance collision and scene state	
+C06853	C06853	void(f32 delta, gptr<void> self)	game/w_t367_scene.cpp	cleaned; advance collision and scene state	
+C01683	C01683	void(f32 delta, gptr<void> base, gptr<void> self, gptr<void> indices, u64 value)	game/w_t367_scene.cpp	cleaned; consume scene record indices	
+C01923	C01923	void(gptr<void> self)	game/w_t365_transition.cpp	cleaned; advance post effect milestones
+C06944	C06944	void(gptr<void> self)	game/w_t365_emitters.cpp	cleaned; range gated scene effect
+C02327	C02327	void(gptr<void> self)	game/w_t365_emitters.cpp	cleaned; range gated scene effect
+C02326	C02326	void(f32 dt, gptr<void> self)	game/w_t365_aim.cpp	cleaned; track scene target and release its effects
+C03939	C03939	void(gptr<void> self)	game/w_t366_scene.cpp	cleaned; render scene and append transform	
+C06884	C06884	void(f32 dt, gptr<void> self)	game/w_t366_scene.cpp	cleaned; advance unit scene state	
+C01924	C01924	void(gptr<void> self, i32 lookupIndex)	game/w_t368_scene.cpp	cleaned; randomize record pair	
+C01943	C01943	void(gptr<void> self)	game/w_t368_scene.cpp	cleaned; apply selected record pair	
+C01013	C01013	void(f32 step, gptr<void> self)	game/w_t368_scene.cpp	cleaned; advance spinning scene	
+C03940	C03940	void(gptr<void> self, i64 selection, i64 apply)	game/w_t368_render.cpp	cleaned; update scene records	
