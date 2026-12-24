@@ -6369,3 +6369,32 @@ Game_CreatePositionVoiceA_C06957	C06957	gptr<void>(gptr<void> input, u32 selecto
 Game_CreateRandomVoice_C06962	C06962	gptr<void>(gptr<void> input, u32 selector, gptr<void> range, u32 randomize, f32 a, f32 b, f32 c, f32 d, f32 e, f32 fval)	game/w_t282_game.cpp	literal; descriptive name
 Game_CreatePositionModelA_C06970	C06970	gptr<void>(gptr<void> input, u32 selector, gptr<void> link, gptr<void> matrix, f32 value, f32 extra)	game/w_t282_game.cpp	literal; descriptive name
 Game_CreateRotatedModels_C07070	C07070	gptr<void>(gptr<void> matrix)	game/w_t282_game.cpp	literal; descriptive name
+Game_CreateIndexedModelCollectionTask_C03169	C03169	gptr<void>(gptr<void> self, u32 value, gptr<void> desc)	game/w_t283_game.cpp	literal; model collection task or group reference setter	
+Game_CreateModelCollectionTask_C02486	C02486	gptr<void>(gptr<void> self)	game/w_t283_game.cpp	literal; model collection task or group reference setter	
+Game_CreateModelCollectionTask_C07000	C07000	gptr<void>(gptr<void> self)	game/w_t283_game.cpp	literal; model collection task or group reference setter	
+Game_SetGroupReferenceLevel_C01491	C01491	void(gptr<void> self, u32 key, i64 level)	game/w_t283_game.cpp	literal; model collection task or group reference setter	
+Game_SetGroupReferenceLevel_C06779	C06779	void(gptr<void> self, u32 key, i64 level)	game/w_t283_game.cpp	literal; model collection task or group reference setter	
+Game_SetGroupReferencePair_C01495	C01495	void(gptr<void> self, u32 key, u64 side)	game/w_t283_game.cpp	literal; model collection task or group reference setter	
+Game_SetGroupReferencePair_C06781	C06781	void(gptr<void> self, u32 key, u64 side)	game/w_t283_game.cpp	literal; model collection task or group reference setter	
+Game_SetGroupMode_C06780	C06780	void(gptr<void> self, u64 value, i64 mode)	game/w_t284_small.cpp	literal; set the first matching group mode	
+Game_SetActiveAndNotify_C02107	C02107	void(gptr<void> self)	game/w_t284_small.cpp	literal; set state and notify voice	
+Game_CheckModelApproach_C06875	C06875	void(gptr<void> self)	game/w_t284_approach.cpp	literal; descriptive name: checks link distance and direction before starting the indexed model task	
+Game_CheckModelApproach_C02099	C02099	void(gptr<void> self)	game/w_t284_approach.cpp	literal; descriptive name: checks link distance and direction before starting the indexed sprite	
+Game_StepPlacedModel_C03041	C03041	void(f32 delta, gptr<void> self)	game/w_t284_step.cpp	literal; update placement and moving transform	
+Game_DrawProjectedRectangles_C02675	C02675	void(u64 a0, u64 a1, u64 a2, gptr<void> rect, gptr<void> self)	game/w_t284_draw.cpp	literal; project and draw collision rectangles	
+Game_UpdatePlacedShot_C06934	C06934	void(f32 delta, gptr<void> self)	game/w_t284_shot.cpp	literal; update placed shot state	
+_InitSys	C05969	void()	sdk/w_t289_init.cpp	literal; SDK _InitSys startup sequence
+C00634	C00634	void(u64 port, i64 value)	common/w_t285_pad.cpp	literal; clamps the second argument to a byte and sets pad command byte 1	
+C00635	C00635	void(u64 port, u64 value)	common/w_t285_pad.cpp	literal; sets pad command byte 0 to whether value equals 1	
+C00153	C00153	i32(gptr<const char> path)	common/w_t285_lookup.cpp	literal; looks up the size of a normalized path	
+C00729	C00729	void(gptr<void> heap)	common/w_t285_requests.cpp	literal; removes all requests from the cache list	
+C00730	C00730	void(gptr<void> heap, gptr<void> request)	common/w_t285_requests.cpp	literal; removes one request from the cache list	
+C00788	C00788	u32(gptr<void> entries, i32 index, u64 async)	common/w_t285_scream.cpp	literal; submits a ready bank entry and optionally waits	
+C00798	C00798	void(gptr<void> entry)	common/w_t285_scream.cpp	literal; services callbacks while a bank entry is pending	
+Common_ReadPathFile_C00161	C00161	i64(gptr<const char> path, gptr<void> buffer, u32 offset, u64 length)	common/w_t286_common.cpp	literal; read a path file	
+Common_GetPathFileSize_C00162	C00162	i64(gptr<const char> path)	common/w_t286_common.cpp	literal; get a path file size	
+Common_CancelMarkedFiles_C00724	C00724	void(gptr<void> cache)	common/w_t286_common.cpp	literal; cancel marked file cache entries	
+Common_CancelNamedFile_C00728	C00728	u32(gptr<void> cache, gptr<const char> name)	common/w_t286_common.cpp	literal; cancel a named file cache entry	
+Common_ReleaseScreamBank_C00787	C00787	void(gptr<void> bank, u64 flags)	common/w_t286_common.cpp	literal; release a Scream bank	
+Common_InitControllerPads_C00630	C00630	void()	common/w_t286_common.cpp	literal; initialize controller pads	
+Common_InitControllerPads_C06695	C06695	void()	common/w_t286_common.cpp	literal; initialize controller pads and slots	

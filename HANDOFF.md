@@ -4,10 +4,10 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 71
+## In progress — wave 72
 
-Wave 70 passed offline on 2026-12-24. There are 1,010 functions left. The next gameplay batch is at 100%.
-Wave 71 draws from t283 through t290.
+Wave 71 passed offline on 2026-12-24. There are 981 functions left. The next gameplay batch is at 100%.
+Wave 72 draws from t287, t288, and t290 through t292.
 Two nonlocal transfers C05539 and C05540 remain open.
 The controller hold list still serves the private comparison adapter.
 
@@ -77,6 +77,15 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 71 adds 29 routines from t283 through t286 and t289, including model collection constructors,
+placed shots, common requests, controller setup and SDK initialization. All 114 applicable function
+and disc pairs ran against the original code, with 4,063 checks on each path and no interrupted suites.
+Coverage includes the per-disc model transforms, live callback registers, inline collection fields,
+and the model slot offset used by both placed-shot variants.
+The full offline suite passed 31,847,194 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 70 adds 14 group, model, voice and effect routines from t281 and t282. All 35 applicable function
 and disc pairs ran against the original code, with 1,091 checks on each path and no interrupted suites.
@@ -2534,10 +2543,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 6370 of 7380 (86.31%) |
-| Native code bytes | 67.45% |
+| Native functions | 6399 of 7380 (86.71%) |
+| Native code bytes | 67.98% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w70 (t281 and t282, group values, effect tasks, voice and model constructors), 2026-12-24 |
+| Last merged wave | w71 (t283 through t286 and t289, model collections, placed shots, common requests, controller setup and SDK initialization), 2026-12-24 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
