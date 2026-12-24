@@ -6303,3 +6303,24 @@ Game_AcquireSoundEntry4_C06834	C06834	u32(u64 index, u64 params)	game/w_t266_sta
 Game_ResetSceneInterface_C03806	C03806	i32()	game/w_t266_state.cpp	Reset the scene interface slots.	
 SetTLBEntry	C06050	i64(u64 index, u64 bits, u64 mode, u64 result)	sdk/w_t272_tlb_entry.cpp	literal; SDK symbol match; admits low word indices 13 through 47 and calls syscall 0x56 with the incoming registers	
 iSuspendThread	C05825	i64(u64 id)	sdk/w_t272_suspend.cpp	literal; SDK symbol match; queries syscall -0x2f, suspends a different ID or queues and signals for the current ID	
+Axl_PadReadSlot_C05001	C05001	u32(u64 port, u64 slot)	axl/w_t273_pad.cpp	cleaned; descriptive controller slot caller	
+Axl_PadAlignSlot_C05003	C05003	i32(u64 port, u64 slot)	axl/w_t273_pad.cpp	cleaned; descriptive controller slot caller	
+Axl_PadSetByte_C05004	C05004	u32(u64 port, u64 slot, u32 offset, u32 value)	axl/w_t273_pad.cpp	cleaned; descriptive controller slot caller	
+Axl_PadSetBytes_C05005	C05005	u32(u64 port, u64 slot, gptr<const u8> src)	axl/w_t273_pad.cpp	cleaned; descriptive controller slot caller	
+Axl_PadOpenSlot_C05008	C05008	i32(u64 port, u64 slot)	axl/w_t273_pad.cpp	cleaned; descriptive controller slot caller	
+Axl_PadCloseSlot_C05009	C05009	i32(u64 port, u64 slot)	axl/w_t273_pad.cpp	cleaned; descriptive controller slot caller	
+Axl_PadInitSlots_C05010	C05010	i32()	axl/w_t273_pad.cpp	cleaned; descriptive controller slot caller	
+Common_FindOrOpenMsFile_C00147	C00147	i32(gptr<const char> name, i32 create, gptr<u32> found)	common/w_t274_file.cpp	literal; descriptive name	
+Common_CancelFileRequest_C00154	C00154	i32(i32 id)	common/w_t274_file.cpp	literal; descriptive name	
+Common_WaitFileRequests_C00163	C00163	void()	common/w_t274_file.cpp	literal; descriptive name	
+Common_WaitFileRequests_C00167	C00167	void()	common/w_t274_file.cpp	literal; descriptive name	
+Common_ServiceAndPoll_C00621	C00621	i32()	common/w_t274_file.cpp	literal; descriptive name	
+InitSystemCallTableAddress	C05967	void()	sdk/w_t279_syscall.cpp	literal; SDK symbol database match; intersect kernel references to locate syscall table	
+Game_BeginPostEffect_C01359	C01359	void(gptr<void> self)	game/w_t276_game.cpp	literal: set transition code and update pending scene
+Game_StartPostEffect_C01485	C01485	void(gptr<void> self)	game/w_t276_game.cpp	literal: start and notify post effect when flag clear
+Game_EmitCollisionEffect_C02015	C02015	void(gptr<void> self, gptr<void> index)	game/w_t276_game.cpp	literal: emit collision effect for indexed source
+Game_UpdateCollisionEffect_C02023	C02023	void(gptr<void> self, f32 dt)	game/w_t276_game.cpp	literal: count down and emit collision effect
+Game_CreateTimedEffect_C02232	C02232	gptr<void>(gptr<void> owner, gptr<void> source, f32 x, f32 y, f32 endX, f32 endY)	game/w_t276_game.cpp	literal: construct timed effect and charge source cost
+Game_CreateModelEffect_C02474	C02474	gptr<void>(u32 value, u32 tag)	game/w_t276_game.cpp	literal: clone model into effect record
+Game_CreateBudgetEffect_C06930	C06930	gptr<void>(gptr<void> source, u32 tag, f32 x, f32 y, f32 z, f32 w, f32 u, f32 v)	game/w_t276_game.cpp	literal: construct effect and charge source cost
+Game_CreateRandomModelEffect_C02459	C02459	gptr<void>(gptr<void> matrix, u32 word, i32 index, gptr<void> parent, u32 tag, f32 min, f32 max)	game/w_t276_game.cpp	literal: clone and place random model effect

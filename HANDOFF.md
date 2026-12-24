@@ -4,10 +4,10 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 68
+## In progress — wave 69
 
-Wave 67 passed offline on 2026-12-24. There are 1,076 functions left. The next gameplay batch is at 100%.
-Wave 68 is testing t273, t274, t276 and t279. The other slices t275, t277, t278 and t280 to t284 follow separately.
+Wave 68 passed offline on 2026-12-24. There are 1,055 functions left. The next gameplay batch is at 100%.
+Wave 69 draws from t275, t277, t278 and t280 through t284.
 Two nonlocal transfers C05539 and C05540 remain open.
 The controller hold list still serves the private comparison adapter.
 
@@ -77,6 +77,16 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 68 adds 21 functions from t273, t274, t276 and t279. The frame review passed and the data audit
+checked 24,558 uses. All 100 applicable function and disc pairs ran against the original code.
+Each path passed 864 checks. The controller tests distinguish alignment and direct-command buffers,
+exercise distinct slot counts and check the successful close return. The file callback receives a
+sign-extended word. The effect budget and amount use different records. C05967 now runs on a fresh
+emulated kernel for each search order and verifies the returned address and both installed handlers.
+The full offline suite passed 31,840,190 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 67 adds 19 functions across t265 to t267 and t272. They cover scene, CG and voice updates,
 streaming, thread suspension and TLB setup. The two difficult exception entries stay out of the count.
@@ -2506,10 +2516,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 6304 of 7380 (85.42%) |
-| Native code bytes | 65.76% |
+| Native functions | 6325 of 7380 (85.70%) |
+| Native code bytes | 66.06% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w67 (t265 to t267 and t272, scene and voice updates, CG changes, streaming, thread suspension and TLB setup), 2026-12-24 |
+| Last merged wave | w68 (t273, t274, t276 and t279, controller slots, file service, scene transitions and syscall table initialization), 2026-12-24 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
