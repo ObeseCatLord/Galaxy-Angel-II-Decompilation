@@ -6687,3 +6687,27 @@ C01150	C01150	void(f32 dt, gptr<void> self)	game/w_t344_scene.cpp	cleaned; scene
 C02310	C02310	void(f32 dt, gptr<void> self)	game/w_t344_lists.cpp	cleaned; CG list transitions	
 C06941	C06941	void(f32 dt, gptr<void> self)	game/w_t344_lists.cpp	cleaned; model list transitions	
 C07023	C07023	void(f32 dt, gptr<void> self)	game/w_t344_camera.cpp	cleaned; cursor actions	
+C01041	C01041	void(gptr<void> self)	game/w_t348_scene.cpp	cleaned; scene sound settings	
+C04091	C04091	void(gptr<void> self)	game/w_t348_scene.cpp	cleaned; scene condition records	
+C04106	C04106	u32(gptr<void> self)	game/w_t348_scene.cpp	cleaned; scene condition tree	
+C06737	C06737	void(gptr<void> self)	game/w_t348_scene.cpp	cleaned; scene condition counts	
+C01036	C01036	void(gptr<void> self)	game/w_t349_scene.cpp	cleaned; scene record processing	
+C01117	C01117	void(gptr<void> self)	game/w_t349_scene.cpp	cleaned; scene record processing	
+C01140	C01140	void(gptr<void> self)	game/w_t349_scene.cpp	cleaned; scene record processing	
+C04092	C04092	void(gptr<void> self)	game/w_t349_scene.cpp	cleaned; scene record processing	
+Game_DispatchInterfaceEvent_C03616	C03616	void(gptr<void> unused, u64 category, i32 index, u64 user)	game/w_t347_scene.cpp	cleaned; resolve interface handle and dispatch event	
+Game_SelectSceneWord_C01010	C01010	u32(gptr<void> self)	game/w_t347_scene.cpp	cleaned; select eligible scene word	
+Game_ApplySceneEntry_C03943	C03943	u32(gptr<void> self, i64 key)	game/w_t347_scene.cpp	cleaned; apply selected scene entry	
+Game_ConfigureStaffRoll_C04208	C04208	void(gptr<void> self, i64 mode)	game/w_t347_scene.cpp	cleaned; configure staff roll	
+Game_ReleaseSaveLoadToScene_C01356	C01356	void()	game/w_t350_scene.cpp	cleaned; scene handoff and initialization	
+Game_CopySceneByte_C06733	C06733	void(gptr<void> self)	game/w_t350_scene.cpp	cleaned; scene handoff and initialization	
+Game_RestartVisiblePart_C01022	C01022	void(gptr<void> self)	game/w_t350_scene.cpp	cleaned; scene handoff and initialization	
+Game_ConstructSceneParts_C01533	C01533	void(gptr<void> self, u32 group, u32 first, u32 second)	game/w_t350_scene.cpp	cleaned; scene handoff and initialization	
+C01941	C01941	void(gptr<void> self, u64 value)	game/w_t346_scene.cpp	cleaned; claim the selected post effect scene record	
+C03614	C03614	void(u64 unused, u64 key, u64 unused2, u64 category, u64 user)	game/w_t346_scene.cpp	cleaned; resolve event resource through handle tables	
+C01660	C01660	void(gptr<void> self)	game/w_t346_groups.cpp	cleaned; update post effect scene groups	
+C01926	C01926	void(f32 elapsed, f32 distance, gptr<void> descriptor, gptr<void> object)	game/w_t346_effect.cpp	cleaned; post effect collision and task dispatch	
+Game_UpdateSceneStatus_C01922	C01922	void(gptr<void> self, f32 dt)	game/w_t351_scene.cpp	cleaned; update scene status flags	
+Game_ClaimScenePostEffect_C01946	C01946	void(gptr<void> self, u64 value)	game/w_t351_scene.cpp	cleaned; claim post effect and copy timer	
+Game_SelectNearbyUnit_C06887	C06887	void(gptr<void> self, f32 dt)	game/w_t351_scene.cpp	cleaned; select nearby units	
+Game_UpdateBoundarySteering_C06888	C06888	void(gptr<void> self, f32 dt)	game/w_t351_scene.cpp	cleaned; update steering near boundary	
