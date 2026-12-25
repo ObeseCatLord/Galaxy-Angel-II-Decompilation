@@ -6943,3 +6943,29 @@ C03776	C03776	u32(gptr<void> self, u64 unused, u64 poll, i64 count, gptr<u32> ar
 C02810	C02810	u64(gptr<void> command, gptr<void> context, f32 dt)	game/w_t410_c02810.cpp	cleaned; script unit operations
 C03099	C03099	void(f32 dt, gptr<void> self)	game/w_t410_c03099.cpp	cleaned; update effect record and model
 C03071	C03071	void(gptr<void> self, f32 dt)	game/w_t410_c03071.cpp	cleaned; salvo projectile updates
+C04090	C04090	i32(gptr<void> self, i64 delta, gptr<void> current, gptr<void> rows)	game/w_t418_range.cpp	literal; range continuation with cursor live in v0 from C04089	zero-cycles
+C04682	C04682	u32(u64 format, u64 width, u64 height)	axl/w_t418_texture.cpp	literal; texture format 2 jump-table entry of C04681	zero-cycles
+C07061	C07061	void(f32 dt, gptr<void> self)	game/w_t416_c07061.cpp	cleaned; update model effect
+C07097	C07097	void(f32 dt, gptr<void> self)	game/w_t416_c07097.cpp	cleaned; update counter effect
+C02375	C02375	void(f32 dt, gptr<void> self, u64 camera)	game/w_t416_c02375.cpp	cleaned; update moving model and collision
+C03019	C03019	void(f32 dt, gptr<void> self)	game/w_t416_c03019.cpp	cleaned; update projectile motion
+C07127	C07127	void(gptr<void> self, f32 dt)	game/w_t417_c07127.cpp	cleaned; moving and attached effect update
+C07055	C07055	void(gptr<void> self, f32 dt)	game/w_t417_c07055.cpp	cleaned; moving shot update
+C07091	C07091	void(gptr<void> self, f32 dt)	game/w_t417_c07091.cpp	cleaned; vector shot update
+C02374	C02374	void(gptr<void> self, u64 camera, f32 dt)	game/w_t417_c02374.cpp	cleaned; homing projectile update
+C02376	C02376	void(gptr<void> self, u64 camera, f32 dt)	game/w_t417_c02376.cpp	cleaned; steering projectile update
+C02391	C02391	void(gptr<void> self, f32 dt)	game/w_t417_c02391.cpp	cleaned; beam update and impact marker
+C07073	C07073	void(gptr<void> self, f32 dt)	game/w_t415_c07073.cpp	cleaned; delayed guided projectile update
+C06955	C06955	void(gptr<void> self, f32 dt)	game/w_t415_c06955.cpp	cleaned; position-linked shot update
+C06967	C06967	void(gptr<void> self, f32 dt)	game/w_t415_c06967.cpp	cleaned; model-linked shot update
+C03719	C03719	void(gptr<void> self)	game/w_t412_events.cpp	cleaned; reset event and script
+C04049	C04049	void(gptr<void> self, i64 state)	game/w_t412_events.cpp	cleaned; set state and reset event
+C03808	C03808	u32(gptr<void> self, u64 unused, u64 poll, i64 count, gptr<u32> args)	game/w_t412_events.cpp	cleaned; reset event and select post effect
+AdvMode::CMsgWin::vfn_2	C03596	void(gptr<void> self, f32 dt)	game/w_t412_events.cpp	cleaned; update message window
+C03093	C03093	void(gptr<void> self, f32 dt)	game/w_t412_c03093.cpp	cleaned; update effect ray and animations
+C03131	C03131	void(gptr<void> self, f32 dt)	game/w_t414_c03131.cpp	cleaned; projectile model, flight and impact update
+C02366	C02366	void(gptr<void> self, f32 dt)	game/w_t414_c02366.cpp	cleaned; directional projectile and hit marker update
+C03181	C03181	void(gptr<void> self, f32 dt)	game/w_t414_c03181.cpp	cleaned; beam collision and animation update
+C03138	C03138	void(gptr<void> self, f32 dt)	game/w_t413_c03138.cpp	cleaned; update homing model effect
+C03117	C03117	void(gptr<void> self, f32 dt)	game/w_t413_c03117.cpp	cleaned; update movement, impact and lingering effect states
+C03042	C03042	void(gptr<void> self, f32 dt)	game/w_t413_c03042.cpp	cleaned; advance claw curve and impact
