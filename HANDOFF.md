@@ -4,9 +4,9 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 106
+## In progress — wave 107
 
-Wave 105 passed offline on 2026-12-26. There are 123 functions left. The next gameplay batch is at 100%.
+Wave 106 passed offline on 2026-12-26. There are 67 functions left. The next gameplay batch is at 100%.
 Keep C03915 and dependent callers out of the next batch until the synthetic model test passes.
 Review the staged scene and resource functions against their disc listings before merging.
 Two nonlocal transfers C05539 and C05540 remain open.
@@ -78,6 +78,12 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 106 adds 56 routines across 249 applicable function and disc pairs. Native and original runs
+each passed 27,434 checks. No suite stopped early or used a stand-in runtime.
+C07220 also passed 48 checks per mode across four discs. The full offline suite passed 32,091,571 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 105 adds 58 routines across 242 applicable function and disc pairs. Native and original runs
 each passed 28,342 checks. No suite stopped early or used a stand-in runtime.
@@ -2828,10 +2834,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 7257 of 7380 (98.33%) |
-| Native code bytes | 93.10% |
+| Native functions | 7313 of 7380 (99.09%) |
+| Native code bytes | 94.89% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w105 (scene, event and resource routines, 58 functions across 242 disc variants), 2026-12-26 |
+| Last merged wave | w106 (scene, event and resource routines, 56 functions across 249 disc variants), 2026-12-26 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

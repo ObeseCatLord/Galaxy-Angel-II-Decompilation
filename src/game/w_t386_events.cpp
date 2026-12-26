@@ -46,7 +46,10 @@ void C07220(gptr<void> self,uint64_t mode,gptr<const char> text)
     } else if (Game_IsSlotReady(gptr<void>(panel),load<int32_t>(self.addr+0xc8))) {
         store<uint32_t>(self.addr+0xc8,0xffffffffu); pending=0;
     }
-    if (Game_DispatchAndClearEventKey_C03722(self,pending)==2)
+    const uint64_t result=Game_DispatchAndClearEventKey_C03722(self,pending);
+    // The event command dispatcher tail-calls this handler and consumes v0.
+    ::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[2],result);
+    if (result==2)
         store<uint32_t>(self.addr+0xc8,0xffffffffu);
 }
 #else
