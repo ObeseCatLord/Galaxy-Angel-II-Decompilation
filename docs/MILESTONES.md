@@ -38,3 +38,10 @@ entries when functions are added, and an integration build compiles only what is
 the base forward every few waves: build the current master with `-DGA2D_SLICE_BASE=` (no split: every file sees every
 name, which also proves that no new name collides with an older file), run the unit suite on that build, then record the
 revision. The implementation gate checks that the two headers together equal the unsplit header.
+
+For a warm integration build, setting `GA2D_BATCH_BASE` to a local revision descended from the slice base
+freezes the slice header too. Only newer files need `ga2gen_batch.h`, which includes the slice header.
+The default is empty. Use this option only for append-only additions. Keep the base and slice declarations
+unchanged, compare the combined declarations with an unsplit generation on every disc, and verify that
+the generated registration source differs only in the header it includes. Clear the option before an
+unsplit build or when moving the slice base. The same offline and milestone checks apply in either mode.

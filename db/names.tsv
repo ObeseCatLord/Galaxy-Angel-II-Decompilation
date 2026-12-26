@@ -7009,3 +7009,22 @@ C01028	C01028	void(gptr<void> self)	game/w_t428_c01028.cpp	literal; CConfigWin0 
 C02086	C02086	void(gptr<void> self, f32 dt)	game/w_t425_c02086.cpp	literal; predict shot arrival, turn the indexed model and advance its task state
 C01040	C01040	void(gptr<void> self)	game/w_t429_c01040.cpp	literal; scene configuration update
 C03025	C03025	void(gptr<void> self, f32 dt)	game/w_t427_c03025.cpp	literal; model collision motion and contact effect
+C07171	C07171	void(gptr<void> self, f32 dt)	game/w_t425_c07171.cpp	literal; create and update owner-linked model and table effects
+CUnitCrest::vfn_12	C01957	void(gptr<void> self, f32 dt)	game/w_t425_c01957.cpp	literal; update target distance, animation and aim
+CSLGCameraViewManager::vfn_4	C02697	void(gptr<void> self)	game/w_t426_c02697.cpp	literal; camera view manager update from five disc listings
+COmakeScoreAttackPage::vfn_2	C01142	void(f32 step, gptr<void> self)	game/w_t426_c01142.cpp	literal; score attack selection and row windows from vtable listing
+C02656	C02656	void(gptr<void> self, f32 dt)	game/w_t427_c02656.cpp	literal; cockpit state dispatch and transition timer
+C01047	C01047	void(gptr<void> self, f32 dt)	game/w_t427_c01047.cpp	literal; panel actions and scroll interpolation
+Game_LoadIdxLookupByKey_C06323	C06323	gptr<void>(gptr<void> self, u64 path)	game/w_t429_idx.cpp	literal; find cached index by bounded fixed-string key or load it
+C04507	C04507	i32(gptr<void> self)	common/w_t430_c04507.cpp	literal; validates ASN cursor and computes byte position
+Common_LoadAxoByKey_C06161	C06161	gptr<void>(gptr<void> self, u64 path)	common/w_t427_lookup.cpp	literal; fixed-string map lookup with AXO load on miss
+Common_LoadByKey_C06163	C06163	gptr<void>(gptr<void> self, u64 path)	common/w_t427_lookup.cpp	literal; fixed-string map lookup with resource load on miss
+C02992	C02992	void(f32 dt, gptr<void> object)	game/w_t428_c02992.cpp	literal; move model, probe game slots, and update collision range
+C03032	C03032	void(f32 dt, gptr<void> object)	game/w_t428_c03032.cpp	literal; project matrix axis, probe slots, update intersection and decrement timer
+C04521	C04521	i32(gptr<void> self, gptr<const void> input)	common/w_t426_c04521.cpp	literal; rewind ASN record and resolve the preceding resource
+Game_ReplaceCachedTexture_C04217	C04217	void(gptr<void> self, gptr<const char> path, u64 suffix, u32 tag, f32 x, f32 y, f32 z, f32 scale, f32 u, f32 v)	game/w_t425_c04217.cpp	literal; move the old slot and install a cached texture with its transform
+Game_ResetGalaxyScene_C04046	C04046	void(gptr<void> self)	game/w_t425_c04046.cpp	literal; initialize and reset scene state, then select post effect
+C04498	C04498	i32(gptr<void> self, gptr<void> input)	common/w_t430_c04498.cpp	literal; ASN entry-key lookup and cursor initialization
+C04058	C04058	void(gptr<void> self, gptr<const char> name, u64 motionName)	game/w_t428_c04058.cpp	literal; reset adventure state, lazily construct event mode, start interface motion
+C04496	C04496	i32(gptr<void> self, gptr<void> out, u64 capacity)	common/w_t428_c04496.cpp	literal; materialize ASN VM entry record, values, flags, and cursor state
+C00535	C00535	gptr<void>(gptr<void> owner, u64 path, u64 name, u32 extra, u32 key, u32 flags)	common/w_t429_c00535.cpp	literal; allocate a record group, resolve path extensions and link entries

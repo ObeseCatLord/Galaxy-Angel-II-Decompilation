@@ -118,3 +118,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w93 | 2026-12-25 | t412 through t418, event handling, homing attacks, beams, salvo effects, cursor and texture dispatch entries | 26 | Offline build and unit tests passed | 6970 | Gameplay follows the milestone schedule. |
 | w94 | 2026-12-25 | t419 through t424, attack timers, projectile motion, targeting, scene teardown and gallery and chapter selection | 24 | Offline build and unit tests passed | 6994 | Gameplay follows the milestone schedule. |
 | w95 | 2026-12-25 | t425 through t430, 16 routines across 62 disc variants | 16 | Offline build and unit tests passed | 7010 | Gameplay follows the milestone schedule. |
+| w96 | 2026-12-25 | t425 through t430, 19 routines across 90 disc variants | 19 | Offline build and unit tests passed | 7029 | Gameplay follows the milestone schedule. |
