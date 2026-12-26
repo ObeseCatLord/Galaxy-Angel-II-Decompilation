@@ -7136,3 +7136,24 @@ C02529	C02529	gptr<void>(gptr<void> owner, u64 displayOwner, u32 lookupKey, u64 
 C01157	C01157	void(gptr<void> self, gptr<CIdxRead> reader)	game/w_t539_c01157.cpp	literal
 C01368	C01368	void(gptr<void> self)	game/w_t540_c01368.cpp	literal
 C03428	C03428	void(i32 count)	game/w_t541_c03428.cpp	literal
+Game_GetEmbeddedModelCol_C06351	C06351	gptr<void>(gptr<void> self, gptr<const char> path)	game/w_t542_c06351.cpp	literal; forwards the embedded model collision lookup
+Game_StoreGalaxySceneByte_C06734	C06734	void(gptr<void> self)	game/w_t543_c06734.cpp	literal; initializes and updates the shared galaxy scene
+Game_ConstructVarMenu_C04084	C04084	void(gptr<void> self, gptr<void> owner)	game/w_t544_c04084.cpp	literal; constructs the variable menu task and loads records
+C03995	C03995	i32()	game/w_t545_c03995.cpp	literal; maps state, then accumulates nine aligned resource sizes with nonzero record overhead
+Game_LoadTextureAndOpenObject_C03383	C03383	u64(gptr<void> owner, gptr<const char> path, u64 suffix, u64 key)	game/w_t546_c03383.cpp	literal; cached texture load, open display object when present, release temporary reference
+AdvMode::CSimViewer::vfn_2	C04074	void(gptr<void> self)	game/w_t547_c04074.cpp	literal; initialize simulation framework on demand, dispatch key six, start selected object, clear request
+CUnitOCLucky::vfn_2	C02104	void(gptr<void> self, f32 dt)	game/w_t548_c02104.cpp	literal; indexed signed callback then C02008
+C03351	C03351	void(gptr<void> self, u64 key, gptr<const char> motionPath, u32 materialIndex)	game/w_t549_c03351.cpp	literal; keyed clump and optional animation setup
+C00418	C00418	void(gptr<void> self, gptr<const char> path)	common/w_t550_c00418.cpp	literal; parse model index and load keyed entries
+C03685	C03685	u64(gptr<void> self, u64 path)	game/w_t551_c03685.cpp	Literal AXO replacement, atomic grid classification and 64-entry tail cap
+CScene_3DEffectTest_vfn_1	C01396	void(gptr<void> self)	game/w_t552_c01396.cpp	Literal scene effect-test initialization, all five discs
+C01663	C01663	void(gptr<void> self, u64 axoPath, u64 motionPath)	game/w_t553_c01663.cpp	Literal AXO and animation append with optional motion data
+AdvMode_CEndingMgr_vfn_2_C04202	C04202	void(gptr<void> self, f32 dt)	game/w_t554_c04202.cpp	literal; advances ending manager and dispatches due staff-roll record
+Game_AppendAlignedResourceRecord_C03993	C03993	gptr<void>(u32 selector, gptr<void> out, u64 includeEmpty)	game/w_t556_c03993.cpp	literal; appends a selected resource record
+Game_PackAlignedResourceRecords_C03986	C03986	i32(gptr<void> out)	game/w_t557_c03986.cpp	literal; packs current and optional resource records
+C01016	C01016	void(gptr<void>,gptr<CIdxRead>)	game/w_t558_c01016.cpp	literal tail thunk to C01003
+C03369	C03369	void(gptr<void>,u32)	game/w_t559_c03369.cpp	literal per-disc constructor
+C00419	C00419	gptr<void>(gptr<void> owner,gptr<const char> path,u64 flags)	common/w_t560_c00419.cpp	literal; initializes a model and links its DrawObj node before owner+0x2c
+C03909	C03909	void(gptr<CIdxRead> reader)	game/w_t555_c03909.cpp	literal; translates the five disc listings and their real index/AXO callees
+C00546	C00546	gptr<void>(gptr<void> list, gptr<const char> path, u32 extra, u32 key)	common/w_t561_c00546.cpp	literal; dispatch supported split-path suffixes to C00539 or C00541
+C04037	C04037	void(gptr<void> self, u32 selector)	game/w_t562_c04037.cpp	literal static table scan; calls native aligned-size, ring-node and payload initializers
