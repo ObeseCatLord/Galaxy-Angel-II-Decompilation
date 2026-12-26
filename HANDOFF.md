@@ -4,10 +4,10 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 101
+## In progress — wave 102
 
-Wave 100 passed offline on 2026-12-26. There are 265 functions left. The next gameplay batch is at 100%.
-The next 22 candidates include C04494 and t521 through t541. They have passed compiler checks only. The scene factory C00992 remains open after an original-run scheduler failure.
+Wave 101 passed offline on 2026-12-26. There are 243 functions left. The next gameplay batch is at 100%.
+The next 21 candidates are t542 through t562. They have passed compiler checks only. The scene factory C00992 remains open after an original-run scheduler failure.
 Two nonlocal transfers C05539 and C05540 remain open.
 The controller hold list still serves the private comparison adapter.
 
@@ -77,6 +77,15 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 101 adds C04494 and t521 through t541. All 22 routines passed 19,230 checks in each of the original and
+native runs across 98 applicable function and disc pairs. No suite stopped early or used a stand-in runtime.
+The batch includes the VM dispatcher, six camera destructors, configuration updates, nested model and broadcast
+calls, scene record merging and stream positioning. The comparisons caught disc-specific offsets, guest register
+saves visible to callbacks and a missing pointer load. No matching L0 snapshots were available.
+The full offline suite passed 31,984,063 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 100 adds 21 routines from t441 through t520. The original and native runs each passed 10,369 checks
 across 103 applicable function and disc pairs. No suite stopped early or used a stand-in runtime.
@@ -2788,10 +2797,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 7115 of 7380 (96.41%) |
-| Native code bytes | 90.26% |
+| Native functions | 7137 of 7380 (96.71%) |
+| Native code bytes | 90.91% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w100 (t441 through t520, 21 routines across 103 disc variants), 2026-12-26 |
+| Last merged wave | w101 (t504 and t521 through t541, 22 routines across 98 disc variants), 2026-12-26 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

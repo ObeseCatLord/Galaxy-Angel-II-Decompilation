@@ -7114,3 +7114,25 @@ Game_CallC04058OnStateOwner_C01265	C01265	void(u64 unusedA0, gptr<const char> na
 Game_ReleaseEventParticle_C03679	C03679	void(gptr<void> self)	game/w_t518_c03679.cpp	literal wrapper: calls C03675 with release=1 in the jal delay slot
 C04100	C04100	void(gptr<void>)	game/w_t519_c04100.cpp	literal
 C04099	C04099	void(gptr<void>)	game/w_t520_c04099.cpp	literal
+C04494	C04494	i32(gptr<void> self)	common/w_t504_c04494.cpp	literal; execute script opcodes until yield, stop or error
+CMapViewCamera_vfn_1	C06494	void(gptr<void> self, u32 flags)	game/w_t521_c06494.cpp	literal; derived camera destructor
+CRearViewCamera_vfn_1	C06499	void(gptr<void> self, u32 flags)	game/w_t522_c06499.cpp	literal; derived camera destructor
+CCockpitViewCamera_vfn_1	C06504	void(gptr<void> self, u32 flags)	game/w_t523_c06504.cpp	literal; derived camera destructor
+CCameraViewCamera_vfn_1	C06507	void(gptr<void> self, u32 flags)	game/w_t524_c06507.cpp	literal; derived camera destructor
+CHyperWeaponCamera_vfn_1	C06509	void(gptr<void> self, u32 flags)	game/w_t525_c06509.cpp	literal; derived camera destructor
+CDemoViewCamera_vfn_1	C06514	void(gptr<void> self, u32 flags)	game/w_t526_c06514.cpp	literal; derived camera destructor
+CConfigWin0::vfn_2	C01051	void(gptr<void>)	game/w_t527_c01051.cpp	literal; clears state, selects signed config word, copies scene settings, updates group references
+CConfigWin2::vfn_2	C01073	void(gptr<void>)	game/w_t528_c01073.cpp	literal; clears state, selects signed config word, copies scene data, updates group references
+CConfigWin3::vfn_2	C01083	void(gptr<void>)	game/w_t529_c01083.cpp	literal; clears state, selects signed config word, copies second scene settings, updates group references
+C01871	C01871	void()	game/w_t530_c01871.cpp	literal; conditional disc-local initializer
+C02759	C02759	void()	game/w_t531_c02759.cpp	literal; clears flag and snapshots indexed model
+C01729	C01729	i32(gptr<void> self, i32 key, i64 index)	game/w_t532_c01729.cpp	literal; scene lookup followed by keyed-record count
+C02933	C02933	u64(gptr<void> self)	game/w_t533_c02933.cpp	Literal Eigou 1 indexed post-effect claim
+C02934	C02934	u64(gptr<u32> self)	game/w_t534_c02934.cpp	Literal Eigou 1 conditional stream seek
+C02883	C02883	u64(gptr<u32> self)	game/w_t535_c02883.cpp	Literal scene-gated stream seek on all discs
+C02876	C02876	u32(gptr<void> self)	game/w_t536_c02876.cpp	literal; lazy framework then indexed broadcast
+C02877	C02877	u32(gptr<void> self)	game/w_t537_c02877.cpp	literal; lazy framework then indexed broadcast
+C02529	C02529	gptr<void>(gptr<void> owner, u64 displayOwner, u32 lookupKey, u64 arg, u64 key)	game/w_t538_c02529.cpp	literal; map sentinel selects zero texture
+C01157	C01157	void(gptr<void> self, gptr<CIdxRead> reader)	game/w_t539_c01157.cpp	literal
+C01368	C01368	void(gptr<void> self)	game/w_t540_c01368.cpp	literal
+C03428	C03428	void(i32 count)	game/w_t541_c03428.cpp	literal
