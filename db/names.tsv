@@ -7042,3 +7042,32 @@ CScene_Result::vfn_2	C01324	void(gptr<void> self, f32 dt)	game/w_t443_c01324.cpp
 COmakeGalleryPage::vfn_4	C01130	void(gptr<void> self, i64 section, i64 selection)	game/w_t444_c01130.cpp	literal; gallery category and page command state transitions from per-disc listings
 C02166	C02166	void(gptr<void> self, i32 kind, gptr<void> source)	game/w_t446_c02166.cpp	literal; dispatch configured effect entries by kind
 C01135	C01135	f32(gptr<void> self, u64 unk_a1, u64 unk_a2, i32 index, gptr<void> panel)	game/w_t442_c01135.cpp	literal; Eigou-1 galaxy list row text and number draw
+Game_UpdateRamblingScene_C03935	C03935	void(gptr<void> self, f32 delta)	game/w_t437_c03935.cpp	literal; updates interface references, rambling entries, child callbacks, CG layout and timer
+CScene_SaveLoad::vfn_7_C01353	C01353	void(gptr<void> self, u64 flags)	game/w_t449_c01353.cpp	literal; release save/load transient state and optionally hand off
+C02165	C02165	void(gptr<void> self, i32 index, gptr<void> source)	game/w_t451_c02165.cpp	literal; indexed effect emitter dispatch
+C02187_W100	C02187	void(gptr<void> self, gptr<void> input, gptr<void> params, gptr<void> other, f32 range, f32 dt)	game/w_t452_c02187.cpp	literal; directed shot range, facing and cooldown check
+Common_LoadAxoByKeyTail_C00430	C00430	gptr<void>(gptr<void> self, u64 path)	common/w_t455_c00430.cpp	literal; tail-forward to the AXO lookup
+Common_LoadModelResource_C00432	C00432	gptr<void>(gptr<void> self, u64 path)	common/w_t460_c00432.cpp	literal; tail call to Common_LoadByKey_C06163 with self + 0x14 after frame release
+Game_AlignedResourceSize_C03983	C03983	u32(u32 selector)	game/w_t456_c03983.cpp	literal; dispatches resource-size cases and rounds the result to 16 bytes
+C04491	C04491	i32(gptr<void> self)	common/w_t457_c04491.cpp	literal; dispatch an ASN handler and update the VM stack
+C00536	C00536	gptr<void>(gptr<const char> path, u64 name, u32 extra, u32 key, u32 flags)	common/w_t458_c00536.cpp	literal; load resource and construct the owner record
+C04203	C04203	void(gptr<void> self, i32 index, u32 tag, f32 x, f32 y, f32 z, f32 scale, f32 u, f32 v)	game/w_t459_c04203.cpp	literal; indexed staff-roll resource lookup, enable-bit probe, cached texture replacement, and conditional state sentinel
+Game_LoadIdxForSection_C01739	C01739	gptr<void>(gptr<void> self, gptr<CIdxRead> reader, gptr<const char> sectionName)	game/w_t461_c01739.cpp	literal; select IDX section and load the keyed lookup
+C04497	C04497	i32(gptr<void> self, gptr<void> input)	common/w_t462_c04497.cpp	literal; per-disc diagnostics, reloaded callbacks, bit masks and payload copy
+C00538	C00538	gptr<void>(gptr<void> owner, gptr<const void> bytes, u64 length, u64 path, u64 name, u64 start, u64 key)	common/w_t463_c00538.cpp	literal; create a CG entry
+C04048	C04048	void(gptr<void> self, i64 first, i64 second)	game/w_t464_c04048.cpp	literal; update game object state
+C07202	C07202	void(gptr<void> self, i64 index, u64 flags)	game/w_t465_c07202.cpp	literal; replaces the pending/current effect when the full flags register differs, then initializes duration and animation fields
+Game_DispatchInterfaceState_C01661	C01661	void(gptr<void> self, u64 selector)	game/w_t467_c01661.cpp	literal; selector 0 state dispatch, selector 1 C01714, selectors 2..6 shared return
+CScene_SlgNowLoading::vfn_6	C01419	void()	game/w_t468_c01419.cpp	literal; lazy framework and scene setup, last matching type-table size
+CScene_MatTest::vfn_7	C01404	void(gptr<void> self, u64 flags)	game/w_t469_c01404.cpp	literal
+CScene_MatTest::vfn_1	C01405	void(gptr<void> self)	game/w_t470_c01405.cpp	literal; material test scene initializer
+CUnitFriend::vfn_9	C02113	void(f32 dt, gptr<void> self)	game/w_t471_c02113.cpp	literal; eigou-1 only; CUnitFriend vtable slot 9: updates a live emitter and calls its adjusted virtual entry, else resets state or advances to the next unit
+Game_SeekStreamOrDispatchChild_C07138	C07138	u32(gptr<void> self)	game/w_t473_c07138.cpp	literal; framework singleton reload, mask acceptance, indexed child dispatch and stream reset
+Game_SeekStreamIfListKeyAndAdvance_C02783	C02783	i32(gptr<u32> stream, gptr<void> self, f32 dt)	game/w_t474_c02783.cpp	literal; child dispatch, stream seek, and fallback timer
+C02786	C02786	i32(gptr<u32> stream)	game/w_t477_c02786.cpp	literal; framework child dispatch seeks on key 0x26, otherwise dispatches the stream byte and clears stream word +0x10 on miss
+COmakeScoreAttackPage::vfn_7	C01143	void(gptr<void> self)	game/w_t478_c01143.cpp	COmakeScoreAttackPage::vfn_7 score page state and music routing
+C03356	C03356	gptr<void>(i32 index)	game/w_t479_c03356.cpp	literal; signed index validation, 0xc CAxo allocation and indexed record copy
+Game_InitSaveLoadToPostEffect_C01406	C01406	u32(gptr<void> self)	game/w_t480_c01406.cpp	literal; initializes embedded reader/list and transfers through C01407; adjacent +0x90 release entry is unregistered and excluded
+C06876	C06876	void(gptr<void> self, f32 delta)	game/w_t481_c06876.cpp	literal; advance model collision state and emit tasks
+CUnitCrestPC::vfn_2	C06862	void(gptr<void> self, f32 dt)	game/w_t482_c06862.cpp	literal; crest PC state and selected float update
+C07367	C07367	void(gptr<void> self)	game/w_t483_c07367.cpp	literal; eigou-2 only; gated manager virtual dispatch with a scene-node clear on negative result
