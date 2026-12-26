@@ -131,3 +131,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w106 | 2026-12-26 | scene, event and resource routines, 56 functions across 249 disc variants | 56 | Offline build and unit tests passed | 7313 | Gameplay follows the milestone schedule. |
 | w107 | 2026-12-26 | scene, history, movie and callback routines, 16 functions across 74 disc variants | 16 | Offline build and unit tests passed | 7329 | Gameplay follows the milestone schedule. |
 | w108 | 2026-12-26 | save/load, vertical blank and MPEG routines, 17 functions across 80 disc variants | 17 | Offline build and unit tests passed | 7346 | Gameplay follows the milestone schedule. |
+| w109 | 2026-12-26 | model construction, scheduling, movie and scene routines, 10 functions across 44 disc variants | 10 | Offline build and unit tests passed | 7356 | Gameplay follows the milestone schedule. |

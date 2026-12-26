@@ -7345,3 +7345,13 @@ sceMpegGetPicture	C05250	i32(gptr<void> mpeg, u32 pictureFlags, u32 pictureArg)	
 sceMpegGetPictureRAW8	C05251	i32(gptr<void> mpeg, u32 pictureFlags, u32 pictureArg)	sdk/w_t759_c05251.cpp	SDK symbol database match; includes secondary stop callback entry at +0x48	zero-cycles
 sceMpegGetPictureRAW8xy	C05261	i32(gptr<void> mpeg, u32 pictureFlags, i32 width, i32 height)	sdk/w_t760_c05261.cpp	literal; SDK symbol database match: encode width/height and flags in decoder then call _getpic	zero-cycles
 C05024	C05024	i32()	common/w_t762_c05024.cpp	literal; C05250 receives the two request fields and the low-word product shifted in both listing positions	zero-cycles
+C05023	C05023	i32()	common/w_t761_c05023.cpp	literal; sound/MPEG transfer state machine with per-disc state offsets	zero-cycles
+C05025	C05025	i32()	common/w_t763_c05025.cpp	literal; clears the per-disc word then returns C05023 for mode 1, C05024 for mode 2, and zero otherwise	zero-cycles
+C00481	C00481	void()	common/w_t764_c00481.cpp	literal; common movie/sequence worker thread; SDK symbol not established	zero-cycles
+C00466	C00466	i32(gptr<void> self, gptr<void> request)	common/w_t766_c00466.cpp	literal; updates indexed movie blit state and pumps mode 3	zero-cycles
+C00473	C00473	void(gptr<void> self)	common/w_t767_c00473.cpp	literal; movie request mode dispatcher
+CScene_Movie::vfn_3	C01394	void(gptr<void> self)	game/w_t769_c01394.cpp	literal; CScene_Movie vtable slot 3, lazy movie manager dispatch
+CScene_Adv::vfn_3	C01256	void(gptr<void> self)	game/w_t768_c01256.cpp	literal; scene draw/movie dispatch and final frame-mask restore
+C06916	C06916	void(gptr<void> self, gptr<const char> path)	game/w_t770_c06916.cpp	literal; model and weapon configuration on Zettai and Mugen-2	zero-cycles
+C06803	C06803	gptr<void>(gptr<void> self, i32 index, gptr<const char> modelPath, gptr<const char> assetPath, u32 slotKind)	game/w_t771_c06803.cpp	literal; constructs indexed unit object and installs it in the selected slot	zero-cycles
+CEnemyUnitModel::vfn_2	C02332	void(gptr<void> self, gptr<const char> path)	game/w_t765_c02332.cpp	literal; CEnemyUnitModel vtable slot 2, model hierarchy, bounds, shot and animation setup	zero-cycles
