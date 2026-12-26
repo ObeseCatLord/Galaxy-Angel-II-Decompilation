@@ -7177,3 +7177,24 @@ C04005	C04005	void(gptr<void> self)	game/w_t580_c04005.cpp	literal counter advan
 C01582	C01582	void(gptr<void> self)	game/w_t581_c01582.cpp	literal embedded record clear then native aligned-record pack
 C04505	C04505	i32(gptr<void> self)	common/w_t582_c04505.cpp	cleaned; 0x10 wrapper frame then C04494 tail behavior
 C04495	C04495	i32(gptr<void> self, gptr<void> out, u64 capacity, u32 arg4)	common/w_t583_c04495.cpp	cleaned; entry record, VM result status, and state flag transitions
+C00954	C00954	void(u64 unused, i64 input)	common/w_t584_c00954.cpp	literal; settings and memory card state dispatcher across five disc layouts
+Game_OpenCgListSetHalfRect_C02191	C02191	void(gptr<void>,gptr<const char>,u32)	game/w_t585_c02191.cpp	literal disc-specific Cg list open and geometry behavior
+Game_OpenCgListSetScaledRect_C02192	C02192	void(gptr<void>,gptr<const char>,u32)	game/w_t586_c02192.cpp	literal disc-specific Cg list open and geometry behavior
+Game_OpenCgListSetPair_C02193	C02193	void(gptr<void>,gptr<const char>,u32)	game/w_t587_c02193.cpp	literal disc-specific Cg list open and geometry behavior
+Game_OpenCgListSetHalfRect_C02194	C02194	void(gptr<void>,gptr<const char>,u32)	game/w_t588_c02194.cpp	literal disc-specific Cg list open and geometry behavior
+C02195	C02195	void(gptr<void>,gptr<const char>,u32)	game/w_t589_c02195.cpp	literal; CG resource and rectangle update from disc listing
+C02196	C02196	void(gptr<void>,gptr<const char>,u32)	game/w_t590_c02196.cpp	literal; CG resource and rectangle update from disc listing
+C02197	C02197	void(gptr<void>,gptr<const char>,u32)	game/w_t591_c02197.cpp	literal; CG resource and rectangle update from disc listing
+C02198	C02198	void(gptr<void>,gptr<const char>,u32)	game/w_t592_c02198.cpp	literal; CG resource and rectangle update from disc listing
+C06905	C06905	void(gptr<void> self,gptr<const char> path,u32 index)	game/w_t593_c06905.cpp	literal; open key index+0xe, append/hide the list, then store half the selected rectangle height
+C06911	C06911	void(gptr<void> self,gptr<const char> path,u32 index)	game/w_t594_c06911.cpp	literal; open key index+0xc, append/hide the list and store half the Cg rectangle dimensions
+C06912	C06912	void(gptr<void> self,gptr<const char> path,u32 index)	game/w_t595_c06912.cpp	literal; open key index+0xd, append/hide the list and store half the Cg rectangle dimensions
+C06913	C06913	void(gptr<void> self,gptr<const char> path,u32 index)	game/w_t596_c06913.cpp	literal; open key index+0x9, append/hide the list and store half the Cg rectangle dimensions
+C06865	C06865	void(gptr<void> self, gptr<const char> path)	game/w_t597_c06865.cpp	literal; append key 0x17ad, position at (568,88), hide the list
+C06866	C06866	void(gptr<void> self, gptr<const char> path)	game/w_t598_c06866.cpp	literal; append key 0x17ae, position at (568,88), hide the list
+C06723	C06723	void(gptr<void> self)	game/w_t599_c06723.cpp	literal; initialize Cg, BGM slot 0x29, and half-second blend on four discs
+C06731	C06731	void(gptr<void> self, gptr<CIdxRead> reader)	game/w_t600_c06731.cpp	literal section and path lookups; cache five parts
+C01409	C01409	void(gptr<void> self)	game/w_t601_c01409.cpp	release prior node and start selected CG transition
+C04052	C04052	void(gptr<void> self)	game/w_t602_c04052.cpp	cached scene record repack and indirect method dispatch
+C02781	C02781	void(gptr<void> self,gptr<const char> path,u32 index)	game/w_t603_c02781.cpp	literal; 16 part lookups, pair callback per present part
+C02590	C02590	void(gptr<void> self,gptr<const char> path)	game/w_t604_c02590.cpp	literal; disc-specific manager acquisition and position setter

@@ -253,6 +253,7 @@ namespace tests
                 put32(kPrev, 0u);
                 const std::vector<uint8_t> ringBefore = bytes132(kRing, 0x100u), listBefore = bytes132(kList, 0x40u);
                 invoke<&Axl_AddListedRingNode_C04528>(env, guest, kAddr_Axl_AddListedRingNode_C04528, gptr<void>(kRing), c.kind, c.request);
+                GA2T_CHECK(::t115test::get(env.ctx, 2u) == (c.node ? kBase : 0u));
                 if (!c.node)
                 {
                     GA2T_CHECK(bytes132(kRing, 0x100u) == ringBefore && bytes132(kList, 0x40u) == listBefore);

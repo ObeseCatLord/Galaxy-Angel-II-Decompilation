@@ -13,7 +13,7 @@ GA2_BEGIN_DISC_NS
 // payload (node + 0x10) into a one-element list head: head +0 and +4 (node +0x10, +0x14) point at the head, the count (node +0x18)
 // is 0; the node (node +0x1c) is chained in front of the list at self + 0x20 (its old first node), self + 0x20 becomes the node,
 // the node's halfword +8 gets bits 0 and 1 set, and self + 0x24 (the last node) is set to the node when it was empty. Frame 0x10:
-// s0 +0 (self), ra +8; no result.
+// s0 +0 (self), ra +8; v0 retains the allocated node or null.
 void Axl_AddListedRingNode_C04528(::ga2::gptr<void> self, uint32_t kind, uint32_t size)
 {
     using ::ga2::field;
@@ -35,6 +35,8 @@ void Axl_AddListedRingNode_C04528(::ga2::gptr<void> self, uint32_t kind, uint32_
         if (last == 0u)
             field<uint32_t>(self, 0x24u) = node.addr;
     }
+    // Both record writers consume v0 immediately after this call.
+    ::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[2], static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(node.addr))));
 }
 
 GA2_END_DISC_NS

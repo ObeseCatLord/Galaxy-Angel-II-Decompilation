@@ -4,14 +4,11 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 104
+## In progress — wave 105
 
-Wave 103 passed offline on 2026-12-26. There are 202 functions left. The next gameplay batch is at 100%.
-The 21 candidates for wave 104 are t584 through t604. They still need runtime comparison.
-C04528 preserves the allocated node in v0 on all five discs. Its earlier void declaration causes original
-C04005 to use a stale address in a mixed call chain. Carry the return type through to both C04005 and
-C04035, test successful and refused allocations and rerun those comparisons without extra callees.
-Wave 105 also needs the separate C01527 signature correction from staging commit bc6f0fb3.
+Wave 104 passed offline on 2026-12-26. There are 181 functions left. The next gameplay batch is at 100%.
+Wave 105 groups 59 staged candidates across 247 disc variants, including the C01527 correction from bc6f0fb3.
+Compare these with all applicable originals before merging. Retain the corrected C04528 return register.
 Two nonlocal transfers C05539 and C05540 remain open.
 The controller hold list still serves the private comparison adapter.
 
@@ -81,6 +78,13 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 104 adds t584 through t604. All 21 routines passed 17,904 checks per run across 65 applicable
+function and disc pairs. Separate original comparisons exercised C04528, C04005 and C04035.
+No suite stopped early or used a stand-in runtime. The full offline suite passed 32,035,795 checks.
+Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 103 adds t564 through t583. All 20 routines passed 27,000 checks per run across 79 applicable
 function and disc pairs. The comparison included the original C04528 allocator to preserve its return
@@ -2818,10 +2822,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 7178 of 7380 (97.26%) |
-| Native code bytes | 91.31% |
+| Native functions | 7199 of 7380 (97.55%) |
+| Native code bytes | 92.02% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w103 (t564 through t583, 20 routines across 79 disc variants), 2026-12-26 |
+| Last merged wave | w104 (t584 through t604, 21 routines across 65 disc variants), 2026-12-26 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
