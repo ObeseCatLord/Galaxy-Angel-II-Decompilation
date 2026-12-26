@@ -7028,3 +7028,17 @@ C04498	C04498	i32(gptr<void> self, gptr<void> input)	common/w_t430_c04498.cpp	li
 C04058	C04058	void(gptr<void> self, gptr<const char> name, u64 motionName)	game/w_t428_c04058.cpp	literal; reset adventure state, lazily construct event mode, start interface motion
 C04496	C04496	i32(gptr<void> self, gptr<void> out, u64 capacity)	common/w_t428_c04496.cpp	literal; materialize ASN VM entry record, values, flags, and cursor state
 C00535	C00535	gptr<void>(gptr<void> owner, u64 path, u64 name, u32 extra, u32 key, u32 flags)	common/w_t429_c00535.cpp	literal; allocate a record group, resolve path extensions and link entries
+CUnitEnemy::vfn_8	C02129	void(gptr<void> self)	game/w_t432_c02129.cpp	literal; eigou-1 CUnitEnemy vtable slot 8 instruction listing
+C03934	C03934	void(gptr<void> self)	game/w_t431_c03934.cpp	framework, handle-table and interface dispatch before the adventure CG refresh
+C07177	C07177	void(gptr<void> self, f32 dt)	game/w_t433_c07177.cpp	literal; update transformed cache position, probe slot, and age the queued entry
+C06948	C06948	void(f32 dt, gptr<void> object)	game/w_t434_c06948.cpp	literal; advance probe, transfer hits, and expire misses
+C07373	C07373	void(gptr<void> self)	game/w_t436_c07373.cpp	literal; reset adventure state and select post-effect key 3
+CScene_Slg::vfn_7	C01234	u64(gptr<void> self, u64 flags)	game/w_t439_c01234.cpp	literal; SLG scene vfn_7 teardown
+CUnitCrest::vfn_10	C01959	void(gptr<void> self, f32 dt)	game/w_t440_c01959.cpp	literal; crest proximity animation and disc-specific dispatch
+CUnit::vfn_4_C06885	C06885	void(gptr<void> self, f32 dt)	game/w_t447_c06885.cpp	literal; unit target-mode update
+COmakeGalleryTopPage::vfn_2	C01112	void(gptr<void> self)	game/w_t445_c01112.cpp	literal; COmakeGalleryTopPage vfn_2
+CUnitOldCrest::vfn_8	C02003	void(gptr<void> self, f32 dt)	game/w_t448_c02003.cpp	literal; old crest linked-unit validation and aim update
+CScene_Result::vfn_2	C01324	void(gptr<void> self, f32 dt)	game/w_t443_c01324.cpp	literal; result-scene update and virtual dispatch
+COmakeGalleryPage::vfn_4	C01130	void(gptr<void> self, i64 section, i64 selection)	game/w_t444_c01130.cpp	literal; gallery category and page command state transitions from per-disc listings
+C02166	C02166	void(gptr<void> self, i32 kind, gptr<void> source)	game/w_t446_c02166.cpp	literal; dispatch configured effect entries by kind
+C01135	C01135	f32(gptr<void> self, u64 unk_a1, u64 unk_a2, i32 index, gptr<void> panel)	game/w_t442_c01135.cpp	literal; Eigou-1 galaxy list row text and number draw

@@ -4,10 +4,10 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 97
+## In progress — wave 98
 
-Wave 96 passed offline on 2026-12-25. There are 351 functions left. The next gameplay batch is at 100%.
-Wave 97 has five routines staged. Additional translations are under review.
+Wave 97 passed offline on 2026-12-26. There are 337 functions left. The next gameplay batch is at 100%.
+Wave 98 has 38 candidates under review. The scene factory C00992 remains open after an original-run scheduler failure.
 Two nonlocal transfers C05539 and C05540 remain open.
 The controller hold list still serves the private comparison adapter.
 
@@ -77,6 +77,15 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 97 adds 14 routines from t431 through t448. The original and native runs each passed 3,931 checks
+across 41 applicable function and disc pairs. No suite stopped early or used a stand-in runtime.
+C01959 computes the distance between two positions. C07177 reads position and orientation from
+the transform, and C01135 reads the embedded scene flags used to draw gallery rows.
+No matching L0 snapshots were available.
+The full offline suite passed 31,932,014 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 96 adds 19 routines from t425 through t430. The original and native runs each passed 7,797 checks
 across 90 applicable function and disc pairs. No suite stopped early or used a stand-in runtime.
@@ -2753,10 +2762,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 7029 of 7380 (95.24%) |
-| Native code bytes | 88.95% |
+| Native functions | 7043 of 7380 (95.43%) |
+| Native code bytes | 89.23% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w96 (t425 through t430, 19 routines across 90 disc variants), 2026-12-25 |
+| Last merged wave | w97 (t431 through t448, 14 routines across 41 disc variants), 2026-12-26 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
