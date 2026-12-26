@@ -1,0 +1,3 @@
+name	zettai_addr	note	override
+Ptr_HandleTable_C02999	2b64c0	pointer word read and updated by C02999 for the handle table	mugen-1=2d29c0,mugen-2=2b7fc0,eigou-1=2e0a40,eigou-2=2d3a40
+Word_EmptyHandle_C02999	7eb890	word compared with C02999's stored handle before lookup or task creation	mugen-1=509318,mugen-2=7ed520,eigou-1=517ba0,eigou-2=50a798

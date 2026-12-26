@@ -6993,3 +6993,19 @@ C03174	C03174	void(gptr<void> self, f32 dt)	game/w_t423_c03174.cpp	cleaned; upda
 C03168	C03168	void(gptr<void> self, f32 dt)	game/w_t423_c03168.cpp	cleaned; update indexed model task
 C03006	C03006	void(gptr<void> self, f32 dt)	game/w_t423_c03006.cpp	cleaned; update guided shot
 COmakeGalleryPage::vfn_2	C01127	void(gptr<void> self, f32 dt)	game/w_t423_c01127.cpp	cleaned; update gallery navigation
+CUnitOldCrest::vfn_12	C02004	void(gptr<void> self, f32 dt)	game/w_t430_c02004.cpp	cleaned; vtable slot 12 link check and six-way crest update
+C02359	C02359	void(gptr<void> task, f32 dt)	game/w_t430_c02359.cpp	literal; advances motion and probes/queues model-colour slot records
+COmakeSoundTest::vfn_2	C01132	void(gptr<void> self)	game/w_t426_c01132.cpp	literal; sound-test page vtable slot 2 (cluster name hint)
+C02939	C02939	void(gptr<void> self, f32 dt)	game/w_t430_c02939.cpp	literal; demo camera view-angle and orientation update
+C02999	C02999	void(gptr<void> self, f32 dt)	game/w_t427_c02999.cpp	literal; model position probe and effect update
+C01035	C01035	void(gptr<void> self)	game/w_t428_c01035.cpp	literal; CConfigWin2 vfn_7 update and per-disc mode transitions
+C02230	C02230	void(f32 dt, gptr<void> self)	game/w_t429_c02230.cpp	literal; timed effect probe update
+C01032	C01032	void(gptr<void> self)	game/w_t430_c01032.cpp	literal; dispatch configuration-window controls and update selection state
+C03086	C03086	void(gptr<void> self, f32 dt)	game/w_t425_c03086.cpp	literal; probe for an intersecting slot and update its model effect
+C06928	C06928	void(f32 dt, gptr<void> self)	game/w_t429_c06928.cpp	literal; budget effect probe and hit response
+CUnitCrest::vfn_9	C06857	void(gptr<void> self, u32 unk_a1, f32 dt)	game/w_t426_c06857.cpp	literal; unit crest update from zettai and mugen-2 instruction listings
+C02236	C02236	void(f32 dt, gptr<void> self)	game/w_t429_c02236.cpp	literal; moving parameter effect probe and response
+C01028	C01028	void(gptr<void> self)	game/w_t428_c01028.cpp	literal; CConfigWin0 vfn_7 menu dispatch and mode selection
+C02086	C02086	void(gptr<void> self, f32 dt)	game/w_t425_c02086.cpp	literal; predict shot arrival, turn the indexed model and advance its task state
+C01040	C01040	void(gptr<void> self)	game/w_t429_c01040.cpp	literal; scene configuration update
+C03025	C03025	void(gptr<void> self, f32 dt)	game/w_t427_c03025.cpp	literal; model collision motion and contact effect

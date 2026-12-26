@@ -4,10 +4,10 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 95
+## In progress — wave 96
 
-Wave 94 passed offline on 2026-12-25. There are 386 functions left. The next gameplay batch is at 100%.
-Wave 95 draws from t425 through t430.
+Wave 95 passed offline on 2026-12-25. There are 370 functions left. The next gameplay batch is at 100%.
+Wave 96 has 19 routines staged for offline review.
 Two nonlocal transfers C05539 and C05540 remain open.
 The controller hold list still serves the private comparison adapter.
 
@@ -77,6 +77,14 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 95 adds 16 routines from t425 through t430. The original and native runs each passed 4,049 checks
+across 62 applicable function and disc pairs. No suite stopped early or used a stand-in runtime.
+C06857 preserves the Crest mode-3 branch. Collision tests now reach C03025 on all five discs.
+No matching L0 snapshots were available.
+The full offline suite passed 31,920,286 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 94 adds 24 routines from t419 through t424. The original and native runs each passed 3,315 checks
 across 81 applicable function and disc pairs. No suite stopped early or used a stand-in runtime.
@@ -2736,10 +2744,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 6994 of 7380 (94.77%) |
-| Native code bytes | 87.77% |
+| Native functions | 7010 of 7380 (94.99%) |
+| Native code bytes | 88.39% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w94 (t419 through t424, attack timers, projectile motion, targeting, scene teardown and gallery and chapter selection), 2026-12-25 |
+| Last merged wave | w95 (t425 through t430, 16 routines across 62 disc variants), 2026-12-25 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
