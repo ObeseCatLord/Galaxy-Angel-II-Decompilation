@@ -7157,3 +7157,23 @@ C00419	C00419	gptr<void>(gptr<void> owner,gptr<const char> path,u64 flags)	commo
 C03909	C03909	void(gptr<CIdxRead> reader)	game/w_t555_c03909.cpp	literal; translates the five disc listings and their real index/AXO callees
 C00546	C00546	gptr<void>(gptr<void> list, gptr<const char> path, u32 extra, u32 key)	common/w_t561_c00546.cpp	literal; dispatch supported split-path suffixes to C00539 or C00541
 C04037	C04037	void(gptr<void> self, u32 selector)	game/w_t562_c04037.cpp	literal static table scan; calls native aligned-size, ring-node and payload initializers
+Game_AddOpenGObjToCgList_C02203	C02203	void(gptr<void> self, gptr<const char> path, u32 key)	game/w_t564_c02203.cpp	literal; opens a resource and appends it to the corresponding CG list
+Game_AddOpenGObjToCgList_C02204	C02204	void(gptr<void> self, gptr<const char> path, u32 key)	game/w_t565_c02204.cpp	literal; opens a resource and appends it to the corresponding CG list
+Game_AddOpenGObjToCgList_C02205	C02205	void(gptr<void> self, gptr<const char> path, u32 key)	game/w_t566_c02205.cpp	literal; opens a resource and appends it to the corresponding CG list
+Game_AddOpenGObjToCgList_C02208	C02208	void(gptr<void> self, gptr<const char> path, u32 key)	game/w_t567_c02208.cpp	literal; opens a resource and appends it to the corresponding CG list
+C01469	C01469	void(gptr<void>,gptr<const char>)	game/w_t568_c01469.cpp	literal; optional release precedes replacement model load
+C02136	C02136	void(gptr<void>,gptr<const char>)	game/w_t569_c02136.cpp	literal; optional subobject release precedes model reset
+C02573	C02573	void(gptr<void>,gptr<const char>)	game/w_t570_c02573.cpp	literal; model initialization and update order follows listing
+C02064	C02064	void(gptr<void>,gptr<const char>,u32,u32)	game/w_t571_c02064.cpp	literal; resource load then claw construction and indexed store
+C01981	C01981	void(gptr<void> self,gptr<const char> path)	game/w_t572_c01981.cpp	literal; opens key 0x17ad, appends to the Cg list and resets placement/visibility
+C01982	C01982	void(gptr<void> self,gptr<const char> path)	game/w_t573_c01982.cpp	literal; opens key 0x17ae, appends to the Cg list and resets placement/visibility
+C07170	C07170	void(gptr<void> slots,gptr<const char> path,u32 index)	game/w_t574_c07170.cpp	literal; opens key 0x17d4 and stores the selected resource at slots[index]
+C06726	C06726	void(gptr<void> self)	game/w_t575_c06726.cpp	literal; resets scene mode, opens key 0x3e8 from its inline path, sets visibility and starts default blend
+C00581	C00581	gptr<void>(gptr<void> list, gptr<const char> first, gptr<const char> second, u32 extra, u32 key)	common/w_t576_c00581.cpp	literal; concatenate second then first when signed wrapped total is below 128
+C02963	C02963	void(gptr<void> output, gptr<const char> path, u32 index)	game/w_t577_c02963.cpp	literal; store C00546 result at indexed output slot with fixed key 0x17d4
+C06914	C06914	void(gptr<void> self, gptr<const char> path, u32 index)	game/w_t578_c06914.cpp	literal; append keyed resource to the Cg list and hide it on A-family discs
+C04035	C04035	void(gptr<void> self)	game/w_t579_c04035.cpp	literal ordered base record, selectors 5 and 4, active clear, counter advance
+C04005	C04005	void(gptr<void> self)	game/w_t580_c04005.cpp	literal counter advance, base record, selectors 5 B A 6 7 8 9 4, active clear
+C01582	C01582	void(gptr<void> self)	game/w_t581_c01582.cpp	literal embedded record clear then native aligned-record pack
+C04505	C04505	i32(gptr<void> self)	common/w_t582_c04505.cpp	cleaned; 0x10 wrapper frame then C04494 tail behavior
+C04495	C04495	i32(gptr<void> self, gptr<void> out, u64 capacity, u32 arg4)	common/w_t583_c04495.cpp	cleaned; entry record, VM result status, and state flag transitions
