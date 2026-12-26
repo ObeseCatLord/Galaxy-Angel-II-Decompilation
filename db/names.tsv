@@ -7071,3 +7071,25 @@ Game_InitSaveLoadToPostEffect_C01406	C01406	u32(gptr<void> self)	game/w_t480_c01
 C06876	C06876	void(gptr<void> self, f32 delta)	game/w_t481_c06876.cpp	literal; advance model collision state and emit tasks
 CUnitCrestPC::vfn_2	C06862	void(gptr<void> self, f32 dt)	game/w_t482_c06862.cpp	literal; crest PC state and selected float update
 C07367	C07367	void(gptr<void> self)	game/w_t483_c07367.cpp	literal; eigou-2 only; gated manager virtual dispatch with a scene-node clear on negative result
+Game_CollectRoutePair_C03942	C03942	void(gptr<void> self)	game/w_t450_c03942.cpp	literal; pairs two nearby record indices then stores their route
+C02188	C02188	void(f32 distance, f32 dt, gptr<void> self, gptr<void> other, gptr<void> input, gptr<void> params)	game/w_t453_c02188.cpp	literal; directed-object range and timer gate
+CUnitOldCrest::vfn_8_C06871	C06871	void(gptr<void> self, f32 dt)	game/w_t454_c06871.cpp	literal; old crest target reset and aim update
+C02797	C02797	u32(gptr<void> command)	game/w_t466_c02797.cpp	literal; process game command
+C02100	C02100	void(gptr<void> self, f32 dt)	game/w_t472_c02100.cpp	literal
+CScene_3DEffectTest::vfn_2	C01397	void(gptr<void> self, f32 dt)	game/w_t476_c01397.cpp	literal; 3D effect test scene model update
+CConfigWin0::vfn_8	C01027	void(gptr<void> self, gptr<void> other, i64 mode)	game/w_t484_c01027.cpp	literal config completion and shared scene initialization
+CConfigWin2::vfn_8	C01034	void(gptr<void> self, gptr<void> arg, i64 mode)	game/w_t485_c01034.cpp	literal
+CConfigWin3::vfn_8	C01039	void(gptr<void> self, gptr<void> other, i64 mode)	game/w_t486_c01039.cpp	literal; inactive/mode/choice dispatch follows all three applicable listings
+CCockpitViewCamera::vfn_2	C02665	void(gptr<void> self)	game/w_t487_c02665.cpp	literal; per-disc camera lookup, two virtual hooks, and state-2 view application
+C02796	C02796	u32(gptr<void> self)	game/w_t489_c02796.cpp	literal; dispatch indexed child key and reset accepted text entry
+COmakeScoreAttackPage::vfn_4	C01217	void(gptr<void> self, i32 mode, u32 value)	game/w_t490_c01217.cpp	literal; score attack page mode dispatch and object flags
+CScene_Result::vfn_7	C01322	u64(gptr<void> self, u64 flags)	game/w_t491_c01322.cpp	literal; release optional state and font, restore base scene vtable, conditionally free self
+C03454	C03454	void(gptr<void> self, i32 index, u32 key, u64 user)	game/w_t493_c03454.cpp	literal; per-disc lookup and request sequence follows listing
+CUnit::vfn_10_C02145	C02145	void(f32 dt, gptr<void> self)	game/w_t494_c02145.cpp	literal; direct+guest; Mugen1/Eigou1/Eigou2
+CUnitOldCrest::vfn_4	C06870	void(gptr<void> self, f32 dt)	game/w_t495_c06870.cpp	literal; CUnitOldCrest::vfn_4 state dispatch
+Game_CountSceneMapKeyEntries_C06815	C06815	i32(gptr<void> self, i64 index, i64 recordIndex)	game/w_t497_c06815.cpp	literal; resolve map selection for indices 1 through 5 and count the keyed record entries
+CUnitOldCrest::vfn_4_C02009	C02009	void(gptr<void> self, f32 dt)	game/w_t498_c02009.cpp	literal; active-state dispatcher with per-disc virtual slots and C01960/C01961/C02140 tails
+C02186	C02186	void(gptr<void> self, gptr<void> input, gptr<void> params, gptr<void> other)	game/w_t499_c02186.cpp	literal; preserves the 0x30 frame and per-listing call and FPU order
+CSLGHyperWeaponCameraManager::vfn_4	C02754	void(gptr<void> self)	game/w_t500_c02754.cpp	literal; all five disc listings; direct+guest cases
+CUnitOCHappy::vfn_2	C02074	void(gptr<void> self, f32 dt)	game/w_t501_c02074.cpp	literal; fixed and subobject-vtable dispatch before C02008
+CUnitOCSharp::vfn_2	C02089	void(gptr<void> self, f32 dt)	game/w_t502_c02089.cpp	literal; vtable slot 2 dispatch then CUnitOldCrest update
