@@ -4,17 +4,17 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 94
+## In progress — wave 95
 
-Wave 93 passed offline on 2026-12-25. There are 410 functions left. The next gameplay batch is at 100%.
-Wave 94 draws from t419 through t424.
+Wave 94 passed offline on 2026-12-25. There are 386 functions left. The next gameplay batch is at 100%.
+Wave 95 draws from t425 through t430.
 Two nonlocal transfers C05539 and C05540 remain open.
 The controller hold list still serves the private comparison adapter.
 
 ## Current workflow
 
 Follow docs/MILESTONES.md. This schedule supersedes earlier instructions to run gameplay before
-each merge. Use six GPT-6.1 Terra workers for parallel translation and offline testing. Use coord/implementation.sh
+each merge. Use six GPT-6 Luna workers for parallel translation and offline testing. Use coord/implementation.sh
 for ordinary source waves and coord/milestone.sh for live verification at 50%, 75% and 100%.
 Keep the sealed low-level harness unchanged. Do not launch legacy gameplay queues between milestones.
 The main measure is merged native functions. Preserve all gaps until valid L1 evidence is reviewed.
@@ -77,6 +77,14 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 94 adds 24 routines from t419 through t424. The original and native runs each passed 3,315 checks
+across 81 applicable function and disc pairs. No suite stopped early or used a stand-in runtime.
+C02069 still checks the attack timeout when its record list is empty. The tests now exercise empty lists
+on both sides of the timeout and check the callback. No matching L0 snapshots were available.
+The full offline suite passed 31,916,237 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 93 adds 26 routines from t412 through t418. All 84 applicable function and disc pairs ran
 against the original code, with 9,708 checks on each side and no interrupted suites or stand-in runtime.
@@ -2728,10 +2736,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 6970 of 7380 (94.44%) |
-| Native code bytes | 86.11% |
+| Native functions | 6994 of 7380 (94.77%) |
+| Native code bytes | 87.77% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w93 (t412 through t418, event handling, homing attacks, beams, salvo effects, cursor and texture dispatch entries), 2026-12-25 |
+| Last merged wave | w94 (t419 through t424, attack timers, projectile motion, targeting, scene teardown and gallery and chapter selection), 2026-12-25 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

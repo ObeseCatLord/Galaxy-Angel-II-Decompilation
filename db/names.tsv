@@ -6969,3 +6969,27 @@ C03181	C03181	void(gptr<void> self, f32 dt)	game/w_t414_c03181.cpp	cleaned; beam
 C03138	C03138	void(gptr<void> self, f32 dt)	game/w_t413_c03138.cpp	cleaned; update homing model effect
 C03117	C03117	void(gptr<void> self, f32 dt)	game/w_t413_c03117.cpp	cleaned; update movement, impact and lingering effect states
 C03042	C03042	void(gptr<void> self, f32 dt)	game/w_t413_c03042.cpp	cleaned; advance claw curve and impact
+C03150	C03150	void(gptr<void> self, f32 dt)	game/w_t421_c03150.cpp	cleaned; selected unit recovery effect update
+C03123	C03123	void(gptr<void> self, f32 dt)	game/w_t421_c03123.cpp	cleaned; recorded shot steering and lifetime
+C03156	C03156	void(gptr<void> self, f32 dt)	game/w_t421_c03156.cpp	cleaned; recorded shot collision and steering
+C03013	C03013	void(gptr<void> self, f32 dt)	game/w_t421_c03013.cpp	cleaned; projectile probe and steering update
+C03057	C03057	void(gptr<void> self, f32 dt)	game/w_t424_c03057.cpp	cleaned; delayed model and slot update
+AdvMode::CRamblingPointer::vfn_2	C03855	void(gptr<void> self, f32 dt)	game/w_t424_c03855.cpp	cleaned; update rambling pointer
+CScene_Adv::vfn_7	C01254	u64(gptr<void> self, u64 flags)	game/w_t424_c01254.cpp	cleaned; release Adv scene
+CHyperWeaponCamera::vfn_2	C02744	void(gptr<void> self, f32 dt)	game/w_t424_c02744.cpp	cleaned; hyper-weapon camera update
+C04045	C04045	void(gptr<void> self)	game/w_t419_c04045.cpp	cleaned; reset adventure managers and interface objects
+C02069	C02069	void(gptr<void> self, f32 dt)	game/w_t419_c02069.cpp	cleaned; update special attack emitters
+CScene_Tutorial::vfn_2	C01454	void(gptr<void> self, f32 dt)	game/w_t419_c01454.cpp	cleaned; update tutorial selection and scene transition
+C06965	C06965	void(gptr<void> self, u64 camera, f32 dt)	game/w_t419_c06965.cpp	cleaned; update projectile movement and probe
+C06964	C06964	void(gptr<void> self, u64 alternate, f32 dt)	game/w_t420_c06964.cpp	cleaned; update projectile motion and lifetime
+C06963	C06963	void(gptr<void> self, u64 alternate, f32 dt)	game/w_t420_c06964.cpp	cleaned; update second projectile motion and lifetime
+C07031	C07031	void(gptr<void> self, f32 dt)	game/w_t420_c07031.cpp	cleaned; update steering projectile
+COmakeBgmPlayer::vfn_2	C06741	void(gptr<void> self)	game/w_t420_c06741.cpp	cleaned; update bonus BGM menu
+C07085	C07085	void(gptr<void> self, f32 dt)	game/w_t422_c07085.cpp	cleaned; timed owner effect and slot restoration
+C07043	C07043	void(gptr<void> self, f32 dt)	game/w_t422_c07043.cpp	cleaned; timed paired-model probe update
+COmakeChapterSelectPage::vfn_2	C01107	void(gptr<void> self)	game/w_t422_c01107.cpp	cleaned; chapter select page update
+C03063	C03063	void(gptr<void> self, f32 dt)	game/w_t422_c03063.cpp	cleaned; transform target list and issue timed probes
+C03174	C03174	void(gptr<void> self, f32 dt)	game/w_t423_c03174.cpp	cleaned; update recorded shot
+C03168	C03168	void(gptr<void> self, f32 dt)	game/w_t423_c03168.cpp	cleaned; update indexed model task
+C03006	C03006	void(gptr<void> self, f32 dt)	game/w_t423_c03006.cpp	cleaned; update guided shot
+COmakeGalleryPage::vfn_2	C01127	void(gptr<void> self, f32 dt)	game/w_t423_c01127.cpp	cleaned; update gallery navigation

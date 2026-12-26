@@ -1,0 +1,3 @@
+name	zettai_addr	note	override
+Ptr_ChapterScene_t422	-	chapter select scene singleton	eigou-1=2fe2e8
+Ptr_ChapterFramework_t422	-	chapter select framework singleton	eigou-1=2fe2e4
