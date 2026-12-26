@@ -7312,3 +7312,19 @@ C01316	C01316	void(gptr<void>)	game/w_t702_c01316.cpp	literal; save/load scene I
 C04002	C04002	void(gptr<void>,i64)	game/w_t731_c04002.cpp	literal; Release indexed event list entry and refresh associated state
 C01260	C01260	u32(gptr<void> self)	game/w_t732_c01260.cpp	literal; returns the scene word and performs Eigou-1 state transitions
 C04053	C04053	void(gptr<void> self, u64 argument)	game/w_t733_c04053.cpp	literal; routes pending post-effect states through the matching interface slot
+C04042	C04042	void(gptr<void> self)	game/w_t712_c04042.cpp	literal; consume queued action and dispatch event, scene, particle or callback state
+AdvMode::CAdvCtrl::vfn_2	C04043	void(gptr<void> self)	game/w_t722_c04043.cpp	literal
+C01276	C01276	void(gptr<void> self, gptr<CIdxRead> reader)	game/w_t705_c01276.cpp	cleaned; scene indexed data and panel setup
+C01349	C01349	void(gptr<void> self)	game/w_t706_c01349.cpp	literal; scene state dispatcher and page navigation
+CScene_Adv_vfn_4_C01264	C01264	void(gptr<void> self, u64 argument)	game/w_t735_c01264.cpp	literal; reload global C04053 object and forward incoming a1
+C01295	C01295	void(gptr<void> self, gptr<void> payload, gptr<CIdxRead> reader)	game/w_t737_c01295.cpp	literal; Task wrapper: stores a1 at +0x48 and tail-forwards a2 as C01276's reader
+C01323	C01323	void(gptr<void> self, u64 transition)	game/w_t738_c01323.cpp	literal; Scene task creation and transition guard; C01316 consumes allocated task in a0
+C01327	C01327	void(gptr<void> self)	game/w_t739_c01327.cpp	literal; primary entry tail-transfers to C01316; adjacent entry at +0x18 calls C01317 and tail-transfers to C00060 when flags bit 0 is set
+C01390	C01390	void(gptr<void> self, u64 sceneIndex)	game/w_t475_c01390.cpp	literal; load scene movie from index
+CScene_SaveLoad_vfn_2_C01355	C01355	void(gptr<void> self, f32 dt)	game/w_t741_c01355.cpp	literal; vtable slot 2 of CScene_SaveLoad, runs C01349, applies state-specific visibility and manager callbacks, updates paging state and then the Cg list
+C04008	C04008	u32(gptr<void> self)	game/w_t742_c04008.cpp	cleaned; selected event navigation and dispatch
+C03641	C03641	void(gptr<void>, f32)	game/w_t744_c03641.cpp	literal
+CScene_DiscChange::vfn_2	C01436	void(gptr<void> self, f32 dt)	game/w_t704_c01436.cpp	cleaned; dispatch disc change states and poll file requests using disc-specific tables
+C07215	C07215	u64(gptr<void> caller, u64 mode, u64 opcode, i64 count, gptr<i32> args, gptr<i32> output, gptr<void> event)	game/w_t716_c07215.cpp	cleaned; dispatch event opcodes by mode and disc, preserving tail-call frame lifetimes and status updates
+C03748	C03748	u64(gptr<void> caller, u64 mode, u64 opcode, i64 count, gptr<i32> args, gptr<i32> output, gptr<void> event)	game/w_t717_c03748.cpp	cleaned; dispatch event opcodes by mode and disc, preserving tail-call frame lifetimes and status updates
+C01285	C01285	void(gptr<void> self, u32 flags)	game/w_t743_c01285.cpp	cleaned; initialize the selector, use indexed or default spoke rows and attach its fade task

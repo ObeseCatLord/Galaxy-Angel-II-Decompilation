@@ -1,0 +1,157 @@
+#include "ga2gen.h"
+#include "ga2/data_addr_wave_t14.h"
+#include "ga2/data_addr_wave_t159.h"
+#include "w_t115_support.h"
+
+#include <cstdint>
+#include <cstring>
+#include <initializer_list>
+
+GA2_BEGIN_DISC_NS
+namespace tests {
+namespace {
+using namespace ::t115test;
+using ::ga2::gptr;
+
+constexpr uint32_t kSelf = 0x00900000u;
+constexpr uint32_t kFramework = 0x00910000u;
+constexpr uint32_t kElementArray = 0x00911000u;
+constexpr uint32_t kCurrentCardState = 3u;
+
+#if GA2_DISC_IS(ZETTAI)
+constexpr uint32_t kEntry = 0x151840u;
+constexpr uint32_t kFrameworkSlot = 0x2d3be4u;
+constexpr uint32_t kStatus = 0xcf8u;
+constexpr uint32_t kPhase = 0xcf0u;
+constexpr uint32_t kAdvanceBase = 0xd14u;
+constexpr uint32_t kBadSelector = 0xffffffffu;
+#elif GA2_DISC_IS(MUGEN_1)
+constexpr uint32_t kEntry = 0x155590u;
+constexpr uint32_t kFrameworkSlot = 0x2f01e4u;
+constexpr uint32_t kStatus = 0xe34u;
+constexpr uint32_t kPhase = 0xe2cu;
+constexpr uint32_t kAdvanceBase = 0xe50u;
+constexpr uint32_t kBadSelector = 0xffffffffu;
+#elif GA2_DISC_IS(MUGEN_2)
+constexpr uint32_t kEntry = 0x1520f0u;
+constexpr uint32_t kFrameworkSlot = 0x2d56e4u;
+constexpr uint32_t kStatus = 0xcf8u;
+constexpr uint32_t kPhase = 0xcf0u;
+constexpr uint32_t kAdvanceBase = 0xd14u;
+constexpr uint32_t kBadSelector = 0xffffffffu;
+#elif GA2_DISC_IS(EIGOU_1)
+constexpr uint32_t kEntry = 0x157540u;
+constexpr uint32_t kFrameworkSlot = 0x2fe2e4u;
+constexpr uint32_t kStatus = 0x10a0u;
+constexpr uint32_t kPhase = 0x1098u;
+constexpr uint32_t kAdvanceBase = 0x10c0u;
+constexpr uint32_t kBadSelector = 0xffffffffu;
+#else
+constexpr uint32_t kEntry = 0x1561b8u;
+constexpr uint32_t kFrameworkSlot = 0x2f12a4u;
+constexpr uint32_t kStatus = 0xe38u;
+constexpr uint32_t kPhase = 0xe30u;
+constexpr uint32_t kAdvanceBase = 0xe54u;
+constexpr uint32_t kBadSelector = 0xffffffffu;
+#endif
+
+void prepareCase(Env &env, uint32_t selector)
+{
+    clearArena();
+#ifdef runNative
+    ::origcheck::readOnlyData();
+#endif
+    env.prepare();
+    std::memset(mem(kSelf), 0, 0x1300u);
+
+    // Keep the framework and child array deterministic; these selectors do
+    // not dispatch child keys, but every disc still takes its real lookup.
+    put32(kFrameworkSlot, kFramework);
+    put32(kFramework + 0x24u, kElementArray);
+
+    // Keep C01351 on its non-transition path after selectors 0 and 1.
+    put32(kSelf + kAdvanceBase, 0u);
+    put32(kSelf + kAdvanceBase + 0x18u, 0u);
+    put32(kSelf + kAdvanceBase + 0x1cu, 0xffffffffu);
+
+    // C00951 sees a pending result whose semaphore is unavailable, returning
+    // the seeded selector without stepping the memory-card state machine.
+    auto &scheduler = env.scope.runtime.eeScheduler();
+    const int resultSema = scheduler.createSemaphore(0, 4, 0, 0);
+    const int ownerSema = scheduler.createSemaphore(0, 4, 0, 0);
+    GA2T_CHECK(resultSema > 0 && ownerSema > 0);
+    put32(kData_Word_ResultPending_t159, 0x55u);
+    put32(kData_Word_ResultSema_t159, static_cast<uint32_t>(resultSema));
+    put32(kData_Word_ResultSemaOwner_t159, static_cast<uint32_t>(ownerSema));
+    put32(kData_State_2bca88, kCurrentCardState);
+    put32(kData_State_2bca84, selector);
+    put32(kData_State_2bca88 + 0x38u, 0u);
+    for (uint32_t i = 0; i < 80u; ++i)
+        put32(kData_Words_2bcb60 + i * 4u, 0x70000000u + i);
+
+    put32(kSelf + kStatus, selector);
+}
+
+void selectorCase(bool guest, uint32_t selector, uint32_t phase=0u)
+{
+    Env env;
+    GA2T_CHECK(env.ok);
+    if (!env.ok)
+        return;
+    prepareCase(env, selector);
+#if GA2_DISC_IS(MUGEN_1)
+    put32(kSelf+0xe30u,phase);
+#endif
+
+    constexpr uint32_t kReturnPc = kReturn;
+    const uint32_t oldSp = static_cast<uint32_t>(get(env.ctx, 29u));
+    const uint64_t oldRa = get(env.ctx, 31u);
+    (void)invoke<&C01349>(env, guest, kEntry, gptr<void>(kSelf));
+
+    GA2T_CHECK(get(env.ctx, 29u) == oldSp && get(env.ctx, 31u) == oldRa);
+    GA2T_CHECK(env.preserved());
+    GA2T_CHECK(get64(kStack - 0x30u) == pattern(16u));
+    GA2T_CHECK(get64(kStack - 0x28u) == pattern(17u));
+    GA2T_CHECK(get64(kStack - 0x20u) == pattern(18u));
+    GA2T_CHECK(get64(kStack - 0x18u) == pattern(19u));
+    GA2T_CHECK(get64(kStack - 0x10u) == kReturn);
+    if (guest)
+        GA2T_CHECK(env.ctx.pc == kReturnPc);
+
+    GA2T_CHECK(get32(kSelf + kStatus) == selector);
+    GA2T_CHECK(get32(kData_Word_ResultPending_t159) == 0x55u);
+    GA2T_CHECK(get32(kData_Words_2bcb60 + kCurrentCardState * 4u) ==
+               0x70000000u + kCurrentCardState + 1u);
+    if (selector == 0u) {
+        GA2T_CHECK(get32(kSelf + kPhase) == ((phase==3u || phase==4u)?1u:3u));
+        GA2T_CHECK(get32(kData_State_2bca84) == 0u);
+    } else if (selector == 1u) {
+        GA2T_CHECK(get32(kSelf + kPhase) == 3u);
+        GA2T_CHECK(get32(kData_State_2bca84) == 0u);
+        GA2T_CHECK(get32(kData_State_2bca88) == 0u);
+    } else {
+        // Out-of-range card states do not change the phase field.
+        GA2T_CHECK(get32(kSelf + kPhase) == 0u);
+        GA2T_CHECK(get32(kData_State_2bca84) == selector);
+    }
+}
+} // namespace
+
+int runW706C01349()
+{
+    const int before = ::ga2test::counters().failures;
+    for (bool guest : {false, true}) {
+        selectorCase(guest, 0u);          // ordinary empty-card selector
+#if GA2_DISC_IS(MUGEN_1)
+        selectorCase(guest, 0u, 3u);
+        selectorCase(guest, 0u, 4u);
+        selectorCase(guest, 0u, 5u);
+#endif
+        selectorCase(guest, 1u);          // reset/transition selector
+        selectorCase(guest, kBadSelector); // outside this disc's selector table
+    }
+    return ::ga2test::counters().failures - before;
+}
+GA2T_REGISTER(runW706C01349);
+} // namespace tests
+GA2_END_DISC_NS
