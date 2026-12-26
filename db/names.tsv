@@ -7328,3 +7328,20 @@ CScene_DiscChange::vfn_2	C01436	void(gptr<void> self, f32 dt)	game/w_t704_c01436
 C07215	C07215	u64(gptr<void> caller, u64 mode, u64 opcode, i64 count, gptr<i32> args, gptr<i32> output, gptr<void> event)	game/w_t716_c07215.cpp	cleaned; dispatch event opcodes by mode and disc, preserving tail-call frame lifetimes and status updates
 C03748	C03748	u64(gptr<void> caller, u64 mode, u64 opcode, i64 count, gptr<i32> args, gptr<i32> output, gptr<void> event)	game/w_t717_c03748.cpp	cleaned; dispatch event opcodes by mode and disc, preserving tail-call frame lifetimes and status updates
 C01285	C01285	void(gptr<void> self, u32 flags)	game/w_t743_c01285.cpp	cleaned; initialize the selector, use indexed or default spoke rows and attach its fade task
+VSync	C05794	i32()	sdk/w_t746_c05794.cpp	literal; acknowledge vertical blank around a scheduler-serviced status wait	zero-cycles
+VSync2	C05795	u64()	sdk/w_t747_c05795.cpp	literal; acknowledge vertical blank around a scheduler-serviced status wait	zero-cycles
+C01340	C01340	void(gptr<void> self, u32 mode)	game/w_t745_c01340.cpp	literal; initialize save and load scene and import indexed descriptor	zero-cycles
+C01386	C01386	void(u32 mode)	game/w_t748_c01386.cpp	lazy save/load singleton initialization; forwards the full mode to C01340	zero-cycles
+CScene_SaveLoad::vfn_1	C01354	void(gptr<void> self, u32 mode)	game/w_t749_c01354.cpp	literal; initialize save/load manager and scene state, then set default blend	zero-cycles
+C01365	C01365	void(gptr<void> self, u32 sceneWord, u32 mode)	game/w_t750_c01365.cpp	literal; set owner and reset scene flag before the save/load tail call	zero-cycles
+C06770	C06770	void(gptr<void> self, u32 owner, u32 mode)	game/w_t751_c06770.cpp	literal; wrapper stores owner and clears +0xce8, then tail-transfers to C01340	zero-cycles
+_sceMpegPictureData0	C05295	i32(gptr<void> dec)	sdk/w_t752_c05295.cpp	literal; decode slices and service IPU and DMA status	zero-cycles
+_decPicture	C05262	i32(gptr<void> dec)	sdk/w_t753_c05262.cpp	literal; SDK symbol database match: decoder picture entry, state-selects result record, reports pending/picture errors, and marks record +0x28 when _sceMpegPictureData0 returns nonzero
+_decodeOrSkipFrame	C05245	i32(gptr<void> mpeg, i32 a, i32 b)	sdk/w_t754_c05245.cpp	SDK symbol database match; preserves 0x70 EE frame and callback table entry 1
+_decodeOrSkipField	C05246	i32(gptr<void> mpeg, i32 a, i32 b)	sdk/w_t755_c05246.cpp	literal; SDK symbol database match	zero-cycles
+_decodeOrSkip	C05259	i32(gptr<void> mpeg, i32 a, i32 b)	sdk/w_t756_c05259.cpp	literal; SDK libmpeg dispatches to _decodeOrSkipFrame only for decoder+0x184 == 3
+_getpic	C05243	i32(gptr<void> mpeg)	sdk/w_t757_c05243.cpp	literal; SDK symbol database match	zero-cycles
+sceMpegGetPicture	C05250	i32(gptr<void> mpeg, u32 pictureFlags, u32 pictureArg)	sdk/w_t758_c05250.cpp	literal; delegates to _getpic C05243 with i32(gptr<void>)	zero-cycles
+sceMpegGetPictureRAW8	C05251	i32(gptr<void> mpeg, u32 pictureFlags, u32 pictureArg)	sdk/w_t759_c05251.cpp	SDK symbol database match; includes secondary stop callback entry at +0x48	zero-cycles
+sceMpegGetPictureRAW8xy	C05261	i32(gptr<void> mpeg, u32 pictureFlags, i32 width, i32 height)	sdk/w_t760_c05261.cpp	literal; SDK symbol database match: encode width/height and flags in decoder then call _getpic	zero-cycles
+C05024	C05024	i32()	common/w_t762_c05024.cpp	literal; C05250 receives the two request fields and the low-word product shifted in both listing positions	zero-cycles
