@@ -7093,3 +7093,24 @@ C02186	C02186	void(gptr<void> self, gptr<void> input, gptr<void> params, gptr<vo
 CSLGHyperWeaponCameraManager::vfn_4	C02754	void(gptr<void> self)	game/w_t500_c02754.cpp	literal; all five disc listings; direct+guest cases
 CUnitOCHappy::vfn_2	C02074	void(gptr<void> self, f32 dt)	game/w_t501_c02074.cpp	literal; fixed and subobject-vtable dispatch before C02008
 CUnitOCSharp::vfn_2	C02089	void(gptr<void> self, f32 dt)	game/w_t502_c02089.cpp	literal; vtable slot 2 dispatch then CUnitOldCrest update
+C01645	C01645	void(gptr<void> self, f32 dt)	game/w_t441_c01645.cpp	literal; scene state dispatch and camera/event update
+CUnitCrestPC::vfn_2_C01980	C01980	void(gptr<void> self, f32 dt)	game/w_t488_c01980.cpp	literal; crest PC state and sound-slot update
+C01482	C01482	gptr<void>(gptr<CIdxRead> reader, u64 suffix, u64 charNumber, u64 variation, u64 a4, u64 a5, u64 a6, u64 a7, f32 f12, f32 f13, f32 f14, f32 f15, f32 f16, f32 f17, f32 f18, f32 f19)	game/w_t492_c01482.cpp	literal; forwards the untouched variadic register arguments to the CHAR%02d_%02d section formatter
+C02528	C02528	void(gptr<void> self, i32 key, gptr<const char> path)	game/w_t496_c02528.cpp	literal; inserts or updates the signed-key resource pair map
+C00539	C00539	gptr<void>(gptr<void> list, gptr<const char> path, u64 name, u32 extra, u32 key)	common/w_t507_c00539.cpp	literal; sorted intrusive insertion of C00536 result and optional Cg_Start
+C01003	C01003	void(gptr<void> self, gptr<CIdxRead> reader)	game/w_t505_c01003.cpp	literal; frame, lookup order, and view setup follow each disc listing
+C03981	C03981	void(u32 selector, gptr<void> out)	game/w_t503_c03981.cpp	literal; dispatches 13 rambling render selectors through the disc-specific render-state, event and handle-table paths
+C00397_Load	C00397	u32(gptr<void> self, gptr<const char> path)	common/w_t506_c00397.cpp	literal; model index load, numbered record animation setup, and selected-entry initialization
+C03347	C03347	void()	game/w_t508_c03347.cpp	literal; all five per-disc resource-cache loaders
+C01216	C01216	void(gptr<void> self)	game/w_t509_c01216.cpp	literal; forwards to the disc-specific Omake scene refresh
+C01231	C01231	void(gptr<void> self, f32 dt)	game/w_t510_c01231.cpp	literal; forwards the scene child and frame delta to C01150
+CUnitOCKungFu::vfn_2	C02060	void(gptr<void> self, f32 dt)	game/w_t511_c02060.cpp	literal; forwards self and dt to C02008
+CUnitOCTrick::vfn_2	C02051	void(gptr<void> self, f32 dt)	game/w_t512_c02051.cpp	literal; conditional cached-member clear before C02008
+C03989	C03989	void(gptr<void> out)	game/w_t513_c03989.cpp	literal; forwards output to C03975
+C03991	C03991	void(gptr<void> out)	game/w_t514_c03991.cpp	literal; forwards output to C03975
+C03990	C03990	void(gptr<const i16> values, u64 skip)	game/w_t515_c03990.cpp	Literal gate around C03976; all five disc variants
+C03992	C03992	void(gptr<const i16> values, u64 skip)	game/w_t516_c03992.cpp	Literal gate around C03976; all five disc variants
+Game_CallC04058OnStateOwner_C01265	C01265	void(u64 unusedA0, gptr<const char> name, u64 motionName)	game/w_t517_c01265.cpp	literal wrapper: state-owner global in a0; incoming a1/a2 forwarded to C04058
+Game_ReleaseEventParticle_C03679	C03679	void(gptr<void> self)	game/w_t518_c03679.cpp	literal wrapper: calls C03675 with release=1 in the jal delay slot
+C04100	C04100	void(gptr<void>)	game/w_t519_c04100.cpp	literal
+C04099	C04099	void(gptr<void>)	game/w_t520_c04099.cpp	literal
