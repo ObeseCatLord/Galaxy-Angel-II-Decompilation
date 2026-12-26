@@ -7198,3 +7198,61 @@ C01409	C01409	void(gptr<void> self)	game/w_t601_c01409.cpp	release prior node an
 C04052	C04052	void(gptr<void> self)	game/w_t602_c04052.cpp	cached scene record repack and indirect method dispatch
 C02781	C02781	void(gptr<void> self,gptr<const char> path,u32 index)	game/w_t603_c02781.cpp	literal; 16 part lookups, pair callback per present part
 C02590	C02590	void(gptr<void> self,gptr<const char> path)	game/w_t604_c02590.cpp	literal; disc-specific manager acquisition and position setter
+Game_OpenCgSetScaledRect_C06903	C06903	void(gptr<void> self, gptr<const char> path, u32 index)	game/w_t605_c06903.cpp	literal; indexed CG open and disc-specific rectangle update
+Game_OpenCgSetRectPair_C06904	C06904	void(gptr<void> self, gptr<const char> path, u32 index)	game/w_t606_c06904.cpp	literal; indexed CG open and disc-specific rectangle update
+Game_OpenCgSetSelectedTransform_C06906	C06906	void(gptr<void> self, gptr<const char> path, u32 index)	game/w_t607_c06906.cpp	literal; indexed CG open and disc-specific rectangle update
+Game_OpenCgSetSelectedTransform_C06907	C06907	void(gptr<void> self, gptr<const char> path, u32 index)	game/w_t608_c06907.cpp	literal; indexed CG open and disc-specific rectangle update
+C02257	C02257	void(gptr<void>,gptr<gptr<const char>>,i32)	game/w_t609_c02257.cpp	literal; reverse indexed model construction and field clears follow each disc listing
+C02264	C02264	void(f32,f32,f32,f32,f32,f32,gptr<void>,gptr<const char>,u32)	game/w_t610_c02264.cpp	literal; model float fields and per-disc angle wrapping match the assembly
+C02303	C02303	void(gptr<void>,gptr<const char>)	game/w_t611_c02303.cpp	literal; three live RNG advances and model pointer reloads match the listing
+C02313	C02313	void(gptr<void>,gptr<const char>)	game/w_t612_c02313.cpp	literal; 46 per-disc part lookups use the live table value after each lookup
+C01527	C01527	void(gptr<void> self, u64 language)	game/w_t613_c01527.cpp	literal; reload indexed dialogue entries only when language changes
+C02045	C02045	void(gptr<void>,gptr<const char>)	game/w_t614_c02045.cpp	literal; resize from live counters and construct indexed flyers
+Game_ResolveEventResource_C03573	C03573	void(gptr<void>)	game/w_t615_c03573.cpp	literal
+Game_LoadEventModelParts_C03664	C03664	void(gptr<void>)	game/w_t616_c03664.cpp	literal
+Game_LoadBackgroundResources_C03326	C03326	void(gptr<void>)	game/w_t617_c03326.cpp	literal
+C06730	C06730	void(gptr<void> self, u32 field20, u32 field04, gptr<CIdxRead> reader)	game/w_t618_c06730.cpp	literal init then tail call C06731 after frame release
+C04004	C04004	void(gptr<void> self)	game/w_t619_c04004.cpp	literal selector 1 record setup and eight resource dispatches
+C04069	C04069	void(gptr<void> self)	game/w_t620_c04069.cpp	literal cached resource DB lookup and shifted node insertion
+C01883	C01883	void(gptr<void> self,gptr<const char> path)	game/w_t621_c01883.cpp	literal; five callback slots and disc-specific manager reloads
+C02738	C02738	void(gptr<void> self,gptr<const char> path)	game/w_t622_c02738.cpp	literal; pairs configured part callbacks and appends/selects opened resource
+C02767	C02767	void(gptr<void> self,gptr<const char> path)	game/w_t623_c02767.cpp	literal; disc-specific 18/19 callback table loop and append/select
+CGalaxyAngel2SceneFactory::vfn_1	C00992	gptr<void>(gptr<void> self, u32 selector)	game/w_t438_c00992.cpp	literal; one-based scene selector, per-disc allocation sizes and constructor calls from the instruction listing
+Common_PollMemoryCard_C00951	C00951	i32()	common/w_t664_c00951.cpp	literal; poll card work and count visits to the resulting state
+Game_DispatchRamblingRenderAction_C04027	C04027	void(gptr<void> self, u64 action)	game/w_t624_c04027.cpp	literal; dispatch and checklist refresh
+Game_ConstructSimViewer_C04071	C04071	void(gptr<void> self, u32 group, u32 mode)	game/w_t625_c04071.cpp	literal; task fields and setup tail call
+Game_LoadAdvMatPlayThumbnail_C04151	C04151	void(gptr<void> self)	game/w_t626_c04151.cpp	literal; indexed paths, two objects with seven part slots each, timing and page setup
+Game_LoadGroupReferences_C01472	C01472	void(gptr<void> self, gptr<void> manager, u32 mode, gptr<const i32> ids, gptr<const i32> variants, i32 count, gptr<const char> path, gptr<const i32> overrides)	game/w_t665_c01472.cpp	literal; resource index and group part bindings across three discs
+C01026	C01026	void(gptr<void>,gptr<CIdxRead>)	game/w_t628_c01026.cpp	literal; indexed section/path and disc-specific part table order follows listings
+C01033	C01033	void(gptr<void>,gptr<CIdxRead>)	game/w_t629_c01033.cpp	literal; three applicable discs, 6 paths and 46 part references
+C01038	C01038	void(gptr<void>,gptr<CIdxRead>)	game/w_t630_c01038.cpp	literal; three applicable discs, 6 paths and 37 part references
+C01031	C01031	void(gptr<void>,gptr<CIdxRead>)	game/w_t631_c01031.cpp	literal; all discs, 2 paths and sequential part IDs 1 through 3
+C01111	C01111	void(gptr<void>,gptr<CIdxRead>)	game/w_t632_c01111.cpp	literal; eigou-1 scene index setup and eight part/path slots
+C01309	C01309	void(gptr<void>)	game/w_t633_c01309.cpp	literal; five-disc game-over scene initialization
+C01508	C01508	void(gptr<void>,i64)	game/w_t634_c01508.cpp	literal; per-disc four-part setup and two post-effect paths
+Game_ConstructGuideWindow_C03331	C03331	void(gptr<void>,u32)	game/w_t635_c03331.cpp	literal
+Game_ConstructRamblingInfo_C03667	C03667	void(gptr<void>,u32)	game/w_t636_c03667.cpp	literal
+Game_ConstructFaceWindow_C03575	C03575	void(gptr<void>,u32)	game/w_t637_c03575.cpp	literal
+Game_InitEventResources_C03590	C03590	void(gptr<void>)	game/w_t638_c03590.cpp	literal
+C07152	C07152	void(gptr<void> self, gptr<const char> path, i32 index)	game/w_t639_c07152.cpp	literal; Zettai/Mugen2 only; opens and links 16 CG parts
+C03853	C03853	void(gptr<void> self, u32 value, gptr<void> resources)	game/w_t640_c03853.cpp	literal; initializes AdvMode resource task and resolves indexed asset
+C01774	C01774	void(gptr<void> self, gptr<const char> path)	game/w_t641_c01774.cpp	literal; CLODModel vfn_2 resource/index reload
+C02597	C02597	void(gptr<void> self, gptr<const char> path0, gptr<const char> path1, gptr<const char> path2)	game/w_t642_c02597.cpp	literal; reads path3/path4 from t0/t1 and appends five opened objects
+C03708	C03708	void(f32 dt,gptr<void> self)	game/w_t643_c03708.cpp	literal; resource-gated event step including Eigou-1 fields
+C02776	C02776	void(gptr<void> self,gptr<const char> path,gptr<const char> sectionName)	game/w_t644_c02776.cpp	literal; Mugen-1 and Eigou scene variants only
+C02297	C02297	void(gptr<void> self,gptr<const char> path,f32 x,f32 y,f32 z,f32 scale)	game/w_t645_c02297.cpp	literal; randomized model orientation with scale threshold
+Game_RefreshEventModeSlots_C07216	C07216	void(gptr<void> self, u64 mode)	game/w_t646_c07216.cpp	literal; protected-word save and restore around slot callback
+Game_FindOrOpenAdvMatResource_C04127	C04127	gptr<void>(gptr<void> self, u64 key)	game/w_t647_c04127.cpp	literal; record lookup, deferred open, and optional decompression
+Game_RefreshEventModeAndInterface_C03749	C03749	void(gptr<void> self, u64 mode)	game/w_t648_c03749.cpp	literal; Eigou-1 interface and event transition with protected object fields
+C01131	C01131	void(gptr<void>,gptr<CIdxRead>)	game/w_t651_c01131.cpp	literal; Eigou 1 record builder and final selection reset
+C01453	C01453	void(gptr<void>)	game/w_t652_c01453.cpp	literal; three-disc tutorial scene loader with Cg state initialization
+C01435	C01435	void(gptr<void>,u64)	game/w_t653_c01435.cpp	literal; disc-change scene setup; Mugen 2 preserves its variant input
+C01401	C01401	void(gptr<void>,f32)	game/w_t654_c01401.cpp	Scene controller input and timeline update; disc-specific framework and list globals
+Game_LoadAdvParticleEventResources_C03639	C03639	void(gptr<void>)	game/w_t655_c03639.cpp	literal
+Game_RefreshAdvResourceCache_C03336	C03336	void(gptr<void>)	game/w_t656_c03336.cpp	literal
+Game_LoadAdvParticleEvent_C03674	C03674	u32(gptr<void>, u64, i64)	game/w_t657_c03674.cpp	literal
+C03189	C03189	void(gptr<void> self, gptr<void> source, i32 index)	game/w_t658_c03189.cpp	literal; three applicable discs
+C01059	C01059	void(gptr<void> self, gptr<void> manager, u32 id, gptr<CIdxRead> reader, u32 flags)	game/w_t666_c01059.cpp	literal; scene header and tail call to C01031
+C01049	C01049	void(gptr<void> self, gptr<void> manager, u32 id, gptr<CIdxRead> reader, u32 flags)	game/w_t667_c01049.cpp	literal; scene header and tail call to C01026
+C01071	C01071	void(gptr<void> self, gptr<void> manager, u32 id, gptr<CIdxRead> reader, u32 flags)	game/w_t668_c01071.cpp	literal; scene header and tail call to C01033
+C01081	C01081	void(gptr<void> self, gptr<void> manager, u32 id, gptr<CIdxRead> reader, u32 flags)	game/w_t669_c01081.cpp	literal; scene header and tail call to C01038

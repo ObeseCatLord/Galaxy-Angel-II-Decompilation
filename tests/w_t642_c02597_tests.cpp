@@ -1,0 +1,13 @@
+#include "ga2gen.h"
+#include "w_t115_support.h"
+#include "ga2/data_addr_wave_t1.h"
+#include <cstring>
+GA2_BEGIN_DISC_NS
+namespace tests {namespace {using namespace ::t115test;using ::ga2::gptr;constexpr uint32_t self=0x00980000u,holder=0x00970000u,manager=0x00971000u,storage=0x00972000u;constexpr uint32_t path[5]={0x00950000u,0x00950100u,0x00950200u,0x00950300u,0x00950400u};constexpr uint32_t entry[5]={0x001a3658u,0x001b10c8u,0x001a50f8u,0x001b6b90u,0x001b1c60u};constexpr uint32_t global[5]={0x002cca6cu,0x002e8fbcu,0x002ce58cu,0x002f7070u,0x002ea06cu};constexpr uint32_t managerOff[5]={0x458u,0x460u,0x458u,0x500u,0x460u};constexpr uint32_t managerSlot[5]={0x002b6688u,0x002d2b88u,0x002b8188u,0x002e0c08u,0x002d3c08u};constexpr uint32_t suffix[5][5]={{0x002da3a8u,0x002da3b0u,0x002da2e0u,0x002da300u,0x002da308u},{0x002f6bb8u,0x002f6bc0u,0x002f6af0u,0x002f6b10u,0x002f6b18u},{0x002dbf28u,0x002dbf30u,0x002dbe60u,0x002dbe80u,0x002dbe88u},{0x00304e38u,0x00304e40u,0x00304d70u,0x00304d90u,0x00304d98u},{0x002f7cb8u,0x002f7cc0u,0x002f7bf0u,0x002f7c10u,0x002f7c18u}};
+void run(bool guest){Env e;GA2T_CHECK(e.ok);if(!e.ok)return;clearArena();
+#ifdef runNative
+::origcheck::readOnlyData();
+#endif
+e.prepare();stubs().reset();std::memset(mem(self),0,0x100u);std::memset(mem(holder),0,0x600u);put32(global[GA2_DISC],holder);put32(holder+managerOff[GA2_DISC],manager);put32(managerSlot[GA2_DISC],manager);for(unsigned j=0;j<5u;++j)std::strcpy(reinterpret_cast<char*>(mem(suffix[GA2_DISC][j])),".not");std::memset(mem(self+0x60u),0,0x20u);put32(self+0x68u,storage);put32(self+0x6cu,storage+20u);put32(self+0x70u,storage+20u);put32(self+0x70u,0u);put32(self+0x10u,0u);for(unsigned i=0;i<5u;++i)std::strcpy(reinterpret_cast<char*>(mem(path[i])),"unsupported.invalid");const uint32_t entrySp=get(e.ctx,29u);const uint32_t frameSize=(GA2_DISC==0u||GA2_DISC==2u)?0x60u:0x50u;const uint32_t scratch=entrySp-frameSize;put32(scratch,0x3f800000u);put32(scratch+4u,0x40000000u);put32(scratch+8u,0x40a00000u);put32(scratch+0xcu,0x41000000u);set(e.ctx,8u,path[3]);set(e.ctx,9u,path[4]);invoke<&C02597>(e,guest,entry[GA2_DISC],gptr<void>(self),gptr<const char>(path[0]),gptr<const char>(path[1]),gptr<const char>(path[2]));GA2T_CHECK(get32(self+0x68u)==storage+20u);for(unsigned i=0;i<5u;++i)GA2T_CHECK(get32(storage+i*4u)==0u);GA2T_CHECK(get32(self+0x74u)==0x40000000u&&get32(self+0x78u)==0x40400000u);GA2T_CHECK(get(e.ctx,29u)==entrySp&&get(e.ctx,31u)==kReturn&&e.preserved());}
+}int runW642C02597(){const int before=::ga2test::counters().failures;run(false);run(true);return ::ga2test::counters().failures-before;}GA2T_REGISTER(runW642C02597);}
+GA2_END_DISC_NS

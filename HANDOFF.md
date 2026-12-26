@@ -4,11 +4,11 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 105
+## In progress — wave 106
 
-Wave 104 passed offline on 2026-12-26. There are 181 functions left. The next gameplay batch is at 100%.
-Wave 105 groups 59 staged candidates across 247 disc variants, including the C01527 correction from bc6f0fb3.
-Compare these with all applicable originals before merging. Retain the corrected C04528 return register.
+Wave 105 passed offline on 2026-12-26. There are 123 functions left. The next gameplay batch is at 100%.
+Keep C03915 and dependent callers out of the next batch until the synthetic model test passes.
+Review the staged scene and resource functions against their disc listings before merging.
 Two nonlocal transfers C05539 and C05540 remain open.
 The controller hold list still serves the private comparison adapter.
 
@@ -78,6 +78,12 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 105 adds 58 routines across 242 applicable function and disc pairs. Native and original runs
+each passed 28,342 checks. No suite stopped early or used a stand-in runtime.
+The full offline suite passed 32,064,137 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 104 adds t584 through t604. All 21 routines passed 17,904 checks per run across 65 applicable
 function and disc pairs. Separate original comparisons exercised C04528, C04005 and C04035.
@@ -2822,10 +2828,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 7199 of 7380 (97.55%) |
-| Native code bytes | 92.02% |
+| Native functions | 7257 of 7380 (98.33%) |
+| Native code bytes | 93.10% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w104 (t584 through t604, 21 routines across 65 disc variants), 2026-12-26 |
+| Last merged wave | w105 (scene, event and resource routines, 58 functions across 242 disc variants), 2026-12-26 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
