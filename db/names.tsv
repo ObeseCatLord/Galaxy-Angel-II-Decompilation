@@ -7366,3 +7366,7 @@ Libc_RaiseType_C05599	C05599	void()	lib/w_t778_types.cpp	literal; construct and 
 Libc_TypeWord_C05601	C05601	u32(u64 object)	lib/w_t778_types.cpp	literal; virtual type lookup or raise on null	zero-cycles
 Libc_CheckExceptionSpec_C05596	C05596	void(i64 count, gptr<const u32> allowed)	lib/w_t781_spec.cpp	literal; check permitted exception types and the unexpected handler replacement	zero-cycles
 Libc_EmptyExceptionSpec_C05597	C05597	void()	lib/w_t781_spec.cpp	literal; empty exception specification	zero-cycles
+C02212	C02212	void(gptr<void> self,gptr<const char> path)	game/w_t783_c02212.cpp	literal; load unit model sections and configure records, motion, shots and equipment on Mugen-1 and both Eigou discs	zero-cycles
+C01647	C01647	gptr<void>(gptr<void> self,i32 index,i32 unitKind,u64 classifierCode,gptr<const char> path,gptr<const char> searchText,i32 usePrimaryTable)	game/w_t784_c01647.cpp	literal; construct a typed unit, optionally load the model and update the selected unit table	zero-cycles
+C01644	C01644	void(gptr<void> self)	game/w_t785_c01644.cpp	literal; battle setup from cached map, weapon and unit sections	zero-cycles
+CSLGManager::vfn_2	C01686	void(gptr<void> self,f32 dt)	game/w_t786_c01686.cpp	literal; vtable name hint, dispatch state and advance timer	zero-cycles

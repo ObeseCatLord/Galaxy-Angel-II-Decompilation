@@ -133,3 +133,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w108 | 2026-12-26 | save/load, vertical blank and MPEG routines, 17 functions across 80 disc variants | 17 | Offline build and unit tests passed | 7346 | Gameplay follows the milestone schedule. |
 | w109 | 2026-12-26 | model construction, scheduling, movie and scene routines, 10 functions across 44 disc variants | 10 | Offline build and unit tests passed | 7356 | Gameplay follows the milestone schedule. |
 | w110 | 2026-12-26 | startup and exception handling, 11 functions across 55 disc variants | 11 | Offline build and unit tests passed | 7367 | Gameplay follows the milestone schedule. |
+| w111 | 2026-12-26 | unit model loading, battle setup and dispatch, 4 functions across 16 disc variants | 4 | Offline build and unit tests passed | 7371 | Gameplay follows the milestone schedule. |

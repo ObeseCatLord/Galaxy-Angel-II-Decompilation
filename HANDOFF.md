@@ -4,12 +4,12 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 111
+## In progress — wave 112
 
-Wave 110 passed offline on 2026-12-26. There are 13 functions left. The next gameplay batch is at 100%.
-Keep C03915 and dependent callers out of the next batch until the synthetic model test passes.
-Review unit and battle setup, then verify the state dispatcher across the five discs.
-The startup and exception routines passed their offline comparisons, including both nonlocal transfers.
+Wave 111 passed offline on 2026-12-26. There are 9 functions left. The next gameplay batch is at 100%.
+The five held routines are C01007, C01148, C03698, C03706 and C03915. Preserve their attempt records.
+The four remaining callers depend on these routines. C01154 depends on C01148 and C03929 depends on C03915.
+C01255 needs C03698, C03706 and C03929. C01259 depends on C01255.
 The controller hold list still serves the private comparison adapter.
 
 ## Current workflow
@@ -78,6 +78,12 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 111 adds 4 routines across 16 applicable function and disc pairs. Native and original runs
+each passed 2,178 checks. No suite stopped early or used a stand-in runtime.
+The full offline suite passed 32,116,449 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 110 adds 11 routines across 55 applicable function and disc pairs. Native and original runs
 each passed 2,290 checks. No suite stopped early or used a stand-in runtime.
@@ -2859,10 +2865,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 7367 of 7380 (99.82%) |
-| Native code bytes | 97.61% |
+| Native functions | 7371 of 7380 (99.88%) |
+| Native code bytes | 99.58% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w110 (startup and exception handling, 11 functions across 55 disc variants), 2026-12-26 |
+| Last merged wave | w111 (unit model loading, battle setup and dispatch, 4 functions across 16 disc variants), 2026-12-26 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
