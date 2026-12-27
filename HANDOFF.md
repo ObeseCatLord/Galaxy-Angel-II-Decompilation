@@ -19,6 +19,13 @@ The five-disc suite passed 32,143,503 checks. The focused suite passed 392 check
 Zettai then accepted Circle but stalled loading the map. Wave 118 restricted automatic links to
 matching kind-3 routes on adjacent floors, restored kind-4 lookup and corrected coordinates and
 link distances. All 480 focused checks passed on each side. The full suite passed 32,143,673 checks.
+Wave 118 Zettai new game reached scene 2 and completed 5,200 vsyncs. Review found 72 passes,
+26 incomplete and zero mismatches. The corrupt control caught 96 mismatches. No receipts imported.
+The saved map reached scene 2 but stalled opening an adventure script. Mugen 2 stayed on title.
+Mugen 1 and both Eigou discs reached the timer limit with no game loop. With only the original
+process entry substituted, Mugen 1 reached title and then crashed during save screen setup.
+Wave 119 restored alternate part references on Mugen 1 and Eigou 2. All 722 focused checks passed
+on each side. The full suite passed 32,143,673 checks. Recheck the Mugen 1 rendering mismatches separately.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

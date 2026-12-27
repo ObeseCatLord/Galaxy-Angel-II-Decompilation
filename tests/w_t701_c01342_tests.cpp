@@ -106,9 +106,9 @@ void run(bool guest) {
     } else if(GA2_DISC_IS(MUGEN_1)||GA2_DISC_IS(EIGOU_2)) {
         for(uint32_t i=0;i<6u;++i) {
             for(uint32_t off:{0x08u,0x20u,0x38u,0x50u}) partWasCleared(off+4u*i);
-            for(uint32_t off:{0x6cu,0x84u,0x74u,0xb4u}) partWasCleared(off+8u*i);
+            for(uint32_t off:{0x68u,0x80u,0x98u,0xb0u}) partWasCleared(off+4u*i);
         }
-        for(uint32_t i=0;i<9u;++i) partWasCleared(0xc0u+4u*i);
+        for(uint32_t i=0;i<9u;++i) partWasCleared(0xc8u+4u*i);
         for(uint32_t i=0;i<0x25u;++i) partWasCleared(0xecu+4u*i);
         partWasCleared(0x188u); partWasCleared(0x18cu); partWasCleared(0x1a0u);
     } else {

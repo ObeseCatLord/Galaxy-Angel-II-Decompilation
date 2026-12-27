@@ -29,10 +29,10 @@ constexpr PartStep701 zettaiSteps701[]={
 constexpr PartBatch701 zettaiBatches701[]={{5,0,3},{10,3,1},{41,4,1},{2,5,1},{1,6,1}};
 constexpr PartStep701 mugen1Steps701[]={
     {0x0a,1,0x08,4,0},{0x14,1,0x20,4,0},{0x1e,1,0x38,4,0},{0x64,1,0x50,4,0},
-    {0x6e,1,0x6c,8,0},{0x78,1,0x84,8,0},{0x7d,1,0x74,8,0},{0x73,1,0xb4,8,0},
-    {0x28,1,0xc0,4,0},{0x32,1,0xec,4,0},{0,1,0x180,4,0},
+    {0x6e,1,0x6c,8,0},{0x78,1,0x84,8,0},{0x7d,1,0x9c,8,0},{0x73,1,0xb4,8,0},
+    {0x28,1,0xc8,4,0},{0x32,1,0xec,4,0},{0,1,0x180,4,0},
     {0x57,0,0x188,0,0},{0x5c,1,0x18c,4,0}};
-constexpr PartBatch701 mugen1Batches701[]={{6,0,4},{6,4,4},{9,8,1},{37,9,1},{2,10,1},{1,11,1},{6,12,1}};
+constexpr PartBatch701 mugen1Batches701[]={{6,0,4},{3,4,4},{9,8,1},{37,9,1},{2,10,1},{1,11,1},{6,12,1}};
 constexpr PartStep701 mugen2Steps701[]={
     {0x0a,1,0x08,4,0},{0x0f,1,0x1c,4,0},{0x1e,1,0x30,4,0},
     {0x14,1,0x60,4,0},{0x28,1,0x6c,4,0},{0,1,0x110,4,0},{0x51,0,0x118,0,0}};
@@ -58,10 +58,10 @@ constexpr PartBatch701 eigou1Batches701[]={
     {1,0,32},{9,32,1},{1,33,2},{36,35,1},{1,36,9},{2,45,1},{1,46,1},{6,47,1}};
 constexpr PartStep701 eigou2Steps701[]={
     {0x0a,1,0x08,4,0},{0x14,1,0x20,4,0},{0x1e,1,0x38,4,0},{0x64,1,0x50,4,0},
-    {0x6e,1,0x6c,8,0},{0x78,1,0x84,8,0},{0x7d,1,0x74,8,0},{0x73,1,0xb4,8,0},
-    {0x28,1,0xc0,4,1},{0x32,1,0xec,4,1},{0,1,0x180,4,0},
+    {0x6e,1,0x6c,8,0},{0x78,1,0x84,8,0},{0x7d,1,0x9c,8,0},{0x73,1,0xb4,8,0},
+    {0x28,1,0xc8,4,1},{0x32,1,0xec,4,1},{0,1,0x180,4,0},
     {0x57,0,0x188,0,0},{0x5c,1,0x18c,4,1}};
-constexpr PartBatch701 eigou2Batches701[]={{6,0,4},{6,4,4},{9,8,1},{37,9,1},{2,10,1},{1,11,1},{6,12,1}};
+constexpr PartBatch701 eigou2Batches701[]={{6,0,4},{3,4,4},{9,8,1},{37,9,1},{2,10,1},{1,11,1},{6,12,1}};
 constexpr PartPlan701 plans701[]={
     {zettaiSteps701,zettaiBatches701,5},{mugen1Steps701,mugen1Batches701,7},
     {mugen2Steps701,mugen2Batches701,5},{eigou1Steps701,eigou1Batches701,8},
@@ -106,6 +106,17 @@ void C01342(gptr<void> self, gptr<CIdxRead> reader) {
     Cg_SetPair(gptr<void>(load<uint32_t>(obj)),second,d.pairFunction1,obj);
     const PartPlan701 &plan=plans701[GA2_DISC];
     for(uint32_t b=0;b<plan.batchCount;++b) {
+#if GA2_FAMILY_IS(B)
+        // Alternate entries reuse the even slots of each six-part group.
+        // Only the odd slots have their own part IDs.
+        if(b==1u) {
+            for(uint32_t i=0;i<3u;++i)
+                for(uint32_t first : {0x08u,0x20u,0x38u,0x50u}) {
+                    const uint32_t src=obj+first+8u*i;
+                    store<uint32_t>(src+0x60u,load<uint32_t>(src));
+                }
+        }
+#endif
         const auto &batch=plan.batches[b];
         for(uint32_t repeat=0;repeat<batch.repeat;++repeat) {
             for(uint32_t n=0;n<batch.stepCount;++n) {

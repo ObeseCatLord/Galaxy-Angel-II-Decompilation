@@ -141,3 +141,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w116 | 2026-12-27 | Forward the scene selector to the virtual factory on all discs | 0 | 2,890 native and 2,890 original checks passed with callback stack accounting. Full suite passed 32,143,263 checks. | 7380 | Final gameplay regression remains open. |
 | w117 | 2026-12-27 | Title menu confirmation and fade transitions | 0 | 392 native and 392 original checks passed. Full suite passed 32,143,503 checks. | 7380 | Final gameplay regression remains open. |
 | w118 | 2026-12-27 | Map route selection, coordinates and link distances | 0 | 480 native and 480 original checks passed. Full suite passed 32,143,673 checks. | 7380 | Final gameplay regression remains open. |
+| w119 | 2026-12-27 | Alternate save screen parts on Mugen 1 and Eigou 2 | 0 | 722 native and 722 original checks passed. Full suite passed 32,143,673 checks. | 7380 | Final gameplay regression remains open. |
