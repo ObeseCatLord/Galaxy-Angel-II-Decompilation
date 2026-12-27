@@ -138,3 +138,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w113 | 2026-12-26 | five routines for title, gallery and particle setup | 5 | Offline build and unit tests passed | 7377 | Gameplay follows the milestone schedule. |
 | w114 | 2026-12-26 | rambling and ADV startup with per-disc callback restoration | 3 | Offline build and unit tests passed | 7380 | Gameplay follows the milestone schedule. |
 | w115 | 2026-12-27 | Save/load dialog field offsets, buffer copies and descriptor imports across all five discs | 0 | 1,632 native and 1,632 original checks passed. Full suite passed 32,143,133 checks. | 7380 | Final gameplay regression remains open. |
+| w116 | 2026-12-27 | Forward the scene selector to the virtual factory on all discs | 0 | 2,890 native and 2,890 original checks passed with callback stack accounting. Full suite passed 32,143,263 checks. | 7380 | Final gameplay regression remains open. |

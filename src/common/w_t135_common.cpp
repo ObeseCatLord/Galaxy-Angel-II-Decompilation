@@ -136,7 +136,7 @@ void Common_ApplyFlagWordSkipListed_C00107(gptr<void> self, int32_t flags, gptr<
 
 // orig zettai 0x1033c8, mugen-1 0x103428, mugen-2 0x103450, eigou-1 0x103428, eigou-2 0x103428; cluster C00050
 // CSceneControl::vfn_13 (vtable slot 13, RTTI name from db/vtables.tsv). Does nothing when the 64 bit `index` is negative. Else the
-// element factory behind the object at word +0 (its vtable entry +8: halfword adjustment, function at +4) is called and returns a
+// element factory behind the object at word +0 (its vtable entry +8: halfword adjustment, function at +4) receives the scene index and returns a
 // new element; its word +0 is set to self and the pair (element, index) is appended at the end pointer (word +0x1C) of the
 // vector at +0x14 (word +0x20 is its capacity end): at the end of the capacity Common_VectorInsertAux8_C06064(self + 0x14,
 // the end pointer, the pair), else the pair is stored (one 8 byte copy) and the end pointer advances by 8 (to 8 when it was
@@ -158,8 +158,9 @@ void CSceneControl_vfn_13(gptr<void> self, int64_t index, int64_t mode, uint64_t
     const uint32_t factoryEntry = field<uint32_t>(gptr<void>(factoryObject), 0) + 8u;
     const int16_t factoryAdjust = field<int16_t>(gptr<void>(factoryEntry), 0);
     const uint32_t factory = field<uint32_t>(gptr<void>(factoryEntry), 4);
-    const uint32_t element = ::ga2::call<uint32_t(gptr<void>)>(
-        factory, gptr<void>(factoryObject + static_cast<uint32_t>(static_cast<int32_t>(factoryAdjust))));
+    // The original keeps the incoming scene index in a1 through the factory call.
+    const uint32_t element = ::ga2::call<uint32_t(gptr<void>, int64_t)>(
+        factory, gptr<void>(factoryObject + static_cast<uint32_t>(static_cast<int32_t>(factoryAdjust))), index);
     const uint32_t vector = self.addr + 0x14u;
     const uint32_t end = field<uint32_t>(self, 0x1C);
     const uint32_t capacityEnd = field<uint32_t>(self, 0x20);

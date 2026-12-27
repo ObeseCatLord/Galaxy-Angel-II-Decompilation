@@ -10,7 +10,10 @@ All 7,380 native functions are implemented. The 100% gameplay batch remains open
 traces had no game-loop iterations. Reject those traces. With checkpoint hold disabled, the Zettai run
 exposed a save/load option written into the next dialog's node table. Wave 115 corrected the five
 save/load variants and passed 1,632 checks each against native and original code and 32,143,133 full
-offline checks. Retest from the corrected revision with the pinned runtime on all five discs, including
+offline checks. The crash cleared but the all-native run stayed in scene 9. Wave 116 now forwards the
+scene index to the virtual factory. All five originals retain the index in a1 at the call. The full suite
+passed 32,143,263 checks. The original comparison accounts for the 16-byte native callout gap.
+Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each
 fixture. Keep the prior failure record. Use Luna workers in parallel for individual review tasks.

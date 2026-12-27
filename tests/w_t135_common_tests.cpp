@@ -557,6 +557,7 @@ namespace tests
             if (seen.empty())
                 return;
             GA2T_CHECK(seen[0].stub == 0u && seen[0].a0 == sx(kFactory + static_cast<uint32_t>(static_cast<int32_t>(c.adjFactory))));
+            GA2T_CHECK(seen[0].a1 == static_cast<uint64_t>(c.index));
             GA2T_CHECK(seen[0].sp == kStack - 0x40u - kCalloutGap && seen[0].peek == 0xFFFFFFFFu);
             GA2T_CHECK(get32(kElement) == kCtlSelf);
             const uint32_t pairElement = kElement, pairIndex = static_cast<uint32_t>(c.index);
