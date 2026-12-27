@@ -528,9 +528,10 @@ void C06916(gptr<void> self, gptr<const char> path)
                 const uint32_t vector = self.addr + 0x33cu;
                 const uint32_t end = ::ga2::load<uint32_t>(vector + 8u);
                 const uint32_t capacity = ::ga2::load<uint32_t>(vector + 0xcu);
+                // The branch delay slot publishes this record on both insertion paths.
+                ::ga2::store<uint32_t>(sp + 0x250u, model);
                 if (end == capacity)
                 {
-                    ::ga2::store<uint32_t>(sp + 0x250u, model);
                     C06462(::ga2::gptr<void>(vector), ::ga2::gptr<void>(end), ::ga2::gptr<const uint32_t>(sp + 0x250u));
                 }
                 else

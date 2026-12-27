@@ -213,6 +213,13 @@ release and coalescing. The first differing sound bank word corresponds
 to the saved release line. Recheck C00313 in layer 59. Focused checks
 passed 3,120 on each side, including synthetic frame and missing-resource
 cases. Full suite passed 32,153,793 checks. No receipts imported.
+Wave 149 reached scene 3 in Mugen 2. A shot kept updating a freed
+thruster and overwrote another effect's handler. The weapon loader had
+changed a type 1 record to type 2 on an append with spare capacity.
+Wave 150 restores the model pointer store in the branch delay slot.
+Growing and reserved vectors passed 384 checks on each side. Full
+suite passed 32,154,009 checks. Layer 59 C00313 first differs at
+0x008b3e40 now. No receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

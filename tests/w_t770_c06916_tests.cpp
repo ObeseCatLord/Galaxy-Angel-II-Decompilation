@@ -4,6 +4,7 @@
 #include "w_t181_support.h"
 #include "w_t44_idx_env.h"
 #include "w_t157_support.h"
+#include "w_t295_data_support.h"
 
 #if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
 GA2_BEGIN_DISC_NS
@@ -12,7 +13,7 @@ namespace {
 using namespace ::t115test;
 using ::ga2::gptr;
 
-void missingModelIndex(bool guest, uint32_t kind)
+void modelIndex(bool guest, uint32_t kind, bool weapons, bool reserved)
 {
     Env env;
     GA2T_CHECK(env.ok);
@@ -31,6 +32,22 @@ void missingModelIndex(bool guest, uint32_t kind)
     std::memset(mem(obj), 0, 0x1000u);
     std::memset(mem(words), 0xab, 16u);
     std::strcpy(reinterpret_cast<char *>(mem(path)), "ga2_missing_770.idx");
+    if (weapons) {
+        t295test::namedFile();
+        strtodenv::seedDivisionTables();
+        std::strcpy(reinterpret_cast<char *>(mem(path)), "map");
+        constexpr uint32_t outer = GA2_DISC_IS(ZETTAI) ? 0x2e18a8u : 0x2e3548u;
+        std::strcpy(reinterpret_cast<char *>(mem(outer)), "list");
+        std::strcpy(reinterpret_cast<char *>(mem(outer + 16u)), "types");
+        constexpr char idx[] = "[list]\n#0=map\n[types]\n#0=1\n#1=1\n#2=1\n#3=2\n";
+        std::memcpy(mem(t295test::source), idx, sizeof(idx));
+        put32(t295test::entry + 8u, sizeof(idx)-1u);
+        if (reserved) {
+            put32(obj+0x340u, 0x946000u);
+            put32(obj+0x344u, 0x946000u);
+            put32(obj+0x348u, 0x946010u);
+        }
+    }
     put32(obj + 0x168u, kind);
     const uint32_t selected = obj + (kind == 10u ? 0x650u : 0x628u);
     vtableSlot(selected, vt, 0x10u, 4, stubAddress(0));
@@ -41,6 +58,17 @@ void missingModelIndex(bool guest, uint32_t kind)
     stubs().results[1] = {words, words + 4u, words + 8u, words + 12u};
     const uint32_t sp = get(env.ctx, 29u);
     invoke<&C06916>(env, guest, entry, gptr<void>(obj), gptr<const char>(path));
+    if (weapons) {
+        const uint32_t begin = get32(obj+0x340u);
+        GA2T_CHECK(begin && get32(obj+0x344u) == begin+16u);
+        if (begin && get32(obj+0x344u) == begin+16u) {
+            for (unsigned i=0; i<4; ++i) {
+                const uint32_t item = get32(begin+4u*i);
+                GA2T_CHECK(item && get32(item) == (i==3 ? 2u : 1u));
+            }
+            GA2T_CHECK(get32(sp-0x400u+0x250u) == get32(begin+12u));
+        }
+    }
     GA2T_CHECK(get32(obj + 0x624u) == selected);
     GA2T_CHECK(get32(selected + 0x58u) == (kind == 10u ? obj : 0u));
     const auto &calls = stubs().seen;
@@ -64,7 +92,10 @@ int runW770C06916()
     const int before = ::ga2test::counters().failures;
     for (bool guest : {false, true})
         for (uint32_t kind : {0u, 10u})
-            missingModelIndex(guest, kind);
+            modelIndex(guest, kind, false, false);
+    for (bool guest : {false,true})
+        for (bool reserved : {false,true})
+            modelIndex(guest, 0u, true, reserved);
     return ::ga2test::counters().failures - before;
 }
 GA2T_REGISTER(runW770C06916);
