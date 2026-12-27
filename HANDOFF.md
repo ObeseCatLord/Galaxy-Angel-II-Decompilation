@@ -4,18 +4,18 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 110
+## In progress — wave 111
 
-Wave 109 passed offline on 2026-12-26. There are 24 functions left. The next gameplay batch is at 100%.
+Wave 110 passed offline on 2026-12-26. There are 13 functions left. The next gameplay batch is at 100%.
 Keep C03915 and dependent callers out of the next batch until the synthetic model test passes.
-Review the startup and exception-handling tests across all five discs.
-Two nonlocal transfers C05539 and C05540 remain open.
+Review unit and battle setup, then verify the state dispatcher across the five discs.
+The startup and exception routines passed their offline comparisons, including both nonlocal transfers.
 The controller hold list still serves the private comparison adapter.
 
 ## Current workflow
 
 Follow docs/MILESTONES.md. This schedule supersedes earlier instructions to run gameplay before
-each merge. Use six GPT-6 Luna workers for parallel translation and offline testing. Use coord/implementation.sh
+each merge. Use six GPT-6.2 Sol workers for parallel translation and offline testing. Use coord/implementation.sh
 for ordinary source waves and coord/milestone.sh for live verification at 50%, 75% and 100%.
 Keep the sealed low-level harness unchanged. Do not launch legacy gameplay queues between milestones.
 The main measure is merged native functions. Preserve all gaps until valid L1 evidence is reviewed.
@@ -78,6 +78,13 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 110 adds 11 routines across 55 applicable function and disc pairs. Native and original runs
+each passed 2,290 checks. No suite stopped early or used a stand-in runtime.
+The exception cases check the restored context at the synthetic return address.
+The full offline suite passed 32,114,271 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 109 adds 10 routines across 44 applicable function and disc pairs. Native and original runs
 each passed 3,486 checks. No suite stopped early or used a stand-in runtime.
@@ -2852,10 +2859,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 7356 of 7380 (99.67%) |
-| Native code bytes | 97.46% |
+| Native functions | 7367 of 7380 (99.82%) |
+| Native code bytes | 97.61% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w109 (model construction, scheduling, movie and scene routines, 10 functions across 44 disc variants), 2026-12-26 |
+| Last merged wave | w110 (startup and exception handling, 11 functions across 55 disc variants), 2026-12-26 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)

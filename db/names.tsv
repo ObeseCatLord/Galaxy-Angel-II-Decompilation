@@ -7355,3 +7355,14 @@ CScene_Adv::vfn_3	C01256	void(gptr<void> self)	game/w_t768_c01256.cpp	literal; s
 C06916	C06916	void(gptr<void> self, gptr<const char> path)	game/w_t770_c06916.cpp	literal; model and weapon configuration on Zettai and Mugen-2	zero-cycles
 C06803	C06803	gptr<void>(gptr<void> self, i32 index, gptr<const char> modelPath, gptr<const char> assetPath, u32 slotKind)	game/w_t771_c06803.cpp	literal; constructs indexed unit object and installs it in the selected slot	zero-cycles
 CEnemyUnitModel::vfn_2	C02332	void(gptr<void> self, gptr<const char> path)	game/w_t765_c02332.cpp	literal; CEnemyUnitModel vtable slot 2, model hierarchy, bounds, shot and animation setup	zero-cycles
+Common_RunGame_C00003	C00003	void(i64 argc, gptr<void> argv)	common/w_t772_c00003.cpp	literal; initialise the heap, pool, thread priority, framework and scene and service the frame loop	zero-cycles
+Common_ProcessEntry_C00001	C00001	void()	common/w_t773_c00001.cpp	literal; process entry, BSS clearing, main-thread and heap setup and transfer to game startup	zero-cycles
+Libc_SjThrow_C05528	C05528	void()	lib/w_t774_sj.cpp	literal; __sjthrow, unwind cleanup records and transfer to the saved EE context	zero-cycles
+Libc_SjPopAndThrow_C05529	C05529	void()	lib/w_t774_sj.cpp	literal; __sjpopnthrow, pop the current cleanup frame before throwing	zero-cycles
+Libc_Throw_C05539	C05539	void()	lib/w_t776_unwind.cpp	literal; __throw, unwind the EE context and enter the selected handler	zero-cycles
+Libc_Rethrow_C05540	C05540	void(u32 cursor)	lib/w_t776_unwind.cpp	literal; __rethrow, install the exception-table cursor before unwinding	zero-cycles
+Libc_RaiseType_C05598	C05598	void()	lib/w_t778_types.cpp	literal; construct and throw the exception with type descriptor C06656	zero-cycles
+Libc_RaiseType_C05599	C05599	void()	lib/w_t778_types.cpp	literal; construct and throw the exception with type descriptor C06659	zero-cycles
+Libc_TypeWord_C05601	C05601	u32(u64 object)	lib/w_t778_types.cpp	literal; virtual type lookup or raise on null	zero-cycles
+Libc_CheckExceptionSpec_C05596	C05596	void(i64 count, gptr<const u32> allowed)	lib/w_t781_spec.cpp	literal; check permitted exception types and the unexpected handler replacement	zero-cycles
+Libc_EmptyExceptionSpec_C05597	C05597	void()	lib/w_t781_spec.cpp	literal; empty exception specification	zero-cycles
