@@ -7371,3 +7371,8 @@ C01647	C01647	gptr<void>(gptr<void> self,i32 index,i32 unitKind,u64 classifierCo
 C01644	C01644	void(gptr<void> self)	game/w_t785_c01644.cpp	literal; battle setup from cached map, weapon and unit sections	zero-cycles
 CSLGManager::vfn_2	C01686	void(gptr<void> self,f32 dt)	game/w_t786_c01686.cpp	literal; vtable name hint, dispatch state and advance timer	zero-cycles
 Game_LoadRamblingRenderFloorRecords_C03915	C03915	void(gptr<void> self, u32 mode)	game/w_t627_c03915.cpp	cleaned; four floor records, linked transforms, texture data and transient reset
+C03698	C03698	void(gptr<void>, u32, u32)	game/w_t692_c03698.cpp	literal; mode is used only on Eigou 2
+CScene_Title::vfn_1	C01007	void(gptr<void> self, i32 mode)	game/w_t700_c01007.cpp	literal; name hint from C01007 dossier vtable
+C03706	C03706	void(gptr<void> self, gptr<void> manager)	game/w_t724_c03706.cpp	literal; constructs the advanced event-mode owner and its resource objects
+C01148	C01148	void(gptr<void>, i64)	game/w_t727_c01148.cpp	cleaned; initializes omake save/load pages and processes selected mode
+CScene_Omake_vfn_1	C01154	void(gptr<void> self, i64 mode)	game/w_t740_c01154.cpp	literal; constructs two task-base entries, dispatches C01148 with the full signed mode register, initializes the global fade, and on Eigou-2 initializes and marks the scene singleton

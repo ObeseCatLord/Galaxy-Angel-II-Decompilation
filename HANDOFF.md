@@ -4,11 +4,14 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 113
+## In progress — wave 114
 
-Wave 112 passed offline on 2026-12-26. There are 8 functions left. The next gameplay batch is at 100%.
-Preserve the attempt records for C01007, C01148, C03698, C03706 and C03915. C03915 passed in wave 112.
-C01154 depends on C01148. C01255 needs C03698, C03706 and C03929. C01259 depends on C01255.
+Wave 113 passed offline on 2026-12-26. There are 3 functions left. The next gameplay batch is at 100%.
+C03929 passed in isolated processes but reached the attempt limit. Hold for user approval before another attempt.
+In a combined process, Zettai's four display callbacks persist in the global function table, leaving the other
+discs' packet headers unwritten. Scope the fixture's registrations to its own test and restore the previous
+functions afterward. Preserve the packet checks and run both combined and isolated comparisons.
+C01255 waits for C03929 and C01259 waits for C01255. Preserve all earlier attempt records.
 The controller hold list still serves the private comparison adapter.
 
 ## Current workflow
@@ -77,6 +80,13 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 113 adds C01007, C01148, C01154, C03698 and C03706 for the title, gallery and particle systems.
+Native and original runs each passed 10,112 checks across 25 function and disc pairs. No suite stopped early
+or used a stand-in runtime. The saved fixture inventory had no entries for these five functions.
+The full offline suite passed 32,127,371 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 112 adds the C03915 floor loader and corrects C03336's resource allocation to prevent a
 112-byte overrun on Zettai and Mugen 2. Native and original runs each passed 3,206 checks across
@@ -2871,10 +2881,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 7372 of 7380 (99.89%) |
-| Native code bytes | 99.61% |
+| Native functions | 7377 of 7380 (99.96%) |
+| Native code bytes | 99.86% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w112 (rambling floor record loader and ADV resource array correction on Zettai and Mugen 2), 2026-12-26 |
+| Last merged wave | w113 (five routines for title, gallery and particle setup), 2026-12-26 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
