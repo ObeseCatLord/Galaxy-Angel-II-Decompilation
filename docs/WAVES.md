@@ -165,3 +165,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w140 | 2026-12-27 | Scene selection, model owner and unit actions | 0 | 1,048 native and 1,048 original checks passed. Full suite passed 32,150,131 checks. | 7380 | Final gameplay regression remains open. |
 | w141 | 2026-12-27 | Screen projection and pending unit timers | 0 | 669 native and 669 original checks passed. Full suite passed 32,150,199 checks. | 7380 | Final gameplay regression remains open. |
 | w142 | 2026-12-27 | Controller mask and directional repeat | 0 | 280 native and 280 original checks passed. Full suite passed 32,150,269 checks. | 7380 | Final gameplay regression remains open. |
+| w143 | 2026-12-27 | Mugen 2 scene callbacks | 0 | 166 native and 166 original checks passed. Full suite passed 32,150,289 checks. | 7380 | Final gameplay regression remains open. |

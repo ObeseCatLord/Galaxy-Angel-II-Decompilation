@@ -171,6 +171,12 @@ sound bank template copied from the guest stack. Keep that comparison open.
 Wave 142 combines pad masks and advances directional repeat using elapsed
 frames, the correct threshold table and per-port phase index. All 280 checks
 passed on each side. Full suite passed 32,150,269 checks. No receipts imported.
+Wave 142 Mugen 2 all-native aborted at 185 seconds on a sprite callback.
+Wave 143 resolves both C01276 callbacks from registered delegate addresses.
+Mugen 2 uses 0x288218 and 0x288290. The original addiu sign-extends the
+low half of each address. All 166 focused checks passed on each side.
+Full suite passed 32,150,289 checks. The selected part can be absent in the synthetic
+fixture, so verify the sprite callback in gameplay. No receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

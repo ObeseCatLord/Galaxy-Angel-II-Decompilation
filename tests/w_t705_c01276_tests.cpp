@@ -89,6 +89,14 @@ void run(bool guest){
     for(uint32_t i=0;i<(GA2_FAMILY_IS(A)?5u:6u);++i)
         GA2T_CHECK(get32(self+indexOff[GA2_DISC]+4u*i)==31u+i);
     GA2T_CHECK(get32(self+sortedOff[GA2_DISC]-4u)==0u&&get32(self+sortedOff[GA2_DISC])!=0u);
+    const uint32_t sorted=get32(self+sortedOff[GA2_DISC]);
+    GA2T_CHECK(get32(sorted+0x78u)==kAddr_Game_CallStaticDelegate_C06286);
+    GA2T_CHECK(get32(sorted+0x7cu)==self);
+    const uint32_t part=get32(self+0x54u);
+    if(part) {
+        GA2T_CHECK(get32(part+0x78u)==kAddr_Game_CallStaticDelegateShifted_C06287);
+        GA2T_CHECK(get32(part+0x7cu)==self);
+    }
     const uint32_t taskOffset[5]={0xe34u,0xe68u,0xe34u,0x96cu,0xe68u};GA2T_CHECK(get32(self+taskOffset[GA2_DISC])!=0u);
     GA2T_CHECK(get(env.ctx,29u)==sp&&get(env.ctx,31u)==kReturn&&env.preserved());
 }
