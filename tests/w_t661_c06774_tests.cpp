@@ -35,7 +35,7 @@ void addSection(std::string &out,const std::string &name,const std::vector<std::
  out+="["+name+"]\n";for(uint32_t i=0;i<values.size();++i)out+="#"+std::to_string(i)+"="+values[i]+"\n";
  if(!extraKey.empty())out+=extraKey+"="+extraValue+"\n";
 }
-void seedNamedIdx(){
+void seedNamedIdx(bool cached){
  strtodenv::seedDivisionTables();
  std::strcpy(reinterpret_cast<char*>(mem(kIndexPath)),"groups.idx");
  std::strcpy(reinterpret_cast<char*>(mem(kFormat)),"G%d_%d");
@@ -52,9 +52,14 @@ void seedNamedIdx(){
  std::string contents;
  addSection(contents,common,{"/synthetic/base0.agi","/synthetic/base1.agi"});
  addSection(contents,heart,{"/synthetic/heart0.agi","/synthetic/heart1.agi","/synthetic/heart2.agi","/synthetic/heart3.agi","/synthetic/heart4.agi"});
- // Group ID 2 is deliberately absent; the listing stores a null group when this lookup misses.
+ // A cached texture creates a non-null group with no matching child keys.
+ if(cached){
+  addSection(contents,groupP,{"unused","unused","base0.bin"});
+  addSection(contents,groupH,{"unused","unused","base0.bin"});
+ } else {
  addSection(contents,groupP,{"/synthetic/plain0.unsupported","/synthetic/plain1.unsupported"});
  addSection(contents,groupH,{"/synthetic/heartGroup0.unsupported","/synthetic/heartGroup1.unsupported"});
+ }
  for(int32_t id:{7,9})for(int32_t variant=0;variant<4;++variant){
   char section[96];std::snprintf(section,sizeof(section),format.c_str(),id,variant);
   addSection(contents,section,{"/synthetic/tex0.agi","/synthetic/tex1.agi","/synthetic/tex2.agi","/synthetic/tex3.agi"},alt,"/synthetic/tex4.agi");
@@ -79,14 +84,23 @@ void seedAxlNodes(){
   std::memcpy(mem(node+0x34u),names[i],std::strlen(names[i])+1u);
  }
 }
-void runCase(bool guest,bool heart){
+void runCase(bool guest,bool heart,bool cached){
  Env env;GA2T_CHECK(env.ok);if(!env.ok)return;clearArena();
 #ifdef runNative
  ::origcheck::readOnlyData();
 #endif
  env.prepare();t44idx::setupLibc();t181test::seedDefaultHeap();t157test::seedStdio();
- seedNamedIdx();seedAxlNodes();
- std::memset(mem(kObject),0,0x400u);put32(kIds,7u);put32(kIds+4u,9u);
+ seedNamedIdx(cached);seedAxlNodes();
+ constexpr uint32_t node=0x00964000u;
+ if(cached){
+  std::strcpy(reinterpret_cast<char*>(mem(GA2_DISC==0?0x2da2e0u:0x2dbe60u)),".bin");
+  AxlFixedMemPool_Init(gptr<void>(kC00546Manager[GA2_DISC]+8u),node,0x80u,0x80u);
+  put32(kManager,kManager);put32(kManager+4u,kManager);
+ }
+ std::memset(mem(kObject),0,0x400u);
+ std::memset(mem(kObject+0x13cu),0xcd,0x400u-0x13cu);
+ if(cached)std::memset(mem(kObject+0xbcu),0xcd,0x50u);
+ put32(kIds,7u);put32(kIds+4u,9u);
  put32(kVariants,2u);put32(kVariants+4u,3u);put32(kC00546Manager[GA2_DISC],kManager);
  const auto oldSp=get(env.ctx,29u);const auto oldRa=get(env.ctx,31u);
  invoke<&Game_LoadGroupReferences_C06774>(env,guest,kEntry,gptr<void>(kObject),gptr<void>(kManager),0x1234u,
@@ -96,7 +110,15 @@ void runCase(bool guest,bool heart){
  GA2T_CHECK(load<uint32_t>(kObject+0x54u)==7u&&load<uint32_t>(kObject+0x58u)==9u);
  GA2T_CHECK(load<uint32_t>(kObject+0xa4u)==0u&&load<uint32_t>(kObject+0xacu)==3u);
  GA2T_CHECK(load<uint32_t>(kObject+0x134u)!=0u&&load<uint32_t>(kObject+0x138u)!=0u);
- GA2T_CHECK(load<uint32_t>(kObject+0xb8u)==0u);
+ GA2T_CHECK(load<uint32_t>(kObject+0xb8u)==(cached?node:0u));
+ if(cached)for(uint32_t off=0xbcu;off<0x10cu;off+=4u)
+  GA2T_CHECK(load<uint32_t>(kObject+off)==0u);
+ for(uint32_t i=0;i<5u;++i){
+  const auto resource=load<uint32_t>(kObject+0x13cu+4u*i);
+  GA2T_CHECK(heart ? (resource!=0u && resource!=0xcdcdcdcdu) : resource==0u);
+ }
+ for(uint32_t off=0x150u;off<0x400u;off+=4u)
+  GA2T_CHECK(load<uint32_t>(kObject+off)==0xcdcdcdcdu);
  for(uint32_t i=0;i<2u;++i){const uint32_t table0=load<uint32_t>(kObject+0x10cu+8u*i);GA2T_CHECK(table0!=0u);
   if(table0)for(uint32_t j=0;j<5u;++j)GA2T_CHECK(load<uint32_t>(table0+4u*j)!=0u);
   const uint32_t table1=load<uint32_t>(kObject+0x110u+8u*i);
@@ -109,6 +131,6 @@ void runCase(bool guest,bool heart){
  GA2T_CHECK(get64(frame+0x158u)==kReturn);
 }
 }}
-namespace tests {int runW661C06774(){const int before=::ga2test::counters().failures;for(bool guest:{false,true}){runCase(guest,false);runCase(guest,true);}return ::ga2test::counters().failures-before;}GA2T_REGISTER(runW661C06774);}
+namespace tests {int runW661C06774(){const int before=::ga2test::counters().failures;for(bool guest:{false,true})for(bool cached:{false,true}){runCase(guest,false,cached);runCase(guest,true,cached);}return ::ga2test::counters().failures-before;}GA2T_REGISTER(runW661C06774);}
 #endif
 GA2_END_DISC_NS

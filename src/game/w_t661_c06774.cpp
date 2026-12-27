@@ -11,7 +11,7 @@ using ::ga2::store;
 namespace {
 struct C06774Data { uint32_t indexPath, sectionBase, format, prefix, altKey, groupHeart, groupPlain, bindA, bindB; };
 #if GA2_DISC_IS(MUGEN_2)
-constexpr C06774Data data{0x2e08c0u,0x2bea9cu,0x2e08b0u,0x2bea98u,0x2beaacu,0x2beaa8u,0x2beaa4u,0x167308u,0x167350u};
+constexpr C06774Data data{0x2e08c0u,0x2bea9cu,0x2e08b0u,0x2bea98u,0x2beaacu,0x2beaa8u,0x2beaa4u,0x158da0u,0x158de8u};
 #else
 constexpr C06774Data data{0x2dec18u,0x2bcf80u,0x2dec08u,0x2bcf7cu,0x2bcf90u,0x2bcf8cu,0x2bcf88u,0x157308u,0x157350u};
 #endif
@@ -59,12 +59,12 @@ void Game_LoadGroupReferences_C06774(gptr<void> self, gptr<void> manager, uint32
     CIdxRead_CloseSection(reader);
 
     if(heart==0u) {
-        for(int32_t i=0;i<5;++i) store<uint32_t>(obj+0x140u+4u*static_cast<uint32_t>(i),0u);
+        for(int32_t i=0;i<5;++i) store<uint32_t>(obj+0x13cu+4u*static_cast<uint32_t>(i),0u);
     } else {
         (void)CIdxRead_OpenSection(reader,stringC06774(data.sectionBase+4u));
         for(int32_t i=0;i<5;++i) {
             const auto path=CIdxRead_GetStrPtrFromIdx(reader,i,gptr<const char>(0u));
-            store<uint32_t>(obj+0x130u+4u*static_cast<uint32_t>(i),C00191(path,load<uint32_t>(data.prefix)).addr);
+            store<uint32_t>(obj+0x13cu+4u*static_cast<uint32_t>(i),C00191(path,load<uint32_t>(data.prefix)).addr);
         }
         CIdxRead_CloseSection(reader);
     }
@@ -74,10 +74,10 @@ void Game_LoadGroupReferences_C06774(gptr<void> self, gptr<void> manager, uint32
         const uint32_t id=load<uint32_t>(obj+0x54u+4u*static_cast<uint32_t>(i));
         if(heart==0u) {
             const uint32_t variant=variants.addr?load<uint32_t>(variants.addr+4u*static_cast<uint32_t>(i)):0u;
-            (void)Libc_sprintf_C05663(gptr<char>(sp+0x20u),gptr<const char>(data.format),
+            (void)Libc_sprintf_C05663(gptr<char>(sp+0x40u),gptr<const char>(data.format),
                 signedC06774(id),signedC06774(variant),0u,0u,0u,0u,0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);
             uint32_t table=0u;
-            if(CIdxRead_OpenSection(reader,gptr<const char>(sp+0x20u))) {
+            if(CIdxRead_OpenSection(reader,gptr<const char>(sp+0x40u))) {
                 table=C00059(0x14u).addr;
                 for(int32_t k=0;k<4;++k) {
                     const auto path=CIdxRead_GetStrPtrFromIdx(reader,k,gptr<const char>(0u));
@@ -105,7 +105,6 @@ void Game_LoadGroupReferences_C06774(gptr<void> self, gptr<void> manager, uint32
             }
         }
     }
-    CIdxRead_CloseSection(reader);
     uint32_t group=0u;
     (void)CIdxRead_OpenSection(reader,stringC06774(heart?data.groupHeart:data.groupPlain));
     const auto groupName=CIdxRead_GetStrPtrFromIdx(reader,count,gptr<const char>(0u));
@@ -117,20 +116,18 @@ void Game_LoadGroupReferences_C06774(gptr<void> self, gptr<void> manager, uint32
     store<uint32_t>(obj+0xb8u,group);
     CIdxRead_CloseSection(reader);
     if(group) {
-        constexpr uint32_t offsets[]={0x1fc,0x1ac,0x1d4,0x224,0x24c,0x274,0x29c,0x2c4,0x2ec,0x314,0x33c};
-        constexpr int32_t keys[]={0,20,10,30,40,50,60,140,150,160,70};
+        // Five slots share the selection mask. Only heart mode has a fourth part.
+        const gptr<void> root(group);
         for(int32_t i=0;i<5;++i) {
-            for(uint32_t j=0;j<11u;++j) {
-                const auto part=Cg_FindPart(manager,gptr<void>(group),keys[j]+i);
-                store<uint32_t>(obj+offsets[j]+4u*static_cast<uint32_t>(i),part.addr);
-            }
-            const uint32_t binds[]={0x24cu,0x274u,0x29cu,0x33cu,0x1acu,0x1d4u};
-            const uint32_t targets[]={0xccu,0xf4u,0x11cu,0x144u,0x19cu,0x19cu};
-            const uint32_t funcs[]={data.bindA,data.bindA,data.bindA,data.bindB,data.bindA,data.bindA};
-            for(uint32_t j=0;j<6u;++j) {
-                const uint32_t part=load<uint32_t>(obj+binds[j]+4u*static_cast<uint32_t>(i));
-                if(part) Cg_SetPair(manager,gptr<void>(part),funcs[j],obj+targets[j]+(j<4u?4u*static_cast<uint32_t>(i):0u));
-            }
+            const uint32_t off=obj+4u*static_cast<uint32_t>(i);
+            store<uint32_t>(off+0xe4u,Cg_FindPart(manager,root,i).addr);
+            const auto first=Cg_FindPart(manager,root,i+10);
+            store<uint32_t>(off+0xbcu,first.addr);
+            const auto second=Cg_FindPart(manager,root,i+5);
+            store<uint32_t>(off+0xd0u,second.addr);
+            store<uint32_t>(off+0xf8u,heart?Cg_FindPart(manager,root,i+15).addr:0u);
+            Cg_SetPair(manager,first,data.bindA,obj+0xacu);
+            Cg_SetPair(manager,second,data.bindB,obj+0xacu);
         }
     }
     Game_UpdateGroupReferences_C06775(self);

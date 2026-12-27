@@ -194,6 +194,11 @@ name index, stage section and six lines on family A and corrects family B
 section selection and variant lookup. All 300 focused checks passed on
 each side with empty readers. Full suite passed 32,150,454 checks.
 Retest with real stage data. No receipts imported.
+Wave 146 Mugen 2 reached scene 11. The first group reference still held
+0xcdcdcdcd. Wave 147 restores the five-slot layout, heart resources and
+sprite callbacks for Mugen 2 and Zettai. Missing group and cached texture
+cases passed 3,584 checks on each side. Full suite passed 32,153,742 checks.
+Exercise populated parts in battle. No receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each
