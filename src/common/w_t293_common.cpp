@@ -2,6 +2,7 @@
 #include "common/w_t114_frame.h"
 #include <cstring>
 #include "ga2gen.h"
+#include "ga2/data_addr_wave_t237.h"
 GA2_BEGIN_DISC_NS
 using ::ga2::gptr;
 using ::ga2::load;
@@ -25,7 +26,6 @@ uint32_t round293(uint32_t n)
 constexpr uint32_t heaps293[]{0x2b6420u, 0x2d2920u, 0x2b7f20u, 0x2e09a0u, 0x2d39a0u};
 constexpr uint32_t files293[]{0x2dbcd8u, 0x2f84e8u, 0x2dd858u, 0x306768u, 0x2f95e8u};
 constexpr uint32_t tables293[]{0x4e90f8u, 0x506c78u, 0x4ead78u, 0x5154f8u, 0x5080f8u};
-constexpr uint32_t handles293[]{0x4e88a8u, 0x506428u, 0x4ea528u, 0x514ca8u, 0x5078a8u};
 constexpr uint32_t allocNames293[]{0x2da1b8u, 0x2f69c8u, 0x2dbd38u, 0x304c48u, 0x2f7ac8u};
 constexpr uint32_t cacheNames293[]{0x2dbcc8u, 0x2f84d8u, 0x2dd848u, 0x306758u, 0x2f95d8u};
 constexpr uint32_t loadNames293[]{0x2d9608u, 0x2f5e18u, 0x2db188u, 0x304098u, 0x2f6f18u};
@@ -59,7 +59,7 @@ int64_t Common_ReadWholePath_C00150(gptr<const char> path, gptr<void> buffer, in
     }
     bool cached = false;
     for (uint32_t i = 0; i < 16u; ++i)
-        if (load<uint32_t>(handles293[GA2_DISC] + i * 0x84u) == static_cast<uint32_t>(handle))
+        if (load<uint32_t>(kData_Table_MsNames_t237 + 0x80u + i * 0x84u) == static_cast<uint32_t>(handle))
         {
             cached = true;
             break;

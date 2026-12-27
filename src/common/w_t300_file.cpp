@@ -1,5 +1,6 @@
 // Wave 74: path reads, cached index replacement and scream bank loading.
 #include "ga2gen.h"
+#include "ga2/data_addr_wave_t237.h"
 #include "common/w_t114_frame.h"
 #include "runtime/ga2_abi.h"
 
@@ -24,7 +25,6 @@ namespace
     constexpr uint32_t heaps300[]{0x2b6420u,0x2d2920u,0x2b7f20u,0x2e09a0u,0x2d39a0u};
     constexpr uint32_t hook300[]{0x2b64d0u,0x2d29d0u,0x2b7fd0u,0x2e0a50u,0x2d3a50u};
     constexpr uint32_t ms300[]{0x2b64d8u,0x2d29d8u,0x2b7fd8u,0x2e0a58u,0x2d3a58u};
-    constexpr uint32_t handles300[]{0x4e88a8u,0x506428u,0x4ea528u,0x514ca8u,0x5078a8u};
     constexpr uint32_t files300[]{0x2d89f8u,0x2f5208u,0x2da578u,0x303488u,0x2f6308u};
     constexpr uint32_t names300[]{0x2d89e8u,0x2f51f8u,0x2da568u,0x303478u,0x2f62f8u};
     constexpr uint32_t bankFile300[]{0x2dbdd0u,0x2f85e0u,0x2dd950u,0x306860u,0x2f96e0u};
@@ -34,7 +34,7 @@ namespace
     bool listed300(uint32_t h)
     {
         for (uint32_t i=0;i<16u;++i)
-            if (load<uint32_t>(handles300[GA2_DISC]+i*0x84u)==h) return true;
+            if (load<uint32_t>(kData_Table_MsNames_t237 + 0x80u+i*0x84u)==h) return true;
         return false;
     }
 }

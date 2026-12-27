@@ -1,5 +1,7 @@
 // t302: synthetic cache entries and packed image rejection paths.
 #include "ga2gen.h"
+#include "ga2/data_addr_wave_t237.h"
+#include "ga2/data_addr_wave_t205.h"
 #include "ga2/data_addr_n5_a.h"
 #include "ga2/data_addr_n5_b.h"
 #include "ga2/data_addr_n6_a.h"
@@ -140,6 +142,36 @@ void paths302(Env &env,bool guest)
     GA2T_CHECK(invoke<&C00152>(env,guest,kAddr_C00152,gptr<const char>(name))==1u);
     GA2T_CHECK(env.preserved());
 }
+// Zero-length reads exercise the cached handle's lifetime without issuing device I/O.
+void retained302(Env &env,bool guest)
+{
+    for(uint32_t slot : {0u,15u}) {
+        reset302(env); heap302();
+        put32(kData_Obj_CacheHeap_t174,kData_Heap_t181);
+        put32(kData_Obj_CacheHeap_t174+4u,0u); put32(kData_Obj_CacheHeap_t174+8u,0u);
+        put32(kData_Word_TextFd_t205,0xffffffffu);
+        put32(kData_GlobalObjectPtr,0u);
+        put32(kData_Flag1CC,0xffffffffu); put32(kData_Flag1D0,0xffffffffu);
+        constexpr uint32_t handle=0x20000u;
+        const uint32_t record=kData_Table_MsNames_t237+slot*0x84u;
+        std::memset(mem(kData_Table_MsNames_t237),0,16u*0x84u);
+        std::memcpy(mem(record),"entry",6u); put32(record+0x80u,handle);
+        put32(kData_MsFileBlock_7f6400+0x1a8u,data); put32(kData_MsFileBlock_7f6400+0x1acu,1u);
+        put32(data+0x80u,1u); put32(data+0x84u,handle);
+        put32(kData_PathTableBase,entry); put32(kData_PathTableCount,1u);
+        put32(entry,0u); put32(entry+4u,name); put32(entry+8u,name);
+        put32(entry+12u,0u); put32(entry+16u,0u); put32(entry+20u,0u);
+        const auto file=gptr<const char>(name);
+        GA2T_CHECK(invoke<&Common_ReadWholePath_C00150>(env,guest,kAddr_Common_ReadWholePath_C00150,
+            file,gptr<void>(sorted),0ll)==0u);
+        GA2T_CHECK(get32(data+0x80u)==1u && get32(data+0x84u)==handle);
+        GA2T_CHECK(invoke<&Common_ReadPath_C00151>(env,guest,kAddr_Common_ReadPath_C00151,
+            file,gptr<void>(sorted),0ll)==0u);
+        GA2T_CHECK(get32(data+0x80u)==1u && get32(data+0x84u)==handle);
+        GA2T_CHECK(invoke<&C00152>(env,guest,kAddr_C00152,file)==1u);
+        GA2T_CHECK(get32(data+0x80u)==1u && get32(data+0x84u)==handle);
+    }
+}
 void read302(Env &env,bool guest)
 {
     reset302(env); named302(); heap302();
@@ -164,7 +196,7 @@ int runW302Common()
     for(bool guest : {false,true}) {
         cache302(env,guest,false); cache302(env,guest,true);
         missing302(env,guest); resolved302(env,guest,false); resolved302(env,guest,true);
-        paths302(env,guest); read302(env,guest);
+        paths302(env,guest); read302(env,guest); retained302(env,guest);
     }
     return ::ga2test::counters().failures-before;
 }

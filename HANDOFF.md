@@ -65,6 +65,11 @@ terminated with no credit. A diagnostic traced the condition vector cleanup loop
 using stale a0 rather than the list supplied by C03930. Wave 127 initializes the supplied
 list and tests the direct and guest paths on dirty storage. All 564 focused checks passed
 on both sides. Full suite passed 32,144,672 checks.
+Wave 127 Mugen 2 entered scene 2 and stalled on a stale file handle. The measured run
+was terminated with no credit. A diagnostic showed C00151 closing a cached file, then
+the next read reusing the closed handle. Wave 128 checks the handle at offset 0x80 of
+each filename record in C00150, C00151 and C00152. First and last cache slots tested.
+All 495 focused checks passed on both sides. Full suite passed 32,144,792 checks.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

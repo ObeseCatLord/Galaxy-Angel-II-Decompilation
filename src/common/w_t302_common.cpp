@@ -1,5 +1,6 @@
 // t302: file cache loading and packed image loading.
 #include "ga2gen.h"
+#include "ga2/data_addr_wave_t237.h"
 #include "common/w_t114_frame.h"
 #include "runtime/ga2_abi.h"
 #include <cstring>
@@ -15,7 +16,6 @@ constexpr uint32_t files302[]={0x2dbcd8u,0x2f84e8u,0x2dd858u,0x306768u,0x2f95e8u
 constexpr uint32_t pack302[]={0x2d8ed0u,0x2f56e0u,0x2daa50u,0x303960u,0x2f67e0u};
 constexpr uint32_t slot302[]={0x2b650cu,0x2d2a0cu,0x2b800cu,0x2e0a8cu,0x2d3a8cu};
 constexpr uint32_t callback302[]={0x128e70u,0x1296e8u,0x129530u,0x129848u,0x1296e8u};
-constexpr uint32_t handles302[]={0x4e88a8u,0x506428u,0x4ea528u,0x514ca8u,0x5078a8u};
 void callback302call(uint32_t cb,uint32_t heap,uint32_t node,uint32_t code,uint32_t a,uint32_t b)
 {
     (void)::ga2::call<uint64_t(uint64_t,uint64_t,uint32_t,uint64_t,uint64_t)>(
@@ -176,7 +176,7 @@ int32_t C00152(gptr<const char> path)
         }
         bool cached=false;
         for(unsigned i=0;i<16u;++i)
-            if(load<uint32_t>(handles302[GA2_DISC]+0x84u*i)==static_cast<uint32_t>(handle)) { cached=true; break; }
+            if(load<uint32_t>(kData_Table_MsNames_t237 + 0x80u+0x84u*i)==static_cast<uint32_t>(handle)) { cached=true; break; }
         if(!cached) (void)AxlMsFileClose(sx302(static_cast<uint32_t>(handle)));
         return 1;
     }
