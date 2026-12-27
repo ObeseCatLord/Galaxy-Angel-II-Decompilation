@@ -1,6 +1,7 @@
 #include "ga2gen.h"
 #include "ga2/data_addr_wave_t9.h"
 #include "ga2/data_addr_wave_t14.h"
+#include "ga2/data_addr_wave_t17.h"
 #include "ga2/data_addr_wave_t159.h"
 #include "w_t115_support.h"
 
@@ -96,6 +97,41 @@ void prepareCase(Env &env, uint32_t selector)
 constexpr uint32_t slot[]{0xa54u,0xb90u,0xa54u,0xdfcu,0xb94u};
 constexpr uint32_t offset[]{0u,8u,8u,8u,12u};
 constexpr uint32_t length[]{0x134u,0x17fcu,0x134u,0x1b34u,0x17fcu};
+
+#if GA2_DISC_IS(MUGEN_2)
+void confirmSlotCase(bool guest, uint32_t state, bool editing, bool match)
+{
+    Env env;
+    GA2T_CHECK(env.ok);
+    if(!env.ok) return;
+    prepareCase(env,8u);
+    constexpr uint32_t keys=0x920000u, child=0x921000u, vtable=0x922000u;
+    constexpr uint32_t records=0x930000u, page=29u, row=kSelf+2u*0x30u;
+    put32(kElementArray,child);
+    put32(kElementArray+0x48u,keys);
+    put32(child,vtable);
+    put32(vtable+0x14u,stubAddress(0));
+    put32(vtable+0x24u,stubAddress(1));
+    put32(keys+20u,0x2000u);
+    stubs().results[0]={1u};
+    put32(kSelf+0xcf4u,1u);
+    put32(kSelf+0xcfcu,2u);
+    put32(kSelf+0xd00u,page);
+    put32(kSelf+0xd04u,32u);
+    put32(kSelf+0xd08u,editing?1u:0u);
+    put32(kSelf+0xd0cu,1u);
+    put32(row+0xa98u,state);
+    put32(row+0xa8cu,records);
+    put32(records+0x5c40u+page*0x124u,match?0x00020008u:0x00030008u);
+    put32(kData_Word_2bcac0,0u);
+    (void)invoke<&C01349>(env,guest,kEntry,gptr<void>(kSelf));
+    const bool accepted=state==3u && (!editing || match);
+    GA2T_CHECK(get32(kData_Word_2bcac0)==(accepted?6u:0u));
+    GA2T_CHECK(get32(kSelf+0xd0cu)==(accepted?0u:1u));
+    GA2T_CHECK(get32(kSelf+0xcfcu)==2u && get32(kSelf+0xd00u)==page);
+    GA2T_CHECK(env.preserved());
+}
+#endif
 
 void outboundCase(bool guest, uint32_t selector, bool changed)
 {
@@ -208,6 +244,12 @@ int runW706C01349()
 {
     const int before = ::ga2test::counters().failures;
     for (bool guest : {false, true}) {
+#if GA2_DISC_IS(MUGEN_2)
+        confirmSlotCase(guest,3u,false,false);
+        confirmSlotCase(guest,2u,false,true);
+        confirmSlotCase(guest,3u,true,true);
+        confirmSlotCase(guest,3u,true,false);
+#endif
         for (bool changed : {false, true}) {
             outboundCase(guest,23u,changed);
 #if GA2_DISC_IS(EIGOU_2)

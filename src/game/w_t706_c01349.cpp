@@ -1012,48 +1012,43 @@ void C01349(gptr<void> self)
             store<uint32_t>(p+0xd0cu,1u);
         }
         if(!load<uint32_t>(p+0xd0cu)) break;
-        const uint32_t mode=load<uint32_t>(p+0xcf4u);
-        const int32_t pageCount=load<int32_t>(p+0xd04u);
-        if(load<uint32_t>(p+0xd08u)!=0u &&
-           Common_AnyChildVfn20ByIndex_C00363(gptr<void>(input),3)!=0) {
-            store<uint32_t>(p+0xd08u,0u);
-            Game_UpdateEntryObjects_C01346(self,0);
+        const auto pressed = [&](int32_t key) {
+            return Common_AnyChildVfn20ByIndex_C00363(gptr<void>(input),key)!=0;
+        };
+        const auto refresh = [&](int32_t categoryChanged) {
+            Game_UpdateEntryObjects_C01346(self,categoryChanged);
             (void)Common_C00842(0);
-        }
-        if(Common_AnyChildVfn20ByIndex_C00363(gptr<void>(input),1)!=0) {
-            const int32_t next=load<int32_t>(p+0xd00u)-1;
-            store<int32_t>(p+0xd00u,next<0x1c?next:pageCount-1);
-            Game_UpdateEntryObjects_C01346(self,0);
-            (void)Common_C00842(0);
-        }
-        if(Common_AnyChildVfn20ByIndex_C00363(gptr<void>(input),2)!=0) {
-            int32_t next=load<int32_t>(p+0xd00u)+1;
-            if(next>=pageCount) next=0x1c;
-            store<int32_t>(p+0xd00u,next);
-            Game_UpdateEntryObjects_C01346(self,0);
-            (void)Common_C00842(0);
-        }
-        if(mode==1u && pageCount>0 && Common_AnyChildVfn20ByIndex_C00363(gptr<void>(input),4)!=0) {
-            store<uint32_t>(p+0xd08u,mode);
-            Game_UpdateEntryObjects_C01346(self,0);
-            (void)Common_C00842(0);
-        }
-        if(Common_AnyChildVfn20ByIndex_C00363(gptr<void>(input),1)!=0) {
-            const int32_t old=load<int32_t>(p+0xcfcu);
-            const int32_t dividend=std::bit_cast<int32_t>(static_cast<uint32_t>(old)+5u);
+        };
+        if(load<uint32_t>(p+0xd08u)!=0u) {
+            if(pressed(3)) {
+                store<uint32_t>(p+0xd08u,0u);
+                refresh(0);
+            }
+            if(pressed(1)) {
+                const uint32_t prev=load<uint32_t>(p+0xd00u)-1u;
+                store<uint32_t>(p+0xd00u,std::bit_cast<int32_t>(prev)<0x1c
+                    ? load<uint32_t>(p+0xd04u)-1u : prev);
+                refresh(0);
+            } else if(pressed(2)) {
+                const uint32_t next=load<uint32_t>(p+0xd00u)+1u;
+                store<uint32_t>(p+0xd00u,std::bit_cast<int32_t>(next)<load<int32_t>(p+0xd04u)
+                    ? next : 0x1cu);
+                refresh(0);
+            }
+        } else if(load<uint32_t>(p+0xcf4u)==1u && load<int32_t>(p+0xd04u)>0 && pressed(4)) {
+            store<uint32_t>(p+0xd08u,1u);
+            refresh(0);
+        } else if(pressed(1)) {
+            const int32_t dividend=std::bit_cast<int32_t>(load<uint32_t>(p+0xcfcu)+5u);
             store<int32_t>(p+0xcfcu,signedRemainderM2(dividend,6,0x152940u));
-            Game_UpdateEntryObjects_C01346(self,1);
-            (void)Common_C00842(0);
-        }
-        if(Common_AnyChildVfn20ByIndex_C00363(gptr<void>(input),2)!=0) {
-            const int32_t old=load<int32_t>(p+0xcfcu);
-            const int32_t dividend=std::bit_cast<int32_t>(static_cast<uint32_t>(old)+1u);
+            refresh(1);
+        } else if(pressed(2)) {
+            const int32_t dividend=std::bit_cast<int32_t>(load<uint32_t>(p+0xcfcu)+1u);
             store<int32_t>(p+0xcfcu,signedRemainderM2(dividend,6,0x152990u));
-            Game_UpdateEntryObjects_C01346(self,1);
-            (void)Common_C00842(0);
+            refresh(1);
         }
         if(Common_DispatchKeyToObjects_C00361(gptr<void>(input),5)!=0) {
-            if(mode==0u) {
+            if(load<uint32_t>(p+0xcf4u)==0u) {
                 uint32_t object=load<uint32_t>(kM2SceneSlot);
                 if(!object) { object=C00059(0x20u).addr; Game_InitGalaxyScene_C00986(gptr<void>(object)); store<uint32_t>(kM2SceneSlot,object); }
                 const uint32_t record=load<uint32_t>(object+0x1cu);
@@ -1079,17 +1074,10 @@ void C01349(gptr<void> self)
             } else {
                 const uint32_t category=load<uint32_t>(p+0xcfcu);
                 const uint32_t page=load<uint32_t>(p+0xd00u);
-                const uint32_t firstMode=modeFromM2FiveEntry(p,category);
-                if(firstMode==2u) {
-                    if(load<uint32_t>(p+0xd08u)==0u) {
-                        store<uint32_t>(p+0xd0cu,0u);
-                    } else {
-                        const uint32_t secondMode=modeFromM2FiveEntry(p,category);
-                        if(secondMode==2u && selectedM2RecordMatches(p,category,static_cast<int32_t>(page))) {
-                            (void)Common_SetWord2bcac0To6();
-                            store<uint32_t>(p+0xd0cu,0u);
-                        }
-                    }
+                if(modeFromM2FiveEntry(p,category)==2u &&
+                   (!load<uint32_t>(p+0xd08u) || selectedM2RecordMatches(p,category,static_cast<int32_t>(page)))) {
+                    (void)Common_SetWord2bcac0To6();
+                    store<uint32_t>(p+0xd0cu,0u);
                 }
             }
         }

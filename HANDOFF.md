@@ -45,6 +45,11 @@ Wave 122 Mugen 1 now starts, enters scene 2 at vsync 1,638 and finishes 5,200 vs
 5,115 iterations. All 502 mismatches were in C04947. Wave 123 forwards saved registers to texture
 and object callback routines. The focused suite passed 1,402 checks on both sides, including
 callback frame contents, and the full suite passed 32,144,566 checks. Verify the matrix packet in gameplay.
+Wave 123 Mugen 1 replay reached scene 2 and all 502 C04947 samples passed. The null sink
+timed out during removal after the last frame. The temporary sink and display were cleaned
+up separately. Exclude this incomplete run record and replay. Mugen 2 stayed in scene 9.
+Wave 124 restores the load command on normal slot confirmation and separates page movement
+from category changes. Focused checks passed 908 on both sides. Full suite passed 32,144,614 checks.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each
