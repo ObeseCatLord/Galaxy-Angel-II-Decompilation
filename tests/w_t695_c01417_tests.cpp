@@ -33,6 +33,8 @@ void case695(bool guest,uint16_t first,uint16_t second,uint32_t index)
     put32(indexed+(GA2_FAMILY_IS(A)?0x14u:0x18u)*4u,index);
     for(uint32_t off=0;off<0x60u;off+=4u)put32(self+off,0u);
     put32(self+8u,0u);
+    put32(self+0x3cu,0x12345678u);
+    for(uint32_t off=0x40;off<=0x54;off+=4) put32(self+off,0xfeedfaceu);
     const uint32_t beforeSp=get(env.ctx,29u);
     invoke<&C01417>(env,guest,kEntry695[GA2_DISC],gptr<void>(self));
     GA2T_CHECK(get(env.ctx,29u)==beforeSp);
@@ -40,6 +42,8 @@ void case695(bool guest,uint16_t first,uint16_t second,uint32_t index)
     GA2T_CHECK(get32(self+0x38u)==index);
     GA2T_CHECK(get32(self+0x10u)!=0u&&get32(self+0x14u)!=0u);
     GA2T_CHECK(get32(self+0x28u)==0u);
+    GA2T_CHECK(get32(self+0x3cu)==0x12345678u);
+    for(uint32_t off=0x40;off<=0x54;off+=4) GA2T_CHECK(get32(self+off)==0u);
     GA2T_CHECK(env.preserved());
     if(GA2_DISC==0u||GA2_DISC==2u) GA2T_CHECK(get64(beforeSp-0x250u+0x248u)==kReturn);
     else GA2T_CHECK(get64(beforeSp-0x250u+0x240u)==kReturn);

@@ -188,6 +188,12 @@ heap block. Wave 145 restores the 0x2800 bytes reserved before alignment.
 The 640 by 480 request is 0x2b0880. All 5,030 allocation sizes matched
 the arithmetic instructions from the original discs. Both focused suites
 passed 365 checks in total. Full suite passed 32,150,314 checks. No receipts imported.
+Wave 145 Mugen 2 got past movie release. Loading screen text used an
+uninitialized name pointer at +0x3c. Wave 146 restores the conditional
+name index, stage section and six lines on family A and corrects family B
+section selection and variant lookup. All 300 focused checks passed on
+each side with empty readers. Full suite passed 32,150,454 checks.
+Retest with real stage data. No receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

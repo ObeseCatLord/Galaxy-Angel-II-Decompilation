@@ -12,8 +12,8 @@ using ::ga2::store;
 
 namespace {
 struct Data695 {
-    uint32_t table, sceneSlot, formatLoading, formatIndex, chara, filename;
-    uint32_t map, material, routebar, stageinfo, stageno;
+    uint32_t table, sceneSlot, formatLoading, formatIndex, stageInfo, filename;
+    uint32_t material, routebar, map, stageNo, characterName;
     uint32_t lookupFirst, lookupSecond, variantWord;
 };
 constexpr Data695 data695[] = {
@@ -85,11 +85,11 @@ void C01417(gptr<void> self)
 
     const gptr<::ga2::types::CIdxRead> r1(reader1),r2(reader2);
     const gptr<const char> none(0u);
-    if(CIdxRead_OpenSection(r1,gptr<const char>(d.chara))) {
+    if(CIdxRead_OpenSection(r1,gptr<const char>(d.stageInfo))) {
         const auto path=CIdxRead_GetStrPtrFromKey(r1,gptr<const char>(d.filename),none);
         if(path.addr) (void)C00234(gptr<void>(reader2),path,1u);
     }
-    if(CIdxRead_OpenSection(r1,gptr<const char>(d.map))) {
+    if(CIdxRead_OpenSection(r1,gptr<const char>(d.material))) {
         const auto path=CIdxRead_GetStrPtrFromIdx(r1,static_cast<int32_t>(load<uint32_t>(obj+0x38u)),none);
         if(path.addr) store<uint32_t>(obj+0x0cu,C00546(gptr<void>(load<uint32_t>(obj+8u)),path,1u,0u).addr);
     }
@@ -99,35 +99,31 @@ void C01417(gptr<void> self)
             if(path.addr) store<uint32_t>(obj+field,C00191(path,0u).addr);
         }
     };
-    createNamed(d.material,0x18u);
-    createNamed(d.routebar,0x1cu);
-    createNamed(d.stageno,0x20u);
+    createNamed(d.routebar,0x18u);
+    createNamed(d.map,0x1cu);
+    createNamed(d.stageNo,0x20u);
 
+    if(reader2 && CIdxRead_OpenSection(r2,gptr<const char>(d.characterName))) {
+        const auto source=Game_AddressOf5C54(gptr<void>(sceneData));
+        uint32_t index=Game_GetIndexedWord(source,GA2_FAMILY_IS(A)?0x15:0x19)*10u;
+        if(index==20u) index+=Game_GetIndexedWord(source,GA2_FAMILY_IS(A)?0x16:0x25);
+        store<uint32_t>(obj+0x3cu,CIdxRead_GetStrPtrFromIdx(r2,static_cast<int32_t>(index),none).addr);
+    }
 #if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
-    if(CIdxRead_OpenSection(r2,gptr<const char>(d.stageinfo))) {
-        // These two builds use the direct pair of indexed scene words for STAGEINFO.
-        const uint32_t source=Game_AddressOf5C54(gptr<void>(sceneData)).addr;
-        const uint32_t first=Game_GetIndexedWord(gptr<void>(source),0x15);
-        const uint32_t second=Game_GetIndexedWord(gptr<void>(source),0x16);
-        const uint32_t index=first*10u+second;
-        store<uint32_t>(obj+0x3cu,CIdxRead_GetStrPtrFromIdx(r2,static_cast<int32_t>(index),none).addr);
-    }
+    const auto section=frame.ptr<char>(0x210u);
+    (void)Libc_sprintf_C05663(section,gptr<const char>(d.characterName+0x10u),
+        sx695(load<uint32_t>(obj+0x30u)),sx695(load<uint32_t>(obj+0x34u)),0,0,0,0,
+        0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);
+    const bool opened=reader2 && CIdxRead_OpenSection(r2,gptr<const char>(section.addr));
 #else
-    {
-        const uint32_t source=Game_AddressOf5C54(gptr<void>(sceneData)).addr;
-        uint32_t index=Game_GetIndexedWord(gptr<void>(source),0x19)*10u;
-        if(index==0x14u) index=Game_GetIndexedWord(gptr<void>(source),0x25)+0x14u;
-        store<uint32_t>(obj+0x3cu,CIdxRead_GetStrPtrFromIdx(r2,static_cast<int32_t>(index),none).addr);
-    }
-#endif
     for(uint32_t off=0x40u;off<=0x54u;off+=4u) store<uint32_t>(obj+off,0u);
-#if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
-    const uint32_t source=Game_AddressOf5C54(gptr<void>(sceneData)).addr;
-    const uint32_t variant=load<uint32_t>(source+d.variantWord);
-    if(Game_OpenVariantSection_C01625(r2,load<uint32_t>(obj+0x30u),load<uint32_t>(obj+0x34u),static_cast<int32_t>(variant)))
-        for(int32_t i=2;i<=7;++i)
-            store<uint32_t>(obj+0x40u+4u*static_cast<uint32_t>(i-2),CIdxRead_GetStrPtrFromIdx(r2,i,none).addr);
+    const uint32_t variant=load<uint32_t>(sceneData+d.variantWord);
+    const bool opened=Game_OpenVariantSection_C01625(r2,load<uint32_t>(obj+0x30u),
+        load<uint32_t>(obj+0x34u),static_cast<int32_t>(variant));
 #endif
+    for(int32_t i=2;i<=7;++i)
+        store<uint32_t>(obj+0x40u+4u*static_cast<uint32_t>(i-2),
+            opened?CIdxRead_GetStrPtrFromIdx(r2,i,none).addr:0u);
     for(uint32_t i=0;i<13u;++i) {
         const uint32_t fn=load<uint32_t>(d.table+4u*i);
         if(fn) {
