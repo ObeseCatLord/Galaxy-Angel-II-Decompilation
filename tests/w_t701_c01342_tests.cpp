@@ -57,7 +57,7 @@ void installIndexFile(const std::string &text) {
     put32(indexEntries701+0x0cu,0u);
     std::memcpy(mem(indexBytes701),text.data(),text.size());
 }
-void run(bool guest) {
+void run(bool guest, bool cached=false) {
     Env env;
     GA2T_CHECK(env.ok);
     if(!env.ok) return;
@@ -78,7 +78,7 @@ void run(bool guest) {
     std::string images;
     for(uint32_t i=0;i<9;++i)images+="#"+std::to_string(i)+"=atlas.zzz\n";
     std::string indexText;
-    indexText += "["+textAt(sectionParts[GA2_DISC])+ "]\n#0=unused.unsupported\n";
+    indexText += "["+textAt(sectionParts[GA2_DISC])+ "]\n#0=" + (cached ? "atlas.bin\n" : "unused.unsupported\n");
     indexText += "["+textAt(sectionFiles[GA2_DISC])+ "]\n"+textAt(baseKeys[GA2_DISC])+"=root/\n"+images;
     if(sectionFiles2[GA2_DISC])
         indexText += "["+textAt(sectionFiles2[GA2_DISC])+ "]\n"+textAt(baseKeys[GA2_DISC])+"=root/\n"+images;
@@ -93,12 +93,26 @@ void run(bool guest) {
     std::memset(mem(self),0xcc,0x1000u);
     put32(self,0x00960000u);
     put32(managerSlots[GA2_DISC],0x00961000u);
+    // A cached texture creates a root with no child 0x5a. Losing the root
+    // would leave the scene unable to release its own node at teardown.
+    constexpr uint32_t node=0x00971000u, list=0x00960000u;
+    constexpr uint32_t textureSuffix[]{0x2da2e0u,0x2f6af0u,0x2dbe60u,0x304d70u,0x2f7bf0u};
+    if(cached) {
+        setName(textureSuffix[GA2_DISC],".bin");
+        put32(list,list);
+        put32(list+4u,list);
+        put32(0x990020u,kData_NodeList_7fb700);
+        put16(0x990054u,640u);
+        put16(0x990056u,480u);
+        AxlFixedMemPool_Init(gptr<void>(managerSlots[GA2_DISC]+8u),node,0x80u,0x80u);
+    }
     const uint32_t stack=get(env.ctx,29u);
     invoke<&C01342>(env,guest,entries[GA2_DISC],gptr<void>(self),gptr<::ga2::types::CIdxRead>(t44idx::kReader));
 
     const uint32_t row=self+rowOffsets[GA2_DISC];
     const auto partWasCleared=[&](uint32_t offset) { GA2T_CHECK(get32(self+offset)==0u); };
-    partWasCleared(4u);
+    if(cached) { GA2T_CHECK(get32(list)==node); GA2T_CHECK(get32(node+0x28u)==0x990000u); }
+    else partWasCleared(4u);
     if(GA2_DISC_IS(ZETTAI)||GA2_DISC_IS(MUGEN_2)) {
         for(uint32_t i=0;i<5u;++i) { partWasCleared(0x08u+4u*i); partWasCleared(0x1cu+4u*i); partWasCleared(0x30u+4u*i); }
         for(uint32_t i=0;i<(GA2_DISC_IS(ZETTAI)?10u:3u);++i) partWasCleared((GA2_DISC_IS(ZETTAI)?0x44u:0x60u)+4u*i);
@@ -122,7 +136,7 @@ void run(bool guest) {
     GA2T_CHECK(guestString(row+0x40u)=="material-C");
     const uint32_t emptyRow=row+rowStrides[GA2_DISC];
     GA2T_CHECK(guestString(emptyRow)==textAt(fallback[GA2_DISC]));
-    GA2T_CHECK(get32(self+4u)==0u);
+    GA2T_CHECK(get32(self+4u)==(cached?node:0u));
     GA2T_CHECK(get(env.ctx,29u)==stack && get(env.ctx,31u)==kReturn);
     GA2T_CHECK(env.preserved());
 }
@@ -131,6 +145,8 @@ int runW701C01342() {
     const int before=::ga2test::counters().failures;
     run(false);
     run(true);
+    run(false,true);
+    run(true,true);
     return ::ga2test::counters().failures-before;
 }
 GA2T_REGISTER(runW701C01342);

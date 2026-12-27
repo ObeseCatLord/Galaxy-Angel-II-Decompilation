@@ -99,10 +99,10 @@ void C01342(gptr<void> self, gptr<CIdxRead> reader) {
     const auto root=C00546(gptr<void>(load<uint32_t>(obj)),first,0u,0u);
     store<uint32_t>(obj+4u,root.addr);
     const auto top=Cg_FindPart(gptr<void>(load<uint32_t>(obj)),root,0x5au);
-    store<uint32_t>(obj+4u,top.addr);
+    // The scene owns the root. Part 0x5a receives a callback only.
     Cg_SetPair(gptr<void>(load<uint32_t>(obj)),top,d.pairFunction0,obj);
     const int32_t topKey=GA2_DISC_IS(MUGEN_1)||GA2_DISC_IS(EIGOU_1)||GA2_DISC_IS(EIGOU_2)?0x57:0x51;
-    const auto second=Cg_FindPart(gptr<void>(load<uint32_t>(obj)),top,topKey);
+    const auto second=Cg_FindPart(gptr<void>(load<uint32_t>(obj)),root,topKey);
     Cg_SetPair(gptr<void>(load<uint32_t>(obj)),second,d.pairFunction1,obj);
     const PartPlan701 &plan=plans701[GA2_DISC];
     for(uint32_t b=0;b<plan.batchCount;++b) {
@@ -122,7 +122,7 @@ void C01342(gptr<void> self, gptr<CIdxRead> reader) {
             for(uint32_t n=0;n<batch.stepCount;++n) {
                 const auto &step=plan.steps[batch.firstStep+n];
                 const int32_t key=static_cast<int32_t>(step.key+step.keyStride*repeat);
-                const auto part=Cg_FindPart(gptr<void>(load<uint32_t>(obj)),top,key);
+                const auto part=Cg_FindPart(gptr<void>(load<uint32_t>(obj)),root,key);
                 if(step.destination!=kNoPartDestination701)
                     store<uint32_t>(obj+step.destination+step.destinationStride*repeat,part.addr);
 #if GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)

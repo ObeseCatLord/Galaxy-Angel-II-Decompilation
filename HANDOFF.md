@@ -97,6 +97,14 @@ Review passed 909 pairs with 27 incomplete and zero mismatches. C06864 matched a
 crashed in C03349 through C03760. Wave 132 restores the background object's
 handle at event table index 0, separate from the resource cache at index 1.
 All 168 focused checks passed on both sides. Full suite passed 32,144,949 checks.
+Wave 132 Zettai new game and saved map each passed 74 comparisons with 27 incomplete.
+Mugen 1 passed 75 with 25 incomplete. No mismatches. The corrupt control detected
+96 mismatches. Mugen 2 did not reach battle. No receipts imported.
+Saved-map diagnostics showed the same texture queued twice, by scene teardown
+and by its parent. Wave 133 retains the root at scene +4 and looks up each part
+from it. All five originals agree. The new cached-texture fixture distinguishes
+the root from a missing child. All 1,454 focused checks passed on each side.
+Full suite passed 32,145,681 checks. Check for texture assertions as well as scene coverage.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each
