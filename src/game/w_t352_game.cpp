@@ -1,6 +1,7 @@
 // Wave 83: scene resource records and model display creation.
 #include "ga2gen.h"
 #include "ga2/bits.h"
+#include "game/w_t35_vu.h"
 #include "common/w_t114_frame.h"
 
 GA2_BEGIN_DISC_NS
@@ -276,10 +277,16 @@ void CUnitCrestPC_vfn_8(float dt,gptr<void> self)
         (word(0xaac) || load<int32_t>(target+0x1d0)>0) && signedWord(0x1dc)>0;
     if(active) {
         const float radius=Game_GetFloatByRange168(gptr<void>(target));
-        const float dx=real(0x180)-load<float>(target+0x180);
-        const float dy=real(0x184)-load<float>(target+0x184);
-        const float dz=real(0x188)-load<float>(target+0x188);
-        const float distance=__builtin_sqrtf((dx*dx+dy*dy)+dz*dz)-radius*load<float>(target+0x7f0);
+        namespace vu=::ga2::vu0;
+        const auto origin=vu::lqc2(p+0x180);
+        const auto other=vu::lqc2(target+0x180);
+        const auto delta=vu::sub<vu::XYZ>(other,origin,other);
+        const auto squared=t35vu::squaredLength(delta,delta);
+        vu::set(4,origin);
+        vu::set(5,squared);
+        vu::setQ(vu::sqrt(vu::lane<vu::x>(squared)));
+        const float distance=vu::q()-radius*load<float>(target+0x7f0);
+        ctx->f[20]=distance;
         if(!word(0x99c) && signedWord(0x5ec)<6 && word(0x1f0) &&
             word(0x1e8)==word(0x1e4)) {
             const uint32_t m=mode();

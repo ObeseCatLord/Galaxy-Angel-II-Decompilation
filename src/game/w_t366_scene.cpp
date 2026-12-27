@@ -257,6 +257,9 @@ void C06884(float dt, gptr<void> self)
             clear(slot - 0x13cu);
         }
     }
+    // A full scan leaves the terminating index in a1. An early match retains
+    // the indexed base from the last table lookup instead.
+    uint64_t callbackA1 = 0x50u;
     for (int32_t i = 0; i < 0x50; ++i)
     {
         if (!Game_CheckRange168Transition(self, i))
@@ -266,6 +269,7 @@ void C06884(float dt, gptr<void> self)
             continue;
         if (load<uint32_t>(candidate + 0x2fcu) == s)
         {
+            callbackA1 = w114::reg(5);
             setWord(0x368u, 1u);
             break;
         }
@@ -300,7 +304,7 @@ void C06884(float dt, gptr<void> self)
         const int16_t offset = load<int16_t>(entry);
         const uint32_t callback = load<uint32_t>(entry + 4u);
         ::ga2::g_env.ctx->f[12] = dt;
-        ::ga2::call<void(gptr<void>, uint64_t)>(callback, gptr<void>(s + offset), 0x50u);
+        ::ga2::call<void(gptr<void>, uint64_t)>(callback, gptr<void>(s + offset), callbackA1);
     }
     store<float>(s + 0x1acu, load<float>(s + 0x1a8u));
     Game_StepFloat1A8(dt, self);

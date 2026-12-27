@@ -87,8 +87,17 @@ void collision352(bool guest) {
     put32(object+0x1dc,1); put32(target+0x168,10); put32(target+0x680,floatBitsOf(1.f));
     put32(object+0x970,1); put32(object+0x624,child);
     put32(target+0x180,floatBitsOf(3.f));
+    put32(object+0x184,floatBitsOf(4.f));
+    put32(target+0x18c,floatBitsOf(7.f));
     vtableSlot(child,table,0x38,0,stubAddress(0)); stubs().results[0]={1};
+    // Observe the live registers before a direct callout restores its caller's context.
+    stubs().effect=[](unsigned,R5900Context *ctx) {
+        GA2T_CHECK(ctx->vu0_q==5.f);
+        GA2T_CHECK(_mm_cvtss_f32(ctx->vu0_vf[5])==25.f);
+        GA2T_CHECK(_mm_cvtss_f32(_mm_shuffle_ps(ctx->vu0_vf[5],ctx->vu0_vf[5],0xff))==7.f);
+    };
     invoke<&CUnitCrestPC_vfn_8>(e,guest,kAddr_CUnitCrestPC_vfn_8,0.25f,gptr<void>(object));
+    stubs().effect=nullptr;
     GA2T_CHECK(get32(object+0x970)==1 && stubs().seen.size()==1);
     if(stubs().seen.size()==1) GA2T_CHECK(stubs().seen[0].a0==child);
     put32(object+0x2fc,0); put32(object+0xad0,1); put32(game+0x448,2);

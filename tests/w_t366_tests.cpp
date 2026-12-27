@@ -122,6 +122,7 @@ void unitScene366(bool guest)
     GA2T_CHECK(get32(unit+0x1b0)==floatBitsOf(4.5f));
     GA2T_CHECK(get32(unit+0x264)==0);
     GA2T_CHECK(stubs().seen.size()==1 && stubs().seen[0].a0==unit);
+    GA2T_CHECK(stubs().seen.size()==1 && stubs().seen[0].a1==0x50u);
     GA2T_CHECK(get32(unit+0x1ac)==floatBitsOf(3.f));
     GA2T_CHECK(!guest || env.preserved());
     // A stopped unit keeps its previous position and still clamps a falling scale.
@@ -134,6 +135,16 @@ void unitScene366(bool guest)
     GA2T_CHECK(get32(unit+0x1b0)==floatBitsOf(4.f) && get32(unit+0x1ac)==0);
     GA2T_CHECK(stubs().seen.size()==1);
     GA2T_CHECK(!guest || env.preserved());
+    // A valid opposing unit points back at this one before the scan reaches its end.
+    constexpr uint32_t other=0x950000u, index=13u;
+    put32(scene+0x174u+4u*index,other);
+    put32(other+0x168u,1u); put32(other+0x364u,1u); put32(other+0x2fcu,unit);
+    put32(unit+0x24cu,0);
+    env.prepare();
+    invoke<&C06884>(env,guest,kAddr_C06884,0.25f,gptr<void>(unit));
+    GA2T_CHECK(get32(unit+0x368u)==1u);
+    GA2T_CHECK(stubs().seen.size()==2 && stubs().seen[1].a1==scene+4u*index);
+    GA2T_CHECK(!guest || env.preserved());
 }
 }
 #endif
@@ -142,6 +153,19 @@ int runW366Functions()
 {
     const int before=::ga2test::counters().failures;
     for(bool guest:{false,true}) {
+#if GA2_FAMILY_IS(A) || GA2_DISC_IS(EIGOU_1)
+        {
+            Env env;
+            if(env.ok) {
+                clearArena();
+                env.prepare();
+                constexpr uint32_t offset=GA2_DISC_IS(EIGOU_1)?0x178u:0x174u;
+                put32(object+offset+12u,view);
+                GA2T_CHECK(invoke<&Game_GetTableWord174>(env,guest,kAddr_Game_GetTableWord174,gptr<void>(object),3)==view);
+                if(guest) GA2T_CHECK(get(env.ctx,5u)==object+12u);
+            }
+        }
+#endif
         diagnostics366(guest);
 #if GA2_FAMILY_IS(A)
         unitScene366(guest);

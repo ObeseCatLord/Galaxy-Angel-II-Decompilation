@@ -27,7 +27,11 @@ uint32_t Game_GetTableWord174(gptr<void> self, int32_t idx)
 #else
     constexpr uint32_t kOff = 0x174;
 #endif
-    return field<uint32_t>(self, static_cast<uint32_t>(idx) * 4u + kOff);
+    // sll/addu leave the indexed base in a1 for subsequent virtual calls.
+    const uint32_t base = self.addr + static_cast<uint32_t>(idx) * 4u;
+    if (auto *ctx = ::ga2::g_env.ctx)
+        ::ga2::abi::setScalarReg(ctx->r[5], static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(base))));
+    return at<uint32_t>(base + kOff);
 }
 
 // orig mugen-1 0x0016f458, eigou-2 0x0016ff78; cluster 7294

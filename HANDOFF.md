@@ -78,6 +78,13 @@ and the first word of condition records in C04105. All 1,467 focused checks pass
 on each side across five discs. Full suite passed 32,144,888 checks. Offline replay passed
 C01341, C03888 and C04105. Both C00191 captures had invalid original return PCs
 and C01351 lacked an indirect-call effect. No credit for these invalid replays.
+Wave 129 cleared all six mismatches on Mugen 2 layers 46 through 64 (48 passes),
+but that selection still stayed in scene 2. Layer 0 reached battle at vsync 12,955.
+The battle comparison exposed a lost argument register during the unit scan and
+missing vector state in the collision response. Wave 130 restores the indexed base
+in C01689 and C06884 and the VU distance in C06864. The 303 focused checks passed
+on both sides. Full suite passed 32,144,925 checks. The 15 battle captures
+all returned an invalid original PC offline. Replay layer 0 live before crediting.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each
