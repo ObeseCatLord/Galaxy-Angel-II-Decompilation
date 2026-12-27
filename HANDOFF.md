@@ -158,6 +158,12 @@ pointer for C02297, and restricts the final special action and repair checks
 in C06853 to unit IDs 3 and 55. The focused suites passed 1,048 checks per
 side. Full suite passed 32,150,131 checks. C01010 matched offline. C02297 had an invalid
 return PC and C06853 lacked the indirect call effect. Require live reruns. No receipts imported.
+Wave 140 Mugen 2 layers 60 through 63 finished all 16,500 vsyncs with
+58 passes, 20 incomplete and no mismatches. C01010 and C02297 passed once
+each and C06853 passed 180 samples. Wave 141 sets the projection dimensions
+from the screen width and height, corrects horizontal scaling and uses the
+pending unit flags to start the timers. All 669 focused checks passed on
+each side. Full suite passed 32,150,199 checks. The seven timer snapshots and one projection snapshot were invalid offline and require live comparison. Mugen 2 layers 54 through 56 in wave 140 stayed in dialogue. No receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

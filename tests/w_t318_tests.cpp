@@ -189,8 +189,8 @@ void framework318(bool guest,bool lazy) {
     boot(env);
     seedHeap(kData_Heap_t181,heap,0x100000u);
     const uint32_t state=Axl_GetStateMember().addr;
-    put32(state+8u,640u); put32(state+0xcu,480u); put32(state+0x18u,640u);
-    put32(state+0x1cu,480u); put32(state+0x30u,floatBitsOf(480.f));
+    put32(state+8u,640u); put32(state+0xcu,480u); put32(state+0x18u,320u);
+    put32(state+0x1cu,480u); put32(state+0x30u,floatBitsOf(2.f));
     constexpr uint32_t fw[]{0x2d3be4u,0x2f01e4u,0x2d56e4u,0x2fe2e4u,0x2f12a4u};
     constexpr uint32_t handles[]{0x2b64c0u,0x2d29c0u,0x2b7fc0u,0x2e0a40u,0x2d3a40u};
     constexpr uint32_t obj[]{0x2d3d80u,0x2f0380u,0x2d5880u,0x2fe480u,0x2f1440u};
@@ -206,6 +206,9 @@ void framework318(bool guest,bool lazy) {
     env.prepare();
     invoke<&C00313>(env,guest,kAddr_C00313,gptr<void>(self));
     GA2T_CHECK(get32(self+0x10u)!=0u && get32(self+4u)!=0u);
+    GA2T_CHECK(get32(kData_AxlTab+0x210u)==floatBitsOf(640.f));
+    GA2T_CHECK(get32(kData_AxlTab+0x214u)==floatBitsOf(480.f));
+    GA2T_CHECK(get32(get32(self+0x10u)+0x20u)==floatBitsOf(1.f));
     GA2T_CHECK(get32(get32(self+0x10u))==0x3f860a91u);
     GA2T_CHECK(get32(handles[GA2_DISC])!=0u && get32(obj[GA2_DISC]+4u)!=0u);
     GA2T_CHECK(!guest || env.preserved());

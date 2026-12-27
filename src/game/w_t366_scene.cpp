@@ -221,8 +221,9 @@ void C06884(float dt, gptr<void> self)
         const uint32_t current = Game_GetWord2FCOfCurrentObject(scene366());
         choose = !current || current != s;
     }
-    if (choose && !word(0x1fcu))
+    if (choose)
     {
+        const bool acquiring = !word(0x1fcu);
         for (int32_t i = 0; i < 0x50; ++i)
         {
             if (!Game_CheckRange168Transition(self, i))
@@ -234,6 +235,10 @@ void C06884(float dt, gptr<void> self)
             if (candidate == word(0x2fcu) || !word(slot))
                 continue;
             setWord(0x2fcu, candidate);
+            if (acquiring) {
+                setWord(0x1fcu, 1u);
+                clear(0x2f8u);
+            }
             if (!word(0x200u))
                 setWord(0x2f4u, 2u);
             clear(slot);
@@ -246,7 +251,8 @@ void C06884(float dt, gptr<void> self)
         if (!Game_CheckRange168Transition(self, i))
             continue;
         const uint32_t slot = 0x4b0u + 4u * static_cast<uint32_t>(i);
-        if (!word(slot))
+        // Each pending flag has a separate elapsed time, initially zero.
+        if (!word(slot - 0x13cu))
             continue;
         setWord(0x610u, 1u);
         const float elapsed = load<float>(s + slot) + dt;

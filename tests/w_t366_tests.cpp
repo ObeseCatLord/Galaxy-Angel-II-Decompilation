@@ -149,9 +149,15 @@ void unitScene366(bool guest)
     put32(other+0x180u,floatBitsOf(30.f)); put32(other+0x188u,floatBitsOf(40.f));
     put32(scene+0x174u+4u*index,other);
     put32(other+0x168u,1u); put32(other+0x364u,1u); put32(other+0x2fcu,unit);
+    constexpr uint32_t pending=unit+0x374u+4u*index, elapsed=unit+0x4b0u+4u*index;
+    put32(pending,1); put32(elapsed,0);
+    env.prepare();
+    invoke<&C06884>(env,guest,kAddr_C06884,0.0625f,gptr<void>(unit));
+    GA2T_CHECK(get32(elapsed)==floatBitsOf(0.0625f) && get32(pending)==1 && get32(unit+0x610u)==1);
     put32(unit+0x24cu,0);
     env.prepare();
     invoke<&C06884>(env,guest,kAddr_C06884,0.25f,gptr<void>(unit));
+    GA2T_CHECK(get32(elapsed)==0 && get32(pending)==0 && get32(unit+0x610u)==1);
     GA2T_CHECK(get32(unit+0x368u)==1u);
     if(guest) GA2T_CHECK(env.ctx.vu0_q==50.f);
     GA2T_CHECK(stubs().seen.size()==2 && stubs().seen[1].a1==scene+4u*index);

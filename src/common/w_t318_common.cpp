@@ -255,11 +255,12 @@ void C00313(gptr<void> self) {
     const uint32_t state=Axl_GetStateMember().addr;
     const float tangent=Libc_tanf(std::bit_cast<float>(0x3f060a91u));
     const float x=::ga2::fdivS(uf318(load<uint32_t>(state+0x1cu))*0.5f,tangent);
+    const float width=uf318(load<uint32_t>(state+8u)), height=uf318(load<uint32_t>(state+0xcu));
     float y=::ga2::fdivS(1.f,load<float>(state+0x30u));
-    y=y*::ga2::fdivS(uf318(load<uint32_t>(state+0x18u)),uf318(load<uint32_t>(state+8u)));
-    const float z=::ga2::fdivS(uf318(load<uint32_t>(state+0xcu)),uf318(load<uint32_t>(state+0x1cu)));
+    y=y*::ga2::fdivS(width,uf318(load<uint32_t>(state+0x18u)));
+    const float z=::ga2::fdivS(height,uf318(load<uint32_t>(state+0x1cu)));
     const float far=std::bit_cast<float>(0x4b7ffffeu);
-    Axl_SetTablePair(x,y);
+    Axl_SetTablePair(width,height);
     const uint32_t mat=f.addr()+0x10u;
     Axl_SetupViewScreenMatrices(gptr<void>(mat),x,y,z,2048.f,2048.f,1.f,far,1.f,100000.f);
     Axl_SetTableBlock(gptr<const void>(mat));
