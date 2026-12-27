@@ -142,3 +142,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w117 | 2026-12-27 | Title menu confirmation and fade transitions | 0 | 392 native and 392 original checks passed. Full suite passed 32,143,503 checks. | 7380 | Final gameplay regression remains open. |
 | w118 | 2026-12-27 | Map route selection, coordinates and link distances | 0 | 480 native and 480 original checks passed. Full suite passed 32,143,673 checks. | 7380 | Final gameplay regression remains open. |
 | w119 | 2026-12-27 | Alternate save screen parts on Mugen 1 and Eigou 2 | 0 | 722 native and 722 original checks passed. Full suite passed 32,143,673 checks. | 7380 | Final gameplay regression remains open. |
+| w120 | 2026-12-27 | Save buffer pointers, full record copies and state transitions on all five discs | 0 | 860 native and 860 original checks passed. Full suite passed 32,144,001 checks. | 7380 | Final gameplay regression remains open. |

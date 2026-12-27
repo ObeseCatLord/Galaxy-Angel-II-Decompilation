@@ -129,7 +129,7 @@ void C01349(gptr<void> self) {
         if (Common_WordsEqual_2bcabc_2bce74() != 0u) {
             const uint32_t scene = sceneObjectZ();
             copyRecordBlockZ(gptr<void>(load<uint32_t>(scene + 0x1Cu)),
-                             gptr<const void>(obj + 0xA54u));
+                             gptr<const void>(load<uint32_t>(obj + 0xA54u)));
             store<uint32_t>(0x2BCFB0u, 1u);
         }
         Game_ResetCgSlotStateBig_C01380(self);
@@ -231,12 +231,18 @@ void C01349(gptr<void> self) {
                 for (uint32_t i = 0; i < 6u; ++i)
                     store<uint8_t>(record + 0x138u + i, 0u);
             }
-            for (uint32_t i = 0; i < 0x8A00u; ++i)
-                store<uint8_t>(obj + 0xA60u + i, load<uint8_t>(record + 0x134u + i));
+            const uint32_t data = load<uint32_t>(obj + 0xA60u);
+            for (uint32_t i = 0; i < 0x8A14u; ++i)
+                store<uint8_t>(data + i, load<uint8_t>(record + 0x134u + i));
             C01345();
-            Game_MergeSceneRecordFlags(gptr<uint32_t>(record), gptr<const uint32_t>(obj + 0xA54u));
-            Common_SealTwoBuffers_C00962(load<uint32_t>(obj + 0xCFCu), gptr<void>(obj + 0xA60u),
-                   gptr<void>(obj + 0xA58u));
+            if (Common_WordsEqual_2bcabc_2bce74() != 0u)
+                Game_MergeSceneRecordFlags(gptr<uint32_t>(load<uint32_t>(sceneObjectZ() + 0x1Cu)),
+                                           gptr<const uint32_t>(load<uint32_t>(obj + 0xA54u)));
+            const uint32_t header = load<uint32_t>(sceneObjectZ() + 0x1Cu);
+            store<uint32_t>(header, load<uint32_t>(obj + 0xCFCu));
+            copyRecordBlockZ(gptr<void>(load<uint32_t>(obj + 0xA58u)), gptr<const void>(header));
+            Common_SealTwoBuffers_C00962(load<uint32_t>(obj + 0xCFCu), gptr<void>(load<uint32_t>(obj + 0xA60u)),
+                                          gptr<void>(load<uint32_t>(obj + 0xA58u)));
             store<uint32_t>(obj + 0xD0Cu, 0u);
         } else if (confirm && modeAtConfirm != 0u) {
             const uint32_t category = load<uint32_t>(obj + 0xCFCu);
@@ -324,7 +330,7 @@ void C01349(gptr<void> self) {
         if (Common_WordsEqual_2bcabc_2bce74() != 0u) {
             const uint32_t scene = sceneObjectZ();
             Game_MergeSceneRecordFlags(gptr<uint32_t>(load<uint32_t>(scene + 0x1Cu)),
-                   gptr<const uint32_t>(obj + 0xA54u));
+                   gptr<const uint32_t>(load<uint32_t>(obj + 0xA54u)));
         }
         Game_ResetCgSlotStateBig_C01380(self);
         Common_ClearTwoWords();
@@ -334,15 +340,16 @@ void C01349(gptr<void> self) {
     case 0x16u:
         break;
     case 0x17u: {
-        if (stateChanged) C01345();
+        if (!stateChanged) break;
+        C01345();
         if (Common_WordsEqual_2bcabc_2bce74() != 0u) {
             const uint32_t scene = sceneObjectZ();
             Game_MergeSceneRecordFlags(gptr<uint32_t>(load<uint32_t>(scene + 0x1Cu)),
-                   gptr<const uint32_t>(obj + 0xA54u));
+                   gptr<const uint32_t>(load<uint32_t>(obj + 0xA54u)));
         }
         Game_UpdateSceneFlags_C01344(self);
         const uint32_t scene = sceneObjectZ();
-        copyRecordBlockZ(gptr<void>(obj + 0xA58u),
+        copyRecordBlockZ(gptr<void>(load<uint32_t>(obj + 0xA58u)),
                          gptr<const void>(load<uint32_t>(scene + 0x1Cu)));
         Common_C00964();
         break;
@@ -597,19 +604,21 @@ void selector8M1(gptr<void> self, gptr<void> firstObject, bool changed,
                 for (uint32_t i = 0; i != 6u; ++i)
                     store<uint8_t>(record + 0x1808u + i, 0u);
             }
-            copyBytesM1(s + 0xb9cu, record + 0x1804u, 0x8580u);
+            copyBytesM1(load<uint32_t>(s + 0xb9cu), record + 0x1804u, 0x858cu);
             (void)C01345();
             if (Common_WordsEqual_2bcabc_2bce74() != 0u) {
                 const uint32_t mergeScene = sceneObjectM1();
                 Game_MergeSceneSaveLoadRecords(
                     gptr<uint32_t>(load<uint32_t>(mergeScene + 0x1cu) + 8u),
-                    gptr<const uint32_t>(s + 0xb90u));
+                    gptr<const uint32_t>(load<uint32_t>(s + 0xb90u)));
             }
             const uint32_t saveScene = sceneObjectM1();
-            copyBytesM1(s + 0xb94u, load<uint32_t>(saveScene + 0x1cu) + 8u, 0x17e0u);
+            const uint32_t header = load<uint32_t>(saveScene + 0x1cu) + 8u;
+            store<uint32_t>(header, load<uint32_t>(s + 0xe38u));
+            copyBytesM1(load<uint32_t>(s + 0xb94u), header, 0x17fcu);
             (void)Common_SealTwoBuffers_C00962(load<uint32_t>(s + 0xe38u),
-                                               gptr<void>(s + 0xb9cu),
-                                               gptr<void>(s + 0xb94u));
+                                               gptr<void>(load<uint32_t>(s + 0xb9cu)),
+                                               gptr<void>(load<uint32_t>(s + 0xb94u)));
             store<uint32_t>(s + 0xe48u, 0u);
         } else {
             // The two five-entry jump tables dispatch from the selected row's
@@ -733,9 +742,9 @@ void C01349(gptr<void> self)
         if (Common_WordsEqual_2bcabc_2bce74() != 0u) {
             const uint32_t scene = sceneObjectM1();
             const uint32_t record = load<uint32_t>(scene + 0x1cu);
-            copyBytesM1(record + 8u, s + 0xb90u, 0x17e0u);
+            copyBytesM1(record + 8u, load<uint32_t>(s + 0xb90u), 0x17fcu);
+            store<uint32_t>(0x2d94f4u, 1u);
         }
-        store<uint32_t>(0x2d94f4u, 1u);
         const uint32_t row = s + load<uint32_t>(s + 0xe18u) * 0x24u;
         if (load<uint32_t>(row + 0xcf4u) != 0u) {
             const uint32_t activeScene = sceneObjectM1();
@@ -793,7 +802,7 @@ void C01349(gptr<void> self)
             const uint32_t scene = sceneObjectM1();
             Game_MergeSceneSaveLoadRecords(
                 gptr<uint32_t>(load<uint32_t>(scene + 0x1cu) + 8u),
-                gptr<const uint32_t>(s + 0xb90u));
+                gptr<const uint32_t>(load<uint32_t>(s + 0xb90u)));
         }
         (void)Game_ResetCgSlotStateBig_C01380(self);
         (void)Common_ClearTwoWords();
@@ -804,22 +813,22 @@ void C01349(gptr<void> self)
         Game_AdvanceCgChange_C01351(self);
         break;
     case 23: {
-        if (changed) C01345();
+        if (!changed) {
+            Game_AdvanceCgChange_C01351(self);
+            break;
+        }
+        C01345();
         if (Common_WordsEqual_2bcabc_2bce74() != 0u) {
             const uint32_t mergeScene = sceneObjectM1();
             Game_MergeSceneSaveLoadRecords(
                 gptr<uint32_t>(load<uint32_t>(mergeScene + 0x1cu) + 8u),
-                gptr<const uint32_t>(s + 0xb90u));
+                gptr<const uint32_t>(load<uint32_t>(s + 0xb90u)));
         }
         Game_UpdateSceneFlags_C01344(self);
         const uint32_t scene = sceneObjectM1();
         const uint32_t record = load<uint32_t>(scene + 0x1cu);
-        copyBytesM1(s + 0xb94u, record + 8u, 0x17e0u);
+        copyBytesM1(load<uint32_t>(s + 0xb94u), record + 8u, 0x17fcu);
         (void)Common_C00964();
-        (void)Common_SealTwoBuffers_C00962(load<uint32_t>(s + 0xe38u),
-                                           gptr<void>(s + 0xb9cu),
-                                           gptr<void>(s + 0xb94u));
-        store<uint32_t>(s + 0xe48u, 0u);
         Game_AdvanceCgChange_C01351(self);
         break;
     }
@@ -984,24 +993,16 @@ void C01349(gptr<void> self)
         else textM2(self,changed,2,0x0d,0x002dfdf0u);
         break;
     case 6: {
-        uint32_t object=load<uint32_t>(kM2SceneSlot);
-        if(!object) { object=C00059(0x20u).addr; Game_InitGalaxyScene_C00986(gptr<void>(object)); store<uint32_t>(kM2SceneSlot,object); }
-        const uint32_t record=load<uint32_t>(object+0x1cu);
-        copyBytesM2(p+0xa58u,record,0x134u);
-        (void)Common_SealTwoBuffers_C00962(load<uint32_t>(p+0xcfcu),
-            gptr<void>(p+0xa60u),gptr<void>(p+0xa58u));
-        store<uint32_t>(p+0xd0cu,0u);
-        const uint32_t category=load<uint32_t>(p+0xcfcu);
-        const uint32_t page=load<uint32_t>(p+0xd00u);
-        if(modeFromM2FiveEntry(p,category)==2u) {
-            if(load<uint32_t>(p+0xd08u)==0u) {
-                store<uint32_t>(p+0xd0cu,0u);
-            } else if(modeFromM2FiveEntry(p,category)==2u &&
-                      selectedM2RecordMatches(p,category,static_cast<int32_t>(page))) {
-                (void)Common_SetWord2bcac0To6();
-                store<uint32_t>(p+0xd0cu,0u);
-            }
+        if(Common_WordsEqual_2bcabc_2bce74()) {
+            uint32_t object=load<uint32_t>(kM2SceneSlot);
+            if(!object) { object=C00059(0x20u).addr; Game_InitGalaxyScene_C00986(gptr<void>(object)); store<uint32_t>(kM2SceneSlot,object); }
+            copyBytesM2(load<uint32_t>(object+0x1cu)+8u,load<uint32_t>(p+0xa54u),0x134u);
+            store<uint32_t>(kM2ControlFlag,1u);
         }
+        Game_ResetCgSlotStateBig_C01380(self);
+        (void)Common_ClearTwoWords();
+        store<uint32_t>(p+0xcf0u,3u);
+        textM2(self,changed,0,load<uint32_t>(p+0xcf4u)==3u?0x13:0x17,0x002dff18u);
         break;
     }
     case 8: {
@@ -1066,13 +1067,14 @@ void C01349(gptr<void> self)
                     }
                     store<uint8_t>(record+0x140u+i,value);
                 }
-                copyBytesM2(p+0xa60u,record+0x13cu,0x8a14u);
+                copyBytesM2(load<uint32_t>(p+0xa60u),record+0x13cu,0x8a14u);
                 C01345();
                 if(Common_WordsEqual_2bcabc_2bce74())
-                    Game_MergeSceneRecordFlags(gptr<uint32_t>(record+8u),gptr<const uint32_t>(p+0xa54u));
-                copyBytesM2(p+0xa58u,record+8u,0x134u);
+                    Game_MergeSceneRecordFlags(gptr<uint32_t>(record+8u),gptr<const uint32_t>(load<uint32_t>(p+0xa54u)));
+                store<uint32_t>(record+8u, load<uint32_t>(p+0xcfcu));
+                copyBytesM2(load<uint32_t>(p+0xa58u),record+8u,0x134u);
                 (void)Common_SealTwoBuffers_C00962(load<uint32_t>(p+0xcfcu),
-                    gptr<void>(p+0xa60u),gptr<void>(p+0xa58u));
+                    gptr<void>(load<uint32_t>(p+0xa60u)),gptr<void>(load<uint32_t>(p+0xa58u)));
                 store<uint32_t>(p+0xd0cu,0u);
             } else {
                 const uint32_t category=load<uint32_t>(p+0xcfcu);
@@ -1107,7 +1109,7 @@ void C01349(gptr<void> self)
         if(Common_WordsEqual_2bcabc_2bce74()) {
             uint32_t object=load<uint32_t>(kM2SceneSlot);
             if(!object) { object=C00059(0x20u).addr; Game_InitGalaxyScene_C00986(gptr<void>(object)); store<uint32_t>(kM2SceneSlot,object); }
-            Game_MergeSceneRecordFlags(gptr<uint32_t>(load<uint32_t>(object+0x1cu)+8u),gptr<const uint32_t>(p+0xa54u));
+            Game_MergeSceneRecordFlags(gptr<uint32_t>(load<uint32_t>(object+0x1cu)+8u),gptr<const uint32_t>(load<uint32_t>(p+0xa54u)));
         }
         finishM2(self,2u,6);
         break;
@@ -1116,14 +1118,15 @@ void C01349(gptr<void> self)
     case 25: textM2(self,changed,3,load<uint32_t>(p+0xcf4u)==3u?0x12:0x16,0x002dffd8u); break;
     case 26: textM2(self,changed,2,5,0x002e0020u); break;
     case 23: {
-        if(changed) C01345();
+        if(!changed) break;
+        C01345();
         uint32_t object=load<uint32_t>(kM2SceneSlot);
         if(!object) { object=C00059(0x20u).addr; Game_InitGalaxyScene_C00986(gptr<void>(object)); store<uint32_t>(kM2SceneSlot,object); }
         const uint32_t record=load<uint32_t>(object+0x1cu);
         if(Common_WordsEqual_2bcabc_2bce74())
-            Game_MergeSceneRecordFlags(gptr<uint32_t>(record+8u),gptr<const uint32_t>(p+0xa54u));
+            Game_MergeSceneRecordFlags(gptr<uint32_t>(record+8u),gptr<const uint32_t>(load<uint32_t>(p+0xa54u)));
         Game_UpdateSceneFlags_C01344(self);
-        copyBytesM2(p+0xa58u,record+8u,0x134u);
+        copyBytesM2(load<uint32_t>(p+0xa58u),record+8u,0x134u);
         Common_C00964();
         break;
     }
@@ -1259,17 +1262,16 @@ void updateState36_706(uint32_t self, uint32_t sp, int32_t state, uint32_t chang
     case 6: {
         if (Common_WordsEqual_2bcabc_2bce74() != 0u) {
             const uint32_t scene = ensureScene706();
-            const uint32_t src = self + 0xdfcu;
+            const uint32_t src = load<uint32_t>(self + 0xdfcu);
             const uint32_t dst = load<uint32_t>(scene + 0x1cu) + 8u;
-            for (uint32_t off = 0u; off < 0x1b20u; ++off)
+            for (uint32_t off = 0u; off < 0x1b34u; ++off)
                 store<uint8_t>(dst + off, load<uint8_t>(src + off));
             store<uint32_t>(0x2e7594u, 1u);
 
-            const uint32_t sub = load<uint32_t>(self + 0x1084u);
-            const uint32_t row = self + 0x10u + sub * 0x24u;
-            if (load<uint32_t>(row + 0xf60u) != 0u)
-                store<uint32_t>(load<uint32_t>(scene + 0x1cu) + 4u, 1u);
         }
+        const uint32_t row = self + load<uint32_t>(self + 0x1084u) * 0x24u;
+        if (load<uint32_t>(row + 0xf60u) != 0u)
+            store<uint32_t>(load<uint32_t>(ensureScene706() + 0x1cu) + 4u, 1u);
         (void)Game_ResetCgSlotStateBig_C01380(gptr<void>(self));
         (void)Common_ClearTwoWords();
         store<uint32_t>(self + 0x1098u, 3u);
@@ -1360,17 +1362,19 @@ void updateState36_706(uint32_t self, uint32_t sp, int32_t state, uint32_t chang
                     for (uint32_t i = 0u; i < 6u; ++i)
                         store<uint8_t>(record + 0x1b40u + i, 0u);
                 }
-                for (uint32_t i = 0u; i < 0x9360u; ++i)
-                    store<uint8_t>(load<uint32_t>(self + 0xe08u) + i,
+                const uint32_t payload = load<uint32_t>(self + 0xe08u);
+                for (uint32_t i = 0u; i < 0x9368u; ++i)
+                    store<uint8_t>(payload + i,
                                    load<uint8_t>(record + 0x1b3cu + i));
                 C01345();
                 if (Common_WordsEqual_2bcabc_2bce74() != 0u)
                     Game_MergeSceneSaveLoadRecords(
-                        gptr<uint32_t>(record + 8u), gptr<const uint32_t>(self + 0xdfcu));
+                        gptr<uint32_t>(record + 8u), gptr<const uint32_t>(load<uint32_t>(self + 0xdfcu)));
                 const uint32_t finalScene = ensureScene706();
                 const uint32_t finalSrc = load<uint32_t>(finalScene + 0x1cu) + 8u;
+                store<uint32_t>(finalSrc, load<uint32_t>(self + 0x10a4u));
                 const uint32_t finalDst = load<uint32_t>(self + 0xe00u);
-                for (uint32_t i = 0u; i < 0x1b28u; ++i)
+                for (uint32_t i = 0u; i < 0x1b34u; ++i)
                     store<uint8_t>(finalDst + i, load<uint8_t>(finalSrc + i));
                 (void)Common_SealTwoBuffers_C00962(
                     load<uint32_t>(self + 0x10a4u), gptr<void>(load<uint32_t>(self + 0xe08u)),
@@ -1506,7 +1510,7 @@ void updateState36_706(uint32_t self, uint32_t sp, int32_t state, uint32_t chang
             const uint32_t scene = ensureScene706();
             Game_MergeSceneSaveLoadRecords(
                 gptr<uint32_t>(load<uint32_t>(scene + 0x1cu) + 8u),
-                gptr<const uint32_t>(self + 0xdfcu));
+                gptr<const uint32_t>(load<uint32_t>(self + 0xdfcu)));
         }
         (void)Game_ResetCgSlotStateBig_C01380(gptr<void>(self));
         (void)Common_ClearTwoWords();
@@ -1528,13 +1532,13 @@ void updateState36_706(uint32_t self, uint32_t sp, int32_t state, uint32_t chang
             const uint32_t scene = ensureScene706();
             Game_MergeSceneSaveLoadRecords(
                 gptr<uint32_t>(load<uint32_t>(scene + 0x1cu) + 8u),
-                gptr<const uint32_t>(self + 0xdfcu));
+                gptr<const uint32_t>(load<uint32_t>(self + 0xdfcu)));
         }
         Game_UpdateSceneFlags_C01344(gptr<void>(self));
         const uint32_t scene = ensureScene706();
         const uint32_t src = load<uint32_t>(scene + 0x1cu) + 8u;
         const uint32_t dst = load<uint32_t>(self + 0xe00u);
-        for (uint32_t off = 0u; off < 0x1b28u; ++off)
+        for (uint32_t off = 0u; off < 0x1b34u; ++off)
             store<uint8_t>(dst + off, load<uint8_t>(src + off));
         (void)Common_C00964();
         Game_AdvanceCgChange_C01351(gptr<void>(self));
@@ -1806,9 +1810,12 @@ void C01349(gptr<void> self)
         if(Common_WordsEqual_2bcabc_2bce74()!=0u){
             const uint32_t scene=ensureScene706();
             const uint32_t sceneData=load<uint32_t>(scene+0x1cu);
-            copyBytes706(sceneData+0x0cu,s+0xa54u,0x120u);
+            copyBytes706(sceneData+0x0cu,load<uint32_t>(s+0xb94u),0x17fcu);
             store<uint32_t>(0x2da59cu,1u);
         }
+        const uint32_t row=s+load<uint32_t>(s+0xe1cu)*0x24u;
+        if(load<uint32_t>(row+0xcf8u))
+            store<uint32_t>(load<uint32_t>(ensureScene706()+0x1cu)+4u,1u);
         (void)Game_ResetCgSlotStateBig_C01380(self);
         (void)Common_ClearTwoWords();
         store<uint32_t>(s+0xe30u,3u);
@@ -1880,12 +1887,13 @@ void C01349(gptr<void> self)
                     }else{
                         for(uint32_t i=0;i<6u;++i)store<uint8_t>(sceneData+0x180cu+i,0u);
                     }
-                    copyBytes706(s+0xba0u,sceneData+0x1808u,0x8580u);
+                    copyBytes706(load<uint32_t>(s+0xba0u),sceneData+0x1808u,0x858cu);
                     (void)C01345();
                     if(Common_WordsEqual_2bcabc_2bce74()!=0u)
-                        (void)Game_MergeSceneSaveLoadRecords(gptr<uint32_t>(sceneData+0x0cu),gptr<const uint32_t>(s+0xb94u));
-                    copyBytes706(s+0xb98u,sceneData+0x0cu,0x17e0u);
-                    (void)Common_SealTwoBuffers_C00962(load<uint32_t>(s+0xe3cu),gptr<void>(s+0xba0u),gptr<void>(s+0xb98u));
+                        (void)Game_MergeSceneSaveLoadRecords(gptr<uint32_t>(sceneData+0x0cu),gptr<const uint32_t>(load<uint32_t>(s+0xb94u)));
+                    store<uint32_t>(sceneData+0x0cu, load<uint32_t>(s+0xe3cu));
+                    copyBytes706(load<uint32_t>(s+0xb98u),sceneData+0x0cu,0x17fcu);
+                    (void)Common_SealTwoBuffers_C00962(load<uint32_t>(s+0xe3cu),gptr<void>(load<uint32_t>(s+0xba0u)),gptr<void>(load<uint32_t>(s+0xb98u)));
                     store<uint32_t>(s+0xe4cu,0u);
                 }else{
                     const uint32_t row=s+0x18u+load<uint32_t>(s+0xe3cu)*0x30u;
@@ -1937,7 +1945,7 @@ void C01349(gptr<void> self)
         if(Common_WordsEqual_2bcabc_2bce74()!=0u){
             const uint32_t scene=ensureScene706();
             const uint32_t sceneData=load<uint32_t>(scene+0x1cu);
-            (void)Game_MergeSceneSaveLoadRecords(gptr<uint32_t>(sceneData+0x0cu),gptr<const uint32_t>(s+0xb94u));
+            (void)Game_MergeSceneSaveLoadRecords(gptr<uint32_t>(sceneData+0x0cu),gptr<const uint32_t>(load<uint32_t>(s+0xb94u)));
             (void)Game_ResetCgSlotStateBig_C01380(self);
             (void)Common_ClearTwoWords();
             store<uint32_t>(s+0xe30u,2u);
@@ -1946,14 +1954,15 @@ void C01349(gptr<void> self)
         break;
     }
     case 23u: {
+        if(!changed) break;
         (void)C01345();
         const uint32_t valid=Common_WordsEqual_2bcabc_2bce74();
         const uint32_t scene=ensureScene706();
         const uint32_t sceneData=load<uint32_t>(scene+0x1cu);
         if(valid!=0u)
-            (void)Game_MergeSceneSaveLoadRecords(gptr<uint32_t>(sceneData+0x0cu),gptr<const uint32_t>(s+0xb94u));
+            (void)Game_MergeSceneSaveLoadRecords(gptr<uint32_t>(sceneData+0x0cu),gptr<const uint32_t>(load<uint32_t>(s+0xb94u)));
         (void)Game_UpdateSceneFlags_C01344(self);
-        copyBytes706(s+0xb98u,sceneData+0x0cu,0x17e0u);
+        copyBytes706(load<uint32_t>(s+0xb98u),sceneData+0x0cu,0x17fcu);
         (void)Common_C07365();
         break;
     }
@@ -1987,14 +1996,15 @@ void C01349(gptr<void> self)
         if(changed)setTextExt706(s,3u,0x29u,1u,2u,0u,0x2fc1d0u);
         break;
     case 38u: {
+        if(!changed) break;
         (void)C01345();
         const uint32_t valid=Common_WordsEqual_2bcabc_2bce74();
         const uint32_t scene=ensureScene706();
         const uint32_t sceneData=load<uint32_t>(scene+0x1cu);
         if(valid!=0u)
-            (void)Game_MergeSceneSaveLoadRecords(gptr<uint32_t>(sceneData+0x0cu),gptr<const uint32_t>(s+0xb94u));
+            (void)Game_MergeSceneSaveLoadRecords(gptr<uint32_t>(sceneData+0x0cu),gptr<const uint32_t>(load<uint32_t>(s+0xb94u)));
         (void)Game_UpdateSceneFlags_C01344(self);
-        copyBytes706(s+0xb98u,sceneData+0x0cu,0x17e0u);
+        copyBytes706(load<uint32_t>(s+0xb98u),sceneData+0x0cu,0x17fcu);
         (void)Common_C00964();
         break;
     }

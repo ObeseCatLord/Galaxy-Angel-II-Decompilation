@@ -1,4 +1,5 @@
 #include "ga2gen.h"
+#include "ga2/data_addr_wave_t9.h"
 #include "ga2/data_addr_wave_t14.h"
 #include "ga2/data_addr_wave_t159.h"
 #include "w_t115_support.h"
@@ -92,6 +93,72 @@ void prepareCase(Env &env, uint32_t selector)
     put32(kSelf + kStatus, selector);
 }
 
+constexpr uint32_t slot[]{0xa54u,0xb90u,0xa54u,0xdfcu,0xb94u};
+constexpr uint32_t offset[]{0u,8u,8u,8u,12u};
+constexpr uint32_t length[]{0x134u,0x17fcu,0x134u,0x1b34u,0x17fcu};
+
+void outboundCase(bool guest, uint32_t selector, bool changed)
+{
+    Env env;
+    GA2T_CHECK(env.ok);
+    if (!env.ok) return;
+    prepareCase(env, selector);
+    constexpr uint32_t scene=0x930000u, record=0x940000u, dst=0x960000u;
+    constexpr uint32_t src=record+offset[GA2_DISC], bytes=length[GA2_DISC];
+    put32(kSelf+kStatus,changed?0u:selector);
+    put32(kFrameworkSlot+4u,scene);
+    put32(scene+0x1cu,record);
+    put32(kSelf+slot[GA2_DISC]+4u,dst);
+    put32(kData_Word_2bcabc,7u);
+    put32(kData_Word_2bce74,8u);
+    std::memset(mem(dst-4u),0x5a,bytes+8u);
+    std::memset(mem(src),0,bytes);
+    put32(src,0x1234u);
+    put32(src+bytes-4u,0x12345678u);
+    (void)invoke<&C01349>(env,guest,kEntry,gptr<void>(kSelf));
+    GA2T_CHECK(get32(kSelf+kStatus)==selector);
+    GA2T_CHECK(get32(kSelf+slot[GA2_DISC]+4u)==dst);
+    GA2T_CHECK(get32(dst-4u)==0x5a5a5a5au && get32(dst+bytes)==0x5a5a5a5au);
+    if(changed) GA2T_CHECK(std::memcmp(mem(dst),mem(src),bytes)==0);
+    else {
+        bool unchanged=true;
+        for(uint32_t i=0;i<bytes;++i) unchanged &= ::ga2::load<uint8_t>(dst+i)==0x5au;
+        GA2T_CHECK(unchanged);
+    }
+    GA2T_CHECK(env.preserved());
+}
+
+void restoreCase(bool guest, bool match)
+{
+    Env env;
+    GA2T_CHECK(env.ok);
+    if (!env.ok) return;
+    prepareCase(env, 6u);
+    constexpr uint32_t scene=0x930000u, record=0x940000u, source=0x960000u;
+    constexpr uint32_t flag[]{0x2bcfb0u,0x2d94f4u,0x2beaccu,0x2e7594u,0x2da59cu};
+    constexpr uint32_t dst=record+offset[GA2_DISC], bytes=length[GA2_DISC];
+    put32(kFrameworkSlot+4u,scene);
+    put32(scene+0x1cu,record);
+    put32(kSelf+slot[GA2_DISC],source);
+    put32(kData_Word_2bcabc,7u);
+    put32(kData_Word_2bce74,match?7u:8u);
+    put32(flag[GA2_DISC],0u);
+    std::memset(mem(dst-4u),0x5a,bytes+8u);
+    for(uint32_t i=0;i<bytes;++i) ::ga2::store<uint8_t>(source+i,static_cast<uint8_t>(i*37u+11u));
+    (void)invoke<&C01349>(env,guest,kEntry,gptr<void>(kSelf));
+    GA2T_CHECK(get32(kSelf+kPhase)==3u);
+    GA2T_CHECK(get32(flag[GA2_DISC])==static_cast<uint32_t>(match));
+    GA2T_CHECK(get32(kSelf+slot[GA2_DISC])==source);
+    GA2T_CHECK(get32(dst-4u)==0x5a5a5a5au && get32(dst+bytes)==0x5a5a5a5au);
+    if(match) GA2T_CHECK(std::memcmp(mem(dst),mem(source),bytes)==0);
+    else {
+        bool unchanged=true;
+        for(uint32_t i=0;i<bytes;++i) unchanged &= ::ga2::load<uint8_t>(dst+i)==0x5au;
+        GA2T_CHECK(unchanged);
+    }
+    GA2T_CHECK(env.preserved());
+}
+
 void selectorCase(bool guest, uint32_t selector, uint32_t phase=0u)
 {
     Env env;
@@ -141,6 +208,14 @@ int runW706C01349()
 {
     const int before = ::ga2test::counters().failures;
     for (bool guest : {false, true}) {
+        for (bool changed : {false, true}) {
+            outboundCase(guest,23u,changed);
+#if GA2_DISC_IS(EIGOU_2)
+            outboundCase(guest,38u,changed);
+#endif
+        }
+        restoreCase(guest,true);
+        restoreCase(guest,false);
         selectorCase(guest, 0u);          // ordinary empty-card selector
 #if GA2_DISC_IS(MUGEN_1)
         selectorCase(guest, 0u, 3u);
