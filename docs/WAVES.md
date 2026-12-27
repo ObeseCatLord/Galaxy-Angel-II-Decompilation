@@ -167,3 +167,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w142 | 2026-12-27 | Controller mask and directional repeat | 0 | 280 native and 280 original checks passed. Full suite passed 32,150,269 checks. | 7380 | Final gameplay regression remains open. |
 | w143 | 2026-12-27 | Mugen 2 scene callbacks | 0 | 166 native and 166 original checks passed. Full suite passed 32,150,289 checks. | 7380 | Final gameplay regression remains open. |
 | w144 | 2026-12-27 | Mugen 1 interface transition | 0 | 252 native and 252 original checks passed. Full suite passed 32,150,309 checks. | 7380 | Final gameplay regression remains open. |
+| w145 | 2026-12-27 | Movie decoder workspace | 0 | 365 focused checks passed and 5,030 sizes matched original arithmetic. Full suite passed 32,150,314 checks. | 7380 | Final gameplay regression remains open. |

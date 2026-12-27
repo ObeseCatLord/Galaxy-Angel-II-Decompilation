@@ -177,8 +177,9 @@ void model309(bool guest) {
 }
 int runW309Functions() {
     const int before=counters().failures;
-    GA2T_CHECK(::t309::movieBytes(1,1)==0x30900u);
-    GA2T_CHECK(::t309::movieBytes(16,16)==0x31100u);
+    GA2T_CHECK(::t309::movieBytes(1,1)==0x33100u);
+    GA2T_CHECK(::t309::movieBytes(16,16)==0x33900u);
+    GA2T_CHECK(::t309::movieBytes(640,480)==0x2b0880u);
     for(bool guest : {false,true}) {
         files309(guest);
         index309(guest);

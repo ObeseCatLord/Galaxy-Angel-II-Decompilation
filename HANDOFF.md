@@ -182,6 +182,12 @@ The movie release then crashed at 188 seconds in Common_SizeTreeInsert.
 Wave 144 corrects the Mugen 1 resource callback to 0x2184f8 and exercises
 state 3 on all discs with a busy slot. All 252 checks matched each side.
 Full suite passed 32,150,309 checks. No gameplay receipts imported.
+Wave 144 Mugen 1 finished 5,200 vsyncs with 75 passes, 25 incomplete and
+no mismatches. A Mugen 2 trace caught a movie transfer overwriting the next
+heap block. Wave 145 restores the 0x2800 bytes reserved before alignment.
+The 640 by 480 request is 0x2b0880. All 5,030 allocation sizes matched
+the arithmetic instructions from the original discs. Both focused suites
+passed 365 checks in total. Full suite passed 32,150,314 checks. No receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each
