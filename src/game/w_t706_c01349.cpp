@@ -1373,37 +1373,25 @@ void updateState36_706(uint32_t self, uint32_t sp, int32_t state, uint32_t chang
                 const uint32_t row = self + 0x10u + category * 0x30u;
                 const uint32_t selected = load<uint32_t>(row + 0xe30u);
                 if (nestedSelector706(selected) == 2u) {
-                    if (load<uint32_t>(self + 0x10b4u) == 0u) {
-                        if (changed != 0u)
-                            Game_SetKeyedTextStateDefault(gptr<void>(self), 3, 0x0f,
-                                                          gptr<const char>(0x30f470u));
-                    } else {
-                        const uint32_t second = load<uint32_t>(row + 0xe30u);
-                        bool match = false;
-                        if (nestedSelector706(second) == 2u) {
-                            const int32_t page = static_cast<int32_t>(load<uint32_t>(self + 0x10a8u));
-                            const int32_t adjusted = page < 0 ? page + 3 : page;
-                            const int32_t quarter = adjusted < 0
-                                ? -((-adjusted + 3) / 4) : adjusted / 4;
-                            const int32_t slot = page - quarter * 4 + 1;
-                            const int32_t ordinal = quarter + 1;
-                            match = quarter == 0 && slot == ordinal;
-                            if (!match) {
-                                const uint32_t records = load<uint32_t>(
-                                    self + category * 0x30u + 0xe34u);
-                                const uint32_t record = records + 0x5c7cu +
-                                    static_cast<uint32_t>(page) * 292u;
-                                match = static_cast<int16_t>(load<uint16_t>(record + 4u)) == ordinal &&
-                                        static_cast<int16_t>(load<uint16_t>(record + 6u)) == slot;
-                            }
+                    // The category itself can be confirmed. Only the page view
+                    // checks the ordinal and slot in the saved record.
+                    bool match = load<uint32_t>(self + 0x10b4u) == 0u;
+                    if (!match) {
+                        const int32_t page = load<int32_t>(self + 0x10a8u);
+                        const int32_t ordinal = page / 4 + 1;
+                        const int32_t slot = page % 4 + 1;
+                        match = page == 0;
+                        if (!match) {
+                            const uint32_t records = load<uint32_t>(row + 0xe24u);
+                            const uint32_t record = records + 0x5c7cu +
+                                static_cast<uint32_t>(page) * 292u;
+                            match = load<int16_t>(record + 4u) == ordinal &&
+                                    load<int16_t>(record + 6u) == slot;
                         }
-                        if (match) {
-                            (void)Common_SetWord2bcac0To6();
-                            store<uint32_t>(self + 0x10b8u, 0u);
-                        } else if (changed != 0u) {
-                            Game_SetKeyedTextStateDefault(gptr<void>(self), 3, 0x10,
-                                                          gptr<const char>(0x30f448u));
-                        }
+                    }
+                    if (match) {
+                        (void)Common_SetWord2bcac0To6();
+                        store<uint32_t>(self + 0x10b8u, 0u);
                     }
                 }
             }

@@ -98,7 +98,7 @@ constexpr uint32_t slot[]{0xa54u,0xb90u,0xa54u,0xdfcu,0xb94u};
 constexpr uint32_t offset[]{0u,8u,8u,8u,12u};
 constexpr uint32_t length[]{0x134u,0x17fcu,0x134u,0x1b34u,0x17fcu};
 
-#if GA2_DISC_IS(MUGEN_2)
+#if GA2_DISC_IS(MUGEN_2) || GA2_DISC_IS(EIGOU_1)
 void confirmSlotCase(bool guest, uint32_t state, bool editing, bool match)
 {
     Env env;
@@ -114,21 +114,32 @@ void confirmSlotCase(bool guest, uint32_t state, bool editing, bool match)
     put32(vtable+0x24u,stubAddress(1));
     put32(keys+20u,0x2000u);
     stubs().results[0]={1u};
+#if GA2_DISC_IS(EIGOU_1)
+    constexpr uint32_t category=0x10a4u, current=0x10a8u, ready=0x10b8u;
+    put32(kSelf+0x109cu,1u);
+    put32(kSelf+0x10b0u,32u);
+    put32(kSelf+0x10b4u,editing?1u:0u);
+    put32(row+0xe40u,state);
+    put32(row+0xe34u,records);
+    put32(records+0x5c80u+page*0x124u,match?0x00020008u:0x00030008u);
+#else
+    constexpr uint32_t category=0xcfcu, current=0xd00u, ready=0xd0cu;
     put32(kSelf+0xcf4u,1u);
-    put32(kSelf+0xcfcu,2u);
-    put32(kSelf+0xd00u,page);
     put32(kSelf+0xd04u,32u);
     put32(kSelf+0xd08u,editing?1u:0u);
-    put32(kSelf+0xd0cu,1u);
     put32(row+0xa98u,state);
     put32(row+0xa8cu,records);
     put32(records+0x5c40u+page*0x124u,match?0x00020008u:0x00030008u);
+#endif
+    put32(kSelf+category,2u);
+    put32(kSelf+current,page);
+    put32(kSelf+ready,1u);
     put32(kData_Word_2bcac0,0u);
     (void)invoke<&C01349>(env,guest,kEntry,gptr<void>(kSelf));
     const bool accepted=state==3u && (!editing || match);
     GA2T_CHECK(get32(kData_Word_2bcac0)==(accepted?6u:0u));
-    GA2T_CHECK(get32(kSelf+0xd0cu)==(accepted?0u:1u));
-    GA2T_CHECK(get32(kSelf+0xcfcu)==2u && get32(kSelf+0xd00u)==page);
+    GA2T_CHECK(get32(kSelf+ready)==(accepted?0u:1u));
+    GA2T_CHECK(get32(kSelf+category)==2u && get32(kSelf+current)==page);
     GA2T_CHECK(env.preserved());
 }
 #endif
@@ -244,7 +255,7 @@ int runW706C01349()
 {
     const int before = ::ga2test::counters().failures;
     for (bool guest : {false, true}) {
-#if GA2_DISC_IS(MUGEN_2)
+#if GA2_DISC_IS(MUGEN_2) || GA2_DISC_IS(EIGOU_1)
         confirmSlotCase(guest,3u,false,false);
         confirmSlotCase(guest,2u,false,true);
         confirmSlotCase(guest,3u,true,true);

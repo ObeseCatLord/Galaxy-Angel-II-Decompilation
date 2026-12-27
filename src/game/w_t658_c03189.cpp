@@ -32,10 +32,11 @@ void C03189(gptr<void> self,gptr<void> source,int32_t requested)
     setRa658(kCallRa658[GA2_DISC][1]);const auto path=CIdxRead_GetStrPtrFromKey(reader,gptr<const char>(kFirstKey658[GA2_DISC]),gptr<const char>(0u));
     setRa658(kCallRa658[GA2_DISC][2]);const uint32_t opened=C00546(gptr<void>(load<uint32_t>(self.addr+0x48u)),path,0u,0xcu).addr;store<uint32_t>(firstRecord+0x74u,opened);
     setRa658(kCallRa658[GA2_DISC][3]);(void)CIdxRead_OpenSection(reader,gptr<const char>(kGroupSection658[GA2_DISC]));
+    // Each pair uses the same two keys. Only the destination changes.
     for(uint32_t i=0;i<3u;++i){
         setRa658(kCallRa658[GA2_DISC][4]);const auto childAPath=CIdxRead_GetStrPtrFromKey(reader,gptr<const char>(kChildKeyA658[GA2_DISC]),gptr<const char>(0u));
         setRa658(kCallRa658[GA2_DISC][5]);const uint32_t childA=C00546(gptr<void>(load<uint32_t>(self.addr+0x48u)),childAPath,0u,0xcu).addr;store<uint32_t>(self.addr+0x80u+(record*8u+i)*4u,childA);
-        setRa658(kCallRa658[GA2_DISC][6]);const auto childBPath=CIdxRead_GetStrPtrFromKey(reader,gptr<const char>(kChildKeyB658[GA2_DISC]+i*4u),gptr<const char>(0u));
+        setRa658(kCallRa658[GA2_DISC][6]);const auto childBPath=CIdxRead_GetStrPtrFromKey(reader,gptr<const char>(kChildKeyB658[GA2_DISC]),gptr<const char>(0u));
         setRa658(kCallRa658[GA2_DISC][7]);const uint32_t childB=C00546(gptr<void>(load<uint32_t>(self.addr+0x48u)),childBPath,0u,0xcu).addr;store<uint32_t>(self.addr+0x8cu+(record*8u+i)*4u,childB);
     }
     store<uint32_t>(countSlot,count+1u);setRa658(callerRa);

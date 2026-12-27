@@ -119,6 +119,13 @@ three addresses against all five original call sites and checked both strings.
 All 320 focused checks passed per side (busy resource). Full suite passed 32,145,801
 checks. Eigou 1 reached title state 6, choice 1 and continued polling the card.
 Investigate the nested save/load scene. No receipts imported.
+Wave 135 eliminated all 84 voice file open failures. Eigou 2 then crashed
+loading the second battle gauge. All three applicable discs use one key for
+all three slots in C03189. Eigou 1 remained on card state 8 in the category
+view. C01349 now accepts valid categories directly as in the original and
+checks the saved ordinal and slot only in page view. Wave 136 passed 96 gauge
+and 956 save selection checks per side. Full suite passed 32,145,873 checks.
+No receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each
