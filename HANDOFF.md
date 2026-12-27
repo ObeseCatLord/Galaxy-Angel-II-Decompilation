@@ -91,6 +91,12 @@ Their distance matched the original Q. Wave 131 restores steering and separation
 for non-player units in C06884 and the missing C01977 path update in C06864.
 All 317 focused checks passed on each side. Full suite passed 32,144,939 checks. The 15 saved calls were
 invalid offline (original PC zero). Require live comparison before any credit.
+Wave 131 Mugen 2 layer 0 completed 16,500 vsyncs and 15,316 iterations through battle.
+Review passed 909 pairs with 27 incomplete and zero mismatches. C06864 matched all
+7 samples and C06879 all 34. No receipts imported. All-native Zettai new game
+crashed in C03349 through C03760. Wave 132 restores the background object's
+handle at event table index 0, separate from the resource cache at index 1.
+All 168 focused checks passed on both sides. Full suite passed 32,144,949 checks.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

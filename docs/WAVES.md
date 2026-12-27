@@ -154,3 +154,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w129 | 2026-12-27 | Scene initialization, texture frames and indexed loaders | 0 | 1,467 native and 1,467 original checks passed. Full suite passed 32,144,888 checks. | 7380 | Final gameplay regression remains open. |
 | w130 | 2026-12-27 | Battle unit callbacks and collision distance | 0 | 303 native and 303 original checks passed. Full suite passed 32,144,925 checks. | 7380 | Final gameplay regression remains open. |
 | w131 | 2026-12-27 | Battle path updates and separation | 0 | 317 native and 317 original checks passed. Full suite passed 32,144,939 checks. | 7380 | Final gameplay regression remains open. |
+| w132 | 2026-12-27 | Background model event handle | 0 | 168 native and 168 original checks passed. Full suite passed 32,144,949 checks. | 7380 | Final gameplay regression remains open. |

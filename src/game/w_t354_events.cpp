@@ -11,7 +11,7 @@ namespace {
 constexpr uint32_t handles354[]{0x2b64c0,0x2d29c0,0x2b7fc0,0x2e0a40,0x2d3a40};
 constexpr uint32_t events354[]{0x2d4814,0x2f0e68,0x2d6314,0x2feff8,0x2f1f28};
 
-uint32_t eventObject354()
+uint32_t eventObject354(uint32_t index)
 {
     const uint32_t handleSlot=handles354[GA2_DISC];
     uint32_t handles=load<uint32_t>(handleSlot);
@@ -28,7 +28,7 @@ uint32_t eventObject354()
         AdvMode_CEventMode_CEventMode(gptr<void>(event));
         store<uint32_t>(eventSlot,event);
     }
-    const uint32_t handle=Game_GetTableWord14(gptr<void>(event),1);
+    const uint32_t handle=Game_GetTableWord14(gptr<void>(event),index);
     return HandleTable_GetValue(gptr<void>(handles),handle);
 }
 }
@@ -62,7 +62,7 @@ void C03750(gptr<void> self,int32_t slot,int64_t packed,uint32_t word)
     for (unsigned i=0;i<8;++i) w114::save(frame,8*i,16+i);
     w114::save(frame,0x40,30); w114::save(frame,0x48,31);
     const uint32_t raw=static_cast<uint32_t>(packed);
-    const uint32_t object=eventObject354();
+    const uint32_t object=eventObject354(1);
     if (packed<0) {
         Game_ClearIndexedPair_C03455(gptr<void>(object),slot);
         return;
@@ -86,7 +86,7 @@ uint32_t C03760(uint64_t unused0,uint64_t unused1,uint64_t unused2,int32_t count
     const uint32_t slot=load<uint32_t>(args.addr);
     const int32_t index=load<int32_t>(args.addr+4);
     const uint32_t key=count>2?load<uint32_t>(args.addr+8):0x3e9u;
-    const gptr<void> object(eventObject354());
+    const gptr<void> object(eventObject354(0));
     if (index<0) Game_DeleteBgModelAt_C03399(object,slot);
     else Game_SetBackgroundModel_C03397(object,slot,index,key);
     return 0;

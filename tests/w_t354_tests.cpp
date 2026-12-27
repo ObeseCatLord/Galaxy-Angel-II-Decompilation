@@ -65,6 +65,12 @@ void command(Env &env,bool guest)
 {
     setup(env);
     seedEvent();
+    // The background and the resource cache belong to different event objects.
+    put32(handles+8,slots+12);
+    put32(slots+8,self);
+    put32(event+0x14,1);
+    put32(event+0x18,2);
+    put32(self+0x70,0x12345678u);
     put32(managerSlots[GA2_DISC],target);
     put32(target+8,1);
     put32(object+0x70,1);
@@ -81,6 +87,7 @@ void command(Env &env,bool guest)
     GA2T_CHECK(run(3)==0 && get32(object+0x70)==0xffffffff);
     put32(object+0x70,1);
     GA2T_CHECK(run(2)==0 && get32(object+0x70)==0xffffffff);
+    GA2T_CHECK(get32(self+0x70)==0x12345678u);
     GA2T_CHECK(!guest || env.preserved());
 }
 #if GA2_FAMILY_IS(A)
