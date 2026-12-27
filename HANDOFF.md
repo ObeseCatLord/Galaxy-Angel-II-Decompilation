@@ -235,6 +235,11 @@ Mugen-2 layer 59 still differed in C00313. A watchpoint traced the
 copied word to the C00416 to C06145 allocation. Wave 152 restores
 the guest frames there and in C00801. 9,010 checks matched per side.
 Full suite passed 32,154,087 checks. Recheck layer 59 before sealing.
+Wave 152 moved the first C00313 difference to 0x008b3e58. Watchpoints
+identified the projection matrix, BGM allocation, voice angles and
+sound commands as writers of the copied stack record. Wave 153 covers
+these paths. The twelve functions passed 26,437 checks on each side
+on five discs. Full suite passed 32,154,357 checks. No imports.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

@@ -43,6 +43,23 @@ namespace
         ::ga2::g_env.ctx->pc = pc;
     }
 
+    // The flush call in EndCommand saves these live registers in its own frame.
+    struct EndFlushRegs185
+    {
+        uint64_t saved[4];
+        static unsigned reg(unsigned i) { return i == 3u ? 31u : 17u + i; }
+        static void set(unsigned r, uint64_t v) { ::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[r], v); }
+        EndFlushRegs185()
+        {
+            for (unsigned i = 0; i < 4u; ++i) saved[i] = w114::reg(reg(i));
+            const uint32_t upper = (kData_Word_SndCmdOffset_t185 + 0x8000u) & 0xffff0000u;
+            constexpr uint32_t returns[]{0x208020u, 0x221850u, 0x209ad0u, 0x22e550u, 0x2228c0u};
+            set(17, upper); set(18, upper); set(19, upper);
+            set(31, returns[GA2_DISC]);
+        }
+        ~EndFlushRegs185() { for (unsigned i = 0; i < 4u; ++i) set(reg(i), saved[i]); }
+    };
+
     // The busy loop on the word C04394 reads: while it is 1.
     void waitSent185()
     {
@@ -98,7 +115,11 @@ int64_t Game_SoundEndCommand_C04224()
                 (void)print185(kData_Str_SndEndFull_t185);
                 ::ga2::store<uint8_t>(kData_Byte_SndCmdBusy_t185, 1u);
                 waitSent185();
-                const int32_t flushed = Game_SoundFlushIOPCommand_C04241(0u);
+                int32_t flushed;
+                {
+                    EndFlushRegs185 live;
+                    flushed = Game_SoundFlushIOPCommand_C04241(0u);
+                }
                 ::ga2::store<uint8_t>(kData_Byte_SndCmdBusy_t185, 0u);
                 if (flushed == -1)
                 {

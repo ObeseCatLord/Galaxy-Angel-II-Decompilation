@@ -136,6 +136,13 @@ namespace tests
                             Common_CreateBgmMgrOnce_C00689();
                         else
                             Common_CreateVoiceMgrOnce_C00654();
+                        if (present == 0u)
+                        {
+                            const uint32_t savedRa = kSp - (bgm || GA2_DISC_IS(EIGOU_1) ? 0x30u : 0x28u);
+                            const uint32_t entry = bgm ? kAddr_Common_CreateBgmMgrOnce_C00689
+                                                       : kAddr_Common_CreateVoiceMgrOnce_C00654;
+                            GA2T_CHECK(get32(savedRa) == entry + 0x34u);
+                        }
                     });
                     const auto model = run(seed, [&](R5900Context &, PS2Runtime &) {
                         if (present != 0u)

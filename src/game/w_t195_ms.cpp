@@ -5,6 +5,7 @@
 
 #include "common/w_t114_frame.h"
 #include "ga2/bits.h"
+#include "runtime/ga2_abi.h"
 #include "ga2/data_addr_wave_t195.h"
 
 #include <cstdint>
@@ -16,6 +17,18 @@ using ::ga2::store;
 
 namespace
 {
+    // Preserve the incoming saved registers while exposing the live values to nested guest frames.
+    struct Saved195
+    {
+        uint64_t saved[6];
+        static unsigned reg(unsigned i) { return i == 5u ? 31u : 16u + i; }
+        Saved195() { for (unsigned i = 0; i < 6u; ++i) saved[i] = w114::reg(reg(i)); }
+        ~Saved195() { for (unsigned i = 0; i < 6u; ++i) set(reg(i), saved[i]); }
+        static void set(unsigned r, uint64_t v) { ::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[r], v); }
+    };
+    constexpr uint32_t kOpenSizeReturn195[]{0x218300u, 0x231b30u, 0x219db0u, 0x23e830u, 0x232ba0u};
+    constexpr uint32_t kOpenDReturnNegative195[]{0x2182e0u, 0x231b10u, 0x219d90u, 0x23e810u, 0x232b80u};
+    constexpr uint32_t kOpenDReturn195[]{0x2182f4u, 0x231b24u, 0x219da4u, 0x23e824u, 0x232b94u};
     uint64_t sx195m(uint32_t v) { return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(v))); }
     void print195m(uint32_t format, uint64_t arg = 0u)
     {
@@ -31,6 +44,7 @@ namespace
 // channel at +0, offset at +4.
 int32_t Game_OpenStreamSlot_C04417(gptr<void> out, uint32_t value, uint64_t size)
 {
+    Saved195 saved;
     ::ga2::GuestFrame frame(0x40u);
     w114::save(frame, 0x10u, w114::kS0);
     w114::save(frame, 0x18u, w114::kS1);
@@ -38,6 +52,10 @@ int32_t Game_OpenStreamSlot_C04417(gptr<void> out, uint32_t value, uint64_t size
     w114::save(frame, 0x30u, w114::kS4);
     w114::save(frame, 0x20u, w114::kS2);
     w114::save(frame, 0x38u, w114::kRa);
+    Saved195::set(16, sx195m(out.addr));
+    Saved195::set(17, size);
+    Saved195::set(19, sx195m(value));
+    Saved195::set(20, (kData_State_Ms_t195 + 0x8000u) & 0xffff0000u);
     const uint32_t state = kData_State_Ms_t195, sp = frame.addr();
     int32_t slot = -1;
     {
@@ -130,11 +148,17 @@ int32_t Game_OpenStreamSlot_C04417(gptr<void> out, uint32_t value, uint64_t size
     store<int32_t>(object + 8u, channel);
     store<int32_t>(object + 0xcu, offset);
     store<uint32_t>(object + 0x14u, 0u);
+    Saved195::set(18, sx195m(static_cast<uint32_t>(slot)));
     if (channel < 0)
+    {
+        Saved195::set(31, kOpenDReturn195[GA2_DISC]);
         (void)Game_SoundCommandD_C04236(slot, 1, value);
+    }
     else
     {
+        Saved195::set(31, kOpenDReturnNegative195[GA2_DISC]);
         (void)Game_SoundCommandD_C04236(slot, offset, value);
+        Saved195::set(31, kOpenSizeReturn195[GA2_DISC]);
         (void)C04238(slot, sx195m(load<uint32_t>(object + 0x10u)));
     }
     return 1;

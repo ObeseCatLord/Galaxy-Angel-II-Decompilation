@@ -96,12 +96,35 @@ void Axl_SetupProjectionMatrices(gptr<void> obj, float p0, float p1, float p2, f
 // +0xb4 = p4, +0xb8 = (p6+p5)*0.5, +0xbc = 1.0, +0xc0 = k/(cx+cx), +0xc4 = k/(cy+cy), +0xc8 = (p8+p7)*0.5, +0xcc = k*0.5.
 void Axl_SetupViewScreenMatrices(gptr<void> obj, float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8)
 {
+    ::ga2::GuestFrame frame(0x80);
+    auto *ctx = ::ga2::g_env.ctx;
+    for (unsigned i = 0; i < 3; ++i)
+        ::ga2::store<uint64_t>(frame.addr() + 0x10u + 8u * i, _mm_cvtsi128_si64(ctx->r[16u + i]));
+    ::ga2::store<uint64_t>(frame.addr() + 0x28u, _mm_cvtsi128_si64(ctx->r[31]));
+    for (unsigned i = 0; i < 9; ++i)
+        ::ga2::store<float>(frame.addr() + 0x30u + 8u * i, ctx->f[20u + i]);
     const float one = ::ga2::floatFromBits(0x3f800000u);
     const float half = ::ga2::floatFromBits(0x3f000000u);
     const float negTwo = ::ga2::floatFromBits(0xc0000000u);
     sceVu0UnitMatrix(gptr<float>(obj.addr));
     sceVu0UnitMatrix(gptr<float>(obj.addr + 0x40u));
     sceVu0UnitMatrix(gptr<float>(obj.addr + 0x80u));
+    ::ga2::abi::setScalarReg(ctx->r[16], obj.addr);
+    ::ga2::abi::setScalarReg(ctx->r[17], obj.addr + 0x40u);
+    ::ga2::abi::setScalarReg(ctx->r[18], obj.addr + 0x80u);
+    ctx->f[20] = p5;
+    ctx->f[21] = p0;
+    ctx->f[22] = p6;
+    ctx->f[23] = p1;
+    ctx->f[24] = p7;
+    ctx->f[25] = p8;
+    ctx->f[26] = p2;
+    ctx->f[27] = p3;
+    ctx->f[28] = p4;
+    // The ninth float is passed in the caller's stack slot.
+    ::ga2::store<float>(frame.addr(), p8);
+    constexpr uint32_t afterView = kAddr_Axl_SetupViewScreenMatrices + 0xa8u;
+    ::ga2::abi::setScalarReg(ctx->r[31], afterView);
     sceVu0ViewScreenMatrix(gptr<float>(obj.addr), p0, p1, p2, p3, p4, p5, p6, p7, p8);
     const float A = p0, B = p1, C = p2, D = p3, E = p4, F = p5, G = p6, H = p7, I = p8;
     float f2 = I * H;
@@ -149,6 +172,11 @@ void Axl_SetupViewScreenMatrices(gptr<void> obj, float p0, float p1, float p2, f
     field<float>(obj, 0xc8) = f8;
     const float f3b = ::ga2::fdivS(f3, f1);
     field<float>(obj, 0xc4) = f3b;
+    for (unsigned i = 0; i < 3; ++i)
+        ::ga2::abi::setScalarReg(ctx->r[16u + i], ::ga2::load<uint64_t>(frame.addr() + 0x10u + 8u * i));
+    ::ga2::abi::setScalarReg(ctx->r[31], ::ga2::load<uint64_t>(frame.addr() + 0x28u));
+    for (unsigned i = 0; i < 9; ++i)
+        ctx->f[20u + i] = ::ga2::load<float>(frame.addr() + 0x30u + 8u * i);
 }
 
 // orig zettai 0x0023c940, mugen-1 0x002563c0, mugen-2 0x0023e3f0, eigou-1 0x002630c0, eigou-2 0x00257430; cluster 4902

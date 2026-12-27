@@ -284,10 +284,23 @@ void C00313(gptr<void> self) {
         CFramework_Init_C00296(gptr<void>(framework));
         store<uint32_t>(fw,framework);
     }
+    // The bank copies a partially initialized stack record. Its unused
+    // fields retain the framework registers spilled by these callees.
+    auto *ctx=::ga2::g_env.ctx;
+    ::ga2::abi::setScalarReg(ctx->r[16],framework);
+    ::ga2::abi::setScalarReg(ctx->r[17],fw);
+    ::ga2::abi::setScalarReg(ctx->r[18],h);
+    ::ga2::abi::setScalarReg(ctx->r[31],kAddr_C00313+0x37cu);
     Common_CreateCgNodePool_C00575(gptr<void>(framework+0x2cu),static_cast<int32_t>(cgCount318[GA2_DISC]));
+    ::ga2::abi::setScalarReg(ctx->r[31],kAddr_C00313+0x384u);
     Common_CreateBgmMgrOnce_C00689();
+    ::ga2::abi::setScalarReg(ctx->r[31],kAddr_C00313+0x38cu);
     Common_CreateVoiceMgrOnce_C00654();
+    ::ga2::abi::setScalarReg(ctx->r[31],kAddr_C00313+0x394u);
     C00801(GA2_DISC_IS(EIGOU_1)?3u:2u);
+    for(unsigned i=0;i<3u;++i)
+        ::ga2::abi::setScalarReg(ctx->r[16u+i],load<uint64_t>(f.addr()+0xe0u+8u*i));
+    ::ga2::abi::setScalarReg(ctx->r[31],load<uint64_t>(f.addr()+0xf8u));
     (void)Common_CreateScreamSoundServiceMng_C00813();
     (void)Common_GetScreamBank_C00890();
     const uint32_t obj=object318[GA2_DISC];

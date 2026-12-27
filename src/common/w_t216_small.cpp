@@ -30,11 +30,27 @@ void Common_CreateVoiceMgrOnce_C00654()
     w114::save(frame, 0x08u, w114::kS1);
     w114::save(frame, 0x00u, w114::kS0);
     w114::save(frame, 0x10u, w114::kRa);
+    auto *ctx = ::ga2::g_env.ctx;
+    ::ga2::abi::setScalarReg(ctx->r[17], kData_Ptr_VoiceMgr_t216);
     if (load<uint32_t>(kData_Ptr_VoiceMgr_t216) != 0u)
+    {
+        ::ga2::abi::setScalarReg(ctx->r[17], load<uint64_t>(frame.addr() + 8u));
         return;
-    const gptr<void> object = C00059(kSize);
-    (void)Common_VoiceMgrReset_C00656(object);
+    }
+    const gptr<void> object = [&] {
+        ::ga2::abi::DirectCallScope call(kAddr_C00059, uint64_t{kSize});
+        ::ga2::abi::setScalarReg(ctx->r[31], kAddr_Common_CreateVoiceMgrOnce_C00654 + 0x28u);
+        return C00059(kSize);
+    }();
+    ::ga2::abi::setScalarReg(ctx->r[16], object.addr);
+    {
+        ::ga2::abi::DirectCallScope call(kAddr_Common_VoiceMgrReset_C00656, object);
+        ::ga2::abi::setScalarReg(ctx->r[31], kAddr_Common_CreateVoiceMgrOnce_C00654 + 0x34u);
+        (void)Common_VoiceMgrReset_C00656(object);
+    }
     store<uint32_t>(kData_Ptr_VoiceMgr_t216, object.addr);
+    ::ga2::abi::setScalarReg(ctx->r[16], load<uint64_t>(frame.addr()));
+    ::ga2::abi::setScalarReg(ctx->r[17], load<uint64_t>(frame.addr() + 8u));
 }
 
 // orig zettai 0x001281a0, mugen-1 0x001286b8, mugen-2 0x00128548, eigou-1 0x00128818, eigou-2 0x001286b8; cluster C00689
@@ -55,11 +71,27 @@ void Common_CreateBgmMgrOnce_C00689()
     w114::save(frame, 0x08u, w114::kS1);
     w114::save(frame, 0x00u, w114::kS0);
     w114::save(frame, 0x10u, w114::kRa);
+    auto *ctx = ::ga2::g_env.ctx;
+    ::ga2::abi::setScalarReg(ctx->r[17], kData_Ptr_BgmMgr_t216);
     if (load<uint32_t>(kData_Ptr_BgmMgr_t216) != 0u)
+    {
+        ::ga2::abi::setScalarReg(ctx->r[17], load<uint64_t>(frame.addr() + 8u));
         return;
-    const gptr<void> object = C00059(kSize);
-    Common_BgmMgrReset_C00691(object);
+    }
+    const gptr<void> object = [&] {
+        ::ga2::abi::DirectCallScope call(kAddr_C00059, uint64_t{kSize});
+        ::ga2::abi::setScalarReg(ctx->r[31], kAddr_Common_CreateBgmMgrOnce_C00689 + 0x28u);
+        return C00059(kSize);
+    }();
+    ::ga2::abi::setScalarReg(ctx->r[16], object.addr);
+    {
+        ::ga2::abi::DirectCallScope call(kAddr_Common_BgmMgrReset_C00691, object);
+        ::ga2::abi::setScalarReg(ctx->r[31], kAddr_Common_CreateBgmMgrOnce_C00689 + 0x34u);
+        Common_BgmMgrReset_C00691(object);
+    }
     store<uint32_t>(kData_Ptr_BgmMgr_t216, object.addr);
+    ::ga2::abi::setScalarReg(ctx->r[16], load<uint64_t>(frame.addr()));
+    ::ga2::abi::setScalarReg(ctx->r[17], load<uint64_t>(frame.addr() + 8u));
 }
 
 // orig zettai 0x00122ac8, mugen-1 0x00122ce0, mugen-2 0x00122b48, eigou-1 0x00122ce0, eigou-2 0x00122ce0; cluster C00624

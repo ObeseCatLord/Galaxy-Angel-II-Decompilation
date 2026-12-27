@@ -194,13 +194,29 @@ int32_t C04238(int64_t id, uint64_t size)
         print193(kData_Str_Snd2e7040_t193, size, have);
         return -1;
     }
+    auto *ctx=::ga2::g_env.ctx;
+    auto setReg=[&](unsigned reg,uint64_t value) { ::ga2::abi::setScalarReg(ctx->r[reg],value); };
+    setReg(16,size);
+    setReg(17,capacity);
+    setReg(18,sx193(scaled));
+    setReg(19,sx193(rounded));
+    setReg(20,static_cast<uint64_t>(id));
+    setReg(31,kAddr_C04238+0x160u);
     (void)C04410();
     ::ga2::store<uint32_t>(kData_Arr_SndSize_t193 + scaled, rounded);
     start193(::ga2::load<uint32_t>(kData_Word_SndCmd_t185), 0x52u);
     add16_193(static_cast<uint32_t>(id));
     add32_193(rounded);
+    // s0 holds the upper half of the command address while ending
+    // and unlocking. Both nested calls spill this value.
+    setReg(16,(kData_Word_SndCmd_t185+0x8000u)&0xffff0000u);
+    setReg(31,kAddr_C04238+0x290u);
     (void)Game_SoundEndCommand_C04224();
+    setReg(31,kAddr_C04238+0x298u);
     (void)release193();
+    for(unsigned i=0;i<5u;++i)
+        setReg(16u+i,::ga2::load<uint64_t>(frame.addr()+8u*i));
+    setReg(31,::ga2::load<uint64_t>(frame.addr()+0x28u));
     return 0;
 }
 

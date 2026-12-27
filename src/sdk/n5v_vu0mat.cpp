@@ -77,7 +77,15 @@ void sceVu0ViewScreenMatrix(gptr<float> out, float scrz, float ax, float ay, flo
     f19 = f19 + farz;
     f21 = ::ga2::fdivS(f21, f19);
     f20 = ::ga2::fdivS(f20, f19);
-    ::ga2::GuestFrame frame(0x40);
+    // The original saves the incoming callee-saved registers below the
+    // caller's stack and uses the first 0x40 bytes for its scale matrix.
+    ::ga2::GuestFrame frame(0xa0);
+    auto *ctx = ::ga2::g_env.ctx;
+    ::ga2::store<uint64_t>(frame.addr() + 0x40u, _mm_cvtsi128_si64(ctx->r[16]));
+    ::ga2::store<uint64_t>(frame.addr() + 0x50u, _mm_cvtsi128_si64(ctx->r[31]));
+    for (unsigned i = 0; i < 7; ++i)
+        ::ga2::store<float>(frame.addr() + 0x60u + i * 8u, ctx->f[20u + i]);
+    ::ga2::abi::setScalarReg(ctx->r[16], out.addr);
     const gptr<float> s = frame.ptr<float>(0x00);
     sceVu0UnitMatrix(out);
     const float one = ::ga2::floatFromBits(0x3f800000u);
@@ -95,5 +103,9 @@ void sceVu0ViewScreenMatrix(gptr<float> out, float scrz, float ax, float ay, flo
     field<float>(s, 0x34) = cy;
     field<float>(s, 0x38) = f20;
     sceVu0MulMatrix(out, s, out);
+    ::ga2::abi::setScalarReg(ctx->r[16], ::ga2::load<uint64_t>(frame.addr() + 0x40u));
+    ::ga2::abi::setScalarReg(ctx->r[31], ::ga2::load<uint64_t>(frame.addr() + 0x50u));
+    for (unsigned i = 0; i < 7; ++i)
+        ctx->f[20u + i] = ::ga2::load<float>(frame.addr() + 0x60u + i * 8u);
 }
 GA2_END_DISC_NS

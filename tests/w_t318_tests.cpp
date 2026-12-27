@@ -184,6 +184,24 @@ void keyed318(bool guest,bool present) {
     GA2T_CHECK(!guest || env.preserved());
 }
 #endif
+void projectionStack318() {
+    Env env; if(!env.ok) return;
+    boot(env);
+    env.prepare();
+    // The comparison adapter compensates for the callout link area.
+    // The ninth float still occupies one additional aligned stack slot.
+    uint32_t viewSp=get(env.ctx,29u), setupSp=viewSp;
+#ifdef runNative
+    if(::origcheck::find(reinterpret_cast<void *>(&sceVu0ViewScreenMatrix))) viewSp-=16u;
+    if(::origcheck::find(reinterpret_cast<void *>(&Axl_SetupViewScreenMatrices))) setupSp-=16u;
+#endif
+    sceVu0ViewScreenMatrix(gptr<float>(self),1.f,2.f,3.f,4.f,5.f,0.f,1.f,1.f,100.f);
+    GA2T_CHECK(get32(viewSp-0xa0u)==floatBitsOf(2.f));
+    GA2T_CHECK(get32(viewSp-0xa0u+0x14u)==floatBitsOf(3.f));
+    Axl_SetupViewScreenMatrices(gptr<void>(self),1.f,2.f,3.f,4.f,5.f,0.f,1.f,1.f,100.f);
+    GA2T_CHECK(get32(setupSp-0x120u+0x30u)==floatBitsOf(4.f));
+    GA2T_CHECK(get32(setupSp-0x120u+0x34u)==floatBitsOf(5.f));
+}
 void framework318(bool guest,bool lazy) {
     Env env; if(!env.ok) return;
     boot(env);
@@ -205,6 +223,10 @@ void framework318(bool guest,bool lazy) {
     for(uint32_t i=0;i<8u;++i) put32(kData_AngleIn_2dc340_t120+4u*i,0u);
     env.prepare();
     invoke<&C00313>(env,guest,kAddr_C00313,gptr<void>(self));
+    constexpr uint32_t bankSlot[]{0x2b694cu,0x2d2e4cu,0x2b844cu,0x2e0eccu,0x2d3eccu};
+    const uint32_t first=get32(get32(bankSlot[GA2_DISC])+4u);
+    GA2T_CHECK(first!=0u);
+    GA2T_CHECK(get32(first+0x100u)==handles[GA2_DISC]);
     GA2T_CHECK(get32(self+0x10u)!=0u && get32(self+4u)!=0u);
     GA2T_CHECK(get32(kData_AxlTab+0x210u)==floatBitsOf(640.f));
     GA2T_CHECK(get32(kData_AxlTab+0x214u)==floatBitsOf(480.f));
@@ -216,6 +238,7 @@ void framework318(bool guest,bool lazy) {
 }
 int runW318Functions() {
     const int before=::ga2test::counters().failures;
+    projectionStack318();
     for(bool guest:{false,true}) {
         texture318(guest,false); texture318(guest,true);
         list318(guest,false); list318(guest,true);

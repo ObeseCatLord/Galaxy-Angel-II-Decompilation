@@ -9,6 +9,20 @@
 
 GA2_BEGIN_DISC_NS
 using namespace w194snd;
+namespace
+{
+    struct Saved194
+    {
+        uint64_t saved[5];
+        static unsigned reg(unsigned i) { return i == 4u ? 31u : 16u + i; }
+        static void set(unsigned r, uint64_t v) { ::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[r], v); }
+        Saved194() { for (unsigned i = 0; i < 5u; ++i) saved[i] = w114::reg(reg(i)); }
+        ~Saved194() { for (unsigned i = 0; i < 5u; ++i) set(reg(i), saved[i]); }
+    };
+    constexpr uint32_t kDLockReturn194[]{0x209ca8u, 0x2234d8u, 0x20b758u, 0x2301d8u, 0x224548u};
+    constexpr uint32_t kDEndReturn194[]{0x209e88u, 0x2236b8u, 0x20b938u, 0x2303b8u, 0x224728u};
+}
+
 
 // orig zettai 0x2134b0, mugen-1 0x22cce0, mugen-2 0x214f60, eigou-1 0x2399e0, eigou-2 0x22dd50; cluster C04316
 // Command 0x20 with one word (two halfwords). Returns C04409's result (tail jump).
@@ -102,41 +116,53 @@ uint32_t Game_SoundCommand1D_C04246(::ga2::gptr<const char> name)
 // Frame 0x30: s0 +0, s1 +8, s2 +0x10, s3 +0x18, ra +0x20.
 int32_t Game_SoundCommandD_C04236(int64_t channel, int64_t flag, uint32_t value)
 {
-    ::ga2::GuestFrame frame(0x30u);
-    w114::save(frame, 0x08, w114::kS1);
-    w114::save(frame, 0x10, w114::kS2);
-    w114::save(frame, 0x18, w114::kS3);
-    w114::save(frame, 0x00, w114::kS0);
-    w114::save(frame, 0x20, w114::kRa);
-    if (!(channel < 0x30))
     {
-        (void)print(kData_Str_SndVolError_t194);
-        (void)print(kData_Str_SndVolChannel_t194, static_cast<uint64_t>(channel));
-        (void)print(kData_Str_SndVolExit_t194);
-        return -1;
+        Saved194 saved;
+        ::ga2::GuestFrame frame(0x30u);
+        w114::save(frame, 0x08, w114::kS1);
+        w114::save(frame, 0x10, w114::kS2);
+        w114::save(frame, 0x18, w114::kS3);
+        w114::save(frame, 0x00, w114::kS0);
+        w114::save(frame, 0x20, w114::kRa);
+        if (!(channel < 0x30))
+        {
+            (void)print(kData_Str_SndVolError_t194);
+            (void)print(kData_Str_SndVolChannel_t194, static_cast<uint64_t>(channel));
+            (void)print(kData_Str_SndVolExit_t194);
+            return -1;
+        }
+        Saved194::set(17, static_cast<uint64_t>(channel));
+        Saved194::set(18, static_cast<uint64_t>(flag));
+        Saved194::set(19, sx(value));
+        Saved194::set(31, kDLockReturn194[GA2_DISC]);
+        (void)C04410();
+        Saved194::set(16, (kData_Word_SndCmd_t185+0x8000u)&0xffff0000u);
+        const uint32_t index = static_cast<uint32_t>(channel);
+        const uint32_t word = index << 2u;
+        ::ga2::store<uint32_t>(kData_Tab_SndVolume_t194 + word, value);
+        ::ga2::store<uint32_t>(kData_Tab_SndVolumeB_t194 + word, value);
+        ::ga2::store<uint32_t>(kData_Tab_SndVolumeC_t194 + word, value);
+        int64_t sent = flag;
+        if (flag == 1)
+        {
+            ::ga2::store<uint8_t>(kData_Tab_SndVolumeFlag_t194 + index, 1u);
+            sent = 0;
+        }
+        else
+            ::ga2::store<uint8_t>(kData_Tab_SndVolumeFlag_t194 + index, 0u);
+        Saved194::set(18, static_cast<uint64_t>(sent));
+        start(0xdu);
+        add(index);
+        add32(static_cast<uint32_t>(sent));
+        add32(value);
+        Saved194::set(31, kDEndReturn194[GA2_DISC]);
+        (void)Game_SoundEndCommand_C04224();
+        Saved194::set(31, kDEndReturn194[GA2_DISC]+8u);
+        (void)release();
     }
-    (void)C04410();
-    const uint32_t index = static_cast<uint32_t>(channel);
-    const uint32_t word = index << 2u;
-    ::ga2::store<uint32_t>(kData_Tab_SndVolume_t194 + word, value);
-    ::ga2::store<uint32_t>(kData_Tab_SndVolumeB_t194 + word, value);
-    ::ga2::store<uint32_t>(kData_Tab_SndVolumeC_t194 + word, value);
-    int64_t sent = flag;
-    if (flag == 1)
-    {
-        ::ga2::store<uint8_t>(kData_Tab_SndVolumeFlag_t194 + index, 1u);
-        sent = 0;
-    }
-    else
-        ::ga2::store<uint8_t>(kData_Tab_SndVolumeFlag_t194 + index, 0u);
-    start(0xdu);
-    add(index);
-    add32(static_cast<uint32_t>(sent));
-    add32(value);
-    (void)Game_SoundEndCommand_C04224();
-    (void)release();
     return 0;
 }
+
 
 // orig zettai 0x20c4d0, mugen-1 0x225d00, mugen-2 0x20df80, eigou-1 0x232a00, eigou-2 0x226d70; cluster C04251
 // Command 0x2b for one channel (signed, below the channel limit word; else two prints and the tail print, whose result

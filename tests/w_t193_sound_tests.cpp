@@ -254,6 +254,9 @@ namespace tests
                 if (result == 0u)
                 {
                     GA2T_CHECK(get32(k193.size + scaled) == rounded);
+                    GA2T_CHECK(get32(kSp-0x40u)==kAddr_C04238+0x298u);
+                    GA2T_CHECK(get32(kSp-0x38u)==kAddr_C04238+0x290u);
+                    GA2T_CHECK(get32(kSp-0x48u)==k193.capacity+scaled);
                     std::vector<uint32_t> data{static_cast<uint32_t>(id) & 0xffffu};
                     if (before != Before::Full)
                     {

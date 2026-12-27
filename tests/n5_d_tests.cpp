@@ -775,6 +775,11 @@ namespace tests
             Wf(kData_ProjCenterX, CX);
             Wf(kData_ProjCenterY, CY);
             Axl_SetupViewScreenMatrices(gptr<void>(obj), A, B, C, D, E, F, G, H, I);
+            GA2T_CHECK(R32(kStack-0x80u)==fb(I));
+            GA2T_CHECK(R32(kStack-0x120u)==fb(B));
+            GA2T_CHECK(R32(kStack-0x120u+0x14u)==fb(C));
+            GA2T_CHECK(R32(kStack-0x120u+0x30u)==fb(D));
+            GA2T_CHECK(R32(kStack-0x120u+0x34u)==fb(E));
             // the matrix at +0 is sceVu0ViewScreenMatrix's output, which that function's own tests cover: here it is checked
             // against the callee (same arguments into a separate buffer)
             const uint32_t ref = 0x00642200u;

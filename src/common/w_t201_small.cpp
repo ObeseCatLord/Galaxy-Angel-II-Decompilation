@@ -16,6 +16,18 @@ using ::ga2::store;
 namespace
 {
     uint64_t sxc201(uint32_t v) { return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(v))); }
+    void reg201(unsigned r, uint64_t value) { ::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[r], value); }
+    void restore201(const ::ga2::GuestFrame &frame, uint32_t offset, unsigned r)
+    {
+        reg201(r, load<uint64_t>(frame.addr() + offset));
+    }
+    template<class F, class... A>
+    auto jal201(uint32_t target, uint32_t ret, F fn, const A &...args)
+    {
+        ::ga2::abi::DirectCallScope call(target, args...);
+        reg201(31, ret);
+        return fn(args...);
+    }
 }
 
 // orig zettai 0x001163c8, mugen-1 0x00116490, mugen-2 0x00116448, eigou-1 0x00116490, eigou-2 0x00116490; cluster C00392
@@ -62,28 +74,50 @@ int32_t Common_VoiceMgrInit_C00649(gptr<void> self)
     w114::save(frame, 0x18u, w114::kRa);
     constexpr uint32_t kSlot = 0xccu, kRecord = 0xa0u, kZero = 8u, kId = 0x10u;
 #endif
-    (void)Common_BuildCosSinTable720(gptr<float>(kData_Table_CosSin720_t201),
-                                     gptr<const int32_t>(kData_Table_Angles720_t201));
     const uint32_t object = self.addr;
+    constexpr uint32_t entry = kAddr_Common_VoiceMgrInit_C00649;
+#if GA2_DISC_IS(EIGOU_1)
+    reg201(17, object);
+    reg201(19, 0);
+    constexpr uint32_t tableRet = 0x38u, fieldsRet = 0x50u;
+#else
+    reg201(16, object);
+    reg201(17, 0);
+    constexpr uint32_t tableRet = 0x30u, fieldsRet = 0x48u;
+#endif
+    reg201(18, object + kSlot);
+    (void)jal201(kAddr_Common_BuildCosSinTable720, entry + tableRet, Common_BuildCosSinTable720,
+                 gptr<float>(kData_Table_CosSin720_t201), gptr<const int32_t>(kData_Table_Angles720_t201));
     store<uint32_t>(object + 4u, 0u);
-    Common_SetFields94(gptr<void>(object + 8u), 0u, 0u);
+    jal201(kAddr_Common_SetFields94, entry + fieldsRet, Common_SetFields94, gptr<void>(object + 8u), 0u, 0u);
     uint32_t record = object + kRecord;
     uint32_t slot = object + kSlot;
     for (uint32_t i = 0; i < 4u; ++i)
     {
-        (void)Game_OpenStreamSlot_C04417(gptr<void>(slot), 0x8000u, 0x4000u);
+#if GA2_DISC_IS(EIGOU_1)
+        reg201(16, record);
+        reg201(19, i);
+#else
+        reg201(16, record);
+        reg201(17, i);
+#endif
+        reg201(18, slot + 0x48u);
+        (void)jal201(kAddr_Game_OpenStreamSlot_C04417, entry + 0x64u, Game_OpenStreamSlot_C04417,
+                     gptr<void>(slot), 0x8000u, 0x4000u);
         slot += 0x48u;
         store<uint32_t>(record + kZero, 0u);
         store<uint32_t>(record + kId, i | 0x100u);
         record += 0x48u;
     }
-    (void)Game_SoundCommand67_C04285(0, 0);
-    const int32_t result = Game_SoundCommand14_C04307(0u);
+    (void)jal201(kAddr_Game_SoundCommand67_C04285, entry + 0x8cu, Game_SoundCommand67_C04285, 0u, 0u);
+    const int32_t result = jal201(kAddr_Game_SoundCommand14_C04307, entry + 0x94u, Game_SoundCommand14_C04307, 0u);
 #if GA2_DISC_IS(EIGOU_1)
     constexpr uint32_t kClear[]{0xb0u, 0xccu, 0xb4u, 0xb8u, 0xbcu, 0xa8u, 0xc0u, 0xc4u, 0xc8u};
     for (const uint32_t offset : kClear)
         store<uint32_t>(object + offset, 0u);
 #endif
+    for (unsigned i=0; i<(GA2_DISC_IS(EIGOU_1)?4u:3u); ++i)
+        restore201(frame, 8u*i, 16u+i);
     return result;
 }
 
@@ -112,21 +146,42 @@ void Common_BgmMgrInit_C00683(gptr<void> self)
     w114::save(frame, 0x0u, w114::kS0);
     w114::save(frame, 0x20u, w114::kRa);
     const uint32_t object = self.addr;
-    const uint32_t area = C00022(gptr<void>(kData_Obj_Heap_t201), kBytes, 0x40u,
+    constexpr uint32_t entry = kAddr_Common_BgmMgrInit_C00683;
+    reg201(18, object);
+    reg201(17, object);
+    reg201(19, 0u);
+    const uint32_t area = jal201(kAddr_C00022, entry + 0x4cu, C00022,
+                                 gptr<void>(kData_Obj_Heap_t201), uint64_t{kBytes}, uint64_t{0x40u},
                                  gptr<const char>(kData_Str_BgmAreaName_t201),
                                  gptr<const char>(kData_Str_BgmFile_t201), 0x4fu).addr;
     store<uint32_t>(object + 4u, area);
-    (void)Game_OpenStreamSlot_C04417(gptr<void>(object + kSlotA), 0x64000u, 0x8000u);
-    (void)Game_OpenStreamSlot_C04417(gptr<void>(object + kSlotB), 0x8000u, 0x8000u);
+    reg201(16, 0u);
+#if GA2_DISC_IS(ZETTAI)
+    constexpr uint32_t slotARet = 0x64u, slotBRet = 0x74u, firstRet = 0x90u, secondRet = 0xacu;
+#else
+    constexpr uint32_t slotARet = 0x68u, slotBRet = 0x7cu, firstRet = 0x98u, secondRet = 0xb4u;
+#endif
+    (void)jal201(kAddr_Game_OpenStreamSlot_C04417, entry + slotARet, Game_OpenStreamSlot_C04417,
+                 gptr<void>(object + kSlotA), 0x64000u, 0x8000u);
+    (void)jal201(kAddr_Game_OpenStreamSlot_C04417, entry + slotBRet, Game_OpenStreamSlot_C04417,
+                 gptr<void>(object + kSlotB), 0x8000u, 0x8000u);
     uint32_t record = object;
     for (uint32_t i = 0; i < kCount; ++i)
     {
         const uint32_t offset = i << 7;
-        Common_SetFields94(gptr<void>(record + 0xcu), load<uint32_t>(object + 4u) + offset, 0x80u);
+        reg201(16, offset);
+        reg201(17, record);
+        reg201(19, i + 1u);
+        jal201(kAddr_Common_SetFields94, entry + firstRet, Common_SetFields94,
+               gptr<void>(record + 0xcu), load<uint32_t>(object + 4u) + offset, 0x80u);
         const uint32_t second = load<uint32_t>(object + 4u) + offset + kHalf;
-        Common_SetFields94(gptr<void>(record + kSecond), second, 0x80u);
+        reg201(17, record + 0xa0u);
+        jal201(kAddr_Common_SetFields94, entry + secondRet, Common_SetFields94,
+               gptr<void>(record + kSecond), second, 0x80u);
         record += 0xa0u;
     }
+    for (unsigned i = 0; i < 4; ++i)
+        restore201(frame, 8u * i, 16u + i);
 }
 
 #if !GA2_DISC_IS(ZETTAI) && !GA2_DISC_IS(MUGEN_2)

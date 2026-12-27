@@ -104,33 +104,35 @@ uint32_t Common_RelocateImageTable(gptr<void> out, gptr<void> image)
 // Returns 1, or 0 (nothing written) on a rejected input.
 uint32_t Common_UnwrapAngles5(gptr<int32_t> out, gptr<const int32_t> in)
 {
-    int32_t t[5];
+    // These five scratch words can be read later in a reused frame.
+    ::ga2::GuestFrame frame(0x20u);
+    const auto t=frame.ptr<int32_t>(0u);
     for (uint32_t k = 0; k < 5; ++k)
     {
         if (field<uint32_t>(in, k * 4u) >= 0x168u)
             return 0;
     }
-    t[0] = field<int32_t>(in, 0);
+    field<int32_t>(t,4u*(0)) = field<int32_t>(in, 0);
     for (uint32_t k = 1; k < 5; ++k)
     {
         const int32_t cur = field<int32_t>(in, k * 4u);
-        const int32_t prev = t[k - 1];
+        const int32_t prev = field<int32_t>(t,4u*(k - 1));
         const int32_t plus = cur + 0x168;
-        t[k] = cur;
+        field<int32_t>(t,4u*(k)) = cur;
         if (cur < prev)
         {
-            t[k] = plus;
+            field<int32_t>(t,4u*(k)) = plus;
             if (plus < prev)
                 return 0;
         }
     }
     for (uint32_t k = 0; k < 5; ++k)
     {
-        field<int32_t>(out, k * 4u) = t[k] - 0x168;
-        field<int32_t>(out, 0x28u + k * 4u) = t[k] + 0x168;
-        field<int32_t>(out, 0x14u + k * 4u) = t[k];
+        field<int32_t>(out, k * 4u) = field<int32_t>(t,4u*(k)) - 0x168;
+        field<int32_t>(out, 0x28u + k * 4u) = field<int32_t>(t,4u*(k)) + 0x168;
+        field<int32_t>(out, 0x14u + k * 4u) = field<int32_t>(t,4u*(k));
     }
-    field<int32_t>(out, 0x3c) = t[0] + 0x2d0;
+    field<int32_t>(out, 0x3c) = field<int32_t>(t,4u*(0)) + 0x2d0;
     return 1;
 }
 

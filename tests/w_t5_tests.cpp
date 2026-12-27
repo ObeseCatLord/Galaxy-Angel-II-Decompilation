@@ -10,6 +10,7 @@
 #include "ga2/data_addr_wave_t5.h"
 #include "ga2/fpu.h"
 #include "test_support.h"
+#include "w_t36_support.h"
 
 #include <cstdint>
 #include <cstring>
@@ -363,6 +364,8 @@ namespace tests
             setIn(10, 20, 30, 40, 50);
             GA2T_CHECK(Common_UnwrapAngles5(gptr<int32_t>(out), gptr<const int32_t>(in)) == 1u);
             const int32_t v1[5] = {10, 20, 30, 40, 50};
+            for (uint32_t k=0;k<5u;++k)
+                GA2T_CHECK(R32(0x1efffe0u+4u*k)==static_cast<uint32_t>(v1[k]));
             for (uint32_t k = 0; k < 5; ++k)
             {
                 GA2T_CHECK(outAt(k) == v1[k] - 360 && outAt(5 + k) == v1[k] && outAt(10 + k) == v1[k] + 360);
@@ -615,6 +618,9 @@ namespace tests
         const int before = counters().failures;
         testTables();
         testImage();
+        auto &context=installContext();
+        ::t36test::RuntimeScope runtime(context);
+        context.r[29]=_mm_cvtsi64_si128(0x1f00000);
         testUnwrap();
         testResetSlot();
         return counters().failures - before;
