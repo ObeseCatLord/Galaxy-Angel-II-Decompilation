@@ -134,3 +134,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w109 | 2026-12-26 | model construction, scheduling, movie and scene routines, 10 functions across 44 disc variants | 10 | Offline build and unit tests passed | 7356 | Gameplay follows the milestone schedule. |
 | w110 | 2026-12-26 | startup and exception handling, 11 functions across 55 disc variants | 11 | Offline build and unit tests passed | 7367 | Gameplay follows the milestone schedule. |
 | w111 | 2026-12-26 | unit model loading, battle setup and dispatch, 4 functions across 16 disc variants | 4 | Offline build and unit tests passed | 7371 | Gameplay follows the milestone schedule. |
+| w112 | 2026-12-26 | rambling floor record loader and ADV resource array correction on Zettai and Mugen 2 | 1 | Offline build and unit tests passed | 7372 | Gameplay follows the milestone schedule. |

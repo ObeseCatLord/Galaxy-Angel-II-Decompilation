@@ -7370,3 +7370,4 @@ C02212	C02212	void(gptr<void> self,gptr<const char> path)	game/w_t783_c02212.cpp
 C01647	C01647	gptr<void>(gptr<void> self,i32 index,i32 unitKind,u64 classifierCode,gptr<const char> path,gptr<const char> searchText,i32 usePrimaryTable)	game/w_t784_c01647.cpp	literal; construct a typed unit, optionally load the model and update the selected unit table	zero-cycles
 C01644	C01644	void(gptr<void> self)	game/w_t785_c01644.cpp	literal; battle setup from cached map, weapon and unit sections	zero-cycles
 CSLGManager::vfn_2	C01686	void(gptr<void> self,f32 dt)	game/w_t786_c01686.cpp	literal; vtable name hint, dispatch state and advance timer	zero-cycles
+Game_LoadRamblingRenderFloorRecords_C03915	C03915	void(gptr<void> self, u32 mode)	game/w_t627_c03915.cpp	cleaned; four floor records, linked transforms, texture data and transient reset

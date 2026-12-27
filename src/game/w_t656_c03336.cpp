@@ -34,13 +34,16 @@ void Game_RefreshAdvResourceCache_C03336(gptr<void> self)
     const auto first=Game_AddressOfRecord38(gptr<void>(db),1u);
     const auto second=Game_AddressOfRecord38(gptr<void>(db),2u);
     const uint64_t suffix=Game_ReturnArg0(first.addr);
+    // The two path arrays are contiguous. Zettai and Mugen 2 have 100
+    // entries per array, so their second array starts at +0x204.
+    constexpr uint32_t secondOffset=0x74u+4u*kPathCount[GA2_DISC];
     for(int32_t i=0;i<static_cast<int32_t>(kPathCount[GA2_DISC]);i++) {
         const auto p0=Game_ElementAddr28(first,i);
         const auto p1=Game_ElementAddr28(second,i);
         const uint32_t out0=(!p0.addr || !load<uint8_t>(p0.addr))?0u:C00191(gptr<const char>(p0.addr),suffix).addr;
         const uint32_t out1=(!p1.addr || !load<uint8_t>(p1.addr))?0u:C00191(gptr<const char>(p1.addr),suffix).addr;
         store<uint32_t>(self.addr+0x74u+static_cast<uint32_t>(i)*4u,out0);
-        store<uint32_t>(self.addr+0x274u+static_cast<uint32_t>(i)*4u,out1);
+        store<uint32_t>(self.addr+secondOffset+static_cast<uint32_t>(i)*4u,out1);
     }
     const uint32_t reader=Game_GetWord150(gptr<void>(getDb(slot)));
     (void)CIdxRead_OpenSection(gptr<CIdxRead>(reader),gptr<const char>(kSection[GA2_DISC]));
