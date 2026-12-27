@@ -262,6 +262,7 @@ void CUnitCrestPC_vfn_8(float dt,gptr<void> self)
         uint32_t sp; R5900Context *ctx;
         ~Restore() { ctx->f[20]=load<float>(sp+0x20); ctx->f[21]=load<float>(sp+0x28); }
     } restore{frame.addr(),ctx};
+    ctx->f[21]=dt;
     const uint32_t p=self.addr;
     const auto word=[&](uint32_t off) { return load<uint32_t>(p+off); };
     const auto signedWord=[&](uint32_t off) { return load<int32_t>(p+off); };
@@ -327,10 +328,31 @@ void CUnitCrestPC_vfn_8(float dt,gptr<void> self)
                 }
             }
         }
-        if(word(0x5ec)==9) {
+        const int32_t state=signedWord(0x5ec);
+        if(state==9) {
             const uint32_t m=mode();
-            if(m==2 || m==5) Game_UpdateOrbitAroundTarget_C01978(self,dt);
+            if(m==2 || m==5) {
+                Game_UpdateOrbitAroundTarget_C01978(self,dt);
+                return;
+            }
         }
+        if(state!=8) {
+            const bool approach=word(0x970)==2 && static_cast<int32_t>(mode())>0 &&
+                static_cast<int32_t>(mode())<3;
+            const bool engage=approach && ((state==0 && distance>1000.f) || state>=6);
+            if(!engage || !word(0xacc)) {
+                if(engage) store<uint32_t>(p+0x5ec,6);
+                else if(!approach && state>=6) store<uint32_t>(p+0x5ec,0);
+                store<uint32_t>(p+0x9c0,0);
+                store<uint32_t>(p+0x9bc,0);
+            }
+            store<uint32_t>(p+0xacc,engage?1u:0u);
+            if(!engage) {
+                store<uint32_t>(p+0xaac,0);
+                store<uint32_t>(p+0xad0,0);
+            }
+        }
+        Game_UnitPathUpdate_C01977(self,dt,distance);
         return;
     }
     const uint32_t gameMode=mode();

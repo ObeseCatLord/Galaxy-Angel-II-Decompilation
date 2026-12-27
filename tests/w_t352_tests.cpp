@@ -86,6 +86,8 @@ void collision352(bool guest) {
     put32(object+0x2fc,target); put32(target+0x364,1); put32(target+0x1d0,10);
     put32(object+0x1dc,1); put32(target+0x168,10); put32(target+0x680,floatBitsOf(1.f));
     put32(object+0x970,1); put32(object+0x624,child);
+    put32(object+0x5ec,3); put32(object+0xacc,1); put32(object+0xaac,1);
+    put32(object+0xad0,1); put32(object+0x9bc,3); put32(object+0x9c0,4);
     put32(target+0x180,floatBitsOf(3.f));
     put32(object+0x184,floatBitsOf(4.f));
     put32(target+0x18c,floatBitsOf(7.f));
@@ -100,6 +102,9 @@ void collision352(bool guest) {
     stubs().effect=nullptr;
     GA2T_CHECK(get32(object+0x970)==1 && stubs().seen.size()==1);
     if(stubs().seen.size()==1) GA2T_CHECK(stubs().seen[0].a0==child);
+    GA2T_CHECK(get32(object+0xabc)==3 && get32(object+0x5ec)==0);
+    GA2T_CHECK(!get32(object+0xacc) && !get32(object+0xaac) && !get32(object+0xad0));
+    GA2T_CHECK(!get32(object+0x9bc) && !get32(object+0x9c0));
     put32(object+0x2fc,0); put32(object+0xad0,1); put32(game+0x448,2);
     invoke<&CUnitCrestPC_vfn_8>(e,guest,kAddr_CUnitCrestPC_vfn_8,0.25f,gptr<void>(object));
     GA2T_CHECK(get32(game+0x448)==1 || get32(game+0x44c)==1);

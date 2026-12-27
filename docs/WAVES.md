@@ -153,3 +153,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w128 | 2026-12-27 | Cached multistream file lifetime | 0 | 495 native and 495 original checks passed. Full suite passed 32,144,792 checks. | 7380 | Final gameplay regression remains open. |
 | w129 | 2026-12-27 | Scene initialization, texture frames and indexed loaders | 0 | 1,467 native and 1,467 original checks passed. Full suite passed 32,144,888 checks. | 7380 | Final gameplay regression remains open. |
 | w130 | 2026-12-27 | Battle unit callbacks and collision distance | 0 | 303 native and 303 original checks passed. Full suite passed 32,144,925 checks. | 7380 | Final gameplay regression remains open. |
+| w131 | 2026-12-27 | Battle path updates and separation | 0 | 317 native and 317 original checks passed. Full suite passed 32,144,939 checks. | 7380 | Final gameplay regression remains open. |

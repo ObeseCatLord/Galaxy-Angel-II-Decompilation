@@ -137,12 +137,23 @@ void unitScene366(bool guest)
     GA2T_CHECK(!guest || env.preserved());
     // A valid opposing unit points back at this one before the scan reaches its end.
     constexpr uint32_t other=0x950000u, index=13u;
+    // The main unit is elsewhere. Steering and separation still run for this unit.
+    put32(unit+0x6a8u,unit);
+    put32(unit+0x180u,0); put32(unit+0x184u,0); put32(unit+0x188u,0);
+    constexpr uint32_t handle=0x960000u;
+    put32(other+0x62cu,handle); put32(handle+0x24u,handle+0x80u);
+    put32(handle+0x44u,handle+0x60u); put32(handle+0x50u,1);
+    put32(handle+0x64u,handle+0x70u); put32(handle+0x70u,2);
+    put32(handle+0x88u,handle+0x90u); put32(handle+0x94u,handle+0xa0u);
+    put32(handle+0xc0u,handle+0x100u);
+    put32(other+0x180u,floatBitsOf(30.f)); put32(other+0x188u,floatBitsOf(40.f));
     put32(scene+0x174u+4u*index,other);
     put32(other+0x168u,1u); put32(other+0x364u,1u); put32(other+0x2fcu,unit);
     put32(unit+0x24cu,0);
     env.prepare();
     invoke<&C06884>(env,guest,kAddr_C06884,0.25f,gptr<void>(unit));
     GA2T_CHECK(get32(unit+0x368u)==1u);
+    if(guest) GA2T_CHECK(env.ctx.vu0_q==50.f);
     GA2T_CHECK(stubs().seen.size()==2 && stubs().seen[1].a1==scene+4u*index);
     GA2T_CHECK(!guest || env.preserved());
 }

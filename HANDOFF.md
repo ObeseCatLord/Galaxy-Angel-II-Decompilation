@@ -85,6 +85,12 @@ missing vector state in the collision response. Wave 130 restores the indexed ba
 in C01689 and C06884 and the VU distance in C06864. The 303 focused checks passed
 on both sides. Full suite passed 32,144,925 checks. The 15 battle captures
 all returned an invalid original PC offline. Replay layer 0 live before crediting.
+Wave 130 cleared the earlier argument error but exposed differences in VU Q for
+C06879 and C06864. The C06879 capture left both collision centres on the stack.
+Their distance matched the original Q. Wave 131 restores steering and separation
+for non-player units in C06884 and the missing C01977 path update in C06864.
+All 317 focused checks passed on each side. Full suite passed 32,144,939 checks. The 15 saved calls were
+invalid offline (original PC zero). Require live comparison before any credit.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

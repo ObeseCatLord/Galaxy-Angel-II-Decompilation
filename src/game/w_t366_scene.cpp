@@ -310,7 +310,7 @@ void C06884(float dt, gptr<void> self)
     Game_StepFloat1A8(dt, self);
     Game_UpdateSceneStatus_C01922(self, dt);
     Game_DampRotationSpeeds(self, dt);
-    if (word(0x168u) == load<uint32_t>(scene366().addr + 0x544u) &&
+    if (word(0x168u) != load<uint32_t>(scene366().addr + 0x544u) ||
         static_cast<int32_t>(word(0x5ecu)) < 6)
     {
         Game_SteerAroundBoundary_C06896(self, dt);
