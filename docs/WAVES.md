@@ -170,3 +170,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w145 | 2026-12-27 | Movie decoder workspace | 0 | 365 focused checks passed and 5,030 sizes matched original arithmetic. Full suite passed 32,150,314 checks. | 7380 | Final gameplay regression remains open. |
 | w146 | 2026-12-27 | Loading scene text | 0 | 300 native and 300 original checks passed. Full suite passed 32,150,454 checks. | 7380 | Final gameplay regression remains open. |
 | w147 | 2026-12-27 | Five-slot group loading | 0 | 3584 native and 3584 original checks passed. Full suite passed 32,153,742 checks. | 7380 | Final gameplay regression remains open. |
+| w148 | 2026-12-27 | Effect placement bounds | 0 | 988 native and 988 original checks passed. Full suite passed 32,153,748 checks. | 7380 | Final gameplay regression remains open. |

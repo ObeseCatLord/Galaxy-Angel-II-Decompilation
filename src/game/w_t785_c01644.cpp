@@ -5,6 +5,7 @@
 #include "ga2/ee.h"
 #include "ga2/bits.h"
 #include "ga2/fpu.h"
+#include "game/w_t785_map_scale.h"
 GA2_BEGIN_DISC_NS
 using ::ga2::gptr;
 using ::ga2::load;
@@ -153,7 +154,7 @@ void C01644(gptr<void> self)
         const int32_t width = CIdxRead_GetIntFromKey(mainReader, ::ga2::gptr<const char>(kC01644MapKeys131[0]), 0);
         const int32_t height = CIdxRead_GetIntFromKey(mainReader, ::ga2::gptr<const char>(kC01644MapKeys131[1]), 0);
         const int32_t depth = CIdxRead_GetIntFromKey(mainReader, ::ga2::gptr<const char>(kC01644MapKeys131[2]), 0);
-        constexpr float kMapScale131 = 1000.0f;
+        constexpr float kMapScale131 = ::ga2::map_effects::worldUnitsPerGridUnit;
         ::ga2::store<float>(selfAddr + 0x500u, static_cast<float>(width) * kMapScale131);
         ::ga2::store<float>(selfAddr + 0x504u, static_cast<float>(height) * kMapScale131);
         ::ga2::store<float>(selfAddr + 0x508u, static_cast<float>(depth) * kMapScale131);
@@ -1606,8 +1607,8 @@ void C01644(gptr<void> self)
                 ::ga2::store<int32_t>(sp + 0xa34u, perGroup);
                 const float width = ::ga2::load<float>(selfAddr + 0x500u);
                 const float height = ::ga2::load<float>(selfAddr + 0x508u);
-                const float halfX = ::ga2::fdivS(width, 100.0f);
-                const float halfY = ::ga2::fdivS(height, 100.0f);
+                const float extentX = ::ga2::map_effects::gridExtent(width);
+                const float extentY = ::ga2::map_effects::gridExtent(height);
                 uint32_t pathTry = 0u;
                 for (int32_t group = groups; group > 0; --group)
                 {
@@ -1617,7 +1618,7 @@ void C01644(gptr<void> self)
                         2000.0f;
                     if (perGroup <= 0)
                         continue;
-                    const float negHalfX = -halfX * 0.5f, negHalfY = -halfY * 0.5f;
+                    const float negHalfX = -extentX * 0.5f, negHalfY = -extentY * 0.5f;
                     int32_t remaining = perGroup;
                     while (remaining > 0)
                     {
@@ -1675,7 +1676,7 @@ void C01644(gptr<void> self)
                                 ++pathTry;
                                 continue;
                             }
-                            if (halfX * 0.5f < x + collisionRadius)
+                            if (extentX * 0.5f < x + collisionRadius)
                             {
                                 ++pathTry;
                                 continue;
@@ -1685,7 +1686,7 @@ void C01644(gptr<void> self)
                                 ++pathTry;
                                 continue;
                             }
-                            if (halfY * 0.5f < y + collisionRadius)
+                            if (extentY * 0.5f < y + collisionRadius)
                             {
                                 ++pathTry;
                                 continue;
@@ -1707,10 +1708,10 @@ void C01644(gptr<void> self)
                             const float outScale = scale + scale;
                             --remaining;
                             ++pathTry;
-                            const float outX = ::ga2::load<float>(sp + 0xa00u) * 1000.0f;
+                            const float outX = ::ga2::load<float>(sp + 0xa00u) * ::ga2::map_effects::worldUnitsPerGridUnit;
                             ::ga2::store<float>(sp + 0xa00u, outX);
                             const int32_t randomZ = static_cast<int32_t>(Common_RandomNext31());
-                            const float outY = ::ga2::load<float>(sp + 0xa08u) * 1000.0f;
+                            const float outY = ::ga2::load<float>(sp + 0xa08u) * ::ga2::map_effects::worldUnitsPerGridUnit;
                             ::ga2::store<float>(sp + 0xa08u, outY);
                             const float outZ = (::ga2::fdivS(static_cast<float>(randomZ) * 20000.0f,
                                                              ::ga2::floatFromBits(0x4effffffu)) -

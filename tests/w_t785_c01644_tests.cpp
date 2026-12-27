@@ -10,6 +10,7 @@
 #include "ga2/data_addr_wave_t205.h"
 #include "w_t157_support.h"
 #include "ga2gen.h"
+#include "game/w_t785_map_scale.h"
 #include "ga2/data_addr_wave_t190.h"
 #include "ga2/data_addr_wave_t191.h"
 #include "ga2/data_addr_wave_t198.h"
@@ -399,6 +400,15 @@ void case144(bool guest, bool populated = false)
 int runW785C01644()
 {
     const int before = ::ga2test::counters().failures;
+#if GA2_FAMILY_IS(A)
+    // The original divides by 0x447a0000. A candidate beyond the last
+    // column must be rejected before consulting its triangle list.
+    const float halfWidth = ::ga2::map_effects::gridExtent(64000.f) * 0.5f;
+    const float halfDepth = ::ga2::map_effects::gridExtent(48000.f) * 0.5f;
+    GA2T_CHECK(halfWidth == 32.f && halfDepth == 24.f);
+    GA2T_CHECK(31.f + 1.f <= halfWidth && 31.25f + 1.f > halfWidth);
+    GA2T_CHECK(-23.f - 1.f >= -halfDepth && -23.25f - 1.f < -halfDepth);
+#endif
     case144(false);
     case144(true);
     case144(false, true);

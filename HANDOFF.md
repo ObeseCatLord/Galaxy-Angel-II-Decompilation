@@ -199,6 +199,12 @@ Wave 146 Mugen 2 reached scene 11. The first group reference still held
 sprite callbacks for Mugen 2 and Zettai. Missing group and cached texture
 cases passed 3,584 checks on each side. Full suite passed 32,153,742 checks.
 Exercise populated parts in battle. No receipts imported.
+Wave 147 Mugen 2 cleared the missing group references. Effect placement
+then queried x=32.13 on a map with half-width 24. Wave 148 uses the
+original 1000 world units per grid unit for both axes on family A.
+The focused suite passed 988 checks on each side including native
+boundary checks. It does not replay the populated effect section.
+Full suite passed 32,153,748 checks. No receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each
