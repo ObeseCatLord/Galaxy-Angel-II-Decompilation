@@ -13,6 +13,9 @@ save/load variants and passed 1,632 checks each against native and original code
 offline checks. The crash cleared but the all-native run stayed in scene 9. Wave 116 now forwards the
 scene index to the virtual factory. All five originals retain the index in a1 at the call. The full suite
 passed 32,143,263 checks. The original comparison accounts for the 16-byte native callout gap.
+The factory warning cleared. Zettai still waited at the first title option after receiving Circle.
+Wave 117 corrected the title confirmation branch, including the Mugen-2 fade and state selection.
+The five-disc suite passed 32,143,503 checks. The focused suite passed 392 checks on both sides.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

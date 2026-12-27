@@ -1,5 +1,6 @@
 // Synthetic record selection, scene stepping and empty render-list cases.
 #include "ga2gen.h"
+#include "ga2/data_addr_wave_t227.h"
 #include "ga2/data_addr_n5_b.h"
 #include "w_t115_support.h"
 
@@ -89,6 +90,46 @@ void spinningCases(bool guest) {
 #if GA2_DISC_IS(MUGEN_2)
     GA2T_CHECK((get32(cg+0x10)&1u)!=0);
 #endif
+    // No selection is activated just by highlighting it. A confirm starts
+    // the transition and fades music except for the settings entry.
+    constexpr uint32_t sceneState[]{0x68,0xa0,0x68,0x88,0xa0};
+    constexpr uint32_t selection[]{0x58,0x94,0x5c,0x7c,0x94};
+    constexpr uint32_t counts[]{0x5c,0x98,0x60,0x80,0x98};
+    constexpr uint32_t music[]{0x2b68f0,0x2d2df0,0x2b83f0,0x2e0e70,0x2d3e70};
+    constexpr uint32_t flags[]{0x7878,0xabb8,0x83b8,0xd8b8,0xabb8};
+    constexpr uint32_t menu[]{0,0x2f9b20,0x2dee90,0x307da0,0x2fae50};
+    constexpr uint32_t jumps[]{0,0x2f9c70,0x2defd0,0x307ee0,0x2fafa0};
+    constexpr uint32_t fadeCase[]{0,0x13cdc0,0x13c8a8,0x13ce68,0x13dca8};
+    constexpr uint32_t plainCase[]{0,0x13cd98,0x13c8e8,0x13ce40,0x13dc80};
+    constexpr uint32_t bgm=0x9a0000, blend=0x9b0000, voices=0x9c0000;
+    constexpr uint32_t pad=0x9d0000, table=pad+0x100, keys=pad+0x200;
+    put32(music[GA2_DISC],bgm);
+    put32(music[GA2_DISC]+4,blend);
+    put32(kData_Word_VoiceManager_t227,voices);
+    for(uint32_t i=0;i<24;++i) put32(voices+8+4*i,voices+0x100);
+    put32(voices+0x108,1);
+    put32(self+counts[GA2_DISC],4);
+    put32(record+0x48,keys);
+    put32(keys+20,0x2000);
+    put32(pad,table);
+    put32(table+0x14,stubAddress(0));
+    for(bool confirm:{false,true}) for(uint32_t choice:{0u,1u,2u,3u}) {
+        stubs().reset();
+        stubs().results[0]={1u};
+        put32(record,confirm?pad:0u);
+        put32(self+sceneState[GA2_DISC],4u);
+        put32(self+selection[GA2_DISC],choice);
+        put32(blend+4,0u);
+        put32(bgm+flags[GA2_DISC],0u);
+        if(menu[GA2_DISC]) {
+            put32(menu[GA2_DISC]+4*choice,choice);
+            put32(jumps[GA2_DISC]+4*choice,choice==2?plainCase[GA2_DISC]:fadeCase[GA2_DISC]);
+        }
+        invoke<&C01013>(env,guest,kAddr_C01013,0.25f,gptr<void>(self));
+        GA2T_CHECK(get32(self+sceneState[GA2_DISC])==(confirm?(GA2_DISC_IS(MUGEN_2)?6u:5u):4u));
+        GA2T_CHECK(get32(blend+4)==(confirm?1u:0u));
+        GA2T_CHECK(get32(bgm+flags[GA2_DISC])==(confirm && choice!=2?1u:0u));
+    }
     GA2T_CHECK(!guest || env.preserved());
 }
 void renderCases(bool guest) {

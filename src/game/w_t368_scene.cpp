@@ -60,7 +60,7 @@ GA2_BEGIN_DISC_NS
 using ::ga2::store;
 namespace {
 constexpr uint32_t framework368[]{0x2d3be4,0x2f01e4,0x2d56e4,0x2fe2e4,0x2f12a4};
-constexpr uint32_t bgm368[]{0x2b68f0,0x2d2df0,0x2c83f0,0x2e0e70,0x2d3e70};
+constexpr uint32_t bgm368[]{0x2b68f0,0x2d2df0,0x2b83f0,0x2e0e70,0x2d3e70};
 constexpr uint32_t cg368[]{0x2b6640,0x2d2b40,0x2c8140,0x2e0bc0,0x2d3bc0};
 constexpr uint32_t scene368[]{0x2d3be8,0x2f01e8,0x2d56e8,0x2fe2e8,0x2f12a8};
 constexpr uint32_t setting368[]{0x8b44,0x9d8d,0x8b4c,0xaea0,0x9d91};
@@ -162,7 +162,9 @@ void C01013(float step,gptr<void> self) {
     if(mode!=1) return;
     const int32_t previous=load<int32_t>(p+selected[GA2_DISC]);
     int32_t current=previous;
-    if(!Common_DispatchKeyToObjects_C00361(element,5) && !Common_AnyChildVfn10_C00347(element,0x800)) {
+    const bool confirm=Common_DispatchKeyToObjects_C00361(element,5) ||
+                       Common_AnyChildVfn10_C00347(element,0x800);
+    if(!confirm) {
         const int32_t count=load<int32_t>(p+counts[GA2_DISC]+4*group);
         if(Common_AnyChildVfn20ByIndex_C00363(element,1)) {
 #if GA2_DISC_IS(EIGOU_2)
@@ -189,27 +191,27 @@ void C01013(float step,gptr<void> self) {
 #endif
     }
     bool exit=false,withFade=false;
-    {
+    if(confirm) {
 #if GA2_DISC_IS(ZETTAI)
-        exit=current==2 || current==3;
-        withFade=current==3;
+        exit=current>=0 && current<=3;
+        withFade=current!=2;
 #else
         constexpr uint32_t map[]{0,0x2f9b20,0x2dee90,0x307da0,0x2fae50};
         constexpr uint32_t jumps[]{0,0x2f9c70,0x2defd0,0x307ee0,0x2fafa0};
-        constexpr uint32_t first[]{0,0x13cd98,0x13c8ac,0x13ce40,0x13dc80};
+        constexpr uint32_t first[]{0,0x13cd98,0x13c8a8,0x13ce40,0x13dc80};
         constexpr uint32_t second[]{0,0x13cdc0,0x13c8e8,0x13ce68,0x13dca8};
         const uint32_t command=load<uint32_t>(map[GA2_DISC]+4*(group*(GA2_DISC_IS(MUGEN_2)||GA2_DISC_IS(EIGOU_1)?5u:6u)+static_cast<uint32_t>(current)));
-        if(command<(GA2_DISC_IS(EIGOU_1)?5u:6u)) {
+        if(command<(GA2_DISC_IS(MUGEN_1)?6u:5u)) {
             const uint32_t dest=load<uint32_t>(jumps[GA2_DISC]+4*command);
             exit=dest==first[GA2_DISC] || dest==second[GA2_DISC];
-            withFade=dest==second[GA2_DISC];
+            withFade=dest==(GA2_DISC_IS(MUGEN_2)?first[GA2_DISC]:second[GA2_DISC]);
         }
 #endif
     }
     if(exit) {
         blend368();
         if(withFade) fade368();
-        store<uint32_t>(p+0x68+(GA2_DISC_IS(MUGEN_1)||GA2_DISC_IS(EIGOU_2)?0x38:GA2_DISC_IS(EIGOU_1)?0x20:0),5);
+        store<uint32_t>(p+0x68+(GA2_DISC_IS(MUGEN_1)||GA2_DISC_IS(EIGOU_2)?0x38:GA2_DISC_IS(EIGOU_1)?0x20:0),GA2_DISC_IS(MUGEN_2)?6u:5u);
         return;
     }
     if(previous!=current) {
