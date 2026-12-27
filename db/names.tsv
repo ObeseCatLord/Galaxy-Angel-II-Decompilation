@@ -7376,3 +7376,6 @@ CScene_Title::vfn_1	C01007	void(gptr<void> self, i32 mode)	game/w_t700_c01007.cp
 C03706	C03706	void(gptr<void> self, gptr<void> manager)	game/w_t724_c03706.cpp	literal; constructs the advanced event-mode owner and its resource objects
 C01148	C01148	void(gptr<void>, i64)	game/w_t727_c01148.cpp	cleaned; initializes omake save/load pages and processes selected mode
 CScene_Omake_vfn_1	C01154	void(gptr<void> self, i64 mode)	game/w_t740_c01154.cpp	literal; constructs two task-base entries, dispatches C01148 with the full signed mode register, initializes the global fade, and on Eigou-2 initializes and marks the scene singleton
+C03929	C03929	u32(gptr<void>,u32,gptr<void>)	game/w_t686_c03929.cpp	literal; constructs rambling render and advanced mat play task graph
+C01255	C01255	void(gptr<void> self, i64 mode)	game/w_t734_c01255.cpp	literal; Scene initialization and mode dispatch
+CScene_Adv_vfn_1_C01259	C01259	void(gptr<void> self, i64 mode)	game/w_t736_c01259.cpp	literal; delay-slot global copy followed by C01255

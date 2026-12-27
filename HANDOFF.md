@@ -4,20 +4,19 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — wave 114
+## In progress — 100% gameplay regression
 
-Wave 113 passed offline on 2026-12-26. There are 3 functions left. The next gameplay batch is at 100%.
-C03929 passed in isolated processes but reached the attempt limit. Hold for user approval before another attempt.
-In a combined process, Zettai's four display callbacks persist in the global function table, leaving the other
-discs' packet headers unwritten. Scope the fixture's registrations to its own test and restore the previous
-functions afterward. Preserve the packet checks and run both combined and isolated comparisons.
-C01255 waits for C03929 and C01259 waits for C01255. Preserve all earlier attempt records.
+Wave 114 passed offline on 2026-12-26. All 7,380 native functions are implemented. The 100% gameplay
+batch is due. Freeze the clean master and runtime, run all five discs including prior passes, the corrupt control,
+timing checks and saved-state replay. Review receipts and unresolved gaps before sealing the milestone.
+The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each
+fixture. Keep the prior failure record. Use Luna workers in parallel for individual review tasks.
 The controller hold list still serves the private comparison adapter.
 
 ## Current workflow
 
 Follow docs/MILESTONES.md. This schedule supersedes earlier instructions to run gameplay before
-each merge. Use six GPT-6.2 Sol workers for parallel translation and offline testing. Use coord/implementation.sh
+each merge. Use Luna workers for parallel translation and offline testing. Use coord/implementation.sh
 for ordinary source waves and coord/milestone.sh for live verification at 50%, 75% and 100%.
 Keep the sealed low-level harness unchanged. Do not launch legacy gameplay queues between milestones.
 The main measure is merged native functions. Preserve all gaps until valid L1 evidence is reviewed.
@@ -80,6 +79,13 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
 ## Latest integration
+
+Wave 114 adds C03929, C01255 and C01259 for rambling and ADV startup. Native and original runs each
+passed 15,402 checks across all 15 function and disc pairs. All suites finished without stand-in calls.
+The combined run retained every graphics packet assertion. No saved fixtures matched these three routines.
+The full offline suite passed 32,142,773 checks. Gameplay and L1 proof counts are unchanged.
+
+## Previous offline integration
 
 Wave 113 adds C01007, C01148, C01154, C03698 and C03706 for the title, gallery and particle systems.
 Native and original runs each passed 10,112 checks across 25 function and disc pairs. No suite stopped early
@@ -2881,10 +2887,10 @@ a gameplay pass on every disc containing the function.
 <!-- progress:begin -->
 | Measure | Value |
 |---|---|
-| Native functions | 7377 of 7380 (99.96%) |
-| Native code bytes | 99.86% |
+| Native functions | 7380 of 7380 (100.00%) |
+| Native code bytes | 100.00% |
 | Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w113 (five routines for title, gallery and particle setup), 2026-12-26 |
+| Last merged wave | w114 (rambling and ADV startup with per-disc callback restoration), 2026-12-26 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
