@@ -177,6 +177,11 @@ Mugen 2 uses 0x288218 and 0x288290. The original addiu sign-extends the
 low half of each address. All 166 focused checks passed on each side.
 Full suite passed 32,150,289 checks. The selected part can be absent in the synthetic
 fixture, so verify the sprite callback in gameplay. No receipts imported.
+Wave 143 Mugen 2 all-native entered scene 4, clearing the delegate abort.
+The movie release then crashed at 188 seconds in Common_SizeTreeInsert.
+Wave 144 corrects the Mugen 1 resource callback to 0x2184f8 and exercises
+state 3 on all discs with a busy slot. All 252 checks matched each side.
+Full suite passed 32,150,309 checks. No gameplay receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

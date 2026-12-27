@@ -167,6 +167,22 @@ void interface343(bool guest)
     }
     put32(object+0x74u,4u); run(5);
     GA2T_CHECK(stubs().seen.size()==2u);
+    // State 3 installs the scene transition on the manager's selected handle.
+    constexpr uint32_t managers[]{0x2d481cu,0x2f0e60u,0x2d631cu,0x2feff0u,0x2f1f20u};
+    constexpr uint32_t handles[]{0x2b64c0u,0x2d29c0u,0x2b7fc0u,0x2e0a40u,0x2d3a40u};
+    constexpr uint32_t offsets[]{0x1fcu,0x200u,0x1fcu,0x260u,0x200u};
+    constexpr uint32_t flags[]{0x1e8u,0x1ecu,0x1e8u,0x24cu,0x1ecu};
+    constexpr uint32_t manager=0x980000u, pool=0x981000u, target=0x982000u;
+    put32(managers[GA2_DISC],manager);
+    put32(manager+(GA2_DISC_IS(EIGOU_1)?0x30u:0x2cu),0x10000u);
+    put32(handles[GA2_DISC],pool);
+    put32(pool+4u,pool+0x100u); put32(pool+8u,pool+0x104u);
+    put32(pool+0x14u,pool+0x110u); put32(pool+0x110u,1u);
+    put32(pool+0x100u,target);
+    put32(target+flags[GA2_DISC],1u); // Keep the CG slot busy.
+    put32(object+0x74u,3u); run(5);
+    GA2T_CHECK(get32(target+offsets[GA2_DISC])==kAddr_Game_SetInterfaceSceneReordered_C04065);
+    GA2T_CHECK(get32(target+offsets[GA2_DISC]+4u)==self);
     GA2T_CHECK(!guest || e.preserved());
 }
 }

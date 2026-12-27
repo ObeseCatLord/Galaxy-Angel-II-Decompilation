@@ -163,19 +163,19 @@ void C04051(gptr<void> self,gptr<void> object,int64_t mode)
     w114::save(f,0x28u,31u);
 #if GA2_DISC_IS(ZETTAI)
     constexpr uint32_t interfaceSlot=0x2d4810u, managerSlot=0x2d481cu, callbackSlot=0x2b6640u;
-    constexpr uint32_t sceneOffset=0x144u, resource=0x1fee58u, armWord=0x295a10u, interfaceSize=0x84u, managerSize=0x48u, managerIndex=10u;
+    constexpr uint32_t sceneOffset=0x144u, armWord=0x295a10u, interfaceSize=0x84u, managerSize=0x48u, managerIndex=10u;
 #elif GA2_DISC_IS(MUGEN_1)
     constexpr uint32_t interfaceSlot=0x2f0e64u, managerSlot=0x2f0e60u, callbackSlot=0x2d2b40u;
-    constexpr uint32_t sceneOffset=0x1814u, resource=0x2284f8u, armWord=0x2b1ec8u, interfaceSize=0x88u, managerSize=0x48u, managerIndex=10u;
+    constexpr uint32_t sceneOffset=0x1814u, armWord=0x2b1ec8u, interfaceSize=0x88u, managerSize=0x48u, managerIndex=10u;
 #elif GA2_DISC_IS(MUGEN_2)
     constexpr uint32_t interfaceSlot=0x2d6310u, managerSlot=0x2d631cu, callbackSlot=0x2b8140u;
-    constexpr uint32_t sceneOffset=0x14cu, resource=0x200900u, armWord=0x297520u, interfaceSize=0x84u, managerSize=0x48u, managerIndex=10u;
+    constexpr uint32_t sceneOffset=0x14cu, armWord=0x297520u, interfaceSize=0x84u, managerSize=0x48u, managerIndex=10u;
 #elif GA2_DISC_IS(EIGOU_1)
     constexpr uint32_t interfaceSlot=0x2feff4u, managerSlot=0x2feff0u, callbackSlot=0x2e0bc0u;
-    constexpr uint32_t sceneOffset=0x1b4cu, resource=0x2250f8u, armWord=0x2bff10u, interfaceSize=0x88u, managerSize=0x4cu, managerIndex=11u;
+    constexpr uint32_t sceneOffset=0x1b4cu, armWord=0x2bff10u, interfaceSize=0x88u, managerSize=0x4cu, managerIndex=11u;
 #else
     constexpr uint32_t interfaceSlot=0x2f1f24u, managerSlot=0x2f1f20u, callbackSlot=0x2d3bc0u;
-    constexpr uint32_t sceneOffset=0x1818u, resource=0x219568u, armWord=0x2b2f48u, interfaceSize=0x88u, managerSize=0x48u, managerIndex=10u;
+    constexpr uint32_t sceneOffset=0x1818u, armWord=0x2b2f48u, interfaceSize=0x88u, managerSize=0x48u, managerIndex=10u;
 #endif
     auto interface343=[&]() {
         uint32_t p=load<uint32_t>(interfaceSlot);
@@ -224,7 +224,7 @@ void C04051(gptr<void> self,gptr<void> object,int64_t mode)
         const uint32_t handles=handlesTable343();
         const uint32_t key=Game_GetTableWord4OrDefault(manager343(),managerIndex);
         const uint32_t target=HandleTable_GetValue(gptr<void>(handles),key);
-        Game_SetWordPair1FC(gptr<void>(target),resource,self.addr);
+        Game_SetWordPair1FC(gptr<void>(target),kAddr_Game_SetInterfaceSceneReordered_C04065,self.addr);
 #if GA2_DISC_IS(EIGOU_2)
         const uint32_t child=load<uint32_t>(scene343()+0x1cu);
         if(!load<uint32_t>(child+8u)) {
