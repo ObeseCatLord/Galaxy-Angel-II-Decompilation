@@ -164,6 +164,13 @@ each and C06853 passed 180 samples. Wave 141 sets the projection dimensions
 from the screen width and height, corrects horizontal scaling and uses the
 pending unit flags to start the timers. All 669 focused checks passed on
 each side. Full suite passed 32,150,199 checks. The seven timer snapshots and one projection snapshot were invalid offline and require live comparison. Mugen 2 layers 54 through 56 in wave 140 stayed in dialogue. No receipts imported.
+Wave 141 Mugen 2 layer 64 reached battle with zero mismatches and 407 matching
+timer comparisons. Layer 54 reached battle alone. Layer 56 stayed in dialogue.
+Layer 59 reached battle and exposed an additional C00313 difference in the
+sound bank template copied from the guest stack. Keep that comparison open.
+Wave 142 combines pad masks and advances directional repeat using elapsed
+frames, the correct threshold table and per-port phase index. All 280 checks
+passed on each side. Full suite passed 32,150,269 checks. No receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

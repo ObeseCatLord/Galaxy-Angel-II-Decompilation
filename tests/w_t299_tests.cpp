@@ -134,6 +134,23 @@ namespace tests
             // Repeated packet drives the stable history path with nonzero divisors.
             (void)invoke<&C00627>(env,guest,kAddr_C00627);
             GA2T_CHECK((get32(m)&0xfff)==0x234);
+            // A held Down from the auxiliary mask must reach both input maps.
+            *mem(dma+2)=0xff; *mem(dma+3)=0xff;
+            (void)invoke<&C00627>(env,guest,kAddr_C00627);
+            GA2T_CHECK(get32(m)==0x00ffffffu);
+            put32(m+8,0xffffbfffu);
+            put32(g+4,1);
+            put32(m+0x30,1); // Advance the first repeat phase after one extra tick.
+            (void)invoke<&C00627>(env,guest,kAddr_C00627);
+            GA2T_CHECK(get32(m)==0x00ffbfffu && get32(m+0x18)==get32(m));
+            GA2T_CHECK(get32(g-0x30)==0);
+            GA2T_CHECK(get32(g+4)==0);
+            // The repeat period divides the elapsed count, not the button bits.
+            (void)invoke<&C00627>(env,guest,kAddr_C00627);
+            GA2T_CHECK(get32(g-0x68)==0x00ffbfffu && get32(g-0x30)==1);
+            (void)invoke<&C00627>(env,guest,kAddr_C00627);
+            GA2T_CHECK(get32(g-0x68)==0xffffffffu && get32(g-0x30)==2);
+            GA2T_CHECK(get32(g-0x2c)==1);
             *mem(dma)=1;
             (void)invoke<&C00627>(env,guest,kAddr_C00627);
             GA2T_CHECK(get32(m)==0xffffffffu && *mem(g-0xe8+4)==0x80);

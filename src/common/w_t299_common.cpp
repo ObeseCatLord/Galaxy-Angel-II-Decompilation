@@ -146,6 +146,7 @@ void C00627()
                 if(!(mask & (left[n]|right[n]))) { mask|=pairs[n]; wr(m+w,mask); }
             if(!rd(m+0x88+w)) wr(m+w,0xffffffffu);
             const uint32_t current=rd(m+w), intersection=current & rd(m+8+w);
+            wr(m+w,intersection);
             wr(m+0x18+w,intersection);
             // Each stage advances its count and phase only after its input stays stable.
             auto advance=[&](uint32_t group,uint32_t output,uint32_t input,uint32_t prior,
@@ -171,7 +172,7 @@ void C00627()
             {
                 clear(first); wr(g-0x68+w,0xffffffffu);
             }
-            else advance(first,g-0x68+w,current,intersection,0x20,8,3,kAddr_C00627+0x3f4,1,rd(first+4));
+            else advance(first,g-0x68+w,rd(first),intersection,0x20,0x10,3,kAddr_C00627+0x3f4,1,rd(first+4));
             if((rd(m+0x10+w)&0xfff)!=(rd(m+0x18+w)&0xfff))
             {
                 clear(second); wr(g-0x38+w,0xffffffffu);
@@ -186,10 +187,10 @@ void C00627()
                          kAddr_C00627+0x5dc,3,rd(middle+4));
             if(rd(m+0x10+w)!=rd(m+0x18+w))
             {
-                wr(g-0x48+w,0xffffffffu); wr(g+8+k,0); wr(g-0x34+k,0); wr(third,0);
+                wr(g-0x48+w,0xffffffffu); clear(third);
             }
             else advance(third,g-0x48+w,rd(third),rd(m+0x18+w),0x40,0x18,5,
-                         kAddr_C00627+0x6c8,4,rd(g-0x34+k));
+                         kAddr_C00627+0x6c8,4,rd(third+4));
         }
         wr(m+0x80+w,Axl_TestSlotValuePositive(i,0));
         if(!valid)
@@ -199,7 +200,7 @@ void C00627()
             (void)Libc_memset(gptr<void>(packet+8),0,0x18);
             wr(first+8,0); wr(g+8+k,0);
             wr(m-8+w,0xffffffffu); wr(m+8+w,0xffffffffu); wr(m+0x80+w,0);
-            clear(second); clear(first); clear(g-0x18+k); wr(third,0); clear(second);
+            clear(second); clear(first); clear(g-0x18+k); clear(third);
             wr(g-0x68+w,0xffffffffu); wr(g-0x58+w,0xffffffffu);
             wr(g-0x48+w,0xffffffffu); wr(g-0x38+w,0xffffffffu);
             wr(m+w,0xffffffffu); wr(m+0x10+w,0xffffffffu); wr(m+0x18+w,0xffffffffu);
