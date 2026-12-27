@@ -16,6 +16,9 @@ passed 32,143,263 checks. The original comparison accounts for the 16-byte nativ
 The factory warning cleared. Zettai still waited at the first title option after receiving Circle.
 Wave 117 corrected the title confirmation branch, including the Mugen-2 fade and state selection.
 The five-disc suite passed 32,143,503 checks. The focused suite passed 392 checks on both sides.
+Zettai then accepted Circle but stalled loading the map. Wave 118 restricted automatic links to
+matching kind-3 routes on adjacent floors, restored kind-4 lookup and corrected coordinates and
+link distances. All 480 focused checks passed on each side. The full suite passed 32,143,673 checks.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

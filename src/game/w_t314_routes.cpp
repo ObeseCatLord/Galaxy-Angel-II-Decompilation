@@ -126,7 +126,8 @@ uint32_t C03889(gptr<void> self,gptr<const char> path)
             const uint32_t rec=load<uint32_t>(vec+4u)+static_cast<uint32_t>(id)*0x60u;
             store<uint32_t>(rec,group);
             store<uint32_t>(rec+0x20u,static_cast<uint32_t>(id));
-            store<uint32_t>(rec+0x24u,kind<5u?kind:0u);
+            if(kind>=5u) kind=0;
+            store<uint32_t>(rec+0x24u,kind);
             store<uint32_t>(rec+0x28u,value);
             uint32_t links=0;
             for(int32_t j=0;j<n;++j)
@@ -139,15 +140,15 @@ uint32_t C03889(gptr<void> self,gptr<const char> path)
             store<float>(rec+0x14u,static_cast<float>(group)*-20.0f);
             store<float>(rec+0x1cu,1.0f);
             store<float>(rec+0x18u,-(static_cast<float>(y)/10.0f-10.0f));
-            store<float>(rec+0x10u,static_cast<float>(x)/10.0f-10.0f);
+            store<float>(rec+0x10u,static_cast<float>(x)/10.0f-20.0f);
             const uint32_t bucket=static_cast<uint32_t>(static_cast<int32_t>(value)%10);
-            if(bucket<4u)
+            if(kind==3u && bucket<4u)
             {
                 const uint32_t n=load<uint32_t>(sp+0x1b0u+4u*bucket);
                 store<uint32_t>(sp+0x1b0u+4u*bucket,n+1u);
                 store<uint32_t>(sp+0xb0u+0x40u*bucket+4u*n,static_cast<uint32_t>(id));
             }
-            else if(largest==4)
+            else if(kind==4u)
                 (void)Game_SetEntryValueByKey(gptr<void>(self.addr),value,static_cast<uint32_t>(id));
             if(id==hi) break;
         }
@@ -163,36 +164,37 @@ uint32_t C03889(gptr<void> self,gptr<const char> path)
         for(uint32_t i=0;i<count;++i)
         {
             const uint32_t a=record(bucket,i);
-            for(uint32_t other=0;other<4;++other)
+            // Only matching route numbers on successive floors are connected.
+            for(uint32_t j=0;j<count;++j)
             {
-                const uint32_t otherCount=load<uint32_t>(sp+0x1b0u+4u*other);
-                for(uint32_t j=0;j<otherCount;++j)
+                const uint32_t b=record(bucket,j);
+                if(load<uint32_t>(b)-load<uint32_t>(a)!=1u) continue;
+                for(const uint32_t from : {a,b})
                 {
-                    const uint32_t b=record(other,j);
-                    if(load<uint32_t>(b)-load<uint32_t>(a)!=1u) continue;
-                    const uint32_t na=load<uint32_t>(a+0x2cu),nb=load<uint32_t>(b+0x2cu);
-                    if(na>=5u || nb>=5u) continue;
-                    store<uint32_t>(a+0x30u+4u*na,b);
-                    store<uint32_t>(a+0x2cu,na+1u);
-                    store<uint32_t>(b+0x30u+4u*nb,a);
-                    store<uint32_t>(b+0x2cu,nb+1u);
+                    const uint32_t n=load<uint32_t>(from+0x2cu);
+                    if(static_cast<int32_t>(n)<5)
+                    {
+                        store<uint32_t>(from+0x2cu,n+1u);
+                        store<uint32_t>(from+0x30u+4u*n,from==a?b:a);
+                    }
                 }
             }
         }
     }
-    for(uint32_t bucket=0;bucket<4;++bucket)
-        for(uint32_t i=0;i<load<uint32_t>(sp+0x1b0u+4u*bucket);++i)
+    // Explicit links on ordinary records need distances too.
+    for(uint32_t i=0;i<wanted;++i)
+    {
+        const uint32_t a=load<uint32_t>(vec+4u)+i*0x60u;
+        const int32_t n=load<int32_t>(a+0x2cu);
+        for(int32_t j=0;j<n;++j)
         {
-            const uint32_t a=record(bucket,i),n=load<uint32_t>(a+0x2cu);
-            for(uint32_t j=0;j<n;++j)
-            {
-                const uint32_t b=load<uint32_t>(a+0x30u+4u*j);
-                const float x=load<float>(a+0x10u)-load<float>(b+0x10u);
-                const float y=load<float>(a+0x14u)-load<float>(b+0x14u);
-                const float z=load<float>(a+0x18u)-load<float>(b+0x18u);
-                store<float>(a+0x44u+4u*j,std::sqrt((x*x+y*y)+z*z));
-            }
+            const uint32_t b=load<uint32_t>(a+0x30u+4u*j);
+            const float x=load<float>(a+0x10u)-load<float>(b+0x10u);
+            const float y=load<float>(a+0x14u)-load<float>(b+0x14u);
+            const float z=load<float>(a+0x18u)-load<float>(b+0x18u);
+            store<float>(a+0x44u+4u*j,std::sqrt((x*x+y*y)+z*z));
         }
+    }
     CIdxRead_Delete_C00251(gptr<void>(reader),2);
     return 1;
 }

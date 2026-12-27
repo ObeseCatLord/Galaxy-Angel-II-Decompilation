@@ -119,7 +119,7 @@ namespace tests
 #endif
         for(bool guest : {false,true})
             for(unsigned which=0;which<3;++which)
-                for(unsigned scenario=0; scenario<(which==2 ? 3u : 2u); ++scenario)
+                for(unsigned scenario=0; scenario<(which!=0 ? 3u : 2u); ++scenario)
                 {
                     const bool exists=scenario!=0;
                     Env env;
@@ -142,6 +142,11 @@ namespace tests
                     std::memcpy(mem(path),"test",5);
                     std::memcpy(mem(prefix[GA2_DISC]),"tag:",5);
                     const char *file=which==0 ? "[ROOT]\nX=10\nY=20\n[B1_1]\nPAIR=123,456\nVAL=7\n" :
+                                     which==1 && scenario==2 ?
+                                         "[G1]\nMIN=0\nMAX=1\nX0=20\nY0=30\nK0=0\nV0=1\nL0=1\n"
+                                         "X1=50\nY1=70\nK1=3\nV1=11\nL1=0,0,0,0,0\n"
+                                         "[G2]\nMIN=2\nMAX=4\nX2=50\nY2=70\nK2=3\nV2=21\n"
+                                         "K3=3\nV3=2\nK4=4\nV4=1\n" :
                                      which==1 ? "[G1]\nMAX=0\nMIN=0\nX0=20\nY0=30\nK0=0\nV0=1\n" :
                                                 "[ROOT]\n[R0]\nFIRST=11,22\nV=9\nP0=1,2\nQ0=3,4\n";
                     const uint32_t len=static_cast<uint32_t>(std::strlen(file));
@@ -161,7 +166,8 @@ namespace tests
                         str(kData_Idx389,"G%d"); str(kData_Idx389+8u,"MAX"); str(kData_Idx389+0x10u,"MIN");
                         str(kData_Idx389+0x18u,"X%d"); str(kData_Idx389+0x20u,"Y%d");
                         str(kData_Idx389+0x28u,"K%d"); str(kData_Idx389+0x38u,"V%d"); str(kData_Idx389+0x48u,"L%d");
-                        put32(self+0x1614u,records); put32(self+0x1618u,records); put32(self+0x161cu,records+0x60u);
+                        put32(self+0x1614u,records); put32(self+0x1618u,records); put32(self+0x161cu,records+0x1e0u);
+                        put32(self,1u); put32(self+0x14u,1u);
                     }
                     else
                     {
@@ -193,9 +199,22 @@ namespace tests
                     }
                     if(exists && which==1)
                     {
-                        GA2T_CHECK(get32(self+0x1618u)==records+0x60u);
+                        GA2T_CHECK(get32(self+0x1618u)==records+(scenario==2?0x1e0u:0x60u));
                         GA2T_CHECK(get32(records+0x20u)==0u && get32(records+0x28u)==1u);
                         GA2T_CHECK(get32(records+0x1cu)==0x3f800000u);
+                        GA2T_CHECK(::ga2::load<float>(records+0x10u)==-18.0f);
+                        GA2T_CHECK(::ga2::load<float>(records+0x18u)==7.0f);
+                        if(scenario==2)
+                        {
+                            GA2T_CHECK(get32(self+0x24u)==4u);
+                            GA2T_CHECK(get32(records+0x2cu)==1u);
+                            GA2T_CHECK(::ga2::load<float>(records+0x44u)==5.0f);
+                            GA2T_CHECK(get32(records+0x60u+0x2cu)==5u);
+                            GA2T_CHECK(get32(records+0xc0u+0x2cu)==1u);
+                            GA2T_CHECK(get32(records+0xc0u+0x30u)==records+0x60u);
+                            GA2T_CHECK(::ga2::load<float>(records+0xc0u+0x44u)==20.0f);
+                            GA2T_CHECK(get32(records+0x120u+0x2cu)==0u);
+                        }
                     }
                     if(exists && which==2)
                     {
