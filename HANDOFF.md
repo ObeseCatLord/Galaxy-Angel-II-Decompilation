@@ -141,6 +141,14 @@ fade state, and tracks the target from the saved view with the original camera
 height limit. The focused suites passed 330 checks per side on five discs and
 the full suite passed 32,146,133 checks. All ten visible saved calls had an invalid
 original PC offline. Require fresh gameplay evidence. No receipts imported.
+Wave 138 Eigou 2 finished all 21,500 vsyncs with 93 passes, 28 incomplete
+and zero mismatches. C02545 and C02580 passed seven samples each. Mugen 2
+layer 64 cleared dialogue but crashed loading enemy bounds. The sorted list
+contained zeroes followed by float bits in place of model addresses. Wave 139
+preserves the insertion position as the move source in direct calls to all 18
+word insertion functions. All 3,960 focused checks passed per side on five
+discs, plus 32,150,093 full checks. No saved call for the crash. Rerun layer 64.
+No receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

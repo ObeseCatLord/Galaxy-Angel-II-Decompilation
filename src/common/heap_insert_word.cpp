@@ -25,6 +25,9 @@ namespace
             ctx = nullptr;
         std::array<uint64_t, 32> local{};
         local[object] = word(self.addr);
+        // With spare capacity the guest keeps the insertion point in a1
+        // as the source of the overlapping move. Direct calls need it too.
+        local[a1] = word(position.addr);
         local[where] = word(position.addr);
         local[source] = word(value.addr);
         const auto get = [&](unsigned reg) {

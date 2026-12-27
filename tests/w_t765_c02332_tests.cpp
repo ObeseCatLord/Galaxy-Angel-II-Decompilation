@@ -143,7 +143,58 @@ void caseReader(bool guest, bool validPath, bool includeMain, int mode)
     // An existing but empty section reaches its zero-default key read, storing true.
     GA2T_CHECK(get32(kSelf + kFlag) == (validPath && includeMain && mode != 1 ? (mode == 2 ? 0u : 1u) : kSentinel));
 }
+
+// Inserting before an existing model shifts the suffix one word to the right.
+// Exercise the direct C++ path used by the model loader and the guest entry.
+template<auto Fn>
+void checkWordInsertion(bool guest, uint32_t entry)
+{
+    Env e;
+    GA2T_CHECK(e.ok);
+    if (!e.ok) return;
+    constexpr uint32_t data = kSelf + 0x100u, value = kSelf + 0x200u;
+    for (unsigned index : {0u, 1u, 3u}) {
+        e.prepare();
+        put32(kSelf + 4u, data);
+        put32(kSelf + 8u, data + 16u);
+        put32(kSelf + 12u, data + 24u);
+        for (unsigned j = 0; j < 6; ++j) put32(data + 4u*j, 0x800100u + 0x100u*j);
+        put32(value, 0x810000u);
+        invoke<Fn>(e, guest, entry, gptr<void>(kSelf), gptr<void>(data + 4u*index), gptr<const uint32_t>(value));
+        GA2T_CHECK(get32(kSelf+4u)==data && get32(kSelf+8u)==data+20u && get32(kSelf+12u)==data+24u);
+        for (unsigned j = 0; j < 5; ++j)
+            GA2T_CHECK(get32(data+4u*j)==(j==index ? 0x810000u : 0x800100u + 0x100u*(j - (j>index))));
+        GA2T_CHECK(get32(data+20u)==0x800600u && e.preserved());
+    }
+}
 } // namespace
+
+int runW765WordInsertion()
+{
+    const int before = ::ga2test::counters().failures;
+    for (bool guest : {false, true}) {
+        checkWordInsertion<&C06084>(guest, kAddr_C06084);
+        checkWordInsertion<&C06085>(guest, kAddr_C06085);
+        checkWordInsertion<&C06103>(guest, kAddr_C06103);
+        checkWordInsertion<&C06133>(guest, kAddr_C06133);
+        checkWordInsertion<&C06134>(guest, kAddr_C06134);
+        checkWordInsertion<&C06135>(guest, kAddr_C06135);
+        checkWordInsertion<&C06136>(guest, kAddr_C06136);
+        checkWordInsertion<&C06137>(guest, kAddr_C06137);
+        checkWordInsertion<&C06138>(guest, kAddr_C06138);
+        checkWordInsertion<&C06316>(guest, kAddr_C06316);
+        checkWordInsertion<&C06326>(guest, kAddr_C06326);
+        checkWordInsertion<&C06328>(guest, kAddr_C06328);
+        checkWordInsertion<&C06329>(guest, kAddr_C06329);
+        checkWordInsertion<&C06330>(guest, kAddr_C06330);
+        checkWordInsertion<&C06370>(guest, kAddr_C06370);
+        checkWordInsertion<&C06371>(guest, kAddr_C06371);
+        checkWordInsertion<&C06462>(guest, kAddr_C06462);
+        checkWordInsertion<&C06465>(guest, kAddr_C06465);
+    }
+    return ::ga2test::counters().failures - before;
+}
+GA2T_REGISTER(runW765WordInsertion);
 
 int runW765C02332()
 {
