@@ -211,23 +211,36 @@ int32_t Axl_DrawObjectWithMaterial_C04947(gptr<void> self)
     const uint32_t s = self.addr;
     if (load<uint32_t>(s + 0x1cu) == 0u)
         return 1;
+    // The texture and callback routines spill these guest registers. The
+    // pipeline can read those stack words back as part of a matrix packet.
+    auto &ctx = *::ga2::g_env.ctx;
+    const auto reg = [&](unsigned n, uint64_t v) { ::ga2::abi::setScalarReg(ctx.r[n], v); };
+    const auto link = [&](uint32_t offset) { reg(31, kAddr_Axl_DrawObjectWithMaterial_C04947 + offset); };
+    reg(17, sxAxl226(s));
     const uint32_t flags = load<uint32_t>(s + 8u);
     const uint32_t transform = load<uint32_t>(s + 0x10u);
     store<uint32_t>(sp + 0x80u, flags);
     if (transform != 0u)
+    {
+        link(0x40u);
         AxlAddMatrix(1u, gptr<float>(transform + 0x70u));
+    }
     else
     {
+        link(0x50u);
         sceVu0UnitMatrix(gptr<float>(sp));
+        link(0x5cu);
         AxlAddMatrix(1u, gptr<float>(sp));
     }
     const uint32_t material = load<uint32_t>(s + 0x14u);
     if (material != 0u)
     {
         const uint32_t pass = material + 0x5cu;
+        reg(18, sxAxl226(pass));
         if (load<uint32_t>(sp + 0x80u) != 0u)
         {
             const uint32_t scaled = load<uint32_t>(s + 0x10u);
+            link(scaled != 0u ? 0x88u : 0x98u);
             if (scaled != 0u)
                 (void)Axl_SetScaledParam7_C04747(gptr<void>(material + 0x10u), load<float>(scaled + 0xb0u));
             else
@@ -236,21 +249,31 @@ int32_t Axl_DrawObjectWithMaterial_C04947(gptr<void> self)
         if ((load<uint32_t>(sp + 0x80u) & 0x100u) != 0u)
         {
             const uint32_t table = load<uint32_t>(pass + 0xcu);
+            reg(16, sxAxl226(sp + 0x40u));
+            link(table != 0u ? 0xbcu : 0xd0u);
             if (table != 0u)
                 Axl_SetTableMatrix(gptr<const void>(table), 0);
             else
             {
                 sceVu0UnitMatrix(gptr<float>(sp + 0x40u));
+                link(0xdcu);
                 Axl_SetTableMatrix(gptr<const void>(sp + 0x40u), 0);
             }
         }
+        link(0xe8u);
         if (Axl_GetListElementWord0(gptr<void>(load<uint32_t>(s + 0x14u)), 0u) != 0u)
         {
             const uint32_t clamp = load<uint32_t>(pass + 4u) & 0xfu;
+            link(0x110u);
             (void)Axl_SetRasterTextureStateModified_C04712(sxAxl226(load<uint32_t>(pass)), 0, 8u, 0u, 0u, 0u, clamp);
         }
     }
+    link(0x11cu);
     Axl_RunObjectCallbacks_C04840(sxAxl226(load<uint32_t>(s + 0x1cu)), sxAxl226(sp + 0x80u));
+    reg(16, load<uint64_t>(sp + 0x90u));
+    reg(17, load<uint64_t>(sp + 0x98u));
+    reg(18, load<uint64_t>(sp + 0xa0u));
+    reg(31, load<uint64_t>(sp + 0xa8u));
     return 1;
 }
 GA2_END_DISC_NS

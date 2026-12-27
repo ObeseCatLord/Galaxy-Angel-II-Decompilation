@@ -200,6 +200,15 @@ namespace tests
                             result = invoke<&Axl_DrawObjectWithMaterial_C04947>(
                                 env, guest, kAddr_Axl_DrawObjectWithMaterial_C04947, gptr<void>(kSelf));
                             preserved = env.preserved();
+                            if (c.object) {
+                                constexpr uint32_t callback = kStack - 0xb0u - 0x40u;
+                                GA2T_CHECK(get32(callback + 0x18u) == kSelf);
+                                GA2T_CHECK(get32(callback + 0x38u) == kAddr_Axl_DrawObjectWithMaterial_C04947 + 0x11cu);
+                                if (c.material)
+                                    GA2T_CHECK(get32(callback + 0x20u) == kMaterial + 0x5cu);
+                                if (c.material && (c.flags & 0x100u))
+                                    GA2T_CHECK(get32(callback + 0x10u) == kStack - 0x70u);
+                            }
                             got = calls();
                         },
                         [&] {

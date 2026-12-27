@@ -41,6 +41,10 @@ and the C06281 to C01262 floating argument warning separately. No receipts impor
 Mugen 1 returned from the startup epilogue at 0x294c28 to zero. Wave 122 preserves both
 guest frames and the search continuation registers during kernel callback transfers.
 All 460 focused checks passed against native and original code. Full suite passed 32,144,296 checks.
+Wave 122 Mugen 1 now starts, enters scene 2 at vsync 1,638 and finishes 5,200 vsyncs with
+5,115 iterations. All 502 mismatches were in C04947. Wave 123 forwards saved registers to texture
+and object callback routines. The focused suite passed 1,402 checks on both sides, including
+callback frame contents, and the full suite passed 32,144,566 checks. Verify the matrix packet in gameplay.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each
