@@ -78,6 +78,15 @@ void collision367(bool guest)
     invoke<&C06853>(env,guest,kAddr_C06853,0.25f,gptr<void>(self));
     GA2T_CHECK(stubs().seen.size()==1 && stubs().seen[0].a0==self);
     GA2T_CHECK(get32(self+0x980)==0);
+    // Ordinary units and an unready special unit leave the current links alone.
+    for (uint32_t id : {1u,0x37u}) {
+        env.prepare();
+        put32(self+0x168,id); put32(self+0x1dc,10); put32(self+0x2f4,0);
+        put32(self+0x210,1); put32(self+0x218,1); put32(self+0x21c,1);
+        put32(self+0x2f8,1); put32(self+0x2fc,0x900); put32(self+0x300,0x904);
+        invoke<&C06853>(env,guest,kAddr_C06853,0.25f,gptr<void>(self));
+        GA2T_CHECK(get32(self+0x2fc)==0x900 && get32(self+0x300)==0x904 && get32(self+0x2f4)==0);
+    }
     GA2T_CHECK(!guest || env.preserved());
 }
 #elif GA2_DISC_IS(EIGOU_1)

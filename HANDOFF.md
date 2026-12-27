@@ -149,6 +149,15 @@ preserves the insertion position as the move source in direct calls to all 18
 word insertion functions. All 3,960 focused checks passed per side on five
 discs, plus 32,150,093 full checks. No saved call for the crash. Rerun layer 64.
 No receipts imported.
+Wave 139 Mugen 2 layer 64 cleared the enemy loading crash and finished
+16,500 vsyncs. C02332 returned incompletely. Seven C06884 samples mismatched.
+Layers 54 through 59 stayed in scene 2 and C00313 mismatched. Wave 138 layers
+60 through 63 completed battle with three mismatches. Wave 140 restores the
+save flag offsets for C01010, resolves the model owner through the correct
+pointer for C02297, and restricts the final special action and repair checks
+in C06853 to unit IDs 3 and 55. The focused suites passed 1,048 checks per
+side. Full suite passed 32,150,131 checks. C01010 matched offline. C02297 had an invalid
+return PC and C06853 lacked the indirect call effect. Require live reruns. No receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

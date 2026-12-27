@@ -29,7 +29,8 @@ void selection347(bool guest) {
     boot347(env);
     seedHeap(kData_Obj_DefaultHeap,block,0x40000);
     put32(scenes[GA2_DISC],scene); put32(scene+0x1c,child);
-    put32(child+4,0x101);
+    constexpr uint32_t flags=GA2_DISC_IS(ZETTAI)?4u:GA2_DISC_IS(EIGOU_2)?16u:12u;
+    put32(child+flags,0x101);
 #if GA2_FAMILY_IS(A)
     constexpr uint32_t count=0x8c, list=0x90;
 #elif GA2_DISC_IS(EIGOU_1)
@@ -52,11 +53,15 @@ void selection347(bool guest) {
     GA2T_CHECK(!guest || env.preserved());
     env.prepare();
     put32(self+count,1); put32(rows+8,1); put32(rows+4,1);
-    put32(child+4,0);
+    put32(child+flags,0);
     const auto none=static_cast<uint32_t>(invoke<&Game_SelectSceneWord_C01010>(
         env,guest,kAddr_Game_SelectSceneWord_C01010,gptr<void>(self)));
     GA2T_CHECK(none==0xffffffffu);
     GA2T_CHECK(!guest || env.preserved());
+    env.prepare();
+    put32(child+flags,GA2_FAMILY_IS(A)?0x80u:0x100u);
+    GA2T_CHECK(static_cast<uint32_t>(invoke<&Game_SelectSceneWord_C01010>(
+        env,guest,kAddr_Game_SelectSceneWord_C01010,gptr<void>(self)))==11u);
     env.prepare();
     put32(rows,77); put32(rows+8,99);
     const auto only=static_cast<uint32_t>(invoke<&Game_SelectSceneWord_C01010>(

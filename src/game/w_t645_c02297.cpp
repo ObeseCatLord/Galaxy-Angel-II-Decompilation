@@ -42,7 +42,7 @@ void C02297(gptr<void> self, gptr<const char> path, float x, float y, float z, f
 
         const gptr<void> modelSlot(self.addr+0x60u);
         ::ga2::store<uint32_t>(modelSlot.addr,0u);
-        const uint32_t owner=::ga2::load<uint32_t>(kOwnerRoot645[GA2_DISC]+4u);
+        const uint32_t owner=::ga2::load<uint32_t>(::ga2::load<uint32_t>(kOwnerRoot645[GA2_DISC])+4u);
         ::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[31],kAfterCreate645[GA2_DISC]);
         const uint32_t model=C00419(gptr<void>(owner),path,0u).addr;
         ::ga2::store<uint32_t>(modelSlot.addr,model);

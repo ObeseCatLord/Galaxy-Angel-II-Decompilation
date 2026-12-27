@@ -67,7 +67,9 @@ uint32_t Game_SelectSceneWord_C01010(gptr<void> self) {
     w114::save(frame,0x10,18);
     w114::save(frame,0x18,19);
     w114::save(frame,0x20,31);
-    const uint32_t scene=scene347();
+    // The scene flags follow a disc-specific prefix in the save data.
+    constexpr uint32_t prefix=GA2_DISC_IS(ZETTAI)?0u:GA2_DISC_IS(EIGOU_2)?12u:8u;
+    const uint32_t scene=scene347()+prefix;
 #if GA2_FAMILY_IS(A)
     constexpr uint32_t countOff=0x8c, listOff=0x90;
 #elif GA2_DISC_IS(EIGOU_1)

@@ -34,7 +34,8 @@ void setup645(Env &e)
     std::memset(mem(kOwner645),0,0x40u);
     std::memset(mem(kHead645),0,8u);
     std::strcpy(reinterpret_cast<char *>(mem(kPath645)),"synthetic/");
-    put32(kOwnerRoot645[d645]+4u,kOwner645);
+    put32(kOwnerRoot645[d645],kOwner645+0x80u);
+    put32(kOwner645+0x84u,kOwner645);
     put32(kOwner645+0x2cu,kHead645);
     put32(kHead645,kHead645); put32(kHead645+4u,kHead645);
 }
@@ -62,6 +63,7 @@ void modelCase645(bool guest,float scale)
        }
     }
     GA2T_CHECK(get32(kHead645+4u)==get32(kHead645));
+    GA2T_CHECK(get32(kHead645)!=kHead645 && get32(get32(kHead645)+8u)==model);
     GA2T_CHECK(get(e.ctx,29u)==kStack645&&get(e.ctx,31u)==kReturn);
     GA2T_CHECK(get32(kStack645-0x50u+0x18u)==f20&&get32(kStack645-0x50u+0x20u)==f21);
     GA2T_CHECK(get32(kStack645-0x50u+0x28u)==f22&&get32(kStack645-0x50u+0x30u)==f23);

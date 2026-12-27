@@ -169,7 +169,7 @@ void C06853(float delta,gptr<void> self)
     Floats367 saved{frame.addr(),0x38,2};
     ::ga2::g_env.ctx->f[21]=delta;
     const uint32_t game=load<uint32_t>(game367);
-    (void)Game_GetTableWord174(gptr<void>(game),static_cast<int32_t>(load<uint32_t>(game+0x544)));
+    const uint32_t active=Game_GetTableWord174(gptr<void>(game),static_cast<int32_t>(load<uint32_t>(game+0x544)));
     const uint32_t s=self.addr;
     if (!load<uint32_t>(s+0x160) || load<int32_t>(s+0x1d0)<=0) return;
     const uint32_t vtable=load<uint32_t>(s+8);
@@ -236,35 +236,34 @@ void C06853(float delta,gptr<void> self)
         store<uint32_t>(s+0x1e8,static_cast<uint32_t>(static_cast<int32_t>(load<uint32_t>(s+0x1e4))/10)<<2);
     }
     target=load<uint32_t>(s+0x168);
-    uint32_t next=load<uint32_t>(s+0x2f4);
-    if (target==3 || target==0x37) {
-        if (load<uint32_t>(s+0x1dc)>0) {
-            const uint32_t old=load<uint32_t>(game+0x9b4);
-            if (old) {
-                store<uint32_t>(s+0x2f8,0); store<uint32_t>(old+0x994,1);
-                if (old!=s) {
-                    const uint32_t other=load<uint32_t>(old+0x3ec);
-                    if (!other || load<int32_t>(old+0x1d0)<=0) store<uint32_t>(old+0x994,0);
-                }
-            }
-            store<uint32_t>(s+0x2fc,s); store<uint32_t>(s+0x300,s); store<uint32_t>(s+0x2f4,0);
-            next=0;
+    // Only these two unit IDs dispatch a special action or look for repairs.
+    if (target!=3 && target!=0x37) return;
+    if (target==3) {
+        if (load<uint32_t>(active+0x9b4) && active!=s) {
+            store<uint32_t>(s+0x2f8,0);
+            store<uint32_t>(active+0x994,1);
         }
-    } else if (next!=2 && next!=1 && next!=5) {
-        if (load<int32_t>(s+0x210)>0 && load<int32_t>(s+0x21c)>=load<int32_t>(s+0x218) &&
-            !load<uint32_t>(s+0x378) && (load<uint32_t>(s+0x1f0) || load<uint32_t>(s+0x2f8)==3)) {
-            if (!load<uint32_t>(globalFlag367)) {
-                (void)Game_CreateOwnerEffect_C07088(self.addr);
-                store<uint32_t>(s+0x2fc,s); store<uint32_t>(s+0x300,s); store<uint32_t>(s+0x2f4,3);
-            }
-        } else if (load<int32_t>(s+0x210)>0 && load<int32_t>(s+0x21c)>=load<int32_t>(s+0x218) &&
-                   !load<uint32_t>(s+0x378) && load<uint32_t>(s+0x334)!=6) {
-            (void)Game_CreateUnitTask_C07174(self);
-            store<uint32_t>(s+0x2fc,s); store<uint32_t>(s+0x300,s);
-            store<uint32_t>(s+0x2f4,load<uint32_t>(game+0x450));
+        if (!active || !load<uint32_t>(active+0x364) || load<int32_t>(active+0x1d0)<=0) {
+            store<uint32_t>(active+0x9b4,0);
+            store<uint32_t>(s+0x2fc,s);
+            store<uint32_t>(active+0x994,0);
+            store<uint32_t>(s+0x300,s);
+            store<uint32_t>(s+0x2f4,0);
         }
-        next=load<uint32_t>(s+0x2f4);
+        if (active==s) {
+            const uint32_t mode=Game_GetWord448(gptr<void>(game));
+            if (mode==2 || mode==1 || mode==5) return;
+        }
     }
+    if (load<int32_t>(s+0x1dc)>0 && load<uint32_t>(s+0x1e8)==load<uint32_t>(s+0x1e4) &&
+        !load<uint32_t>(s+0x338) && (load<uint32_t>(s+0x1f0) || load<uint32_t>(s+0x2f8)==3) &&
+        (target==0x37 || !load<uint32_t>(globalFlag367))) {
+        if (target==3) (void)Game_CreateOwnerEffect_C07088(self.addr);
+        else (void)Game_CreateUnitTask_C07174(self);
+        store<uint32_t>(s+0x2fc,s); store<uint32_t>(s+0x300,s);
+        store<uint32_t>(s+0x2f4,3);
+    }
+    const uint32_t next=load<uint32_t>(s+0x2f4);
     if (next!=6 && next!=3 && !load<uint32_t>(s+0x2f8) && Game_PickRepairSlot_C06859(self)) {
         store<uint32_t>(s+0x5ec,0); store<uint32_t>(s+0x2f4,7);
     }

@@ -162,3 +162,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w137 | 2026-12-27 | Voice callbacks and sound matrix | 0 | 1,445 native and 1,445 original checks passed. Full suite passed 32,145,923 checks. | 7380 | Final gameplay regression remains open. |
 | w138 | 2026-12-27 | Collision effects and map camera | 0 | 330 native and 330 original checks passed. Full suite passed 32,146,133 checks. | 7380 | Final gameplay regression remains open. |
 | w139 | 2026-12-27 | Overlapping word insertion | 0 | 3,960 native and 3,960 original checks passed. Full suite passed 32,150,093 checks. | 7380 | Final gameplay regression remains open. |
+| w140 | 2026-12-27 | Scene selection, model owner and unit actions | 0 | 1,048 native and 1,048 original checks passed. Full suite passed 32,150,131 checks. | 7380 | Final gameplay regression remains open. |
