@@ -1,5 +1,6 @@
 // t47: constructors, destructors and pool initialisers of repalloc-backed objects of the common library.
 #include "ga2gen.h"
+#include "common/w_t114_frame.h"
 
 #include <cstdint>
 
@@ -17,13 +18,38 @@ using ::ga2::gptr;
 // self-linked ring at +0x2c, and the two list heads at +0x30 and +0x38 made empty rings; the count at +0x40 is 0.
 void Common_ModelManager_Construct_C00416(gptr<void> self)
 {
+    // These saves and the nested allocations remain visible when the
+    // sound bank copies its partially initialized stack record.
+    ::ga2::GuestFrame frame(0x30u);
+    w114::save(frame,0x10u,16u);
+    w114::save(frame,0x18u,17u);
+    w114::save(frame,0x20u,31u);
+    auto *ctx = ::ga2::g_env.ctx;
+    constexpr uint32_t entry = kAddr_Common_ModelManager_Construct_C00416;
+    ::ga2::abi::setScalarReg(ctx->r[16],self.addr);
+    ::ga2::abi::setScalarReg(ctx->r[17],self.addr+0x28u);
     field<uint32_t>(self, 0x44) = kData_Vtbl_CModelManager;
-    Common_ReferManagerCAxo_Construct_C06143(self);
-    Common_ReferManagerCAmt_Construct_C06145(gptr<void>(self.addr + 0x14u));
-    const gptr<void> node =
-        C00022(gptr<void>(kData_Heap_Default), 0xcu, 0x10u,
-               gptr<const char>(field<uint32_t>(gptr<void>(kData_Ptr_RA_DrawObj_Name), 0)),
-               gptr<const char>(kData_File_Repalloc_2d9ed0), 0x7bu);
+    {
+        ::ga2::abi::DirectCallScope call(kAddr_Common_ReferManagerCAxo_Construct_C06143,self);
+        ::ga2::abi::setScalarReg(ctx->r[31],entry+0x28u);
+        Common_ReferManagerCAxo_Construct_C06143(self);
+    }
+    {
+        const auto amt = gptr<void>(self.addr+0x14u);
+        ::ga2::abi::DirectCallScope call(kAddr_Common_ReferManagerCAmt_Construct_C06145,amt);
+        ::ga2::abi::setScalarReg(ctx->r[31],entry+0x30u);
+        Common_ReferManagerCAmt_Construct_C06145(amt);
+    }
+    const auto heap = gptr<void>(kData_Heap_Default);
+    const auto name = gptr<const char>(field<uint32_t>(gptr<void>(kData_Ptr_RA_DrawObj_Name),0));
+    const auto file = gptr<const char>(kData_File_Repalloc_2d9ed0);
+    const auto node = [&] {
+        ::ga2::abi::DirectCallScope call(kAddr_C00022,heap,uint64_t{12},uint64_t{16},name,file,0x7bu);
+        ::ga2::abi::setScalarReg(ctx->r[31],entry+0x58u);
+        return C00022(heap,12u,16u,name,file,0x7bu);
+    }();
+    ::ga2::abi::setScalarReg(ctx->r[16],::ga2::load<uint64_t>(frame.addr()+0x10u));
+    ::ga2::abi::setScalarReg(ctx->r[17],::ga2::load<uint64_t>(frame.addr()+0x18u));
     field<uint32_t>(self, 0x2c) = node.addr;
     field<uint32_t>(node, 4) = node.addr;
     field<uint32_t>(node, 0) = node.addr;

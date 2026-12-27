@@ -226,6 +226,15 @@ Wave 150 completed Mugen-2 battle at vsync 16500 with 110 passes,
 AXO slots, panel strides and per-row limits. Focused suite passed 184
 checks per side and full suite passed 32,154,027 checks. No receipts
 imported. Mugen-2 layer 59 remains open.
+Wave 151 finished all six full-native scenarios without a mismatch.
+The corrupt control reported 96 mismatches. Mugen-2's outer wrapper
+exited early, but the game finished, and direct review of its exit
+record, trace, hashes and receipts passed. Across the six scenarios
+462 distinct pairs passed, including 84 new candidates. No imports.
+Mugen-2 layer 59 still differed in C00313. A watchpoint traced the
+copied word to the C00416 to C06145 allocation. Wave 152 restores
+the guest frames there and in C00801. 9,010 checks matched per side.
+Full suite passed 32,154,087 checks. Recheck layer 59 before sealing.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

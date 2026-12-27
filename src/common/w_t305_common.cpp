@@ -16,8 +16,23 @@ void C00801(uint64_t count)
     w114::save(frame,0,16); w114::save(frame,8,17); w114::save(frame,0x10,18);
     w114::save(frame,0x18,31);
     constexpr uint32_t slots[]{0x2b694c,0x2d2e4c,0x2b844c,0x2e0ecc,0x2d3ecc};
-    const auto bank=C00059(0x10);
-    C00786(bank,count);
+    auto *ctx=::ga2::g_env.ctx;
+    ::ga2::abi::setScalarReg(ctx->r[16],count);
+    ::ga2::abi::setScalarReg(ctx->r[17],(slots[GA2_DISC]+0x8000u)&0xffff0000u);
+    const auto bank=[&] {
+        ::ga2::abi::DirectCallScope call(kAddr_C00059,uint64_t{0x10});
+        ::ga2::abi::setScalarReg(ctx->r[31],kAddr_C00801+0x24u);
+        return C00059(0x10);
+    }();
+    ::ga2::abi::setScalarReg(ctx->r[18],bank.addr);
+    ::ga2::abi::setScalarReg(ctx->r[17],slots[GA2_DISC]);
+    {
+        ::ga2::abi::DirectCallScope call(kAddr_C00786,bank,count);
+        ::ga2::abi::setScalarReg(ctx->r[31],kAddr_C00801+0x38u);
+        C00786(bank,count);
+    }
+    for(unsigned i=0;i<3;++i)
+        ::ga2::abi::setScalarReg(ctx->r[16+i],load<uint64_t>(frame.addr()+8u*i));
     store<uint32_t>(slots[GA2_DISC],bank.addr);
 }
 

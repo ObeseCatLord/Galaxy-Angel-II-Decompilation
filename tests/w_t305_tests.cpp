@@ -46,6 +46,8 @@ namespace tests
                 if(begin) for(unsigned i=0;i<2;++i)
                 {
                     GA2T_CHECK(get32(begin+i*0x11c)==0);
+                    GA2T_CHECK(get32(begin+i*0x11c+0xf0u)==2u);
+                    GA2T_CHECK(get32(begin+i*0x11c+0xf8u)==((slots[GA2_DISC]+0x8000u)&0xffff0000u));
                     GA2T_CHECK(get32(begin+i*0x11c+0x10)==0xffffffffu);
                 }
             }

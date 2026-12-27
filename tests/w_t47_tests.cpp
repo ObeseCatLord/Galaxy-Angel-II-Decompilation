@@ -121,7 +121,13 @@ namespace tests
         put32(kData_Label_ReferManager, nameStr);
         for (uint32_t off = 0; off < 0x100u; off += 4u)
             put32(self + off, 0x5a5a5a5au);
+        set(env.ctx,16u,0x13682579u);
+        set(env.ctx,17u,0x24793681u);
         Common_ModelManager_Construct_C00416(gptr<void>(self));
+        GA2T_CHECK(get32(kStack47-0x20u)==0x13682579u);
+        GA2T_CHECK(get32(kStack47-0x18u)==0x24793681u);
+        GA2T_CHECK(get32(kStack47-0x70u)==self);
+        GA2T_CHECK(get32(kStack47-0x68u)==self+0x28u);
         // the callees' objects: CReferManager<CAxo> at +0, CReferManager<CAmt> at +0x14 (word +8 is the node)
         GA2T_CHECK(get32(self) == kData_Vtbl_ReferManager_CAxo);
         GA2T_CHECK(get32(self + 0x14u) == kData_Vtbl_ReferManager_CAmt);
