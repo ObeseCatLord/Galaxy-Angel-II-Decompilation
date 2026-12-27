@@ -31,7 +31,7 @@ int32_t C00153(gptr<const char> path)
     size = Common_FcacheGetSize(name);
     if (size > 0)
         return size;
-    if (Common_GetPathEntryInfo(name, frame.ptr<uint32_t>(8u)) != 0u)
+    if (Common_GetPathEntryInfo(name, frame.ptr<uint32_t>(0u)) != 0u)
         return load<int32_t>(frame.addr() + 8u);
     if (load<uint32_t>(msEnabled285[GA2_DISC]) == 0u)
         return -1;

@@ -39,7 +39,7 @@ gptr<void> C04478(gptr<const char> path) {
     save309(f,0u,3u,0x18u);
     const int32_t size=C00153(path);
     if(size<0) return gptr<void>(0u);
-    constexpr uint32_t names[]{0x2e9300u,0x306aa0u,0x2ebfa0u,0x315310u,0x307a98u};
+    constexpr uint32_t names[]{0x2e9300u,0x306aa0u,0x2eafa0u,0x315310u,0x307f30u};
     const uint32_t name=names[GA2_DISC];
     const auto p=C00022(gptr<void>(heaps309[GA2_DISC]),sx309(rounded309(static_cast<uint32_t>(size))),64u,
                         gptr<const char>(name),gptr<const char>(name+8u),0x2bu);

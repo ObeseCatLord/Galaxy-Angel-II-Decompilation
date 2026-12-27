@@ -55,6 +55,11 @@ Wave 124 Mugen 1 reached scene 2 with 5,115 iterations and clean shutdown. There
 C01013 waited for an intro that C01012 never started. Wave 125 starts the separate intro
 and selects the correct five-entry menu row. The fixture now uses distinct animation objects.
 All 238 focused checks passed on both sides. Full suite passed 32,144,618 checks.
+Wave 125 Mugen 2 reached scene 2 at vsync 4,367. Both Mugen 2 and Eigou 2 stayed in scene 2
+without reaching battle. No credit. A separate Mugen 2 diagnostic traced script error 9 to
+a failed allocation. The path lookup returned the first metadata word instead of the third.
+Wave 126 corrects the destination for the four-word record and the Mugen 2 and Eigou 2
+ASN allocation labels. Focused checks passed 675 on each side. Full suite passed 32,144,648 checks.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

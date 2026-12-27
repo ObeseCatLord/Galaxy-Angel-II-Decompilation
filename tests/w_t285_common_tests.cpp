@@ -58,6 +58,20 @@ namespace tests
             GA2T_CHECK(invoke<&C00153>(env, guest, kAddr_C00153, gptr<const char>(name)) == 456u);
             put32(kData_FcacheEnabled_4e90e8, 0u);
             GA2T_CHECK(invoke<&C00153>(env, guest, kAddr_C00153, gptr<const char>(name)) == UINT64_MAX);
+            // The path record starts with archive metadata. Its third word is the size.
+            put32(kData_PathTableBase, entry);
+            put32(kData_PathTableCount, 1u);
+            put32(entry, 0u);
+            put32(entry + 4u, entry + 0x100u);
+            put32(entry + 8u, 0x812345u);
+            put32(entry + 12u, 0x1234u);
+            put32(entry + 20u, 0x5678u);
+            for (uint32_t bytes : {789u, 0u}) {
+                put32(entry + 16u, bytes);
+                GA2T_CHECK(invoke<&C00153>(env, guest, kAddr_C00153, gptr<const char>(name)) == bytes);
+            }
+            put32(kData_PathTableBase, 0u);
+            put32(kData_PathTableCount, 0u);
             std::memcpy(mem(name), "abc/", 5u);
             GA2T_CHECK(invoke<&C00153>(env, guest, kAddr_C00153, gptr<const char>(name)) == UINT64_MAX);
         }

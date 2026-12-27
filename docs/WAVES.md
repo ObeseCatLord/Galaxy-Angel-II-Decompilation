@@ -148,3 +148,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w123 | 2026-12-27 | Object, material and callback register values on all five discs | 0 | 1,402 native and 1,402 original checks passed. Full suite passed 32,144,566 checks. | 7380 | Final gameplay regression remains open. |
 | w124 | 2026-12-27 | Mugen 2 save slot confirmation and page navigation | 0 | 908 native and 908 original checks passed. Full suite passed 32,144,614 checks. | 7380 | Final gameplay regression remains open. |
 | w125 | 2026-12-27 | Mugen 2 title intro and menu rows | 0 | 238 native and 238 original checks passed. Full suite passed 32,144,618 checks. | 7380 | Final gameplay regression remains open. |
+| w126 | 2026-12-27 | Archive size lookup and ASN allocation labels | 0 | 675 native and 675 original checks passed. Full suite passed 32,144,648 checks. | 7380 | Final gameplay regression remains open. |

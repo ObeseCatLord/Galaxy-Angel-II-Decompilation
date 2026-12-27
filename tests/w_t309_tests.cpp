@@ -64,6 +64,13 @@ void files309(bool guest) {
     setup309(env);
     std::memcpy(mem(path),"dir/",5u);
     GA2T_CHECK(invoke<&C04478>(env,guest,kAddr_C04478,gptr<const char>(path))==0u);
+    // A zero-byte archived script must not allocate using its nonzero archive offset.
+    std::memcpy(mem(path),"scene.asb",10u);
+    std::memcpy(mem(name),"scene.asb",10u);
+    put32(kData_PathTableBase,entry); put32(kData_PathTableCount,1u);
+    put32(entry,0u); put32(entry+4u,name); put32(entry+8u,128u); put32(entry+16u,0u);
+    GA2T_CHECK(invoke<&C04478>(env,guest,kAddr_C04478,gptr<const char>(path))==0u);
+    put32(kData_PathTableBase,0u); put32(kData_PathTableCount,0u);
     named309(5u);
     std::memcpy(mem(data),"abcde",5u);
     const uint32_t p=static_cast<uint32_t>(invoke<&C04478>(env,guest,kAddr_C04478,gptr<const char>(path)));
