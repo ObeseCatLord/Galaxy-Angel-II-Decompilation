@@ -171,7 +171,7 @@ uint32_t C04105(gptr<void> self,gptr<const char> path)
         (void)CIdxRead_OpenSection(gptr<CIdxRead>(r),gptr<const char>(sp+0x20u));
         const uint32_t p=load<uint32_t>(vec+4u)+i*stride;
         (void)CIdxRead_GetIntsFromKey(gptr<CIdxRead>(r),gptr<const char>(keys+8u),gptr<int32_t>(sp+0x130u),2);
-        store<uint32_t>(p,i);
+        // The vector owns the first word. Section fields start at +4.
         store<uint32_t>(p+4u,load<uint32_t>(sp+0x130u));
         store<uint32_t>(p+8u,load<uint32_t>(sp+0x134u));
         store<uint32_t>(p+0x0cu,static_cast<uint32_t>(get4105(r,keys+0x70u)));

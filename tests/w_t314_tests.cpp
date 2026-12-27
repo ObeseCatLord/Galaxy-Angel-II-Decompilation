@@ -141,7 +141,7 @@ namespace tests
                     put32(hdr+4u,1); put32(entry,path); put32(entry+4u,0);
                     std::memcpy(mem(path),"test",5);
                     std::memcpy(mem(prefix[GA2_DISC]),"tag:",5);
-                    const char *file=which==0 ? "[ROOT]\nX=10\nY=20\n[B1_1]\nPAIR=123,456\nVAL=7\n" :
+                    const char *file=which==0 ? "[ROOT]\nX=10\nY=20\n[B1_1]\nPAIR=123,456\nVAL=7\nS0=-36\nX0=3\nY0=4\nZ0=5\nT0=6\nA0=7\nB0=8\nC0=0\nD0=0\n[B1_3]\nVAL=9\n" :
                                      which==1 && scenario==2 ?
                                          "[G1]\nMIN=0\nMAX=1\nX0=20\nY0=30\nK0=0\nV0=1\nL0=1\n"
                                          "X1=50\nY1=70\nK1=3\nV1=11\nL1=0,0,0,0,0\n"
@@ -189,6 +189,7 @@ namespace tests
                         put32(records+vec+4u,0u);
                         env.prepare();
 #endif
+                        if(scenario==2) put32(records,0x12345678u);
                         put32(self+vec+4u,records);
                         // Exercise insertion into spare capacity and shrinking an existing vector.
                         put32(self+vec+8u,records+(scenario==2 ? 2u*stride : 0u));
@@ -203,6 +204,12 @@ namespace tests
                     GA2T_CHECK(result==(exists?1u:0u));
                     if(exists && which==0)
                     {
+                        GA2T_CHECK(get32(self)==3u && get32(self+4u)==0u);
+                        GA2T_CHECK(get32(self+0x24u)==0xffffffffu && get32(self+0x28u)==1u);
+                        GA2T_CHECK(::ga2::load<float>(self+0x2cu)==-26.f && ::ga2::load<float>(self+0x30u)==23.f);
+                        GA2T_CHECK(::ga2::load<float>(self+0x34u)==4.f && ::ga2::load<float>(self+0x38u)==5.f);
+                        GA2T_CHECK(get32(self+0x4cu)==1u && ::ga2::load<float>(self+0x50u)==16.f);
+                        GA2T_CHECK(::ga2::load<float>(self+0x54u)==27.f && ::ga2::load<float>(self+0x58u)==8.f);
                         GA2T_CHECK(get32(self+0x14u)==101u);
                         GA2T_CHECK(get32(self+0x1cu)==((1u<<16)|23u));
                         GA2T_CHECK(get32(self+0x20u)==((4u<<16)|56u));
@@ -229,6 +236,7 @@ namespace tests
                     }
                     if(exists && which==2)
                     {
+                        if(scenario==2) GA2T_CHECK(get32(records)==0x12345678u);
                         GA2T_CHECK(get32(self+vec+8u)==records+stride);
                         GA2T_CHECK(get32(records+4u)==11u && get32(records+8u)==22u);
                         GA2T_CHECK(get32(records+0xcu)==9u && get32(records+0x10u)==1u);

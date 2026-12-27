@@ -151,3 +151,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w126 | 2026-12-27 | Archive size lookup and ASN allocation labels | 0 | 675 native and 675 original checks passed. Full suite passed 32,144,648 checks. | 7380 | Final gameplay regression remains open. |
 | w127 | 2026-12-27 | Adventure condition list initialization | 0 | 564 native and 564 original checks passed. Full suite passed 32,144,672 checks. | 7380 | Final gameplay regression remains open. |
 | w128 | 2026-12-27 | Cached multistream file lifetime | 0 | 495 native and 495 original checks passed. Full suite passed 32,144,792 checks. | 7380 | Final gameplay regression remains open. |
+| w129 | 2026-12-27 | Scene initialization, texture frames and indexed loaders | 0 | 1,467 native and 1,467 original checks passed. Full suite passed 32,144,888 checks. | 7380 | Final gameplay regression remains open. |

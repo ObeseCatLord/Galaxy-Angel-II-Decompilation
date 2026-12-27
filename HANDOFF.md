@@ -70,6 +70,14 @@ was terminated with no credit. A diagnostic showed C00151 closing a cached file,
 the next read reusing the closed handle. Wave 128 checks the handle at offset 0x80 of
 each filename record in C00150, C00151 and C00152. First and last cache slots tested.
 All 495 focused checks passed on both sides. Full suite passed 32,144,792 checks.
+Wave 128 Mugen 2 completed 16,500 frames but stayed in scene 2. Eigou 2 stopped
+advancing after iteration 4,120. Neither qualified. Mugen 2 layers 46 through 64
+reported six mismatches in five functions. Wave 129 corrects the texture frame in
+C00191, initial phase in C01341, retained index in C01351, route fields in C03888
+and the first word of condition records in C04105. All 1,467 focused checks passed
+on each side across five discs. Full suite passed 32,144,888 checks. Offline replay passed
+C01341, C03888 and C04105. Both C00191 captures had invalid original return PCs
+and C01351 lacked an indirect-call effect. No credit for these invalid replays.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

@@ -45,6 +45,9 @@ void init372(bool guest)
         constexpr uint32_t state=0xe34, four=0xe50;
 #endif
         GA2T_CHECK(get32(object+state)==mode && get32(object+four)==4);
+#if GA2_FAMILY_IS(A)
+        GA2T_CHECK(get32(object+0xd2c)==0xffffffffu);
+#endif
         GA2T_CHECK(get32(kData_Word_FontRefs_t173)==++references);
         GA2T_CHECK(!guest || env.preserved());
     }

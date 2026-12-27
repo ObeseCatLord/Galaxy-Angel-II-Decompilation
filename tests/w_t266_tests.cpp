@@ -74,6 +74,17 @@ void branches266()
         advance();
         GA2T_CHECK(get32(obj+advanceBase-4u)==4u);
         GA2T_CHECK(get32(kData_Word_2bcac0)==rec);
+
+        // C01351 preserves the selected index at +4 after starting a change.
+        std::memset(mem(obj),0,0x2000u);
+        std::memset(mem(child),0,0x1000u);
+        put32(obj+advanceBase,0u);
+        put32(obj+advanceBase+0x18u,31u);
+        put32(obj+advanceBase+8u,2u);
+        put32(obj+advanceBase+0x14u,0u);
+        put32(obj+childOff,child);
+        advance();
+        GA2T_CHECK(get32(obj+advanceBase+4u)==2u);
 #if !GA2_DISC_IS(ZETTAI)
         std::memset(mem(obj),0,0x40u);
         auto small=[&] {

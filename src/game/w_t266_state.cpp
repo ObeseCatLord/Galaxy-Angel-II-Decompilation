@@ -108,7 +108,6 @@ void Game_AdvanceCgChange_C01351(gptr<void> self)
         store<uint32_t>(p+base,4u);
         store<uint32_t>(p+base+0x1cu,0xffffffffu);
         store<uint32_t>(p+base+8u,0xffffffffu);
-        store<uint32_t>(p+base+4u,0xffffffffu);
     }
     const int32_t phase=load<int32_t>(p+base+0x18u);
     if(!starting && phase>=0) store<uint32_t>(p+base+0x18u,static_cast<uint32_t>(phase)+1u);

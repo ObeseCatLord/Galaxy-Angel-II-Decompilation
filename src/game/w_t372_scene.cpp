@@ -102,6 +102,7 @@ void C01341(gptr<void> self,uint64_t mode)
     store<uint32_t>(p+0xcf4,static_cast<uint32_t>(mode));
     store<uint32_t>(p+0xcf8,0xffffffffu); store<uint32_t>(p+0xcfc,0);
     store<uint32_t>(p+0xd00,0xffffffffu); store<uint32_t>(p+0xd04,0); store<uint32_t>(p+0xd08,0);
+    store<uint32_t>(p+0xd2c,0xffffffffu);
     store<uint32_t>(p+fourA,4); store<uint32_t>(p+fourB,4);
     store<uint32_t>(p+minusC,0xffffffffu); store<uint32_t>(p+minusD,0xffffffffu);
     store<uint8_t>(p+byteA,0); store<uint8_t>(p+byteB,0);

@@ -18,7 +18,7 @@ namespace
 // orig zettai 0x10b280, mugen-1 0x10b2e0, mugen-2 0x10b300, eigou-1 0x10b2e0, eigou-2 0x10b2e0; cluster C00191
 gptr<void> C00191(gptr<const char> path,uint64_t suffix)
 {
-#if GA2_DISC_IS(ZETTAI)
+#if GA2_FAMILY_IS(A)
     ::ga2::GuestFrame f(0x120u);
 #else
     ::ga2::GuestFrame f(0x130u);
@@ -26,8 +26,8 @@ gptr<void> C00191(gptr<const char> path,uint64_t suffix)
     w114::save(f,0x100u,16u);
     w114::save(f,0x108u,17u);
     w114::save(f,0x110u,18u);
-    if(!GA2_DISC_IS(ZETTAI)) w114::save(f,0x118u,19u);
-    w114::save(f,GA2_DISC_IS(ZETTAI) ? 0x118u : 0x120u,31u);
+    if(!GA2_FAMILY_IS(A)) w114::save(f,0x118u,19u);
+    w114::save(f,GA2_FAMILY_IS(A) ? 0x118u : 0x120u,31u);
     if(!Axl_SplitPathParts(path,gptr<char>(0u),gptr<char>(0u),f.ptr<char>(0u),gptr<char>(0u),gptr<char>(0u),0x80))
         return gptr<void>(0u);
     const auto name=f.ptr<char>(0u);
@@ -40,7 +40,7 @@ gptr<void> C00191(gptr<const char> path,uint64_t suffix)
         suffix ? suffix : sx312(def312[GA2_DISC]),sx312(path.addr),0u,0u,0u,0u,
         0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);
     const auto image=C00190(gptr<const char>(f.addr()+0x80u),1u,gptr<void>(heap312[GA2_DISC]));
-    if(!image.addr && !GA2_DISC_IS(ZETTAI)) return gptr<void>(0u);
+    if(!image.addr && !GA2_FAMILY_IS(A)) return gptr<void>(0u);
     node=AxlTexCreateFromAGI(image,sx312(name.addr),1u,0u);
     (void)C00024(gptr<void>(heap312[GA2_DISC]),image,file312[GA2_DISC],GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2) ? 0x61u : 0x63u);
     return node;

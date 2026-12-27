@@ -230,12 +230,15 @@ uint32_t C03888(gptr<void> self,gptr<const char> path)
         close314(reader);
     }
     for(uint32_t bank=0;bank<4;++bank)
+    {
+        uint32_t last=0;
         for(uint32_t slot=0;slot<16;++slot)
         {
             const uint32_t rec=self.addr+bank*0x580u+slot*0x58u, name=sp+0x20u;
             fmt314(name,base388+0x18u,bank+1u,slot+1u);
             if(open314(reader,name))
             {
+                last=slot+1u;
                 const int32_t n=ints314(reader,base388+0x28u,sp+0x40u,2);
                 for(uint32_t j=0;j<2;++j)
                 {
@@ -261,18 +264,18 @@ uint32_t C03888(gptr<void> self,gptr<const char> path)
                     const uint32_t z=static_cast<uint32_t>(int314(reader,sub));
                     fmt314(sub,base388+0x58u,k);
                     const int32_t w=int314(reader,sub);
-                    const uint32_t count=load<uint32_t>(rec+0x38u);
+                    const uint32_t count=load<uint32_t>(rec+0x28u);
                     if(static_cast<int32_t>(count)<2)
                     {
-                        const uint32_t dst=rec+0x3cu+16u*count;
+                        const uint32_t dst=rec+0x2cu+16u*count;
                         store<float>(dst,static_cast<float>(static_cast<int32_t>(x)));
                         store<float>(dst+4u,static_cast<float>(static_cast<int32_t>(y)));
                         store<float>(dst+8u,static_cast<float>(static_cast<int32_t>(z)));
                         store<float>(dst+12u,static_cast<float>(w));
-                        store<uint32_t>(rec+0x38u,count+1u);
+                        store<uint32_t>(rec+0x28u,count+1u);
                     }
                 }
-                for(uint32_t k=0;;++k)
+                for(uint32_t k=0;k<1;++k)
                 {
                     const uint32_t sub=sp+0x60u;
                     fmt314(sub,base388+0x60u,k);
@@ -280,7 +283,7 @@ uint32_t C03888(gptr<void> self,gptr<const char> path)
                     uint32_t values[5]{};
                     for(uint32_t j=0;j<5;++j)
                     {
-                        fmt314(sub,base388+0x68u+8u*j,k);
+                        fmt314(sub,base388+0x60u+8u*j,k);
                         values[j]=static_cast<uint32_t>(int314(reader,sub));
                     }
                     const uint32_t count=load<uint32_t>(rec+0x4cu);
@@ -290,19 +293,21 @@ uint32_t C03888(gptr<void> self,gptr<const char> path)
                         std::memcpy(&rad,&bits,4);
                         const float a=static_cast<float>(static_cast<int32_t>(values[0]+load<uint32_t>(sp+0x74u)));
                         const float b=static_cast<float>(static_cast<int32_t>(values[1]+load<uint32_t>(sp+0x78u)));
-                        store<float>(rec+0x50u,a);
-                        store<float>(rec+0x54u,static_cast<float>(static_cast<int32_t>(values[1]+load<uint32_t>(sp+0x78u))));
-                        store<float>(rec+0x18u,static_cast<float>(static_cast<int32_t>(values[2])));
-                        store<float>(rec+0x5cu,static_cast<float>(static_cast<int32_t>(values[3]))*rad);
-                        store<float>(rec+0x60u,static_cast<float>(static_cast<int32_t>(values[4]))*rad);
+                        const uint32_t dst=rec+0x50u+20u*count;
+                        store<float>(dst,a);
+                        store<float>(dst+4u,b);
                         store<uint32_t>(rec+0x4cu,count+1u);
-                        (void)a;
+                        store<float>(dst+8u,static_cast<float>(static_cast<int32_t>(values[2])));
+                        store<float>(dst+12u,static_cast<float>(static_cast<int32_t>(values[3]))*rad);
+                        store<float>(dst+16u,static_cast<float>(static_cast<int32_t>(values[4]))*rad);
                     }
                 }
                 close314(reader);
             }
-            store<uint32_t>(rec+0x34u,0xffffffffu);
+            store<uint32_t>(rec+0x24u,0xffffffffu);
         }
+        store<uint32_t>(self.addr+4u*bank,last);
+    }
     CIdxRead_Delete_C00251(gptr<void>(reader),2);
     return 1;
 }

@@ -31,8 +31,10 @@ namespace
         put32(node+0x18u,4u);
         std::memcpy(mem(node+0x34u),"ship",5);
         std::memcpy(mem(path),"dir/ship.agi",13);
+        const auto sp=static_cast<uint32_t>(get(e.ctx,29u));
         auto r=invoke<&C00191>(e,guest,kAddr_C00191,gptr<const char>(path),0ull);
         GA2T_CHECK(r==node && get32(node+0x18u)==5u);
+        if(guest) GA2T_CHECK(std::memcmp(mem(sp-(GA2_FAMILY_IS(A)?0x120u:0x130u)),"ship",5)==0);
         // A basename longer than the split buffer is rejected before lookup.
         std::memset(mem(path),'x',0x81u);
         *mem(path+0x81u)=0;
