@@ -126,6 +126,14 @@ view. C01349 now accepts valid categories directly as in the original and
 checks the saved ordinal and slot only in page view. Wave 136 passed 96 gauge
 and 956 save selection checks per side. Full suite passed 32,145,873 checks.
 No receipts imported.
+Wave 136 Eigou 1 passed load confirmation and reached scene 2. Mugen 2 and
+Eigou 1 both missed battle. The Eigou 2 gauge crash cleared. Its first battle
+update skipped the default sound matrix with flag 0x40 set, then a voice
+callback jumped inside C02089. Wave 137 publishes the default matrix on
+masked frames on every disc and uses registered C01876 and C01877 addresses.
+205 callback and 1,240 matrix checks passed per side. Full suite passed 32,145,923
+checks. The captured C01646 call was invalid offline (PC zero). Require live
+comparison before credit. No receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

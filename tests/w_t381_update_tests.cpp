@@ -29,7 +29,7 @@ void capture381(unsigned stub,R5900Context *ctx)
         ++callbacks381;
     }
 }
-void entry381(bool guest, uint32_t initialState)
+void entry381(bool guest, uint32_t initialState, bool masked=false)
 {
     Env env; if(!env.ok) return;
     clearArena();
@@ -84,9 +84,24 @@ void entry381(bool guest, uint32_t initialState)
     for(unsigned i=0;i<16;++i) put32(camera+0x60+4*i,0x3f000000u+i*0x10000u);
     put32(result+0x30,0x40000000); put32(result+0x34,0x40400000); put32(result+0x38,0x40800000);
     put32(obj+blocked,0); put32(obj+active,1); put32(obj+timer,0x40000000);
+    constexpr uint32_t defaults[]={0x2cca80u,0x2e8fd0u,0x2ce5a0u,0x2f7080u,0x2ea080u};
+    const uint32_t matrix=defaults[GA2_DISC];
+    if(masked) {
+        constexpr uint32_t flags=GA2_FAMILY_IS(A)?0x700u:GA2_DISC_IS(EIGOU_1)?0xd90u:0xba4u;
+        put32(obj+flags,0x40u);
+        for(unsigned i=0;i<16;++i) put32(matrix+4*i,i%5==0?0x3f800000u:0u);
+        put32(matrix+0x34u,0x49742400u);
+    }
     callbacks381=0; linkOffset381=linkOffset; stubs().effect=&capture381; stubs().peekAddress=obj+sceneState;
     stubs().results[1]={result,result,result};
     invoke<&C01646>(env,guest,kAddr_C01646,gptr<void>(obj),0.25f);
+    if(masked) {
+        GA2T_CHECK(callbacks381==0);
+        GA2T_CHECK(get32(sink+0x20u)==matrix);
+        GA2T_CHECK(get32(sink+4u)==0xc9742400u);
+        GA2T_CHECK(!guest || env.preserved());
+        return;
+    }
     GA2T_CHECK(callbacks381==3);
     unsigned matrixCalls=0, slotCalls=0;
     const uint32_t links[]={link,link2,link3};
@@ -128,6 +143,7 @@ void entry381(bool guest, uint32_t initialState)
 int runW381Update()
 {
     const int before=::ga2test::counters().failures;
+    entry381(false,1u,true); entry381(true,1u,true);
     for (uint32_t state=0;state<4;++state) { entry381(false,state); entry381(true,state); }
     return ::ga2test::counters().failures-before;
 }

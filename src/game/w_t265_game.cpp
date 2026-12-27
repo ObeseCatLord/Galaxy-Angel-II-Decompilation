@@ -15,19 +15,19 @@ void frame265(const ::ga2::GuestFrame &f, uint32_t start, unsigned n, uint32_t r
 }
 #if GA2_DISC_IS(ZETTAI)
 constexpr uint32_t bg265=0x2b68f0u, bank265=0x2ccfac, status265=0x2cca6c;
-constexpr uint32_t handler265=0x16c468, counter265=0x2bceb8, v1265=0x2d4e90, v0265=0x2d4ed0, a1265=0x2d4eb8;
+constexpr uint32_t counter265=0x2bceb8, v1265=0x2d4e90, v0265=0x2d4ed0, a1265=0x2d4eb8;
 #elif GA2_DISC_IS(MUGEN_1)
 constexpr uint32_t bg265=0x2d2df0, bank265=0x2e952c, status265=0x2e8fbc;
-constexpr uint32_t handler265=0x176e60, counter265=0x2d93b8, v1265=0x2f1588, v0265=0x2f15c8, a1265=0x2f15b0;
+constexpr uint32_t counter265=0x2d93b8, v1265=0x2f1588, v0265=0x2f15c8, a1265=0x2f15b0;
 #elif GA2_DISC_IS(MUGEN_2)
 constexpr uint32_t bg265=0x2b83f0, bank265=0x2ceacc, status265=0x2ce58c;
-constexpr uint32_t handler265=0x16df08, counter265=0x2be9b8, v1265=0x2d69d8, v0265=0x2d6a18, a1265=0x2d6a00;
+constexpr uint32_t counter265=0x2be9b8, v1265=0x2d69d8, v0265=0x2d6a18, a1265=0x2d6a00;
 #elif GA2_DISC_IS(EIGOU_1)
 constexpr uint32_t bg265=0x2e0e70, bank265=0x2f75dc, status265=0x2f7070;
-constexpr uint32_t handler265=0x17ab20, counter265=0x2e7438, v1265=0x2ff718, v0265=0x2ff758, a1265=0x2ff740;
+constexpr uint32_t counter265=0x2e7438, v1265=0x2ff718, v0265=0x2ff758, a1265=0x2ff740;
 #else
 constexpr uint32_t bg265=0x2d3e70, bank265=0x2ea5dc, status265=0x2ea06c;
-constexpr uint32_t handler265=0x187980, counter265=0x2da460, v1265=0x2f2648, v0265=0x2f2688, a1265=0x2f2670;
+constexpr uint32_t counter265=0x2da460, v1265=0x2f2648, v0265=0x2f2688, a1265=0x2f2670;
 #endif
 gptr<void> ptr265(uint32_t p) { return gptr<void>(load<uint32_t>(p)); }
 }
@@ -86,13 +86,13 @@ gptr<void> Game_CreateVoiceObject_C01866(gptr<void> self, uint64_t params, gptr<
     ::ga2::GuestFrame f(0x70); frame265(f,0x30,6,0x60);
 #endif
     auto obj=C00059(0x160);
-    (void)Common_ConstructObjBase_C01461(obj,0x9d,handler265,0);
+    (void)Common_ConstructObjBase_C01461(obj,0x9d,kAddr_Game_EmptyFn1876,0);
     const uint32_t count=load<uint32_t>(counter265)+1u;
     store<uint32_t>(obj.addr+8,v1265);
     store<uint32_t>(obj.addr+0x2c,a1265);
     store<uint32_t>(obj.addr+0x24,v0265);
     store<uint32_t>(counter265,count);
-    store<uint32_t>(obj.addr+0x50,handler265+8);
+    store<uint32_t>(obj.addr+0x50,kAddr_Game_ReleaseKeyAt60_C01877);
 #if GA2_FAMILY_IS(A)
     Common_SetWordAndFloats4(gptr<void>(f.addr()),self.addr,1.f,::ga2::floatFromBits(0x3b03126e),0.f,0.f);
     uint32_t h=C06721(ptr265(bank265),static_cast<int32_t>(self.addr),params,0);

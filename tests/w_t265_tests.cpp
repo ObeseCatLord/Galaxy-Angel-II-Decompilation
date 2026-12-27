@@ -191,7 +191,8 @@ void cases265() {
         GA2T_CHECK(obj!=0);
         if(obj) {
             GA2T_CHECK(get32(obj+0x60)==0);
-            GA2T_CHECK(get32(obj+0x50)!=0);
+            GA2T_CHECK(get32(obj+0x4c)==kAddr_Game_EmptyFn1876);
+            GA2T_CHECK(get32(obj+0x50)==kAddr_Game_ReleaseKeyAt60_C01877);
             GA2T_CHECK(get32(list265+0x10)==obj);
         }
     }

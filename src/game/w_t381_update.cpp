@@ -143,7 +143,10 @@ static uint32_t updateCamera(uint32_t self, float dt)
 // Zettai 0x161b6c-0x161d20: choose and publish the scene matrix.
 static void publishMatrix(uint32_t self, uint32_t camera, float dt)
 {
-    if (Game_TestWord700Mask(gptr<void>(self),0xffffffffu) != 0) return;
+    if (Game_TestWord700Mask(gptr<void>(self),0xffffffffu) != 0) {
+        Game_SetScreamBankMatrixSource_C01872(gptr<void>(sceneMatrix));
+        return;
+    }
     const int32_t mode=load<int32_t>(self+0x448);
     uint32_t target=0;
     if (mode == 0) {
@@ -413,7 +416,10 @@ static uint32_t updateCamera(uint32_t self,float dt)
 // Mugen-1 0x16ba04, Eigou-1 0x16e52c, Eigou-2 0x16c524.
 static void publishMatrix(uint32_t self,uint32_t camera)
 {
-    if (Game_TestWord700Mask(gptr<void>(self),0xffffffffu)!=0) return;
+    if (Game_TestWord700Mask(gptr<void>(self),0xffffffffu)!=0) {
+        Game_SetScreamBankMatrixSource_C01872(gptr<void>(defaultMatrix));
+        return;
+    }
     const int32_t mode=load<int32_t>(self+currentOffset);
     uint32_t target=0;
     if (mode==0) {
