@@ -182,7 +182,7 @@ void initializeParts334(uint32_t self,const ::ga2::GuestFrame &frame) {
         }
         const uint32_t selector=word334(self,layout.selector);
         put334(self,layout.chosen,0);
-        const uint32_t stride=GA2_DISC_IS(EIGOU_1)?5u:6u;
+        const uint32_t stride=(GA2_DISC_IS(MUGEN_2)||GA2_DISC_IS(EIGOU_1))?5u:6u;
         if(load<uint32_t>(layout.table+4*stride*selector)==static_cast<uint32_t>(target)) return;
         const int32_t count=static_cast<int32_t>(word334(self,layout.count+4*selector));
         uint32_t i=1;
@@ -224,14 +224,21 @@ void C01012(gptr<void> self) {
     auto source=[&](uint32_t i) { return pointer334(p,0x10+4*i); };
     auto manager=[&] { return pointer334(p,0xc); };
     (void)Cg_SetVisible(manager(),source(word334(p,layout.selector)),0);
+#if GA2_DISC_IS(MUGEN_2)
+    // The intro animation is the object polled by C01013, separate from the menu.
+    auto intro=[&] { return pointer334(p,0x18+4*word334(p,layout.selector)); };
+    (void)Cg_SetVisible(manager(),intro(),0);
+    (void)Cg_Start(0.f,manager(),intro(),1);
+#else
     (void)Cg_Start(0.f,manager(),source(word334(p,layout.selector)),1);
+#endif
     (void)Cg_SetVisible(manager(),pointer334(p,(GA2_DISC_IS(ZETTAI)?0x1cu:GA2_DISC_IS(EIGOU_1)?0x18u:0x20u)+4*word334(p,layout.selector)),0);
     for(;;) {
         const uint32_t selector=word334(p,layout.selector);
         if(static_cast<int32_t>(index)>=static_cast<int32_t>(word334(p,layout.count+4*selector))) break;
         uint32_t part=index;
         if(layout.table) {
-            const uint32_t stride=GA2_DISC_IS(EIGOU_1)?5u:6u;
+            const uint32_t stride=(GA2_DISC_IS(MUGEN_2)||GA2_DISC_IS(EIGOU_1))?5u:6u;
             const uint32_t row=stride*selector+index;
             part=load<uint32_t>(layout.table+4*row);
         }

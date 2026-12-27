@@ -50,6 +50,11 @@ timed out during removal after the last frame. The temporary sink and display we
 up separately. Exclude this incomplete run record and replay. Mugen 2 stayed in scene 9.
 Wave 124 restores the load command on normal slot confirmation and separates page movement
 from category changes. Focused checks passed 908 on both sides. Full suite passed 32,144,614 checks.
+Wave 124 Mugen 1 reached scene 2 with 5,115 iterations and clean shutdown. There were
+72 passes, 26 incomplete and zero measured mismatches. Mugen 2 remained in title scene 9.
+C01013 waited for an intro that C01012 never started. Wave 125 starts the separate intro
+and selects the correct five-entry menu row. The fixture now uses distinct animation objects.
+All 238 focused checks passed on both sides. Full suite passed 32,144,618 checks.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

@@ -196,9 +196,23 @@ void selection(bool guest) {
     put32(table,0); put32(table+4,secondPart);
 #endif
     put32(self+refs,self+0x1000); put32(self+refs+4,self+0x1100);
+#if GA2_DISC_IS(MUGEN_2)
+    // Select the second five-entry row and keep all three animation objects distinct.
+    constexpr uint32_t intro=0xa60000, outro=0xa70000;
+    put32(self+selector,1); put32(self+count+4,2);
+    put32(self+0x14,owner); put32(self+0x1c,intro); put32(self+0x24,outro);
+    put32(intro+8,4); put32(intro+0x28,intro+0x100);
+    put32(outro+8,4); put32(outro+0x10,0x20000001);
+    put32(owner+0x10,0x20000001);
+    put32(table+20,0); put32(table+24,secondPart); put32(table+28,3);
+#endif
     put32(self+chosen,1); put32(self+count,2);
     run();
     GA2T_CHECK(get32(self+mode)==expectedMode);
+#if GA2_DISC_IS(MUGEN_2)
+    GA2T_CHECK(get32(intro+0x10)==0x20000f01);
+    GA2T_CHECK(get32(owner+0x10)==0 && get32(outro+0x10)==0);
+#endif
     GA2T_CHECK(get32(partBase+0x28)==self+0x1100);
     GA2T_CHECK(get32(partBase+0x1000*secondPart+0x28)==self+0x1000);
     GA2T_CHECK(get32(self+0x1018)==1 && get32(self+0x1118)==1);
