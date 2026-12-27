@@ -27,7 +27,18 @@ constexpr uint32_t groupPath689[5] = {0u,0x3033f8u,0u,0x311c38u,0x304878u};
 constexpr uint32_t setPairWord689[5] = {0x1f8970u,0x211f28u,0x1fa418u,0x21e5c0u,0x212c88u};
 constexpr uint32_t indexSection689[5] = {0u,0x3033c8u,0u,0x311c08u,0x304848u};
 constexpr uint32_t lookupSection689[5] = {0u,0x3033d8u,0u,0x311c18u,0x304858u};
-constexpr uint32_t ordinal689[5] = {0x14u,0x18u,0x14u,0x18u,0x18u};
+constexpr bool compact689 = GA2_FAMILY_IS(A) || GA2_DISC_IS(MUGEN_2);
+constexpr uint32_t extra689 = compact689 ? 0u : 4u;
+
+// SRA uses the signed low word, ANDI extracts its unsigned low half.
+struct Selection689 {
+    int32_t first;
+    uint32_t second;
+    constexpr explicit Selection689(uint32_t word)
+        : first(std::bit_cast<int32_t>(word) >> 16), second(word & 0xffffu) {}
+};
+static_assert(Selection689(0x00010001u).first == 1 && Selection689(0x00010001u).second == 1);
+static_assert(Selection689(0x8000ffffu).first == -32768 && Selection689(0x8000ffffu).second == 65535u);
 constexpr uint32_t gameStateSlot689[5] = {0x2b6640u,0x2d2b40u,0x2b8040u,0x2e0bc0u,0x2d3ac0u};
 constexpr uint32_t materialSlot689[5] = {0x2cdb80u,0x2ea1b0u,0x2cf6a0u,0x2f82b0u,0x2eb260u};
 constexpr uint64_t signedArg689(uint32_t v) { return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(v))); }
@@ -91,32 +102,35 @@ uint32_t C03930(gptr<void> self,uint64_t selected,uint64_t sceneMode,uint64_t se
 
     const uint32_t scene=scene689();
     const auto indexed=Game_AddressOf5C54(gptr<void>(load<uint32_t>(scene+0x1cu)));
-    const uint32_t ordinal=Game_GetIndexedWord(indexed,static_cast<int32_t>(ordinal689[GA2_DISC]));
+    const Selection689 parts(static_cast<uint32_t>(selected));
+    const uint32_t ordinal=compact689 ? Game_GetIndexedWord(indexed,0x14) : 0u;
     (void)Libc_sprintf_C05663(gptr<char>(sp+0x10u),gptr<const char>(format689[GA2_DISC]),
-        signedArg689(static_cast<uint32_t>(selected>>16)),signedArg689(static_cast<uint32_t>(selected)),
-        signedArg689(ordinal),0u,0u,0u,0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);
+        signedArg689(parts.first),parts.second,signedArg689(ordinal),
+        0u,0u,0u,0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);
 #if !GA2_FAMILY_IS(A) && !GA2_DISC_IS(MUGEN_2)
     const uint32_t reader=sp+0x50u;
     CIdxRead_CIdxRead(gptr<void>(reader));
-    (void)C00234(gptr<void>(reader),gptr<const char>(indexSection689[GA2_DISC]),1u);
-    if(CIdxRead_OpenSection(gptr<CIdxRead>(reader),gptr<const char>(lookupSection689[GA2_DISC]))) {
-        (void)Libc_sprintf_C05663(gptr<char>(sp+0x70u),gptr<const char>(format2_689[GA2_DISC]),
-            signedArg689(static_cast<uint32_t>(selected>>16)),signedArg689(static_cast<uint32_t>(selected)),
-            signedArg689(ordinal),0u,0u,0u,0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);
-        const uint32_t key=CIdxRead_GetStrPtrFromKey(gptr<CIdxRead>(reader),gptr<const char>(sp+0x70u),gptr<const char>(0u)).addr;
-        (void)Libc_strcpy(gptr<char>(sp+0x10u),gptr<const char>(key));
+    if(C00234(gptr<void>(reader),gptr<const char>(indexSection689[GA2_DISC]),1u)) {
+        if(CIdxRead_OpenSection(gptr<CIdxRead>(reader),gptr<const char>(lookupSection689[GA2_DISC]))) {
+            const uint32_t lookup=Game_GetIndexedWord(indexed,0x18);
+            (void)Libc_sprintf_C05663(gptr<char>(sp+0x70u),gptr<const char>(format2_689[GA2_DISC]),
+                signedArg689(parts.first),parts.second,signedArg689(lookup),
+                0u,0u,0u,0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);
+            const auto key=CIdxRead_GetStrPtrFromKey(gptr<CIdxRead>(reader),gptr<const char>(sp+0x70u),gptr<const char>(0u));
+            if(key.addr) (void)Libc_strcpy(gptr<char>(sp+0x10u),key);
+        }
         CIdxRead_CloseSection(gptr<CIdxRead>(reader));
     }
     CIdxRead_Delete_C00251(gptr<void>(reader),2u);
 #endif
 
-    const uint32_t list=C00059(0x68u).addr;
+    const uint32_t list=C00059(0x68u+extra689).addr;
 #if GA2_FAMILY_IS(A) || GA2_DISC_IS(MUGEN_2)
     Game_C07230(gptr<void>(list));
 #else
     Game_InitBlockWithFixString30_C04103(gptr<void>(list));
 #endif
-    store<uint32_t>(obj+0x7cu,list);
+    store<uint32_t>(obj+0x7cu+extra689,list);
     (void)C04105(gptr<void>(list),gptr<const char>(sp+0x10u));
     const int32_t count=load<int32_t>(list+4u);
     store<int32_t>(obj+0x68u,count);
@@ -134,6 +148,11 @@ uint32_t C03930(gptr<void> self,uint64_t selected,uint64_t sceneMode,uint64_t se
     const uint32_t table=handleTable689(), manager=interfaceManager689();
     const uint32_t handle6=HandleTable_GetValue(gptr<void>(table),Game_GetTableWord4OrDefault(gptr<void>(manager),6u));
     Game_ReleaseSceneTextures_C01473(gptr<void>(handle6));
+    const uint32_t idBuffer=sp+(compact689?0x50u:0xb0u);
+    for(int32_t i=0;i<count;++i) {
+        const uint32_t off=4u*static_cast<uint32_t>(i);
+        store<uint32_t>(idBuffer+off,load<uint32_t>(list+8u+off));
+    }
     const uint32_t fwSlot=frameworkSlot689[GA2_DISC];
     uint32_t framework=load<uint32_t>(fwSlot);
     if(!framework) {
@@ -143,12 +162,12 @@ uint32_t C03930(gptr<void> self,uint64_t selected,uint64_t sceneMode,uint64_t se
     }
     const uint32_t refBase=Common_ElementAddr50(gptr<void>(framework),0).addr;
     {
-        const auto ids=gptr<const int32_t>(list+8u);
+        const auto ids=gptr<const int32_t>(idBuffer);
 #if GA2_FAMILY_IS(A) || GA2_DISC_IS(MUGEN_2)
         Game_LoadGroupReferences_C06774(gptr<void>(handle6),gptr<void>(load<uint32_t>(obj+0x0cu)),refBase,ids,
             gptr<const int32_t>(0u),count,1u);
 #else
-        Game_LoadGroupReferences_C01472(gptr<void>(handle6),gptr<void>(load<uint32_t>(obj+0x0cu)),0u,ids,
+        Game_LoadGroupReferences_C01472(gptr<void>(handle6),gptr<void>(load<uint32_t>(obj+0x0cu)),refBase,ids,
             gptr<const int32_t>(0u),count,gptr<const char>(groupPath689[GA2_DISC]),gptr<const int32_t>(0u));
 #endif
     }
@@ -156,19 +175,18 @@ uint32_t C03930(gptr<void> self,uint64_t selected,uint64_t sceneMode,uint64_t se
 
     const uint32_t state=load<uint32_t>(gameStateSlot689[GA2_DISC]);
     const uint32_t stateObject=load<uint32_t>(load<uint32_t>(state+0x0cu));
-    const uint32_t data=load<uint32_t>(load<uint32_t>(list+0x28u));
     const uint32_t handle=Game_GetRaHandleValue_C03966(self);
-    Game_SetWord_C03859(gptr<void>(handle),data);
+    Game_SetWord_C03859(gptr<void>(handle),load<uint32_t>(list+0x28u+extra689));
     const uint32_t handleAgain=Game_GetRaHandleValue_C03966(self);
     (void)Game_ResetVecAndFindBit_C03854(gptr<void>(handleAgain));
     Game_InitializeFloatQuad_C03873(gptr<void>(stateObject));
     Game_FollowRaHandleNodeSnap_C03877(gptr<void>(stateObject));
 
     const uint32_t handle7=HandleTable_GetValue(gptr<void>(table),Game_GetTableWord4OrDefault(gptr<void>(manager),7u));
-    store<uint32_t>(handle7+0x74u,load<uint32_t>(list+0x28u));
+    store<uint32_t>(handle7+0x74u,load<uint32_t>(list+0x28u+extra689));
     if(sceneMode==0u) {
         const auto address=Game_AddressOf5C54(gptr<void>(load<uint32_t>(scene+0x1cu)));
-        Game_SetWordAt(address,0x18,load<uint32_t>(list+0x24u));
+        Game_SetWordAt(address,0x18u+extra689,load<uint32_t>(list+0x24u+extra689));
         Game_ClearSceneMaterialWords_C03961();
     }
     C03940(self,1,1);
@@ -182,7 +200,7 @@ uint32_t C03930(gptr<void> self,uint64_t selected,uint64_t sceneMode,uint64_t se
             (void)Game_SetMaterialName_C04057(gptr<void>(load<uint32_t>(materialSlot689[GA2_DISC])),2u,0u,node.addr);
             Game_SetSceneHandleWords_C03944(self,-1);
         }
-        const int32_t bgm=load<int32_t>(list+0x2cu);
+        const int32_t bgm=load<int32_t>(list+0x2cu+extra689);
         if(bgm>=0) {
             const uint32_t volume=static_cast<uint32_t>(::ga2::cvtWS(load<float>(volumeSlot689[GA2_DISC])*16383.0f));
 #if GA2_DISC_IS(ZETTAI)

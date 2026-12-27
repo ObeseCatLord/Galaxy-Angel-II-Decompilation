@@ -179,18 +179,21 @@ uint32_t C04105(gptr<void> self,gptr<const char> path)
         for(uint32_t j=0;j<slots;++j) store<uint16_t>(p+0x14u+j*0x0cu,0xffffu);
         for(uint32_t j=0;j<slots;++j)
         {
-            fmt4105(sp+0x50u,keys+0x78u,j);
-            const int32_t n=CIdxRead_GetIntsFromKey(gptr<CIdxRead>(r),gptr<const char>(sp+0x50u),gptr<int32_t>(sp+0x160u),2);
-            if(n==2)
-            {
-                store<uint16_t>(p+0x14u+j*0x0cu,static_cast<uint16_t>(load<uint32_t>(sp+0x160u)));
-                store<uint16_t>(p+0x16u+j*0x0cu,static_cast<uint16_t>(load<uint32_t>(sp+0x164u)));
-                store<uint32_t>(p+0x10u,load<uint32_t>(p+0x10u)+1u);
+            const uint32_t name=sp+frameSize-0xb0u;
+            const uint32_t pair=name+0x20u;
+            const uint32_t dst=p+0x14u+j*0x0cu;
+            fmt4105(name,keys+0x78u,j);
+            const int32_t n=CIdxRead_GetIntsFromKey(gptr<CIdxRead>(r),gptr<const char>(name),gptr<int32_t>(pair),2);
+            if(n!=2) break;
+            store<uint16_t>(dst,load<uint16_t>(pair));
+            store<uint16_t>(dst+2u,load<uint16_t>(pair+4u));
+            store<uint32_t>(p+0x10u,load<uint32_t>(p+0x10u)+1u);
+            for(uint32_t k=0;k<2u;++k) {
+                fmt4105(name,keys+0x88u+k*0x10u,j);
+                (void)CIdxRead_GetIntsFromKey(gptr<CIdxRead>(r),gptr<const char>(name),gptr<int32_t>(pair+0x10u),2);
+                store<uint16_t>(dst+4u+k*4u,load<uint16_t>(pair+0x10u));
+                store<uint16_t>(dst+6u+k*4u,load<uint16_t>(pair+0x14u));
             }
-            fmt4105(sp+0x50u,keys+0x88u,j);
-            (void)CIdxRead_GetIntsFromKey(gptr<CIdxRead>(r),gptr<const char>(sp+0x50u),gptr<int32_t>(sp+0x170u),2);
-            store<uint16_t>(p+0x18u+j*0x0cu,static_cast<uint16_t>(load<uint32_t>(sp+0x170u)));
-            store<uint16_t>(p+0x1au+j*0x0cu,static_cast<uint16_t>(load<uint32_t>(sp+0x174u)));
         }
         const auto parse=[&](uint32_t key) {
             return Game_ParseConditionChain_C04109(self,gptr<char>(str4105(r,key))).addr;

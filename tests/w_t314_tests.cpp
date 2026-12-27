@@ -148,7 +148,7 @@ namespace tests
                                          "[G2]\nMIN=2\nMAX=4\nX2=50\nY2=70\nK2=3\nV2=21\n"
                                          "K3=3\nV3=2\nK4=4\nV4=1\n" :
                                      which==1 ? "[G1]\nMAX=0\nMIN=0\nX0=20\nY0=30\nK0=0\nV0=1\n" :
-                                                "[ROOT]\n[R0]\nFIRST=11,22\nV=9\nP0=1,2\nQ0=3,4\n";
+                                                "[ROOT]\n[R0]\nFIRST=11,22\nV=9\nP0=1,2\nQ0=3,4\nT0=5,6\nP2=7,8\n";
                     const uint32_t len=static_cast<uint32_t>(std::strlen(file));
                     put32(entry+8u,len); put32(entry+0xcu,0); std::memcpy(mem(data),file,len+1u);
                     const auto str=[](uint32_t a,const char *s) { std::memcpy(mem(a),s,std::strlen(s)+1u); };
@@ -174,7 +174,7 @@ namespace tests
                         str(keys,"ROOT"); str(keys+8u,"FIRST"); str(keys+0x10u,"DEF"); str(keys+0x18u,"NAME");
                         str(keys+0x20u,"A"); str(keys+0x28u,"B"); str(keys+0x38u,"C"); str(keys+0x40u,"MASK");
                         str(keys+0x48u,"BITS"); str(keys+0x50u,""); str(keys+0x58u,"SLOTS");
-                        str(keys+0x60u,"R%d"); str(keys+0x70u,"V"); str(keys+0x78u,"P%d"); str(keys+0x88u,"Q%d");
+                        str(keys+0x60u,"R%d"); str(keys+0x70u,"V"); str(keys+0x78u,"P%d"); str(keys+0x88u,"Q%d"); str(keys+0x98u,"T%d");
                         str(keys+0xa8u,"CA"); str(keys+0xb0u,"SA"); str(keys+0xb8u,"IA");
                         str(keys+0xc0u,"CB"); str(keys+0xc8u,"SB"); str(keys+0xd0u,"SC");
                         str(keys+0xd8u,"IC"); str(keys+0xe0u,"CC");
@@ -222,7 +222,10 @@ namespace tests
                         GA2T_CHECK(get32(records+4u)==11u && get32(records+8u)==22u);
                         GA2T_CHECK(get32(records+0xcu)==9u && get32(records+0x10u)==1u);
                         GA2T_CHECK(::ga2::load<uint16_t>(records+0x14u)==1u);
-                        GA2T_CHECK(::ga2::load<uint16_t>(records+0x18u)==3u);
+                        GA2T_CHECK(get32(records+0x18u)==0x00040003u);
+                        GA2T_CHECK(get32(records+0x1cu)==0x00060005u);
+                        GA2T_CHECK(::ga2::load<uint16_t>(records+0x20u)==0xffffu);
+                        GA2T_CHECK(::ga2::load<uint16_t>(records+0x2cu)==0xffffu);
                     }
                     GA2T_CHECK(!guest || env.preserved());
                 }

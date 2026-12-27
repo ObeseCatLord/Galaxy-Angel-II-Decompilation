@@ -31,6 +31,10 @@ save screen crash. It stayed on title and still had rendering differences. No ga
 Wave 120 follows save buffer pointers, copies full tails, and gates system writes on state changes.
 All 860 focused checks passed on both native and original code. The full suite passed 32,144,001 checks.
 The Zettai map stall is a packed selection passed whole as the second filename argument in C03930.
+Wave 121 splits the packed selection into two halfwords, fixes the disc-specific list layout,
+and reads all three pairs per slot up to the first missing entry. The loader rejection cases
+passed 70 checks and the reader suite passed 540 on both sides. Full suite passed 32,144,061 checks.
+Verify valid selection via the saved map replay. Do not import timer-only or diagnostic results.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each
