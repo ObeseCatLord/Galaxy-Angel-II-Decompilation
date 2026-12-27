@@ -6,9 +6,12 @@ wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the
 
 ## In progress — 100% gameplay regression
 
-Wave 114 passed offline on 2026-12-26. All 7,380 native functions are implemented. The 100% gameplay
-batch is due. Freeze the clean master and runtime, run all five discs including prior passes, the corrupt control,
-timing checks and saved-state replay. Review receipts and unresolved gaps before sealing the milestone.
+All 7,380 native functions are implemented. The 100% gameplay batch remains open. Initial timer-only
+traces had no game-loop iterations. Reject those traces. With checkpoint hold disabled, the Zettai run
+exposed a save/load option written into the next dialog's node table. Wave 115 corrected the five
+save/load variants and passed 1,632 checks each against native and original code and 32,143,133 full
+offline checks. Retest from the corrected revision with the pinned runtime on all five discs, including
+previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each
 fixture. Keep the prior failure record. Use Luna workers in parallel for individual review tasks.
 The controller hold list still serves the private comparison adapter.
@@ -31,7 +34,7 @@ checks with 0 failures. The manifest's SHA-256 is in `db/gameplay_batches.tsv`. 
 
 - **Layered runs:** a native called from another native in C++ gets no receipt. `coord/layers.py <tree> <gate dir> <out>`
   splits the natives by call depth and `coord/layer_run.sh <lane> <percent> <first> <last> <id:sample>...` runs one group with
-  the rest as the original code. The six `replaced` functions must be in every selection.
+  the rest as the original code. Include every `replaced` function for the disc in each selection.
 - **One decomp fault found:** C01947, C02893 and C02919 used Mugen 1's game object address on Eigou 2 (their test too).
   `coord/literalcheck.py [tree]` compares every plain address in the sources with each disc's code; no question is left.
 - **Two faults in the comparison, fixed in the runtime (f1c006d):** kernel calls the recompiled code makes by a direct jump to

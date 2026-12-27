@@ -1,4 +1,5 @@
 #include "ga2gen.h"
+#include "ga2/data_addr_wave_t14.h"
 #include "ga2/data_addr_n4_a.h"
 #include "ga2/data_addr_n5_b.h"
 #include "ga2/data_addr_n6_a.h"
@@ -72,7 +73,7 @@ void installNamedInputs()
     text(base+0x68u,"A%d");text(base+0x78u,"B%d");text(base+0x88u,"C");
     text(base+0x98u,"LIST");text(base+0xa8u,"OPTIONS");text(base+0xb8u,"FLAGS");
     const std::string parts="[BASE]\nBASEDIR=base\n[PARTS]\n#0=one\n#1=two\n";
-    const std::string cfg="[SAVE]\nKEY0=test\nKEY1=icon.bin\nKEY2=slot\nKEY3=system\nKEY4=data\nROWS=4\nCOUNT=1\n[LIST]\n#0=first\n[OPTIONS]\nFLAGS=0\n";
+    const std::string cfg="[SAVE]\nKEY0=test\nKEY1=icon.bin\nKEY2=slot\nKEY3=system\nKEY4=data\nROWS=4\nCOUNT=1\n[LIST]\n#0=first\n[OPTIONS]\nFLAGS=173\n";
     std::vector<File> files{
         {guestString(kCommonPath[GA2_DISC]),"[common]\n#0=0\n"},
         {guestString(kSavePath[GA2_DISC]),cfg},
@@ -132,6 +133,18 @@ void seed()
     // the manager's circular list. Keep the empty list sentinel valid.
     put32(kManager,kManager); put32(kManager+4u,kManager);
     put32(kSelf,kManager);
+#if GA2_DISC_IS(ZETTAI)
+    // A store using the larger Eigou-1 layout would reach the next allocation.
+    put32(kSelf+0x1088u,0xa5a5a5a5u);
+    put32(kSelf+0xe04u,0x12345678u);
+    put32(kSelf+0xe10u,0x87654321u);
+    put32(0xa19000u,0x10203040u);
+    put32(0xa19130u,0x55667788u);
+    put32(0xa19134u,0xffffffffu);
+#elif GA2_DISC_IS(EIGOU_1)
+    put32(0xa19008u,0x10203040u);
+    put32(0xa1ab38u,0x55667788u);
+#endif
 }
 void run(bool guest,uint32_t mode)
 {
@@ -149,6 +162,35 @@ void run(bool guest,uint32_t mode)
         GA2T_CHECK(get64(frame+kSaveBase[GA2_DISC]+8u*i)==pattern(16u+i));
     GA2T_CHECK(get64(frame+kSaveBase[GA2_DISC]+0x40u)==pattern(30u));
     GA2T_CHECK(get64(frame+kSaveBase[GA2_DISC]+0x48u)==kReturn);
+#if GA2_DISC_IS(ZETTAI)
+    GA2T_CHECK(get32(kSelf+0xe04u)==0x12345678u);
+    GA2T_CHECK(get32(kSelf+0xe10u)==0x87654321u);
+    const uint32_t systemBuffer=get32(kSelf+0xa58u);
+    GA2T_CHECK(get32(systemBuffer)==0x10203040u);
+    GA2T_CHECK(get32(systemBuffer+0x130u)==0x55667788u);
+    GA2T_CHECK(get32(systemBuffer+0x138u)==0u);
+    GA2T_CHECK(get32(kData_Block_2bcca0+0x1d4u)==0x138u);
+    GA2T_CHECK(get32(kData_Block_2bcca0+0x1d8u)==0x8a18u);
+    GA2T_CHECK(get32(kData_Block_2bcca0+0x1ecu)==kSelf+0xa6cu);
+    GA2T_CHECK(get32(kSelf+0x1088u)==0xa5a5a5a5u);
+#elif GA2_DISC_IS(EIGOU_1)
+    GA2T_CHECK(get32(get32(kSelf+0xe00u))==0x10203040u);
+    GA2T_CHECK(get32(get32(kSelf+0xe00u)+0x1b30u)==0x55667788u);
+    GA2T_CHECK(get32(get32(kSelf+0xe08u)+0x937cu)==0u);
+#endif
+    constexpr uint32_t listOffsets[]{0xbbcu,0xcf8u,0xbbcu,0xf64u,0xcfcu};
+    constexpr uint32_t saveOffsets[]{0xa54u,0xb90u,0xa54u,0xdfcu,0xb94u};
+    const uint32_t list=kSelf+listOffsets[GA2_DISC];
+    const uint32_t save=kSelf+saveOffsets[GA2_DISC];
+    GA2T_CHECK(guestString(kData_Block_2bcca0+0x60u)=="test");
+    GA2T_CHECK(get32(kData_Block_2bcca0+0x1f0u)==get32(list+8u*0x24u));
+    GA2T_CHECK(get32(kData_Block_2bcca0+0x1f4u)==list);
+    GA2T_CHECK(get32(kData_Block_2bcca0+0x1e0u)==get32(save+4u));
+    GA2T_CHECK(get32(kData_Block_2bcca0+0x1e4u)==get32(save));
+    GA2T_CHECK(get32(kData_Block_2bcca0+0x1e8u)==get32(save+0x10u));
+    GA2T_CHECK(get32(kData_Block_2bcca0+0x1bcu)==get32(save-8u));
+    GA2T_CHECK(get32(kData_Block_2bcca0+0x1c0u)==get32(save-4u));
+    GA2T_CHECK(get32(list+8u*0x24u+4u)==173u);
     GA2T_CHECK(load<uint32_t>(kSelf+kResetOffset[GA2_DISC])==0u);
     GA2T_CHECK(load<uint32_t>(kSelf+kSceneOffset[GA2_DISC])!=0u);
     for(uint32_t i=0;i<5u;++i)

@@ -51,7 +51,7 @@ void C01340(gptr<void> self, uint32_t mode)
     const uint32_t reader = frame.addr() + 0x10u;
     (void)C00225(gptr<uint32_t>(frame.addr()), gptr<const char>(d.commonIndexPath),
                  gptr<void>(0u), 1u, 0u);
-    if (GA2_DISC_IS(MUGEN_2)) store<uint32_t>(frame.addr()+0x338u,p+0xcu);
+    if (GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)) store<uint32_t>(frame.addr()+0x338u,p+0xcu);
     CIdxRead_CIdxRead(gptr<void>(reader));
 
     store<uint32_t>(p + d.resetOffset, 0u);
@@ -215,7 +215,7 @@ void C01340(gptr<void> self, uint32_t mode)
         store<uint32_t>(z13sp+0x224u,p+0xbbcu);
         CIdxRead_CloseSection(z13reader);
         (void)CIdxRead_OpenSection(z13reader,gptr<const char>(0x2de130u));
-        store<int32_t>(p+0x1088u,CIdxRead_GetIntFromKey(
+        store<int32_t>(p+0xce0u,CIdxRead_GetIntFromKey(
             z13reader,gptr<const char>(0x2de140u),0));
         CIdxRead_CloseSection(z13reader);
 
@@ -230,7 +230,7 @@ void C01340(gptr<void> self, uint32_t mode)
                                       static_cast<int64_t>(z13capacity));
         const gptr<char> z13slash=Libc_strrchr(gptr<const char>(z13path),0x2fu);
         const uint32_t z13basename=z13slash?z13slash.addr+1u:z13path;
-        (void)Libc_strcpy(gptr<char>(z13sp+0x90u),gptr<const char>(z13basename));
+        (void)Libc_strcpy(gptr<char>(z13sp+0x90u),gptr<const char>(z13str0));
         (void)Libc_strcpy(gptr<char>(z13sp+0x18cu),gptr<const char>(z13basename));
         (void)Libc_strcpy(gptr<char>(z13sp+0x1acu),gptr<const char>(z13basename));
         (void)Libc_strcpy(gptr<char>(z13sp+0x1ccu),gptr<const char>(z13basename));
@@ -248,11 +248,16 @@ void C01340(gptr<void> self, uint32_t mode)
         for(uint32_t i=0;i<0x10u;i+=8u)
             store<uint64_t>(z13sp+0x17cu+i,load<uint64_t>(z13sp+0x2d0u+i));
 
-        store<uint32_t>(p+0xe04u,0x1b38u);
+        store<uint32_t>(p+0xa5cu,0x138u);
+        store<uint32_t>(z13sp+0x1ecu,load<uint32_t>(p+0xa4cu));
+        store<uint32_t>(z13sp+0x1f0u,load<uint32_t>(p+0xa50u));
+        store<uint32_t>(z13sp+0x1f4u,0u);
+        store<uint32_t>(z13sp+0x1f8u,0u);
+        store<uint32_t>(z13sp+0x1fcu,0u);
+        store<uint32_t>(z13sp+0x200u,0u);
         const gptr<void> z13saveBuffer=C00022(gptr<void>(0x2b6420u),0x140u,0x40u,
             gptr<const char>(0x2de170u),gptr<const char>(0x2de158u),0x24fu);
         store<uint32_t>(p+0xa54u,z13saveBuffer.addr);
-        store<uint32_t>(p+0xa5cu,0x138u);
         const gptr<void> z13systemBuffer=C00022(gptr<void>(0x2b6420u),0x140u,0x40u,
             gptr<const char>(0x2de180u),gptr<const char>(0x2de158u),0x250u);
         store<uint32_t>(p+0xa58u,z13systemBuffer.addr);
@@ -269,10 +274,9 @@ void C01340(gptr<void> self, uint32_t mode)
             z13scene=load<uint32_t>(z13scene+0x1cu);
         }
         const uint32_t z13sceneData=z13scene;
-        for(uint32_t i=0;i<0x120u;++i)
-            store<uint8_t>(z13systemBuffer.addr+i,load<uint8_t>(z13sceneData+8u+i));
+        for(uint32_t i=0;i<0x134u;++i)
+            store<uint8_t>(z13systemBuffer.addr+i,load<uint8_t>(z13sceneData+i));
 
-        store<uint32_t>(p+0xe10u,0x936cu);
         store<uint32_t>(p+0xa68u,0x8a18u);
         for(uint32_t i=0;i<6u;++i) {
             (void)Libc_sprintf_C05663(gptr<char>(p+0xa6cu+0x30u*i),
@@ -298,21 +302,16 @@ void C01340(gptr<void> self, uint32_t mode)
         const gptr<void> z13auxB=C00022(gptr<void>(0x2b6420u),0x8a40u,0x40u,
             gptr<const char>(0x2de198u),gptr<const char>(0x2de158u),0x26fu);
         store<uint32_t>(p+0xa64u,z13auxB.addr);
+        Libc_memset(z13auxA,0,0x8a40u);
         Libc_memset(z13auxB,0,0x8a40u);
 
-        store<uint32_t>(z13sp+0x1ecu,load<uint32_t>(p+0xa4cu));
-        store<uint32_t>(z13sp+0x1f0u,load<uint32_t>(p+0xa50u));
-        store<uint32_t>(z13sp+0x1f4u,0u);
-        store<uint32_t>(z13sp+0x1f8u,0u);
-        store<uint32_t>(z13sp+0x1fcu,0u);
-        store<uint32_t>(z13sp+0x200u,0u);
-        store<uint32_t>(z13sp+0x204u,load<uint32_t>(p+0xe04u));
-        store<uint32_t>(z13sp+0x208u,load<uint32_t>(p+0xe10u));
+        store<uint32_t>(z13sp+0x204u,load<uint32_t>(p+0xa5cu));
+        store<uint32_t>(z13sp+0x208u,load<uint32_t>(p+0xa68u));
         store<uint32_t>(z13sp+0x20cu,6u);
         store<uint32_t>(z13sp+0x210u,load<uint32_t>(p+0xa58u));
-        store<uint32_t>(z13sp+0x214u,load<uint32_t>(p+0xa60u));
+        store<uint32_t>(z13sp+0x214u,load<uint32_t>(p+0xa54u));
         store<uint32_t>(z13sp+0x218u,load<uint32_t>(p+0xa64u));
-        store<uint32_t>(z13sp+0x21cu,p+0xe14u);
+        store<uint32_t>(z13sp+0x21cu,p+0xa6cu);
         store<uint32_t>(z13sp+0x22cu,p);
         store<uint32_t>(z13sp+0x228u,0x153c18u);
         (void)Common_ImportBuffer200(gptr<const void>(z13sp+0x30u));
@@ -390,6 +389,8 @@ void C01340(gptr<void> self, uint32_t mode)
         store<uint32_t>(p+0xd18u+0x24u*m1index,0u);
     }
     store<uint32_t>(p+0xe18u,m1index);
+    store<uint32_t>(m1sp + 0x220u, m1index);
+    store<uint32_t>(m1sp + 0x224u, p + 0xcf8u);
     CIdxRead_CloseSection(m1idx);
     (void)CIdxRead_OpenSection(m1idx,gptr<const char>(0x2fac80u));
     store<int32_t>(p+0xe1cu,CIdxRead_GetIntFromKey(m1idx,gptr<const char>(0x2fac90u),0));
@@ -405,7 +406,7 @@ void C01340(gptr<void> self, uint32_t mode)
     (void)Common_ReadPath_C00151(gptr<const char>(m1path),m1pathBuffer,static_cast<int64_t>(m1rounded));
     const gptr<char> m1slash=Libc_strrchr(gptr<const char>(m1path),0x2f);
     const uint32_t m1basename=m1slash.addr?m1slash.addr+1u:m1path;
-    (void)Libc_strcpy(gptr<char>(m1sp+0x90u),gptr<const char>(m1basename));
+    (void)Libc_strcpy(gptr<char>(m1sp+0x90u),gptr<const char>(load<uint32_t>(m1sp+0x320u)));
 
     // Copy the decoded arrays/float triples into the outgoing 0x200-byte import descriptor.
     store<uint32_t>(m1sp+0xd4u,static_cast<uint32_t>(m1rowCount));
@@ -438,7 +439,7 @@ void C01340(gptr<void> self, uint32_t mode)
         store<uint32_t>(m1SceneSlot,m1scene);
     }
     const uint32_t m1sceneData=load<uint32_t>(m1scene+0x1cu)+8u;
-    for(uint32_t i=0;i<0x17e8u;++i)
+    for(uint32_t i=0;i<0x17fcu;++i)
         store<uint8_t>(m1workB.addr+i,load<uint8_t>(m1sceneData+i));
 
     store<uint32_t>(p+0xba4u,0x8590u);
@@ -464,16 +465,16 @@ void C01340(gptr<void> self, uint32_t mode)
     const gptr<void> m1bufferB=C00022(gptr<void>(0x2d2920u),0x85c0u,0x40u,
         gptr<const char>(0x2face8u),gptr<const char>(0x2faca8u),0x28bu);
     store<uint32_t>(p+0xba0u,m1bufferB.addr);
-    (void)Libc_memset(m1bufferA,0,0x8590u);
-    (void)Libc_memset(m1bufferB,0,0x8590u);
+    (void)Libc_memset(m1bufferA,0,0x85c0u);
+    (void)Libc_memset(m1bufferB,0,0x85c0u);
 
     // Complete the stack descriptor fields written after the per-disc allocations.
     store<uint32_t>(m1sp+0x204u,load<uint32_t>(p+0xb98u));
     store<uint32_t>(m1sp+0x208u,load<uint32_t>(p+0xba4u));
     store<uint32_t>(m1sp+0x20cu,6u);
-    store<uint32_t>(m1sp+0x210u,load<uint32_t>(p+0xba0u));
-    store<uint32_t>(m1sp+0x214u,load<uint32_t>(p+0xb94u));
-    store<uint32_t>(m1sp+0x218u,load<uint32_t>(p+0xb9cu));
+    store<uint32_t>(m1sp+0x210u,load<uint32_t>(p+0xb94u));
+    store<uint32_t>(m1sp+0x214u,load<uint32_t>(p+0xb90u));
+    store<uint32_t>(m1sp+0x218u,load<uint32_t>(p+0xba0u));
     store<uint32_t>(m1sp+0x21cu,p+0xba8u);
     store<uint32_t>(m1sp+0x228u,0x157b98u);
     store<uint32_t>(m1sp+0x22cu,p);
@@ -564,6 +565,8 @@ void C01340(gptr<void> self, uint32_t mode)
             store<uint32_t>(m2object + 0xbd0u + 0x24u * m2idx, 0u);
             ++m2idx;
         }
+        store<uint32_t>(m2sp + 0x220u, m2idx);
+        store<uint32_t>(m2sp + 0x224u, p + 0xbbcu);
         CIdxRead_CloseSection(m2reader);
         CIdxRead_OpenSection(m2reader, gptr<const char>(0x2dfce0u));
         store<int32_t>(p + 0xce0u, CIdxRead_GetIntFromKey(
@@ -581,7 +584,7 @@ void C01340(gptr<void> self, uint32_t mode)
             static_cast<int64_t>(m2capacity));
         const gptr<char> m2slash = Libc_strrchr(gptr<const char>(m2path), 0x2fu);
         const uint32_t m2basename = m2slash ? m2slash.addr + 1u : m2path;
-        (void)Libc_strcpy(gptr<char>(m2sp + 0x90u), gptr<const char>(m2basename));
+        (void)Libc_strcpy(gptr<char>(m2sp + 0x90u), gptr<const char>(load<uint32_t>(m2sp + 0x320u)));
 
         // The two 0x140-byte blocks and the scene snapshot are retained in self.
         store<uint32_t>(p + 0xa5cu, 0x138u);
@@ -601,7 +604,7 @@ void C01340(gptr<void> self, uint32_t mode)
             store<uint32_t>(m2sceneSlot, m2scene);
         }
         const uint32_t m2sceneObject = load<uint32_t>(m2scene + 0x1cu);
-        for (uint32_t i = 0; i < 0x120u; ++i)
+        for (uint32_t i = 0; i < 0x134u; ++i)
             store<uint8_t>(m2sceneImage.addr + i,
                 load<uint8_t>(m2sceneObject + 8u + i));
 
@@ -682,18 +685,18 @@ void C01340(gptr<void> self, uint32_t mode)
     const gptr<::ga2::types::CIdxRead> e1reader(reader);
     CIdxRead_OpenSection(e1reader,gptr<const char>(0x308fc8u));
     const uint32_t e1keyD8=CIdxRead_GetStrPtrFromKey(
-        e1reader,gptr<const char>(0x3090d8u),gptr<const char>(0u)).addr;
+        e1reader,gptr<const char>(0x308fd8u),gptr<const char>(0u)).addr;
     const uint32_t e1keyE0=CIdxRead_GetStrPtrFromKey(
-        e1reader,gptr<const char>(0x3090e0u),gptr<const char>(0u)).addr;
+        e1reader,gptr<const char>(0x308fe0u),gptr<const char>(0u)).addr;
     store<uint32_t>(e1sp+0x320u,e1keyD8);
     const uint32_t e1keyE8=CIdxRead_GetStrPtrFromKey(
-        e1reader,gptr<const char>(0x3090e8u),gptr<const char>(0u)).addr;
+        e1reader,gptr<const char>(0x308fe8u),gptr<const char>(0u)).addr;
     store<uint32_t>(e1sp+0x324u,e1keyE0);
     const uint32_t e1keyF0=CIdxRead_GetStrPtrFromKey(
-        e1reader,gptr<const char>(0x3090f0u),gptr<const char>(0u)).addr;
+        e1reader,gptr<const char>(0x308ff0u),gptr<const char>(0u)).addr;
     store<uint32_t>(e1sp+0x328u,e1keyE8);
     const uint32_t e1keyF8=CIdxRead_GetStrPtrFromKey(
-        e1reader,gptr<const char>(0x3090f8u),gptr<const char>(0u)).addr;
+        e1reader,gptr<const char>(0x308ff8u),gptr<const char>(0u)).addr;
     store<uint32_t>(e1sp+0x32cu,e1keyF0);
     int32_t e1rows=CIdxRead_GetIntFromKey(e1reader,gptr<const char>(0x309008u),0);
     store<uint32_t>(e1sp+0x330u,e1keyF8);
@@ -744,6 +747,8 @@ void C01340(gptr<void> self, uint32_t mode)
         store<uint32_t>(p+0xf84u+0x24u*e1index,0u);
         ++e1index;
     }
+    store<uint32_t>(e1sp + 0x220u, e1index);
+    store<uint32_t>(e1sp + 0x224u, p + 0xf64u);
     CIdxRead_CloseSection(e1reader);
     CIdxRead_OpenSection(e1reader,gptr<const char>(0x309070u));
     store<int32_t>(p+0x1088u,CIdxRead_GetIntFromKey(
@@ -760,7 +765,7 @@ void C01340(gptr<void> self, uint32_t mode)
     (void)Common_ReadPath_C00151(gptr<const char>(e1path),e1file,static_cast<int64_t>(e1capacity));
     const gptr<char> e1slash=Libc_strrchr(gptr<const char>(e1path),0x2fu);
     const uint32_t e1basename=e1slash?e1slash.addr+1u:e1path;
-    (void)Libc_strcpy(gptr<char>(e1sp+0x90u),gptr<const char>(e1basename));
+    (void)Libc_strcpy(gptr<char>(e1sp+0x90u),gptr<const char>(e1keyD8));
     (void)Libc_strcpy(gptr<char>(e1sp+0x18cu),gptr<const char>(e1basename));
     (void)Libc_strcpy(gptr<char>(e1sp+0x1acu),gptr<const char>(e1basename));
     (void)Libc_strcpy(gptr<char>(e1sp+0x1ccu),gptr<const char>(e1basename));
@@ -796,7 +801,7 @@ void C01340(gptr<void> self, uint32_t mode)
         store<uint32_t>(e1SceneSlot,e1scene);
     }
     const uint32_t e1object=load<uint32_t>(e1scene+0x1cu);
-    for(uint32_t i=0;i<0x1b20u;++i)
+    for(uint32_t i=0;i<0x1b34u;++i)
         store<uint8_t>(e1sysBuf.addr+i,load<uint8_t>(e1object+8u+i));
 
     store<uint32_t>(p+0xe10u,0x936cu);
@@ -823,6 +828,7 @@ void C01340(gptr<void> self, uint32_t mode)
     const gptr<void> e1auxB=C00022(gptr<void>(0x2e09a0u),0x9380u,0x40u,
         gptr<const char>(0x3090d8u),gptr<const char>(0x309098u),0x307u);
     store<uint32_t>(p+0xe0cu,e1auxB.addr);
+    Libc_memset(e1auxA,0,0x9380u);
     Libc_memset(e1auxB,0,0x9380u);
 
     // Build the 0x200-byte import descriptor in the outgoing stack area.
@@ -836,7 +842,7 @@ void C01340(gptr<void> self, uint32_t mode)
     store<uint32_t>(e1sp+0x208u,load<uint32_t>(p+0xe10u));
     store<uint32_t>(e1sp+0x20cu,6u);
     store<uint32_t>(e1sp+0x210u,load<uint32_t>(p+0xe00u));
-    store<uint32_t>(e1sp+0x214u,load<uint32_t>(p+0xe08u));
+    store<uint32_t>(e1sp+0x214u,load<uint32_t>(p+0xdfcu));
     store<uint32_t>(e1sp+0x218u,load<uint32_t>(p+0xe0cu));
     store<uint32_t>(e1sp+0x21cu,p+0xe14u);
     store<uint32_t>(e1sp+0x22cu,p);
@@ -923,6 +929,8 @@ void C01340(gptr<void> self, uint32_t mode)
             store<uint32_t>(p + 0xd1cu + 0x24u * e2index, 0u);
         }
         store<uint32_t>(p + 0xe1cu, e2index);
+        store<uint32_t>(sp + 0x220u, e2index);
+        store<uint32_t>(sp + 0x224u, p + 0xcfcu);
         (void)CIdxRead_CloseSection(e2reader);
         (void)CIdxRead_OpenSection(e2reader, gptr<const char>(0x2fbf90u));
         store<int32_t>(p + 0xe20u, CIdxRead_GetIntFromKey(
@@ -955,6 +963,11 @@ void C01340(gptr<void> self, uint32_t mode)
         e2copy(sp + 0x14cu, sp + 0x2a0u, 0x30u);
         e2copy(sp + 0x17cu, sp + 0x2d0u, 0x10u);
 
+        store<uint32_t>(sp + 0x1ecu, e2file.addr);
+        store<int32_t>(sp + 0x1f0u, e2fileBytes);
+        for (uint32_t off = 0x1f4u; off <= 0x200u; off += 4u)
+            store<uint32_t>(sp + off, 0u);
+
         // Allocate the save, system, and six per-row buffers from the game heap.
         store<uint32_t>(p + 0xb9cu, 0x1800u);
         const auto e2save = C00022(gptr<void>(0x2d39a0u), 0x1800u, 0x40u,
@@ -972,14 +985,13 @@ void C01340(gptr<void> self, uint32_t mode)
             store<uint32_t>(0x2f12a8u, e2scene);
         }
         const uint32_t e2object = load<uint32_t>(e2scene + 0x1cu);
-        e2copy(e2sys.addr, e2object + 0x0cu, 0x17ecu);
+        e2copy(e2sys.addr, e2object + 0x0cu, 0x17fcu);
 
         store<uint32_t>(p + 0xba8u, 0x8590u);
-        for (uint32_t i = 0; i < 6u; ++i)
-            e2fmt(p + 0xbacu + 0x30u * i, sp + 0x70u, i);
-        const auto e2row = C00022(gptr<void>(0x2d39a0u), 0x85c0u, 0x40u,
-            gptr<const char>(0x2fbff0u), gptr<const char>(0x2fbfb8u), 0x281u);
         for (uint32_t i = 0; i < 6u; ++i) {
+            e2fmt(p + 0xbacu + 0x30u * i, sp + 0x70u, i);
+            const auto e2row = C00022(gptr<void>(0x2d39a0u), 0x85c0u, 0x40u,
+                gptr<const char>(0x2fbff0u), gptr<const char>(0x2fbfb8u), 0x281u);
             const uint32_t off = 0xbc0u + 0x30u * i;
             store<uint32_t>(p + 0x10u + off, 0xffffffffu);
             store<uint32_t>(p + 0x0cu + off, e2row.addr);
