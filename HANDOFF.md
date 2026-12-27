@@ -205,6 +205,14 @@ original 1000 world units per grid unit for both axes on family A.
 The focused suite passed 988 checks on each side including native
 boundary checks. It does not replay the populated effect section.
 Full suite passed 32,153,748 checks. No receipts imported.
+Wave 148 cleared the scene 11 grid crash, then Mugen 2 tried to draw a
+gauge using Zettai's callback. Wave 149 uses the disc-specific gauge and
+marker entries and restores the original marker ranges. The handle-table
+constructor and task group resize now preserve stack writes through
+release and coalescing. The first differing sound bank word corresponds
+to the saved release line. Recheck C00313 in layer 59. Focused checks
+passed 3,120 on each side, including synthetic frame and missing-resource
+cases. Full suite passed 32,153,793 checks. No receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

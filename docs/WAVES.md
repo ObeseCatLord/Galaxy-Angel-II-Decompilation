@@ -171,3 +171,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w146 | 2026-12-27 | Loading scene text | 0 | 300 native and 300 original checks passed. Full suite passed 32,150,454 checks. | 7380 | Final gameplay regression remains open. |
 | w147 | 2026-12-27 | Five-slot group loading | 0 | 3584 native and 3584 original checks passed. Full suite passed 32,153,742 checks. | 7380 | Final gameplay regression remains open. |
 | w148 | 2026-12-27 | Effect placement bounds | 0 | 988 native and 988 original checks passed. Full suite passed 32,153,748 checks. | 7380 | Final gameplay regression remains open. |
+| w149 | 2026-12-27 | Handle stack and gauge callbacks | 0 | 3120 native and 3120 original checks passed. Full suite passed 32,153,793 checks. | 7380 | Final gameplay regression remains open. |

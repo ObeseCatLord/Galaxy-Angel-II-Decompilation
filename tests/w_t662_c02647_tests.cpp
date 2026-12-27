@@ -11,6 +11,11 @@ constexpr uint32_t kManagerOffset[5]={0x458u,0x460u,0x458u,0x500u,0x460u};
 constexpr uint32_t kManagerRegistry[5]={0x2b6688u,0x2d2b88u,0x2b8188u,0x2e0c08u,0x2d3c08u};
 constexpr uint32_t kCallbackTable[5]={0x2cd468u,0x2e9950u,0x2cef88u,0x2f7a00u,0x2eaa00u};
 constexpr uint32_t kNeedles[5][4]={{0x2e3388u,0x2e3390u,0x2e3398u,0x2e33a0u},{0x3008b8u,0x3008c0u,0x3008c8u,0x3008d0u},{0x2e5028u,0x2e5030u,0x2e5038u,0x2e5040u},{0x30ee58u,0x30ee60u,0x30ee68u,0x30ee70u},{0x301ce8u,0x301cf0u,0x301cf8u,0x301d00u}};
+// Immediate operands of the marker and gauge bindings on each disc.
+constexpr uint32_t kMarker[5]={0x1a5bb8u,0x1b3538u,0x1a7658u,0x1b8ff0u,0x1b40d0u};
+constexpr uint32_t kGauge[5]={0x1a5760u,0x1b3160u,0x1a7200u,0x1b8c18u,0x1b3cf8u};
+static_assert(kAddr_Game_DrawTargetRangeMarker_C02643==kMarker[GA2_DISC]);
+static_assert(kAddr_Game_DrawSpriteWhenGaugeFull_C02641==kGauge[GA2_DISC]);
 constexpr uint32_t kSelf=0x009c0000u,kGame=0x009c1000u,kManager=0x009c2000u,kPath=0x009c3000u,kArray=0x009c4000u;
 constexpr uint32_t kOffsets[5]={0x60u,0xf0u,0x84u,0xa8u,0xccu};
 void text(uint32_t p,const char*s){std::memcpy(mem(p),s,std::strlen(s)+1u);}

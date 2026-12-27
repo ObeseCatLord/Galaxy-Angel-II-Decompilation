@@ -2,6 +2,7 @@
 // "RA:HandleMAGIC", "RA:HandleFREE"; file string "common/repalloc.h"), C00077. The name is descriptive (no symbols); the program's
 // strings give the allocation names; every per-disc number comes from the disc's listing (only the data addresses and the call targets differ).
 #include "ga2gen.h"
+#include "common/w_t114_frame.h"
 
 #include "ga2/data_addr_wave_t100b.h"
 #include "ga2/field.h"
@@ -34,6 +35,11 @@ namespace
 // test have just been cleared by the function, so the harness never takes them).
 void Common_InitRaHandleTables_C00077(gptr<void> self)
 {
+    ::ga2::GuestFrame frame(0x90u);
+    for (unsigned i=0; i<8; ++i)
+        w114::save(frame,0x40u+8u*i,16u+i);
+    w114::save(frame,0x80u,30u);
+    w114::save(frame,0x88u,31u);
     const uint32_t s4 = self.addr;
     const uint32_t s2 = s4 + 0x10u;
     const uint32_t s5 = s4 + 0x20u;
@@ -53,8 +59,10 @@ void Common_InitRaHandleTables_C00077(gptr<void> self)
     at<uint32_t>(s5 + 8u) = 0u;
     at<uint32_t>(s5 + 0xCu) = 0u; // the delay slot of the call
     uint32_t s0 = C00022(heap, kFp, 0x10u, gptr<const char>(name), file, 0x7Bu).addr;
+    at<uint32_t>(frame.addr()+0x30u) = s0;
     (void)Libc_memmove(gptr<void>(s0), gptr<const void>(0u), 0u);
     uint32_t a1 = at<uint32_t>(s4 + 4u);
+    at<uint32_t>(frame.addr()+0x30u) = a1;
     if (a1 != 0u)
         (void)C00024(heap, gptr<void>(a1), fileWord, 0x86u);
     uint32_t s3 = at<uint32_t>(s2 + 4u);
@@ -69,9 +77,11 @@ void Common_InitRaHandleTables_C00077(gptr<void> self)
         name = at<uint32_t>(kData_Words_RaNames_C00077 + 4u);
         uint32_t s1 = C00022(heap, kFp, 0x10u, gptr<const char>(name), file, 0x7Bu).addr;
         const uint32_t bytes = s0 - s3;
+        at<uint32_t>(frame.addr()+0x34u) = s1;
         (void)Libc_memmove(gptr<void>(s1), gptr<const void>(s3), bytes);
         const uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(bytes) >> 2);
         a1 = at<uint32_t>(s2 + 4u);
+        at<uint32_t>(frame.addr()+0x34u) = a1;
         if (a1 != 0u)
             (void)C00024(heap, gptr<void>(a1), fileWord, 0x86u);
         at<uint32_t>(s2 + 0xCu) = s1 + kFp;
@@ -86,9 +96,11 @@ void Common_InitRaHandleTables_C00077(gptr<void> self)
         s0 = at<uint32_t>(s5 + 8u);
         uint32_t s1 = C00022(heap, kFp, 0x10u, gptr<const char>(name), file, 0x7Bu).addr;
         const uint32_t bytes = s0 - s3;
+        at<uint32_t>(frame.addr()+0x34u) = s1;
         (void)Libc_memmove(gptr<void>(s1), gptr<const void>(s3), bytes);
         const uint32_t count = static_cast<uint32_t>(static_cast<int32_t>(bytes) >> 2);
         a1 = at<uint32_t>(s5 + 4u);
+        at<uint32_t>(frame.addr()+0x34u) = a1;
         if (a1 != 0u)
             (void)C00024(heap, gptr<void>(a1), fileWord, 0x86u);
         at<uint32_t>(s5 + 0xCu) = s1 + kFp;
@@ -106,7 +118,18 @@ void Common_InitRaHandleTables_C00077(gptr<void> self)
     at<uint32_t>(s4 + 0x1430u) = 0u;
     at<uint32_t>(s4 + 0x1430u + 4u) = 0u; // the delay slot of the call
     Common_ClearWordsC4And8(gptr<void>(s4 + 0x143Cu));
+    // The resize and its heap calls spill the constructor's live registers.
+    auto *ctx = ::ga2::g_env.ctx;
+    const uint32_t live[] = {s4+0x143cu, at<uint32_t>(s5+4u), s3, heap.addr, s4, s5, fileWord, fileWord};
+    for (unsigned i=0; i<8; ++i)
+        ::ga2::abi::setScalarReg(ctx->r[16u+i],live[i]);
+    ::ga2::abi::setScalarReg(ctx->r[30],kFp);
+    ::ga2::abi::setScalarReg(ctx->r[31],kAddr_Common_InitRaHandleTables_C00077+0x25cu);
     Game_ResizeTaskGroupVector_C00131(gptr<void>(s4 + 0x143Cu), 0x40u);
+    for (unsigned i=0; i<8; ++i)
+        ::ga2::abi::setScalarReg(ctx->r[16u+i],at<uint64_t>(frame.addr()+0x40u+8u*i));
+    ::ga2::abi::setScalarReg(ctx->r[30],at<uint64_t>(frame.addr()+0x80u));
+    ::ga2::abi::setScalarReg(ctx->r[31],at<uint64_t>(frame.addr()+0x88u));
     for (uint32_t k = 0; k < 256u; ++k)
     {
         at<uint32_t>(s4 + 0xC30u + 4u * k) = 0u;

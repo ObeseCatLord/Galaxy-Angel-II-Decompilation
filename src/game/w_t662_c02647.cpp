@@ -5,17 +5,17 @@
 GA2_BEGIN_DISC_NS
 using ::ga2::gptr; using ::ga2::load;
 namespace {
-struct Config662 { uint32_t gameSlot, managerOffset, callbackTable; uint32_t needle[4], key100, key15, key60; };
+struct Config662 { uint32_t gameSlot, managerOffset, callbackTable; uint32_t needle[4], key100; };
 #if GA2_DISC_IS(ZETTAI)
-constexpr Config662 k662{0x2cca6cu,0x458u,0x2cd468u,{0x2e3388u,0x2e3390u,0x2e3398u,0x2e33a0u},0x1a6a18u,0x1a5bb8u,0x1a5760u};
+constexpr Config662 k662{0x2cca6cu,0x458u,0x2cd468u,{0x2e3388u,0x2e3390u,0x2e3398u,0x2e33a0u},0x1a6a18u};
 #elif GA2_DISC_IS(MUGEN_1)
-constexpr Config662 k662{0x2e8fbcu,0x460u,0x2e9950u,{0x3008b8u,0x3008c0u,0x3008c8u,0x3008d0u},0x1b4368u,0x1b3538u,0x1b3160u};
+constexpr Config662 k662{0x2e8fbcu,0x460u,0x2e9950u,{0x3008b8u,0x3008c0u,0x3008c8u,0x3008d0u},0x1b4368u};
 #elif GA2_DISC_IS(MUGEN_2)
-constexpr Config662 k662{0x2ce58cu,0x458u,0x2cef88u,{0x2e5028u,0x2e5030u,0x2e5038u,0x2e5040u},0x1a84b8u,0x1a5bb8u,0x1a5760u};
+constexpr Config662 k662{0x2ce58cu,0x458u,0x2cef88u,{0x2e5028u,0x2e5030u,0x2e5038u,0x2e5040u},0x1a84b8u};
 #elif GA2_DISC_IS(EIGOU_1)
-constexpr Config662 k662{0x2f7070u,0x500u,0x2f7a00u,{0x30ee58u,0x30ee60u,0x30ee68u,0x30ee70u},0x1b9e20u,0x1b8ff0u,0x1b8c18u};
+constexpr Config662 k662{0x2f7070u,0x500u,0x2f7a00u,{0x30ee58u,0x30ee60u,0x30ee68u,0x30ee70u},0x1b9e20u};
 #else
-constexpr Config662 k662{0x2ea06cu,0x460u,0x2eaa00u,{0x301ce8u,0x301cf0u,0x301cf8u,0x301d00u},0x1b4f00u,0x1b40d0u,0x1b3cf8u};
+constexpr Config662 k662{0x2ea06cu,0x460u,0x2eaa00u,{0x301ce8u,0x301cf0u,0x301cf8u,0x301d00u},0x1b4f00u};
 #endif
 inline void setRa662(uint64_t ra){::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[31],ra);}
 uint32_t manager662(){const uint32_t game=load<uint32_t>(k662.gameSlot);
@@ -59,13 +59,13 @@ void Game_ApplySysModelColorToResourceCache_C02647(gptr<void> self,gptr<const ch
             setRa662(callerRa);
             return;
         }else if(Libc_strstr(path,gptr<const char>(k662.needle[2])).addr!=0u){
-            configureRange662(self.addr,object,15u,20u,k662.key15);
+            configureRange662(self.addr,object,15u,GA2_FAMILY_IS(A)?20u:22u,kAddr_Game_DrawTargetRangeMarker_C02643);
             appendOffset=0x84u;tailAppend=true;
         }else if(Libc_strstr(path,gptr<const char>(k662.needle[3])).addr!=0u){
-            configureRange662(self.addr,object,15u,21u,k662.key15);
+            configureRange662(self.addr,object,15u,GA2_FAMILY_IS(A)?20u:22u,kAddr_Game_DrawTargetRangeMarker_C02643);
             appendOffset=0xa8u;tailAppend=true;
         }else{
-            configureRange662(self.addr,object,60u,62u,k662.key60);
+            configureRange662(self.addr,object,60u,62u,kAddr_Game_DrawSpriteWhenGaugeFull_C02641);
             appendOffset=0xccu;tailAppend=true;
         }
     }

@@ -127,6 +127,21 @@ namespace tests
         GA2T_CHECK(got == expected);
         GA2T_CHECK(::t36test::get(env.ctx, 29u) == kStack100);
 
+        // The constructor's 0x90 frame, resize temporary, release wrapper,
+        // heap release and coalescer are nested on the same guest stack.
+        constexpr uint32_t resize = kStack100 - 0x90u - 0x70u;
+        constexpr uint32_t release = resize - 0x10u - 0x30u;
+        constexpr uint32_t merge = release - 0x30u;
+        GA2T_CHECK(get32(resize + 0x30u) == self + 0x143cu);
+        GA2T_CHECK(get32(resize + 0x38u) == pointer[2]);
+        GA2T_CHECK(get32(resize + 0x68u) == kAddr_Common_InitRaHandleTables_C00077 + 0x25cu);
+        GA2T_CHECK(get32(resize - 0x10u) == kAddr_Game_ResizeTaskGroupVector_C00131 + 0x184u);
+        GA2T_CHECK(get32(release) == resize + 0x24u && get32(release + 8u) == 0x40u);
+        GA2T_CHECK(get32(release + 0x18u) == self + 0x143cu);
+        GA2T_CHECK(get32(merge + 8u) == kData_Heap_C00077);
+        GA2T_CHECK(get32(merge + 0x18u) == 0x86u);
+        GA2T_CHECK(get32(merge + 0x20u) == kAddr_C00014 + 0x150u);
+
         // the layout the listing writes, from the allocation results
         for (uint32_t i = 0; i < 3; ++i)
         {

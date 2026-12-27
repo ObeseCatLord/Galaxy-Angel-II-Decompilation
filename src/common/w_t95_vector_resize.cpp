@@ -2,6 +2,7 @@
 // src/game/w_t90_task_group_insert.cpp (record: header node pointer +4, count +8, byte +0xc; allocation tag "RA:CTaskGroup",
 // common/repalloc.h). Names are descriptive (no symbols); every number that differs between the discs is a data address.
 #include "ga2gen.h"
+#include "common/w_t114_frame.h"
 
 #include "ga2/data_addr_wave_t36.h"
 #include "ga2/data_addr_wave_t60.h"
@@ -55,6 +56,9 @@ void Game_ResizeTaskGroupVector_C00131(gptr<void> self, uint64_t count)
 {
     ::ga2::GuestFrame frame(0x70u);
     const uint32_t value = frame.addr();
+    for (unsigned i = 0; i < 7; ++i)
+        w114::save(frame, 0x30u + 8u*i, 16u+i);
+    w114::save(frame, 0x68u, 31u);
     field<uint8_t>(gptr<void>(value), 0x24) = 0u; // the allocation tag byte, lbu'd below
     put(value, 4, 0u);
     const uint32_t node = C00022(gptr<void>(kData_Heap_Default), 0x14u, 0x10u, gptr<const char>(at<uint32_t>(kData_Label_TaskGroupTag)),
@@ -93,6 +97,25 @@ void Game_ResizeTaskGroupVector_C00131(gptr<void> self, uint64_t count)
         Game_VectorFillInsertTaskGroup_C06112(self, widen(end), widen(static_cast<uint32_t>(count) - size), gptr<const void>(value));
     }
     destroyRecord(value);
-    releaseHeader(word(value, 4));
+    // Release the temporary through the heap's guest entry. Its nested
+    // coalescer saves the live release arguments below this frame.
+    auto *ctx = ::ga2::g_env.ctx;
+    const auto header = gptr<void>(word(value, 4));
+    const auto heap = gptr<void>(kData_Heap_Default);
+    const bool shrink = count < widen(size);
+    const uint64_t live[] = {shrink ? widen(end) : widen(value+0x24u),
+                             shrink ? widen(word(value, 0x20)) : count,
+                             widen(end), widen(self.addr),
+                             shrink ? widen(end) : w114::reg(20u)};
+    for (unsigned i = 0; i < 5; ++i)
+        ::ga2::abi::setScalarReg(ctx->r[16u+i], live[i]);
+    {
+        ::ga2::abi::DirectCallScope call(kAddr_C00024, heap, header, uint64_t{kData_File_Repalloc_2d8610}, uint64_t{0x86u});
+        ::ga2::abi::setScalarReg(ctx->r[31], kAddr_Game_ResizeTaskGroupVector_C00131 + 0x184u);
+        releaseHeader(header.addr);
+    }
+    for (unsigned i = 0; i < 7; ++i)
+        ::ga2::abi::setScalarReg(ctx->r[16u+i], at<uint64_t>(value+0x30u+8u*i));
+    ::ga2::abi::setScalarReg(ctx->r[31], at<uint64_t>(value+0x68u));
 }
 GA2_END_DISC_NS
