@@ -173,3 +173,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w148 | 2026-12-27 | Effect placement bounds | 0 | 988 native and 988 original checks passed. Full suite passed 32,153,748 checks. | 7380 | Final gameplay regression remains open. |
 | w149 | 2026-12-27 | Handle stack and gauge callbacks | 0 | 3120 native and 3120 original checks passed. Full suite passed 32,153,793 checks. | 7380 | Final gameplay regression remains open. |
 | w150 | 2026-12-27 | Weapon list insertion | 0 | 384 native and 384 original checks passed. Full suite passed 32,154,009 checks. | 7380 | Final gameplay regression remains open. |
+| w151 | 2026-12-27 | Eigou-1 scene asset and panel loading | 0 | 184 native and 184 original checks passed. Full suite passed 32,154,027 checks. | 7380 | Final gameplay regression remains open. |

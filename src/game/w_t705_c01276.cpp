@@ -460,7 +460,7 @@ void C01276(gptr<void> self, gptr<CIdxRead> reader)
         for(uint32_t panel=0;panel<2u;++panel) {
             (void)Libc_sprintf_C05663(frame.ptr<char>(0u),gptr<const char>(0x308b10u),i+1u,panel,0u,0u,0u,0u,0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);
             if(CIdxRead_OpenSection(reader,frame.ptr<const char>(0u))==0) {
-                const uint32_t end=p+0x68cu+i*0x80u+panel*0x40u;
+                const uint32_t end=p+0x690u+i*0x80u+panel*0x40u;
                 for(uint32_t k=0;k<16u;++k) store<uint32_t>(end-4u*k,0xffffffffu);
                 continue;
             }
@@ -468,10 +468,10 @@ void C01276(gptr<void> self, gptr<CIdxRead> reader)
             for(uint32_t k=0;k<3u;++k) {
                 const auto path=CIdxRead_GetStrPtrFromIdx(reader,static_cast<int32_t>(k),gptr<const char>(0u));
                 const auto tex=path.addr?C00191(path,rowBase.addr):gptr<void>(0u);
-                if(tex.addr) store<uint32_t>(p+0x1d0u+i*8u+panel*8u+4u*k,tex.addr);
+                if(path.addr) store<uint32_t>(p+0x1d4u+i*0x18u+panel*0xcu+4u*k,tex.addr);
             }
             const auto smallPath=CIdxRead_GetStrPtrFromKey(reader,gptr<const char>(0x308b20u),gptr<const char>(0u));
-            if(smallPath.addr) store<uint32_t>(p+0x260u+i*8u+panel*4u,C00191(smallPath,rowBase.addr).addr);
+            if(smallPath.addr) store<uint32_t>(p+0x264u+i*8u+panel*4u,C00191(smallPath,rowBase.addr).addr);
             const auto name=CIdxRead_GetStrPtrFromKey(reader,gptr<const char>(0x308b28u),gptr<const char>(0u));
             if(name.addr) (void)Libc_strncpy(gptr<char>(p+0x294u+i*0x40u+panel*0x20u),name,0x1eu);
             for(uint32_t k=0;k<16u;++k)
@@ -480,43 +480,49 @@ void C01276(gptr<void> self, gptr<CIdxRead> reader)
         }
     }
 
-    // The required AXO lookup and its exact null-result diagnostic branch.
-    (void)CIdxRead_OpenSection(reader,gptr<const char>(0x308b30u));
-    const auto axoBase=CIdxRead_GetStrPtrFromKey(reader,gptr<const char>(0x308b08u),gptr<const char>(0u));
-    const auto axoPath=CIdxRead_GetStrPtrFromIdx(reader,0,gptr<const char>(0u));
-    (void)Libc_sprintf_C05663(frame.ptr<char>(0x140u),gptr<const char>(0x308b38u),axoBase.addr,axoPath.addr,0u,0u,0u,0u,0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);
-    const auto axo=Common_LoadAxoByKeyTail_C00430(gptr<void>(load<uint32_t>(0x2e0bc4u)),frame.ptr<char>(0x140u).addr);
-    store<uint32_t>(p+0x70u,axo.addr);
-    const uint32_t axoPartList=load<uint32_t>(axo.addr+4u);
-    if(axoPartList==0u) {
-        (void)Libc_printf(gptr<const char>(0x308b58u),0x308b78u,0x257u,0x308b40u,0x308b98u,0u,0u,0u,0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);
-        scene705Break(0x14f2c8u); // the listing executes BREAK 0 after this diagnostic
-    }
-    // Read six AXO rows and build the three-float records at self+0xa0.
-    for(uint32_t i=0;i<6u;++i) {
-        const uint32_t record=load<uint32_t>(axoPartList+0x20u);
-        store<uint32_t>(p+0xa0u+0x10u*i,0u);
-        store<uint32_t>(p+0xa4u+0x10u*i,0u);
-        store<float>(p+0xa8u+0x10u*i,-0.5f*(load<float>(record+0x10u)+load<float>(record+0x14u)));
-        store<float>(p+0xacu+0x10u*i,1.0f);
-        store<uint32_t>(p+0x70u+4u*i,0u);
+    // Reload the manager for each call, as the scene loader does.
+    const auto managerField=[](uint32_t offset) {
+        return load<uint32_t>(load<uint32_t>(0x2e0bc0u)+offset);
+    };
+    if(CIdxRead_OpenSection(reader,gptr<const char>(0x308b30u))!=0) {
+        const auto axoBase=CIdxRead_GetStrPtrFromKey(reader,gptr<const char>(0x308b08u),gptr<const char>(0u));
+        for(uint32_t i=0;i<6u;++i) {
+            const auto axoPath=CIdxRead_GetStrPtrFromIdx(reader,static_cast<int32_t>(i),gptr<const char>(0u));
+            const uint32_t slot=p+0x7cu+4u*i;
+            if(!axoPath.addr) { store<uint32_t>(slot,0u); continue; }
+            (void)Libc_sprintf_C05663(frame.ptr<char>(0x140u),gptr<const char>(0x308b38u),axoBase.addr,axoPath.addr,0u,0u,0u,0u,0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);
+            const auto axo=Common_LoadAxoByKeyTail_C00430(gptr<void>(managerField(0x4u)),frame.ptr<char>(0x140u).addr);
+            store<uint32_t>(slot,axo.addr);
+            const uint32_t axoPartList=load<uint32_t>(axo.addr+4u);
+            if(axoPartList==0u) {
+                (void)Libc_printf(gptr<const char>(0x308b58u),0x308b78u,0x257u,0x308b40u,0x308b98u,0u,0u,0u,0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);
+                scene705Break(0x14f2c8u); // the listing executes BREAK 0 after this diagnostic
+            }
+            const uint32_t record=load<uint32_t>(axoPartList+0x20u);
+            store<uint32_t>(p+0xa0u+0x10u*i,0u);
+            store<uint32_t>(p+0xa4u+0x10u*i,0u);
+            store<float>(p+0xa8u+0x10u*i,-0.5f*(load<float>(record+0x10u)+load<float>(record+0x14u)));
+            store<float>(p+0xacu+0x10u*i,1.0f);
+        }
     }
 
+    (void)Libc_memset(gptr<void>(p+0x414u),0,0x120u);
+    (void)Libc_memset(gptr<void>(p+0x534u),0,0x120u);
     // Per-entry integer lists: two GetIntsFromKey calls, each count 6, for 6 x 2.
     for(uint32_t i=0;i<6u;++i) {
         for(uint32_t panel=0;panel<2u;++panel) {
             (void)Libc_sprintf_C05663(frame.ptr<char>(0u),gptr<const char>(0x308ba8u),i+1u,panel,0u,0u,0u,0u,0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);
             if(CIdxRead_OpenSection(reader,frame.ptr<const char>(0u))==0) continue;
             const uint32_t listOffset=i*0x30u+panel*0x18u;
-            (void)CIdxRead_GetIntsFromKey(reader,gptr<const char>(0x308bb8u),gptr<int32_t>(p+0x418u+listOffset),6);
-            (void)CIdxRead_GetIntsFromKey(reader,gptr<const char>(0x308bc0u),gptr<int32_t>(p+0x538u+listOffset),6);
+            (void)CIdxRead_GetIntsFromKey(reader,gptr<const char>(0x308bb8u),gptr<int32_t>(p+0x414u+listOffset),6);
+            (void)CIdxRead_GetIntsFromKey(reader,gptr<const char>(0x308bc0u),gptr<int32_t>(p+0x534u+listOffset),6);
 
             // Literal translation of the unique 14f3e8..14f570 integer/float
             // transform. The first/second arrays are the two GetInts outputs.
             for(uint32_t row=0;row<6u;++row) {
-                const uint32_t rowAddress=p+0x534u+i*0x18u+panel*0x10u+row*8u;
+                const uint32_t rowAddress=p+0x534u+listOffset+row*4u;
                 const uint32_t rowTable=0x2e74b0u+row*4u;
-                const uint32_t out=p+0x424u+listOffset+row*4u;
+                const uint32_t out=p+0x424u+listOffset;
                 auto roundAway=[](float x) -> int32_t {
                     return static_cast<int32_t>(x>=0.0f?x+0.5f:x-0.5f);
                 };
@@ -535,11 +541,9 @@ void C01276(gptr<void> self, gptr<CIdxRead> reader)
                 } else {
                     const float scaled=static_cast<float>(load<int32_t>(out))*0x1.333332p+0f;
                     const int32_t candidate=roundAway(scaled);
-                    // At t0==4, a1 is carried from row 3 for nonnegative
-                    // values; the negative branch resets it to the table base.
-                    const uint32_t limitAddress=(scaled<0.0f?0x2e74b0u:0x2e74b0u+3u*4u)+0x10u;
-                    if(load<int32_t>(limitAddress)<candidate)
-                        store<int32_t>(limitAddress,candidate);
+                    // The branch delay slot resets the base on both paths.
+                    const int32_t previous=load<int32_t>(rowTable);
+                    store<int32_t>(rowTable,previous<candidate?candidate:previous);
                 }
             }
             CIdxRead_CloseSection(reader);
@@ -582,10 +586,10 @@ void C01276(gptr<void> self, gptr<CIdxRead> reader)
     }
     store<uint64_t>(frame.addr()+0x230u,load<uint64_t>(viewC));
     store<uint64_t>(frame.addr()+0x238u,load<uint64_t>(viewC+8u));
-    Common_ReplaceSlotObject_C00464(gptr<void>(load<uint32_t>(0x2e0bccu)),0,gptr<void>(view.addr));
+    Common_ReplaceSlotObject_C00464(gptr<void>(managerField(0xcu)),0,gptr<void>(view.addr));
     for(uint32_t i=0;i<3u;++i)
-        Common_SetRowPairOfElement(gptr<void>(load<uint32_t>(0x2e0bc8u)),0u,i,gptr<const void>(frame.addr()+0x1d0u+0x10u*i),gptr<const void>(frame.addr()+0x200u+0x10u*i),0.5f);
-    Common_CopyFloatsToRecord90(gptr<void>(load<uint32_t>(0x2e0bc8u)),0,gptr<const void>(frame.addr()+0x230u));
+        Common_SetRowPairOfElement(gptr<void>(managerField(0x8u)),0u,i,gptr<const void>(frame.addr()+0x1d0u+0x10u*i),gptr<const void>(frame.addr()+0x200u+0x10u*i),0.5f);
+    Common_CopyFloatsToRecord90(gptr<void>(managerField(0x8u)),0,gptr<const void>(frame.addr()+0x230u));
 
     const auto panel=C00059(0xa0u);
     store<uint32_t>(panel.addr,load<uint32_t>(p+0x48u));

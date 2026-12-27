@@ -220,6 +220,12 @@ Wave 150 restores the model pointer store in the branch delay slot.
 Growing and reserved vectors passed 384 checks on each side. Full
 suite passed 32,154,009 checks. Layer 59 C00313 first differs at
 0x008b3e40 now. No receipts imported.
+Wave 150 completed Mugen-2 battle at vsync 16500 with 110 passes,
+32 incomplete and no mismatches. Eigou-1 crashed in scene 2 at vsync
+13019. Wave 151 restores the panel manager indirection, six indexed
+AXO slots, panel strides and per-row limits. Focused suite passed 184
+checks per side and full suite passed 32,154,027 checks. No receipts
+imported. Mugen-2 layer 59 remains open.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

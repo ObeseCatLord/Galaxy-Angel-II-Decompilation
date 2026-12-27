@@ -51,7 +51,8 @@ void run(bool guest){
     std::vector<t44idx::Entry> idx;for(int i=1;i<=6;++i)idx.push_back({"#"+std::to_string(i),std::to_string(30+i)});
     CIdxRead_CIdxRead(gptr<void>(t44idx::kReader));
     t44idx::buildTable({{"MAIN",{{"COUNT","37"},{"PATH","scene.asset"}}},{"INDEX",std::move(idx)},
-        {"ASSETS",{{"BASE","dir/"},{"#0","one.zzz"},{"#1","two.zzz"}}},{"EXTRA",{{"BASE","dir/"},{"#0","one.axo"}}}});
+        {"ASSETS",{{"BASE","dir/"},{"#0","one.zzz"},{"#1","two.zzz"}}},{"EXTRA",{{"BASE","dir/"},{"#0","one.axo"}}},
+        {GA2_DISC_IS(EIGOU_1)?"PANEL_3_1":"UNUSED",{{"VALUE","10,20,30,40,50,60"},{"GAIN","1,2,3,4,5,6"}}}});
 
     std::memset(mem(self),0,0xf00u);std::memset(mem(payload),0,0x100u);
     put32(payload,payload);put32(payload+4u,payload);
@@ -74,7 +75,10 @@ void run(bool guest){
     put32(axo+4u,axo+0x100u);put32(axo+0x120u,axo+0x200u);
     put32(panelManager+4u,cache);
     if(GA2_DISC_IS(EIGOU_1)){
-        put32(0x2e0bc4u,cache);put32(0x2e0bc8u,viewRecords);put32(0x2e0bccu,viewOwner);
+        putText(0x308bb8u,"VALUE");putText(0x308bc0u,"GAIN");
+        std::memset(mem(0x2e74b0u),0,0x20u);
+        put32(self+0x80u,1u);put32(self+0xbcu,0xdeadbeefu);
+        put32(self+0x414u,1u);put32(self+0x650u,1u);
         prepareSceneParts(0xa10000u,0xa10100u,0xa10200u,0u);
     }
     constexpr uint32_t countOff[]={0x180u,0x1a8u,0x180u,0x1b8u,0x1a8u};
@@ -84,6 +88,17 @@ void run(bool guest){
     put32(self+0x48u,payload);
     GA2T_CHECK(get32(t44idx::kReader+12u)==t44idx::kData);
     invoke<&C01276>(env,guest,entry[GA2_DISC],gptr<void>(self),gptr<CIdxRead>(t44idx::kReader));
+    if(GA2_DISC_IS(EIGOU_1)){
+        GA2T_CHECK(get32(self+0x48cu)==10u&&get32(self+0x5c0u)==6u);
+        GA2T_CHECK(get32(0x2e74b0u)==14u&&get32(0x2e74c0u)==60u);
+        GA2T_CHECK(get32(0x2e74c4u)==114u&&get32(0x2e74ccu)==0u);
+        GA2T_CHECK(get32(self+0x950u)==0xffffffffu);
+        GA2T_CHECK(get32(self+0x7cu)==axo);
+        GA2T_CHECK(get32(self+0x80u)==0u);
+        GA2T_CHECK(get32(self+0xacu)==0x3f800000u);
+        GA2T_CHECK(get32(self+0xbcu)==0xdeadbeefu);
+        GA2T_CHECK(get32(self+0x414u)==0u&&get32(self+0x650u)==0u);
+    }
     GA2T_CHECK(get32(self+0x48u)==payload);
     GA2T_CHECK(get32(self+countOff[GA2_DISC])==37u);
     for(uint32_t i=0;i<(GA2_FAMILY_IS(A)?5u:6u);++i)
