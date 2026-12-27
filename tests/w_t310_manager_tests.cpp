@@ -15,7 +15,7 @@ constexpr uint32_t fw310=0x00930000u, resource310=0x00950000u;
 constexpr uint32_t sysWord310[]={0x2cca6cu,0x2e8fbcu,0x2ce58cu,0x2f7070u,0x2ea06cu};
 constexpr uint32_t rootWord310[]={0x2b6640u,0x2d2b40u,0x2b8140u,0x2e0bc0u,0x2d3bc0u};
 constexpr uint32_t fwWord310[]={0x2d3be4u,0x2f01e4u,0x2d56e4u,0x2fe2e4u,0x2f12a4u};
-constexpr uint32_t resourceWord310[]={0x2b68e0u,0x2c2de0u,0x2b83e0u,0x2e0e60u,0x2d3e60u};
+constexpr uint32_t resourceWord310[]={0x2b68e0u,0x2d2de0u,0x2b83e0u,0x2e0e60u,0x2d3e60u};
 void manager310(bool guest)
 {
     Env e;
@@ -39,6 +39,7 @@ void manager310(bool guest)
     put32(sysWord310[GA2_DISC],0u);
     constexpr uint32_t arg1=0x81234567u,arg2=0xfedcba98u;
     invoke<&Game_InitSlgManager_C01641>(e,guest,kAddr_Game_InitSlgManager_C01641,gptr<void>(obj310),arg1,arg2);
+    GA2T_CHECK(get32(resource310+0xa4u)==1u);
     GA2T_CHECK(get32(sysWord310[GA2_DISC])==obj310);
     GA2T_CHECK(get32(color310+0x40u)==0xff000000u);
     GA2T_CHECK(get32(fw310+0x20u)==1u);

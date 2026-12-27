@@ -112,6 +112,13 @@ in scene 2 and Eigou 1 in scene 9. Eigou 2 stopped after iteration 4,120 with
 stale stack path for key 998, word -1. Wave 134 restores the missing-name
 branches and the three separate filename buffers. All 240 focused checks
 passed on both sides and the full suite passed 32,145,791 checks.
+Wave 134 Eigou 2 reached scene 3 at iteration 18,575 but stopped during battle
+initialization. C01641 passed invalid voice strings to C00651. Wave 135 corrects
+the Eigou 2 filename and path and the Mugen 1 resource pointer. Verified the
+three addresses against all five original call sites and checked both strings.
+All 320 focused checks passed per side (busy resource). Full suite passed 32,145,801
+checks. Eigou 1 reached title state 6, choice 1 and continued polling the card.
+Investigate the nested save/load scene. No receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

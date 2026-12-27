@@ -157,3 +157,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w132 | 2026-12-27 | Background model event handle | 0 | 168 native and 168 original checks passed. Full suite passed 32,144,949 checks. | 7380 | Final gameplay regression remains open. |
 | w133 | 2026-12-27 | Save and load scene ownership | 0 | 1,454 native and 1,454 original checks passed. Full suite passed 32,145,681 checks. | 7380 | Final gameplay regression remains open. |
 | w134 | 2026-12-27 | Adventure resource filenames | 0 | 240 native and 240 original checks passed. Full suite passed 32,145,791 checks. | 7380 | Final gameplay regression remains open. |
+| w135 | 2026-12-27 | Battle voice resource addresses | 0 | 320 native and 320 original checks passed. Full suite passed 32,145,801 checks. | 7380 | Final gameplay regression remains open. |
