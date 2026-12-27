@@ -251,7 +251,8 @@ void Game_C07230(::ga2::gptr<void> self)
     const uint32_t frame = addr(*ctx, 29u) - 0x20u;
     word(*ctx, 29u, frame);
     ::ga2::store<uint64_t>(frame + 0x10u, low(*ctx, 16u));
-    put(*ctx, 16u, low(*ctx, 4u));
+    // Direct callers pass the new list in self while a0 can still hold the allocator's argument.
+    word(*ctx, 16u, self.addr);
     put(*ctx, 4u, addr(*ctx, 16u) + 0x30u);
     ::ga2::store<uint64_t>(frame + 0x18u, low(*ctx, 31u));
     put(*ctx, 16u, addr(*ctx, 16u) + 0x58u); // JAL delay slot
@@ -265,7 +266,6 @@ void Game_C07230(::ga2::gptr<void> self)
     put(*ctx, 31u, ::ga2::load<uint64_t>(frame + 0x18u));
     put(*ctx, 16u, ::ga2::load<uint64_t>(frame + 0x10u));
     returnAt(*ctx, entry, 0x30u, frame + 0x20u);
-    (void)self;
 }
 #endif
 

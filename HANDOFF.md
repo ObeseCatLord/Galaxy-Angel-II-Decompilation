@@ -60,6 +60,11 @@ without reaching battle. No credit. A separate Mugen 2 diagnostic traced script 
 a failed allocation. The path lookup returned the first metadata word instead of the third.
 Wave 126 corrects the destination for the four-word record and the Mugen 2 and Eigou 2
 ASN allocation labels. Focused checks passed 675 on each side. Full suite passed 32,144,648 checks.
+Wave 126 Mugen 2 loaded the script. The measured run stalled during loading and was
+terminated with no credit. A diagnostic traced the condition vector cleanup loop to C07230
+using stale a0 rather than the list supplied by C03930. Wave 127 initializes the supplied
+list and tests the direct and guest paths on dirty storage. All 564 focused checks passed
+on both sides. Full suite passed 32,144,672 checks.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

@@ -149,3 +149,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w124 | 2026-12-27 | Mugen 2 save slot confirmation and page navigation | 0 | 908 native and 908 original checks passed. Full suite passed 32,144,614 checks. | 7380 | Final gameplay regression remains open. |
 | w125 | 2026-12-27 | Mugen 2 title intro and menu rows | 0 | 238 native and 238 original checks passed. Full suite passed 32,144,618 checks. | 7380 | Final gameplay regression remains open. |
 | w126 | 2026-12-27 | Archive size lookup and ASN allocation labels | 0 | 675 native and 675 original checks passed. Full suite passed 32,144,648 checks. | 7380 | Final gameplay regression remains open. |
+| w127 | 2026-12-27 | Adventure condition list initialization | 0 | 564 native and 564 original checks passed. Full suite passed 32,144,672 checks. | 7380 | Final gameplay regression remains open. |

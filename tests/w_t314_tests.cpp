@@ -178,6 +178,17 @@ namespace tests
                         str(keys+0xa8u,"CA"); str(keys+0xb0u,"SA"); str(keys+0xb8u,"IA");
                         str(keys+0xc0u,"CB"); str(keys+0xc8u,"SB"); str(keys+0xd0u,"SC");
                         str(keys+0xd8u,"IC"); str(keys+0xe0u,"CC");
+#if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
+                        // A reused block has dirty vector storage. A direct call must ignore stale a0.
+                        std::memset(mem(self+vec),0xcd,16);
+                        put32(records+vec+4u,0x1234u);
+                        ::ga2::abi::setScalarReg(env.ctx.r[4],records);
+                        invoke<&Game_C07230>(env,guest,kAddr_Game_C07230,gptr<void>(self));
+                        GA2T_CHECK(get32(self+vec)==0xcdcdcdcdu && get32(records+vec+4u)==0x1234u);
+                        GA2T_CHECK(get32(self+vec+4u)==0 && get32(self+vec+8u)==0 && get32(self+vec+12u)==0);
+                        put32(records+vec+4u,0u);
+                        env.prepare();
+#endif
                         put32(self+vec+4u,records);
                         // Exercise insertion into spare capacity and shrinking an existing vector.
                         put32(self+vec+8u,records+(scenario==2 ? 2u*stride : 0u));
