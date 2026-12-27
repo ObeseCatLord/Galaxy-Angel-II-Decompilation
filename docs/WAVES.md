@@ -144,3 +144,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w119 | 2026-12-27 | Alternate save screen parts on Mugen 1 and Eigou 2 | 0 | 722 native and 722 original checks passed. Full suite passed 32,143,673 checks. | 7380 | Final gameplay regression remains open. |
 | w120 | 2026-12-27 | Save buffer pointers, full record copies and state transitions on all five discs | 0 | 860 native and 860 original checks passed. Full suite passed 32,144,001 checks. | 7380 | Final gameplay regression remains open. |
 | w121 | 2026-12-27 | Adventure table names, list layout and condition slots | 0 | 610 native and 610 original checks passed. Full suite passed 32,144,061 checks. | 7380 | Final gameplay regression remains open. |
+| w122 | 2026-12-27 | Startup continuation registers and stack frames on all five discs | 0 | 460 native and 460 original checks passed. Full suite passed 32,144,296 checks. | 7380 | Final gameplay regression remains open. |

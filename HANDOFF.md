@@ -35,6 +35,12 @@ Wave 121 splits the packed selection into two halfwords, fixes the disc-specific
 and reads all three pairs per slot up to the first missing entry. The loader rejection cases
 passed 70 checks and the reader suite passed 540 on both sides. Full suite passed 32,144,061 checks.
 Verify valid selection via the saved map replay. Do not import timer-only or diagnostic results.
+Wave 121 saved map reached scene 2, then finished 6,500 vsyncs with 6,411 iterations,
+74 passes, 26 incomplete and no measured mismatch. Review the texture release assertion
+and the C06281 to C01262 floating argument warning separately. No receipts imported.
+Mugen 1 returned from the startup epilogue at 0x294c28 to zero. Wave 122 preserves both
+guest frames and the search continuation registers during kernel callback transfers.
+All 460 focused checks passed against native and original code. Full suite passed 32,144,296 checks.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

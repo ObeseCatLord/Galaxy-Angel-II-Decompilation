@@ -17,8 +17,11 @@ void _InitSys()
         ctx.in_delay_slot = false;
     };
     {
-        ::ga2::GuestFrame frame(0x10u);
-        w114::save(frame, 0u, w114::kRa);
+        // A kernel callback can transfer execution to the dispatcher. Its
+        // continuation still uses this frame until the LD at entry + 0x48.
+        const uint32_t sp = static_cast<uint32_t>(w114::reg(29)) - 0x10u;
+        ::ga2::abi::setScalarReg(ctx.r[29], sp);
+        ::ga2::store<uint64_t>(sp, w114::reg(w114::kRa));
         jal(0x08u, kAddr_supplement_crt0);
         (void)supplement_crt0();
         jal(0x10u, kAddr_InitSystemCallTableAddress);
@@ -36,7 +39,8 @@ void _InitSys()
         InitExecPS2();
         jal(0x40u, kAddr_InitTLBFunctions);
         (void)InitTLBFunctions();
-        ::ga2::abi::setScalarReg(ctx.r[31], ::ga2::load<uint64_t>(frame.addr()));
+        ::ga2::abi::setScalarReg(ctx.r[31], ::ga2::load<uint64_t>(sp));
+        ::ga2::abi::setScalarReg(ctx.r[29], sp + 0x10u);
     }
     ctx.branch_pc = kAddr__InitSys + 0x4cu;
     ctx.pc = kAddr_Sce_ClearStateWordsAndBuffer_C06029;

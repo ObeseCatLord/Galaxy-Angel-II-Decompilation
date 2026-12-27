@@ -75,6 +75,7 @@ namespace tests
                 ::ga2::g_env.ctx = ctx;
                 ::ga2::abi::callin<&_InitSys, 0u>(ram, ctx, &runtime);
                 GA2T_CHECK(ctx->pc == kReturn289 && get(*ctx, 29u) == kSp289);
+                GA2T_CHECK(get32(kSp289 - 0x10u) == kReturn289);
                 GA2T_CHECK(get32(table) == 0x80010000u);
                 uint32_t handler = 0u;
                 GA2T_CHECK(runtime.findEeSyscallOverride(0x33u, handler) && handler == 0x00180000u);

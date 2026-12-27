@@ -70,11 +70,18 @@ namespace tests
             }
             R5900Context ctx{};
             ctx.pc = kAddr_InitSystemCallTableAddress;
+            for (unsigned i = 0; i < 7u; ++i)
+                ::ga2::abi::setScalarReg(ctx.r[16u + i], 0x61000000u + i);
             ::ga2::abi::setScalarReg(ctx.r[29], kSp279);
             ::ga2::abi::setScalarReg(ctx.r[31], 0x00100000u);
             uint8_t *const previousArena = ::ga2::g_arena;
             ::ga2::abi::callin<&InitSystemCallTableAddress, 0u>(ram, &ctx, &runtime);
             ::ga2::g_arena = previousArena;
+            GA2T_CHECK(get(kSp279 - 0x10u) == 0x00100000u);
+            for (unsigned i = 0; i < 7u; ++i) {
+                GA2T_CHECK(get(kSp279 - 0x80u + 0x10u * i) == 0x61000000u + i);
+                GA2T_CHECK(static_cast<uint32_t>(_mm_cvtsi128_si32(ctx.r[16u + i])) == 0x61000000u + i);
+            }
             GA2T_CHECK(get(table) == (0x80000000u | (kBase279 + (order ? 0x20u : 0u))));
             for (const auto &entry : {std::pair<uint32_t, uint32_t>{kIndexA279, kHandlerA279},
                                       std::pair<uint32_t, uint32_t>{kIndexB279, kHandlerB279}})
