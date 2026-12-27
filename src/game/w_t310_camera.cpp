@@ -125,7 +125,7 @@ void move250(uint32_t self,float dt,::ga2::GuestFrame &frame)
     if (bz<pz) pz=bz;
     if (pz<-bz) pz=-bz;
     store<float>(self,px); store<float>(self+8u,pz);
-    if (load<float>(self+4u)<-2.f) store<float>(self+4u,-2.f);
+    if (-2.f<load<float>(self+4u)) store<float>(self+4u,-2.f);
     const float dx=load<float>(dims), dz=load<float>(dims+8u);
     const float extent=dx<dz?dz:dx;
     const float factor=-(((extent*eps)*0.5f+1.f)*bits250(0x3f8cccccu))*Libc_tanf(Common_GetFloatA0(gptr<void>(self)));
@@ -137,21 +137,21 @@ void transition250(uint32_t self,float dt,bool tracked)
     float left=load<float>(timer)-dt;
     if (left<0.f) left=0.f;
     store<float>(timer,left);
-    const float tx=tracked ? load<float>(load<uint32_t>(self+0x170u)+pos250)*bits250(0x3a83126eu)
-                           : load<float>(self+0x180u);
-    const float tz=tracked ? load<float>(load<uint32_t>(self+0x170u)+pos250+8u)*bits250(0x3a83126eu)
-                           : load<float>(self+0x188u);
-    const float dx=tx-load<float>(self+0x160u), dz=tz-load<float>(self+0x168u);
+    // Both transitions start at the saved view. State 2 follows a moving destination.
+    const uint32_t dest=tracked ? load<uint32_t>(self+0x170u)+pos250 : self+0x160u;
+    const float tx=tracked ? load<float>(dest)*bits250(0x3a83126eu) : load<float>(dest);
+    const float tz=tracked ? load<float>(dest+8u)*bits250(0x3a83126eu) : load<float>(dest+8u);
+    const float dx=load<float>(self+0x180u)-tx, dz=load<float>(self+0x188u)-tz;
     const float length=std::sqrt(dx*dx+dz*dz);
     if (bits250(0x3c23d70au)<length && 0.f<left) {
         const float angle=::ga2::fdivS((load<float>(self+0x17cu)-left)*bits250(0x3fc90fdau),load<float>(self+0x17cu));
         const float v=Common_LookupTable1024(angle);
         const float scale=::ga2::fdivS(length-length*v,length);
-        store<float>(self,dx*scale+load<float>(self+0x160u));
-        store<float>(self+8u,dz*scale+load<float>(self+0x168u));
+        store<float>(self,dx*scale+tx);
+        store<float>(self+8u,dz*scale+tz);
     } else {
-        store<float>(self,tracked?tx:load<float>(self+0x160u));
-        store<float>(self+8u,tracked?tz:load<float>(self+0x168u));
+        store<float>(self,tx);
+        store<float>(self+8u,tz);
         store<uint32_t>(self+0x150u,load<uint32_t>(self+0x154u));
     }
 }

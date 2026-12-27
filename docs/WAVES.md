@@ -160,3 +160,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w135 | 2026-12-27 | Battle voice resource addresses | 0 | 320 native and 320 original checks passed. Full suite passed 32,145,801 checks. | 7380 | Final gameplay regression remains open. |
 | w136 | 2026-12-27 | Battle gauges and Eigou 1 load confirmation | 0 | 1,052 native and 1,052 original checks passed. Full suite passed 32,145,873 checks. | 7380 | Final gameplay regression remains open. |
 | w137 | 2026-12-27 | Voice callbacks and sound matrix | 0 | 1,445 native and 1,445 original checks passed. Full suite passed 32,145,923 checks. | 7380 | Final gameplay regression remains open. |
+| w138 | 2026-12-27 | Collision effects and map camera | 0 | 330 native and 330 original checks passed. Full suite passed 32,146,133 checks. | 7380 | Final gameplay regression remains open. |

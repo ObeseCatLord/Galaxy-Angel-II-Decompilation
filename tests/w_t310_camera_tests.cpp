@@ -57,6 +57,14 @@ void camera310(bool guest)
     const float eps=::ga2::floatFromBits(0x3a83126eu);
     GA2T_CHECK(get32(obj)==floatBitsOf(1000.f*eps) && get32(obj+8u)==floatBitsOf(2000.f*eps));
     GA2T_CHECK(get32(obj+0x150u)==0u);
+    // If the saved view is already on the target, finish even with time left.
+    // The fixed destination still differs and must be ignored in tracked mode.
+    put32(obj+0x150u,2u); put32(obj+0x154u,3u);
+    put32(obj+0x178u,floatBitsOf(1.f)); put32(obj+0x17cu,floatBitsOf(1.f));
+    put32(obj+0x180u,floatBitsOf(1.f)); put32(obj+0x188u,floatBitsOf(2.f));
+    run(0.25f);
+    GA2T_CHECK(get32(obj+0x178u)==floatBitsOf(0.75f) && get32(obj+0x150u)==3u);
+    GA2T_CHECK(get32(obj)==floatBitsOf(1000.f*eps) && get32(obj+8u)==floatBitsOf(2000.f*eps));
     // State 3 follows the live manager only while it has a target.
 #if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
     constexpr uint32_t managerOffset=0x514u;

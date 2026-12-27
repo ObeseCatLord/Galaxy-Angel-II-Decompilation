@@ -72,7 +72,6 @@ void Game_UpdateCollisionEffect_C02545(float seconds,gptr<void> self)
     ::ga2::g_env.ctx->f[23]=seconds;
     if(rd(0x98)) return;
     const uint32_t state=rd(0x6c);
-    if(state>=8) return;
     if(state<=3 || state==6) {
         if(state==3 && rd(0x7c)) {
             Game_PromoteSlotState2To3(gptr<void>(load<uint32_t>(root311[GA2_DISC]+4)),rd(0x90));
@@ -99,7 +98,7 @@ void Game_UpdateCollisionEffect_C02545(float seconds,gptr<void> self)
         if(state==1 && near311(rf(0x74),bits311(0x3dcccccc)) && near311(rf(0x78),1.0f)) wr(0x6c,2);
         if(state==2 && near311(rf(0x74),1.0f) && near311(rf(0x78),bits311(0x3dcccccc))) wr(0x6c,3);
         if(state==6 && near311(rf(0x74),1.5f) && near311(rf(0x78),0.0f)) {
-            Common_QueueTreeOfWord30_C00090(gptr<void>(framework311()));
+            Common_QueueTreeOfWord30_C00090(self);
             return;
         }
     }
@@ -110,20 +109,30 @@ void Game_UpdateCollisionEffect_C02545(float seconds,gptr<void> self)
             applyScale311(self.addr);
         }
     } else if(state==5) {
-        if(!rd(0x7c)) { Common_QueueTreeOfWord30_C00090(gptr<void>(framework311())); return; }
+        if(!rd(0x7c)) { Common_QueueTreeOfWord30_C00090(self); return; }
         wr(0x80,0); wr(0x7c,0);
     }
-    const uint32_t object=rd(0x60);
-    if(object) {
-        const uint32_t mgr=manager311();
-        const uint32_t color=frame.frame.addr();
-        (void)Cg_GetColor(gptr<void>(mgr),gptr<void>(object),gptr<uint8_t>(color));
-        const int32_t alpha=static_cast<int32_t>(rd(0x70)-14u);
-        wr(0x70,alpha<0?0u:static_cast<uint32_t>(alpha));
-        store<uint8_t>(color+3,static_cast<uint8_t>(rd(0x70)));
-        (void)Cg_SetColorBytes(gptr<void>(mgr),gptr<void>(object),load<uint32_t>(color)&0xffffffu);
+    auto setColor=[&](uint32_t offset,bool fade) {
+        const uint32_t color=frame.frame.addr()+offset;
+        (void)Cg_GetColor(gptr<void>(manager311()),gptr<void>(rd(0x60)),gptr<uint8_t>(color));
+        if(fade) {
+            const int32_t alpha=static_cast<int32_t>(rd(0x70)-14u);
+            wr(0x70,alpha<0?0u:static_cast<uint32_t>(alpha));
+            store<uint8_t>(color+3,static_cast<uint8_t>(rd(0x70)));
+        } else {
+            const uint32_t mode=rd(0x84);
+            if(mode<=2 || mode==5) store<uint8_t>(color+3,0xff);
+            else if(mode==4) store<uint8_t>(color+3,0x80);
+        }
+        store<uint32_t>(color+0x20,load<uint32_t>(color));
+        (void)Cg_SetColorBytes(gptr<void>(manager311()),gptr<void>(rd(0x60)),load<uint32_t>(color+0x20));
+    };
+    if(state==7) {
+        if(rd(0x7c)) { wr(0x80,0); wr(0x7c,0); }
+        if(rd(0x60)) setColor(0,true);
         if(rf(0x80)>=bits311(0x3f199999)) wr(0x6c,6);
     }
+    if(rd(0x60)) setColor(0x30,false);
     wf(0x80,rf(0x80)+seconds);
 }
 GA2_END_DISC_NS

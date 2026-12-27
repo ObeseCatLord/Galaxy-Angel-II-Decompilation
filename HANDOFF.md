@@ -134,6 +134,13 @@ masked frames on every disc and uses registered C01876 and C01877 addresses.
 205 callback and 1,240 matrix checks passed per side. Full suite passed 32,145,923
 checks. The captured C01646 call was invalid offline (PC zero). Require live
 comparison before credit. No receipts imported.
+Wave 137 Eigou 2 reached battle and completed 21,500 vsyncs, 21,331
+iterations. The C01646 sample passed. C02545 mismatched 16 times and C02580
+twice. Wave 138 queues the effect itself, separates opacity selection from the
+fade state, and tracks the target from the saved view with the original camera
+height limit. The focused suites passed 330 checks per side on five discs and
+the full suite passed 32,146,133 checks. All ten visible saved calls had an invalid
+original PC offline. Require fresh gameplay evidence. No receipts imported.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

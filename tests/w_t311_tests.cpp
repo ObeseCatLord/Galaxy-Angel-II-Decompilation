@@ -1,4 +1,5 @@
 #include "ga2gen.h"
+#include "ga2/data_addr_wave_t131.h"
 #include "ga2/data_addr_wave_t122.h"
 #include "w_t115_support.h"
 #include "w_t172_support.h"
@@ -187,6 +188,28 @@ namespace tests
             GA2T_CHECK(get32(obj+0x6c)==1 && get32(obj+0x80)==floatBitsOf(2.25f));
             put32(obj+0x74,floatBitsOf(0.1f)); put32(obj+0x78,floatBitsOf(1.0f));
             run(0.0f); GA2T_CHECK(get32(obj+0x6c)==2);
+            put32(root[GA2_DISC],b); put32(obj+0x60,c); put32(obj+0x70,30);
+            for(unsigned mode=0;mode<7;++mode) {
+                put32(obj+0x84,mode); put32(c+0x38,0x42123456);
+                put32(obj+0x6c,mode==6?8:0); run(0.f);
+                const unsigned alpha=mode==4?128:(mode==3 || mode==6?66:255);
+                GA2T_CHECK(get32(c+0x38)==((alpha<<24)|0x123456u));
+                GA2T_CHECK(get32(obj+0x70)==30 && get32(obj+0x6c)==(mode==6?8u:0u));
+            }
+            put32(obj+0x84,3); put32(obj+0x6c,7); put32(obj+0x7c,1);
+            run(0.75f);
+            GA2T_CHECK(get32(c+0x38)==0x10123456 && get32(obj+0x70)==16);
+            GA2T_CHECK(get32(obj+0x6c)==7 && get32(obj+0x7c)==0 && get32(obj+0x80)==floatBitsOf(0.75f));
+            run(0.f);
+            GA2T_CHECK(get32(c+0x38)==0x02123456 && get32(obj+0x6c)==6);
+            put32(obj+0x60,0); put32(obj+0x74,floatBitsOf(1.5f)); put32(obj+0x78,0);
+            put32(kData_Word_C00090_HandleTable_t131,t);
+            put32(t+4,b); put32(t+8,b+8); put32(t+0x14,b+0x40);
+            put32(b,obj); put32(b+0x40,0x40); put32(obj+0x30,0x400000);
+            put32(obj+8,b+0x80); put32(b+0x9c,stubAddress(0));
+            run(0.25f);
+            GA2T_CHECK(get32(obj+0x80)==floatBitsOf(0.75f));
+            GA2T_CHECK(get32(t+0x1430)==obj+0x28);
             GA2T_CHECK(e.preserved());
         }
         void camera(bool guest)
