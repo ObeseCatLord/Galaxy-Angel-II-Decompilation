@@ -75,13 +75,19 @@ void Game_SetAdvResourceSlot_C03418(gptr<void> self,int32_t slot,uint32_t key,ui
     const int32_t lookup=GA2_FAMILY_IS(A)?static_cast<int32_t>(key):
         (static_cast<int32_t>(key)<0?0:static_cast<int32_t>(key));
     const uint32_t value=Game_FindIntMapValue3236(gptr<void>(db),lookup);
-    const auto data=Game_AddressOfData3232();
-    const auto str=Game_FindFixString30ByKey_C03218(gptr<void>(value),word,1);
-    const uint32_t buf=f.addr()+(GA2_FAMILY_IS(A)?0x80:0x100);
-    if(str.addr)
-        (void)Libc_sprintf_C05663(gptr<char>(buf),gptr<const char>(format325[GA2_DISC]),
-            sx325(data.addr),sx325(str.addr),0,0,0,0,0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);
-    (void)Game_RequestFileCacheEntry_C03247(gptr<void>(load<uint32_t>(cache325[GA2_DISC])),0,gptr<const char>(buf),GA2_FAMILY_IS(A)?suffix:sx325(static_cast<uint32_t>(suffix)));
+    // The three branches use separate buffers for update, move and insertion.
+    // A missing name skips the request but still commits the slot change.
+    if(GA2_FAMILY_IS(A) || value) {
+        const auto data=Game_AddressOfData3232();
+        const auto str=Game_FindFixString30ByKey_C03218(gptr<void>(value),word,1);
+        if(str.addr) {
+            const uint32_t buf=f.addr()+(old<0?0x100u:old==slot?0u:0x80u);
+            (void)Libc_sprintf_C05663(gptr<char>(buf),gptr<const char>(format325[GA2_DISC]),
+                sx325(data.addr),sx325(str.addr),0,0,0,0,0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);
+            (void)Game_RequestFileCacheEntry_C03247(gptr<void>(load<uint32_t>(cache325[GA2_DISC])),
+                0,gptr<const char>(buf),GA2_FAMILY_IS(A)?suffix:sx325(static_cast<uint32_t>(suffix)));
+        }
+    }
     if(old>=0 && old!=slot) {
         moveSlot();
     }

@@ -105,6 +105,13 @@ and by its parent. Wave 133 retains the root at scene +4 and looks up each part
 from it. All five originals agree. The new cached-texture fixture distinguishes
 the root from a missing child. All 1,454 focused checks passed on each side.
 Full suite passed 32,145,681 checks. Check for texture assertions as well as scene coverage.
+Wave 133 cleared the texture asserts in Zettai and Mugen 2. Both Zettai runs and
+Mugen 1 passed review. Corrupt control detected 96 mismatches. Mugen 2 stayed
+in scene 2 and Eigou 1 in scene 9. Eigou 2 stopped after iteration 4,120 with
+253 open failures. No receipts imported. A trace showed C03418 requesting a
+stale stack path for key 998, word -1. Wave 134 restores the missing-name
+branches and the three separate filename buffers. All 240 focused checks
+passed on both sides and the full suite passed 32,145,791 checks.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

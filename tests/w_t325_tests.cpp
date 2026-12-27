@@ -99,6 +99,24 @@ void slots325(bool guest) {
     invoke<&Game_SetAdvResourceSlot_C03418>(env,guest,kAddr_Game_SetAdvResourceSlot_C03418,
         gptr<void>(self),1,17u,17u,1ull);
     GA2T_CHECK(get32(self+base+8)==17 && get32(self+base+12)==17);
+    GA2T_CHECK((get32(file+0x90u)&2u)!=0u);
+    // Leave a valid cached filename in every scratch buffer. A spurious
+    // request on a missing name would requeue this file.
+    put32(record+0x148u,entries);
+    put32(file+0x90u,0u);
+    const uint32_t frame=get(env.ctx,29u)-(GA2_FAMILY_IS(A)?0x1d0u:0x1e0u);
+    for(uint32_t off:{0u,0x80u,0x100u})
+        std::memcpy(mem(frame+off),"adv/face/test",14);
+    for(int32_t slot:{1,0,2}) {
+        if(slot==2) put32(self+base,0xffffffffu);
+        const uint32_t word=slot==1?0xffffffffu:42u;
+        invoke<&Game_SetAdvResourceSlot_C03418>(env,guest,kAddr_Game_SetAdvResourceSlot_C03418,
+            gptr<void>(self),slot,17u,word,1ull);
+        GA2T_CHECK(get32(self+base+8u*slot)==17u);
+        GA2T_CHECK(get32(self+base+8u*slot+4u)==word);
+        GA2T_CHECK(get32(file+0x90u)==0u);
+        if(slot==0) GA2T_CHECK(get32(self+base+8u)==0xffffffffu && !get32(self+base+12u));
+    }
     GA2T_CHECK(!guest || env.preserved());
 }
 void scene325(bool guest) {
