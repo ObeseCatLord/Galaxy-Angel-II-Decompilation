@@ -19,7 +19,7 @@ constexpr Config647 k647{0x2ff000u,0x2f80c0u,0x312408u,0x312410u,0x312418u,0x312
 constexpr Config647 k647{0x2f1f30u,0x2eb080u,0x305038u,0x305040u,0x305048u,0x305058u,0x305060u,0x2d39a0u};
 #endif
 uint64_t signed647(uint32_t v){return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(v)));}
-void format647(uint32_t dst,uint32_t format,uint64_t value){(void)Libc_sprintf_C05663(gptr<char>(dst),gptr<const char>(format),value,0u,0u,0u,0u,0u,0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);}
+void format647(uint32_t dst,uint32_t format,uint64_t value,uint64_t suffix=0){(void)Libc_sprintf_C05663(gptr<char>(dst),gptr<const char>(format),value,suffix,0u,0u,0u,0u,0.f,0.f,0.f,0.f,0.f,0.f,0.f,0.f);}
 }
 // orig zettai 0x201d00, mugen-1 0x21b3f0, mugen-2 0x2037a8, eigou-1 0x2280a8, eigou-2 0x21c460; cluster C04127
 // Resolve the indexed resource name, return a cached record or request and open the resource, decompressing cached bytes when required.
@@ -36,13 +36,13 @@ gptr<void> Game_FindOrOpenAdvMatResource_C04127(gptr<void> self,uint64_t key)
     const auto element=Game_ElementAddr28(record,static_cast<int32_t>(key));
     if(base==0u)base=k647.defaultBase;
     if(element.addr==0u)return gptr<void>(0u);
-    format647(sp,k647.baseFormat,base);
+    format647(sp,k647.baseFormat,base,signed647(element.addr));
     format647(sp+0x40u,k647.nameFormat,key);
     const auto found=Game_FindRecordInSlot_C03251(gptr<void>(load<uint32_t>(k647.listSlot)),0,gptr<const char>(sp+0x40u));
     if(found.addr==0u){
-        (void)C00225(gptr<uint32_t>(sp+0x4cu),gptr<const char>(sp+0x40u),gptr<void>(0u),1u,0u);
+        (void)C00225(gptr<uint32_t>(sp+0x54u),gptr<const char>(sp+0x40u),gptr<void>(0u),1u,0u);
         const auto opened=C00546(gptr<void>(load<uint32_t>(self.addr+0x48u)),gptr<const char>(sp),0u,0u);
-        Common_ReleaseIndexAndMaybeFree_C00226(gptr<void>(sp+0x4cu),2u);
+        Common_ReleaseIndexAndMaybeFree_C00226(gptr<void>(sp+0x54u),2u);
         return opened;
     }
     (void)Common_GetNodeState90(found);

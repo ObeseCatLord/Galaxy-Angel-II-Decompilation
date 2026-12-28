@@ -1,5 +1,5 @@
 #include "ga2gen.h"
-#include "w_t115_support.h"
+#include "w_t157_support.h"
 #include <cstring>
 
 GA2_BEGIN_DISC_NS
@@ -22,15 +22,15 @@ void seed(Env &e,bool match){clearArena();
 #ifdef runNative
  ::origcheck::readOnlyData();
 #endif
- e.prepare();std::memset(mem(kDb),0,0x240u);std::memset(mem(kObject),0,0x200u);std::memset(mem(kSelf),0,0x80u);
+ t157test::seedStdio();e.prepare();std::memcpy(mem(kBaseFormat[GA2_DISC]),"%s%s",5u);std::memcpy(mem(kNameFormat[GA2_DISC]),"advmat%03d",11u);std::memset(mem(kDb),0,0x240u);std::memset(mem(kObject),0,0x200u);std::memset(mem(kSelf),0,0x80u);
  put32(kDbSlot[GA2_DISC],kDb);put32(kListSlot[GA2_DISC],kTable);put32(kMgrSlot[GA2_DISC],kManager);put32(kSelf+0x48u,kManager);
  const uint32_t rec=kDb+0x14u+3u*0x38u;std::memcpy(mem(rec),"base",5u);put32(rec+0x2cu,0x0092b000u);put32(rec+0x30u,0x0092b028u);std::memcpy(mem(0x0092b000u),"part",5u);
  put32(kTable,kObject);put32(kObject+0x78u,kObject+0x78u);
  if(match){
-   formatForFixture(kName,kNameFormat[GA2_DISC],0u);formatForFixture(0x0092b100u,kBaseFormat[GA2_DISC],rec);
+   formatForFixture(kName,kNameFormat[GA2_DISC],0u);std::memcpy(mem(0x0092b100u),"basepart",9u);
    put32(kObject+0x78u,kRows+0x88u);put32(kRows+0x88u,kObject+0x78u);std::memcpy(mem(kRows),mem(kName),std::strlen(reinterpret_cast<const char*>(mem(kName)))+1u);
    put32(kRows+0x90u,0u);put32(kRows+0xa0u,kData);put32(kRows+0xa8u,kAux);put32(kAux+0x38u,1u);put32(kAux+0x3cu,kRows+0x100u);
-   put32(kRows+0x100u,kName);put32(kRows+0x104u,0u);put32(kRows+0x108u,4u);put32(kRows+0x10cu,0u);put32(kAux+0x34u,kData);std::memcpy(mem(kData),"DATA",4u);
+   put32(kRows+0x100u,0x0092b100u);put32(kRows+0x104u,0u);put32(kRows+0x108u,4u);put32(kRows+0x10cu,0u);put32(kAux+0x34u,kData);std::memcpy(mem(kData),"DATA",4u);
    stubs().reset();put32(kAllocGlobal[GA2_DISC],kAllocator);put32(kAllocator,kManager+0x100u);put32(kAllocator+4u,stubAddress(0));put32(kAllocator+8u,stubAddress(1));
    put32(kPool[GA2_DISC]+0xcu,0u);put32(kPool[GA2_DISC]+0x10u,0u);stubs().results[0]={kCopy};
  } else stubs().reset();
@@ -38,7 +38,7 @@ void seed(Env &e,bool match){clearArena();
 void check(bool guest,uint64_t key,bool inRange,bool match){Env e;GA2T_CHECK(e.ok);if(!e.ok)return;seed(e,match);const uint32_t sp=get(e.ctx,29u);
  const auto result=invoke<&Game_FindOrOpenAdvMatResource_C04127>(e,guest,kEntry[GA2_DISC],gptr<void>(kSelf),key);
  GA2T_CHECK(result==0u);GA2T_CHECK(get(e.ctx,29u)==sp&&e.preserved());GA2T_CHECK(get64(sp-0xa0u+0x98u)==kReturn);
- if(inRange){GA2T_CHECK(get32(kDbSlot[GA2_DISC])==kDb&&get32(kSelf+0x48u)==kManager);}
+ if(inRange){GA2T_CHECK(std::memcmp(mem(sp-0xa0u),"basepart",9u)==0);GA2T_CHECK(get32(kDbSlot[GA2_DISC])==kDb&&get32(kSelf+0x48u)==kManager);}
  if(match){GA2T_CHECK(stubs().seen.size()==2u);if(stubs().seen.size()==2u){GA2T_CHECK(stubs().seen[0].a1==4u&&stubs().seen[0].a2==0x10u&&stubs().seen[0].a3==kPoolName[GA2_DISC]);GA2T_CHECK(stubs().seen[1].a1==kCopy&&stubs().seen[1].a2==kDebugName[GA2_DISC]);}GA2T_CHECK(std::memcmp(mem(kCopy),"DATA",4u)==0);}
 }
 }

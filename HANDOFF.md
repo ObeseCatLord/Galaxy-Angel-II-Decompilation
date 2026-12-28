@@ -4,6 +4,32 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 169
+
+Ten reviewed replays passed 1,329 comparisons. The 32 new pairs bring
+coverage to 13,755 of 32,393. All 32 still need at least one other disc.
+Full-disc coverage remains 2,498 of 7,380 (33.85%).
+
+C04127 now joins the base and indexed filename and uses the correct
+request slot. The fixture seeds stdio and checks the joined name.
+The original passed 200 checks across five discs without stand-ins.
+The suite passed 32,155,081 checks. Fresh first calls passed live for
+C04127 and C04128 on Mugen 2 and Eigou 2 and C07219 on Eigou 2. This
+includes the new Mugen 2 caller failure found before the fix. All five
+fresh captures require callbacks unavailable to offline replay.
+
+Zettai's ship map and the conversation outside Kazuya's room contributed
+27 pairs. The displayed and headless map runs matched on comparison
+results, inputs by script and game-loop traces. Whole-RAM hashes and
+some timer values differed. A failed display startup and runs without
+comparisons contributed no credit. The private post169 red.pad reaches
+the room with short movements after loading mc-zettai-map.
+
+Twelve discrepancies remain. Of 18,638 outstanding pairs, 126 had profile
+hits, 1,030 were incomplete, 95 use host replacements and 17,387 lacked
+initial profile hits. See the private post169 plan and issue list.
+Private audit c893812b4a49a088dce89584333b4c63f9193167b05943ec742d7efabe3e4550.
+
 ## Gameplay verification wave 168
 
 Five clean menu and combat replays passed 171 comparisons. Another 22
