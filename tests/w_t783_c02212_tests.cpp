@@ -26,6 +26,7 @@ void modelIndex(bool guest, uint32_t kind)
 #endif
     env.prepare();
     t44idx::setupLibc();
+    strtodenv::seedDivisionTables();
     t181test::seedDefaultHeap();
     t157test::seedStdio();
     constexpr uint32_t obj = 0x940000u, path = 0x942000u, vt = 0x943000u, words = 0x944000u;
@@ -51,8 +52,20 @@ void modelIndex(bool guest, uint32_t kind)
         t44idx::putText(section + 0x68u, "BASE");
         t44idx::putText(section + 0xd8u, "LIMIT");
         t44idx::putText(section + 0x1c8u, "LAST");
+        // Zero is data. The first negative entry ends each list.
+        constexpr uint32_t scale = section + (e1 ? 0x250u : 0x240u);
+        t44idx::putText(scale, "SCALE");
+        t44idx::putText(scale + 0x20u, "SHIFT");
+        put32(obj + (e1 ? 0x3dcu : 0x3acu), 0x946000u);
+        for (uint32_t i = 0; i < 4; ++i)
+        {
+            put32(0x94600cu + i * 0x18u, 0x40400000u);
+            put32(0x946010u + i * 0x18u, 0x3f800000u);
+        }
         constexpr char data[] =
-            "[PARAM]\nFIRST=12\nSECOND=34\nTHIRD=-7\nWIDTH=8\nHEIGHT=4\nBASE=2\nLIMIT=15\nLAST=63\n";
+            "[PARAM]\nFIRST=12\nSECOND=34\nTHIRD=-7\nWIDTH=8\nHEIGHT=4\nBASE=2\nLIMIT=15\nLAST=63\n"
+            "[SCALE]\n#0=100\n#1=0\n#2=-1\n#3=50\n"
+            "[SHIFT]\n#0=0\n#1=2\n#2=-1\n#3=5\n";
         constexpr uint32_t header = 0xa12000u, entry = 0xa12100u, bytes = 0xa12300u;
         std::memset(mem(header), 0, 0x400u);
         put32(kData_NamedTables + 4u, header);
@@ -101,6 +114,13 @@ void modelIndex(bool guest, uint32_t kind)
         GA2T_CHECK(get32(p + 0x240u) == 0x41000000u && get32(p + 0x244u) == 0x41000000u);
         GA2T_CHECK(get32(p + 0x24cu) == 0x40800000u && get32(p + 0x250u) == 0x40800000u);
         GA2T_CHECK(get32(p + 0x254u) == 0x40000000u && get32(p + 0x258u) == 0x40000000u);
+        GA2T_CHECK(get32(0x94600cu) == 0x3f800000u && get32(0x946024u) == 0u);
+        GA2T_CHECK(get32(0x946010u) == 0x3f800000u && get32(0x946028u) == 0x40400000u);
+        for (uint32_t i : {2u, 3u})
+        {
+            GA2T_CHECK(get32(0x94600cu + i * 0x18u) == 0x40400000u);
+            GA2T_CHECK(get32(0x946010u + i * 0x18u) == 0x3f800000u);
+        }
         GA2T_CHECK(get32(obj + 0x1d8u) == 0x41700000u);
         GA2T_CHECK(get32(obj + (e1 ? 0x944u : 0x854u)) == 0x427c0000u);
     }

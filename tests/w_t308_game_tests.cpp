@@ -5,6 +5,7 @@
 #include "ga2/data_addr_wave_t105.h"
 #include "ga2/data_addr_wave_t175.h"
 #include "ga2/data_addr_wave_t196.h"
+#include "ga2/data_addr_wave_t198.h"
 #include "w_t181_support.h"
 #include "w_t157_support.h"
 #include <cstring>
@@ -103,11 +104,13 @@ void ctor(bool guest) {
     put32(fw+0x808,0);
     put32(obj+0x100,0x3f800000); put32(vec+0x100,0x3f800000);
     put32(vec+0x104,0x40000000); put32(vec+0x108,0x40400000);
+    put32(kData_Word_ObjSerial_t198,24u);
 #if GA2_FAMILY_IS(A)
     uint32_t o=static_cast<uint32_t>(invoke<&C06983>(e,guest,kAddr_C06983,42u));
 #else
     uint32_t o=static_cast<uint32_t>(invoke<&C02408>(e,guest,kAddr_C02408,42u));
 #endif
+    GA2T_CHECK(get32(kData_Word_ObjSerial_t198)==25u);
     GA2T_CHECK(o!=0 && get32(o+0xa8)==42 && get32(o+0xac)==0x3f000000);
     if(o) {
         uint32_t r=get32(o+0x60);

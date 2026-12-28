@@ -1965,6 +1965,7 @@ void C02212(gptr<void> self, gptr<const char> path)
             }
         }
 
+        // Both weapon lists end at a negative sentinel. The guest loops on bc1fl.
         if (CIdxRead_OpenSection(reader, gptr<const char>(k.sectionWeaponScaled)) != 0)
         {
             const float kWeaponScale = ::ga2::floatFromBits(0x3c23d70au);
@@ -1975,7 +1976,7 @@ void C02212(gptr<void> self, gptr<const char> path)
                 const int32_t integer = CIdxRead_GetIntFromIdx(reader, index, -1);
                 index += 1;
                 const float scaled = static_cast<float>(integer) * kWeaponScale;
-                if (!compare(scaled < 0.0f))
+                if (compare(scaled < 0.0f))
                     break;
                 const uint32_t vectorBegin = ::ga2::load<uint32_t>(selfAddr + k.weaponVectorOffset + 4u);
                 ::ga2::store<float>(vectorBegin + recordOffset + 0x0cu, scaled);
@@ -1992,7 +1993,7 @@ void C02212(gptr<void> self, gptr<const char> path)
                 const float delta = CIdxRead_GetFloatFromIdx_C00244(reader, static_cast<int64_t>(index),
                                                                     ::ga2::floatFromBits(0xbf800000u));
                 index += 1;
-                if (!compare(delta < 0.0f))
+                if (compare(delta < 0.0f))
                     break;
                 const uint32_t vectorBegin = ::ga2::load<uint32_t>(selfAddr + k.weaponVectorOffset + 4u);
                 const uint32_t record = vectorBegin + recordOffset;

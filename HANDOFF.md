@@ -4,6 +4,27 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 163
+
+Nine clean runs passed 59,921 live comparisons. They added 391 distinct
+function-disc pairs and completed 152 functions across all applicable discs.
+Coverage is 2,212 of 7,380 functions (29.97%) and 12,370 of 32,393 pairs.
+
+Mugen 1 C02212 and Eigou 2 C01647 passed after correcting the negative
+sentinels in the two weapon parameter loops. Zettai C06983 passed in combat
+after correcting its model counter address. Only the fixed build contributed
+that pair. The separate prebattle replay ended in scene 8 and earned no
+combat credit. Runs with mismatches and both zero-check probes were excluded.
+Original comparisons passed on the three weapon and two counter variants.
+The final five-disc unit suite passed 32,154,895 checks.
+
+Open discrepancies are Mugen 1 C01496, C01824 and C05003, Zettai C03376 and
+C05003, and Eigou 2 C02391, C02462 and C03174. Of 20,023 outstanding pairs,
+419 had profile hits, 800 had incomplete comparisons, 95 are host replacements
+and 18,709 had no initial profile hit.
+
+Private final audit SHA-256 `5f8afcc5d32077bf7db51771658004e85779707c79f7627d87e352c4dbb8b180`
+
 ## Gameplay verification wave 162
 
 Twenty-two runs across five discs passed 9,668 live comparisons. They added
@@ -3264,7 +3285,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2060 functions, 20.85% of bytes |
+| Verified on every applicable disc (L1) | 2212 functions, 24.35% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

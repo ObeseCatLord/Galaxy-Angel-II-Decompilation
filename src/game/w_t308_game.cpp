@@ -196,7 +196,7 @@ void C01281(gptr<void> self)
 namespace {
 struct Model308 { uint32_t init, release, draw, count, vtA, vtB, vtC, drawVt, root, system, indexRoot, indexOff, frameworkWord; };
 #if GA2_DISC_IS(ZETTAI)
-constexpr Model308 model={0x197208,0x197e80,0x197698,0x2cceb8,0x2d4e90,0x2d4eb8,0x2d4ed0,0x2d3f28,0x2b6640,0x2cca6c,0,0,0x2d3be4};
+constexpr Model308 model={0x197208,0x197e80,0x197698,0x2bceb8,0x2d4e90,0x2d4eb8,0x2d4ed0,0x2d3f28,0x2b6640,0x2cca6c,0,0,0x2d3be4};
 #elif GA2_DISC_IS(MUGEN_2)
 constexpr Model308 model={0x198ca8,0x199920,0x199138,0x2be9b8,0x2d69d8,0x2d6a00,0x2d6a18,0x2d5a28,0x2b8140,0x2ce58c,0,0,0x2d56e4};
 #elif GA2_DISC_IS(MUGEN_1)
