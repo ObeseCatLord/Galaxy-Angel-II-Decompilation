@@ -176,3 +176,6 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w151 | 2026-12-27 | Eigou-1 scene asset and panel loading | 0 | 184 native and 184 original checks passed. Full suite passed 32,154,027 checks. | 7380 | Final gameplay regression remains open. |
 | w152 | 2026-12-27 | Model manager and sound bank frames | 0 | 9,010 native and 9,010 original checks passed. Full suite passed 32,154,087 checks. | 7380 | Final gameplay regression remains open. |
 | w153 | 2026-12-27 | Framework startup stack records | 0 | 26,437 native and 26,437 original checks passed. Full suite passed 32,154,357 checks. | 7380 | Final gameplay regression remains open. |
+| w154 | 2026-12-28 | Enemy dispatch and sound transfer registers | 0 | 4,743 native and 4,743 original checks passed. Full suite passed 32,154,479 checks. | 7380 | Final gameplay regression remains open. |
+| w155 | 2026-12-28 | CG slot scan, target selection and aim effects | 0 | 5,642 native and 5,642 original checks passed. Full suite passed 32,154,509 checks. | 7380 | Final gameplay regression remains open. |
+| w156 | 2026-12-28 | Save initialization, event registers and leader targeting | 0 | 6,364 native and 6,364 original checks passed. Full suite passed 32,154,591 checks. | 7380 | Final gameplay regression remains open. |

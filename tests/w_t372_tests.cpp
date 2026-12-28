@@ -34,7 +34,6 @@ void init372(bool guest)
     uint32_t references=4;
     for(uint64_t mode:{0ull,1ull,7ull,2ull}) {
         env.prepare();
-        invoke<&C01341>(env,guest,kAddr_C01341,gptr<void>(object),mode);
 #if GA2_FAMILY_IS(A)
         constexpr uint32_t state=0xcf4, four=0xd10;
 #elif GA2_DISC_IS(EIGOU_1)
@@ -44,6 +43,9 @@ void init372(bool guest)
 #else
         constexpr uint32_t state=0xe34, four=0xe50;
 #endif
+        put32(object+state+0x18u,0x87654321u);
+        invoke<&C01341>(env,guest,kAddr_C01341,gptr<void>(object),mode);
+        GA2T_CHECK(get32(object+state+0x18u)==(GA2_DISC_IS(EIGOU_1)?0u:0x87654321u));
         GA2T_CHECK(get32(object+state)==mode && get32(object+four)==4);
 #if GA2_FAMILY_IS(A)
         GA2T_CHECK(get32(object+0xd2c)==0xffffffffu);

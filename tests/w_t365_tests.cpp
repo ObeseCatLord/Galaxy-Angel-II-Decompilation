@@ -79,8 +79,11 @@ void aim365(Env &env,bool guest)
     put32(owner+0x94,4); put32(owner+0x98,1);
     put32(owner+0x9c,0x3f800000); put32(owner+enabled,1);
     const auto run=[&] { invoke<&C02326>(env,guest,kAddr_C02326,0.125f,gptr<void>(owner)); };
+    put32(record+0xec,7); put32(record+0xf0,0xcdcdcdcd); put32(parent+0xf0,0x123456);
     run();
     GA2T_CHECK(get32(owner+0x98)==0 && get32(owner+enabled)==0);
+    GA2T_CHECK(get32(record+0xe8)==1 && get32(owner+0xe8)==0);
+    GA2T_CHECK(get32(record+0xec)==0 && get32(record+0xf0)==0 && get32(parent+0xf0)==0x123456);
     GA2T_CHECK(get32(owner+0x9c)==0x3e000000);
     // The release state waits for its accumulated time before changing state.
     put32(owner+0x94,2); put32(owner+0x9c,0x3e800000);

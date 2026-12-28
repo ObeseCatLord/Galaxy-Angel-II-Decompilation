@@ -545,7 +545,7 @@ void C02125(float delta,gptr<void> self)
     }
     const int32_t last=load<int32_t>(game+0x5fc);
     const uint32_t leader=last>0?unitE367(last):0;
-    if (leader==s && load<int32_t>(leader+0x720)<7) {
+    if (leader && load<uint32_t>(leader+0x360)==s && load<int32_t>(leader+0x720)<7) {
         Common_UpdateModelMotion_C00398(gptr<void>(load<uint32_t>(s+0xb50)),delta);
         if (!load<uint32_t>(leader+0xd9c)) {
             store<uint32_t>(s+0xb54,0);
@@ -563,13 +563,14 @@ void C02125(float delta,gptr<void> self)
             ::ga2::store128(s+0xc60,::ga2::load128(frame.addr()+0x80));
         }
     } else if (leader && load<int32_t>(leader+0x720)>=7 &&
-               leader!=s && load<uint32_t>(s+0x360)==leader) {
+               load<uint32_t>(leader+0x360)!=s && load<uint32_t>(s+0x360)==leader) {
         const float radius=load<float>(s+0x2b0);
         const float limit=radius==0.0f?std::bit_cast<float>(0x501502f8u):radius*radius;
         float other=limit, marked=limit;
         int32_t otherIndex=0, markedIndex=0;
         ::ga2::g_env.ctx->f[22]=limit;
-        for (int32_t i=0;i<=last;++i) {
+        const int32_t count=load<int32_t>(game+0x308);
+        for (int32_t i=0;i<=count;++i) {
             const uint32_t unit=unitE367(i);
             if (!unit || !load<uint32_t>(unit+0x3ec) || load<int32_t>(unit+0x208)<=0 ||
                 unit==leader || !Game_IsSlotFlagA(self,i)) continue;

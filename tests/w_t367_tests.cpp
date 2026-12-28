@@ -47,6 +47,28 @@ void shape367(bool guest)
     vtableSlot(self+8,vt,0x38,0,stubAddress(0));
     invoke<&C02125>(env,guest,kAddr_C02125,0.25f,gptr<void>(self));
     GA2T_CHECK(stubs().seen.size()==1 && stubs().seen[0].a0==self);
+    // Index 1 is the leader. The eligible target is at the inclusive upper bound.
+    setup367(env);
+    put32(0x2f7070,game); put32(game+0x5fc,1); put32(game+0x308,2);
+    put32(game+0x17c,leader); put32(game+0x180,object);
+    put32(leader+0x720,7); put32(self+0x360,leader); put32(game+0x76c,1);
+    put32(object+0x3ec,1); put32(object+0x208,1);
+    put32(object+0x190,0x3f800000);
+    vtableSlot(self+8,vt,0x38,0,stubAddress(0));
+    invoke<&C02125>(env,guest,kAddr_C02125,0.25f,gptr<void>(self));
+    GA2T_CHECK(get32(self+0x360)==object && get32(self+0x354)==2);
+    // A different unit can be the leader's current target. Its selected
+    // vertex is transformed using its own matrix and world position.
+    setup367(env);
+    put32(0x2f7070,game); put32(game+0x5fc,1); put32(game+0x17c,leader);
+    put32(leader+0x360,self); put32(leader+0x720,6); put32(leader+0xd9c,1);
+    put32(self+0xb50,object); put32(object+0x44,table); put32(table,rows);
+    put32(object+0x24,indices); put32(indices,0);
+    put32(self+0xb54,2); put32(self+0xb80,0x3f800000);
+    put32(self+0x870,0x40000000); put32(self+0x190,0x40400000);
+    vtableSlot(self+8,vt,0x38,0,stubAddress(0));
+    invoke<&C02125>(env,guest,kAddr_C02125,0.25f,gptr<void>(self));
+    GA2T_CHECK(get32(self+0xc60)==0x40a00000);
     GA2T_CHECK(!guest || env.preserved());
 }
 #endif

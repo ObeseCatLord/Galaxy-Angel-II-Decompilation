@@ -48,8 +48,10 @@ void CUnitEnemy_vfn_4(gptr<void> self, float dt)
                     if (mode==2) {
                         const uint32_t entry=load<uint32_t>(self.addr+8)+0x28;
                         const int32_t adjust=load<int16_t>(entry);
-                        ::ga2::call<void(gptr<void>,int32_t,float)>(load<uint32_t>(entry+4),
-                            gptr<void>(self.addr+static_cast<uint32_t>(adjust)),key,dt);
+                        // The table accessor leaves its indexed base in a1.
+                        // The caller sets f12 before jalr and a0 in the delay slot.
+                        ::ga2::call<void(gptr<void>,float)>(load<uint32_t>(entry+4),
+                            gptr<void>(self.addr+static_cast<uint32_t>(adjust)),dt);
                     } else {
                         store<uint32_t>(self.addr+0x2f4,2);
                         (void)Game_CallResolveTransitionIfNoCrossing_C01699(

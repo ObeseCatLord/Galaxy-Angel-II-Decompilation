@@ -9,7 +9,7 @@ using namespace ::t115test;
 using ::ga2::gptr;
 constexpr uint32_t unit=0x900000, scene=0x910000, selected=0x920000;
 constexpr uint32_t target=0x930000, vtable=0x940000;
-void enemy397(bool guest, uint32_t mode, uint32_t active, uint32_t targetFlag, int32_t health)
+void enemy397(bool guest, uint32_t mode, uint32_t active, uint32_t targetFlag, int32_t health, bool reselect=false)
 {
     Env env; if(!env.ok) return;
     clearArena();
@@ -22,8 +22,10 @@ void enemy397(bool guest, uint32_t mode, uint32_t active, uint32_t targetFlag, i
 #else
     put32(0x2ce58c,scene);
 #endif
-    put32(scene+0x544,3); put32(scene+0x174+12,selected);
-    put32(selected+0x2fc,0);
+    const uint32_t index=reselect ? 1u : 3u;
+    put32(scene+0x544,index); put32(scene+0x174+4*index,selected);
+    put32(selected+0x2fc,reselect ? unit : 0u);
+    put32(selected+0x5ec,5);
     put32(unit+0x2f0,active); put32(unit+0x2f4,mode);
     put32(unit+0x2f8,0x1234); put32(unit+0x2fc,target); put32(unit+0x1fc,0x5678);
     put32(unit+8,vtable); put16(vtable+0x28,static_cast<uint16_t>(-8));
@@ -35,7 +37,7 @@ void enemy397(bool guest, uint32_t mode, uint32_t active, uint32_t targetFlag, i
         GA2T_CHECK(stubs().seen.size()==1);
         if(stubs().seen.size()==1) {
             GA2T_CHECK(stubs().seen[0].a0==unit-8);
-            GA2T_CHECK(stubs().seen[0].a1==3);
+            GA2T_CHECK(stubs().seen[0].a1==scene+4*index);
             GA2T_CHECK(stubs().seen[0].f12==0x3e800000);
             GA2T_CHECK(stubs().seen[0].f20==0x3e800000);
         }
@@ -62,6 +64,7 @@ int runW397Enemy()
 #if GA2_FAMILY_IS(A)
     for (bool guest : {false,true}) {
         enemy397(guest,2,1,1,8);
+        enemy397(guest,2,1,1,8,true);
         enemy397(guest,2,1,0,8);
         enemy397(guest,2,1,1,0);
         enemy397(guest,3,1,0,8);

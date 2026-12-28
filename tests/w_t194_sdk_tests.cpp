@@ -90,6 +90,14 @@ namespace tests
             for (size_t i = 0; i < got.size() && i < want.size(); ++i)
             {
                 GA2T_CHECK(got[i].function == want[i].function && got[i].entry == want[i].entry);
+                // Consecutive status reads follow a skipped write. Its branch
+                // cleared a3, and the first pass also loaded the position base.
+                if (i && want[i].function == 0x8020u && want[i-1].function == 0x8020u)
+                {
+                    GA2T_CHECK(got[i].value == 0u);
+                    if (want[i-1].entry < 0x1280u)
+                        GA2T_CHECK(got[i].extra == ((kData_Word_SpuPos_t194 + 0x8000u) & 0xffff0000u));
+                }
                 if (want[i].function == 0x8010u)
                 {
                     GA2T_CHECK(got[i].value == want[i].value);
@@ -123,6 +131,8 @@ namespace tests
             const Voice all[2][2]{{{0x200u, 0x180u, 0x300u, true}, {0x200u, 0x180u, 0x150u, false}},
                                   {{0x600u, 0x200u, 0x100u, true}, {0x600u, 0x200u, 0x280u, false}}};
             voices(0xfu, all);
+            const Voice skip[2][2]{{kVoices[2], kVoices[2]}, {kVoices[2], kVoices[2]}};
+            voices(0xfu, skip);
             voices(0u, all);
         }
 

@@ -70,6 +70,17 @@ int runW643C03708()
     {
         earlyExit643(guest, false);
         earlyExit643(guest, true);
+        Env e;
+        if (!e.ok) continue;
+        setup643(e, true);
+        // A stopped script enters the VM and immediately returns its current state.
+        put32(kModel643 + 0x30u, 2u);
+        invoke<&C03708>(e, guest, kEntry643[d643], 0.25f, gptr<void>(kSelf643));
+        const uint32_t vmFrame = kStack643 - 0x20u - 0x90u;
+        GA2T_CHECK(get64(vmFrame + 0x40u) == 2u);
+        GA2T_CHECK(get64(vmFrame + 0x48u) == kSelf643);
+        GA2T_CHECK(get32(kSelf643 + 0x30u) == ::ga2::bitsOfFloat(1.75f));
+        GA2T_CHECK(get(e.ctx,16u)==pattern(16u) && get(e.ctx,17u)==pattern(17u));
     }
     return ::ga2test::counters().failures - before;
 }

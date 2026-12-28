@@ -25,6 +25,8 @@ constexpr uint32_t kFadeOffset643[5] = {0x88u, 0x88u, 0x88u, 0x8cu, 0x88u};
 // Steps the event mode's model, fade and visibility state from dt, including the disc-specific Eigou-1 secondary fades.
 void C03708(float dt, gptr<void> self)
 {
+    auto &regs = ::ga2::g_env.ctx->r;
+    const auto callerS0 = regs[16], callerS1 = regs[17];
     const uint64_t callerRa = w114::reg(w114::kRa);
     const float callerF20 = ::ga2::g_env.ctx->f[20];
     {
@@ -34,6 +36,8 @@ void C03708(float dt, gptr<void> self)
         w114::save(frame, 0x10u, w114::kRa);
         ::ga2::store<uint32_t>(frame.addr() + 0x18u, ::ga2::bitsOfFloat(::ga2::g_env.ctx->f[20]));
 
+        ::ga2::abi::setScalarReg(regs[17], self.addr);
+        ::ga2::g_env.ctx->f[20] = dt;
         const uint32_t model = field<uint32_t>(self, 8u);
         if (model != 0u)
         {
@@ -75,6 +79,10 @@ void C03708(float dt, gptr<void> self)
 
                 const uint32_t currentModel = field<uint32_t>(self, 8u);
                 const int32_t kind = static_cast<int32_t>(Common_GetWord30(gptr<void>(currentModel)));
+                // The VM spills the event pointer and model state on its nested calls.
+                // The branch delay slot copies the full signed word returned in v0.
+                ::ga2::abi::setScalarReg(regs[16], static_cast<uint64_t>(static_cast<int64_t>(kind)));
+                ::ga2::abi::setScalarReg(regs[31], kAddr_C03708 + (GA2_DISC_IS(EIGOU_1) ? 0x138u : 0xe8u));
                 const int32_t status = C04505(gptr<void>(currentModel));
                 if (kind == 1 && status == 0 && field<uint32_t>(gptr<void>(kScene643[GA2_DISC]), 0x54u) == 0u)
                     (void)Game_SetMaterialName_C04057(gptr<void>(kScene643[GA2_DISC]), 3u, 0xffffffffu, 0u);
@@ -93,6 +101,8 @@ void C03708(float dt, gptr<void> self)
             }
         }
     }
+    regs[16] = callerS0;
+    regs[17] = callerS1;
     ::ga2::g_env.ctx->f[20] = callerF20;
     ::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[31], callerRa);
 }

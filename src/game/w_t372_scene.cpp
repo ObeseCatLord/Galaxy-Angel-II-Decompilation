@@ -116,7 +116,10 @@ void C01341(gptr<void> self,uint64_t mode)
     constexpr uint32_t indexOffset=GA2_DISC_IS(EIGOU_1)?0xaea4u:GA2_DISC_IS(MUGEN_1)?0x9d90u:0x9d94u;
     store<uint32_t>(p+state+8,load<uint32_t>(flags+indexOffset));
     store<uint32_t>(p+state+0xc,0xffffffffu);
-    store<uint32_t>(p+state+0x10,0); store<uint32_t>(p+state+0x14,0); store<uint32_t>(p+state+0x18,0);
+    store<uint32_t>(p+state+0x10,0); store<uint32_t>(p+state+0x14,0);
+#if GA2_DISC_IS(EIGOU_1)
+    store<uint32_t>(p+state+0x18,0);
+#endif
     store<uint32_t>(p+fourA,4); store<uint32_t>(p+fourB,4);
     store<uint32_t>(p+minusC,0xffffffffu); store<uint32_t>(p+minusD,0xffffffffu);
     store<uint32_t>(p+minusE,0xffffffffu);

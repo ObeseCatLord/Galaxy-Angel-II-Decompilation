@@ -240,6 +240,16 @@ identified the projection matrix, BGM allocation, voice angles and
 sound commands as writers of the copied stack record. Wave 153 covers
 these paths. The twelve functions passed 26,437 checks on each side
 on five discs. Full suite passed 32,154,357 checks. No imports.
+Wave 153 completed all six all-native scenarios without mismatches.
+The corrupt control caught 96 errors. The first 48 layered runs found
+24 disputed function-disc pairs and no conflict with historical passes.
+Wave 154 corrected enemy dispatch and skipped sound transfers. Wave 155
+corrected the CG slot scan, the targeting range and the release effect.
+Wave 156 preserves save fields, publishes the event registers at VM entry
+and follows the leader's selected target for the model update. Runtime
+e77c6b4 also records controller calls made by direct jumps, with missing
+and incorrect calls covered by negative tests. All 893 runtime tests passed.
+Replay all 13 affected runs before reviewing the final batch. No imports.
 Retest from the corrected revision with the pinned runtime on all five discs, including
 previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each

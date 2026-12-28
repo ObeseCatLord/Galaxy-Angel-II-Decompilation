@@ -58,7 +58,7 @@ int32_t Game_ResetIpuInput_C05030()
 
 // orig zettai 0x245c48, mugen-1 0x25f848, mugen-2 0x2476f8, eigou-1 0x26c588, eigou-2 0x2608b8; cluster C05073
 // For both cores: while the core's flag word is 1 asks the sound driver (sceSdRemote 0x8020) for the voice transfer
-// address, halves it and, when it has passed the core's limit address since the last written position (or equals it),
+// address, halves it and, when the last position lies strictly between that result and the limit (or equals the result),
 // writes that position (0x8010) and clears the flag. The registers a3..t3 the call spills are passed as the thread holds
 // them (except those the original loads itself). Returns 0. Frame 0x50: s0..s7 +0..+0x38, ra +0x40.
 int32_t Game_UpdateSpuTransferIrq_C05073()
@@ -80,6 +80,9 @@ int32_t Game_UpdateSpuTransferIrq_C05073()
             const int32_t reply =
                 sceSdRemote(1u, 0x8020u, (pass == 0u ? 0x1180u : 0x1280u) | core, w114::reg(7), w114::reg(8),
                             w114::reg(9), w114::reg(10), w114::reg(11));
+            // The first pass reloads the position address's upper half into t0.
+            if (pass == 0u)
+                ::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[8], sx194((positions + 0x8000u) & 0xffff0000u));
             const uint32_t now = static_cast<uint32_t>(reply >> 1);
             const uint32_t last = ::ga2::load<uint32_t>(position);
             bool write = last == now;
@@ -94,7 +97,12 @@ int32_t Game_UpdateSpuTransferIrq_C05073()
                     write = now == last;
             }
             if (!write)
+            {
+                // The comparison branches leave a3 zero on the skip path.
+                // The next 0x8020 call forwards that register to sceSdRemote.
+                ::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[7], 0u);
                 continue;
+            }
             const uint32_t value = ::ga2::load<uint32_t>(position);
             // the first pass holds the upper half of the position words' address in t0
             const uint64_t t0 = pass == 0u ? sx194((positions + 0x8000u) & 0xffff0000u) : w114::reg(8);

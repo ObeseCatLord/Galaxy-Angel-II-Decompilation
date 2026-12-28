@@ -160,8 +160,8 @@ void finishLink(uint32_t self,uint32_t linked)
 void releaseTimer(uint32_t self,float dt)
 {
     float remaining=real(self+0xe4);
+    put(word(self+8)+0xe8,1);
     if(remaining>0.f) {
-        put(self+0xe8,1);
         const uint32_t system=word(systems[GA2_DISC]);
 #if GA2_FAMILY_IS(A)
         const uint32_t mode=Game_GetWord448(ptr(system));
@@ -177,12 +177,12 @@ void releaseTimer(uint32_t self,float dt)
             const float duration=real(system+limit);
             if(remaining<duration)
                 putReal(word(self+8)+0xf4,::ga2::fdivS(remaining,duration));
-            Common_SetWordECAndPackedF0(ptr(self+4),1,load<uint8_t>(system+color),
+            Common_SetWordECAndPackedF0(ptr(word(self+8)),1,load<uint8_t>(system+color),
                 load<uint8_t>(system+color+1),load<uint8_t>(system+color+2));
             return;
         }
     }
-    Common_SetWordECAndPackedF0(ptr(word(self)),0,0,0,0);
+    Common_SetWordECAndPackedF0(ptr(word(self+8)),0,0,0,0);
     put(self+0xe4,0);
 }
 }
