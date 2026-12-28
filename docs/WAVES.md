@@ -180,3 +180,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w155 | 2026-12-28 | CG slot scan, target selection and aim effects | 0 | 5,642 native and 5,642 original checks passed. Full suite passed 32,154,509 checks. | 7380 | Final gameplay regression remains open. |
 | w156 | 2026-12-28 | Save initialization, event registers and leader targeting | 0 | 6,364 native and 6,364 original checks passed. Full suite passed 32,154,591 checks. | 7380 | Final gameplay regression remains open. |
 | 100% gameplay | 2026-12-28 | Final regression and saved map | 0 | 7,669 passing pairs, 735 new. All 24 disputed pairs passed on rerun. | 7380 | 1,787 verified on all applicable discs. 21,948 pairs remain uncovered. |
+| w157 | 2026-12-28 | Zettai story and battle, Mugen disc 1 | 0 | 9,672 comparisons passed and 106 new function-disc pairs verified. | 7380 | 1,809 verified on every applicable disc. 21,842 pairs remain. |

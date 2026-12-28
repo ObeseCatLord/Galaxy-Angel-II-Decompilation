@@ -4,6 +4,21 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Additional gameplay verification on 2026-12-28
+
+Zettai story, Mugen disc 1 and Zettai battle added 36, 49 and 21 L1 passes
+respectively. Across the three completed runs, 9,672 checked calls passed with
+zero mismatches. The battle replay reached scene 3. No interrupted run received
+credit. A separate Mugen disc 1 attempt aborted when C05450 parked its thread
+during lockstep replay. The successful retry excluded that routine and its
+Mugen disc 1 result remains open.
+
+The ledger now covers 10,551 of 32,393 function-disc pairs. Another 22 functions
+passed on every applicable disc, bringing the total to 1,809 (24.51%).
+There are 21,842 outstanding pairs. The original milestone records remain unchanged.
+
+Private evidence manifest SHA-256 `062ba43df479eed03c4bec4f6da6109a8116e0160ebb9d453437e29251988ac3`
+
 ## Final implementation milestone completed on 2026-12-28
 
 All 7,380 functions and 2,112,176 tracked code bytes have native implementations.
@@ -3151,7 +3166,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 1787 functions, 13.97% of bytes |
+| Verified on every applicable disc (L1) | 1809 functions, 14.53% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
