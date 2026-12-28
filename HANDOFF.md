@@ -4,6 +4,28 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 162
+
+Twenty-two runs across five discs passed 9,668 live comparisons. They added
+506 distinct pairs, closing 173 functions on every applicable disc. Coverage
+is 2,060 of 7,380 functions (27.91%) and 11,979 of 32,393 pairs.
+
+The Mugen 1 tutorial reaches scene 13 and then battle. Repeating it with
+previously measured callers removed from the selection exposed more callees.
+The accepted tutorial passes added 67, 107, 69 and 74 pairs respectively.
+Zettai and both Mugen discs reached settings. Title-only and story runs
+were reviewed against the scenes reached and received no settings credit.
+The Eigou 1 sound command passed 77 comparisons with a copied save. The
+aborted run, five runs with truncated game-loop traces and the tutorial run
+with three mismatches were excluded. No native source changed this wave.
+
+Open discrepancies are Eigou 2 C01647 and Mugen 1 C01824, C02212 and C05003.
+The private post162 issue list identifies logs and first differences. Of the
+20,414 outstanding pairs, 442 had profile hits, 710 are incomplete, 95 use
+host replacements and 19,167 were absent from the five initial profiles.
+
+Private evidence manifest SHA-256 `e8c3e3966f56305c99fa1ab4901a9390b4cb31d4141e8cca618a3cf1e8f7e773`
+
 ## Gameplay verification wave 161
 
 Six accepted Zettai, Mugen 1 and Eigou runs passed 18,754 completed
@@ -3242,7 +3264,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 1887 functions, 16.62% of bytes |
+| Verified on every applicable disc (L1) | 2060 functions, 20.85% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
