@@ -114,6 +114,15 @@ void aim365(Env &env,bool guest)
     put32(z,0x3f800000);
     run();
     GA2T_CHECK(get32(owner+(a?0xc4:0xc0))==0x3e000000 && get32(record+0x84)==0);
+    // Both signs of sub-step pitch and yaw leave the orientation unchanged.
+    put32(owner+(a?0xb4:0xb0),0x3f800000);
+    put32(owner+(a?0xb8:0xb4),0x3f800000);
+    for(uint32_t delta : {0x3d800000u,0xbd800000u}) {
+        put32(z-8,delta); put32(z-4,delta);
+        run();
+        GA2T_CHECK(get32(record+0x80)==0 && get32(record+0x84)==0);
+    }
+    put32(z-4,0);
     put32(z,0); put32(z-8,0x3f800000);
     run();
     GA2T_CHECK(get32(record+0x84)==0x3e000000);

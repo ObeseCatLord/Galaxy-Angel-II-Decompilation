@@ -22,6 +22,9 @@ namespace
         p = vu::add<vu::X>(p, p, vu::bc<vu::y>(p));
         p = vu::add<vu::X>(p, p, vu::bc<vu::z>(p));
         p = vu::add<vu::X>(p, p, vu::bc<vu::w>(p));
+        // Both dot products leave their packed result and plane in vf4/vf5.
+        vu::set(4, p);
+        vu::set(5, b);
         return vu::lane<vu::x>(p);
     }
 

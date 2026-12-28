@@ -81,7 +81,9 @@ void localTarget(uint32_t sp,uint32_t matrix,uint32_t target)
     }
     put(sp+0x5c,0); putReal(sp+0x1c,1.f);
     transform(inverse+0x30,inverse,sp+0x50);
-    for(unsigned i=0;i<3;++i) putReal(inverse+0x30+4*i,-real(inverse+0x30+4*i));
+    // The guest subtracts the rotated translation from zero, including for +0.
+    const auto zero=vu::reg(0);
+    vu::sqc2(inverse+0x30,vu::sub<vu::XYZ>(zero,zero,vu::lqc2(inverse+0x30)));
     putReal(inverse+0x3c,1.f);
     transform(sp,inverse,sp+0x10);
 }
@@ -89,8 +91,9 @@ void localTarget(uint32_t sp,uint32_t matrix,uint32_t target)
 float limitedStep(float angle,float rate,float dt)
 {
     const float step=rate*dt;
-    if(angle>=0.f) return angle<step?angle:step;
-    if(angle<0.f) return -step<angle?angle:-step;
+    // Below one frame of travel the guest selects zero on either axis.
+    if(angle>=0.f) return angle<step?0.f:step;
+    if(angle<0.f) return -step<angle?0.f:-step;
     return 0.f;
 }
 

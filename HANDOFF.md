@@ -4,6 +4,27 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 161
+
+Six accepted Zettai, Mugen 1 and Eigou runs passed 18,754 completed
+comparisons. They added 343 new L1 pairs, closing 23 functions across all
+applicable discs. Coverage is 1,887 of 7,380 functions (25.57%) and 11,473
+of 32,393 pairs. Failed probes and rows without completed checks were excluded.
+
+Eigou 1 targeting now holds position below one frame of angular travel
+and subtracts translations from zero. All 8,221 live comparisons passed.
+Eigou 2 model movement now updates the position record. Its extended replay
+passed 344 comparisons and dropped two incomplete calls. The Zettai segment
+intersection now preserves the packed dot product and plane in vf4 and vf5.
+All four live checks passed. The final CPU-renderer suites passed 32,154,849
+checks across all five discs.
+
+Eigou 2 C01647 remains open. The private route plan lists 20,920 outstanding
+pairs, including 618 with profile hits, 526 incomplete, 95 host replacements
+and 19,681 absent from the five initial profiles.
+
+Private evidence manifest SHA-256 `a3a50b93af38c658167168f289aedcbf30bce976a2ab7ed09e99110d04ac551e`
+
 ## Gameplay verification wave 160
 
 Five Mugen 2 and Eigou runs passed 8,863 completed comparisons. The 290
@@ -3221,7 +3242,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 1864 functions, 16.28% of bytes |
+| Verified on every applicable disc (L1) | 1887 functions, 16.62% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

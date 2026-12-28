@@ -167,7 +167,7 @@ void C03086(gptr<void> self, float dt)
     store<float>(vector + 0x00u, load<float>(data + 0x30u));
     store<float>(vector + 0x04u, load<float>(data + 0x34u));
     store<float>(vector + 0x08u, load<float>(data + 0x38u));
-    ShortB3_C03084(dt, gptr<void>(vector), gptr<void>(record));
+    ShortB3_C03084(dt, gptr<void>(record), gptr<void>(vector));
     record = load<uint32_t>(data + 0x54u);
 
     const uint32_t matrix = sp + 0xa0u;
