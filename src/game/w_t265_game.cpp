@@ -126,10 +126,10 @@ namespace {
 void refs265(gptr<void> self) {
 #if GA2_FAMILY_IS(A)
     constexpr uint32_t idx=0xa4, mask=0xac, first=0xbc, second=0xd0, third=0xf8;
-    constexpr uint32_t tableIndex=0x68, tableBase=0x90, floats=0x7c;
+    constexpr uint32_t tableIndex=0x68, tableBase=0x90, indicator=0x7c;
 #else
     constexpr uint32_t idx=0x194, mask=0x19c, first=0x1ac, second=0x1d4, third=0x224;
-    constexpr uint32_t tableIndex=0x7c, tableBase=0x16c, floats=0xcc;
+    constexpr uint32_t tableIndex=0x7c, tableBase=0x16c, indicator=0xa4;
 #if GA2_DISC_IS(MUGEN_1)
     constexpr uint32_t zeroFloat=0x2fb93c;
 #elif GA2_DISC_IS(EIGOU_1)
@@ -138,9 +138,9 @@ void refs265(gptr<void> self) {
     constexpr uint32_t zeroFloat=0x2fcd54;
 #endif
 #endif
-    if(!Game_AnyLowFlagBelowIndex(self)) { store<int32_t>(self.addr+idx,-1); return; }
+    if(!Game_AnyLowFlagBelowIndex(self)) store<int32_t>(self.addr+idx,-1);
     int32_t selected=load<int32_t>(self.addr+idx);
-    if(selected<0 || !(load<uint32_t>(self.addr+mask)&(1u<<(static_cast<uint32_t>(selected)&31u))))
+    if(selected>=0 && !(load<uint32_t>(self.addr+mask)&(1u<<(static_cast<uint32_t>(selected)&31u))))
         Game_RotateMaskedSelection_C01483(self,1);
     auto word=[&](uint32_t off){return load<uint32_t>(self.addr+off);};
     auto replace=[&](uint32_t obj,uint32_t val){
@@ -148,9 +148,9 @@ void refs265(gptr<void> self) {
     };
     for(uint32_t i=0;static_cast<int32_t>(i)<load<int32_t>(self.addr+0x50);++i) {
         #if GA2_FAMILY_IS(A)
-        uint32_t p=word(0x10c+4u*(2u*i+word(tableBase)));
+        uint32_t p=word(0x10c+4u*(2u*i+word(tableBase+4*i)));
 #else
-        uint32_t p=word(0x364+4u*(2u*i+word(tableBase)));
+        uint32_t p=word(0x364+4u*(2u*i+word(tableBase+4*i)));
 #endif
 #if !GA2_FAMILY_IS(A)
         if(p) {
@@ -159,7 +159,7 @@ void refs265(gptr<void> self) {
 #if !GA2_FAMILY_IS(A)
             if(a) {
 #endif
-                uint32_t v=load<uint32_t>(p+4u*word(tableIndex));
+                uint32_t v=load<uint32_t>(p+4u*word(tableIndex+4*i));
 #if !GA2_FAMILY_IS(A)
                 if(!v) v=load<uint32_t>(p);
 #endif
@@ -177,18 +177,16 @@ void refs265(gptr<void> self) {
 #endif
         uint32_t a3=word(third+4*i);
         if(a3) {
-            (void)Cg_SetBit30(ptr265(self.addr+0x48),gptr<void>(a3),word(
+            const bool visible=word(indicator+4*i)!=0;
+            (void)Cg_SetBit30(ptr265(self.addr+0x48),gptr<void>(a3),visible ? 1:0);
+            if(visible) {
 #if GA2_FAMILY_IS(A)
-                0x7c
+                constexpr uint32_t icons=0x138;
 #else
-                0xa4
+                constexpr uint32_t icons=0x3b8;
 #endif
-            )!=0 ? 1:0);
-#if GA2_FAMILY_IS(A)
-            replace(a3,word(0x138+4u*word(0x7c)));
-#else
-            replace(a3,word(0x3b8+4u*word(idx)));
-#endif
+                replace(word(third+4*i),word(icons+4u*word(indicator+4*i)));
+            }
         }
 #if !GA2_FAMILY_IS(A)
         const uint32_t fs[]={0xcc,0xcc,0xf4,0xf4,0x11c,0x11c,0x11c};

@@ -148,6 +148,27 @@ void cases265() {
         GA2T_CHECK((get32(slot265+0x10)&0x40000000u)==0u);
 #endif
 
+        // An absent selection stays absent even with enabled slots.
+        put32(self265+index,0xffffffffu);
+        refs();
+        GA2T_CHECK(get32(self265+index)==0xffffffffu);
+        // An empty mask clears selection but still refreshes both indicators.
+        put32(self265+index,0); put32(self265+mask,0); put32(self265+0x50,2);
+#if GA2_FAMILY_IS(A)
+        put32(self265+0x118,bank265);
+        put32(self265+0x94,1); put32(self265+0x6c,1);
+        put32(self265+0xfc,slot265+0x200);
+#else
+        put32(self265+0x370,bank265);
+        put32(self265+0x170,1); put32(self265+0x80,1);
+        put32(self265+0xa4,1); put32(self265+0x228,slot265+0x200);
+#endif
+        put32(slot265+0x10,0); put32(slot265+0x210,0x40000000);
+        refs();
+        GA2T_CHECK(get32(self265+index)==0xffffffffu);
+        GA2T_CHECK((get32(slot265+0x10)&0x40000000u)!=0u);
+        GA2T_CHECK((get32(slot265+0x210)&0x40000000u)==0u);
+
         reset265(env);
         // Invalid state and mode leave the interface untouched.
         put32(slot265+wordOff,3);
