@@ -534,7 +534,6 @@ void selector8M1(gptr<void> self, gptr<void> firstObject, bool changed,
         store<uint32_t>(s + 0xe48u, 1u);
     }
     if (load<uint32_t>(s + 0xe48u) == 0u) {
-        Game_AdvanceCgChange_C01351(self);
         return;
     }
 
@@ -589,7 +588,7 @@ void selector8M1(gptr<void> self, gptr<void> firstObject, bool changed,
         }
     }
 
-    if (Common_AnyChildVfn20ByIndex_C00363(firstObject, 5) != 0) {
+    if (Common_DispatchKeyToObjects_C00361(firstObject, 5) != 0) {
         if (phase == 0u) {
             const uint32_t scene = sceneObjectM1();
             const uint32_t record = load<uint32_t>(scene + 0x1cu);
@@ -651,11 +650,9 @@ void selector8M1(gptr<void> self, gptr<void> firstObject, bool changed,
                             (void)Common_SetWord2bcac0To6();
                             store<uint32_t>(s + 0xe48u, 0u);
                         } else {
-                            Game_AdvanceCgChange_C01351(self);
                             return;
                         }
                     } else {
-                        Game_AdvanceCgChange_C01351(self);
                         return;
                     }
                 }
@@ -671,7 +668,6 @@ void selector8M1(gptr<void> self, gptr<void> firstObject, bool changed,
             }
         }
     }
-    Game_AdvanceCgChange_C01351(self);
 }
 }
 
@@ -717,7 +713,6 @@ void C01349(gptr<void> self)
     // Listing bounds check and table lookup (155668..15568c). Resolve the target
     // from the original read-only table, then express its selector behavior below.
     const uint32_t index = load<uint32_t>(s + 0xe34u);
-    if (index >= 0x25u) return;
 
     // Selector values below follow the targets read from the Mugen-1 ELF.
     // The switch expresses their behavior without copying table words into code.
@@ -810,11 +805,9 @@ void C01349(gptr<void> self)
         (void)Common_C00842(6);
         break;
     case 22:
-        Game_AdvanceCgChange_C01351(self);
         break;
     case 23: {
         if (!changed) {
-            Game_AdvanceCgChange_C01351(self);
             break;
         }
         C01345();
@@ -829,7 +822,6 @@ void C01349(gptr<void> self)
         const uint32_t record = load<uint32_t>(scene + 0x1cu);
         copyBytesM1(load<uint32_t>(s + 0xb94u), record + 8u, 0x17fcu);
         (void)Common_C00964();
-        Game_AdvanceCgChange_C01351(self);
         break;
     }
     case 32:
@@ -846,9 +838,11 @@ void C01349(gptr<void> self)
     case 35: if (changed) setTextM1(self, 2, 0x24, 0x2fb178u); break;
     case 36: if (changed) setTextM1(self, 2, 0x24, 0x2fb190u); break;
     default:
-        // No other selector targets this default path.
+        // Out-of-range selectors also reach the common update.
         break;
     }
+    // The table exits converge at 0x15665c, including unchanged card states.
+    Game_AdvanceCgChange_C01351(self);
 }
 GA2_END_DISC_NS
 #endif

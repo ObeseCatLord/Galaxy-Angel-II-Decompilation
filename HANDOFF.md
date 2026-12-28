@@ -4,6 +4,23 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 158
+
+The extended Zettai battle, ship map and save-menu routes added 248 L1
+function-disc pairs across ten accepted runs. All 32,626 comparisons passed.
+Coverage reached 1,833 functions on all their discs (24.84%) and 10,799
+function-disc pairs. There are 21,594 pairs still to verify.
+
+The ship map exposed a missing graphics frame mask reset on an empty model
+list. All 59 C03917 comparisons passed after the fix. Mugen disc 1 needed
+the original controller dispatch for confirmation and the common CG update
+on save menu exits. The first retry dropped every C01355 sample. Separate
+runs checked C01355 and C01349 66 times each without a mismatch. Neither
+aborted nor incomplete comparisons earn credit. The five offline suites
+passed 32,154,603 checks, including the new Mugen menu regression.
+
+Private evidence manifest SHA-256 `91a818d40252beac9bcdeca1282c704afb21c86ec525e234fb58148658749ded`
+
 ## Additional gameplay verification on 2026-12-28
 
 Zettai story, Mugen disc 1 and Zettai battle added 36, 49 and 21 L1 passes
@@ -3166,7 +3183,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 1809 functions, 14.53% of bytes |
+| Verified on every applicable disc (L1) | 1833 functions, 15.26% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

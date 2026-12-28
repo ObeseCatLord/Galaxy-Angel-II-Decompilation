@@ -215,6 +215,9 @@ void selectorCase(bool guest, uint32_t selector, uint32_t phase=0u)
     prepareCase(env, selector);
 #if GA2_DISC_IS(MUGEN_1)
     put32(kSelf+0xe30u,phase);
+    // The selector exits share a CG update, even when no new prompt is shown.
+    put32(kSelf+0xe4cu,4u);
+    put32(kSelf+0xe68u,7u);
 #endif
 
     constexpr uint32_t kReturnPc = kReturn;
@@ -232,6 +235,9 @@ void selectorCase(bool guest, uint32_t selector, uint32_t phase=0u)
     if (guest)
         GA2T_CHECK(env.ctx.pc == kReturnPc);
 
+#if GA2_DISC_IS(MUGEN_1)
+    GA2T_CHECK(get32(kSelf+0xe68u)==(selector==1u ? 0xffffffffu : 8u));
+#endif
     GA2T_CHECK(get32(kSelf + kStatus) == selector);
     GA2T_CHECK(get32(kData_Word_ResultPending_t159) == 0x55u);
     GA2T_CHECK(get32(kData_Words_2bcb60 + kCurrentCardState * 4u) ==

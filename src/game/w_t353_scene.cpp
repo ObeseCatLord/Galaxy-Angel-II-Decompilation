@@ -216,14 +216,16 @@ void Game_RenderSceneGroups_C03917(gptr<void> self) {
         if(!Game_DrawEventAtomics_C03687(gptr<void>(event),gptr<void>(view),sp+0xb0,maskA,maskB,0)) continue;
         const uint32_t head=sp+8*i;
         uint32_t link=load<uint32_t>(head);
-        if(link==head) continue;
-        (void)Gs_SetZStateContext(0,0,2,0);
-        (void)Gs_SetFrameMask(0,0xff000000u);
-        (void)Gs_SetAlphaPreset(0,0);
-        while(link!=head) {
-            Game_TransformAndRenderModel_C03914(gptr<void>(link-0x48),gptr<void>(matrix));
-            link=load<uint32_t>(link);
+        if(link!=head) {
+            (void)Gs_SetZStateContext(0,0,2,0);
+            (void)Gs_SetFrameMask(0,0xff000000u);
+            (void)Gs_SetAlphaPreset(0,0);
+            while(link!=head) {
+                Game_TransformAndRenderModel_C03914(gptr<void>(link-0x48),gptr<void>(matrix));
+                link=load<uint32_t>(link);
+            }
         }
+        // The empty-list branch also lands on the frame mask reset.
         (void)Gs_SetFrameMask(0,0);
     }
     Game_InitRecordWithDataPointers(gptr<void>(sp+0x110));
