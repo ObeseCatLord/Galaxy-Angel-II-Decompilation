@@ -166,7 +166,7 @@ void scene395(bool guest)
     const uint32_t pairOffset=GA2_DISC_IS(EIGOU_1)?0x8c:0x88;
     put32(event+pairOffset+0xc,0x12345678u);
     invoke<&C03974>(env,guest,kAddr_C03974,gptr<void>(records),uint64_t(1));
-    GA2T_CHECK(get32(first+0xa0)==0xffffffffu && get32(first+0xa4)==6);
+    GA2T_CHECK(get32(first+0xa0)==0xffffffffu && get32(first+0xa4)==(GA2_DISC_IS(EIGOU_1)?7u:6u));
     GA2T_CHECK(get32(first+0x70)==0xc1500000u && get32(first+0x74)==0x41d80000u);
     GA2T_CHECK(get32(event+pairOffset+0xc)==0);
     GA2T_CHECK(!guest || env.preserved());

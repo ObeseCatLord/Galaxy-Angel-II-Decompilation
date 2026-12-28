@@ -199,13 +199,12 @@ void C03376(float duration,float angle,gptr<void> self,int64_t index,uint64_t mo
     const uint32_t p=self.addr;
     store<uint32_t>(p+0xa4,static_cast<uint32_t>(mode));
     if(mode==0) {
+        Game_RetirePanelSlots_C03461(gptr<void>(eventHandle352()),0);
         const int32_t slot=(static_cast<int32_t>(load<uint32_t>(p+0x9c))+1)%2;
         (void)Common_ReleaseCgNode_C00549(gptr<void>(load<uint32_t>(p+0x4c)),
             gptr<void>(load<uint32_t>(p+0x50+4u*slot)));
         store<uint32_t>(p+0x50+4u*slot,0);
-        store<uint32_t>(p+0xa4,6);
-        const uint32_t handle=eventHandle352();
-        Game_PromoteWaitingPanels_C03422(gptr<void>(handle));
+        store<uint32_t>(p+0xa4,GA2_DISC_IS(EIGOU_1) ? 7u : 6u);
         Game_UpdateInterfaceCg_C03371(self);
         return;
     }
@@ -239,7 +238,7 @@ void C03376(float duration,float angle,gptr<void> self,int64_t index,uint64_t mo
         const int32_t slot=(static_cast<int32_t>(load<uint32_t>(p+0x9c))+1)%2;
         (void)Common_ReinsertSortedNodeIfAny(gptr<void>(load<uint32_t>(p+0x4c)),
             gptr<void>(load<uint32_t>(p+0x50+4u*slot)),100,0);
-        Game_RetirePanelSlots_C03461(gptr<void>(eventHandle352()),0);
+        Game_PromoteWaitingPanels_C03422(gptr<void>(eventHandle352()));
     }
     Game_UpdateInterfaceCg_C03371(self);
 }

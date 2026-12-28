@@ -4,6 +4,30 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 168
+
+Five clean menu and combat replays passed 171 comparisons. Another 22
+function-disc pairs bring coverage to 13,723 of 32,393. Thirteen more
+functions passed on all applicable discs for 2,498 of 7,380 (33.85%).
+Two short or late-loading runs were excluded.
+
+C03376 now retires panels before releasing the old node in mode zero,
+promotes waiting panels during animated transitions and ends mode zero
+in state 7 on Eigou 1. Original comparisons passed on all five discs.
+The Eigou 1 scene test now expects 7 after 62 original checks through
+C03974, C03393 and C03376. The suite passed 32,155,061 checks.
+
+The old C03393 fixture passed. Two C03376 fixtures required callbacks
+from the running game. Both discs passed live. The held Eigou 1 run
+completed one comparison and dropped eight incomplete calls. A separate
+unheld replay recorded a passing first call with the same arguments as
+the old failure. No incomplete call contributed a check.
+
+Sixteen discrepancies remain. Of 18,670 outstanding pairs, 130 had
+profile hits, 1,026 were incomplete, 95 are host replacements and 17,419
+lacked initial profile hits. See the private post168 plan and issue list.
+Private audit 3c7a6016e349e5370d44559c58cbd0ec10623d076596ffc7739e5ce46ace3195.
+
 ## Gameplay verification wave 167
 
 Twelve clean runs passed 1,424 comparisons, including 456 for 106 new
@@ -3383,7 +3407,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2485 functions, 29.63% of bytes |
+| Verified on every applicable disc (L1) | 2498 functions, 29.94% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

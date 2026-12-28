@@ -45,7 +45,10 @@ void transition352(bool guest,int64_t mode) {
     put32(panel+0x70,0);
     put32(object+0x9c,0); put32(object+0x48,0);
     invoke<&C03376>(e,guest,kAddr_C03376,0.25f,0.5f,gptr<void>(object),int64_t(0),static_cast<uint64_t>(mode),int64_t(20));
-    if(mode==2) {
+    if(mode==0) {
+        GA2T_CHECK(get32(object+0xa4)==(GA2_DISC_IS(EIGOU_1) ? 7u : 6u));
+        GA2T_CHECK(get32(object+0x54)==0);
+    } else if(mode==2) {
         GA2T_CHECK(get32(object+0xa4)==4 && get32(object+0xac)==12);
         GA2T_CHECK(get32(object+0xb0)==0 && get32(object+0xc0)==floatBitsOf(0.25f));
         GA2T_CHECK(get32(object+0xbc)==floatBitsOf(400.f) && get32(object+0xc4)==0);
@@ -151,7 +154,7 @@ int runW352Functions() {
     const int before=::ga2test::counters().failures;
     for(bool guest:{false,true}) {
         display352(guest);
-        transition352(guest,1); transition352(guest,2);
+        transition352(guest,0); transition352(guest,1); transition352(guest,2);
 #if GA2_FAMILY_IS(A)
         collision352(guest);
 #endif
