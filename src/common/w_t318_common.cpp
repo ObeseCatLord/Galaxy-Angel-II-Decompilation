@@ -91,8 +91,9 @@ gptr<void> C00533(gptr<void> owner,gptr<const char> name,gptr<void> texture,
         Libc_strcpy(gptr<char>(sp+0x300u),name);
         Libc_strcat(gptr<char>(sp+0x300u),gptr<const char>(suffix));
         store<uint32_t>(p+0x30u,C00522(gptr<const char>(sp+0x280u),gptr<const char>(sp+0x300u)).addr);
-        if(extra) store<uint32_t>(p+0x10u,load<uint32_t>(p+0x10u)|0x20000000u);
     }
+    // Both companion-texture paths converge on the visibility test.
+    if(extra) store<uint32_t>(p+0x10u,load<uint32_t>(p+0x10u)|0x20000000u);
     return gptr<void>(p);
 }
 

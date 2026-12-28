@@ -74,7 +74,8 @@ void C00496(gptr<gptr<void>> out, gptr<const char> path)
     ::ga2::GuestFrame f(0x20); save294(f,0,3,0x18);
     const int32_t size=C00153(path);
     if (size<=0) return;
-#if GA2_DISC_IS(ZETTAI)
+// Family A aligns the address but requests the exact file length.
+#if GA2_FAMILY_IS(A)
     const uint32_t capacity=static_cast<uint32_t>(size);
 #else
     const uint32_t capacity=(static_cast<uint32_t>(size)+0x3fu)&~0x3fu;

@@ -4,6 +4,26 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 160
+
+Five Mugen 2 and Eigou runs passed 8,863 completed comparisons. The 290
+new L1 pairs bring coverage to 11,130 of 32,393 pairs and 1,864 of 7,380
+functions on every applicable disc (25.26%). No incomplete rows or runs
+with mismatches received credit.
+
+Corrected voice offsets, texture visibility, battle animation timing,
+target lookup and movie allocation. Eigou 2 C02311 passed 11 live checks.
+Eigou 1 C02326 still differs on 19 targeting calls after the lookup fix.
+Reproduce with the saved call 30401 before the next live retry. Eigou 2
+C01647 and C03086 also need investigation. Offline fixtures with missing
+pages or unsupported syscalls do not count as gameplay evidence.
+
+The private route plan groups 21,263 outstanding pairs by evidence.
+740 had profile hits, 495 are incomplete, 95 use host replacements and
+19,933 did not appear in the five sampled profiles.
+
+Private evidence manifest SHA-256 `20693972434e48784cce598357e82dc284d3ea926b4707cd6da435e53c066ed2`
+
 ## Gameplay verification wave 159
 
 Six Mugen and Eigou load and story runs passed 4,060 live comparisons.
@@ -3201,7 +3221,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 1856 functions, 16.12% of bytes |
+| Verified on every applicable disc (L1) | 1864 functions, 16.28% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

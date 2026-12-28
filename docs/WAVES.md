@@ -183,3 +183,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w157 | 2026-12-28 | Zettai story and battle, Mugen disc 1 | 0 | 9,672 comparisons passed and 106 new function-disc pairs verified. | 7380 | 1,809 verified on every applicable disc. 21,842 pairs remain. |
 | w158 | 2026-12-28 | Ship map rendering, battle controls and save menus | 0 | 32,626 gameplay comparisons passed and 248 new function-disc pairs verified. | 7380 | 1,833 verified on every applicable disc. 21,594 pairs remain. |
 | w159 | 2026-12-28 | Mugen save selection and Eigou disc 2 story | 0 | 4,060 gameplay comparisons passed and 41 new function-disc pairs verified. | 7380 | 1,856 verified on every applicable disc. 21,553 pairs remain. |
+| w160 | 2026-12-28 | Mugen and Eigou battles and movie loading | 0 | 8,863 gameplay comparisons passed and 290 new function-disc pairs verified. | 7380 | 1,864 verified on every applicable disc. 21,263 pairs remain. |

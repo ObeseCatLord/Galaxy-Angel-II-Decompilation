@@ -105,7 +105,10 @@ void aim365(Env &env,bool guest)
         constexpr uint32_t systems[]{0x2cca6c,0x2e8fbc,0x2ce58c,0x2f7070,0x2ea06c};
         constexpr uint32_t slot=owner+0x8000;
         put32(systems[GA2_DISC],game); put32(game+0x178,slot);
-        put32(slot+(c?0x3ec:0x3bc),1); put32(game+(c?0x76c:0x6a8),1);
+        put32(slot+(c?0x3ec:0x3bc),1);
+        // The owning unit supplies the row, its child supplies the slot index.
+        put32(target+0x174,1);
+        put32(game+(c?0x76c:0x6a8)+12,1);
     }
     const uint32_t z=child+(a?0x180:0x190)+8;
     put32(z,0x3f800000);

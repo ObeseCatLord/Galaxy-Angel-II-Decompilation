@@ -1,5 +1,6 @@
 // Synthetic scene and text-slot cases for t337.
 #include "ga2gen.h"
+#include "ga2/data_addr_n5_c.h"
 #include "w_t115_support.h"
 #include <cstring>
 
@@ -36,12 +37,21 @@ void soundCase(bool guest)
     constexpr uint32_t state=0xe0, mode=0x120, table=0xb20, result=0x184;
 #endif
     put32(object+state,1);
-    put32(object+state+0x10,0);
-    put32(object+mode,1);
-    put32(object+table+9*4,0xffffffffu);
+    put32(object+state+0x18,1);
+    put32(object+mode+8,1);
+    put32(object+table+(16+9)*4,0xffffffffu);
+    put32(kData_RngState_7fd890,0);
     put32(object+result,0x12345678);
     *gptr<uint8_t>(flags+flagOffsets[GA2_DISC])=1;
     invoke<&C01284>(env,guest,kAddr_C01284,gptr<void>(object),int32_t(0));
+    GA2T_CHECK(get32(object+result)==0);
+    GA2T_CHECK(get32(kData_RngState_7fd890)==0);
+    // Zero mode selects the random column in the same row.
+    put32(object+mode+8,0);
+    put32(kData_RngState_7fd890+8,4);
+    put32(object+table+(16+2)*4,0xffffffffu);
+    invoke<&C01284>(env,guest,kAddr_C01284,gptr<void>(object),int32_t(0));
+    GA2T_CHECK(get32(kData_RngState_7fd890)==1);
     GA2T_CHECK(get32(object+result)==0);
     put32(object+result,0x12345678);
     *gptr<uint8_t>(flags+flagOffsets[GA2_DISC])=0;

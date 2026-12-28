@@ -83,86 +83,7 @@ bool key344(uint32_t elem,uint32_t sys,int32_t key) {
     return Common_AnyChildVfn20ByIndex_C00363(ptr344(elem),
         Game_GetIndexIfWord71C(ptr344(sys),key))!=0;
 }
-// The two list controllers share the transition fields at +0x60.
-void transition344(float dt,uint32_t self) {
-    const uint32_t s=self+0x60u, sys=systemPtr344();
-    switch(load<uint32_t>(s+0x34)) {
-    case 1: store<uint32_t>(s+0x34,0); store<uint32_t>(s+0x2c,1); break;
-    case 2: store<uint32_t>(s+0x2c,0); store<uint32_t>(s+0x34,0); break;
-    case 3:
-        if(load<uint32_t>(s+0x30)==5) store<uint32_t>(s+0x2c,3);
-        break;
-    case 4:
-        if(load<uint32_t>(s+0x30)==2) store<uint32_t>(s+0x2c,4);
-        break;
-    default: break;
-    }
-    uint32_t mode=load<uint32_t>(s+0x2c);
-    if(mode==1 || mode==2 || (mode==4 && load<uint32_t>(s+0x30)==2)) {
-#if GA2_FAMILY_IS(A)
-        constexpr uint32_t holder=0x514;
-#elif GA2_DISC_IS(EIGOU_1)
-        constexpr uint32_t holder=0x5c4;
-#else
-        constexpr uint32_t holder=0x524;
-#endif
-        const uint32_t h=load<uint32_t>(sys+holder);
-        const int32_t kind=load<int32_t>(h+8);
-        store<uint32_t>(s+0x40,load<uint32_t>(h+(kind>0 && kind<3?0x2cu:0x28u)));
-    }
-    uint32_t record=load<uint32_t>(s+0x40);
-    const bool entering=load<uint32_t>(s+0x30)!=mode;
-    switch(mode) {
-    case 0:
-    case 1:
-        if(entering) {
-            show344(s,0);
-            store<uint32_t>(s+0x30,load<uint32_t>(s+0x2c));
-        }
-        if(mode==1 && record && ready344(record)) store<uint32_t>(s+0x2c,2);
-        break;
-    case 2:
-        if(ready344(record)) select344(s,record);
-        show344(s,1);
-        if(entering) {
-            store<uint32_t>(s+0x38,0);
-            time344(s,sys);
-            store<uint32_t>(s+0x3c,0);
-            store<uint32_t>(s+0x30,load<uint32_t>(s+0x2c));
-        }
-        if(!ready344(record)) {
-            show344(s,0);
-            store<uint32_t>(s+0x2c,1);
-        }
-        break;
-    case 3:
-    case 4:
-        if(entering) {
-            show344(s,1);
-            store<float>(s+0x38,mode==3?0.25f:0.f);
-            store<uint32_t>(s+0x30,load<uint32_t>(s+0x2c));
-            voice344(mode==3?0x35:0x34);
-        }
-        if(!ready344(record)) { store<uint32_t>(s+0x2c,1); break; }
-        if(mode==4) select344(s,record);
-        {
-            const float t=load<float>(s+0x38)+dt;
-            store<float>(s+0x38,t);
-            const float limit=mode==3?0.5f:0.25f;
-            if(limit<=t) {
-                store<float>(s+0x38,mode==3?0.f:limit);
-                store<uint32_t>(s+0x2c,mode==3?2:5);
-                if(mode==3) store<uint32_t>(s+0x34,0);
-            }
-            time344(s,sys);
-        }
-        break;
-    default: break;
-    }
-
-    record=load<uint32_t>(s+0x40);
-    if(!record) { show344(s,0); return; }
-    if(load<uint32_t>(s+0x2c)!=5) return;
+void input344(uint32_t s,uint32_t sys,uint32_t record) {
     const uint32_t elem=Common_ElementAddr50(ptr344(frameworkPtr344()),0).addr;
     if(key344(elem,sys,2) || key344(elem,sys,1)) {
         const bool next=key344(elem,sys,2);
@@ -260,6 +181,107 @@ void transition344(float dt,uint32_t self) {
             Game_StoreGlobalWord_C01969(value,0);
         }
     }
+}
+// The two list controllers share the transition fields at +0x60.
+void transition344(float dt,uint32_t self) {
+    const uint32_t s=self+0x60u, sys=systemPtr344();
+    switch(load<uint32_t>(s+0x34)) {
+    case 1: store<uint32_t>(s+0x34,0); store<uint32_t>(s+0x2c,1); break;
+    case 2: store<uint32_t>(s+0x2c,0); store<uint32_t>(s+0x34,0); break;
+    case 3:
+        if(load<uint32_t>(s+0x30)==5) store<uint32_t>(s+0x2c,3);
+        break;
+    case 4:
+        if(load<uint32_t>(s+0x30)==2) store<uint32_t>(s+0x2c,4);
+        break;
+    default: break;
+    }
+    uint32_t mode=load<uint32_t>(s+0x2c);
+    if(mode==1 || mode==2 || (mode==4 && load<uint32_t>(s+0x30)==2)) {
+#if GA2_FAMILY_IS(A)
+        constexpr uint32_t holder=0x514;
+#elif GA2_DISC_IS(EIGOU_1)
+        constexpr uint32_t holder=0x5c4;
+#else
+        constexpr uint32_t holder=0x524;
+#endif
+        const uint32_t h=load<uint32_t>(sys+holder);
+        const int32_t kind=load<int32_t>(h+8);
+        store<uint32_t>(s+0x40,load<uint32_t>(h+(kind>0 && kind<3?0x2cu:0x28u)));
+    }
+    uint32_t record=load<uint32_t>(s+0x40);
+    const bool entering=load<uint32_t>(s+0x30)!=mode;
+    switch(mode) {
+    case 0:
+    case 1:
+        if(entering) {
+            show344(s,0);
+            store<uint32_t>(s+0x30,load<uint32_t>(s+0x2c));
+        }
+        if(mode==1 && record && ready344(record)) store<uint32_t>(s+0x2c,2);
+        break;
+    case 2:
+        if(ready344(record)) select344(s,record);
+        show344(s,1);
+        if(entering) {
+            store<uint32_t>(s+0x38,0);
+            time344(s,sys);
+            store<uint32_t>(s+0x3c,0);
+            store<uint32_t>(s+0x30,load<uint32_t>(s+0x2c));
+        }
+        if(!ready344(record)) {
+            show344(s,0);
+            store<uint32_t>(s+0x2c,1);
+        }
+        break;
+    case 3:
+    case 4:
+        if(entering) {
+            show344(s,1);
+            store<float>(s+0x38,mode==3?0.25f:0.f);
+            store<uint32_t>(s+0x30,load<uint32_t>(s+0x2c));
+            voice344(mode==3?0x35:0x34);
+        }
+        if(!ready344(record)) { store<uint32_t>(s+0x2c,1); break; }
+        if(mode==4) select344(s,record);
+        {
+            const float t=load<float>(s+0x38)+dt;
+            store<float>(s+0x38,t);
+            const float limit=mode==3?0.5f:0.25f;
+            if(limit<=t) {
+                store<float>(s+0x38,mode==3?0.f:limit);
+                store<uint32_t>(s+0x2c,mode==3?2:5);
+                if(mode==3) store<uint32_t>(s+0x34,0);
+            }
+            time344(s,sys);
+        }
+        break;
+#if !GA2_FAMILY_IS(A)
+    case 5:
+        if(entering) {
+            show344(s,1);
+            store<uint32_t>(s+0x3c,0);
+            store<uint32_t>(s+0x30,load<uint32_t>(s+0x2c));
+            store<float>(s+0x38,0.25f);
+        }
+        if(!ready344(record)) store<uint32_t>(s+0x2c,1);
+        break;
+#endif
+    default: break;
+    }
+
+    record=load<uint32_t>(s+0x40);
+    if(!record) { show344(s,0); return; }
+#if !GA2_FAMILY_IS(A)
+    // Finishing mode 4 schedules mode 5 for the next update.
+    if(mode!=5) return;
+#endif
+    if(load<uint32_t>(s+0x2c)!=5) return;
+    input344(s,sys,record);
+#if !GA2_FAMILY_IS(A)
+    // The input branches rejoin the indexed animation update at 0x19918c.
+    time344(s,systemPtr344());
+#endif
 }
 }
 #if GA2_FAMILY_IS(A)

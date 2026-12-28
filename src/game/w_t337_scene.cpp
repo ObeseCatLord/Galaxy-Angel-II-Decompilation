@@ -61,8 +61,10 @@ void C01284(gptr<void> self,int32_t index)
 #endif
         const uint32_t offset=static_cast<uint32_t>(index)<<2;
         const uint32_t group=load<uint32_t>(self.addr+stateBase+offset)-1u;
-        const uint32_t row=load<uint32_t>(self.addr+stateBase+0x10u+offset);
-        const int32_t mode=load<int32_t>(self.addr+modeBase+offset);
+        // Row and mode use the indexed pointer biased by eight bytes.
+        const uint32_t entry=self.addr+offset+8u;
+        const uint32_t row=load<uint32_t>(entry+stateBase+0x10u);
+        const int32_t mode=load<int32_t>(entry+modeBase);
         if(mode>0) {
             const int32_t column=static_cast<int32_t>(static_cast<uint32_t>(mode)+8u);
             if(column<16)

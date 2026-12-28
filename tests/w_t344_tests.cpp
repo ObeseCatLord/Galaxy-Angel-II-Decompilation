@@ -249,6 +249,32 @@ void lists344(bool guest) {
     GA2T_CHECK(get32(second+0x30)==floatBitsOf(0.375f));
     GA2T_CHECK((get32(second+0x10)&0x800u)!=0 && (get32(first+0x10)&0x800u)==0);
     GA2T_CHECK(!guest || env.preserved());
+#if !GA2_FAMILY_IS(A)
+    // Enter the selection state with a record that just became unavailable.
+    put32(s+0x2c,5);
+    put32(s+0x30,4);
+    put32(s+0x3c,7);
+    put32(0x980000+active,0);
+    env.prepare();
+    invoke<&C02310>(env,guest,kAddr_C02310,0.25f,gptr<void>(object));
+    GA2T_CHECK(get32(s+0x30)==5 && get32(s+0x2c)==1);
+    GA2T_CHECK(get32(s+0x3c)==0 && get32(s+0x38)==floatBitsOf(0.25f));
+    GA2T_CHECK((get32(s+0x1c)&1u)!=0);
+    GA2T_CHECK(!guest || env.preserved());
+    // A ready, idle selection reapplies time even without a key press.
+    constexpr uint32_t framework[]={0,0x2f01e4,0,0x2fe2e4,0x2f12a4};
+    put32(framework[GA2_DISC],0x970000);
+    put32(0x970024,0x971000);
+    put32(0x980000+active,1);
+    put32(s+0x2c,5);
+    put32(second+0x10,0);
+    put32(second+0x30,0);
+    env.prepare();
+    invoke<&C02310>(env,guest,kAddr_C02310,0.25f,gptr<void>(object));
+    GA2T_CHECK(get32(second+0x30)==floatBitsOf(0.25f));
+    GA2T_CHECK((get32(second+0x10)&0x800u)!=0);
+    GA2T_CHECK(!guest || env.preserved());
+#endif
 }
 #if GA2_FAMILY_IS(A)
 void cursor344(bool guest) {

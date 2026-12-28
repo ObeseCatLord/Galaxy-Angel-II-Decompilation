@@ -104,7 +104,7 @@ void track(uint32_t sp,uint32_t self,uint32_t target,float dt)
     const float pitch=wrapAngle(sp+0x60,Libc_Atan2fWrapper_C05484(y,horizontal));
     const float yaw=wrapAngle(sp+0x60,Libc_Atan2fWrapper_C05484(x,z));
     if(std::fabs(pitch)<real(config+0x10) && std::fabs(yaw)<real(config+0x14) && !word(self+0x94))
-        put(self+0xc0,1);
+        put(self+(a?0xc0:0xbc),1);
     const float dp=limitedStep(pitch,real(config),dt);
     const float dy=limitedStep(yaw,real(config+4),dt);
     if(dp!=0.f) {
@@ -216,7 +216,7 @@ void C02326(float dt,gptr<void> object)
             const uint32_t child=word(target+childOffset);
             bool valid=child!=0;
 #if !GA2_FAMILY_IS(A)
-            if(valid) valid=Game_IsSlotFlagA(ptr(child),static_cast<int32_t>(word(child+0x168)))!=0;
+            if(valid) valid=Game_IsSlotFlagA(ptr(target),static_cast<int32_t>(word(child+0x168)))!=0;
 #endif
             if(valid) track(sp,self,child,dt);
             putReal(self+(a?0xc4:0xc0),real(self+(a?0xc4:0xc0))+dt);

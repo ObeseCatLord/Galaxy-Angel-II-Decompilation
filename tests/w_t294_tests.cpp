@@ -130,6 +130,9 @@ namespace tests
             uint32_t dst=get32(obj+4);
             GA2T_CHECK(dst!=0 && dst==get32(obj+8));
             if(dst) GA2T_CHECK(get32(dst)==0x12345678);
+            // The heap accounts for the requested bytes separately from alignment.
+            constexpr uint32_t request=GA2_FAMILY_IS(A)?4u:64u;
+            GA2T_CHECK(get32(heaps[GA2_DISC]+0x30u)==0x100u+request);
             // The synchronous step retires the queued record before returning.
             GA2T_CHECK(get32(kData_List_DoneLoads_t216)==0 && get32(record+4)==6);
             GA2T_CHECK(get32(kData_List_FreeLoads_t216)==1 && get32(kData_List_FreeLoads_t216+4)==record);

@@ -31,7 +31,7 @@ void boot(Env &env) {
 #endif
     env.prepare();
 }
-void texture318(bool guest,bool available) {
+void texture318(bool guest,bool available,uint64_t extra=0) {
     Env env; if(!env.ok) return;
     boot(env);
     const uint32_t pool=pools[GA2_DISC];
@@ -41,10 +41,10 @@ void texture318(bool guest,bool available) {
     text(name,"abcdefghijklmnopq");
     put16(data+0x54u,640u); put16(data+0x56u,480u);
     const auto result=invoke<&C00533>(env,guest,kAddr_C00533,gptr<void>(self),gptr<const char>(name),
-                                       gptr<void>(data),0ull,0x12345678u,0u);
+                                       gptr<void>(data),extra,0x12345678u,0u);
     GA2T_CHECK(static_cast<uint32_t>(result)==(available?node:0u));
     if(available) {
-        GA2T_CHECK(get32(node+0xcu)==0x12345678u && get32(node+0x10u)==0x40000000u);
+        GA2T_CHECK(get32(node+0xcu)==0x12345678u && get32(node+0x10u)==(extra?0x60000000u:0x40000000u));
         GA2T_CHECK(get32(node+0x28u)==data && get32(node+0x34u)==0xffffffffu);
         GA2T_CHECK(std::strcmp(reinterpret_cast<const char *>(mem(node+0x18u)),"abcdefghijklmno")==0);
         GA2T_CHECK(get32(node+0x44u)==floatBitsOf(320.f) && get32(node+0x48u)==floatBitsOf(240.f));
@@ -240,7 +240,7 @@ int runW318Functions() {
     const int before=::ga2test::counters().failures;
     projectionStack318();
     for(bool guest:{false,true}) {
-        texture318(guest,false); texture318(guest,true);
+        texture318(guest,false); texture318(guest,true); texture318(guest,true,1u);
         list318(guest,false); list318(guest,true);
         streams318(guest);
 #if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
