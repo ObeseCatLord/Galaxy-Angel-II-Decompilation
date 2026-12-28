@@ -4,6 +4,32 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 164
+
+Twenty clean replays across all five discs passed 1,313 comparisons. The
+179 additional pairs bring coverage to 12,549 of 32,393. Another 16 functions
+passed on every applicable disc, bringing that total to 2,228 of 7,380 (30.19%).
+
+Eigou 1 C03575 now preserves the word at offset 0x60, as do Mugen 1 and
+Eigou 2. Only the two family A versions clear it. The original and native
+constructors each passed 90 checks. The saved Eigou 1 scene passed and the
+full suite passed 32,154,905 checks.
+
+Private runtime eaa8c6b records the original controller alignment stub when
+called by a direct jump. All 893 runtime tests passed. The Mugen 1 negative
+control detected both deliberately altered return values. All five discs
+passed the clean comparison twice. The held-checkpoint replays contributed
+completed comparisons only and are unsuitable as timing references.
+
+The remaining 19,844 pairs include 290 with profile hits, 840 incomplete,
+95 host replacements and 18,619 absent from the initial profiles. Thirteen
+discrepancies remain in the private issue list. For C04037 selector 5,
+inspect the indirect callback writes in the Zettai and Eigou 1 fixtures.
+The original stores a word but the effect log retains only changed bytes.
+No credit was taken for these mismatches.
+
+Private final audit SHA-256 `7abcfa7505564d95acc4fced38a754a1cd368028291d0e6b74b3873a7c255be7`
+
 ## Gameplay verification wave 163
 
 Nine clean runs passed 59,921 live comparisons. They added 391 distinct
@@ -3285,7 +3311,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2212 functions, 24.35% of bytes |
+| Verified on every applicable disc (L1) | 2228 functions, 24.66% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

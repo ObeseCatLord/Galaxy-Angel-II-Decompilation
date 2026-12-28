@@ -22,7 +22,10 @@ void Game_ConstructFaceWindow_C03575(gptr<void> self,uint32_t owner)
 #else
       store<uint32_t>(self.addr+0x58u,0xffffffffu); store<uint32_t>(self.addr+0x54u,0u);
 #endif
-      store<uint32_t>(self.addr+0x5cu,0u); store<uint32_t>(self.addr+0x60u,0u);
+      store<uint32_t>(self.addr+0x5cu,0u);
+#if GA2_FAMILY_IS(A)
+      store<uint32_t>(self.addr+0x60u,0u);
+#endif
       Game_ResolveEventResource_C03573(self);
     }
 #if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
