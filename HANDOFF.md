@@ -4,9 +4,30 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
-## In progress — 100% gameplay regression
+## Final implementation milestone completed on 2026-12-28
 
-All 7,380 native functions are implemented. The 100% gameplay batch remains open. Initial timer-only
+All 7,380 functions and 2,112,176 tracked code bytes have native implementations.
+All three scheduled gameplay batches are complete. Wave 156 passed 32,154,591 unit
+checks, 893 runtime tests and the sound tests. No native has a decline path.
+
+The 100% batch covered five disc scenarios and the Zettai saved map with all natives
+enabled, plus 48 runs grouped by call depth. The first pass identified 24 disputed
+function-disc pairs. All 24 passed after corrections and 13 targeted reruns.
+The final six all-native traces matched the first sweep on input, scene transitions,
+iteration timing and final guest clocks. The deliberate error produced 96 mismatches.
+The accepted comparisons had zero mismatches. The manifest digest is in
+`db/gameplay_batches.tsv`. The underlying evidence remains private.
+
+The batch verified 7,669 distinct pairs, including 735 new ones. Across all batches,
+10,445 of 32,393 pairs passed. This completes all applicable discs for 1,787 functions
+(24.21%, up from 1,698). Of the remaining 21,948 pairs, 483 had incomplete comparisons
+in this batch and 21,465 were unobserved. Further coverage needs new scenarios and
+saved states. Regenerate the gap list with `python3 -IB tools/progress.py --gaps gaps.tsv`.
+These scripted checks do not establish full playthrough coverage or PC port readiness.
+
+## History of the 100% regression
+
+Initial timer-only
 traces had no game-loop iterations. Reject those traces. With checkpoint hold disabled, the Zettai run
 exposed a save/load option written into the next dialog's node table. Wave 115 corrected the five
 save/load variants and passed 1,632 checks each against native and original code and 32,143,133 full
@@ -249,9 +270,7 @@ Wave 156 preserves save fields, publishes the event registers at VM entry
 and follows the leader's selected target for the model update. Runtime
 e77c6b4 also records controller calls made by direct jumps, with missing
 and incorrect calls covered by negative tests. All 893 runtime tests passed.
-Replay all 13 affected runs before reviewing the final batch. No imports.
-Retest from the corrected revision with the pinned runtime on all five discs, including
-previous passes, corrupt control, timing and saved-state replay. Review receipts and gaps before sealing.
+The 13 reruns and the all-native sweep passed. Only reviewed L1 passes were imported.
 The user approved five further attempts for C03929. The first passed after scoping the display callbacks to each
 fixture. Keep the prior failure record. Use Luna workers in parallel for individual review tasks.
 The controller hold list still serves the private comparison adapter.
@@ -264,7 +283,7 @@ for ordinary source waves and coord/milestone.sh for live verification at 50%, 7
 Keep the sealed low-level harness unchanged. Do not launch legacy gameplay queues between milestones.
 The main measure is merged native functions. Preserve all gaps until valid L1 evidence is reviewed.
 
-## Latest milestone: 75% gameplay batch (complete)
+## Previous milestone at 75% gameplay batch (complete)
 
 Measured on 5,539 of 7,380 natives (decomp a325c4bb, reruns on 0b8d0778) with the five comparison scripts, each played to its
 end on a hidden display without sound: zA:20 m1A:20 m2A:100 e2A:400 e1A:800. A corrupt control (HandleTable_GetValue on zA)
@@ -287,7 +306,7 @@ checks with 0 failures. The manifest's SHA-256 is in `db/gameplay_batches.tsv`. 
   batch" lists below only seven ran (C01838, C01977, C02211, C03426, C03480, C05294, C05352; no failure). The rest, the saves
   and C04241's wait stay open for the 100% batch, which needs scripts that go further into the games.
 
-## Latest fixes: first game boots of the 75% code
+## First game boots of the 75% code
 
 The unit tests passed, but the 5,539 natives did not start in the game. Fixed here (no new functions; needs the runtime of
 `coord/runtime_base.txt`). 31,689,818 unit checks with 0 failures; all five discs play their comparison script to the end:
@@ -321,7 +340,7 @@ The unit tests passed, but the 5,539 natives did not start in the game. Fixed he
   the hooked feature does not apply there: C00448 loses the wide view of Common_SetViewScreenFromObject. Runs for evidence
   use GA2_WIDESCREEN_3D=0 (with it C00448 passes). Has to be solved before the port moves to this code.
 
-## Latest integration
+## Implementation milestone
 
 Wave 114 adds C03929, C01255 and C01259 for rambling and ADV startup. Native and original runs each
 passed 15,402 checks across all 15 function and disc pairs. All suites finished without stand-in calls.
@@ -3132,8 +3151,8 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 1698 functions, 12.18% of bytes |
-| Last merged wave | w114 (rambling and ADV startup with per-disc callback restoration), 2026-12-26 |
+| Verified on every applicable disc (L1) | 1787 functions, 13.97% of bytes |
+| Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
 ## Active verification (2026-12-10)
