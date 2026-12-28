@@ -47,8 +47,12 @@ float projection346(uint32_t owner, uint32_t scratch) {
     vu::setQ(vu::div(vu::lane<3>(vu::reg(0)),vu::lane<0>(sum)));
     auto normal=vu::sub<vu::XYZW>(vu::reg(6),vu::reg(0),vu::reg(0));
     normal=vu::mulq<vu::XYZ>(normal,v,vu::q());
-    vu::set(5,sum); vu::set(6,normal); vu::sqc2(scratch,normal);
-    auto dot=vu::mul<vu::XYZ>(v,vu::lqc2(scratch),vu::lqc2(owner+0x1a0));
+    vu::set(6,normal); vu::sqc2(scratch,normal);
+    // Both projections reload vf4 and vf5 before the three-lane multiply.
+    const auto unit=vu::lqc2(scratch);
+    const auto direction=vu::lqc2(owner+0x1a0);
+    vu::set(5,direction);
+    auto dot=vu::mul<vu::XYZ>(unit,unit,direction);
     dot=vu::add<vu::X>(dot,dot,vu::bc<1>(dot));
     dot=vu::add<vu::X>(dot,dot,vu::bc<2>(dot));
     vu::set(4,dot);

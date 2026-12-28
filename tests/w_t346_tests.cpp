@@ -160,6 +160,17 @@ void effects(Env &e,bool guest)
     put32(desc,1); put32(desc+0xc,floatBitsOf(8.f)); put32(desc+0x10,0);
     put32(desc+0xb0,floatBitsOf(2.f)); run(0.5f,5.f);
     GA2T_CHECK(get32(desc+0xb0)==floatBitsOf(2.5f));
+    // Use distinct length and direction values and a nonzero position difference in W.
+    put32(object+0x190,floatBitsOf(4.f));
+    put32(object+0x19c,floatBitsOf(2.f));
+    put32(owner+0x1a4,floatBitsOf(0.25f));
+    put32(owner+0x1ac,floatBitsOf(7.f));
+    run(0.f,5.f);
+    float vf4[4],vf5[4];
+    _mm_storeu_ps(vf4,e.ctx.vu0_vf[4]);
+    _mm_storeu_ps(vf5,e.ctx.vu0_vf[5]);
+    GA2T_CHECK(vf4[0]==1.f && vf4[3]==0.f);
+    GA2T_CHECK(vf5[0]==1.f && vf5[1]==0.25f && vf5[2]==0.f && vf5[3]==7.f);
     // With no facing angle, mode 1 falls through to the scene record claim.
     constexpr uint32_t roots[]{0,0x2e8fbc,0,0x2f7070,0x2ea06c};
     constexpr uint32_t scenes[]{0,0x2f01e8,0,0x2fe2e8,0x2f12a8};

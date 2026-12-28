@@ -4,6 +4,27 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 165
+
+Across all five discs, 22 clean replays passed 1,469 comparisons. The 367
+new pairs bring coverage to 12,916 of 32,393. Another 55 functions passed
+on every applicable disc, bringing the total to 2,283 of 7,380 (30.93%).
+
+C01926 now reloads both vector registers before projection. It passed 16
+live checks on Eigou 2. Mugen 1 and both Eigou discs each passed 50 original
+checks with no stand-ins. The native suite passed 32,154,917 checks.
+
+Private runtime 343de9a tracks full callback stores even when some output
+bytes match the initial scratch contents. All 895 tests passed. C04037
+passed on Zettai, both Eigou discs and Mugen 2. C04004 passed on Mugen 2
+and Eigou 2. Zettai reproduced the earlier input recording and frame trace.
+Held replays count completed comparisons only and cannot establish timing.
+
+Of 19,477 remaining pairs, 196 have profile hits, 880 are incomplete, 95
+use host replacements and 18,306 lack initial profile hits. Sixteen pairs
+have outstanding discrepancies including Mugen 1 C01642 and C01836.
+Private audit 4530e0f49189bdef8b42fccbdec4e691ec975363004a2731cf96f280685e1f65.
+
 ## Gameplay verification wave 164
 
 Twenty clean replays across all five discs passed 1,313 comparisons. The
@@ -3311,7 +3332,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2228 functions, 24.66% of bytes |
+| Verified on every applicable disc (L1) | 2283 functions, 26.71% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
