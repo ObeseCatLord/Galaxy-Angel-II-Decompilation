@@ -4,6 +4,24 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 159
+
+Six Mugen and Eigou load and story runs passed 4,060 live comparisons.
+They added 41 L1 function-disc pairs, including 24 on Eigou disc 2.
+Coverage reached 1,856 functions on all applicable discs (25.15%) and
+10,840 verified pairs. There are 21,553 pairs left.
+
+Mugen disc 1 now distinguishes whole-slot loads from chapter selection.
+Its confirmation dialog and the Eigou disc 2 dialog skip part index 2
+when counting choices. The Mugen chapter replay previously failed on
+C01349 call 1,317. The same inputs and state trace now pass 863 completed
+comparisons. A separate run passed all four C01530 calls. The standalone
+fixture could not replay syscall 0x45 and received no credit. The two
+affected disc suites passed 13,242,312 checks. Focused original-code tests
+passed on all five discs.
+
+Private evidence manifest SHA-256 `05355abb8de8c7d85f210cc0ab433f4d1ad79c439cb41bbd8830578befde6ba4`
+
 ## Gameplay verification wave 158
 
 The extended Zettai battle, ship map and save-menu routes added 248 L1
@@ -3183,7 +3201,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 1833 functions, 15.26% of bytes |
+| Verified on every applicable disc (L1) | 1856 functions, 16.12% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

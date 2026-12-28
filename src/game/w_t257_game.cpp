@@ -216,8 +216,8 @@ void Game_BeginCgSlotChange_C01530(gptr<void> self,int32_t index,int32_t count,u
         store<uint32_t>(self.addr+0x50u+4u*i,part.addr);
     }
     uint32_t current=0;
-#if GA2_DISC_IS(EIGOU_1)
-    // The scan skips slot 2: the branch at 0x16143c advances the
+#if GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_2)
+    // The scan skips slot 2: the branches at 0x16143c, 0x15f3dc and 0x15fe0c advance the
     // cursor without loading that slot.
     if(load<uint32_t>(self.addr+0x50u)) {
         current=1;

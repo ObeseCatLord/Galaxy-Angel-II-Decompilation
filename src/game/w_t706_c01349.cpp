@@ -552,16 +552,15 @@ void selector8M1(gptr<void> self, gptr<void> firstObject, bool changed,
                                                           static_cast<uint32_t>(signedCount) - 1u);
             store<int32_t>(s + 0xe3cu,
                 signedRemainderM1(dividend, signedCount, 0x155da4u, 0x155da8u, true));
-            Game_UpdateEntryObjects_C01346(self, 1);
+            Game_UpdateEntryObjects_C01346(self, 0);
             (void)Common_C00842(0);
-        }
-        if (Common_AnyChildVfn20ByIndex_C00363(firstObject, 2) != 0) {
+        } else if (Common_AnyChildVfn20ByIndex_C00363(firstObject, 2) != 0) {
             const int32_t page = load<int32_t>(s + 0xe3cu);
             const int32_t signedCount = static_cast<int32_t>(count);
             const int32_t dividend = static_cast<int32_t>(static_cast<uint32_t>(page) + 1u);
             store<int32_t>(s + 0xe3cu,
                 signedRemainderM1(dividend, signedCount, 0x155df0u, 0x155df4u, false));
-            Game_UpdateEntryObjects_C01346(self, 1);
+            Game_UpdateEntryObjects_C01346(self, 0);
             (void)Common_C00842(0);
         }
     } else if (phase == 1u && static_cast<int32_t>(count) > 0 &&
@@ -577,8 +576,7 @@ void selector8M1(gptr<void> self, gptr<void> firstObject, bool changed,
                 signedRemainderM1(dividend, 6, 0x155e58u, 0x155e5cu, true));
             Game_UpdateEntryObjects_C01346(self, 1);
             (void)Common_C00842(0);
-        }
-        if (Common_AnyChildVfn20ByIndex_C00363(firstObject, 2) != 0) {
+        } else if (Common_AnyChildVfn20ByIndex_C00363(firstObject, 2) != 0) {
             const int32_t page = load<int32_t>(s + 0xe38u);
             const int32_t dividend = static_cast<int32_t>(static_cast<uint32_t>(page) + 1u);
             store<int32_t>(s + 0xe38u,
@@ -625,47 +623,22 @@ void selector8M1(gptr<void> self, gptr<void> firstObject, bool changed,
             // confirmation path.
             const uint32_t page = load<uint32_t>(s + 0xe38u);
             const uint32_t row = s + 0x14u + page * 0x30u;
-            const uint32_t selector = nestedSelectorM1(load<uint32_t>(row + 0xbc0u));
-            if (selector == 2u) {
-                if (load<uint32_t>(s + 0xe44u) != 0u) {
-                    const uint32_t secondSelector = nestedSelectorM1(load<uint32_t>(row + 0xbc0u));
-                    if (secondSelector == 2u) {
-                        const int32_t selected = static_cast<int32_t>(load<uint32_t>(s + 0xe3cu));
-                        const int32_t adjusted = selected < 0 ? selected + 3 : selected;
-                        const int32_t group = adjusted >= 0
-                            ? adjusted / 4
-                            : -static_cast<int32_t>((-static_cast<int64_t>(adjusted) + 3) / 4);
-                        int32_t within = selected - group * 4;
-                        if (group == 0) ++within;
-                        const int32_t groupEnd = group + 1;
-                        bool matches = within == groupEnd;
-                        if (!matches) {
-                            const uint32_t recordTable = load<uint32_t>(row + 0xbc8u);
-                            const uint32_t record = recordTable + 0x5c3cu +
-                                static_cast<uint32_t>(selected) * 0x124u;
-                            matches = static_cast<int16_t>(load<uint16_t>(record + 4u)) == groupEnd &&
-                                      static_cast<int16_t>(load<uint16_t>(record + 6u)) == within;
-                        }
-                        if (matches) {
-                            (void)Common_SetWord2bcac0To6();
-                            store<uint32_t>(s + 0xe48u, 0u);
-                        } else {
-                            return;
-                        }
-                    } else {
-                        return;
-                    }
-                }
-
-                // Successful nested selection displays the appropriate
-                // confirmation prompt when the card state changed.
-                if (changed) {
-                    if (load<uint32_t>(s + 0xe44u) != 0u)
-                        setTextM1(self, 3, 0x10, 0x2fb058u);
-                    else
-                        setTextM1(self, 3, 0x0f, 0x2fb080u);
+            if (nestedSelectorM1(load<uint32_t>(row + 0xbc0u)) != 2u) return;
+            // Whole-slot loads bypass the chapter check (0x1562e4).
+            if (load<uint32_t>(s + 0xe44u) != 0u) {
+                const int32_t selected = load<int32_t>(s + 0xe3cu);
+                const int32_t group = selected / 4 + 1;
+                const int32_t within = selected % 4 + 1;
+                if (group != 1 || within != 1) {
+                    const uint32_t table = load<uint32_t>(s + page * 0x30u + 0xbc8u);
+                    const uint32_t record = table + 0x5c3cu +
+                        static_cast<uint32_t>(selected) * 0x124u;
+                    if (load<int16_t>(record + 4u) != group ||
+                        load<int16_t>(record + 6u) != within) return;
                 }
             }
+            (void)Common_SetWord2bcac0To6();
+            store<uint32_t>(s + 0xe48u, 0u);
         }
     }
 }

@@ -98,7 +98,7 @@ constexpr uint32_t slot[]{0xa54u,0xb90u,0xa54u,0xdfcu,0xb94u};
 constexpr uint32_t offset[]{0u,8u,8u,8u,12u};
 constexpr uint32_t length[]{0x134u,0x17fcu,0x134u,0x1b34u,0x17fcu};
 
-#if GA2_DISC_IS(MUGEN_2) || GA2_DISC_IS(EIGOU_1)
+#if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(MUGEN_2) || GA2_DISC_IS(EIGOU_1)
 void confirmSlotCase(bool guest, uint32_t state, bool editing, bool match)
 {
     Env env;
@@ -114,7 +114,15 @@ void confirmSlotCase(bool guest, uint32_t state, bool editing, bool match)
     put32(vtable+0x24u,stubAddress(1));
     put32(keys+20u,0x2000u);
     stubs().results[0]={1u};
-#if GA2_DISC_IS(EIGOU_1)
+#if GA2_DISC_IS(MUGEN_1)
+    constexpr uint32_t category=0xe38u, current=0xe3cu, ready=0xe48u;
+    put32(kSelf+0xe30u,1u);
+    put32(kSelf+0xe40u,32u);
+    put32(kSelf+0xe44u,editing?1u:0u);
+    put32(row+0xbd4u,state);
+    put32(row+0xbc8u,records);
+    put32(records+0x5c40u+page*0x124u,match?0x00020008u:0x00030008u);
+#elif GA2_DISC_IS(EIGOU_1)
     constexpr uint32_t category=0x10a4u, current=0x10a8u, ready=0x10b8u;
     put32(kSelf+0x109cu,1u);
     put32(kSelf+0x10b0u,32u);
@@ -261,7 +269,7 @@ int runW706C01349()
 {
     const int before = ::ga2test::counters().failures;
     for (bool guest : {false, true}) {
-#if GA2_DISC_IS(MUGEN_2) || GA2_DISC_IS(EIGOU_1)
+#if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(MUGEN_2) || GA2_DISC_IS(EIGOU_1)
         confirmSlotCase(guest,3u,false,false);
         confirmSlotCase(guest,2u,false,true);
         confirmSlotCase(guest,3u,true,true);

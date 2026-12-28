@@ -135,12 +135,17 @@ void cases257() {
         seed257(); env.prepare();
         invoke<&Game_BeginCgSlotChange_C01530>(env,guest,kAddr_Game_BeginCgSlotChange_C01530,gptr<void>(obj257),int32_t(0),int32_t(3),uint64_t(0));
         GA2T_CHECK(get32(obj257+flag257)==1u && get32(obj257+cur257)==0u && get32(obj257+count257)==0xffffffffu);
-#if GA2_DISC_IS(EIGOU_1)
+#if GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_2)
         // Slot 2 does not participate in the change count. Slot 3 does.
         for (bool fourth : {false,true}) {
             seed257(); env.prepare();
             constexpr uint32_t cg=0x930000, desc=0x931000, parts=0x932000;
-            put32(obj257+0x158,cg); put32(cg+8,4);
+#if GA2_DISC_IS(EIGOU_1)
+            constexpr uint32_t table=0x158u;
+#else
+            constexpr uint32_t table=0x128u;
+#endif
+            put32(obj257+table,cg); put32(cg+8,4);
             put32(cg+0x28,desc); put32(cg+0x2c,parts); put32(desc+0x14,4);
             for (uint32_t k=0;k<4;++k) {
                 put32(desc+0x44+0x40*k,k);
