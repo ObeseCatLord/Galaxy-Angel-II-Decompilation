@@ -13,7 +13,7 @@ using ::ga2::store;
 
 // orig zettai 0x001a7b00, mugen-1 0x001b5460, mugen-2 0x001a95a0, eigou-1 0x001baf18, eigou-2 0x001b5ff8; cluster C02671
 // descriptive name: for the states 0x14, 0x15 and 0x2b computes a rectangle from the sprite's four corner words (and for
-// 0x15 picks its texture by a byte of a table word), and draws the sprite when the 64 x 64 cursor box of `owner` touches
+// 0x15 picks its texture by a byte of a table word), and draws the sprite when the 64 x 64 cursor box of `owner` misses
 // it (state 0x2b also wants the owner's two counters to agree; that draw is a tail call).
 void Game_DrawHoverSprite_C02671(uint64_t unused0, uint64_t unused1, int64_t state, gptr<void> sprite, gptr<void> owner)
 {
@@ -110,7 +110,8 @@ void Game_DrawHoverSprite_C02671(uint64_t unused0, uint64_t unused1, int64_t sta
             const float cursorY = load<float>(cursor + kCursorX + 4u);
             touching = top <= cursorY + 64.0f && cursorY <= top + height;
         }
-        if (!touching)
+        // The final branch-likely clears the draw flag only on inclusive overlap.
+        if (touching)
             return;
         if (state != 0x2b)
         {

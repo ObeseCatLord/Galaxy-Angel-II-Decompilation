@@ -113,6 +113,7 @@ void cases275()
     const uint32_t c=static_cast<uint32_t>(invoke<&Game_CreateModelTask_C07010>(
         env,true,kAddr_Game_CreateModelTask_C07010,gptr<void>(matrix),int64_t{1},gptr<void>(0)));
     GA2T_CHECK(c!=0u && get32(c+0x80u)==0u);
+    GA2T_CHECK(get32(c+0x84u)==1u);
     put32(
 #if GA2_DISC_IS(ZETTAI)
         0x2cd3a8u

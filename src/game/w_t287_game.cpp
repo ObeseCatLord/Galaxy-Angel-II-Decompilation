@@ -100,16 +100,18 @@ void Game_CreateTransformedBudgetEffect_C06938(gptr<void> source, gptr<void> own
     ::ga2::GuestFrame f(0x30);
     save287(f,0x10,w114::kS0); save287(f,0x18,w114::kS0+1);
     save287(f,0x20,w114::kS0+2); save287(f,0x28,w114::kRa);
-    uint32_t sp=f.addr(), matrix=source.addr+0x710;
+    uint32_t sp=f.addr(), matrix=owner.addr+0x710;
     store<uint32_t>(sp,0); store<uint32_t>(sp+4,0);
-    store<uint32_t>(sp+8,load<uint32_t>(source.addr+0x20)); store<uint32_t>(sp+12,0);
+    store<uint32_t>(sp+8,load<uint32_t>(source.addr+0x20)); // The fourth lane retains the guest stack word.
     auto a=vu::lqc2(matrix), b=vu::lqc2(matrix+16), c=vu::lqc2(matrix+32), d=vu::lqc2(matrix+48);
     auto v=vu::lqc2(sp);
+    vu::set(4,a); vu::set(5,b); vu::set(6,c); vu::set(7,d); vu::set(8,v);
     auto acc=vu::mula<vu::XYZW>(a,a,vu::bc<0>(v));
     acc=vu::madda<vu::XYZW>(acc,b,vu::bc<1>(v));
     acc=vu::madda<vu::XYZW>(acc,c,vu::bc<2>(v));
-    auto result=vu::madd<vu::XYZW>(v,acc,d,vu::bc<3>(v)); vu::sqc2(sp,result);
-    int32_t index=static_cast<int32_t>(load<uint32_t>(owner.addr+4)-9000u);
+    auto result=vu::madd<vu::XYZW>(v,acc,d,vu::bc<3>(v)); vu::setAcc(acc); vu::set(9,result);
+    vu::sqc2(sp,result);
+    int32_t index=static_cast<int32_t>(load<uint32_t>(source.addr+4)-9000u);
     (void)Game_CreateModelTask_C02454(owner.addr,static_cast<uint32_t>(index));
     uint32_t row=load<uint32_t>(owner.addr+0x984+4u*static_cast<uint32_t>(index));
     (void)Game_CreateBudgetEffect_C06930(owner,source.addr,load<float>(row+0xc0),load<float>(row+0xc4),

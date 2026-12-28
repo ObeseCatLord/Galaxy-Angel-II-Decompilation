@@ -249,6 +249,8 @@ gptr<void> Game_CreateModelTask_C07010(gptr<void> matrix,int64_t index,gptr<void
     const uint32_t n=static_cast<uint32_t>(index)-1u;
     const uint32_t model=clone275(offsets[n<5u ? n : 5u]);
     store<uint32_t>(o+0x64u,model);
+    // The source test's delay slot stores the index even without a source object.
+    store<uint32_t>(o+0x84u,static_cast<uint32_t>(index));
     if(!model) { Common_QueueTreeOfWord30_C00090(p275(o)); return p275(o); }
     if(src) {
         namespace vu=::ga2::vu0;

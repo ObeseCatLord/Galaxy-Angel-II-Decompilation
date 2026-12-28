@@ -4,6 +4,36 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 166
+
+Across the five discs, 34 clean replays passed 11,662 comparisons. The
+679 additional pairs bring coverage to 13,595 of 32,393. Another 195
+functions passed on every applicable disc, bringing the total to 2,478
+of 7,380 (33.58%). The routes included story menus, returns to title,
+the Mugen 1 tutorial and extended battles. Held comparisons only establish
+completed calls. No auxiliary or mismatching run contributed coverage.
+
+C02671 now skips drawing on inclusive cursor overlap. C06808 selects the
+queue by manager state. In Mugen 2, the hit counter, task index, distance
+initialization and transformed effect inputs were corrected. Original
+comparisons passed for all six edited functions on their applicable discs
+with no stand-ins. The final suite passed 32,154,991 checks.
+
+Zettai passed the 40 previously failing comparisons. The corrected trace
+repeated byte for byte including on the final build. Against the failing
+build, 96 whole-RAM hashes differed. Inputs, game-loop ranges, scenes and
+clocks matched. Some old offline captures lack pages read by the fixes or
+need live callbacks. All six targeted fresh captures passed offline. The
+Mugen 2 call counts varied by run. Its second auxiliary selection still
+failed C07058 and was excluded.
+
+Of the remaining 18,798 pairs, 134 have initial profile hits, 1,018 are
+incomplete, 95 use host replacements and 17,551 lack initial profile hits.
+There are 21 open discrepancies including C01496 on three discs, C03141
+on Eigou 2 and C06844 and C07058 on Mugen 2. The private post166 directory
+contains the issue list and isolated display runner for a full /tmp quota.
+Private audit 40b0879656fadd5d9e036cd2b7dde10145f914d55dd1fdb35b97732b491f574d.
+
 ## Gameplay verification wave 165
 
 Across all five discs, 22 clean replays passed 1,469 comparisons. The 367
@@ -3332,7 +3362,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2283 functions, 26.71% of bytes |
+| Verified on every applicable disc (L1) | 2478 functions, 29.57% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

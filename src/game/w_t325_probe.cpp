@@ -35,10 +35,25 @@ uint32_t Game_ProbeSlotAndQueue_C06807(gptr<void> self,gptr<void> request)
         Game_ComputeObjectPointByRange(gptr<void>(slot),gptr<void>(point));
         return Common_PointNearSegment_C00065(r,gptr<const void>(point),gptr<const void>(p),gptr<const void>(p+0x10));
     };
+    // The normal scan and selected-slot path advance the firing unit.
+    // A scan for an unselected unit only marks the hit and consumes a node.
+    auto advanceOwner=[&]() {
+        const uint32_t selected=load<uint32_t>(load<uint32_t>(holder325)+0x174+4*load<uint32_t>(p+0x24));
+        if(selected && load<uint32_t>(selected+0x364) && load<uint32_t>(selected+0x1ec)) {
+            const int32_t limit=load<int32_t>(selected+0x1e4), old=load<int32_t>(selected+0x1e8);
+            if(old>=limit) store<uint32_t>(selected+0x1e8,static_cast<uint32_t>(limit));
+            else {
+                const int32_t delta=::ga2::cvtWS(static_cast<float>(static_cast<int32_t>(load<uint32_t>(p+0x28)))*load<float>(selected+0x298));
+                store<uint32_t>(selected+0x1e8,static_cast<uint32_t>(old)+static_cast<uint32_t>(delta));
+            }
+        }
+    };
     auto finish=[&](uint32_t hit,bool consume)->uint32_t {
         if(consume) Game_ConsumeFirstPositiveNode_C02344(load<uint32_t>(hit+0x624),request);
-        const uint32_t current=Game_GetWord448(gptr<void>(h));
-        const uint32_t target=load<uint32_t>(load<uint32_t>(h+0xc)+current*4);
+        const uint32_t queues=load<uint32_t>(GA2_DISC_IS(ZETTAI)?0x2b6640u:0x2b8140u);
+        const uint32_t table=load<uint32_t>(queues+0xc);
+        const uint32_t current=Game_GetWord448(gptr<void>(load<uint32_t>(holder325)));
+        const uint32_t target=load<uint32_t>(table+current*4);
         const int32_t group=load<int32_t>(p+0x30);
         if(group>=0 && group<3) Game_QueueModelPair_C01837(gptr<void>(target),group==0?0x13:0x14,hit+0x180);
         return hit;
@@ -51,6 +66,7 @@ uint32_t Game_ProbeSlotAndQueue_C06807(gptr<void> self,gptr<void> request)
             store<uint32_t>(p+0x38,load<uint32_t>(slot+0x168));
             store<uint32_t>(slot+0x374+index*4,1);
             store<uint32_t>(slot+0x4b0+index*4,0);
+            advanceOwner();
             return finish(slot,true);
         }
         return 0;
@@ -86,33 +102,16 @@ uint32_t Game_ProbeSlotAndQueue_C06807(gptr<void> self,gptr<void> request)
              gptr<const void>(p),gptr<const void>(p+0x10)) ||
            !Game_ProbeNearestHit_C02335(load<uint32_t>(slot+0x624),request)) return 0;
         store<uint32_t>(p+0x38,load<uint32_t>(slot+0x168));
-        const uint32_t selected=load<uint32_t>(h+0x174+4*index);
-        if(selected && load<uint32_t>(selected+0x364) && load<uint32_t>(selected+0x1ec)) {
-            const int32_t limit=load<int32_t>(selected+0x1e4), old=load<int32_t>(selected+0x1e8);
-            if(old>=limit) store<uint32_t>(selected+0x1e8,static_cast<uint32_t>(limit));
-            else {
-                const int32_t delta=::ga2::cvtWS(static_cast<float>(static_cast<int32_t>(load<uint32_t>(p+0x28)))*load<float>(selected+0x298));
-                store<uint32_t>(selected+0x1e8,static_cast<uint32_t>(old)+static_cast<uint32_t>(delta));
-            }
-        }
-        return finish(slot,true);
+        advanceOwner();
+        return finish(slot,false);
     }
     for(uint32_t i=0;i<0x50;++i) {
         const uint32_t slot=load<uint32_t>(h+0x174+4*i);
-        if(!slot || !load<uint32_t>(slot+0x364) || Game_RangeBaseOfWord168(gptr<void>(slot))==10 ||
+        if(!slot || !load<uint32_t>(slot+0x364) || Game_RangeBaseOfWord168(gptr<void>(slot))!=10 ||
            !sphere(slot,f.addr()+0x20)) continue;
-        const uint32_t target=load<uint32_t>(slot+0x624);
-        if(!Game_ProbeNearestHit_C02335(target,request)) continue;
         store<uint32_t>(p+0x38,load<uint32_t>(slot+0x168));
-        const uint32_t selected=load<uint32_t>(h+0x174+4*index);
-        if(selected && load<uint32_t>(selected+0x364) && load<uint32_t>(selected+0x1ec)) {
-            const int32_t limit=load<int32_t>(selected+0x1e4), old=load<int32_t>(selected+0x1e8);
-            if(old>=limit) store<uint32_t>(selected+0x1e8,static_cast<uint32_t>(limit));
-            else {
-                const int32_t delta=::ga2::cvtWS(static_cast<float>(static_cast<int32_t>(load<uint32_t>(p+0x28)))*load<float>(selected+0x298));
-                store<uint32_t>(selected+0x1e8,static_cast<uint32_t>(old)+static_cast<uint32_t>(delta));
-            }
-        }
+        store<uint32_t>(slot+0x374+4*load<uint32_t>(p+0x24),1);
+        store<uint32_t>(slot+0x4b0+4*load<uint32_t>(p+0x24),0);
         return finish(slot,true);
     }
     return 0;

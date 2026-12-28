@@ -4,6 +4,7 @@
 #include "ga2gen.h"
 
 #include "ga2/data_addr_wave_t219.h"
+#include <utility>
 #include "w_t197_support.h"
 
 #include <cstring>
@@ -262,20 +263,27 @@ namespace tests
             clearState();
             seedHover(46.0f, 138.0f);
             hover(env, 0x14u);
-            GA2T_CHECK(savedReturn(0x30u) == kReturn); // an ordinary call below the frame of 0x30
-            GA2T_CHECK(savedReturn(0u) != kReturn);
-            seedHover(45.5f, 138.0f);
+            GA2T_CHECK(savedReturn(0x30u) == 0u);
+            GA2T_CHECK(savedReturn(0u) == 0u);
+            for (const auto &point : {std::pair<float, float>{45.5f, 138.0f}, {150.5f, 202.0f},
+                                      {46.0f, 137.5f}, {110.0f, 230.5f}})
+            {
+                seedHover(point.first, point.second);
+                hover(env, 0x14u);
+                GA2T_CHECK(savedReturn(0x30u) != 0u);
+            }
+            seedHover(150.0f, 230.0f);
             hover(env, 0x14u);
-            GA2T_CHECK(savedReturn(0x30u) != kReturn);
-            // another state, and the upper half of the state word counts
+            GA2T_CHECK(savedReturn(0x30u) == 0u);
+            // The upper half of the state word counts. The default rectangle is at zero.
             seedHover(46.0f, 138.0f);
             hover(env, 0x100000014ull);
-            GA2T_CHECK(savedReturn(0x30u) != kReturn);
+            GA2T_CHECK(savedReturn(0x30u) != 0u);
             // state 0x2b: a tail call, and only when the counters allow it
             for (const bool allowed : {true, false})
             {
                 clearState();
-                seedHover(96.0f, 188.0f);
+                seedHover(288.0f, 208.0f);
 #if !GA2_FAMILY_IS(A)
                 put32(kOwner219 + 0x60u + 0xacu, kCounters219);
 #if GA2_DISC_IS(EIGOU_1)
@@ -319,7 +327,7 @@ namespace tests
 #endif
             hover(env, 0x15u);
             GA2T_CHECK(get32(kSprite219 + 0xcu) == 0x00abcde0u);
-            GA2T_CHECK(savedReturn(0x30u) == kReturn);
+            GA2T_CHECK(savedReturn(0x30u) == 0u);
         }
 
 #if !GA2_FAMILY_IS(A)

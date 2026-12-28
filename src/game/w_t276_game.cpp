@@ -294,7 +294,6 @@ gptr<void> Game_CreateBudgetEffect_C06930(gptr<void> source, uint32_t tag, float
     w114::save(f, 0x38, w114::kRa);
     for (unsigned i = 0; i < 7; ++i)
         saveF276(f, 0x40 + 8 * i, 20 + i);
-    const float saved = ::ga2::g_env.ctx->f[20];
 #if GA2_DISC_IS(ZETTAI)
     constexpr uint32_t h = 0x186568, r = 0x187070, d = 0x186840;
 #else
@@ -306,7 +305,7 @@ gptr<void> Game_CreateBudgetEffect_C06930(gptr<void> source, uint32_t tag, float
     const float amount = static_cast<float>(load<int32_t>(tag + 0x28));
     store<float>(part + 0x20, u);
     store<float>(part + 0x24, v);
-    store<float>(part + 0x28, saved);
+    store<float>(part + 0x28, 0.0f); // f20 was cleared before initializing the record
     store<float>(part + 0x10, x);
     store<float>(part + 4, x);
     store<float>(part + 0x14, y);

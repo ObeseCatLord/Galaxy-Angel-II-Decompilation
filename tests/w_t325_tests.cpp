@@ -237,6 +237,30 @@ void probe325(bool guest) {
     GA2T_CHECK(invoke<&Game_ProbeSlotAndQueue_C06807>(env,guest,kAddr_Game_ProbeSlotAndQueue_C06807,
         gptr<void>(self),gptr<void>(req))==0);
     GA2T_CHECK(get32(req+0x20)==2);
+
+    // A shot along the X axis meets a range-ten unit at the origin.
+    std::memset(mem(mgr),0,0x600); std::memset(mem(obj),0,0x800);
+    std::memset(mem(cg1),0,0x100); std::memset(mem(cg2),0,0x100);
+    put32(GA2_DISC_IS(ZETTAI)?0x2b6640u:0x2b8140u,cg1);
+    put32(cg1+0xc,table);
+    put32(mgr+0x174,owner); put32(mgr+0x174+11*4,obj);
+    put32(owner+0x364,1); put32(owner+0x1ec,1);
+    put32(owner+0x1e4,100); put32(owner+0x1e8,14); put32(owner+0x298,floatBitsOf(0.5f));
+    put32(obj+0x168,11); put32(obj+0x364,1); put32(obj+0x1d0,1);
+    put32(obj+0x624,cg2); put32(obj+0x6a8,obj);
+    put32(obj+0x680,floatBitsOf(2.f)); put32(obj+0x7ec,floatBitsOf(1.f));
+    put32(req,floatBitsOf(-4.f)); put32(req+0x10,floatBitsOf(4.f));
+    put32(req+0x28,20); put32(req+0x30,3);
+    auto fire=[&]() {
+        put32(obj+0x374,0); put32(obj+0x4b0,2);
+        GA2T_CHECK(invoke<&Game_ProbeSlotAndQueue_C06807>(env,guest,kAddr_Game_ProbeSlotAndQueue_C06807,
+            gptr<void>(self),gptr<void>(req))==obj);
+        GA2T_CHECK(get32(req+0x38)==11 && get32(obj+0x374)==1 && get32(obj+0x4b0)==0);
+    };
+    fire(); GA2T_CHECK(get32(owner+0x1e8)==24);
+    put32(owner+0x1e8,105); fire(); GA2T_CHECK(get32(owner+0x1e8)==100);
+    put32(mgr+0x448,2); put32(mgr+0x544,1); put32(owner+0x1e8,14);
+    fire(); GA2T_CHECK(get32(owner+0x1e8)==14);
     GA2T_CHECK(!guest || env.preserved());
 }
 #endif

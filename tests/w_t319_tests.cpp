@@ -125,6 +125,30 @@ void stepCases(Env &e,bool guest) {
     put32(obj+0x54c,1); run();
     GA2T_CHECK(get32(data+0x1d0)==6 && get32(data+0x614)==5 && get32(other+0x618)==6);
     GA2T_CHECK(get32(data+0x378)==1 && get32(data+0x4b4)==0);
+
+    // The queue holder has state zero. The manager selects queue two.
+    // Their distances to the target differ, and neither is in range for allocation.
+    constexpr uint32_t holders[]={0x2b6640,0,0x2b8140,0,0};
+    constexpr uint32_t tables[]={0x2ccb30,0,0x2ce650,0,0};
+    constexpr uint32_t pending[]={0x2ccb18,0,0x2ce638,0,0};
+    constexpr uint32_t holder=0x982000, queues=0x983000, child=0x984000;
+    std::memset(mem(holder),0,0x3000);
+    put32(obj+0x544,1); put32(obj+0x448,2); put32(obj+0x6fc,child);
+    put32(obj+0x54c,0); put32(data+0x168,1); put32(path+4,0);
+    put32(sys+0x448,2); put32(holders[GA2_DISC],holder); put32(holder+0xc,queues);
+    put32(queues,queues+0x100); put32(queues+8,queues+0x200);
+    put32(queues+0x190,0x41000000); // queue zero, distance 8
+    put32(queues+0x290,0x40400000); put32(queues+0x294,0x40800000);
+    std::memset(mem(data+0x180),0,16);
+    const uint32_t pair=tables[GA2_DISC]+(4*6+2)*8;
+    put32(pair,1); put32(pair+4,0);
+    put32(pending[GA2_DISC],0); put32(pending[GA2_DISC]+4,0);
+    put32(lists[GA2_DISC],queues+0x400);
+    e.ctx.vu0_q=0.f;
+    run();
+    GA2T_CHECK(get32(child+0x164)==1 && get32(child+0x184)==0x3e23d70a);
+    GA2T_CHECK(e.ctx.vu0_q==5.f);
+    GA2T_CHECK(get32(pending[GA2_DISC])==0);
     GA2T_CHECK(!guest || e.preserved());
 }
 #endif

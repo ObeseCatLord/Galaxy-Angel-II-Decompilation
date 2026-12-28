@@ -184,6 +184,7 @@ void constructors276(bool guest)
     }
 #if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
     seed276(env);
+    env.ctx.f[20] = 17.f; // not the initial travel distance
     put32(source + 0x28, 11); // The budget owner is not the amount record.
     put32(owner + 0x28, 5);
     put32(source + 0x280, floatBitsOf(2.f));
@@ -196,6 +197,7 @@ void constructors276(bool guest)
     {
         GA2T_CHECK(get32(obj + 0x64) == floatBitsOf(1.f) && get32(obj + 0x7c) == floatBitsOf(4.f));
         GA2T_CHECK(get32(obj + 0x84) == floatBitsOf(6.f));
+        GA2T_CHECK(get32(obj + 0x88) == 0u);
         GA2T_CHECK(get32(obj + 0x90) == owner);
         GA2T_CHECK(get32(source + 0x1dc) == 30);
     }

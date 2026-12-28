@@ -225,7 +225,10 @@ void Game_StepUnitEntry_C06808(gptr<void> self,gptr<int32_t> params) {
             float value; const uint32_t bits=0x3e23d70a; std::memcpy(&value,&bits,4);
             (void)Game_C01740(self,value);
             const uint32_t sys=load<uint32_t>(GA2_DISC_IS(ZETTAI) ? 0x2b6640u : 0x2b8140u);
-            const uint32_t q=load<uint32_t>(load<uint32_t>(sys+0xc)+4*Game_GetWord448(gptr<void>(sys)));
+            // The queue array and its index come from separate globals.
+            const uint32_t manager=load<uint32_t>(GA2_DISC_IS(ZETTAI) ? 0x2cca6cu : 0x2ce58cu);
+            const uint32_t queues=load<uint32_t>(sys+0xc);
+            const uint32_t q=load<uint32_t>(queues+4*Game_GetWord448(gptr<void>(manager)));
             const int32_t range=Game_RangeBaseOfWord168(gptr<void>(t));
             const int32_t kind=load<int32_t>(a+0x10);
             int32_t group=-1;
