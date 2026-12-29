@@ -180,7 +180,7 @@ void C01013(float step,gptr<void> self) {
             current=(current+1)%count;
             store<int32_t>(p+selected[GA2_DISC],current);
         }
-#if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_2)
+#if GA2_DISC_IS(MUGEN_1)
         else if(Common_AnyChildVfn20ByIndex_C00363(element,4)) {
             if(current!=count-1) current=(current+1)%count;
             store<int32_t>(p+selected[GA2_DISC],current);

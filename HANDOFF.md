@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 223
+
+Four replays passed 79 comparisons and closed 13 pairs. Both Extra Route returns now match all 15 sampled title calls, including seven previous mismatches. Two additional runs used a copied save with the clear flag set to exercise menu navigation. Six incomplete pairs received no credit. All 400 focused checks and 32,156,437 regression checks passed.
+
+Coverage is 16,917 of 32,393 pairs and 3,379 of 7,380 functions (45.79%).
+35 distinct issues remain. Of 15,476 outstanding pairs, 14,412 have
+no profile hit, 882 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+253497a005c72803a10dd2030bc34396b6e94f05c3e0e2048e9b941d38528f42
+
 ## Gameplay verification wave 222
 
 Seven replays passed 1,101 comparisons. The Extra Route title, system save and load menus accounted for 24 new pairs. Mugen 1 targeting C02003 differed in vector register 4 and Eigou 2 C01013 made extra input calls. Both remain open. The Eigou 2 stage 3-8 loading stall also occurred with only required host replacements enabled. The original story command reached battle.
@@ -4168,7 +4178,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3368 functions, 47.29% of bytes |
+| Verified on every applicable disc (L1) | 3379 functions, 47.41% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

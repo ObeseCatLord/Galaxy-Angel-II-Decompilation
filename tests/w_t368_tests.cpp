@@ -130,6 +130,18 @@ void spinningCases(bool guest) {
         GA2T_CHECK(get32(blend+4)==(confirm?1u:0u));
         GA2T_CHECK(get32(bgm+flags[GA2_DISC])==(confirm && choice!=2?1u:0u));
     }
+#if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_2)
+    // Both menus poll up and down. Only Mugen 1 also polls left and right.
+    stubs().reset();
+    put32(record,pad);
+    put32(table+0x24,stubAddress(1));
+    for(uint32_t key=1;key<=4;++key) put32(keys+4*key,1u<<key);
+    put32(self+sceneState[GA2_DISC],4u);
+    put32(self+selection[GA2_DISC],1u);
+    invoke<&C01013>(env,guest,kAddr_C01013,0.25f,gptr<void>(self));
+    GA2T_CHECK(stubs().served[1]==(GA2_DISC_IS(MUGEN_1)?4u:2u));
+    GA2T_CHECK(get32(self+selection[GA2_DISC])==1u);
+#endif
     GA2T_CHECK(!guest || env.preserved());
 }
 void renderCases(bool guest) {
