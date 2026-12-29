@@ -43,12 +43,9 @@ uint64_t Game_LoadImageRecord_C03306(gptr<void> self, gptr<const char> first, gp
     store<uint32_t>(s+pairs+4u,static_cast<uint32_t>(-0x12c));
     store<uint32_t>(s+pairs+8u,static_cast<uint32_t>(-0x40));
     store<uint32_t>(s+pairs+0x10u,0u);
-#if !GA2_FAMILY_IS(A)
-    // The second clear follows the header stores.
-    (void)Libc_memset(gptr<void>(s+0x5cu),0,0x48u);
-#else
-    (void)Libc_memset(gptr<void>(s+0x50u),0,0x48u);
-#endif
+    // Both texture banks are cleared even if the record has no image chunks.
+    (void)Libc_memset(gptr<void>(s+one),0,0x18u);
+    (void)Libc_memset(gptr<void>(s+two),0,0x48u);
     store<uint32_t>(s+4u,p);
     store<uint32_t>(s+0xcu,load<uint32_t>(p+0x10u));
     store<uint16_t>(s+limits,load<uint16_t>(p+0xcu));

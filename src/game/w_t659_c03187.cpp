@@ -20,8 +20,8 @@ constexpr uint32_t kModelKey[5] = {0u, 0x003018d8u, 0u, 0x0030ff48u, 0x00302d08u
 constexpr uint32_t kChildKey0[5] = {0u, 0x003018e8u, 0u, 0x0030ff58u, 0x00302d18u};
 constexpr uint32_t kChildKey1[5] = {0u, 0x00301900u, 0u, 0x0030ff70u, 0x00302d30u};
 constexpr uint32_t kChildKey2[5] = {0u, 0x00301918u, 0u, 0x0030ff88u, 0x00302d48u};
-constexpr uint32_t kNodeKey0[5] = {0u, 0x002acdb0u, 0u, 0x002b9df8u, 0x002ade30u};
-constexpr uint32_t kNodeKey1[5] = {0u, 0x002ace28u, 0u, 0x002b9e70u, 0x002adea8u};
+constexpr uint32_t kNodeKey0[5] = {0u, 0x002acdb0u, 0u, 0x002badf8u, 0x002ade30u};
+constexpr uint32_t kNodeKey1[5] = {0u, 0x002ace28u, 0u, 0x002bae70u, 0x002adea8u};
 constexpr uint32_t kFinalKey[5] = {0u, 0x00301930u, 0u, 0x0030ffa0u, 0x00302d60u};
 }
 

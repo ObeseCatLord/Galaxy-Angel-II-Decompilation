@@ -78,6 +78,7 @@ void run(bool guest)
     AxlFixedMemPool_Init(::ga2::gptr<void>(kData_FixedPool_2b6690),kCgNodeMemory,0x400u,0x80u);
     std::memset(mem(kSelf), 0xa5, 0x1800u);
     std::memset(mem(kOwner), 0, 0x100u);
+    AxlFixedMemPool_Init(gptr<void>(kData_FixedPool_2b6690),0x00984000u,0x400,0x118);
     put32(kOwner,kOwner);put32(kOwner+4u,kOwner);
     std::memset(mem(kObject), 0, 0x100u);
     store<uint32_t>(kSelf + 0x6cu, kObject);
@@ -87,6 +88,13 @@ void run(bool guest)
     const uint32_t sp = get(e.ctx, 29u);
     (void)invoke<&C03187>(e, guest, kEntry[GA2_DISC], gptr<void>(kSelf), kOwner, kObject);
 
+    // Both sorted nodes carry disc-specific callback addresses.
+    constexpr uint32_t callbacks[]{0u,0x2acdb0u,0u,0x2badf8u,0x2ade30u};
+    for (uint32_t i=0;i<2;++i) {
+        const uint32_t node=load<uint32_t>(kSelf+0x54u+4u*i);
+        GA2T_CHECK(node && load<uint32_t>(node+0x78u)==callbacks[GA2_DISC]+0x78u*i);
+        GA2T_CHECK(node && load<uint32_t>(node+0x7cu)==kSelf);
+    }
     GA2T_CHECK(load<uint32_t>(kSelf + 0x48u) == kOwner);
     GA2T_CHECK(load<uint32_t>(kSelf + 0x4cu) == kObject);
     for (uint32_t outer = 0; outer < 4u; ++outer)

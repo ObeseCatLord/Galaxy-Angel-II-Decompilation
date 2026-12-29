@@ -91,6 +91,9 @@ void image333(bool guest) {
 #endif
  GA2T_CHECK(r==1 && get32(self+4)!=0 && get32(self+0xc)==0x1234 && get32(self+0x10)==0x5678);
  GA2T_CHECK(get16(self+limit)==2 && get16(self+limit+2)==1);
+ // The input contains only a point chunk. Both banks must lose the 0xaa fill.
+ for(uint32_t off=0;off<0x60u;off+=4u)
+    GA2T_CHECK(get32(self+limit+4u+off)==0u);
  GA2T_CHECK(get32(self+pair+16)==0x10203040 && get32(self+pair+20)==0x50607080);
  GA2T_CHECK(!guest || e.preserved());
 }

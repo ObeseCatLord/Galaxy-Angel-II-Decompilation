@@ -4,6 +4,32 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 170
+
+Thirteen live runs across five discs passed 52,216 comparisons. The
+76 new pairs bring coverage to 13,831 of 32,393. Another 29 functions
+passed on every required disc for 2,527 of 7,380 (34.24%).
+
+C03306 now clears both texture banks. C03187 uses the correct Eigou 1
+display callbacks. Original checks passed across all applicable discs
+and the full suite passed 32,155,345 checks. The repaired Eigou 1
+calls passed live, including C03412 call 10 and C03187 call 1. All
+seven fresh offline fixtures still report a missing syscall or timer
+read. Only successful live comparisons contributed to the ledger.
+
+The private post170 nested callback experiment completed 101 comparisons
+and detected all 101 corruptions with identical short state traces.
+The long Eigou 1 run passed 415 comparisons. These results remain
+outside the ledger pending review of dispatcher and callback boundaries.
+The superseded outer-only experiment failed all 101 comparisons.
+W95 keeps diagnostic logging on codex/incomplete170. The standard
+runtime is unchanged. The timed-out Zettai run received no credit.
+
+Twelve discrepancies remain. The 18,562 outstanding pairs include
+986 incomplete returns, 124 profile hits, 95 host replacements and
+17,357 without profile hits. See the private post170 plan and issues.
+Private audit 775a7e7dea0d53fff723790d49db78c99402f5d94dd8a1462d95c1011265d30e.
+
 ## Gameplay verification wave 169
 
 Ten reviewed replays passed 1,329 comparisons. The 32 new pairs bring
@@ -3433,7 +3459,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2498 functions, 29.94% of bytes |
+| Verified on every applicable disc (L1) | 2527 functions, 31.34% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
