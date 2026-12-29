@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 222
+
+Seven replays passed 1,101 comparisons. The Extra Route title, system save and load menus accounted for 24 new pairs. Mugen 1 targeting C02003 differed in vector register 4 and Eigou 2 C01013 made extra input calls. Both remain open. The Eigou 2 stage 3-8 loading stall also occurred with only required host replacements enabled. The original story command reached battle.
+
+Coverage is 16,904 of 32,393 pairs and 3,368 of 7,380 functions (45.64%).
+36 distinct issues remain. Of 15,489 outstanding pairs, 14,431 have
+no profile hit, 876 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+71b95d15c06d59703c1ffd7c49b12aa361b3c2381100d58ab81f12f9a8137d43
+
 ## Gameplay verification wave 221
 
 Corrected standard and battle window selection on Mugen 1 and both Eigou discs. All 260 focused checks against the five originals and 32,156,429 full-suite checks passed. The Mugen 1 flight mission passed 182 comparisons and two settings replays passed 130 repeat comparisons. On Eigou 2, selecting C01046 and C01043 together stalled at vsync 3450 with scheduler hold on or off. At the same every-call sampling rate, exact charge with original nested calls reached vsync 5399. Neither initializer earned gameplay credit.
@@ -4158,7 +4168,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3349 functions, 47.03% of bytes |
+| Verified on every applicable disc (L1) | 3368 functions, 47.29% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
