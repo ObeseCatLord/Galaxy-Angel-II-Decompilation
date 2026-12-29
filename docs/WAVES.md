@@ -218,3 +218,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w192 | 2026-12-29 | Repeat checks on three previously incomplete routines | 0 | 73 live comparisons passed across three discs. | 7380 | 3,060 verified on every applicable disc. 16,805 pairs remain. |
 | w193 | 2026-12-29 | Original return paths across five discs | 0 | 13,309 live comparisons passed and 71 new pairs verified. | 7380 | 3,084 verified on every applicable disc. 16,734 pairs remain. |
 | w194 | 2026-12-29 | Recursive model matrix return paths | 0 | 42 comparisons passed and 19 new pairs verified. | 7380 | 3,089 verified on every applicable disc. 16,715 pairs remain. |
+| w195 | 2026-12-29 | Rotated model vector registers | 0 | Ten live comparisons and four recording replays passed on both affected discs. | 7380 | 3,090 verified on every applicable disc. 16,713 pairs remain. |

@@ -399,8 +399,15 @@ gptr<void> Game_CreateRotatedModelTask_C07106(gptr<void> owner,uint32_t word,gpt
     namespace vu=::ga2::vu0;
     vu::Vec rows[4]={vu::lqc2(rot),vu::lqc2(rot+0x10u),vu::lqc2(rot+0x20u),vu::lqc2(rot+0x30u)};
     for(unsigned i=0;i<4;++i) vu::sqc2(rot+16u*i,transform278(rows,vu::lqc2(mat+16u*i)));
-    for(unsigned i=0;i<4;++i) rows[i]=vu::lqc2(rot+16u*i);
-    vu::sqc2(f.addr(),transform278(rows,vu::lqc2(f.addr())));
+    // The final transform reloads the rotated rows into vf4..vf7 and the local point into vf8.
+    for(unsigned i=0;i<4;++i)
+    {
+        rows[i]=vu::lqc2(rot+16u*i);
+        vu::set(4u+i,rows[i]);
+    }
+    const auto local=vu::lqc2(f.addr());
+    vu::set(8,local);
+    vu::sqc2(f.addr(),transform278(rows,local));
     ::ga2::store128(d+0x30u,::ga2::load128(f.addr()));
     store<uint32_t>(d+0xd4u,0u);
     const uint32_t game=load<uint32_t>(kData_Ptr_GameSystem_t196);

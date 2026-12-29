@@ -229,6 +229,16 @@ void cases278(Env &env)
             checkTask(rotated);
             if(rotated)
             {
+                // Y rotation preserves each source row's W. The last input is the local Z axis.
+                for(unsigned i=0;i<4;++i)
+                {
+                    float row[4];
+                    std::memcpy(row,&env.ctx.vu0_vf[4+i],sizeof(row));
+                    GA2T_CHECK(row[3]==float(4*(i+1)));
+                }
+                float point[4];
+                std::memcpy(point,&env.ctx.vu0_vf[8],sizeof(point));
+                GA2T_CHECK(point[0]==0.f && point[1]==0.f && point[2]==1.f && point[3]==0.f);
                 const uint32_t d=rotated+0x60u;
                 GA2T_CHECK(get32(d+0xbcu)==0x1234u && get32(d+0xb4u)==src && get32(d+0xb8u)==owner);
                 GA2T_CHECK(get32(d+0xc0u)==static_cast<uint32_t>(flag) && get32(owner+budget)==(flag?93u:94u));
