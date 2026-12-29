@@ -4,6 +4,19 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 191
+
+Private boot shortcuts entered combat directly. Zettai added one pair
+and Eigou 1 added 18, with 252 comparisons passing. Two more functions
+are now verified on every applicable disc. Nine incomplete returns and
+four other runs without checked targets earned no credit.
+
+Coverage is 15,585 of 32,393 pairs and 3,058 of 7,380 functions (41.44%).
+27 distinct issues remain. Of 16,808 outstanding pairs, 15,702 have
+no profile hit, 924 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+58db06c217844504d09f526b247be68647151b767e086abb2c2e0dcd27d31a50
+
 ## Gameplay verification wave 190
 
 C06957 now preserves the transform accumulator and C06970 reads
@@ -3815,7 +3828,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3056 functions, 42.51% of bytes |
+| Verified on every applicable disc (L1) | 3058 functions, 42.53% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
