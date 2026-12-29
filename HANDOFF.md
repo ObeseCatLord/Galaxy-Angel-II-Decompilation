@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 211
+
+Selection panels have 39 entries per group. The displayed row selects the marker and bars, while the mapping table selects the node within that group. A nonzero group and remapped row exposed both indexing errors. All 64 selection checks agreed with the three originals after repair, the focused suite passed 214 checks and the full suite passed 32,156,201. Private replays of the three previously crashing routes used the same input scripts, sample intervals and stop frames. Eleven sampled calls passed across Eigou 1 battle 0-5, Eigou 2 battle 9-1 and Mugen 1 battle 1-5.
+
+Coverage is 16,401 of 32,393 pairs and 3,250 of 7,380 functions (44.04%).
+38 distinct issues remain. Of 15,992 outstanding pairs, 14,987 have
+no profile hit, 823 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+cdf0e1ee11bcc389615a3b8cfdde6e0319c1f60bb51978f037f6937f0341a1db
+
 ## Gameplay verification wave 210
 
 Private launches used movement, shoulder buttons and menu inputs on all five discs. Ten accepted runs yielded 239 completed comparisons and 139 new pairs, completing 34 functions across all applicable discs. Thirteen incomplete returns remain open. Selection indicators crashed on both Eigou discs. Both crashes are recorded separately, and only clean replays with the affected function and its immediate callers excluded earned credit on those routes.
@@ -4048,7 +4058,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3249 functions, 45.57% of bytes |
+| Verified on every applicable disc (L1) | 3250 functions, 45.64% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

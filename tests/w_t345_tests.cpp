@@ -128,6 +128,23 @@ void indicators345(bool guest)
     GA2T_CHECK(get32(object+0x600u+0x38u)==0xff40f070u);
     GA2T_CHECK(get32(object+0x600u+0x60u)==floatBitsOf(0.7f));
     GA2T_CHECK(get32(object+0x600u+0x64u)==floatBitsOf(1.f));
+    // Group 1, row 2 displays node 5. Only the marker and bars use row 2.
+    constexpr uint32_t other=0x9d0000u, otherMarker=0x9e0000u;
+    std::memcpy(mem(other),mem(node),0x240u);
+    put32(other+0x168u,4u);
+    for(uint32_t row:{25u,41u}) {
+        put32(self+0x1408u+4u*row,5u);
+        put32(self+0x7cu+32u*row,row==41u?marker:otherMarker);
+        for(uint32_t i=0;i<6u;++i)
+            put32(self+0x80u+32u*row+4u*i,get32(self+0x80u+4u*i));
+    }
+    for(uint32_t slot:{28u,30u,46u}) put32(self+0x78u+32u*slot,other);
+    put32(self+0x78u+32u*44u,node);
+    put32(marker+0x38u,0x11223344u);
+    invoke<&Game_UpdateSelectionIndicators_C03190>(env,guest,kAddr_Game_UpdateSelectionIndicators_C03190,
+        gptr<void>(self),1,2,60,80);
+    GA2T_CHECK(get32(marker+0x38u)==0xffffffffu);
+    GA2T_CHECK(get32(marker+0x3cu)==floatBitsOf(54.f) && get32(marker+0x40u)==floatBitsOf(74.f));
 #if GA2_DISC_IS(EIGOU_2)
     // This scene suppresses white selection but still accepts the yellow marker.
     put32(child+0x9d98u,0x30003u);

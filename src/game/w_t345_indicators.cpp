@@ -30,9 +30,10 @@ void Game_UpdateSelectionIndicators_C03190(gptr<void> self,int32_t group,int32_t
     w114::save(frame,0x78u,31u);
     store<uint32_t>(frame.addr()+0x80u,::ga2::bitsOfFloat(::ga2::g_env.ctx->f[20]));
     store<uint32_t>(frame.addr()+0x88u,::ga2::bitsOfFloat(::ga2::g_env.ctx->f[21]));
-    const uint32_t n=static_cast<uint32_t>(group)*23u+static_cast<uint32_t>(index);
+    const uint32_t base=static_cast<uint32_t>(group)*39u;
+    const uint32_t n=base+static_cast<uint32_t>(index);
     const uint32_t tableIndex=load<uint32_t>(self.addr+0x1408u+4u*n);
-    const uint32_t node=load<uint32_t>(self.addr+0x78u+32u*(n+tableIndex));
+    const uint32_t node=load<uint32_t>(self.addr+0x78u+32u*(base+tableIndex));
     const uint32_t last=load<uint32_t>(self.addr+0x7cu+32u*n);
     const uint32_t state=load<uint32_t>(stateSlot345[GA2_DISC]);
     #if GA2_DISC_IS(EIGOU_1)
