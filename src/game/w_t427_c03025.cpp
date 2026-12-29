@@ -154,9 +154,17 @@ void C03025(gptr<void> self, float dt)
     store<float>(source + 0x04u, load<float>(record + 0x10u));
     store<float>(source + 0x08u, load<float>(record + 0x14u));
     store<float>(source + 0x0Cu, 1.0f);
+#if GA2_FAMILY_IS(A)
+    // The original reuses f2 (the new X position) for all three probe coordinates.
+    const float endX = load<float>(record + 0x18u);
+    store<float>(source + 0x10u, endX);
+    store<float>(source + 0x14u, endX);
+    store<float>(source + 0x18u, endX);
+#else
     store<float>(source + 0x10u, load<float>(record + 0x18u));
     store<float>(source + 0x14u, load<float>(record + 0x1Cu));
     store<float>(source + 0x18u, load<float>(record + 0x20u));
+#endif
     store<float>(source + 0x1Cu, 1.0f);
 #if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
     store<uint32_t>(sp + 0x68u, 1u);

@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 215
+
+The original collision probe repeats X for all three endpoint coordinates on these two discs. The visible model still moves in three dimensions. All 139 focused checks and 32,156,235 full-suite checks passed. Six private battle 10-4 runs passed 750 live comparisons, including 12 Zettai and seven Mugen 2 callbacks to the previously disputed targets. Seven of ten archived failures now replay offline. Three lack a virtual table entry. Diagnostic copies with the missing entry and executor initialization still differ in cop0_status. Of 738 fresh recordings, 719 replayed offline and all 19 callbacks required the game. Only live comparisons count toward coverage. Eigou 2 remains outstanding for this function.
+
+Coverage is 16,563 of 32,393 pairs and 3,295 of 7,380 functions (44.65%).
+32 distinct issues remain. Of 15,830 outstanding pairs, 14,823 have
+no profile hit, 825 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+30895db165cb03478d0a675c3d1aedcce4bdadbbe4d3d8b7b2a9b21a462f0d2e
+
 ## Gameplay verification wave 214
 
 Private launch scripts entered Mugen 1 battle 10-1, Zettai and Mugen 2 battle 10-4, Eigou 1 battles 10-2 and 13-5, and Eigou 2 battle 3-3. Scripted controller input exercised the battle menus. All 796 sampled comparisons passed with no incomplete calls. Previously disputed pairs were excluded.

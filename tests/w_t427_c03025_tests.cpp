@@ -127,6 +127,12 @@ void moveAndMissC03025(bool guest)
     GA2T_CHECK(get32(self + 0x78u) == floatBitsOf(3.f));
     GA2T_CHECK(get32(self + 0x7Cu) == floatBitsOf(2.5f));
     GA2T_CHECK(get32(self + 0x80u) == floatBitsOf(4.25f));
+    // Unlike the model position, the family A probe endpoint repeats X.
+    constexpr uint32_t end = kStack - 0x110u + 0x40u;
+    GA2T_CHECK(get32(end) == floatBitsOf(3.f));
+    GA2T_CHECK(get32(end + 4u) == floatBitsOf(3.f));
+    GA2T_CHECK(get32(end + 8u) == floatBitsOf(3.f));
+    GA2T_CHECK(get32(end + 12u) == floatBitsOf(1.f));
     GA2T_CHECK(get32(self + 0x90u) == floatBitsOf(1.25f));
     GA2T_CHECK(stubs().seen.empty());
     if (guest)
