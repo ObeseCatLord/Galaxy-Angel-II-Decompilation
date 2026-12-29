@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 244
+
+Eight replays on five discs passed 122 comparisons. Eigou 2 reached results and entered another battle without a skip. Eigou 1 returned directly to the bonus menu. Zettai used a battle skip and the port settings overlay to reach the rematch. Mugen 2 also exercised the stock story on a blank card. Ten incomplete returns received no credit. Separate Mugen 1 tutorial diagnostics were excluded because enabling C00584 changed RAM snapshots despite matching local comparisons for C02613. Exact timing restored the control trace but yielded no completed checks for that routine. Runtime and executable hashes matched the preceding regression run of 32,156,647 checks.
+
+Coverage is 18,798 of 32,393 pairs and 3,893 of 7,380 functions (52.75%).
+35 distinct issues remain. Of 13,595 outstanding pairs, 12,424 have
+no profile hit, 989 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+a86550555819253884d80352e87ba7fec5274b4d286591026523046e0ec271c0
+
 ## Gameplay verification wave 243
 
 Five replays on copied saves passed 1,080 comparisons without battle skips. Both Eigou 2 replays entered results at vsync 15,962 and verified additional score display routines. The transition alone does not establish a victory. Eigou 1 and both Mugen discs covered combat effects, collision checks and rendering. The private audit matched each passing pair to its runtime count and saved sample. Five incomplete returns received no credit. A Zettai run yielded no new comparisons and was excluded. Runtime and executable hashes matched the preceding regression run of 32,156,647 checks.
@@ -4378,7 +4388,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3870 functions, 53.60% of bytes |
+| Verified on every applicable disc (L1) | 3893 functions, 53.76% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
