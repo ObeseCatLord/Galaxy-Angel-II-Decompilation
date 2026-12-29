@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 205
+
+C02622 now asks for the two rear-view controller states through virtual slot +8. The previous code dispatched key events through slot +16. The new regression case exposed the difference on Mugen 1 and both Eigou discs. After repair all 54 focused checks passed natively and against the originals. The full suite passed 32,156,073 checks. A private launch of Mugen 1 battle 1-6 matched both sampled calls. The Eigou 1 battle 0-6 replay still diverged in the active rear-view branch and received no credit.
+
+Coverage is 16,174 of 32,393 pairs and 3,196 of 7,380 functions (43.31%).
+43 distinct issues remain. Of 16,219 outstanding pairs, 15,229 have
+no profile hit, 808 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+aa14776fc394b17f1b58d1204e651bc612a2e226465b7a5a4bee0a5a4acb2ce8
+
 ## Gameplay verification wave 204
 
 Six clean runs matched 248 calls across 123 new pairs. Private scripts launched battle stages selected from the archives. Fresh replays excluded C02622 and C03168 on Eigou 1 and the camera callback C02707 on both Zettai and Mugen 2 after the initial runs showed mismatches. No results from those initial runs were counted. Mugen 1 stage 1-4 and Zettai stage 5-1 added no coverage.

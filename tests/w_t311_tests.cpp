@@ -299,6 +299,26 @@ namespace tests
             GA2T_CHECK(get32(node+0xac4)==0);
 #else
             GA2T_CHECK(get32(node+0xac4)==0x1234);
+            // The two rear-view queries use the child's +8 slot, unlike key dispatch at +0x10.
+#if GA2_DISC_IS(EIGOU_1)
+            constexpr uint32_t keyTable=0xdac, timer=0x21c, latch=0xd88;
+#else
+            constexpr uint32_t keyTable=0xbc0, timer=0x210, latch=0xc88;
+#endif
+            put32(node+timer,1);
+            put32(game+keyTable+0x19*4,1); put32(game+keyTable+0x1a*4,1);
+            put32(a,c); put32(c,c+0x100);
+            put16(c+0x108,0); put32(c+0x10c,stubAddress(2));
+            put16(c+0x110,0); put32(c+0x114,stubAddress(3));
+            put32(t+0x19*4,0x1234); put32(t+0x1a*4,0x5678);
+            stubs().results[2]={0,1};
+            run();
+            GA2T_CHECK(stubs().seen.size()==2);
+            if(stubs().seen.size()==2) {
+                GA2T_CHECK(stubs().seen[0].stub==2 && stubs().seen[0].a1==0x1234);
+                GA2T_CHECK(stubs().seen[1].stub==2 && stubs().seen[1].a1==0x5678);
+            }
+            GA2T_CHECK(get32(node+latch)==1);
 #endif
             GA2T_CHECK(e.preserved());
         }

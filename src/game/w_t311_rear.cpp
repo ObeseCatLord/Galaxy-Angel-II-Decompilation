@@ -91,7 +91,7 @@ void CSLGRearViewManager_vfn_4(gptr<void> self)
     if(static_cast<int32_t>(load<uint32_t>(node+phase))<6 && load<uint32_t>(node+mode)!=2 &&
        static_cast<int32_t>(load<uint32_t>(node+timer))>0)
     {
-        if(!dispatch(0x19) && dispatch(0x1a)) {
+        if(!ask(0x19) && ask(0x1a)) {
 #if GA2_FAMILY_IS(C)
             store<uint32_t>(node+0xd88,1);
 #else
