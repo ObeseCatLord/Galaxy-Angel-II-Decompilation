@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 239
+
+Five replays on copied saves passed 334 comparisons. Three Zettai runs reached the Score Attack results screen and returned to selection after a battle skip. Opening the port settings during the transition avoided a crash in the host overlay. Eigou 2 covered controller input and beam effects without a skip. The focused beam replay ended before a rendering assertion seen in a longer attempt. These runs do not establish a normal victory. Excluded runs included the stalled Eigou 2 attempt, three host crashes and a Zettai battle manager mismatch in C01642. Twelve unverified pairs in accepted runs received no credit. Runtime and executable hashes matched the preceding regression run of 32,156,647 checks.
+
+Coverage is 18,401 of 32,393 pairs and 3,761 of 7,380 functions (50.96%).
+34 distinct issues remain. Of 13,992 outstanding pairs, 12,863 have
+no profile hit, 947 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+11c37fc1cc6f9dfd89adc92f8a18c525a6429f2d6169b9204e0f3876c0484e2b
+
 ## Gameplay verification wave 238
 
 Six replays on four discs passed 146 comparisons. Direct battle scripts exercised effects and model updates. Zettai returned to story dialogue. A copied save unlocked the Eigou 2 bonus menu and reached Score Attack combat. The replays used the battle skip command, so they provide no evidence of a normal victory or the Score Attack results screen. A separate script verified a flag update. Four incomplete returns received no credit. The runtime and executable hashes matched the previous regression run of 32,156,647 checks.
@@ -4328,7 +4338,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3754 functions, 52.49% of bytes |
+| Verified on every applicable disc (L1) | 3761 functions, 52.53% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
