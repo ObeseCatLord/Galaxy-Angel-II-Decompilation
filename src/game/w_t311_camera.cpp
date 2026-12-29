@@ -132,19 +132,15 @@ void CCameraViewCamera_vfn_2(float delta,gptr<void> self)
     ::ga2::g_env.ctx->f[20]=0.0f;
     if(x==0) {
         float angle=load<float>(globals+0x18);
-        if(angle<0) { sf(0x16c,0); store<float>(globals+0x18,halfPi); }
-        else {
-            x=lf(0x16c)*Libc_sinf(angle);
-            store<float>(globals+0x18,angle-::ga2::fdivS(delta*halfPi,duration));
-        }
+        const float motion=lf(0x16c)*Libc_sinf(angle);
+        x=angle<0 ? 0.0f : motion;
+        store<float>(globals+0x18,angle-::ga2::fdivS(delta*halfPi,duration));
     } else { sf(0x16c,x); store<float>(globals+0x18,halfPi); }
     if(y==0) {
         float angle=load<float>(globals+0x14);
-        if(angle<0) { sf(0x168,0); store<float>(globals+0x14,halfPi); }
-        else {
-            y=lf(0x168)*Libc_sinf(angle);
-            store<float>(globals+0x14,angle-::ga2::fdivS(delta*halfPi,duration));
-        }
+        const float motion=lf(0x168)*Libc_sinf(angle);
+        y=angle<0 ? 0.0f : motion;
+        store<float>(globals+0x14,angle-::ga2::fdivS(delta*halfPi,duration));
     } else { sf(0x168,y); store<float>(globals+0x14,halfPi); }
     float horizontal=lf(0x164)+x;
     sf(0x164,horizontal);

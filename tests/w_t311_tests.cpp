@@ -266,6 +266,16 @@ namespace tests
             GA2T_CHECK(get32(globals+0xc)==floatBitsOf(0.0f));
             put32(kData_Word_7eb7b0,flag); put32(kData_Word_7eb7ac,1);
             put32(globals+0xc,0); put32(globals+0x10,0);
+            // Negative angles suppress motion but keep decaying without clearing the input.
+            put32(obj+0x168,floatBitsOf(0.125f)); put32(obj+0x16c,floatBitsOf(0.25f));
+            put32(globals+0x14,floatBitsOf(-0.25f)); put32(globals+0x18,floatBitsOf(-0.5f));
+            const uint32_t oldX=get32(obj+0x164), oldY=get32(obj+0x160);
+            run();
+            GA2T_CHECK(get32(obj+0x164)==oldX && get32(obj+0x160)==oldY);
+            GA2T_CHECK(get32(obj+0x168)==floatBitsOf(0.125f));
+            GA2T_CHECK(get32(obj+0x16c)==floatBitsOf(0.25f));
+            GA2T_CHECK(get32(globals+0x14)==floatBitsOf(-0.25f-0.125f*1.57079625f/0.199999988f));
+            GA2T_CHECK(get32(globals+0x18)==floatBitsOf(-0.5f-0.125f*1.57079625f/0.199999988f));
             // Non direct mode calls the adjusted link's virtual slot and uses its returned data.
 #if GA2_FAMILY_IS(A)
             put32(b+0x168,0);

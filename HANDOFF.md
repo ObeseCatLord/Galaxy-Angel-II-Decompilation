@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 209
+
+Negative angles suppress movement while the camera retains the input and continues reducing each angle. The new cases reproduced the previous error on all five discs. After the repair, 170 focused checks agreed with the originals and all 32,156,189 full-suite checks passed. The Mugen 1 lesson passed three comparisons including call 351. Three regression replays on Zettai, Mugen 2 and Eigou 1 each passed one comparison. Eigou 2 battles 9-1 and 9-2 did not reach the target and received no credit.
+
+Coverage is 16,259 of 32,393 pairs and 3,215 of 7,380 functions (43.56%).
+39 distinct issues remain. Of 16,134 outstanding pairs, 15,142 have
+no profile hit, 810 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+eeac58090755a8175e1fbb0bc048b43dcac7d43dd770afb1803696e165a6ca55
+
 ## Gameplay verification wave 208
 
 The original camera transition calls sinf and subtracts 400 times its result from 400. Both endpoints now agree across five discs, with 120 focused checks and 32,156,139 full-suite checks passing. Private direct launches verified the first camera call in battle 2-1 on Zettai and Mugen 2 and battle 0-5 on Eigou 1. The Mugen 1 lesson now passed the first call but still differed at call 351. That run received no credit.
