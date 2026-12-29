@@ -4,6 +4,26 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 185
+
+C02459 now passes the model to both frame updates, passes its position
+to audio and stores the tag after the call. C02462 releases its stack
+frame before the tail jump. A one-bone regression catches both missed
+updates. The full suite passed 32,155,487 checks.
+
+Mugen 1 and both Eigou discs passed 1,074 live comparisons across six
+runs. Private test builds routed the direct tail jump through the existing
+dispatch table for separate C02459 comparisons. Each pair of runs had
+identical traces and recorded inputs. Three earlier runs with no separate
+receipt got no credit. The original failure recordings omitted data needed
+by the corrected path. All six fresh recordings passed offline replay.
+
+Coverage is 15,150 of 32,393 pairs and 2,964 of 7,380 functions (40.16%).
+30 distinct issues remain. Of 17,243 outstanding pairs, 16,175 have
+no profile hit, 886 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+a0d496648fe6ff707a8adf6d603b034bb366b50763f23ba6d415afd36a9e8df0
+
 ## Gameplay verification wave 184
 
 Five clean combat runs passed 2,464 comparisons. They added 89 distinct
@@ -3711,7 +3731,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2962 functions, 40.43% of bytes |
+| Verified on every applicable disc (L1) | 2964 functions, 40.47% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

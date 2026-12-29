@@ -208,3 +208,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w182 | 2026-12-29 | Nested effect animation frame counts | 0 | 151 live comparisons passed on Mugen 1 and both Eigou discs. | 7380 | 2,852 verified on every applicable disc. 17,431 pairs remain. |
 | w183 | 2026-12-29 | Later combat missions on three discs | 0 | 3,226 comparisons passed and 93 new pairs verified. | 7380 | 2,917 verified on every applicable disc. 17,338 pairs remain. |
 | w184 | 2026-12-29 | Five combat missions on three discs | 0 | 2,464 comparisons passed and 89 new pairs verified. | 7380 | 2,962 verified on every applicable disc. 17,249 pairs remain. |
+| w185 | 2026-12-29 | Mapped model effects and direct tail calls | 0 | 1,074 live comparisons and six fresh replays passed on three discs. | 7380 | 2,964 verified on every applicable disc. 17,243 pairs remain. |

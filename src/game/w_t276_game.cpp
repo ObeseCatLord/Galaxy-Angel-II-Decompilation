@@ -388,10 +388,11 @@ gptr<void> Game_CreateRandomModelEffect_C02459(gptr<void> matrix, uint32_t word,
         ::ga2::store128(model + 0x40, ::ga2::load128(part + 0x10));
     Axl_SetFloat_4(ptr276(load<uint32_t>(part + 4) + 4), 0.f);
     Axl_SetWord_0(ptr276(load<uint32_t>(part + 4) + 4), 1);
-    EffectModelAnimUpdate(ptr276(load<uint32_t>(part + 4)), 0.f);
-    Common_UpdateObjectFrames(ptr276(load<uint32_t>(part + 4)));
+    // Both updates take the model itself. Only the setters above use its animation.
+    EffectModelAnimUpdate(ptr276(part + 4), 0.f);
+    Common_UpdateObjectFrames(ptr276(part + 4));
+    voice276(0x46, part + 0x10);
     store<uint32_t>(part + 0x28, tag);
-    voice276(0x46, part);
     const uint32_t random = Rng_NextGlobal();
     float unit;
     if (static_cast<int32_t>(random) < 0)

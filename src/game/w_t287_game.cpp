@@ -79,7 +79,11 @@ void Game_EmitIndexedCollisionEffect_C02055(gptr<void> self, gptr<void> index)
 gptr<void> Game_CreateMappedModelEffect_C02462(gptr<void> matrix, uint32_t word, gptr<void> parent, uint32_t tag,
                                                float min, float max)
 {
-    ::ga2::GuestFrame f(0x10); save287(f,0,w114::kRa);
+    // The original restores the caller's stack before the tail call.
+    {
+        ::ga2::GuestFrame f(0x10);
+        save287(f, 0, w114::kRa);
+    }
     uint32_t mapped;
     switch(word) {
     case 1: mapped=0x1a; break; case 2: mapped=0x1b; break;

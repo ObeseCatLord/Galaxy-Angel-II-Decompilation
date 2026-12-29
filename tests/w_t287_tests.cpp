@@ -1,4 +1,5 @@
 // Synthetic menu and effect cases for t287.
+#include "ga2/data_addr_wave_t6.h"
 #include "ga2/data_addr_wave_t105.h"
 #include "ga2/data_addr_wave_t175.h"
 #include "ga2/data_addr_wave_t195.h"
@@ -215,6 +216,13 @@ void mapped287(bool guest)
             put32(table+4*j,d); put32(d+0xc,clump); put32(d+0x1c,m);
             put32(m+0x10,0x5f544d41); put32(m+0x14,1);
         }
+        // A one-bone model with zero-duration motion must finish on its first update.
+        if (i == 7) {
+            put32(kData_Word_2cf7a4, 0x30);
+            put32(kData_Word_2cf78c, 0x40);
+            put32(clump + 4, 0x00ab0000);
+            put32(clump + 8, 1);
+        }
         uint32_t word=i==8?0xffffffffu:i;
         put32(limit,0);
         uint32_t obj=static_cast<uint32_t>(invoke<&Game_CreateMappedModelEffect_C02462>(
@@ -224,6 +232,11 @@ void mapped287(bool guest)
             GA2T_CHECK(get32(obj+0x84)==word && get32(obj+0x88)==17 && get32(obj+0x8c)==floatBitsOf(2.f));
             uint32_t model=get32(obj+0x64), anim=get32(model+4);
             GA2T_CHECK(get32(anim+0x1c)==motions+0x40*tags[i]);
+            if (i == 7) {
+                GA2T_CHECK(get32(anim) == 0);
+                const uint32_t node = get32(model + 8);
+                GA2T_CHECK(node != 0 && get32(get32(node + 4) + 0xb0) == floatBitsOf(1.f));
+            }
         }
         GA2T_CHECK(get32(limit)==1);
     }
