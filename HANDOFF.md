@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 202
+
+Seven accepted runs matched 1,348 calls for 68 new pairs. Private scripts launched battles with stage numbers selected from each disc's archive. The checks confirmed loading, initialization, texture and sound groups, the loaded boot script, battle entry and a completed game loop. These shortcuts do not demonstrate natural story progression. Four incomplete returns received no credit. The first Mugen 2 shortcut targeted the wrong startup script and exposed a mismatch in sceSnprintf. Both attempts that missed battle were excluded. The corrected shortcut reached battle 0-1. A Mugen 1 battle 1-5 run crashed in Game_SetCgListVisible under C03190. Only an independent replay excluding C03190 contributed results from that route.
+
+Coverage is 15,892 of 32,393 pairs and 3,158 of 7,380 functions (42.79%).
+37 distinct issues remain. Of 16,501 outstanding pairs, 15,511 have
+no profile hit, 808 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+51fd285f230ee6032433a939fc0e8bf9ac34b775dc6dfd9e90f3fe8f05383053
+
 ## Gameplay verification wave 201
 
 Six accepted runs matched 2,407 calls across 29 new pairs. Private battle shortcuts used the test menu for Mugen 1 battle 4-1 and Eigou 2 battle 9-2. The story routes checked the original commands and corresponding stage loading groups in the disc archives for Mugen 1 battle 8-1, Eigou 2 battle 3-4 and Eigou 1 battles 11-1 and 11-2. Initial Eigou 1 runs showed a memory difference in C02157 and an indirect call difference in C02498. Both runs were excluded. Independent clean replays matched 2,377 calls across 14 other routines. One incomplete return and an Eigou 2 battle 3-5 run without completed comparisons received no credit.
@@ -3958,7 +3968,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3144 functions, 44.32% of bytes |
+| Verified on every applicable disc (L1) | 3158 functions, 44.72% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
