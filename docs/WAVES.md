@@ -265,3 +265,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w239 | 2026-12-29 | Score Attack combat and results | 0 | 108 new pairs and 7 more functions verified on every applicable disc. | 7380 | 3,761 verified on every applicable disc. 13,992 pairs remain. |
 | w240 | 2026-12-29 | Mugen Score Attack results and Eigou pilot selection | 0 | 94 new pairs and 21 more functions verified on every applicable disc. | 7380 | 3,782 verified on every applicable disc. 13,898 pairs remain. |
 | w241 | 2026-12-29 | Score Attack counters and model cleanup | 0 | 20 new pairs and 7 more functions verified on every applicable disc. | 7380 | 3,789 verified on every applicable disc. 13,878 pairs remain. |
+| w242 | 2026-12-29 | Score Attack combat and unskipped Eigou 2 results | 0 | 146 new pairs and 54 more functions verified on every applicable disc. | 7380 | 3,843 verified on every applicable disc. 13,732 pairs remain. |

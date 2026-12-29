@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 242
+
+Nine replays on copied saves passed 3,973 comparisons. Five used controller scripts without a battle skip, one on each disc. Eigou 2 progressed from combat to results at vsync 15,962 without a skip. The trace does not establish a victory. These runs covered camera movement, projectile and impact effects, rendering, and object cleanup. Three additional runs used the battle skip and settings overlay to check results on Zettai and both Mugen discs. A separate Eigou 2 skip attempt stayed in combat. Fourteen incomplete returns received no credit. A startup probe lost all samples to thread switches and was excluded. Runtime and executable hashes matched the preceding regression run of 32,156,647 checks.
+
+Coverage is 18,661 of 32,393 pairs and 3,843 of 7,380 functions (52.07%).
+34 distinct issues remain. Of 13,732 outstanding pairs, 12,576 have
+no profile hit, 974 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+96678ee288dc7b43b38250ab203ec408555ca0b739ff8e7f7113ca2a7d75ebc0
+
 ## Gameplay verification wave 241
 
 Three replays on copied saves passed 727 comparisons. Zettai and both Mugen discs reached Score Attack results after a battle skip with the port settings overlay open during the transition. Pausing controller input let the Mugen score counters run through their animations. The checks also covered model cleanup, camera calculations and controller routines. One incomplete return received no credit. No normal victory is claimed. Eigou attempts produced no new comparisons and a Mugen display startup failure was excluded. Runtime and executable hashes matched the preceding regression run of 32,156,647 checks.
@@ -4358,7 +4368,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3789 functions, 52.90% of bytes |
+| Verified on every applicable disc (L1) | 3843 functions, 53.39% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
