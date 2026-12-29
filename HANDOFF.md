@@ -4,6 +4,27 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 188
+
+C03141 copies all six input vectors and reads the transform from the
+source object. C07058 retains parent orientation and W while replacing
+XYZ with the shot position. Regression tests distinguish these inputs.
+The focused tests passed 1,795 checks against the originals and the
+full suite passed 32,155,983 checks.
+
+Five clean combat runs passed 330 live comparisons. Mugen 1 and both
+Eigou discs covered C03141. Zettai and Mugen 2 covered C07058. All five
+fresh recordings passed replay. Three older C07058 failures also passed.
+The three old C03141 captures omitted the source matrix and still fail
+offline. They earned no credit. Private shortcuts were used for Mugen 1
+and Zettai, with prebattle saves on the other discs.
+
+Coverage is 15,500 of 32,393 pairs and 3,043 of 7,380 functions (41.23%).
+31 distinct issues remain. Of 16,893 outstanding pairs, 15,803 have
+no profile hit, 908 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+327108e13996d40ef3b1176dfbc2a0870e95951ed4b2cee5b481ede79875a3df
+
 ## Gameplay verification wave 187
 
 Seven combat runs passed 212 comparisons and added 94 distinct pairs.
@@ -3766,7 +3787,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3041 functions, 42.28% of bytes |
+| Verified on every applicable disc (L1) | 3043 functions, 42.36% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

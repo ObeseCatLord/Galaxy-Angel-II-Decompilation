@@ -225,8 +225,11 @@ gptr<void> Game_CreateModelPairTask_C03141(gptr<void> owner, gptr<void> matrix, 
     store<uint32_t>(d+0x84u,a);
     const uint32_t b=C00061(0x60u).addr;
     store<uint32_t>(d+0x80u,b);
-    ::ga2::store128(b,::ga2::load128(vec.addr));
-    for (unsigned i=0;i<6;++i) store<uint32_t>(a+4u*i,0u);
+    for (unsigned i=0;i<6;++i)
+    {
+        ::ga2::store128(load<uint32_t>(d+0x80u)+16u*i,::ga2::load128(vec.addr+16u*i));
+        store<uint32_t>(load<uint32_t>(d+0x84u)+4u*i,0u);
+    }
     if (extra) for (unsigned i=0;i<6;++i) store<uint32_t>(a+4u*i,load<uint32_t>(static_cast<uint32_t>(extra)+4u*i));
 #if GA2_DISC_IS(EIGOU_1)
     const uint32_t budget=owner.addr+0x21cu, scale=0x2e0u;
@@ -237,9 +240,10 @@ gptr<void> Game_CreateModelPairTask_C03141(gptr<void> owner, gptr<void> matrix, 
         : static_cast<float>(load<int32_t>(src.addr+0x2cu))*load<float>(owner.addr+scale);
     store<uint32_t>(budget,load<uint32_t>(budget)-static_cast<uint32_t>(::ga2::cvtWS(amount)));
     store<uint32_t>(d+0x98u,word); store<uint32_t>(d+0x8cu,0u); store<uint32_t>(d+0x88u,word2);
-    const uint32_t m=load<uint32_t>(vec.addr+8u);
-    matrix278(model+0x10u,m); matrix278(d+0x20u,m);
+    matrix278(load<uint32_t>(d+4u)+0x10u,load<uint32_t>(src.addr+8u));
+    matrix278(d+0x20u,load<uint32_t>(src.addr+8u));
     store<uint32_t>(d+0x50u,0u); store<uint32_t>(d+0x54u,0u); store<uint32_t>(d+0x58u,0u);
+    const uint32_t m=load<uint32_t>(src.addr+8u);
     for(unsigned i=0;i<3;++i) store<uint32_t>(d+0x60u+4u*i,load<uint32_t>(load<uint32_t>(d+4u)+0x30u+4u*i));
     for(unsigned i=0;i<3;++i) store<uint32_t>(d+0x10u+4u*i,load<uint32_t>(m+0x30u+4u*i));
     store<uint32_t>(d+0xa8u,load<uint32_t>(load<uint32_t>(kData_Ptr_GameSystem_t196)+voiceCount278));
@@ -303,6 +307,9 @@ gptr<void> Game_CreateShotModelTask_C07058(gptr<void> owner,uint32_t word,gptr<v
     for(unsigned i=0;i<3;++i) store<uint32_t>(d+0x50u+4u*i,load<uint32_t>(mat+0x30u+4u*i));
     store<uint32_t>(d+0x5cu,0x3f800000u);
     matrix278(model+0x10u,owner.addr+0x710u);
+    // Replace only XYZ in the parent transform before copying it to the shot.
+    const uint32_t placed=load<uint32_t>(d+4u);
+    for(unsigned i=0;i<3;++i) store<uint32_t>(placed+0x40u+4u*i,load<uint32_t>(d+0x50u+4u*i));
     ::ga2::store128(d+0x60u,::ga2::load128(d+0x50u));
     matrix278(d+0x10u,load<uint32_t>(d+4u)+0x10u);
     store<uint32_t>(d+0x80u,src.addr); store<uint32_t>(d+0x7cu,word);

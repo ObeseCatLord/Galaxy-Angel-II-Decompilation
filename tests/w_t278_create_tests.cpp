@@ -160,6 +160,8 @@ void cases278(Env &env)
                 if(voiceNode) GA2T_CHECK(get32(voiceNode+0x0cu)==obj);
             }
             seed278(env);
+            // The six vectors are independent of the source transform.
+            put32(vec+8u,extra);
             const uint32_t pair=static_cast<uint32_t>(invoke<&Game_CreateModelPairTask_C03141>(
                 env,guest,kAddr_Game_CreateModelPairTask_C03141,gptr<void>(owner),gptr<void>(matrix),
                 gptr<void>(src),gptr<void>(vec),flag?uint64_t{extra}:uint64_t{0},uint32_t{0x1234},
@@ -171,7 +173,7 @@ void cases278(Env &env)
                 GA2T_CHECK(get32(d+0x9cu)==(flag?0x30u:0u) && get32(d+0x98u)==0x1234u && get32(d+0x88u)==0x5678u);
                 GA2T_CHECK(get32(owner+budget)==(flag?91u:92u));
                 for(uint32_t i=0;i<6u;++i) GA2T_CHECK(get32(six+4u*i)==(flag?get32(extra+4u*i):0u));
-                for(uint32_t i=0;i<4u;++i) GA2T_CHECK(get32(copy+4u*i)==get32(vec+4u*i));
+                for(uint32_t i=0;i<24u;++i) GA2T_CHECK(get32(copy+4u*i)==get32(vec+4u*i));
                 for(uint32_t i=0;i<16u;++i) GA2T_CHECK(get32(model+0x10u+4u*i)==get32(matrix+4u*i));
             }
         }
@@ -180,14 +182,21 @@ void cases278(Env &env)
         {
             seed278(env);
             // A separate parent matrix and a shot parameter block with no submatrices.
-            for(uint32_t i=0;i<16u;++i) put32(owner+0x710u+4u*i,get32(matrix+4u*i));
+            // The shot inherits orientation and W, but the source supplies XYZ.
+            for(uint32_t i=0;i<16u;++i) put32(owner+0x710u+4u*i,floatBitsOf(float(32u+i)));
             const uint32_t shot=static_cast<uint32_t>(invoke<&Game_CreateShotModelTask_C07058>(
                 env,guest,kAddr_Game_CreateShotModelTask_C07058,gptr<void>(owner),uint32_t{0x1234},
                 gptr<void>(src),gptr<void>(vec),flag));
             checkTask(shot);
             if(shot)
             {
-                const uint32_t d=shot+0x60u;
+                const uint32_t d=shot+0x60u, model=get32(d+4u);
+                for(uint32_t i=0;i<16u;++i)
+                {
+                    const uint32_t expected=get32((i>=12u && i<15u ? matrix : owner+0x710u)+4u*i);
+                    GA2T_CHECK(get32(model+0x10u+4u*i)==expected);
+                    GA2T_CHECK(get32(d+0x10u+4u*i)==expected);
+                }
                 GA2T_CHECK(get32(d+0x7cu)==0x1234u && get32(d+0x80u)==src && get32(d+0x84u)!=0u);
                 GA2T_CHECK(get32(d+0xacu)==static_cast<uint32_t>(flag));
                 GA2T_CHECK(get32(owner+budget)==(flag?93u:94u));
