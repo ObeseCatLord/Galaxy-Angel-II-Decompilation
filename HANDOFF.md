@@ -4,6 +4,24 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 186
+
+Five combat runs passed 59,271 comparisons. They added 251 pairs and
+completed 54 functions across discs. Coverage is 15,401 of 32,393 pairs
+and 3,018 of 7,380 functions (40.89%).
+
+Private builds routed selected direct tail jumps from previously verified
+callers through the existing dispatch table. Only independent comparisons
+earned credit. Boot shortcuts reached Zettai 4-2, Mugen 1 and Eigou 1
+7-1, Mugen 2 9-2 and Eigou 2 9-1. The first Mugen 2 attempt missed the
+active opening script and was excluded. Nineteen pairs in the accepted
+runs had no complete return and remain unverified.
+
+30 distinct issues remain. Of 16,992 outstanding pairs, 15,905 have
+no profile hit, 905 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+d4a817a2061f8ff89a615618a5e441f5b590fd49013fa15cfad40493a3b51ec7
+
 ## Gameplay verification wave 185
 
 C02459 now passes the model to both frame updates, passes its position
@@ -3731,7 +3749,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2964 functions, 40.47% of bytes |
+| Verified on every applicable disc (L1) | 3018 functions, 41.51% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
