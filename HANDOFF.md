@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 212
+
+Five accepted private stage replays passed 262 comparisons. Menu sequences covered Zettai 5-1, Mugen 2 2-1, Eigou 1 0-6 and Eigou 2 9-2. The movement sequence covered Eigou 1 13-6. Together they added 59 pairs and completed 24 functions across their applicable discs. Two incomplete returns on Mugen 2 and a Mugen 1 run without comparisons received no credit.
+
+Coverage is 16,460 of 32,393 pairs and 3,274 of 7,380 functions (44.36%).
+38 distinct issues remain. Of 15,933 outstanding pairs, 14,926 have
+no profile hit, 825 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+f2f35a0d5220d4c9d98066cc0fa97fd5979b4657de5c040a5427cf1e7eb714dd
+
 ## Gameplay verification wave 211
 
 Selection panels have 39 entries per group. The displayed row selects the marker and bars, while the mapping table selects the node within that group. A nonzero group and remapped row exposed both indexing errors. All 64 selection checks agreed with the three originals after repair, the focused suite passed 214 checks and the full suite passed 32,156,201. Private replays of the three previously crashing routes used the same input scripts, sample intervals and stop frames. Eleven sampled calls passed across Eigou 1 battle 0-5, Eigou 2 battle 9-1 and Mugen 1 battle 1-5.
@@ -4058,7 +4068,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3250 functions, 45.64% of bytes |
+| Verified on every applicable disc (L1) | 3274 functions, 46.00% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
