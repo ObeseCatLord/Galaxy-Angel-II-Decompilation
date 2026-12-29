@@ -59,13 +59,20 @@ void seed283() {
     put32(hp+0x20,free); put32(hp+0x24,free); put32(hp+0x28,free+0x40); put32(hp+0x2c,free+0x80);
     for(uint32_t i=0;i<16;++i) put32(free+4*i,i);
     put32(kData_Ptr_HandleTables_t105,hp); put32(kData_Word_NoSlotHandle_t175,0x0badc0de);
-    put32(sys283,system283); put32(count283,40);
-    put32(system283+4,0x705000); put32(0x705000+0x2c,0x706000);
+    // The scene manager owns the draw list. Only the game object owns the model pools.
+    constexpr uint32_t scene283=0x00707000u;
+    put32(sys283,scene283); put32(count283,40);
+    put32(scene283+4,0x705000); put32(0x705000+0x2c,0x706000);
     put32(0x706000,0x706000); put32(0x706004,0x706000);
     put32(bankWord283,bank283); put32(status283,system283);
 #if !GA2_FAMILY_IS(A)
     put32(word283,0x12345678u);
 #endif
+    // A separate valid pool catches accidental allocation through the scene manager.
+    put32(scene283+tableOff283,table283);
+    AxlFixedMemPool_Init(gptr<void>(scene283+poolOff283),0x00830000,0x2000,0x400);
+    AxlFixedMemPool_Init(gptr<void>(scene283+poolOff283+0x18),0x00840000,0x2000,0x800);
+    put32(scene283+0x448,1); put32(scene283+0x450,1); put32(scene283+0x4f0,1);
     put32(system283+tableOff283,table283);
     put32(table283+0x24,desc283);
 #if GA2_FAMILY_IS(A)
@@ -160,7 +167,8 @@ void constructors283(bool guest) {
 #endif
            ) {
             const uint32_t model=get32(obj+0x64);
-            GA2T_CHECK(model!=0);
+            GA2T_CHECK(model>=poolObj283 && model<poolObj283+0x2000);
+            if(which==0) GA2T_CHECK(get32(obj+0x6c)==0);
             for(uint32_t i=0;i<16;++i) GA2T_CHECK(get32(model+0x10+4*i)==(i%5==0?0x3f800000u:0u));
         }
         GA2T_CHECK(!guest || env.preserved());

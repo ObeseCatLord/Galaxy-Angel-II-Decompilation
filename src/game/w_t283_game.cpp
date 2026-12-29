@@ -2,6 +2,7 @@
 #include "ga2gen.h"
 #include "common/w_t114_frame.h"
 #include "ga2/ee.h"
+#include "ga2/data_addr_wave_t200.h"
 #include "ga2/fpu.h"
 #include "ga2/vu0.h"
 #include <bit>
@@ -77,7 +78,7 @@ void identity283(uint32_t model) {
     vu::set(4,a); vu::set(5,b); vu::set(6,c); vu::set(7,d);
 }
 uint32_t model283(uint32_t obj,uint32_t descOff) {
-    const uint32_t system=load<uint32_t>(sys);
+    const uint32_t system=load<uint32_t>(kData_Ptr_Game_t200);
 #if GA2_FAMILY_IS(A)
     const uint32_t pools=system+0x5c0, table=load<uint32_t>(system+0x5b4);
 #elif GA2_DISC_IS(EIGOU_1)
@@ -114,11 +115,11 @@ void create86_283(uint32_t obj,uint32_t input,bool full) {
     store<uint32_t>(obj+0x68,input);
     if(full) {
 #if GA2_FAMILY_IS(A)
-        store<uint32_t>(obj+0x6c,Game_GetWord448(gptr<void>(load<uint32_t>(sys))));
+        store<uint32_t>(obj+0x6c,Game_GetWord448(gptr<void>(load<uint32_t>(kData_Ptr_Game_t200))));
 #elif GA2_DISC_IS(EIGOU_1)
-        store<uint32_t>(obj+0x6c,load<uint32_t>(load<uint32_t>(sys)+0x4f0));
+        store<uint32_t>(obj+0x6c,load<uint32_t>(load<uint32_t>(kData_Ptr_Game_t200)+0x4f0));
 #else
-        store<uint32_t>(obj+0x6c,load<uint32_t>(load<uint32_t>(sys)+0x450));
+        store<uint32_t>(obj+0x6c,load<uint32_t>(load<uint32_t>(kData_Ptr_Game_t200)+0x450));
 #endif
     }
 #if GA2_FAMILY_IS(A)

@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 197
+
+The model collection routines now use the global game object for the status and model pools while keeping the scene drawing list separate. Tests with distinct objects reproduced the defect before repair. All 664 focused checks passed both natively and against the original across five discs, and the full suite passed 32,156,049 checks. The private Eigou 1 battle shortcut reproduced the original failure and then passed with identical input and state traces after repair. Two Mugen 2 prebattle save runs reached the constructor and matched four calls in total. Three accepted runs yielded 673 completed comparisons, including five for the two newly covered pairs. The shorter isolated attempt with no calls, standalone fixtures requiring live dependencies and 13 incomplete comparisons received no new credit.
+
+Coverage is 15,702 of 32,393 pairs and 3,095 of 7,380 functions (41.94%).
+29 distinct issues remain. Of 16,691 outstanding pairs, 15,701 have
+no profile hit, 808 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+7b9cfd2bc643fd356a74a3407f6952c1fa19f8d6bf36c1d7f6eea390eb7d8769
+
 ## Gameplay verification wave 196
 
 Five combat runs with private boot shortcuts and one run with a copied
