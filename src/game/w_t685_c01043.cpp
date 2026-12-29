@@ -64,53 +64,64 @@ void C01043(gptr<void> self)
     Game_SetWordPair1FC(scene,d.sceneName,0u);
     store<uint32_t>(state.addr+0x10u,load<uint32_t>(scene.addr+0x30u));
 
-    // The first window is the common CConfigWin0 in each disc family.
-    const uint32_t win0=C00059(GA2_FAMILY_IS(A)?0x15cu:0xd0u).addr;
-    store<uint32_t>(win0,0u); store<uint32_t>(win0+4u,scene.addr);
-    store<uint32_t>(win0+8u,0u); store<uint32_t>(win0+0xcu,0u);
-    store<uint32_t>(win0+0x10u,self.addr); store<uint32_t>(win0+0x14u,0u);
-    store<uint32_t>(win0+0x18u,d.vtable0); store<uint32_t>(win0+0x1cu,0u);
-    store<uint32_t>(win0+0x20u,load<uint32_t>(state.addr));
-    C01026(gptr<void>(win0),reader);
-    store<uint32_t>(state.addr+8u,win0);
-    if(self.addr==0u) {
-        store<uint32_t>(state.addr+0xcu,0u);
-    } else {
+    // Family B uses one dedicated panel for battle settings. Normal settings
+    // have a primary panel and a second panel for sound.
 #if !GA2_FAMILY_IS(A)
-        const uint32_t win1=C00059(0x120u).addr;
-        store<uint32_t>(win1,0u); store<uint32_t>(win1+4u,scene.addr);
-        store<uint32_t>(win1+8u,0u); store<uint32_t>(win1+0xcu,0u);
-        store<uint32_t>(win1+0x10u,1u); store<uint32_t>(win1+0x14u,0u);
-        store<uint32_t>(win1+0x18u,d.vtable2); store<uint32_t>(win1+0x1cu,0u);
-        store<uint32_t>(win1+0x20u,load<uint32_t>(state.addr));
-        C01033(gptr<void>(win1),reader);
-        store<uint32_t>(state.addr+0xcu,win1);
+    if(self.addr==0u) {
         const uint32_t win3=C00059(0xf8u).addr;
         store<uint32_t>(win3,0u); store<uint32_t>(win3+4u,scene.addr);
         store<uint32_t>(win3+8u,0u); store<uint32_t>(win3+0xcu,0u);
         store<uint32_t>(win3+0x10u,0u); store<uint32_t>(win3+0x14u,0u);
         store<uint32_t>(win3+0x18u,d.vtable3); store<uint32_t>(win3+0x1cu,0u);
         store<uint32_t>(win3+0x20u,load<uint32_t>(state.addr));
+        store<uint32_t>(win3+0xecu,0u);
         C01038(gptr<void>(win3),reader);
         store<uint32_t>(state.addr+8u,win3);
-#else
-        const uint32_t win2=C00059(0x40u).addr;
-        store<uint32_t>(win2,0u); store<uint32_t>(win2+4u,scene.addr);
-        store<uint32_t>(win2+8u,0u); store<uint32_t>(win2+0xcu,0u);
-        store<uint32_t>(win2+0x10u,1u); store<uint32_t>(win2+0x14u,0u);
-        store<uint32_t>(win2+0x18u,d.vtable2); store<uint32_t>(win2+0x1cu,0u);
-        store<uint32_t>(win2+0x20u,load<uint32_t>(state.addr));
-        (void)CIdxRead_OpenSection(reader,gptr<const char>(d.altSection));
-        const auto altKey=CIdxRead_GetStrPtrFromKey(reader,gptr<const char>(d.key),gptr<const char>(0u));
-        const auto altFirst=CIdxRead_GetStrPtrFromIdx(reader,0,gptr<const char>(0u));
-        const uint32_t child=C00581(gptr<void>(load<uint32_t>(win2+0x20u)),altFirst,altKey,1u,0u).addr;
-        store<uint32_t>(win2+0x24u,child);
-        CIdxRead_CloseSection(reader);
-        for(int32_t i=0;i<5;++i)
-            store<uint32_t>(win2+0x28u+4u*static_cast<uint32_t>(i),
-                Cg_FindPart(gptr<void>(load<uint32_t>(win2+0x20u)),gptr<void>(child),i).addr);
-        store<uint32_t>(state.addr+0xcu,win2);
+        store<uint32_t>(state.addr+0xcu,0u);
+    } else
 #endif
+    {
+        const uint32_t win0=C00059(GA2_FAMILY_IS(A)?0x15cu:0xd0u).addr;
+        store<uint32_t>(win0,0u); store<uint32_t>(win0+4u,scene.addr);
+        store<uint32_t>(win0+8u,0u); store<uint32_t>(win0+0xcu,0u);
+        store<uint32_t>(win0+0x10u,self.addr); store<uint32_t>(win0+0x14u,0u);
+        store<uint32_t>(win0+0x18u,d.vtable0); store<uint32_t>(win0+0x1cu,0u);
+        store<uint32_t>(win0+0x20u,load<uint32_t>(state.addr));
+        store<uint32_t>(win0+(GA2_FAMILY_IS(A)?0x150u:0xc4u),0u);
+        C01026(gptr<void>(win0),reader);
+        store<uint32_t>(state.addr+8u,win0);
+        if(self.addr==0u) {
+            store<uint32_t>(state.addr+0xcu,0u);
+        } else {
+#if !GA2_FAMILY_IS(A)
+            const uint32_t win1=C00059(0x120u).addr;
+            store<uint32_t>(win1,0u); store<uint32_t>(win1+4u,scene.addr);
+            store<uint32_t>(win1+8u,0u); store<uint32_t>(win1+0xcu,0u);
+            store<uint32_t>(win1+0x10u,1u); store<uint32_t>(win1+0x14u,0u);
+            store<uint32_t>(win1+0x18u,d.vtable2); store<uint32_t>(win1+0x1cu,0u);
+            store<uint32_t>(win1+0x20u,load<uint32_t>(state.addr));
+            store<uint32_t>(win1+0x114u,0u);
+            C01033(gptr<void>(win1),reader);
+            store<uint32_t>(state.addr+0xcu,win1);
+#else
+            const uint32_t win2=C00059(0x40u).addr;
+            store<uint32_t>(win2,0u); store<uint32_t>(win2+4u,scene.addr);
+            store<uint32_t>(win2+8u,0u); store<uint32_t>(win2+0xcu,0u);
+            store<uint32_t>(win2+0x10u,1u); store<uint32_t>(win2+0x14u,0u);
+            store<uint32_t>(win2+0x18u,d.vtable2); store<uint32_t>(win2+0x1cu,0u);
+            store<uint32_t>(win2+0x20u,load<uint32_t>(state.addr));
+            (void)CIdxRead_OpenSection(reader,gptr<const char>(d.altSection));
+            const auto altKey=CIdxRead_GetStrPtrFromKey(reader,gptr<const char>(d.key),gptr<const char>(0u));
+            const auto altFirst=CIdxRead_GetStrPtrFromIdx(reader,0,gptr<const char>(0u));
+            const uint32_t child=C00581(gptr<void>(load<uint32_t>(win2+0x20u)),altFirst,altKey,1u,0u).addr;
+            store<uint32_t>(win2+0x24u,child);
+            CIdxRead_CloseSection(reader);
+            for(int32_t i=0;i<5;++i)
+                store<uint32_t>(win2+0x28u+4u*static_cast<uint32_t>(i),
+                    Cg_FindPart(gptr<void>(load<uint32_t>(win2+0x20u)),gptr<void>(child),i).addr);
+            store<uint32_t>(state.addr+0xcu,win2);
+#endif
+        }
     }
 
     CIdxRead_Delete_C00251(gptr<void>(reader.addr),2u);

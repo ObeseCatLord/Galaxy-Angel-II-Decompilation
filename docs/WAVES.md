@@ -244,3 +244,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w218 | 2026-12-29 | Eigou 1 bonus-menu callbacks | 0 | Two new pairs and one function complete across applicable discs. Replayed both crash routes. | 7380 | 3,311 verified on every applicable disc. 15,639 pairs remain. |
 | w219 | 2026-12-29 | Bonus-menu exits and page cleanup | 0 | 50 newly verified pairs from 212 comparisons across four discs. | 7380 | 3,316 verified on every applicable disc. 15,589 pairs remain. |
 | w220 | 2026-12-29 | Settings panels and Eigou tutorial | 0 | 50 new pairs and 32 more functions verified on all applicable discs. | 7380 | 3,348 verified on every applicable disc. 15,539 pairs remain. |
+| w221 | 2026-12-29 | Settings window selection and Mugen flight | 0 | 10 new pairs and one additional function verified across applicable discs. | 7380 | 3,349 verified on every applicable disc. 15,529 pairs remain. |

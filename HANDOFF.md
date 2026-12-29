@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 221
+
+Corrected standard and battle window selection on Mugen 1 and both Eigou discs. All 260 focused checks against the five originals and 32,156,429 full-suite checks passed. The Mugen 1 flight mission passed 182 comparisons and two settings replays passed 130 repeat comparisons. On Eigou 2, selecting C01046 and C01043 together stalled at vsync 3450 with scheduler hold on or off. At the same every-call sampling rate, exact charge with original nested calls reached vsync 5399. Neither initializer earned gameplay credit.
+
+Coverage is 16,864 of 32,393 pairs and 3,349 of 7,380 functions (45.38%).
+34 distinct issues remain. Of 15,529 outstanding pairs, 14,472 have
+no profile hit, 875 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+39840e933929bf65251dd41e89039a108bdf31ec235286702b36397f0b2811ef
+
 ## Gameplay verification wave 220
 
 Eleven private replays passed 363 comparisons. Switching to the sound panel reached C01075 on all five discs. A dedicated Eigou 1 tutorial replay passed 67 checks. Two separate Eigou 2 diagnostics stopped advancing at the same settings transition. The isolated initializers had no completed comparisons and remain open.
@@ -4148,7 +4158,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3348 functions, 46.99% of bytes |
+| Verified on every applicable disc (L1) | 3349 functions, 47.03% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

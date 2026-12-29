@@ -177,6 +177,12 @@ constexpr uint32_t kSuffix[5][5]={
         GA2T_CHECK(get32(state)!=0u);
         GA2T_CHECK(mode ? get32(state+4u)==0u : get32(state+4u)!=0u);
         GA2T_CHECK(get32(state+8u)!=0u);
+        // Battle settings and normal settings use distinct primary panels on family B.
+        constexpr uint32_t primary[]{0x2d44d8u,0x2f0b28u,0x2d5fd8u,0x2fec28u,0x2f1be8u};
+        constexpr uint32_t battle[]{0u,0x2f0a38u,0u,0x2feb38u,0x2f1af8u};
+        const uint32_t window=get32(state+8u);
+        GA2T_CHECK(window && get32(window+0x18u)==((mode || GA2_FAMILY_IS(A))?primary[d]:battle[d]));
+        GA2T_CHECK(window && get32(window+0x10u)==mode);
         if(mode==0u) GA2T_CHECK(get32(state+0xcu)==0u);
         else GA2T_CHECK(get32(state+0xcu)!=0u);
         GA2T_CHECK(get32(state+0x10u)!=0u);
