@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 228
+
+58 accepted replays on the unchanged build yielded 19,973 matching comparisons eligible for credit. Private routes exercised ship movement, character display, rankings, chapter titles, sound controls and fades. Ten function and disc combinations produced mismatches in other runs across C03914, C03917, C03934 and C03940. Those combinations were excluded even when another route passed. Experimental builds were kept separate.
+
+Coverage is 17,736 of 32,393 pairs and 3,611 of 7,380 functions (48.93%).
+44 distinct issues remain. Of 14,657 outstanding pairs, 13,554 have
+no profile hit, 921 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+c7e85f827efb5f36c2d364ed40aefe6b673faa0ff8f37bae39b348af75849483
+
 ## Gameplay verification wave 227
 
 59 controlled gameplay replays across five discs produced 6,815 matching comparisons. Private test routes used commands and arguments from each disc’s story and test scripts to exercise particles, screen effects, character placement, overlays and background models. Repeated runs isolated nested calls. Only complete matching returns received credit. Eleven attempted pairs remain unverified. The native code and runtime were unchanged.
@@ -4218,7 +4228,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3526 functions, 49.52% of bytes |
+| Verified on every applicable disc (L1) | 3611 functions, 50.55% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

@@ -251,3 +251,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w225 | 2026-12-29 | Eigou 2 bonus menu navigation | 0 | 27 new pairs and 13 functions verified on all applicable discs. | 7380 | 3,409 verified on every applicable disc. 15,427 pairs remain. |
 | w226 | 2026-12-29 | Gallery and score attack navigation | 0 | 86 new pairs and 32 functions verified on every applicable disc. | 7380 | 3,441 verified on every applicable disc. 15,341 pairs remain. |
 | w227 | 2026-12-29 | Adventure effects and rendering | 0 | 309 new passing pairs and 85 additional functions verified across all applicable discs. | 7380 | 3,526 verified on every applicable disc. 15,032 pairs remain. |
+| w228 | 2026-12-29 | Ship map and adventure commands | 0 | 375 additional pairs passed, completing 85 more functions across all applicable discs. | 7380 | 3,611 verified on every applicable disc. 14,657 pairs remain. |
