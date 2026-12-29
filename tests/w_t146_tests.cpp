@@ -21,9 +21,10 @@ namespace tests
     namespace
     {
         constexpr uint64_t kResult = 0x8877665544332211ull;
-        uint64_t g_regs[2] = {0, 0};
+        uint64_t g_regs[3] = {};
         void captureRegs(unsigned, R5900Context *ctx)
         {
+            g_regs[2] = get(*ctx, 2u); // v0 at the indirect call
             g_regs[0] = get(*ctx, 8u); // t0
             g_regs[1] = get(*ctx, 9u); // t1
         }
@@ -69,9 +70,12 @@ namespace tests
             if (seen.size() == 1u)
             {
                 const int32_t offset = c.index < 0 ? c.adjust : c.adjust + c.entryAdjust;
+                if (entry == kAddr_Game_CallStaticDelegateShifted_C06267)
+                    GA2T_CHECK(g_regs[2] == sx(c.index < 0 ? fallback : stubAddress(0)));
                 GA2T_CHECK(seen[0].stub == (c.index < 0 ? 2u : 0u));
                 GA2T_CHECK(seen[0].a0 == sx(kObject + static_cast<uint32_t>(offset)));
                 GA2T_CHECK(seen[0].a1 == a0 && seen[0].a2 == a1 && seen[0].a3 == a2 && g_regs[0] == a3);
+                // The original calls the stub directly. Native call-outs reserve an extra stack gap.
                 GA2T_CHECK(static_cast<uint32_t>(seen[0].sp) == kStack - 0x10u - kCalloutGap);
                 GA2T_CHECK(seen[0].frame[0] == kReturn);
             }

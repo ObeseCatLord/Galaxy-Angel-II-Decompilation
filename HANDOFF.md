@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 218
+
+Four Eigou 1 replays passed 269 comparisons. The delegate that previously failed 22 of 23 comparisons passed 23 twice. The chapter update passed 62 twice. Both original crash routes finished after correcting page selection, retirement and callback arguments. A separate scene trace passed 2,261 comparisons with three incomplete returns excluded. The chapter visibility callback C01173 was not observed on the repaired routes and remains open. All five disc suites passed 32,156,389 checks.
+
+Coverage is 16,754 of 32,393 pairs and 3,311 of 7,380 functions (44.86%).
+33 distinct issues remain. Of 15,639 outstanding pairs, 14,606 have
+no profile hit, 851 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+952423261f5aaa9689218789f2f674cf07e9a606f5233ea25988fe0d7921735c
+
 ## Gameplay verification wave 217
 
 Seven runs on private copies of the system saves exercised bonus-menu paths on Zettai, both Mugen discs and Eigou 1. All 358 completed comparisons in the accepted runs passed. A separate Eigou 1 run found 22 return-register mismatches in C06267. Only a clean repeat of the passing subset was counted. An isolated chapter-selection diagnostic reached C01107 but did not exercise C01173 or resolve either previous crash. Both remain open.
@@ -4118,7 +4128,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3310 functions, 46.58% of bytes |
+| Verified on every applicable disc (L1) | 3311 functions, 46.65% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

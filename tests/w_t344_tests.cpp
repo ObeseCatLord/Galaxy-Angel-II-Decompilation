@@ -59,19 +59,21 @@ void scene344(bool guest) {
 #endif
     put32(object+command,0);
     put32(object+array,child);
+    put32(child+8,1);
     stubs().reset();
     env.prepare();
     invoke<&C01150>(env,guest,kAddr_C01150,0.25f,gptr<void>(object));
     GA2T_CHECK(get32(object+stack)==1 && (get32(object)&2u)!=0);
-    GA2T_CHECK(stubs().seen.size()==2);
-    if(stubs().seen.size()==2) {
+    GA2T_CHECK(stubs().seen.size()==3);
+    if(stubs().seen.size()==3) {
 #if GA2_DISC_IS(EIGOU_1)
         constexpr uint32_t callbackArg=0x55;
 #else
         constexpr uint32_t callbackArg=0;
 #endif
         GA2T_CHECK(stubs().seen[0].a0==child && stubs().seen[0].a1==1 && stubs().seen[0].a2==callbackArg);
-        GA2T_CHECK(stubs().seen[1].a0==child && stubs().seen[1].f12==floatBitsOf(0.25f));
+        GA2T_CHECK(stubs().seen[1].a0==child && stubs().seen[1].a1==child);
+        GA2T_CHECK(stubs().seen[2].a0==child && stubs().seen[2].f12==floatBitsOf(0.25f));
     }
     GA2T_CHECK(!guest || env.preserved());
 
@@ -94,11 +96,16 @@ void scene344(bool guest) {
 #endif
     put32(0x974000+0x10,table);
     put32(object,0xau);
-    put32(object+stack,0);
+    // Stack position one selects page zero. Page one must stay visible.
+    put32(object+stack,1);
+    put32(object+0xc,0);
+    put32(object+array+4,0x975000);
+    put32(0x975000+0x10,table);
+    put32(0x975000+8,1);
     put32(object+stack+4,1);
     put32(object+index,0);
     put32(object+previous,0);
-    put32(child+0xc,1);
+    put32(child+0xc,0);
     put32(child+8,1);
     put32(0x970000+bias+0x28,11);
     put32(0x970000+bias+0x2c,12);
@@ -108,18 +115,44 @@ void scene344(bool guest) {
     stubs().reset();
     stubs().results[0]={1};
     env.prepare();
+#if GA2_DISC_IS(EIGOU_1)
+    env.ctx.r[6]=_mm_cvtsi64_si128(0x966070);
+#endif
     invoke<&C01150>(env,guest,kAddr_C01150,0.25f,gptr<void>(object));
     GA2T_CHECK((get32(object)&3u)==0);
     GA2T_CHECK(get32(0x970000+bias+0x30)==11 && get32(0x970000+bias+0x34)==12);
     GA2T_CHECK(get32(0x970000+bias+0x28)==21 && get32(0x970000+bias+0x2c)==22);
     GA2T_CHECK(!stubs().seen.empty() && stubs().seen[0].a0==child);
+#if GA2_DISC_IS(EIGOU_1)
+    GA2T_CHECK(!stubs().seen.empty() && stubs().seen[0].a1==child);
+    GA2T_CHECK(!stubs().seen.empty() && stubs().seen[0].a2==0x966070u);
+#endif
     GA2T_CHECK(get32(child+8)==0);
+    GA2T_CHECK(get32(0x975000+8)==1);
+    GA2T_CHECK(stubs().seen.size()>=3 && stubs().seen[1].a1==child && stubs().seen[1].a2==1);
+    GA2T_CHECK(stubs().seen.size()>=3 && stubs().seen[2].a1==child && stubs().seen[2].a2==11);
 #if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_1)
     GA2T_CHECK(get32(0x974000+8)==1);
 #else
     GA2T_CHECK(get32(0x974000+8)==0);
 #endif
     GA2T_CHECK(!guest || env.preserved());
+
+    // Popping page one resumes page zero and retires the page we left.
+    put32(object,8);
+    put32(object+stack,1);
+    put32(object+8,0);
+    put32(object+0xc,1);
+    put32(object+8+stack,2);
+    put32(child+8,1);
+    put32(0x975000+8,1);
+    stubs().reset();
+    env.prepare();
+    invoke<&C01150>(env,guest,kAddr_C01150,0.25f,gptr<void>(object));
+    GA2T_CHECK(get32(object+stack)==0 && get32(object+index)==1 && get32(object+previous)==0);
+    GA2T_CHECK(get32(child+8)==1 && get32(0x975000+8)==0);
+    GA2T_CHECK(stubs().seen.size()>=2 && stubs().seen[0].a0==child && stubs().seen[0].a1==2 &&
+               stubs().seen[1].a0==0x975000 && stubs().seen[1].a1==0x975000);
 
     clearArena();
 #ifdef runNative

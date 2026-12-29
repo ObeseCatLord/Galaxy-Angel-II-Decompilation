@@ -69,6 +69,9 @@ namespace
         ::ga2::GuestFrame frame(0x10u);
         w114::save(frame, 0x00, w114::kRa);
         const Resolved r = resolve(record, fallback, object);
+        // C06267 uses jalr v0. A floating-point callback can leave v0 untouched.
+        if (record == kData_Rec_C06267_t146)
+            ::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[2], static_cast<int32_t>(r.target));
         return ::ga2::call<uint64_t(int32_t, uint64_t, uint64_t, uint64_t, uint64_t)>(r.target, r.object, a0, a1, a2, a3);
     }
 }

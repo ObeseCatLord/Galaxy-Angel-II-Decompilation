@@ -76,7 +76,14 @@ void processScene344(uint32_t self) {
     };
     if(flags&2u) {
         const int32_t oldIndex=static_cast<int32_t>(word(index344));
-        if(!notify(item(static_cast<uint32_t>(oldIndex)),0x28,0,0)) return;
+        const uint32_t outgoing=item(static_cast<uint32_t>(oldIndex));
+#if GA2_DISC_IS(EIGOU_1)
+        // The visibility query keeps the unadjusted page in a1 and leaves a2 intact.
+        const uint64_t a2=static_cast<uint64_t>(_mm_cvtsi128_si64(::ga2::g_env.ctx->r[6]));
+        if(!notify(outgoing,0x28,static_cast<int32_t>(outgoing),a2)) return;
+#else
+        if(!notify(outgoing,0x28,0,0)) return;
+#endif
         flags=word(0);
         if(flags&4u) {
             const uint32_t config=word(config344);
@@ -126,7 +133,7 @@ void processScene344(uint32_t self) {
             const uint32_t target=item(word(previous344));
             if(load<uint32_t>(target+0xc)!=1) {
                 store<uint32_t>(target+0xc,1);
-                notify(target,0x38,0,0);
+                notify(target,0x38,static_cast<int32_t>(target),1);
             }
             const uint32_t config=word(config344);
             const int32_t idx=static_cast<int32_t>(word(previous344));
@@ -140,10 +147,10 @@ void processScene344(uint32_t self) {
             const uint32_t visible=word(stack344+4)==0;
             const int32_t index=static_cast<int32_t>(word(stack344));
             if(index>=0) {
-                const uint32_t obj=item(static_cast<uint32_t>(index));
+                const uint32_t obj=item(word(8u+4u*static_cast<uint32_t>(index)));
                 if(load<uint32_t>(obj+8)!=visible) {
                     store<uint32_t>(obj+8,visible);
-                    notify(obj,0x30,0,0);
+                    notify(obj,0x30,static_cast<int32_t>(obj),static_cast<int32_t>(first));
                 }
             }
 #if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_1)
@@ -168,7 +175,11 @@ void processScene344(uint32_t self) {
                 const uint32_t obj=item(word(index344));
                 if(load<uint32_t>(obj+offset)) {
                     store<uint32_t>(obj+offset,0);
-                    notify(obj,offset==8u?0x30:0x38,0,0);
+                    // These notifications leave a2 untouched after the previous callback.
+                    // Only a0 is adjusted for the base class. Keep the raw page in a1.
+                    const uint32_t slot=load<uint32_t>(obj+0x10)+(offset==8u?0x30u:0x38u);
+                    ::ga2::call<void(gptr<void>,int32_t)>(load<uint32_t>(slot+4),
+                        ptrScene344(obj+static_cast<uint32_t>(load<int16_t>(slot))),static_cast<int32_t>(obj));
                 }
             }
         }
@@ -206,9 +217,9 @@ void processScene344(uint32_t self) {
                 Common_BgmMgrStop_C00705(ptrScene344(load<uint32_t>(bgm344[GA2_DISC])),0.5f);
 #endif
             } else {
-                put(previous344,word(8u+4u*index));
+                put(index344,word(8u+4u*index));
                 const uint32_t old=word(8u+4u*(index-1));
-                put(index344,old);
+                put(previous344,old);
 #if GA2_DISC_IS(EIGOU_1)
                 notify(item(old),0x20,2,word(0x24));
 #else
