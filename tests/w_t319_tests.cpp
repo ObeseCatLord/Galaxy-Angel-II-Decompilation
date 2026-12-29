@@ -84,9 +84,17 @@ void cameraCases(Env &e,bool guest) {
     std::memset(mem(list),0,0x200);
     put32(list+4,data); put32(list+8,data+0x38);
     put32(list+0x104,other); put32(list+0x108,other+0x14);
+    const uint32_t firstGuard=list+(GA2_FAMILY_IS(A) ? 5u : 6u)*0x10;
+    const uint32_t secondGuard=list+0x150;
+    for(uint32_t offset:{0u,0x10u}) {
+        put32(firstGuard-offset+4,data); put32(firstGuard-offset+8,data+0x38);
+        put32(secondGuard-offset+4,other); put32(secondGuard-offset+8,other+0x14);
+    }
     put32(count[GA2_DISC],2); put32(manager[GA2_DISC],heap);
     invoke<&CSLGCamera_vfn_1>(e,guest,kAddr_CSLGCamera_vfn_1,gptr<void>(obj),0ull);
     GA2T_CHECK(get32(count[GA2_DISC])==1 && get32(list+8)==data && get32(list+0x108)==other);
+    GA2T_CHECK(get32(firstGuard-8)==data && get32(firstGuard+8)==data+0x38);
+    GA2T_CHECK(get32(secondGuard-8)==other && get32(secondGuard+8)==other+0x14);
     GA2T_CHECK(get32(obj+0xc8)!=0 && get32(obj+0xd0)!=0);
     GA2T_CHECK(!guest || e.preserved());
 }

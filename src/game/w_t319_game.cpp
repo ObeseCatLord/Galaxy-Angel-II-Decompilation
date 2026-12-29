@@ -91,7 +91,9 @@ void CSLGCamera_vfn_1(gptr<void> self,uint64_t flags) {
         Game_ResetModelPair_C01846(self);
         for(uint32_t j=0;j<2;++j) {
             uint32_t p=load<uint32_t>(lists319[GA2_DISC]+4*j);
-            for(uint32_t i=0;i<(GA2_FAMILY_IS(A) ? 5u : 6u);++i,p+=0x10) {
+            // Only the first list has a sixth entry on family B.
+            const uint32_t entries = j == 0 && !GA2_FAMILY_IS(A) ? 6u : 5u;
+            for(uint32_t i=0;i<entries;++i,p+=0x10) {
                 uint32_t begin=load<uint32_t>(p+4),end=load<uint32_t>(p+8);
                 store<uint32_t>(f.addr()+4*j,begin);
                 for(uint32_t q=begin;q!=end;q+=j ? 0x14 : 0x38) {}

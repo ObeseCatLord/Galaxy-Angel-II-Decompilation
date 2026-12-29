@@ -4,6 +4,24 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 179
+
+Camera teardown (C01836) passed live on all five discs, including
+the previously failing Mugen 1 tutorial and Eigou 1 battle exit.
+Coverage is 2,703 of 7,380 functions (36.63%) and 14,714 of 32,393
+function-disc pairs.
+
+The second camera list has five entries on every disc. Applying the
+first list's six-entry limit to both lists on family B overwrote the
+next heap header. Regression tests check the last valid entry and the
+guard after each list. All five original implementations agreed with
+the corrected bounds. The full suite passed 32,155,405 checks.
+
+26 distinct issues remain. Of 17,679 outstanding pairs, 16,625 have
+no profile hit, 871 have incomplete returns, 88 have profile hits and
+95 use host replacements. Private audit SHA-256
+10a4ad740e20e9ff9c6188041343016291dd8d07b67c677397791bf7cd60e673
+
 ## Gameplay verification wave 178
 
 Six clean runs passed 2,298 comparisons. The 128 new pairs bring
@@ -3608,7 +3626,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2702 functions, 34.52% of bytes |
+| Verified on every applicable disc (L1) | 2703 functions, 34.56% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

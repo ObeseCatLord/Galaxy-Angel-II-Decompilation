@@ -202,3 +202,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w176 | 2026-12-28 | Battle exits, controller initialization and disc reads | 0 | 143 comparisons passed and 79 new pairs verified. | 7380 | 2,637 verified on every applicable disc. 17,855 pairs remain. |
 | w177 | 2026-12-28 | Four-disc movie decoding and stream reads | 0 | 1,246 comparisons passed and 43 new pairs verified. | 7380 | 2,637 verified on every applicable disc. 17,812 pairs remain. |
 | w178 | 2026-12-28 | Post-battle routes and Eigou 2 movie playback | 0 | 2,298 comparisons passed and 128 new pairs verified. | 7380 | 2,702 verified on every applicable disc. 17,684 pairs remain. |
+| w179 | 2026-12-28 | Camera teardown bounds | 0 | Five live comparisons passed across all five discs. | 7380 | 2,703 verified on every applicable disc. 17,679 pairs remain. |
