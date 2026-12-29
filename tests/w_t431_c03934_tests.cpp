@@ -32,7 +32,11 @@ void seed(bool modeBit)
     clearArena();
     put32(frameworkSlots[GA2_DISC], framework);
     put32(framework + 0x24u, first);
-    put32(first + 0x24u, 0u); // empty object list for the real C00361 call if a fixture path reaches it
+    // A live controller would receive key 20 if the bit-7 guard were skipped.
+    constexpr uint32_t device = 0x00912000u, vtable = 0x00913000u, entries = 0x00914000u;
+    put32(first, device); put32(device, vtable);
+    put32(vtable + 0x14u, stubAddress(0));
+    put32(first + 0x48u, entries); put32(entries + 20u * 4u, 1u);
 
     put32(kData_Ptr_HandleTable_t104, table);
     put32(table + 4u, table + 0x400u);
@@ -50,9 +54,9 @@ void seed(bool modeBit)
     put32(roots[GA2_DISC], root);
     put32(root + 0x0cu, first);
 
-    put32(self + 4u, 0x80u); // bit 7 skips the optional bit-1 guard and C03969 hit lookup
+    put32(self + 4u, 0x80u); // bit 7 skips controller dispatch and hit lookup
     put32(self + 0x10u, cgObject);
-    put32(self + 0x68u, 0u);
+    put32(self + 0x68u, 1u);
     put32(cgObject, 0u); // C03923 sees an empty slot vector
 }
 
@@ -64,6 +68,7 @@ void case431(bool guest, bool modeBit)
     env.prepare();
     seed(modeBit);
     invoke<&C03934>(env, guest, entry431[GA2_DISC], gptr<void>(self));
+    GA2T_CHECK(stubs().seen.empty());
     GA2T_CHECK(get32(frameworkSlots[GA2_DISC]) == framework);
     GA2T_CHECK(get32(kData_Ptr_HandleTable_t104) == table);
     GA2T_CHECK(get32(kData_Ptr_InterfaceMgr_t104) == manager);

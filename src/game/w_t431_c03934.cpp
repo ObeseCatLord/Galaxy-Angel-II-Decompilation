@@ -44,7 +44,7 @@ void C03934(gptr<void> self)
         Game_UpdateAdvCgFromHit_C03937(self);
         return;
     }
-    if ((load<uint8_t>(self.addr + 4u) & 0x80u) == 0u && Game_GetBit1OfWord4(self) != 0u)
+    if ((load<uint8_t>(self.addr + 4u) & 0x80u) != 0u || Game_GetBit1OfWord4(self) != 0u)
     {
         Game_UpdateAdvCgFromHit_C03937(self);
         return;
@@ -67,7 +67,6 @@ void C03934(gptr<void> self)
 
     const uint32_t handle6 = Game_GetTableWord4OrDefault(gptr<void>(interfaceManager), 6u);
     const uint32_t selected6 = HandleTable_GetValue(gptr<void>(handleTable), handle6);
-    const uint32_t dispatch20Result = load<uint32_t>(self.addr + 0x68u);
     if (Game_GetFlagBit0(gptr<void>(selected6)) == 0u)
     {
         if (Common_DispatchKeyToObjects_C00361(first, 8) != 0)
@@ -80,7 +79,7 @@ void C03934(gptr<void> self)
         }
     }
 
-    if (static_cast<int32_t>(dispatch20Result) > 0 && Common_DispatchKeyToObjects_C00361(first, 0x14) != 0)
+    if (load<int32_t>(self.addr + 0x68u) > 0 && Common_DispatchKeyToObjects_C00361(first, 0x14) != 0)
     {
         Game_ResetSlotObjects_C03925(gptr<void>(load<uint32_t>(self.addr + 0x10u)));
         (void)Common_C00842(9);

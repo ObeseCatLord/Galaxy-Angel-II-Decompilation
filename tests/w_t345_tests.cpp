@@ -169,13 +169,29 @@ void model345(bool guest)
     constexpr uint32_t basis=0x9a0000u,clump=0x9b0000u,frame=0x9c0000u,
         handles=0x9d0000u,slots=0x9e0000u,generations=0x9f0000u;
     constexpr uint32_t scales[]={0x2cdb38u,0x2ea168u,0x2cf658u,0x2f8268u,0x2eb218u};
-    constexpr uint32_t handleSlots[]={0x2b64c0u,0x2e29c0u,0x2b7fc0u,0x2e0a40u,0x2d3a40u};
+    constexpr uint32_t handleSlots[]={0x2b64c0u,0x2d29c0u,0x2b7fc0u,0x2e0a40u,0x2d3a40u};
     env.ctx.vu0_vf[0]=_mm_set_ps(1.f,0.f,0.f,0.f);
     put32(scales[GA2_DISC],floatBitsOf(2.f));
     put32(handleSlots[GA2_DISC],handles);
     put32(handles+4u,slots); put32(handles+8u,slots+4u); put32(handles+0x14u,generations);
     put32(generations,1u); put32(slots,owner);
     put32(self+0x44u,0x10000u); put32(self+0x58u,record);
+    // The ordinary draw uses the active slot. Slot zero has a different, empty clump.
+    put32(self+0x50u,1u); put32(self+0x54u,0u);
+    put32(self+0x58u,child); put32(child+4u,scene); put32(self+0x5cu,record);
+    put32(owner+0x70u,1u);
+    put32(clump+0x18u,data); put32(clump+0x1cu,1u);
+    put32(data+4u,stubAddress(0));
+    // Slot one supplies the texture only while the render callback is active.
+    constexpr uint32_t textures[]={0x839108u,0x556c68u,0x83ad98u,0x565508u,0x5580e8u};
+    constexpr uint32_t list=0xa00000u,item=0xa01000u,texture=0xa02000u;
+    put32(self+0x40u,6u);
+    put32(self+0xbcu,list); put32(self+0xecu,0u);
+    put32(list+0x50u,item+0x10u); put32(item+0x10u,list+0x50u);
+    put32(list+0x58u,1u);
+    put32(texture+0x18u,5u);
+    put32(textures[GA2_DISC]+(GA2_FAMILY_IS(A)?0u:6u*96u),texture);
+    stubs().peekAddress=item;
     put32(record+4u,clump); put32(clump+0xcu,frame);
     put32(kData_PlugInTable_7fb788-4u,0u);
     for(uint32_t i=0;i<4;++i) {
@@ -188,6 +204,12 @@ void model345(bool guest)
     GA2T_CHECK(get32(self)==floatBitsOf(2.f));
     GA2T_CHECK(get32(self+0x0cu)==0u && get32(self+0x3cu)==floatBitsOf(1.f));
     GA2T_CHECK(get32(frame+0x70u)==floatBitsOf(2.f));
+    GA2T_CHECK(stubs().seen.size()==1u);
+    if(!stubs().seen.empty()) {
+        GA2T_CHECK(stubs().seen.front().a0==data);
+        GA2T_CHECK(stubs().seen.front().peek==texture);
+    }
+    GA2T_CHECK(get32(item)==0u && get32(texture+0x18u)==5u);
     GA2T_CHECK(!guest || env.preserved());
 }
 

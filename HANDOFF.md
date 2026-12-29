@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 229
+
+The rebuilt executables passed 32,156,617 regression checks. Focused comparisons against the originals covered the active model slot, texture selection and restoration, and controller dispatch. Fourteen gameplay replays produced 1,126 matching comparisons, including 90 for newly covered pairs. Replaying the failing routes and isolating the model draw cleared nine previous mismatches across C03914, C03917 and C03934. The Eigou 2 ship-map update C03940 remains open.
+
+Coverage is 17,783 of 32,393 pairs and 3,632 of 7,380 functions (49.21%).
+35 distinct issues remain. Of 14,610 outstanding pairs, 13,507 have
+no profile hit, 921 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+bfae012b078b2638e9d0f67f8ea076007a1b138c9acd42ffa9d80bad893ce6aa
+
 ## Gameplay verification wave 228
 
 58 accepted replays on the unchanged build yielded 19,973 matching comparisons eligible for credit. Private routes exercised ship movement, character display, rankings, chapter titles, sound controls and fades. Ten function and disc combinations produced mismatches in other runs across C03914, C03917, C03934 and C03940. Those combinations were excluded even when another route passed. Experimental builds were kept separate.
@@ -4228,7 +4238,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3611 functions, 50.55% of bytes |
+| Verified on every applicable disc (L1) | 3632 functions, 50.85% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

@@ -11,9 +11,9 @@ using ::ga2::store;
 namespace
 {
     constexpr uint32_t scaleSlot[] = {0x2cdb38u,0x2ea168u,0x2cf658u,0x2f8268u,0x2eb218u};
-    constexpr uint32_t handleSlot[] = {0x2b64c0u,0x2e29c0u,0x2b7fc0u,0x2e0a40u,0x2d3a40u};
-    constexpr uint32_t textureTable[] = {0x839108u,0x556c68u,0x84ad98u,0x565508u,0x5580e8u};
-    constexpr uint32_t specialTable[] = {0x839378u,0x556f38u,0x84b008u,0x5657d8u,0x5583b8u};
+    constexpr uint32_t handleSlot[] = {0x2b64c0u,0x2d29c0u,0x2b7fc0u,0x2e0a40u,0x2d3a40u};
+    constexpr uint32_t textureTable[] = {0x839108u,0x556c68u,0x83ad98u,0x565508u,0x5580e8u};
+    constexpr uint32_t specialTable[] = {0x839378u,0x556f38u,0x83b008u,0x5657d8u,0x5583b8u};
     constexpr uint32_t sceneSlot[] = {0x2d3be8u,0x2f01e8u,0x2d56e8u,0x2fe2e8u,0x2f12a8u};
     gptr<void> sceneAddress345()
     {
@@ -77,21 +77,26 @@ void Game_TransformAndRenderModel_C03914(gptr<void> self,gptr<void> basis)
     int32_t selector=load<int32_t>(self.addr+0x12cu);
     if(selector<0) selector=load<int32_t>(object+0x7cu);
     uint32_t index=load<uint32_t>(self.addr+0x40u);
-    if(index>=6u) index=0;
+    if(index>=(GA2_FAMILY_IS(A)?6u:7u)) index=0;
     const uint32_t tableIndex=static_cast<uint32_t>(selector)*8u+
         static_cast<uint32_t>(Game_GetWord_C04122(gptr<void>(object)))*48u+index*96u;
     const uint32_t texture=load<uint32_t>(textureTable[GA2_DISC]+tableIndex);
-    uint32_t rec=record(0x50u),oldTexture=0;
+    // The material arrays belong to the model, indexed in parallel with its clumps.
+    const auto materialSlot=[&]() {
+        return self.addr+8u+4u*load<uint32_t>(self.addr+0x50u);
+    };
+    uint32_t rec=materialSlot(),oldTexture=0;
     if(load<uint32_t>(rec+0xb0u) && load<int32_t>(rec+0xe0u)>=0)
     {
         oldTexture=Axl_GetListElementWord0(gptr<void>(load<uint32_t>(rec+0xb0u)),load<uint32_t>(rec+0xe0u));
+        rec=materialSlot();
         (void)Axl_SetListTexture_C04872(gptr<void>(load<uint32_t>(rec+0xb0u)),load<uint32_t>(rec+0xe0u),gptr<void>(texture));
     }
 #if !(GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2))
     if(Game_GetBitZeroAt70_C04121(gptr<void>(object))==1u)
 #endif
-        AxlClumpRender(load<uint32_t>(record(0x54u)+4u));
-    rec=record(0x50u);
+        AxlClumpRender(load<uint32_t>(record(0x50u)+4u));
+    rec=materialSlot();
     if(load<uint32_t>(rec+0xb0u) && load<int32_t>(rec+0xe0u)>=0)
         (void)Axl_SetListTexture_C04872(gptr<void>(load<uint32_t>(rec+0xb0u)),load<uint32_t>(rec+0xe0u),gptr<void>(oldTexture));
     if(load<int32_t>(self.addr+0x54u)==11)
@@ -108,7 +113,8 @@ void Game_TransformAndRenderModel_C03914(gptr<void> self,gptr<void> basis)
         const uint32_t previous=Axl_GetListElementWord0(gptr<void>(load<uint32_t>(self.addr+0x118u)),load<uint32_t>(self.addr+0x11cu));
         (void)Axl_SetListTexture_C04872(gptr<void>(load<uint32_t>(self.addr+0x118u)),load<uint32_t>(self.addr+0x11cu),gptr<void>(selected));
         AxlClumpRender(load<uint32_t>(record(0x54u)+4u));
-        (void)Axl_SetListTexture_C04872(gptr<void>(load<uint32_t>(self.addr+0x118u)),load<uint32_t>(self.addr+0x11cu),gptr<void>(previous));
+        if(load<int32_t>(self.addr+0x54u)==11)
+            (void)Axl_SetListTexture_C04872(gptr<void>(load<uint32_t>(self.addr+0x118u)),load<uint32_t>(self.addr+0x11cu),gptr<void>(previous));
     }
 }
 GA2_END_DISC_NS
