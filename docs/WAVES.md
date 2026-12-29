@@ -216,3 +216,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w190 | 2026-12-29 | Position voice and model transforms | 0 | 62 live comparisons and eight replays passed on Zettai and Mugen 2. | 7380 | 3,056 verified on every applicable disc. 16,827 pairs remain. |
 | w191 | 2026-12-29 | Zettai battle 9-1 and Eigou 1 battle 2-1 | 0 | 252 comparisons passed and 19 new pairs verified. | 7380 | 3,058 verified on every applicable disc. 16,808 pairs remain. |
 | w192 | 2026-12-29 | Repeat checks on three previously incomplete routines | 0 | 73 live comparisons passed across three discs. | 7380 | 3,060 verified on every applicable disc. 16,805 pairs remain. |
+| w193 | 2026-12-29 | Original return paths across five discs | 0 | 13,309 live comparisons passed and 71 new pairs verified. | 7380 | 3,084 verified on every applicable disc. 16,734 pairs remain. |
