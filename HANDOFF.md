@@ -4,6 +4,35 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 171
+
+Fourteen live runs passed 11,518 comparisons on five discs. The 95 new
+pairs bring coverage to 13,926 of 32,393. Another 21 functions passed on
+all required discs for 2,548 of 7,380 (34.53%). All 32,155,345 suite
+checks passed.
+
+Private runtime 46efd8d keeps a held callback open across guest
+fragments. A new regression test passed with all 896 runtime tests.
+The short Eigou 1 rendering test passed 101 comparisons and caught
+all 101 deliberate corruptions. The full battle passed 415 C04862
+comparisons. Inputs and state traces matched the respective reference
+runs byte for byte. Only the full battle earned credit. The standalone
+checker could not replay 12 short fixtures without guest code.
+
+Private post171 cards.py copies game-written saves into isolated first
+slots. File access logs confirm reads on all four cards. Zettai loaded
+Apricot's room on the map. Displayed and headless runs matched on
+game-loop traces, input and results, with different whole-memory hashes.
+The alternate Mugen 2 card returned to the title screen. The separate
+menu test earned credit. Two runs missing the story scene did not.
+
+C02557 missed a callback on Eigou 1. Eigou 2 stalled in the same
+function during chunk submission. Both remain open. Runs excluding
+that function passed. Fourteen distinct issues remain. Of 18,467
+outstanding pairs, 923 had incomplete returns, 120 had profile hits,
+95 use host replacements and 17,329 had no initial profile hit.
+Private audit c2cd30ce02b273c579a9cd5d29806f4201e6a47eae2dbb07b08ec5ffd5cf2b07.
+
 ## Gameplay verification wave 170
 
 Thirteen live runs across five discs passed 52,216 comparisons. The
@@ -3459,7 +3488,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2527 functions, 31.34% of bytes |
+| Verified on every applicable disc (L1) | 2548 functions, 31.59% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
