@@ -17,7 +17,7 @@ constexpr uint32_t vtable368[]{0x2d6308,0x2f2b20,0x2d7e50,0x300d60,0x2f3be0};
 constexpr uint32_t initialWord368[]{0x7eb988,0x5094a8,0x7ed618,0x517d38,0x50a928};
 constexpr uint32_t template368[]{0x2e5da8,0x3034f0,0x2e7a48,0x311d30,0x304970};
 constexpr uint32_t cameraSlot368[]{0x2b6640,0x2d2b40,0x2b8140,0x2e0bc0,0x2d3bc0};
-constexpr uint32_t scale368[]{0x2cdb3c,0x2ea16c,0x2df65c,0x2f826c,0x2eb21c};
+constexpr uint32_t scale368[]{0x2cdb3c,0x2ea16c,0x2cf65c,0x2f826c,0x2eb21c};
 constexpr bool familyA368=GA2_FAMILY_IS(A);
 int64_t signedRender368(uint32_t n) { return static_cast<int32_t>(n); }
 uint32_t handlesRender368() {
@@ -46,6 +46,17 @@ uint32_t rambleRender368() {
         store<uint32_t>(slot,object);
     }
     return object;
+}
+uint32_t interfaceNode368(uint32_t slot) {
+    const uint32_t table=handlesRender368();
+    // The interface is created before resolving its entry.
+    uint32_t iface=load<uint32_t>(interfaceSlot368[GA2_DISC]);
+    if(!iface) {
+        iface=C00059(GA2_DISC_IS(EIGOU_1)?0x4c:0x48).addr;
+        AdvMode_CIntefaceMgr_CIntefaceMgr(gptr<void>(iface));
+        store<uint32_t>(interfaceSlot368[GA2_DISC],iface);
+    }
+    return HandleTable_GetValue(gptr<void>(table),Game_GetTableWord4OrDefault(gptr<void>(iface),slot));
 }
 uint32_t sceneRender368() {
     const uint32_t slot=sceneSlot368[GA2_DISC];
@@ -94,16 +105,9 @@ void C03940(gptr<void> self,int64_t selection,int64_t apply) {
     const uint32_t listOffset=familyA368?0x7c:0x80;
     if(apply!=0) {
         const uint32_t list=load<uint32_t>(p+listOffset);
-        if(!load<uint32_t>(list+0x1c) && !load<uint32_t>(list+0x20)) {
-            const uint32_t table=handlesRender368();
-            // The interface is created before resolving its entry.
-            uint32_t iface=load<uint32_t>(interfaceSlot368[GA2_DISC]);
-            if(!iface) {
-                iface=C00059(GA2_DISC_IS(EIGOU_1)?0x4c:0x48).addr;
-                AdvMode_CIntefaceMgr_CIntefaceMgr(gptr<void>(iface));
-                store<uint32_t>(interfaceSlot368[GA2_DISC],iface);
-            }
-            const uint32_t node=HandleTable_GetValue(gptr<void>(table),Game_GetTableWord4OrDefault(gptr<void>(iface),8));
+        const uint32_t flags=list+(familyA368?0x1c:0x20);
+        if(!load<uint32_t>(flags) && !load<uint32_t>(flags+4)) {
+            const uint32_t node=interfaceNode368(8);
             Game_SetSlotPage_C04159(gptr<void>(node),selection,signedRender368(load<uint32_t>(list)));
         }
     }
@@ -150,10 +154,10 @@ void C03940(gptr<void> self,int64_t selection,int64_t apply) {
                 for(uint32_t k=0;k<0x20;k+=4) store<uint32_t>(node+0x50+k,load<uint32_t>(quad+k));
             }
             Game_C04120(gptr<void>(node),1);
-            const uint32_t pair=(load<uint32_t>(record)&2)?entry+8:entry+0xc;
+            const uint32_t pair=(load<uint32_t>(record)&2)?entry+4:entry+8;
             Game_StoreModeAndIndex_C04124(gptr<void>(node),static_cast<uint64_t>(static_cast<int64_t>(load<int16_t>(pair))),
                 static_cast<uint32_t>(static_cast<int32_t>(load<int16_t>(pair+2))));
-            const uint32_t value=static_cast<uint32_t>(static_cast<int32_t>(load<int16_t>(entry+6)));
+            const uint32_t value=static_cast<uint32_t>(static_cast<int32_t>(load<int16_t>(entry+2)));
 #if GA2_DISC_IS(EIGOU_1)
             uint32_t set=value;
             if(load<int16_t>(entry)==2 && !value) {
@@ -166,28 +170,28 @@ void C03940(gptr<void> self,int64_t selection,int64_t apply) {
 #endif
         }
     }
+    const uint32_t panel=interfaceNode368(6);
     const uint32_t target=sceneRender368();
-    const int32_t count=load<int32_t>(p+0x68);
-    for(int32_t i=0;i<count;++i) {
+    for(int32_t i=0;i<load<int32_t>(p+0x68);++i) {
         const uint32_t handle=load<uint32_t>(load<uint32_t>(p+listOffset)+8+4u*static_cast<uint32_t>(i));
         const int32_t size=static_cast<int32_t>(Game_GetIndexedWord(gptr<void>(target),static_cast<int32_t>(handle-1)));
 #if GA2_FAMILY_IS(A)
         const uint32_t value=Game_GetIndexedWord(gptr<void>(target),static_cast<int32_t>(handle+4));
 #endif
-            const int32_t level=size<=0?2:size<4?0:i;
+            const int32_t level=size<=0 || size>=4 ? 2 : 0;
         if(familyA368) {
 #if GA2_FAMILY_IS(A)
             const int32_t threshold=Game_FindThresholdIndex5(static_cast<int32_t>(value));
-            Game_SetGroupReferenceLevel_C06779(gptr<void>(target),handle,level);
-            Game_SetGroupMode_C06780(gptr<void>(target),handle,threshold);
+            Game_SetGroupReferenceLevel_C06779(gptr<void>(panel),handle,level);
+            Game_SetGroupMode_C06780(gptr<void>(panel),handle,threshold);
 #endif
         } else {
 #if !GA2_FAMILY_IS(A)
-            Game_SetGroupValue_C01490(gptr<void>(target),handle,size<=0?2:size<4?0:1);
-            Game_SetGroupReferenceLevel_C01491(gptr<void>(target),handle,size+(size<3?1:0));
+            Game_SetGroupValue_C01490(gptr<void>(panel),handle,size<=0?2:size<4?0:1);
+            Game_SetGroupReferenceLevel_C01491(gptr<void>(panel),handle,size+(size<3?1:0));
             const uint32_t node=Game_FindHandleObjectByWord74_C03967(self,handle).addr;
             const uint32_t bit=Game_GetBitZeroAt70_C04121(gptr<void>(node));
-            Game_SetGroupBitByKey_C01489(gptr<void>(target),signedRender368(handle),bit);
+            Game_SetGroupBitByKey_C01489(gptr<void>(panel),signedRender368(handle),bit);
 #endif
         }
     }

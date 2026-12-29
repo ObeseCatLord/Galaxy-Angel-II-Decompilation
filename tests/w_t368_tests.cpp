@@ -157,15 +157,21 @@ void renderCases(bool guest) {
     put32(groups,1); put32(groups+0x10,0xf); put32(groups+0x14,5); put32(groups+0x64,0x1234);
     put32(scene[GA2_DISC],record); put32(record+0x1c,target);
     put32(handles[GA2_DISC],table);
-    put32(table+4,slots); put32(table+8,slots+8); put32(table+0x14,generations);
-    put32(slots+4,node); put32(self+0x24,1);
+    constexpr uint32_t interfaceSlots[]{0x2d481c,0x2f0e60,0x2d631c,0x2feff0,0x2f1f20};
+    constexpr uint32_t manager=0x9e0000, panel=0x9f0000;
+    put32(interfaceSlots[GA2_DISC],manager); put32(manager+4+6*4,2);
+    put32(table+4,slots); put32(table+8,slots+12); put32(table+0x14,generations);
+    put32(slots+8,panel); put32(slots+4,node); put32(self+0x24,1);
     put32(cameraSlots[GA2_DISC],cameraOwner); put32(cameraOwner+0xc,cameraOwner+0x20);
     put32(cameraOwner+0x20,camera); put32(camera+0x120,0xffffffff);
     put32(node+0x50,0xdeadbeef); put32(camera+0x11c,0xdeadbeef);
     put32(self+(GA2_FAMILY_IS(A)?0x7c:0x80),list);
-    invoke<&C03940>(env,guest,kAddr_C03940,gptr<void>(self),int64_t(3),int64_t(0));
+    // Block the page update using the flag unique to each list layout.
+    put32(list+(GA2_FAMILY_IS(A)?0x1c:0x24),1);
+    invoke<&C03940>(env,guest,kAddr_C03940,gptr<void>(self),int64_t(3),int64_t(1));
     constexpr uint32_t indexed[]{0x5c54,0x7324,0x5c5c,0x769c,0x7328};
     GA2T_CHECK(get32(self+0x78)==3);
+    GA2T_CHECK(get32(interfaceSlots[GA2_DISC])==manager);
     GA2T_CHECK(get32(groups+0x10)==1 && get32(groups+0x64)==0);
     GA2T_CHECK(get32(node+0x50)==0 && get32(camera+0x11c)==0x3f800000u);
     GA2T_CHECK(get32(target+indexed[GA2_DISC]+0x11c)==0);
