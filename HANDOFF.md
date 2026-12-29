@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 241
+
+Three replays on copied saves passed 727 comparisons. Zettai and both Mugen discs reached Score Attack results after a battle skip with the port settings overlay open during the transition. Pausing controller input let the Mugen score counters run through their animations. The checks also covered model cleanup, camera calculations and controller routines. One incomplete return received no credit. No normal victory is claimed. Eigou attempts produced no new comparisons and a Mugen display startup failure was excluded. Runtime and executable hashes matched the preceding regression run of 32,156,647 checks.
+
+Coverage is 18,515 of 32,393 pairs and 3,789 of 7,380 functions (51.34%).
+34 distinct issues remain. Of 13,878 outstanding pairs, 12,736 have
+no profile hit, 960 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+e83abdaa0e9f27a4683012dcc2d468c6da729a1ee638463bf65cff50946d5c5f
+
 ## Gameplay verification wave 240
 
 Five replays on copied saves passed 306 comparisons. Both Mugen discs reached the Score Attack results screen and returned to selection after a battle skip. A second pass on each disc exposed calls inside previously checked routines. The port settings overlay was open during the transition. Eigou 1 entered combat after pilot confirmation and added one selection routine. Neither Eigou disc reached results, and no normal victory is claimed. Twelve unverified pairs received no credit. Runtime and executable hashes matched the preceding regression run of 32,156,647 checks.
@@ -4348,7 +4358,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3782 functions, 52.76% of bytes |
+| Verified on every applicable disc (L1) | 3789 functions, 52.90% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
