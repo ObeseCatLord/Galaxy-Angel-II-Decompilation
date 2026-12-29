@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 217
+
+Seven runs on private copies of the system saves exercised bonus-menu paths on Zettai, both Mugen discs and Eigou 1. All 358 completed comparisons in the accepted runs passed. A separate Eigou 1 run found 22 return-register mismatches in C06267. Only a clean repeat of the passing subset was counted. An isolated chapter-selection diagnostic reached C01107 but did not exercise C01173 or resolve either previous crash. Both remain open.
+
+Coverage is 16,752 of 32,393 pairs and 3,310 of 7,380 functions (44.85%).
+35 distinct issues remain. Of 15,641 outstanding pairs, 14,609 have
+no profile hit, 850 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+99d1c98ec72e77f9eaddd5bad129b9cc5c81a0c6be10fead1e69abfca8e41a22
+
 ## Gameplay verification wave 216
 
 Nine private runs used copies of game-written memory cards with the bonus-menu flag set and the system save checksum updated. Controller input reached scene 10 on four discs. All 343 completed comparisons passed. The 25 incomplete pairs received no credit. Separate trials that stalled during loading, two Eigou 1 chapter-selection crashes and Eigou 2 runs that entered the story were excluded. C01173 and C01107 remain open on Eigou 1. No saved game or local capture is included in the public export.
@@ -4108,7 +4118,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3298 functions, 46.47% of bytes |
+| Verified on every applicable disc (L1) | 3310 functions, 46.58% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
