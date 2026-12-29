@@ -4,6 +4,25 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 172
+
+Seven clean runs on five discs passed 1,174 comparisons. After removing
+duplicates, 45 new pairs bring coverage to 13,971 of 32,393. Nine more
+functions passed on every applicable disc for 2,557 of 7,380 (34.65%).
+All 32,155,345 suite checks passed.
+
+Private runtime 44f56e6 narrows memory snapshots around IPU writes.
+All 897 runtime tests passed. The two Eigou 1 confirmation runs had
+identical recorded inputs and sampled state traces. Mugen 2 used
+different function selections and had different timings and traces.
+Each run passed its own input and comparison checks.
+
+Keep the Zettai C02738 part callback and Eigou 1 C01663 processor
+status discrepancies open. Sixteen distinct pairs have diagnostic
+issues. Of 18,422 remaining pairs, 17,329 have no profile hit.
+Private audit SHA-256
+2785d3ddbf9d2f2e69f795cdf15ccaf5a2ee38ef94d2d5c07aeb1a99713fbd8c
+
 ## Gameplay verification wave 171
 
 Fourteen live runs passed 11,518 comparisons on five discs. The 95 new
@@ -3488,7 +3507,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2548 functions, 31.59% of bytes |
+| Verified on every applicable disc (L1) | 2557 functions, 32.17% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
