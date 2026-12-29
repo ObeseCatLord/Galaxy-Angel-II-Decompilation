@@ -18,7 +18,7 @@ namespace
 #elif GA2_DISC_IS(EIGOU_1)
     constexpr uint32_t selector311=0x74;
 #else
-    constexpr uint32_t selector311=0x3c;
+    constexpr uint32_t selectors311=0x2fb480, selector311=0x3c;
 #endif
     uint32_t bank311()
     {
@@ -61,7 +61,7 @@ void COmakeTopPage_vfn_2(gptr<void> self)
         constexpr int32_t keys[]{1,2,4,3}, states[]{0,2,1,3};
         int32_t selected=-1;
         for(unsigned i=0;i<4;++i) if(dispatch(keys[i])) { selected=states[i]; break; }
-#if GA2_FAMILY_IS(A) || GA2_DISC_IS(MUGEN_1)
+#if !GA2_DISC_IS(EIGOU_1)
         if(selected>=0) {
             const uint32_t index=(rd(selector311)*4u+static_cast<uint32_t>(selected))*4u;
             const int32_t value=load<int32_t>(selectors311+index);
@@ -73,10 +73,13 @@ void COmakeTopPage_vfn_2(gptr<void> self)
 #else
                 (void)Game_ReplaceReferencesBySelector_C01167(self);
 #endif
-            } else if(value==-2) {
+            }
+#if !GA2_DISC_IS(EIGOU_2)
+            else if(value==-2) {
                 (void)Common_C00842(0);
                 tail=true;
             }
+#endif
         }
 #else
         if(selected==0) {
