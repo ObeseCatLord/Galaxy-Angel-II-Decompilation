@@ -210,3 +210,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w184 | 2026-12-29 | Five combat missions on three discs | 0 | 2,464 comparisons passed and 89 new pairs verified. | 7380 | 2,962 verified on every applicable disc. 17,249 pairs remain. |
 | w185 | 2026-12-29 | Mapped model effects and direct tail calls | 0 | 1,074 live comparisons and six fresh replays passed on three discs. | 7380 | 2,964 verified on every applicable disc. 17,243 pairs remain. |
 | w186 | 2026-12-29 | Direct tail calls and combat on all five discs | 0 | 59,271 comparisons passed and 251 new pairs verified. | 7380 | 3,018 verified on every applicable disc. 16,992 pairs remain. |
+| w187 | 2026-12-29 | Seven combat missions on four discs | 0 | 212 comparisons passed and 94 new pairs verified. | 7380 | 3,041 verified on every applicable disc. 16,898 pairs remain. |
