@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 210
+
+Private launches used movement, shoulder buttons and menu inputs on all five discs. Ten accepted runs yielded 239 completed comparisons and 139 new pairs, completing 34 functions across all applicable discs. Thirteen incomplete returns remain open. Selection indicators crashed on both Eigou discs. Both crashes are recorded separately, and only clean replays with the affected function and its immediate callers excluded earned credit on those routes.
+
+Coverage is 16,398 of 32,393 pairs and 3,249 of 7,380 functions (44.02%).
+41 distinct issues remain. Of 15,995 outstanding pairs, 14,990 have
+no profile hit, 823 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+7efb158e1ebb5a8a1f803c391bffdcbc458783407f98178952d4f72d52efaa4b
+
 ## Gameplay verification wave 209
 
 Negative angles suppress movement while the camera retains the input and continues reducing each angle. The new cases reproduced the previous error on all five discs. After the repair, 170 focused checks agreed with the originals and all 32,156,189 full-suite checks passed. The Mugen 1 lesson passed three comparisons including call 351. Three regression replays on Zettai, Mugen 2 and Eigou 1 each passed one comparison. Eigou 2 battles 9-1 and 9-2 did not reach the target and received no credit.
@@ -4038,7 +4048,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3215 functions, 45.14% of bytes |
+| Verified on every applicable disc (L1) | 3249 functions, 45.57% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
