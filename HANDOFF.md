@@ -4,6 +4,22 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 194
+
+Private builds followed original return paths in both matrix routines.
+Six combat runs using private boot shortcuts passed 42 comparisons
+and added 19 pairs. Five functions gained full disc coverage.
+The negative control detected all 34 deliberate errors. No credit
+was given for 42 incomplete pairs, the C07106 failures on Zettai and
+Mugen 2, the C02486 failure on Eigou 1 or the Zettai C03652 sound
+command stall. Only clean reruns contributed after a mismatch.
+
+Coverage is 15,678 of 32,393 pairs and 3,089 of 7,380 functions (41.86%).
+33 distinct issues remain. Of 16,715 outstanding pairs, 15,702 have
+no profile hit, 831 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+56ecff8c328a7259765da91937c17db58715865a322e281bfe3d26dff64cd917
+
 ## Gameplay verification wave 193
 
 Private builds followed generated blocks within seven original functions
@@ -3861,7 +3877,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3084 functions, 42.95% of bytes |
+| Verified on every applicable disc (L1) | 3089 functions, 43.11% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
