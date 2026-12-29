@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 214
+
+Private launch scripts entered Mugen 1 battle 10-1, Zettai and Mugen 2 battle 10-4, Eigou 1 battles 10-2 and 13-5, and Eigou 2 battle 3-3. Scripted controller input exercised the battle menus. All 796 sampled comparisons passed with no incomplete calls. Previously disputed pairs were excluded.
+
+Coverage is 16,561 of 32,393 pairs and 3,295 of 7,380 functions (44.65%).
+34 distinct issues remain. Of 15,832 outstanding pairs, 14,825 have
+no profile hit, 825 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+cd87172f538ce33fd476ce8d1efb8c3ca309606472c88c608eeb9e2881fffc27
+
 ## Gameplay verification wave 213
 
 All five original implementations branch to model creation when the stored handle equals the sentinel. The previous early return skipped that work. New tests initialize the model pool and check the resulting task through its handle. The focused suite passed 372 checks and the full suite passed 32,156,219. Six private runs on Zettai, Mugen 1, Mugen 2 and Eigou 1 passed 14 live comparisons. The old standalone captures still produced six failures and one timeout. Fresh recordings of the same seven call numbers contained additional memory pages and passed standalone replay. These are separate recordings with different memory snapshots. Coverage comes from live comparisons, with repeat recordings counted only once per disc. Eigou 2 remains unverified for this function.
@@ -4078,7 +4088,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3274 functions, 46.00% of bytes |
+| Verified on every applicable disc (L1) | 3295 functions, 46.39% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
