@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 226
+
+Eighteen replays on all five discs passed 3,711 comparisons. Copied saves with recalculated checksums enabled gallery selection, image switching, chapter selection and score screens. Repeating paths with previously covered functions disabled exposed nested calls. Three incomplete pairs and two runs without comparisons received no credit. The executable and runtime hashes matched the previous five-disc regression run.
+
+Coverage is 17,052 of 32,393 pairs and 3,441 of 7,380 functions (46.63%).
+34 distinct issues remain. Of 15,341 outstanding pairs, 14,270 have
+no profile hit, 889 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+e0d3aa0ebfedf1951526ef1c959d4bb8de60a9253e4e90918d345974bf86c812
+
 ## Gameplay verification wave 225
 
 The bonus menu now uses the three-choice navigation table from Eigou 2. All 1,508 selector calls matched on identical inputs, including the five previous failures. A longer replay matched the reference scene transitions through loading. Only the shorter completed route counted toward coverage. Six accepted replays passed 7,900 comparisons and the five-disc suite passed 32,156,557 checks.
@@ -4198,7 +4208,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3409 functions, 48.00% of bytes |
+| Verified on every applicable disc (L1) | 3441 functions, 48.60% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
