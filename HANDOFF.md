@@ -4,6 +4,19 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 189
+
+Four combat runs passed 428 comparisons and added 62 distinct pairs.
+Eleven functions gained coverage on every applicable disc. Private
+boot shortcuts entered battles directly. Seven incomplete returns in
+the accepted runs earned no credit. Two other runs produced no passes.
+
+Coverage is 15,562 of 32,393 pairs and 3,054 of 7,380 functions (41.38%).
+31 distinct issues remain. Of 16,831 outstanding pairs, 15,734 have
+no profile hit, 915 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+c65c506b3ea394b487b49b42908577a25847a8b31f1042bb67284d07c55d7354
+
 ## Gameplay verification wave 188
 
 C03141 copies all six input vectors and reads the transform from the
@@ -3787,7 +3800,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3043 functions, 42.36% of bytes |
+| Verified on every applicable disc (L1) | 3054 functions, 42.44% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

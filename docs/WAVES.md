@@ -212,3 +212,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w186 | 2026-12-29 | Direct tail calls and combat on all five discs | 0 | 59,271 comparisons passed and 251 new pairs verified. | 7380 | 3,018 verified on every applicable disc. 16,992 pairs remain. |
 | w187 | 2026-12-29 | Seven combat missions on four discs | 0 | 212 comparisons passed and 94 new pairs verified. | 7380 | 3,041 verified on every applicable disc. 16,898 pairs remain. |
 | w188 | 2026-12-29 | Model-pair and shot transforms | 0 | 330 comparisons and five fresh replays passed across all five discs. | 7380 | 3,043 verified on every applicable disc. 16,893 pairs remain. |
+| w189 | 2026-12-29 | Combat missions on Zettai, Mugen 2 and Eigou 1 | 0 | 428 comparisons passed and 62 new pairs verified. | 7380 | 3,054 verified on every applicable disc. 16,831 pairs remain. |
