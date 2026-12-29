@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 203
+
+Nine clean battle runs matched 1,638 calls across 158 new pairs. Private launch scripts selected stage numbers from the disc archives. These shortcuts do not establish natural story progression. Independent replays of Mugen 1 stages 1-6 and 10-1 verified 109 pairs after excluding runs with discrepancies in C02622, C02374 and C03032. Neither two-argument Eigou 2 stage 3-6 attempt returned from the streaming scene. The original three-argument story command reached battle without recording a new match. All three Eigou 2 runs were excluded.
+
+Coverage is 16,050 of 32,393 pairs and 3,168 of 7,380 functions (42.93%).
+40 distinct issues remain. Of 16,343 outstanding pairs, 15,353 have
+no profile hit, 808 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+12900c86969a3b43e76207d6e2c78b618d21cce4053cd79eee67a9c25763aa06
+
 ## Gameplay verification wave 202
 
 Seven accepted runs matched 1,348 calls for 68 new pairs. Private scripts launched battles with stage numbers selected from each disc's archive. The checks confirmed loading, initialization, texture and sound groups, the loaded boot script, battle entry and a completed game loop. These shortcuts do not demonstrate natural story progression. Four incomplete returns received no credit. The first Mugen 2 shortcut targeted the wrong startup script and exposed a mismatch in sceSnprintf. Both attempts that missed battle were excluded. The corrected shortcut reached battle 0-1. A Mugen 1 battle 1-5 run crashed in Game_SetCgListVisible under C03190. Only an independent replay excluding C03190 contributed results from that route.
@@ -3968,7 +3978,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3158 functions, 44.72% of bytes |
+| Verified on every applicable disc (L1) | 3168 functions, 44.83% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
