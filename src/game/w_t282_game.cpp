@@ -69,6 +69,7 @@ void transform282(uint32_t matrix, uint32_t dst, uint32_t stack)
     acc = vu::madda<vu::XYZW>(acc, c, vu::bc<2>(v));
     auto res = vu::madd<vu::XYZW>(v, acc, d, vu::bc<3>(v));
     vu::sqc2(dst, res);
+    vu::setAcc(acc);
     vu::set(9, res);
     res = vu::add<vu::XYZ>(res, res, vu::lqc2(stack));
     vu::sqc2(dst, res);
@@ -470,7 +471,7 @@ gptr<void> Game_CreatePositionModelA_C06970(gptr<void> input, uint32_t selector,
 #endif
     put282(rec + 0x24, obj);
     put282(rec + 0x20, callback);
-    uint32_t target = input.addr + (Game_GetSlotResult(p282(selector)) ? 0x24 : 0xc);
+    uint32_t target = input.addr + (Game_GetSlotResult(p282(selector)) ? 0x20 : 8);
     position282(f.addr(), matrix.addr, target);
     put282(part + 0x3c, 1);
     store<float>(part + 0xc, load<float>(f.addr()));

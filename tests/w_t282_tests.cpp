@@ -139,6 +139,10 @@ void cases282(bool guest)
     if (obj)
     {
         GA2T_CHECK(get32(obj + 0x64) == input && get32(obj + 0x80) == 0 && get32(obj + 0x84) == link);
+        // The transform leaves the unshifted XYZ product in the vector accumulator.
+        float acc[4];
+        std::memcpy(acc, &env.ctx.vu0_acc, sizeof(acc));
+        GA2T_CHECK(acc[0] == 0.f && acc[1] == 0.f && acc[2] == 2.f && acc[3] == 0.f);
         GA2T_CHECK(get32(obj + 0x9c) == floatBitsOf(2.f));
         GA2T_CHECK(get32(get32(obj + 0x60) + 0x24) == obj);
     }
@@ -182,6 +186,16 @@ void cases282(bool guest)
     if (obj)
         GA2T_CHECK(get32(obj + 0x64) != 0 && get32(obj + 0xa0) == floatBitsOf(2.f) &&
                    get32(obj + 0xa8) == floatBitsOf(3.f));
+    if (obj)
+        GA2T_CHECK(get32(obj + 0x80) == floatBitsOf(2.f) && get32(obj + 0x8c) == 0);
+    seed282(env);
+    select282();
+    obj = static_cast<uint32_t>(
+        invoke<&Game_CreatePositionModelA_C06970>(env, guest, kAddr_Game_CreatePositionModelA_C06970, gptr<void>(input),
+                                                  link, gptr<void>(link), gptr<void>(matrix), 2.f, 3.f));
+    GA2T_CHECK(obj != 0);
+    if (obj)
+        GA2T_CHECK(get32(obj + 0x80) == floatBitsOf(3.f) && get32(obj + 0x8c) == floatBitsOf(4.f));
     seed282(env);
     obj = static_cast<uint32_t>(invoke<&Game_CreateRotatedModels_C07070>(
         env, guest, kAddr_Game_CreateRotatedModels_C07070, gptr<void>(matrix)));

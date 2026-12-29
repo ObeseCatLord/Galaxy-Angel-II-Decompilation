@@ -4,6 +4,21 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 190
+
+C06957 now preserves the transform accumulator and C06970 reads
+position data from the correct slot offsets. Both selector branches
+were tested. The original-code checks passed on Zettai and Mugen 2.
+The full five-disc suite passed 32,155,999 checks. Private boot
+shortcuts entered battle 10-4 on both discs. All 62 live comparisons
+passed along with four prior failures and four fresh recording replays.
+
+Coverage is 15,566 of 32,393 pairs and 3,056 of 7,380 functions (41.41%).
+27 distinct issues remain. Of 16,827 outstanding pairs, 15,730 have
+no profile hit, 915 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+ee214fe8aaf36e1ba6a6fcf4d0d1efffc9279056aac824981aa12252eaa40b4e
+
 ## Gameplay verification wave 189
 
 Four combat runs passed 428 comparisons and added 62 distinct pairs.
@@ -3800,7 +3815,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3054 functions, 42.44% of bytes |
+| Verified on every applicable disc (L1) | 3056 functions, 42.51% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
