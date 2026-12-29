@@ -4,6 +4,24 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 178
+
+Six clean runs passed 2,298 comparisons. The 128 new pairs bring
+coverage to 14,709 of 32,393. Another 65 functions passed on every
+applicable disc, bringing the total to 2,702 of 7,380 (36.61%).
+
+Two extended battle routes covered Mugen 2 and Eigou 2. Four Eigou 2
+runs used a private boot script shortcut to exercise movie playback
+and story calls with unchanged game code. The broader story run
+exposed a C07269 memory discrepancy. It and a replay that missed
+the final game-loop checkpoint were excluded. A fresh shorter run
+passed 939 comparisons without selecting the failing function.
+
+28 distinct issues remain. Of 17,684 outstanding pairs, 16,630 have
+no profile hit, 871 have incomplete returns, 88 have profile hits and
+95 use host replacements. Private audit SHA-256
+9ec9c4745c181e07ac08f12124c5788d12e211e9494d0eca7b7d5204822dad32
+
 ## Gameplay verification wave 177
 
 Eight clean movie runs passed 1,246 comparisons on Zettai, Mugen 1,
@@ -3590,7 +3608,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2637 functions, 33.70% of bytes |
+| Verified on every applicable disc (L1) | 2702 functions, 34.52% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

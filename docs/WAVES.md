@@ -201,3 +201,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w175 | 2026-12-28 | Extended five-disc routes and Eigou 1 battle exit | 0 | 539 comparisons passed and 185 new pairs verified. | 7380 | 2,624 verified on every applicable disc. 17,934 pairs remain. |
 | w176 | 2026-12-28 | Battle exits, controller initialization and disc reads | 0 | 143 comparisons passed and 79 new pairs verified. | 7380 | 2,637 verified on every applicable disc. 17,855 pairs remain. |
 | w177 | 2026-12-28 | Four-disc movie decoding and stream reads | 0 | 1,246 comparisons passed and 43 new pairs verified. | 7380 | 2,637 verified on every applicable disc. 17,812 pairs remain. |
+| w178 | 2026-12-28 | Post-battle routes and Eigou 2 movie playback | 0 | 2,298 comparisons passed and 128 new pairs verified. | 7380 | 2,702 verified on every applicable disc. 17,684 pairs remain. |
