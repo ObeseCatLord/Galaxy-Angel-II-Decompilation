@@ -4,6 +4,25 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 177
+
+Eight clean movie runs passed 1,246 comparisons on Zettai, Mugen 1,
+Mugen 2 and Eigou 1. The 43 new pairs bring coverage to 14,581 of
+32,393. All-disc coverage remains 2,637 of 7,380 (35.73%). Eigou 2
+still needs a playback route. No new discrepancy was recorded.
+
+Private runtime 3d57952 accounts for synchronous IPU command stores
+with an unmasked notification and no matching handler. Other interrupts
+still discard the sample. All 898 runtime tests passed. On Mugen 2,
+the same inputs and game binary produced identical sampled traces
+before and after the change and in the corruption control. The checker
+caught all 17 deliberate changes to C05303. The control earned no credit.
+
+27 distinct diagnostic issues remain. Of 17,812 outstanding pairs,
+16,760 have no profile hit, 867 have incomplete returns, 90 have profile
+hits and 95 use host replacements. Private audit SHA-256
+6e8ad93a0c761015c8ab2811598f33026e4dd2d3850a871201bd1318dee5ddb8
+
 ## Gameplay verification wave 176
 
 Ten clean runs passed 143 comparisons on five discs. Battle exits,
