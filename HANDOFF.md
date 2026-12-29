@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 237
+
+The gallery now checks the pending selection before polling the child, finishes exhausted selections on the following tick, and only starts music for a valid selection. The original failing Mugen 1 snapshot now passes. Live capture confirmed the same state transition on call 57 instead of 83. Thirteen accepted replays matched 914 calls, including gallery updates on all five discs, save-slot naming and music fades. Separate offline diagnostics replayed 56 of 57 Mugen 1 calls. One needed a game callback and received no offline credit. Two incomplete filter tests were excluded. The rebuilt suite passed 32,156,647 checks across all discs.
+
+Coverage is 18,265 of 32,393 pairs and 3,745 of 7,380 functions (50.75%).
+33 distinct issues remain. Of 14,128 outstanding pairs, 13,015 have
+no profile hit, 931 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+fc92a23233fc56d8f58d295fd528e3e730b497aaa7b037749caeeb15914b0010
+
 ## Gameplay verification wave 236
 
 Ten accepted replays across five discs matched 61 calls during gallery transitions and character effect positioning. The initial Mugen 1 gallery run exposed a mismatch in C01348 on call 83. It was excluded and the transition was retested with that routine handled by the original game. A filter route with a missing scene script and a material animation run with no new checks contributed no coverage. Unchanged sources and matching build hashes support reuse of the prior 32,156,637 passing regression checks.
@@ -4308,7 +4318,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3742 functions, 52.41% of bytes |
+| Verified on every applicable disc (L1) | 3745 functions, 52.44% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

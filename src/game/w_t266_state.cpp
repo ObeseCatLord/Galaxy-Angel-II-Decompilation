@@ -33,10 +33,15 @@ namespace {
 #if GA2_DISC_IS(ZETTAI) || GA2_DISC_IS(MUGEN_2)
         constexpr uint32_t first=0x20u, second=0x40u;
 #else
-        constexpr uint32_t first=0x40u, second=0x80u;
+        constexpr uint32_t first=0x40u;
+#if !GA2_DISC_IS(EIGOU_2)
+        constexpr uint32_t second=0x80u;
+#endif
 #endif
         if(!active && (bits&first)) { store<uint32_t>(rec+4u,bits&~first); code=0x27; }
+#if !GA2_DISC_IS(EIGOU_2)
         else if(bits&second) { store<uint32_t>(rec+4u,bits&~second); if(!active) code=0x25; }
+#endif
 #endif
         store<int32_t>(rec+0x0cu,code);
         return static_cast<uint32_t>(code);
@@ -204,7 +209,8 @@ void Game_SetReferenceMode_C01662(gptr<void> self, int64_t mode)
     if(!load<uint32_t>(p+state)) {
         if(Game_TestVisibleOfSelectedRecord(ptr266(load<uint32_t>(p+child)))!=0u) return;
         const uint32_t rec=C00059(0x14u).addr;
-        const uint32_t active=load<uint32_t>(p+state+0xcu)==4u ? 1u : 0u;
+        constexpr uint32_t activeMode=GA2_DISC_IS(EIGOU_2) ? 5u : 4u;
+        const uint32_t active=load<uint32_t>(p+state+0xcu)==activeMode ? 1u : 0u;
         const uint32_t flags=load<uint32_t>(p+state-4u), object=load<uint32_t>(p+child);
         store<uint32_t>(rec+0xcu,0xffffffffu); store<uint32_t>(rec,active);
         store<uint32_t>(rec+4u,flags); store<uint32_t>(rec+0x10u,
@@ -216,15 +222,20 @@ void Game_SetReferenceMode_C01662(gptr<void> self, int64_t mode)
         ); store<uint32_t>(rec+8u,object);
         Game_SetWordPair1FC(ptr266(object),callback,rec);
         const uint32_t initial=take266(rec);
-        if(static_cast<int32_t>(initial)>=0)
+        if(static_cast<int32_t>(initial)>=0) {
             Game_BeginCgSlotChange_C01530(ptr266(load<uint32_t>(rec+8u)),static_cast<int32_t>(initial),0,1u);
-        const int32_t result=Game_SwitchBgmAtFullVolume_C00695(
-            ptr266(load<uint32_t>(kData_Ptr_2b68f4_t100-4u)),sx266(load<uint32_t>(rec+0x10u)),0u,0.0f,0.0f);
-        if(result>=0) store<uint32_t>(p+state,rec);
-        else store<uint32_t>(p+state+8u,3u);
+            (void)Game_SwitchBgmAtFullVolume_C00695(
+                ptr266(load<uint32_t>(kData_Ptr_2b68f4_t100-4u)),sx266(load<uint32_t>(rec+0x10u)),0u,0.0f,0.0f);
+        }
+        store<uint32_t>(p+state,rec);
         return;
     }
     const uint32_t rec=load<uint32_t>(p+state);
+    // The next update observes the previous selection before polling the child.
+    if(load<int32_t>(rec+0xcu)<0) {
+        store<uint32_t>(p+state+8u,3u);
+        return;
+    }
     if(Game_TestVisibleOfSelectedRecord(ptr266(load<uint32_t>(rec+8u)))!=0u) return;
     const uint32_t manager=load<uint32_t>(kData_Ptr_2b68f4_t100-4u);
 #if GA2_DISC_IS(ZETTAI)
@@ -233,8 +244,8 @@ void Game_SetReferenceMode_C01662(gptr<void> self, int64_t mode)
     if(Common_WordTailNonNegative(ptr266(manager))) return;
 #endif
     const uint32_t begin=take266(rec);
-    if(static_cast<int32_t>(begin)>=0)
-        Game_BeginCgSlotChange_C01530(ptr266(load<uint32_t>(rec+8u)),static_cast<int32_t>(begin),0,1u);
+    if(static_cast<int32_t>(begin)<0) return;
+    Game_BeginCgSlotChange_C01530(ptr266(load<uint32_t>(rec+8u)),static_cast<int32_t>(begin),0,1u);
     (void)Game_SwitchBgmAtFullVolume_C00695(ptr266(load<uint32_t>(kData_Ptr_2b68f4_t100-4u)),
         sx266(load<uint32_t>(rec+0x10u)),0u,0.0f,0.0f);
  }

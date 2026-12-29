@@ -104,6 +104,12 @@ void branches266()
         put32(bgm+0x7840u,0u);
         (void)enter<&Game_UpdateCgAndMusic_C01348>(kAddr_Game_UpdateCgAndMusic_C01348,ctx,rt,{obj});
         GA2T_CHECK(get32(obj+base)==rec && get32(rec+4u)==0u);
+        // A negative selection completes on the following tick, even while BGM is busy.
+        put32(obj+base+8u,1u);
+        put32(rec+0xcu,0xffffffffu);
+        (void)enter<&Game_UpdateCgAndMusic_C01348>(kAddr_Game_UpdateCgAndMusic_C01348,ctx,rt,{obj});
+        GA2T_CHECK(get32(obj+base+8u)==3u && get32(obj+base)==rec);
+        GA2T_CHECK(get32(rec+0xcu)==0xffffffffu && get32(rec+4u)==0u);
         // Reference mode: unsupported modes and an empty target leave the object alone.
         std::memset(mem(music),0,0x1000u);
         put32(kData_GamePtr_2cca6c,music);
