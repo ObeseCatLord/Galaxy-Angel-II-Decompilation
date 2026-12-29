@@ -4,6 +4,23 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 183
+
+Five clean runs passed 3,226 comparisons, adding 93 distinct pairs
+and completing 65 functions across discs. Coverage is 15,055 of 32,393
+pairs and 2,917 of 7,380 functions (39.53%).
+
+Private boot scripts launched Zettai missions 4-2, 6-1 and 9-2 and
+mission 7-1 on Mugen 1 and Eigou 1. All accepted runs reached combat.
+Two Eigou 1 attempts that stopped at Angel Select earned no credit.
+The wider Mugen 1 attempt exposed discrepancies in C01926 and C02462.
+A clean repeat excluding both passed 888 comparisons.
+
+30 distinct issues remain. Of 17,338 outstanding pairs, 16,281 have
+no profile hit, 875 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+be7139fbacd22b054388c60ce109168278508f0fae5390269574b47bde35488d
+
 ## Gameplay verification wave 182
 
 Beam updates (C02391) passed 151 live comparisons across Mugen 1
@@ -3678,7 +3695,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2852 functions, 38.11% of bytes |
+| Verified on every applicable disc (L1) | 2917 functions, 39.31% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
