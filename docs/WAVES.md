@@ -205,3 +205,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w179 | 2026-12-28 | Camera teardown bounds | 0 | Five live comparisons passed across all five discs. | 7380 | 2,703 verified on every applicable disc. 17,679 pairs remain. |
 | w180 | 2026-12-29 | Zettai and Mugen 1 mission shortcuts and extended Eigou 2 route | 0 | 1,399 comparisons passed and 242 new pairs verified. | 7380 | 2,850 verified on every applicable disc. 17,437 pairs remain. |
 | w181 | 2026-12-29 | Projectile turning and timer updates | 0 | 61 live comparisons passed on Mugen 1 and both Eigou discs. | 7380 | 2,851 verified on every applicable disc. 17,434 pairs remain. |
+| w182 | 2026-12-29 | Nested effect animation frame counts | 0 | 151 live comparisons passed on Mugen 1 and both Eigou discs. | 7380 | 2,852 verified on every applicable disc. 17,431 pairs remain. |

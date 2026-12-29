@@ -4,6 +4,22 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 182
+
+Beam updates (C02391) passed 151 live comparisons across Mugen 1
+and both Eigou discs, including the private Mugen 1 mission shortcut.
+Coverage is 14,962 of 32,393 pairs and 2,852 of 7,380 functions (38.64%).
+
+The animation wrapper now returns its nested frame count directly.
+Reading the guest return register lost the count when a native caller
+retained its own program counter. A new regression test covers that
+case. The fix passed 12 saved failures and 32,155,475 suite checks.
+
+28 distinct issues remain. Of 17,431 outstanding pairs, 16,379 have
+no profile hit, 869 have incomplete returns, 88 have profile hits and
+95 use host replacements. Private audit SHA-256
+9216f65c9d1fe8fd5ab2feaf603bebfa418c514cd9ed34d834c4099c81207412
+
 ## Gameplay verification wave 181
 
 Recorded projectile updates (C03174) passed 61 sampled calls across
@@ -3662,7 +3678,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2851 functions, 37.97% of bytes |
+| Verified on every applicable disc (L1) | 2852 functions, 38.11% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

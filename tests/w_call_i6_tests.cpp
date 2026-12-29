@@ -180,6 +180,12 @@ namespace tests
         GA2T_CHECK(low(ctx, 29u) == kStack && ctx.pc == kReturn);
         GA2T_CHECK(ctx.branch_pc == kAddr_Unknown_C04901 + 8u);
 
+        // A native caller retains its own PC. The leaf then returns the count
+        // directly without updating the guest return register.
+        setup(ctx, kAddr_Game_C03052);
+        GA2T_CHECK(Axl_C04898(::ga2::gptr<void>(kObj)) == 0x8173u);
+        GA2T_CHECK(low(ctx, 29u) == kStack && ctx.pc == kAddr_Game_C03052);
+
         // Exercise the RNG wrapper before and at the 521-word refill boundary.
         for (uint32_t oldIndex : {0u, 0x208u})
         {

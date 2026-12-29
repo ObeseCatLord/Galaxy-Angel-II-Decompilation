@@ -286,9 +286,11 @@ uint32_t Axl_C04898(::ga2::gptr<void> self)
     {
         put(*ctx, 31u, ::ga2::load<uint64_t>(frame));
         word(*ctx, 29u, frame + 0x10u); // j delay slot
+        // Nested native calls receive the leaf result directly, without a guest v0 write.
+        uint32_t frames = 0;
         dispatchTail(entry, 0x1cu, kAddr_Unknown_C04901,
-                     [&] { Unknown_C04901(::ga2::gptr<void>(addr(*::ga2::g_env.ctx, 4u))); });
-        return static_cast<uint32_t>(low(*::ga2::g_env.ctx, 2u));
+                     [&] { frames = Unknown_C04901(::ga2::gptr<void>(addr(*::ga2::g_env.ctx, 4u))); });
+        return frames;
     }
     put(*ctx, 31u, ::ga2::load<uint64_t>(frame));
     ctx->pc = entry + 0x28u;
