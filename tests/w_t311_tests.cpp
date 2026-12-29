@@ -305,6 +305,14 @@ namespace tests
 #else
             constexpr uint32_t keyTable=0xbc0, timer=0x210, latch=0xc88;
 #endif
+#if GA2_DISC_IS(EIGOU_1)
+            // With rear view active, this disc only dispatches key 0x16 before polling.
+            put32(game+0xe6c,1);
+            for (uint32_t key : {0x16u,5u,0x22u}) {
+                put32(game+keyTable+key*4,1);
+                put32(t+key*4,key);
+            }
+#endif
             put32(node+timer,1);
             put32(game+keyTable+0x19*4,1); put32(game+keyTable+0x1a*4,1);
             put32(a,c); put32(c,c+0x100);
@@ -312,13 +320,30 @@ namespace tests
             put16(c+0x110,0); put32(c+0x114,stubAddress(3));
             put32(t+0x19*4,0x1234); put32(t+0x1a*4,0x5678);
             stubs().results[2]={0,1};
+            stubs().results[3]={0,0,0};
             run();
-            GA2T_CHECK(stubs().seen.size()==2);
-            if(stubs().seen.size()==2) {
-                GA2T_CHECK(stubs().seen[0].stub==2 && stubs().seen[0].a1==0x1234);
-                GA2T_CHECK(stubs().seen[1].stub==2 && stubs().seen[1].a1==0x5678);
+#if GA2_DISC_IS(EIGOU_1)
+            constexpr unsigned first=1;
+            GA2T_CHECK(!stubs().seen.empty() && stubs().seen[0].stub==3 && stubs().seen[0].a1==0x16);
+#else
+            constexpr unsigned first=0;
+#endif
+            GA2T_CHECK(stubs().seen.size()==first+2);
+            if(stubs().seen.size()>=first+2) {
+                GA2T_CHECK(stubs().seen[first].stub==2 && stubs().seen[first].a1==0x1234);
+                GA2T_CHECK(stubs().seen[first+1].stub==2 && stubs().seen[first+1].a1==0x5678);
             }
             GA2T_CHECK(get32(node+latch)==1);
+            // A hit on the first key skips the second query but still sets the flag.
+            for (unsigned hit : {1u,0u}) {
+                put32(node+latch,0);
+                stubs().seen.clear();
+                stubs().served[2]=0; stubs().served[3]=0;
+                stubs().results[2]={hit,0};
+                run();
+                GA2T_CHECK(stubs().seen.size()==first+(hit ? 1u : 2u));
+                GA2T_CHECK(get32(node+latch)==hit);
+            }
 #endif
             GA2T_CHECK(e.preserved());
         }

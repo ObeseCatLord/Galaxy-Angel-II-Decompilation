@@ -66,7 +66,9 @@ void CSLGRearViewManager_vfn_4(gptr<void> self)
         if(dispatch(0x16)) {
             Game_UpdateVoiceReference_C01873(gptr<void>(0x39),0);
             Game_SetWordMember_C01697(gptr<void>(root()),0);
-        } else {
+        }
+#if GA2_FAMILY_IS(B)
+        else {
             uint32_t value=0;
             if(dispatch(5)) value=1;
             else if(dispatch(0x22)) value=2;
@@ -82,6 +84,7 @@ void CSLGRearViewManager_vfn_4(gptr<void> self)
                 }
             }
         }
+#endif
     }
 #if GA2_FAMILY_IS(C)
     constexpr uint32_t phase=0x720;
@@ -91,7 +94,7 @@ void CSLGRearViewManager_vfn_4(gptr<void> self)
     if(static_cast<int32_t>(load<uint32_t>(node+phase))<6 && load<uint32_t>(node+mode)!=2 &&
        static_cast<int32_t>(load<uint32_t>(node+timer))>0)
     {
-        if(!ask(0x19) && ask(0x1a)) {
+        if(ask(0x19) || ask(0x1a)) {
 #if GA2_FAMILY_IS(C)
             store<uint32_t>(node+0xd88,1);
 #else

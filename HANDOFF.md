@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 206
+
+Eigou 1 skips two extra input dispatches. On Mugen 1 and both Eigou discs, either positive response sets the rear-view flag and the first positive response ends the query. The first repair still failed on call 802 in battle 0-6. Expanded tests reproduced the flag error on all three affected discs. After the second fix, all 80 focused checks agreed with the originals and the full suite passed 32,156,099 checks. A private direct launch of Eigou 1 battle 0-6 with the same recorded inputs passed both sampled calls. Mugen 1 battle 1-6 passed two regression comparisons without adding duplicate credit.
+
+Coverage is 16,175 of 32,393 pairs and 3,196 of 7,380 functions (43.31%).
+42 distinct issues remain. Of 16,218 outstanding pairs, 15,228 have
+no profile hit, 808 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+4aea14afb1563ed0deee9a91848b08dd1053601f79d50cf4a2dbae8eab45d068
+
 ## Gameplay verification wave 205
 
 C02622 now asks for the two rear-view controller states through virtual slot +8. The previous code dispatched key events through slot +16. The new regression case exposed the difference on Mugen 1 and both Eigou discs. After repair all 54 focused checks passed natively and against the originals. The full suite passed 32,156,073 checks. A private launch of Mugen 1 battle 1-6 matched both sampled calls. The Eigou 1 battle 0-6 replay still diverged in the active rear-view branch and received no credit.
