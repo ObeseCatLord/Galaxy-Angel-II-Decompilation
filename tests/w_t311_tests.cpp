@@ -253,6 +253,19 @@ namespace tests
             GA2T_CHECK(get32(obj+0x15c)==floatBitsOf(0.5f));
             GA2T_CHECK(get32(obj+0x164)==floatBitsOf(-0.25f) && get32(obj+0x160)==floatBitsOf(0.5f));
             GA2T_CHECK(e.preserved());
+            // Clamp each transition to an endpoint and check the sine-based distance.
+            const uint32_t flag=get32(kData_Word_7eb7b0);
+            put32(globals+0x10,floatBitsOf(0.5f));
+            run();
+            GA2T_CHECK(get32(globals+0x10)==0);
+            GA2T_CHECK(get32(globals+0xc)==floatBitsOf(400.0f));
+            put32(kData_Word_7eb7ac,0);
+            put32(globals+0x10,floatBitsOf(1.0f));
+            run();
+            GA2T_CHECK(get32(globals+0x10)==0x3fc90fdau);
+            GA2T_CHECK(get32(globals+0xc)==floatBitsOf(0.0f));
+            put32(kData_Word_7eb7b0,flag); put32(kData_Word_7eb7ac,1);
+            put32(globals+0xc,0); put32(globals+0x10,0);
             // Non direct mode calls the adjusted link's virtual slot and uses its returned data.
 #if GA2_FAMILY_IS(A)
             put32(b+0x168,0);

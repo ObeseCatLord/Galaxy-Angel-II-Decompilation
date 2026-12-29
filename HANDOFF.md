@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 208
+
+The original camera transition calls sinf and subtracts 400 times its result from 400. Both endpoints now agree across five discs, with 120 focused checks and 32,156,139 full-suite checks passing. Private direct launches verified the first camera call in battle 2-1 on Zettai and Mugen 2 and battle 0-5 on Eigou 1. The Mugen 1 lesson now passed the first call but still differed at call 351. That run received no credit.
+
+Coverage is 16,258 of 32,393 pairs and 3,215 of 7,380 functions (43.56%).
+40 distinct issues remain. Of 16,135 outstanding pairs, 15,143 have
+no profile hit, 810 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+48e83117053b6aef32e40e14656a9811270d5b260fdc387f44182fa2413e0e62
+
 ## Gameplay verification wave 207
 
 Private stage launches on Mugen 2 (1-1 and 3-1), Mugen 1 (9-1) and Eigou 1 (13-3, 13-4, 0-4 and 0-5) added 80 pairs from 217 completed comparisons. Nineteen functions reached coverage on every applicable disc. Eigou 1 battle 0-5 exposed a camera memory discrepancy on the first call. The failed run was excluded and a separate replay verified eight other functions. Two incomplete returns and three launches without comparison results received no credit.

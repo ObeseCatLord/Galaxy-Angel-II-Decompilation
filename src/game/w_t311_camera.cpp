@@ -192,13 +192,13 @@ void CCameraViewCamera_vfn_2(float delta,gptr<void> self)
             angle+=::ga2::fdivS(delta*halfPi,duration);
             if(halfPi<=angle) angle=halfPi;
             store<float>(globals+0x10,angle);
-            store<float>(globals+0xc,1.0f-Common_LookupTable1024(angle)*200.0f);
+            store<float>(globals+0xc,400.0f-Libc_sinf(angle)*400.0f);
         }
     } else if(angle>0) {
         angle-=::ga2::fdivS(delta*halfPi,duration);
         if(angle<=0) { angle=0; store<uint32_t>(kData_Word_7eb7b0,1); }
         store<float>(globals+0x10,angle);
-        store<float>(globals+0xc,1.0f-Common_LookupTable1024(angle)*200.0f);
+        store<float>(globals+0xc,400.0f-Libc_sinf(angle)*400.0f);
     }
 #if GA2_FAMILY_IS(A)
     if(Game_GetWord448(gptr<void>(root()))==3) Common_ApplyViewObject_C00448(self);
