@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 236
+
+Ten accepted replays across five discs matched 61 calls during gallery transitions and character effect positioning. The initial Mugen 1 gallery run exposed a mismatch in C01348 on call 83. It was excluded and the transition was retested with that routine handled by the original game. A filter route with a missing scene script and a material animation run with no new checks contributed no coverage. Unchanged sources and matching build hashes support reuse of the prior 32,156,637 passing regression checks.
+
+Coverage is 18,254 of 32,393 pairs and 3,742 of 7,380 functions (50.70%).
+34 distinct issues remain. Of 14,139 outstanding pairs, 13,026 have
+no profile hit, 931 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+7eb9f21bf9b95dd3f549a20d00cd809e99263dc6f55aef802f9db4d0910829e4
+
 ## Gameplay verification wave 235
 
 Across all five discs, 31 live replays matched 264 calls. Private scripts exercised random ranges, volume fades, scene flags, input settings, and interface start and polling. A replay that requested a missing scene script was excluded. Separate clean runs verified its successful calls. Post-effect selection (C04044) had incomplete returns on all five discs and received no credit. Unchanged sources and matching build hashes support reuse of the prior 32,156,637 passing regression checks.
@@ -4298,7 +4308,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3730 functions, 52.25% of bytes |
+| Verified on every applicable disc (L1) | 3742 functions, 52.41% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
