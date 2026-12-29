@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 235
+
+Across all five discs, 31 live replays matched 264 calls. Private scripts exercised random ranges, volume fades, scene flags, input settings, and interface start and polling. A replay that requested a missing scene script was excluded. Separate clean runs verified its successful calls. Post-effect selection (C04044) had incomplete returns on all five discs and received no credit. Unchanged sources and matching build hashes support reuse of the prior 32,156,637 passing regression checks.
+
+Coverage is 18,209 of 32,393 pairs and 3,730 of 7,380 functions (50.54%).
+33 distinct issues remain. Of 14,184 outstanding pairs, 13,071 have
+no profile hit, 931 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+59231c4e61c34f9ae3b53cd7452021359e491b5b3060a0ce3902bb26fea14b79
+
 ## Gameplay verification wave 234
 
 Across all five discs, 35 live replays matched 1,772 calls. Private test scripts invoked chapter endings, moved scrolling and transition events earlier, and shortened waits to reach cleanup. Separate replays checked nested text measurement and vector destruction. These targeted tests do not cover uninterrupted endings. Runtime and native sources were unchanged, so the prior 32,156,637 passing regression checks were reused after checking build hashes.
@@ -4288,7 +4298,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3713 functions, 52.14% of bytes |
+| Verified on every applicable disc (L1) | 3730 functions, 52.25% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
