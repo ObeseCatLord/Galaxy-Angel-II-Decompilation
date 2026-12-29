@@ -169,16 +169,16 @@ void intersect3032(uint32_t object, uint32_t sp, uint32_t hit)
     store<float>(object + 0x78u, load<float>(result.addr + 4u));
     store<float>(object + 0x7cu, load<float>(result.addr + 8u));
     const uint32_t handle = load<uint32_t>(object + 0x90u);
-    if (handle == load<uint32_t>(kData_Word_SlgFrame_t198))
-        return;
-
-    uint32_t table = load<uint32_t>(kData_Word_C00090_HandleTable_t131);
-    if (!table) {
-        table = C00059(0x144cu).addr;
-        Common_InitRaHandleTables_C00077(gptr<void>(table));
-        store<uint32_t>(kData_Word_C00090_HandleTable_t131, table);
+    uint32_t existing = 0;
+    if (handle != load<uint32_t>(kData_Word_SlgFrame_t198)) {
+        uint32_t table = load<uint32_t>(kData_Word_C00090_HandleTable_t131);
+        if (!table) {
+            table = C00059(0x144cu).addr;
+            Common_InitRaHandleTables_C00077(gptr<void>(table));
+            store<uint32_t>(kData_Word_C00090_HandleTable_t131, table);
+        }
+        existing = HandleTable_GetValue(gptr<void>(table), load<uint32_t>(object + 0x90u));
     }
-    const uint32_t existing = HandleTable_GetValue(gptr<void>(table), load<uint32_t>(object + 0x90u));
     if (existing) {
         Game_CopyQuadwordToMember70_C02448(gptr<void>(existing), result);
     } else {

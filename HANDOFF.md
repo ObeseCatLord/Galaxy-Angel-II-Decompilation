@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 213
+
+All five original implementations branch to model creation when the stored handle equals the sentinel. The previous early return skipped that work. New tests initialize the model pool and check the resulting task through its handle. The focused suite passed 372 checks and the full suite passed 32,156,219. Six private runs on Zettai, Mugen 1, Mugen 2 and Eigou 1 passed 14 live comparisons. The old standalone captures still produced six failures and one timeout. Fresh recordings of the same seven call numbers contained additional memory pages and passed standalone replay. These are separate recordings with different memory snapshots. Coverage comes from live comparisons, with repeat recordings counted only once per disc. Eigou 2 remains unverified for this function.
+
+Coverage is 16,464 of 32,393 pairs and 3,274 of 7,380 functions (44.36%).
+34 distinct issues remain. Of 15,929 outstanding pairs, 14,922 have
+no profile hit, 825 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+1eacfe82812dfe97d72f035a3b5b0b33653179e45b1795c3b513c8c105dabebe
+
 ## Gameplay verification wave 212
 
 Five accepted private stage replays passed 262 comparisons. Menu sequences covered Zettai 5-1, Mugen 2 2-1, Eigou 1 0-6 and Eigou 2 9-2. The movement sequence covered Eigou 1 13-6. Together they added 59 pairs and completed 24 functions across their applicable discs. Two incomplete returns on Mugen 2 and a Mugen 1 run without comparisons received no credit.

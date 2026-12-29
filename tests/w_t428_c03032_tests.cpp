@@ -6,6 +6,8 @@
 #include "ga2/data_addr_wave_t198.h"
 #include "w_t115_support.h"
 #include <cmath>
+#include "w_t181_support.h"
+#include "ga2/data_addr_wave_t105.h"
 
 
 
@@ -105,6 +107,35 @@ void project(bool guest, bool enabled, bool expire)
 }
 
 #if !GA2_FAMILY_IS(A)
+// Give the intersection a real handle pool and one model descriptor.
+void seedImpactTask()
+{
+    t181test::seedDefaultHeap();
+    constexpr uint32_t handles=0x700000u, slots=0x702000u, tags=0x702100u, freeSlots=0x702200u;
+    constexpr uint32_t root=0x960000u, owner=0x961000u, sentinel=0x962000u, bank=0x963000u;
+    constexpr uint32_t table=0x964000u, desc=0x965000u, clump=0x966000u, models=0x970000u;
+#if GA2_DISC_IS(EIGOU_1)
+    constexpr uint32_t rootWord=0x2e0bc0u, bankWord=0x2f75dcu, pools=0x734u, tbl=0x728u;
+#elif GA2_DISC_IS(MUGEN_1)
+    constexpr uint32_t rootWord=0x2d2b40u, bankWord=0x2e952cu, pools=0x670u, tbl=0x664u;
+#else
+    constexpr uint32_t rootWord=0x2d3bc0u, bankWord=0x2ea5dcu, pools=0x670u, tbl=0x664u;
+#endif
+    put32(handles+4u,slots); put32(handles+8u,slots+0x40u);
+    put32(handles+0x14u,tags); put32(handles+0x18u,tags+0x40u);
+    put32(handles+0x20u,freeSlots); put32(handles+0x24u,freeSlots);
+    put32(handles+0x28u,freeSlots+0x40u); put32(handles+0x2cu,freeSlots+0x80u);
+    for(uint32_t i=0;i<16u;++i) put32(freeSlots+4u*i,i);
+    put32(kData_Ptr_HandleTables_t105,handles);
+    put32(kData_Word_C00090_HandleTable_t131,handles);
+    put32(rootWord,root); put32(root+4u,owner); put32(owner+0x2cu,sentinel);
+    put32(sentinel,sentinel); put32(sentinel+4u,sentinel);
+    put32(bankWord,bank); put32(game+tbl,table);
+    put32(table+4u*11u,desc); put32(desc+0xcu,clump);
+    put32(game+pools+0xcu,8u); put32(game+pools+0x10u,models);
+    for(uint32_t i=0;i<7u;++i) put32(models+i*0x200u,models+(i+1u)*0x200u);
+}
+
 void hitTransfer(bool guest)
 {
     Env env;
@@ -135,7 +166,8 @@ void hitTransfer(bool guest)
     put32(game + (GA2_DISC_IS(EIGOU_1) ? 0x764u : 0x6a0u), 1u);
     if (GA2_DISC_IS(EIGOU_1)) put32(transferTarget + 0x2ccu, 1u);
     put32(object + 0x8cu, 1u);
-    put32(object + 0x90u, 0x00abcde0u); // suppress task creation after the real intersection
+    seedImpactTask();
+    put32(object + 0x90u, 0x00abcde0u); // sentinel requests a new impact task
     put32(rangeRecord + 0xcu, floatBitsOf(2.0f));
     put32(rangeRecord + 0x14u, 13u);
     put32(rangeRecord + 0x20u, 15u);
@@ -202,6 +234,11 @@ void hitTransfer(bool guest)
     GA2T_CHECK(get32(transferTarget + hpOffset) == 87u);
     GA2T_CHECK(get32(transferTarget + spentOffset) == 13u);
     GA2T_CHECK(get32(selected + receivedOffset) == 13u);
+    const uint32_t handle=get32(object+0x90u);
+    GA2T_CHECK(handle!=0x00abcde0u);
+    const uint32_t task=HandleTable_GetValue(gptr<void>(0x700000u),handle);
+    GA2T_CHECK(task && get32(task+0x30u)==handle);
+    GA2T_CHECK(task && get32(task+0x64u)==0x970000u);
     // The sphere center lies halfway along (1,-2,4). Move back one
     // radius along the unit direction to obtain the near intersection.
     const float t = 0.5f - 1.5f / std::sqrt(21.f);
