@@ -268,3 +268,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w242 | 2026-12-29 | Score Attack combat and unskipped Eigou 2 results | 0 | 146 new pairs and 54 more functions verified on every applicable disc. | 7380 | 3,843 verified on every applicable disc. 13,732 pairs remain. |
 | w243 | 2026-12-29 | Combat rendering, collision checks and Eigou 2 score displays | 0 | 90 new pairs and 27 more functions verified on every applicable disc. | 7380 | 3,870 verified on every applicable disc. 13,642 pairs remain. |
 | w244 | 2026-12-29 | Score Attack rematches and combat cleanup | 0 | 47 new pairs and 23 more functions verified on every applicable disc. | 7380 | 3,893 verified on every applicable disc. 13,595 pairs remain. |
+| w245 | 2026-12-29 | Story dispatch, movie playback and combat cleanup | 0 | 51 new pairs and 13 more functions verified on every applicable disc. | 7380 | 3,906 verified on every applicable disc. 13,544 pairs remain. |

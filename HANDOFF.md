@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 245
+
+Twelve replays on five discs passed 45,096 comparisons, including 40,311 for newly verified pairs. Eight story runs used private builds that routed selected direct tail calls through the existing dispatch table. Each matched its stock control trace and recorded inputs byte for byte. The longer Mugen 2 run completed 2,876 C05686 checks and dropped three incomplete calls. The other four runs covered Eigou 1 combat cleanup on a copied save, Mugen 1 battle 9-2 and movie playback on Mugen 2 and Eigou 1. The latter three used private boot script shortcuts. Rejected runs exposed an Eigou 1 C03751 memory mismatch, a Mugen 1 C05004 cycle mismatch and an Eigou 1 C00725 RAM trace difference. All three remain open. The stock binaries and runtime hashes matched the previous regression run of 32,156,647 checks.
+
+Coverage is 18,849 of 32,393 pairs and 3,906 of 7,380 functions (52.93%).
+38 distinct issues remain. Of 13,544 outstanding pairs, 12,381 have
+no profile hit, 984 have incomplete returns, 84 have profile hits and
+95 use host replacements. Private audit SHA-256
+463ae0dd66208c8137274bc9aeb9b8fdbafbb05c348a260776f14559f2f3d86d
+
 ## Gameplay verification wave 244
 
 Eight replays on five discs passed 122 comparisons. Eigou 2 reached results and entered another battle without a skip. Eigou 1 returned directly to the bonus menu. Zettai used a battle skip and the port settings overlay to reach the rematch. Mugen 2 also exercised the stock story on a blank card. Ten incomplete returns received no credit. Separate Mugen 1 tutorial diagnostics were excluded because enabling C00584 changed RAM snapshots despite matching local comparisons for C02613. Exact timing restored the control trace but yielded no completed checks for that routine. Runtime and executable hashes matched the preceding regression run of 32,156,647 checks.
@@ -4388,7 +4398,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3893 functions, 53.76% of bytes |
+| Verified on every applicable disc (L1) | 3906 functions, 54.23% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
