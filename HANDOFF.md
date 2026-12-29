@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 234
+
+Across all five discs, 35 live replays matched 1,772 calls. Private test scripts invoked chapter endings, moved scrolling and transition events earlier, and shortened waits to reach cleanup. Separate replays checked nested text measurement and vector destruction. These targeted tests do not cover uninterrupted endings. Runtime and native sources were unchanged, so the prior 32,156,637 passing regression checks were reused after checking build hashes.
+
+Coverage is 18,137 of 32,393 pairs and 3,713 of 7,380 functions (50.31%).
+33 distinct issues remain. Of 14,256 outstanding pairs, 13,143 have
+no profile hit, 931 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+8f5fbeb785b5e589b1bb1f370e1936aded3d7bc93086a7ae213b6888a8a60a2a
+
 ## Gameplay verification wave 233
 
 Gameplay verification passed 50% across all applicable discs. Thirty accepted runs produced 1,392 matching comparisons on the five discs. The tests exercised story choices, system menus, chapter-ending events, text parsing and drawing, and sound commands. Successive runs selected the routines called by previously checked functions. Three captures without the chapter script name in recorded guest memory were excluded, and their repeat runs supplied that evidence. Thirteen pairs without a completed comparison received no credit. The executable hashes match the build that passed 32,156,637 regression checks.
@@ -4278,7 +4288,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3699 functions, 51.93% of bytes |
+| Verified on every applicable disc (L1) | 3713 functions, 52.14% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

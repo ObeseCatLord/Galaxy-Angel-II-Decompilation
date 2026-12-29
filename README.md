@@ -12,13 +12,13 @@ A function-by-function decompilation of the three Galaxy Angel II PlayStation 2 
 
 All three gameplay batches completed.
 
-**50.12% gameplay verified** (3,699 functions on every applicable disc) · 51.93% of code bytes verified
+**50.31% gameplay verified** (3,713 functions on every applicable disc) · 52.14% of code bytes verified
 
 **71,894 directed proof checks** across 168 batches
 
 Latest proof batch · Scene, RTTI, exception and string routines (+1,600 checks)
 
-<p align="center"><a href="progress/progress-f55fff769cb0bac7.svg"><img src="progress/progress-f55fff769cb0bac7.svg" alt="Decompilation progress" width="600"></a></p>
+<p align="center"><a href="progress/progress-d6d26f7e2a683e35.svg"><img src="progress/progress-d6d26f7e2a683e35.svg" alt="Decompilation progress" width="600"></a></p>
 
 <!-- END GENERATED PROGRESS -->
 
