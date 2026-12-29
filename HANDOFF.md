@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 200
+
+Five accepted runs matched 233 comparisons for 55 new pairs. Private boot shortcuts used the original story commands for Mugen 1 battles 3-1 and 3-2 and Eigou 1 battles 1-2 and 8-1. Script round trips matched all 451 Mugen 1 and 622 Eigou 1 scripts. Eigou 2 battle 9-1 used the two-argument command from the disc test menu and reached the battle through the preparation screen. Three incomplete returns received no credit. The initial Mugen 1 battle 3-2 run exposed a mismatch in C02492 and was excluded. A fresh replay verified nine other routines. Eigou 2 battle 3-1 stalled on a missing stage table and was excluded, as was an Eigou 1 run without completed comparisons.
+
+Coverage is 15,795 of 32,393 pairs and 3,131 of 7,380 functions (42.43%).
+33 distinct issues remain. Of 16,598 outstanding pairs, 15,613 have
+no profile hit, 803 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+23fffbb6d5c888a22cdbd691888955e1331f145768dd0d12510c231a54a2223a
+
 ## Gameplay verification wave 199
 
 Four accepted battle runs matched 1,040 calls across 31 new pairs. Private boot shortcuts used commands from the original missions. Mugen 1 battles 7-1 and 6-1 added four pairs, including 205 comparisons for the two beam drawing routines. Initial runs of Mugen 1 battle 9-2 and Eigou 1 battle 10-2 exposed mismatches in C02156 on Mugen 1 and C02163 and C03032 on Eigou 1. Neither run received credit. Independent clean replays excluding those routines verified 27 pairs. Seventeen incomplete comparisons and two runs without completed comparisons added no coverage. The native source and instrumented builds are unchanged from the preceding wave.
@@ -3938,7 +3948,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3115 functions, 43.71% of bytes |
+| Verified on every applicable disc (L1) | 3131 functions, 44.02% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
