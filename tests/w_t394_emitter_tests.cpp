@@ -48,6 +48,26 @@ void emitter394(bool guest)
     env.prepare(); invoke<&C02164>(env,guest,kAddr_C02164,0.25f,gptr<void>(self));
     GA2T_CHECK(get32(entries+0x10)==floatBitsOf(0.75f));
     GA2T_CHECK(!guest || env.preserved());
+    // A rejected shot leaves the displacement and normalized direction in VF4 and VF6.
+    put32(self+max,floatBitsOf(20.f));
+    put32(self+vectorOffset+8,entries+0x18);
+    put32(matrix+0x30,floatBitsOf(2.f));
+    put32(matrix+0x20,floatBitsOf(1.f));
+    for(uint32_t kind:{4u,5u}) {
+        put32(config+4,kind);
+        for(bool tooFar:{true,false}) {
+            put32(config+0x10,floatBitsOf(tooFar?4.f:10.f));
+            put32(config+0x14,floatBitsOf(tooFar?0.f:6.f));
+            env.prepare();
+            env.ctx.vu0_vf[0]=_mm_set_ps(1.f,0.f,0.f,0.f);
+            invoke<&C02164>(env,guest,kAddr_C02164,0.25f,gptr<void>(self));
+            GA2T_CHECK(env.ctx.vu0_vf[4][0]==3.f);
+            GA2T_CHECK(env.ctx.vu0_vf[5][0]==3.f);
+            GA2T_CHECK(env.ctx.vu0_vf[6][0]>0.999f && env.ctx.vu0_vf[6][0]<1.001f);
+            GA2T_CHECK(get32(entries+0x10)==floatBitsOf(0.75f));
+            GA2T_CHECK(!guest || env.preserved());
+        }
+    }
     // Empty vectors do not read the target.
     put32(self+vectorOffset+8,entries); put32(self+targetOffset,0);
     env.prepare(); invoke<&C02164>(env,guest,kAddr_C02164,0.25f,gptr<void>(self));

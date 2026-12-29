@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 224
+
+Five replays passed 1,887 comparisons. For out-of-range shots, deferring the facing calculation preserved the displacement registers. The previously failing Mugen 1 call and all 453 sampled targeting calls now match. The three affected discs passed 168 focused checks and all five passed 32,156,557 regression checks. Separate every-call testing exposed five Eigou 2 C01103 menu navigation mismatches. Both that replay and the divergent menu route were excluded.
+
+Coverage is 16,939 of 32,393 pairs and 3,396 of 7,380 functions (46.02%).
+35 distinct issues remain. Of 15,454 outstanding pairs, 14,389 have
+no profile hit, 883 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+05a5af6d5a53120031013bdd4b0faa60a77a10d9954f840a5a7e438ddffbb805
+
 ## Gameplay verification wave 223
 
 Four replays passed 79 comparisons and closed 13 pairs. Both Extra Route returns now match all 15 sampled title calls, including seven previous mismatches. Two additional runs used a copied save with the clear flag set to exercise menu navigation. Six incomplete pairs received no credit. All 400 focused checks and 32,156,437 regression checks passed.
@@ -4178,7 +4188,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3379 functions, 47.41% of bytes |
+| Verified on every applicable disc (L1) | 3396 functions, 47.75% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

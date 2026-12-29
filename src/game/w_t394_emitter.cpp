@@ -38,7 +38,7 @@ float distanceTo(uint32_t self,uint32_t target)
     vu::setQ(distance);
     return distance-scale*load<float>(target+candidateRadius);
 }
-float facingDot(uint32_t target,uint32_t transform,uint32_t scratch)
+void prepareDirection(uint32_t target,uint32_t transform,uint32_t scratch)
 {
     auto vf4=vu::lqc2(target+0x190);
     auto vf5=vu::lqc2(transform+0x30);
@@ -54,12 +54,16 @@ float facingDot(uint32_t target,uint32_t transform,uint32_t scratch)
     auto vf6=vu::sub<vu::XYZW>(vu::reg(6),vu::reg(0),vu::reg(0));
     vf6=vu::mulq<vu::XYZ>(vf6,vf4,vu::q());
     vu::sqc2(scratch,vf6);
-    vf4=vu::lqc2(transform+0x20);
-    vf5=vu::lqc2(scratch);
+    vu::set(4,vf4); vu::set(5,vf5); vu::set(6,vf6);
+}
+float facingDot(uint32_t transform,uint32_t scratch)
+{
+    auto vf4=vu::lqc2(transform+0x20);
+    auto vf5=vu::lqc2(scratch);
     vf4=vu::mul<vu::XYZ>(vf4,vf4,vf5);
     vf4=vu::add<vu::X>(vf4,vf4,vu::bc<vu::y>(vf4));
     vf4=vu::add<vu::X>(vf4,vf4,vu::bc<vu::z>(vf4));
-    vu::set(4,vf4); vu::set(5,vf5); vu::set(6,vf6);
+    vu::set(4,vf4); vu::set(5,vf5);
     return vu::lane<vu::x>(vf4);
 }
 }
@@ -143,17 +147,21 @@ void C02164(float dt,gptr<void> self)
             }
         } else if (kind==4 || kind==5) {
             const uint32_t transform=load<uint32_t>(entry+4);
-            const float dot=facingDot(chosen,transform,frame.addr()+(kind==4?0x10:0x20));
-            ctx->f[20]=dot;
-            if (distance<=load<float>(config+0x10) && load<float>(config+0x14)<=distance &&
-                Libc_cosf(load<float>(config+8))<=dot) {
-                const float timer=load<float>(entry+0x10);
-                if (!(timer<=0.f) || !load<uint32_t>(entry+4)) {
-                    store<float>(entry+0x10,timer-dt);
-                } else {
-                    if (kind==4) Game_EmitDirectedShot_C02156(self,gptr<void>(entry),gptr<void>(config),gptr<void>(chosen));
-                    else Game_EmitDirectedObject_C02157(self,gptr<void>(entry),gptr<void>(config),gptr<void>(chosen));
-                    store<float>(entry+0x10,load<float>(entry+0x10)+load<float>(config+0xc));
+            const uint32_t scratch=frame.addr()+(kind==4?0x10:0x20);
+            prepareDirection(chosen,transform,scratch);
+            // The original checks both range limits before computing the facing dot product.
+            if (distance<=load<float>(config+0x10) && load<float>(config+0x14)<=distance) {
+                const float dot=facingDot(transform,scratch);
+                ctx->f[20]=dot;
+                if (Libc_cosf(load<float>(config+8))<=dot) {
+                    const float timer=load<float>(entry+0x10);
+                    if (!(timer<=0.f) || !load<uint32_t>(entry+4)) {
+                        store<float>(entry+0x10,timer-dt);
+                    } else {
+                        if (kind==4) Game_EmitDirectedShot_C02156(self,gptr<void>(entry),gptr<void>(config),gptr<void>(chosen));
+                        else Game_EmitDirectedObject_C02157(self,gptr<void>(entry),gptr<void>(config),gptr<void>(chosen));
+                        store<float>(entry+0x10,load<float>(entry+0x10)+load<float>(config+0xc));
+                    }
                 }
             }
         } else if (kind==6) {

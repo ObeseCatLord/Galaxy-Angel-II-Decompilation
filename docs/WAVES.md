@@ -247,3 +247,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w221 | 2026-12-29 | Settings window selection and Mugen flight | 0 | 10 new pairs and one additional function verified across applicable discs. | 7380 | 3,349 verified on every applicable disc. 15,529 pairs remain. |
 | w222 | 2026-12-29 | Battle targeting and Eigou 2 Extra Route menus | 0 | 40 new pairs and 19 more functions verified across applicable discs. | 7380 | 3,368 verified on every applicable disc. 15,489 pairs remain. |
 | w223 | 2026-12-29 | Eigou 2 title input and clear data | 0 | 13 new pairs and 11 functions closed across all applicable discs. | 7380 | 3,379 verified on every applicable disc. 15,476 pairs remain. |
+| w224 | 2026-12-29 | Mugen targeting and Eigou bonus menus | 0 | 22 new pairs and 17 functions verified on all applicable discs. | 7380 | 3,396 verified on every applicable disc. 15,454 pairs remain. |
