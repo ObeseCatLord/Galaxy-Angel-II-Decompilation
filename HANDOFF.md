@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 199
+
+Four accepted battle runs matched 1,040 calls across 31 new pairs. Private boot shortcuts used commands from the original missions. Mugen 1 battles 7-1 and 6-1 added four pairs, including 205 comparisons for the two beam drawing routines. Initial runs of Mugen 1 battle 9-2 and Eigou 1 battle 10-2 exposed mismatches in C02156 on Mugen 1 and C02163 and C03032 on Eigou 1. Neither run received credit. Independent clean replays excluding those routines verified 27 pairs. Seventeen incomplete comparisons and two runs without completed comparisons added no coverage. The native source and instrumented builds are unchanged from the preceding wave.
+
+Coverage is 15,740 of 32,393 pairs and 3,115 of 7,380 functions (42.21%).
+32 distinct issues remain. Of 16,653 outstanding pairs, 15,671 have
+no profile hit, 800 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+b36fceae046375bc98f1b75f58dcab0c6d8bf6586bd85949da41f1745cb75335
+
 ## Gameplay verification wave 198
 
 Four accepted runs produced 24 matching comparisons and seven new pairs. Copied story saves reached cache and scene event calls on Eigou 1 and a separate Mugen 1 replay matched 13 cache copies. Private battle shortcuts reached model and effect calls on Zettai and Mugen 2. The comparison control detected all 34 deliberately corrupted results. The early game loop stop on the first Mugen 1 story attempt, runs without completed comparisons and 41 incomplete pairs in accepted runs received no credit. The unchanged native build passed 32,156,049 checks.
@@ -3928,7 +3938,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3099 functions, 43.28% of bytes |
+| Verified on every applicable disc (L1) | 3115 functions, 43.71% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
