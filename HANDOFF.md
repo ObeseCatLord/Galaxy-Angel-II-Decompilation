@@ -4,6 +4,24 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 180
+
+Four clean runs passed 1,399 comparisons, adding 242 pairs and
+completing 147 functions across discs. Coverage is 14,956 of 32,393
+pairs and 2,850 of 7,380 functions (38.62%).
+
+An extended Eigou 2 route added five pairs. Private boot script
+shortcuts reached Mugen 1 mission 3-2 through its story scene and
+launched Zettai missions 7-1 and 10-4 with the game's battle commands.
+These runs verify calls during play. They do not establish normal story
+progression. Broader runs exposed three discrepancies on Mugen 1 and
+five on Zettai. Only clean replays contributed credit.
+
+34 distinct issues remain. Of 17,437 outstanding pairs, 16,385 have
+no profile hit, 869 have incomplete returns, 88 have profile hits and
+95 use host replacements. Private audit SHA-256
+2aee357bd90fc3ba9277b34954646401e1baab3a31749d41a52cee8384fa0229
+
 ## Gameplay verification wave 179
 
 Camera teardown (C01836) passed live on all five discs, including
@@ -3626,7 +3644,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2703 functions, 34.56% of bytes |
+| Verified on every applicable disc (L1) | 2850 functions, 37.91% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
