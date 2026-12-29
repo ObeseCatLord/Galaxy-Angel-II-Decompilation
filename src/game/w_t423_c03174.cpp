@@ -58,24 +58,26 @@ void move174(uint32_t self,uint32_t sp,float dt)
     ::ga2::g_env.ctx->f[20]=distance;
     record=load<uint32_t>(self+0xb8);
     const float step=(load<float>(record+0x20)*4.f)*dt;
-    if(!load<uint32_t>(record+0x54) && !(load<float>(self+0xb4)<0.f) && !(distance<step)) {
-        t213vu::normalize(self+0x70); t35vu::makeIdentity(sp+0xb0);
-        auto heading=vu::lqc2(sp+0x90),basis=vu::lqc2(self+0x70);
+    // A negative timer forces a turn only while the target is in reach.
+    const bool timedTurn = !load<uint32_t>(record+0x54) && load<float>(self+0xb4)<0.f;
+    if(timedTurn || distance<step) {
+        t213vu::normalize(sp+0xa0); t35vu::makeIdentity(sp+0xb0);
+        auto heading=vu::lqc2(sp+0x90),basis=vu::lqc2(sp+0xa0);
         auto dot=vu::mul<vu::XYZ>(heading,heading,basis);
         dot=vu::add<vu::X>(dot,dot,vu::bc<1>(dot)); dot=vu::add<vu::X>(dot,dot,vu::bc<2>(dot));
         vu::set(4,dot); vu::set(5,basis); ::ga2::setGpr128(25,vu::qmfc2(dot));
-        (void)Common_BuildAlignRotation_C00067(gptr<float>(sp+0xb0),gptr<float>(sp+0x90),gptr<float>(self+0x70),::ga2::floatFromBits(0x40490fda));
+        (void)Common_BuildAlignRotation_C00067(gptr<float>(sp+0xb0),gptr<float>(sp+0x90),gptr<float>(sp+0xa0),::ga2::floatFromBits(0x40490fda));
         t35vu::multiplyRows(self+0x70,sp+0xb0,self+0x70,4);
         record=load<uint32_t>(self+0xb8);
         if((load<float>(record+0x20)*4.f)*dt<distance)
             (void)Game_RandomRotateMatrix_C02239(::ga2::floatFromBits(0x3f860a90),::ga2::floatFromBits(0x3e32b8c1),gptr<void>(self+0x70),gptr<void>(self+0x70));
+        const uint32_t random=Rng_NextGlobal();
+        float value;
+        if(static_cast<int32_t>(random)<0) value=static_cast<float>((random>>1)|(random&1))*2.f;
+        else value=static_cast<float>(static_cast<int32_t>(random));
+        const float increment=dt*::ga2::fdivS(value*3.f,::ga2::floatFromBits(0x4effffff));
+        store<float>(self+0xb4,load<float>(self+0xb4)+increment);
     }
-    const uint32_t random=Rng_NextGlobal();
-    float value;
-    if(static_cast<int32_t>(random)<0) value=static_cast<float>((random>>1)|(random&1))*2.f;
-    else value=static_cast<float>(static_cast<int32_t>(random));
-    const float increment=dt*::ga2::fdivS(value*3.f,::ga2::floatFromBits(0x4effffff));
-    store<float>(self+0xb4,load<float>(self+0xb4)+increment);
     record=load<uint32_t>(self+0xb8);
     ::ga2::store128(self+0xa0,::ga2::load128(record));
     Game_SetMatrixWithParent(gptr<void>(load<uint32_t>(self+0xb0)),gptr<void>(self+0x70),0.f);
@@ -83,7 +85,7 @@ void move174(uint32_t self,uint32_t sp,float dt)
 }
 // orig mugen-1 0x1df5e8, eigou-1 0x1e70e8, eigou-2 0x1e0180; cluster C03174
 // Advance the recorded shot, probe its path and retire it at impact or expiry.
-// UNVERIFIED: hit, random rotation and expiry paths require original comparison.
+// Live coverage is sampled. Hit and expiry paths still need dedicated cases.
 void C03174(gptr<void> self,float dt)
 {
     ::ga2::GuestFrame frame(0x140);

@@ -4,6 +4,24 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 181
+
+Recorded projectile updates (C03174) passed 61 sampled calls across
+Mugen 1 and both Eigou discs. The Mugen 1 run used the private 3-2
+story shortcut. Coverage is 14,959 of 32,393 pairs and 2,851 of 7,380
+functions (38.63%).
+
+The original only advances the random timer during a turn. It also
+aligns the shot with the direction to the target. Correcting the timer
+alone passed the first 24 saved failures but failed live comparisons.
+The final change passed all 46 saved cases, 126 focused checks and
+32,155,465 suite checks. The intermediate runs earned no credit.
+
+31 distinct issues remain. Of 17,434 outstanding pairs, 16,382 have
+no profile hit, 869 have incomplete returns, 88 have profile hits and
+95 use host replacements. Private audit SHA-256
+e42a081738e89e227f2bd5a7d05ee356182a7e598d61d0a995005efcab52a7b3
+
 ## Gameplay verification wave 180
 
 Four clean runs passed 1,399 comparisons, adding 242 pairs and
@@ -3644,7 +3662,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2850 functions, 37.91% of bytes |
+| Verified on every applicable disc (L1) | 2851 functions, 37.97% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
