@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 204
+
+Six clean runs matched 248 calls across 123 new pairs. Private scripts launched battle stages selected from the archives. Fresh replays excluded C02622 and C03168 on Eigou 1 and the camera callback C02707 on both Zettai and Mugen 2 after the initial runs showed mismatches. No results from those initial runs were counted. Mugen 1 stage 1-4 and Zettai stage 5-1 added no coverage.
+
+Coverage is 16,173 of 32,393 pairs and 3,196 of 7,380 functions (43.31%).
+44 distinct issues remain. Of 16,220 outstanding pairs, 15,230 have
+no profile hit, 808 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+af9e27f84dd198d9cb8919ff3e6aca8341d02cf20192d7dcb3107e64649e1cb3
+
 ## Gameplay verification wave 203
 
 Nine clean battle runs matched 1,638 calls across 158 new pairs. Private launch scripts selected stage numbers from the disc archives. These shortcuts do not establish natural story progression. Independent replays of Mugen 1 stages 1-6 and 10-1 verified 109 pairs after excluding runs with discrepancies in C02622, C02374 and C03032. Neither two-argument Eigou 2 stage 3-6 attempt returned from the streaming scene. The original three-argument story command reached battle without recording a new match. All three Eigou 2 runs were excluded.
@@ -3978,7 +3988,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3168 functions, 44.83% of bytes |
+| Verified on every applicable disc (L1) | 3196 functions, 45.03% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
