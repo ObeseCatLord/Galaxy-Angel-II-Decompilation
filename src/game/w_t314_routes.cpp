@@ -1,5 +1,6 @@
 // Wave 76: indexed navigation records and their links.
 #include "ga2gen.h"
+#include "ga2/vu0.h"
 #include "common/w_t114_frame.h"
 #include "ga2/data_addr_wave_t314.h"
 #include "ga2/types/CIdxRead.h"
@@ -189,10 +190,18 @@ uint32_t C03889(gptr<void> self,gptr<const char> path)
         for(int32_t j=0;j<n;++j)
         {
             const uint32_t b=load<uint32_t>(a+0x30u+4u*j);
-            const float x=load<float>(a+0x10u)-load<float>(b+0x10u);
-            const float y=load<float>(a+0x14u)-load<float>(b+0x14u);
-            const float z=load<float>(a+0x18u)-load<float>(b+0x18u);
-            store<float>(a+0x44u+4u*j,std::sqrt((x*x+y*y)+z*z));
+            // The last link leaves its distance in VU0 Q, even after the reader closes.
+            namespace vu=::ga2::vu0;
+            const auto vf4=vu::lqc2(a+0x10u);
+            auto vf5=vu::lqc2(b+0x10u);
+            vf5=vu::sub<vu::XYZ>(vf5,vf4,vf5);
+            vf5=vu::mul<vu::XYZ>(vf5,vf5,vf5);
+            vf5=vu::add<vu::X>(vf5,vf5,vu::bc<1>(vf5));
+            vf5=vu::add<vu::X>(vf5,vf5,vu::bc<2>(vf5));
+            vu::set(4,vf4);
+            vu::set(5,vf5);
+            vu::setQ(vu::sqrt(vu::lane<vu::x>(vf5)));
+            store<float>(a+0x44u+4u*j,vu::q());
         }
     }
     CIdxRead_Delete_C00251(gptr<void>(reader),2);

@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 231
+
+The rebuilt executables passed 32,156,637 regression checks. The route loader now preserves the PS2 vector registers used to calculate link distances. All five discs passed live comparisons. The Mugen 2 replay matched the earlier failing case's final link vectors and Q transition from zero to 20. Seven accepted runs produced 26 matching comparisons, including navigation on Mugen 1 and Eigou 2. The Eigou 2 navigation check ended before the scene transition. Runs that requested missing scenes were excluded.
+
+Coverage is 17,810 of 32,393 pairs and 3,635 of 7,380 functions (49.25%).
+33 distinct issues remain. Of 14,583 outstanding pairs, 13,485 have
+no profile hit, 916 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+c77235a265a53bec71a51675332072322dac2fc7202ce5998d86fc992ebf60b5
+
 ## Gameplay verification wave 230
 
 The rebuilt executables passed 32,156,627 regression checks. All five discs passed focused original-code tests and live ship-map comparisons for C03940. The update now reads the page flags for each disc layout, uses the packed entry fields and sends group changes to the interface panel. Replaying the original Eigou 2 failure with the same selection and input cleared its mismatch. Five reviewed runs produced 977 matching comparisons. C03930 did not return within the Eigou 2 capture and received no credit.
@@ -4248,7 +4258,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3633 functions, 50.97% of bytes |
+| Verified on every applicable disc (L1) | 3635 functions, 51.07% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

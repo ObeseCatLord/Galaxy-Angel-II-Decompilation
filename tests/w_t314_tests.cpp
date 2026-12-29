@@ -1,5 +1,6 @@
 // t314: background clump selection and reader reset.
 #include "ga2gen.h"
+#include "ga2/vu0.h"
 #include "ga2/data_addr_wave_t314.h"
 #include "ga2/data_addr_n5_b.h"
 #include "ga2/data_addr_wave_t37.h"
@@ -231,6 +232,7 @@ namespace tests
                             GA2T_CHECK(get32(records+0xc0u+0x2cu)==1u);
                             GA2T_CHECK(get32(records+0xc0u+0x30u)==records+0x60u);
                             GA2T_CHECK(::ga2::load<float>(records+0xc0u+0x44u)==20.0f);
+                            GA2T_CHECK(::ga2::vu0::q()==20.0f);
                             GA2T_CHECK(get32(records+0x120u+0x2cu)==0u);
                         }
                     }
