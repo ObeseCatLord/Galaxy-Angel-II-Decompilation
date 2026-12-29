@@ -4,6 +4,22 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 173
+
+C02738 now uses the first callback for part 1. The two-part test
+exposed the shifted lookup on all five discs. The fix passed 358
+focused checks, comparisons against all five originals and the full
+32,155,385 checks. Offline fixtures require live guest code. Replaying
+the two prebattle saves passed the previously failing calls on Zettai
+and Mugen 2. The other three discs still need live coverage.
+
+13,973 of 32,393 pairs passed. The all-disc count remains 2,557 of
+7,380 (34.65%). Fourteen pairs have diagnostic issues, including
+Eigou 1 C01663. Of 18,420 remaining pairs, 17,329 have no profile hit,
+877 have incomplete returns, 119 have profile hits and 95 are host
+replacements. Private audit SHA-256
+793f9754e4d4b1d92dd407f1e43c233bcfb595eb500e43e1ee8aa0805f4ba7a4
+
 ## Gameplay verification wave 172
 
 Seven clean runs on five discs passed 1,174 comparisons. After removing

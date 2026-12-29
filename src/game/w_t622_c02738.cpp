@@ -12,7 +12,7 @@ namespace
 constexpr uint32_t kGameSlot622[5] = {
     0x002cca6cu, 0x002e8fbcu, 0x002ce58cu, 0x002f7070u, 0x002ea06cu};
 constexpr uint32_t kManagerOffset622[5] = {0x458u, 0x460u, 0x458u, 0x500u, 0x460u};
-constexpr uint32_t kCallbackTable622[5] = {
+constexpr uint32_t kFirstCallback622[5] = {
     0x002cd5e4u, 0x002e9ae4u, 0x002cf104u, 0x002f7b94u, 0x002eab94u};
 constexpr uint32_t kAfterGetFirst622[5] = {
     0x001ac160u, 0u, 0x001adc00u, 0u, 0u};
@@ -83,7 +83,8 @@ void C02738(gptr<void> self, gptr<const char> path)
 
         for (int32_t index = 1; index < 3; ++index)
         {
-            const uint32_t tableSlot = kCallbackTable622[d] + static_cast<uint32_t>(index) * 4u;
+            // Part IDs start at one. The table address already points to the first callback.
+            const uint32_t tableSlot = kFirstCallback622[d] + static_cast<uint32_t>(index - 1) * 4u;
             if (load<uint32_t>(tableSlot) == 0u)
                 continue;
 

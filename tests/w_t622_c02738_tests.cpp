@@ -36,6 +36,9 @@ constexpr uint32_t kEntry622[5] = {0x001ac118u,0x001bb870u,0x001adbb8u,0x001c12d
 constexpr unsigned d622 = GA2_DISC;
 constexpr uint32_t kCallbacks622[5] = {0x11111111u,0u,0x22222222u,0x33333333u,0u};
 
+constexpr uint32_t kParts622 = 0x009b2000u;
+constexpr uint32_t kReserved622[5] = {0x002da2d8u, 0x002f6ae8u, 0x002dbe58u, 0x00304d68u, 0x002f7be8u};
+
 void setup622(Env &e, bool supported)
 {
     clearArena();
@@ -67,7 +70,19 @@ void setup622(Env &e, bool supported)
     put32(kHeader622 + 4u, 1u);
     put32(kEntryData622, kHeader622 + 0x80u);
     std::memcpy(mem(kHeader622 + 0x80u), "folder/file.bin", 16u);
-    put32(kEntryData622 + 8u, 65u);
+    put32(kEntryData622 + 8u, 0xb0u);
+    // Reserved records retain their existing part pointers during C00535.
+    std::memcpy(mem(kReserved622[d622]), "RESERVE", 8u);
+    std::memset(mem(kData622), 0, 0xb0u);
+    put32(kData622 + 0x14u, 2u);
+    for (uint32_t i = 0; i < 2u; ++i) {
+        const uint32_t record = kData622 + 0x18u + i * 0x40u;
+        std::memcpy(mem(record), "RESERVE", 8u);
+        put32(record + 0x20u, 0xffffffffu);
+        put32(record + 0x2cu, i + 1u);
+        put32(kArray622 + i * 4u, kParts622 + i * 0x100u);
+    }
+    std::memset(mem(kParts622), 0, 0x200u);
 
     put32(kGameSlot622[d622], kGame622);
     put32(kGame622 + kManagerOffset622[d622], kManager622);
@@ -101,6 +116,10 @@ void openedCallbackTable622(bool guest, bool supported)
     GA2T_CHECK(get32(kItems622) == object);
     GA2T_CHECK(get32(kSelf622 + 0x70u) == 0u);
     if (supported) {
+        GA2T_CHECK(get32(kParts622 + 0x78u) == kCallbacks622[0]);
+        GA2T_CHECK(get32(kParts622 + 0x7cu) == kSelf622);
+        GA2T_CHECK(get32(kParts622 + 0x178u) == 0u);
+        GA2T_CHECK(get32(kParts622 + 0x17cu) == 0u);
         GA2T_CHECK(get32(kNode622 + 8u) == 4u);
         GA2T_CHECK((get32(kNode622 + 0x10u) & 0x20000800u) == 0x20000800u);
     }
