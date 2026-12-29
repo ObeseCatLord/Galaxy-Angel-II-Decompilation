@@ -4,6 +4,22 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 175
+
+Six clean runs on five discs passed 539 comparisons. Adding 150 seconds
+of inputs per route and checking nested calls on Eigou 1 verified 185
+new pairs. Coverage is 14,459 of 32,393 pairs and 2,624 of 7,380
+functions across all applicable discs (35.56%). Twenty more functions
+passed on every required disc. Game and runtime code are unchanged.
+
+Eigou 1 reached scene 6 after battle. C01642, C01703 and C04971
+failed and remain open. The two clean Eigou 1 runs verified 68 and
+64 pairs respectively. There are 25 distinct diagnostic issues.
+Of 17,934 remaining pairs, 16,862 have no profile hit, 858 have
+incomplete returns, 119 have profile hits and 95 use host replacements.
+Private audit SHA-256
+2bdaae94facb0a6cd3140ee325524fb7cc918ab12674f2d55b7e89e324e8e311
+
 ## Gameplay verification wave 174
 
 Ten clean live runs on five discs passed 4,973 comparisons. Extending
@@ -3540,7 +3556,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2604 functions, 33.11% of bytes |
+| Verified on every applicable disc (L1) | 2624 functions, 33.39% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
