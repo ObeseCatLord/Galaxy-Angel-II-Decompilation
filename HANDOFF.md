@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 198
+
+Four accepted runs produced 24 matching comparisons and seven new pairs. Copied story saves reached cache and scene event calls on Eigou 1 and a separate Mugen 1 replay matched 13 cache copies. Private battle shortcuts reached model and effect calls on Zettai and Mugen 2. The comparison control detected all 34 deliberately corrupted results. The early game loop stop on the first Mugen 1 story attempt, runs without completed comparisons and 41 incomplete pairs in accepted runs received no credit. The unchanged native build passed 32,156,049 checks.
+
+Coverage is 15,709 of 32,393 pairs and 3,099 of 7,380 functions (41.99%).
+29 distinct issues remain. Of 16,684 outstanding pairs, 15,700 have
+no profile hit, 802 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+0286842818098b2c0102e05be1f587daa328f342a29242db7076cb8516a49a87
+
 ## Gameplay verification wave 197
 
 The model collection routines now use the global game object for the status and model pools while keeping the scene drawing list separate. Tests with distinct objects reproduced the defect before repair. All 664 focused checks passed both natively and against the original across five discs, and the full suite passed 32,156,049 checks. The private Eigou 1 battle shortcut reproduced the original failure and then passed with identical input and state traces after repair. Two Mugen 2 prebattle save runs reached the constructor and matched four calls in total. Three accepted runs yielded 673 completed comparisons, including five for the two newly covered pairs. The shorter isolated attempt with no calls, standalone fixtures requiring live dependencies and 13 incomplete comparisons received no new credit.
@@ -3918,7 +3928,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3095 functions, 43.20% of bytes |
+| Verified on every applicable disc (L1) | 3099 functions, 43.28% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
