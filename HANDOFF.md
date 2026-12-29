@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 220
+
+Eleven private replays passed 363 comparisons. Switching to the sound panel reached C01075 on all five discs. A dedicated Eigou 1 tutorial replay passed 67 checks. Two separate Eigou 2 diagnostics stopped advancing at the same settings transition. The isolated initializers had no completed comparisons and remain open.
+
+Coverage is 16,854 of 32,393 pairs and 3,348 of 7,380 functions (45.37%).
+34 distinct issues remain. Of 15,539 outstanding pairs, 14,483 have
+no profile hit, 874 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+903e5c3b28092844edcdf41bd9f3e946f5ffb40d6db92c9e5d51880ce851eb39
+
 ## Gameplay verification wave 219
 
 Twelve private replays on Zettai, Mugen 1, Mugen 2 and Eigou 1 passed 212 comparisons. Repeating the same input with the original parent routines exposed the page destructors and scene cleanup calls. The runs added 50 pairs and completed five functions across all applicable discs. Thirteen incomplete pairs received no credit. A separate Eigou 2 settings replay produced no completed comparisons and was excluded.
@@ -4138,7 +4148,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3316 functions, 46.71% of bytes |
+| Verified on every applicable disc (L1) | 3348 functions, 46.99% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
