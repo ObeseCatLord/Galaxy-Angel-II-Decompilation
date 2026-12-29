@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 227
+
+59 controlled gameplay replays across five discs produced 6,815 matching comparisons. Private test routes used commands and arguments from each disc’s story and test scripts to exercise particles, screen effects, character placement, overlays and background models. Repeated runs isolated nested calls. Only complete matching returns received credit. Eleven attempted pairs remain unverified. The native code and runtime were unchanged.
+
+Coverage is 17,361 of 32,393 pairs and 3,526 of 7,380 functions (47.78%).
+34 distinct issues remain. Of 15,032 outstanding pairs, 13,950 have
+no profile hit, 900 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+da5666aaf09d9f05498205b1f796e0abd3cd6ab5c5242e8eb614f31545d261bc
+
 ## Gameplay verification wave 226
 
 Eighteen replays on all five discs passed 3,711 comparisons. Copied saves with recalculated checksums enabled gallery selection, image switching, chapter selection and score screens. Repeating paths with previously covered functions disabled exposed nested calls. Three incomplete pairs and two runs without comparisons received no credit. The executable and runtime hashes matched the previous five-disc regression run.
@@ -4208,7 +4218,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3441 functions, 48.60% of bytes |
+| Verified on every applicable disc (L1) | 3526 functions, 49.52% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
