@@ -207,3 +207,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w181 | 2026-12-29 | Projectile turning and timer updates | 0 | 61 live comparisons passed on Mugen 1 and both Eigou discs. | 7380 | 2,851 verified on every applicable disc. 17,434 pairs remain. |
 | w182 | 2026-12-29 | Nested effect animation frame counts | 0 | 151 live comparisons passed on Mugen 1 and both Eigou discs. | 7380 | 2,852 verified on every applicable disc. 17,431 pairs remain. |
 | w183 | 2026-12-29 | Later combat missions on three discs | 0 | 3,226 comparisons passed and 93 new pairs verified. | 7380 | 2,917 verified on every applicable disc. 17,338 pairs remain. |
+| w184 | 2026-12-29 | Five combat missions on three discs | 0 | 2,464 comparisons passed and 89 new pairs verified. | 7380 | 2,962 verified on every applicable disc. 17,249 pairs remain. |
