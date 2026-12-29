@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 246
+
+Seven replays across four discs passed 11,538 comparisons. Two pairs of Zettai history runs matched while opening and scrolling on a copied save. Private dispatch builds matched their stock controls in Eigou 1 and Eigou 2 battles reached by script shortcuts and in Mugen 1 Score Attack on a copied save. Two incomplete calls received no credit. Excluded diagnostics exposed a Zettai history transition timing mismatch, one Mugen 1 battle RAM difference, and an Eigou 1 save thumbnail difference against two identical stock controls. The menu-only control matched without saving. The stock binary and runtime hashes matched the previous regression run of 32,156,647 checks.
+
+Coverage is 18,863 of 32,393 pairs and 3,917 of 7,380 functions (53.08%).
+41 distinct issues remain. Of 13,530 outstanding pairs, 12,369 have
+no profile hit, 982 have incomplete returns, 84 have profile hits and
+95 use host replacements. Private audit SHA-256
+5fa7dc90af5371f1ccb786f3abf9b20ac803bd4d320b155afea56668e39f71ba
+
 ## Gameplay verification wave 245
 
 Twelve replays on five discs passed 45,096 comparisons, including 40,311 for newly verified pairs. Eight story runs used private builds that routed selected direct tail calls through the existing dispatch table. Each matched its stock control trace and recorded inputs byte for byte. The longer Mugen 2 run completed 2,876 C05686 checks and dropped three incomplete calls. The other four runs covered Eigou 1 combat cleanup on a copied save, Mugen 1 battle 9-2 and movie playback on Mugen 2 and Eigou 1. The latter three used private boot script shortcuts. Rejected runs exposed an Eigou 1 C03751 memory mismatch, a Mugen 1 C05004 cycle mismatch and an Eigou 1 C00725 RAM trace difference. All three remain open. The stock binaries and runtime hashes matched the previous regression run of 32,156,647 checks.
@@ -4398,7 +4408,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3906 functions, 54.23% of bytes |
+| Verified on every applicable disc (L1) | 3917 functions, 54.49% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
