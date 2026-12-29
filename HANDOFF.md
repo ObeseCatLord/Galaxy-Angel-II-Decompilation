@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 232
+
+Eight live replays across all five discs produced 379 matching comparisons. The tests exercised ship-map navigation, floor changes and choice menus. An alternate destination covered map object construction, texture lookup and updates on Mugen 2 and Eigou 1. C03912 did not complete a comparison on either disc and received no credit. The executable hashes match the preceding build that passed 32,156,637 regression checks.
+
+Coverage is 17,846 of 32,393 pairs and 3,646 of 7,380 functions (49.40%).
+33 distinct issues remain. Of 14,547 outstanding pairs, 13,447 have
+no profile hit, 918 have incomplete returns, 87 have profile hits and
+95 use host replacements. Private audit SHA-256
+6a64c1d1a8214ca68721c5edadb631b58ef6a7a667906948d1c6eba657a0fefa
+
 ## Gameplay verification wave 231
 
 The rebuilt executables passed 32,156,637 regression checks. The route loader now preserves the PS2 vector registers used to calculate link distances. All five discs passed live comparisons. The Mugen 2 replay matched the earlier failing case's final link vectors and Q transition from zero to 20. Seven accepted runs produced 26 matching comparisons, including navigation on Mugen 1 and Eigou 2. The Eigou 2 navigation check ended before the scene transition. Runs that requested missing scenes were excluded.
@@ -4258,7 +4268,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3635 functions, 51.07% of bytes |
+| Verified on every applicable disc (L1) | 3646 functions, 51.36% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
