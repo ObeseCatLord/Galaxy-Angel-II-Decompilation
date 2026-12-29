@@ -199,3 +199,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w173 | 2026-12-28 | C02738 callback indexing | 0 | Corrected and verified two previously failing battle calls on Zettai and Mugen 2. | 7380 | 2,557 verified on every applicable disc. 18,420 pairs remain. |
 | w174 | 2026-12-28 | Extended combat inputs and nested calls on five discs | 0 | 4,973 comparisons passed and 301 new pairs verified. | 7380 | 2,604 verified on every applicable disc. 18,119 pairs remain. |
 | w175 | 2026-12-28 | Extended five-disc routes and Eigou 1 battle exit | 0 | 539 comparisons passed and 185 new pairs verified. | 7380 | 2,624 verified on every applicable disc. 17,934 pairs remain. |
+| w176 | 2026-12-28 | Battle exits, controller initialization and disc reads | 0 | 143 comparisons passed and 79 new pairs verified. | 7380 | 2,637 verified on every applicable disc. 17,855 pairs remain. |

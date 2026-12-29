@@ -4,6 +4,21 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 176
+
+Ten clean runs passed 143 comparisons on five discs. Battle exits,
+controller initialization and disc reads added 79 pairs for 14,538
+of 32,393. Thirteen more functions passed on every applicable disc,
+bringing coverage to 2,637 of 7,380 (35.73%).
+
+Mugen 2 C01642 and Eigou 1 C01836 remain open. Separate diagnostic
+runs found unhandled IPU interrupts during decoder calls. No diagnostic
+runs or dropped comparisons earned credit. There are 27 distinct
+issues. Of 17,855 remaining pairs, 16,785 have no profile hit, 863 have
+incomplete returns, 112 have profile hits and 95 use host replacements.
+Private audit SHA-256
+9555d71d1316db705af17fe34aed82ca65943e030ce20f54a7a8697d2138c6a3
+
 ## Gameplay verification wave 175
 
 Six clean runs on five discs passed 539 comparisons. Adding 150 seconds
@@ -3556,7 +3571,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 2624 functions, 33.39% of bytes |
+| Verified on every applicable disc (L1) | 2637 functions, 33.70% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
