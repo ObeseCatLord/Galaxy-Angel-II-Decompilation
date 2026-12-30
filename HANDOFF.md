@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 260
+
+Thirty paired startup and title replays verified the texture manager and its caller, graphics setup, DMA sends, queued graphics lists and display flips. The private verifier followed terminal callbacks and checked the GS finish interrupt in the enclosing initialization call. It attributed handler-free graphics transfer notifications only to the corresponding recorded channel start. For the VIF1 transfers it checked that the same interrupt stayed queued across each comparison. All accepted recordings and state traces matched the stock controls. Six Zettai negative controls detected 905 altered returns or saved registers. Short trials with too few recorded inputs and the separate display-system initialization probe were excluded.
+
+Coverage is 19,049 of 32,393 pairs and 3,957 of 7,380 functions (53.62%).
+42 distinct issues remain. Of 13,344 outstanding pairs, 12,358 have
+no profile hit, 826 have incomplete returns, 65 have profile hits and
+95 use host replacements. Private audit SHA-256
+0a805facda653b9d7dbec263cbfff61706e99e2b819433feafffd76137233f1c
+
 ## Gameplay verification wave 259
 
 Thirty paired startup replays checked two terminal writes per selection on each of five discs. The private verifier followed both guest callbacks, kept the parent memory comparison open across the child calls and checked the return through each selected layer. For fflush the indirect stream write had to reach its caller before recording its result. The number of suspended continuations varied by disc. The accepted runs matched stock controller recordings, state traces and terminal messages. Six Zettai negative controls detected all twelve altered return values. These checks cover the observed startup writes only. Preliminary verifier trials were excluded.
@@ -4538,7 +4548,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3951 functions, 54.86% of bytes |
+| Verified on every applicable disc (L1) | 3957 functions, 54.99% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
