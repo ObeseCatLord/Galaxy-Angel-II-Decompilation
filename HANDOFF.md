@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 292
+
+A private harness exposed the tutorial menu option on a copied unlock save and selected stage 030300 at the loading transition because Eigou 2 lacks stage 010100. The original game file and battle routines stayed unchanged. The reference and monitored runs used the same setup. All 3,600 frames of trace data, controller events and saves matched across the four runs. One sound wait and seven model color comparisons passed. The controls caught all eight injected changes. The audit excluded 31 incomplete returns, including all calls to five other functions. This verifies the completed calls on the substituted stage only. The intended tutorial battle remains unverified.
+
+Coverage is 19,642 of 32,393 pairs and 4,179 of 7,380 functions (56.63%).
+66 distinct issues are recorded. Of 12,751 outstanding pairs, 11,829 have
+no profile hit, 813 have incomplete returns, 14 have profile hits and
+95 use host replacements. Private audit SHA-256
+6ec09c702be019abd9b7d136024d5c91baec7845715d0fab601fec012cc1851c
+
 ## Gameplay verification wave 291
 
 The original Eigou 2 title handler supports the tutorial action but its menu table omits it. A private test harness changed one menu byte in memory on both sides and used an unlocked scratch card. The original boot file and tutorial code were unchanged. The 2,520-frame runs reached scene 13 through the title screen. State traces, controller inputs and save files matched. The scene initializer passed once and two scene callbacks passed 546 times each. All 1,093 negative controls detected the injected changes. A longer probe requested a missing battle stage file and received no credit. This verifies the tutorial scene only, without establishing ordinary menu access or battle completion.
@@ -4858,7 +4868,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4178 functions, 57.97% of bytes |
+| Verified on every applicable disc (L1) | 4179 functions, 58.05% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
