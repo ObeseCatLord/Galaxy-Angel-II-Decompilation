@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 298
+
+The private verifier followed two registered continuations of the original picture coding extension routine and returned through the guest dispatcher. The earlier inline return changed four Zettai state samples and earned no credit. Six accepted movie and battle introduction routes on blank scratch cards matched their reference traces and controller events in pilot, repeat and corruption runs. Zettai passed 129 calls, Mugen 1 passed 17 and 95, Mugen 2 passed 128, Eigou 1 passed 91 and Eigou 2 passed 395. Every comparison reached the original return address. Controls detected all 855 injected errors. Two additional Eigou probes with incomplete returns earned no credit.
+
+Coverage is 19,670 of 32,393 pairs and 4,185 of 7,380 functions (56.71%).
+67 distinct issues are recorded. Of 12,723 outstanding pairs, 11,815 have
+no profile hit, 802 have incomplete returns, 11 have profile hits and
+95 use host replacements. Private audit SHA-256
+f6e6c2dc7ef5f6f64716d0fb7078f5b82623427b7b25d3b2fd99b00e3f3b9dc3
+
 ## Gameplay verification wave 297
 
 An isolated startup script and blank scratch card exercised the missing-file retry loop during fleet loading through frame 2,304. Disc layer searches and stream opening each passed 190 comparisons with checkpoint and IOP holds disabled. State traces and controller events matched across the reference, pilot, repeat and corruption runs. Controls detected all 380 injected errors. One incomplete stream call was excluded. The separate movie-path probe had one incomplete return and one thread switch, so neither call earned credit. These checks cover file handling during retries only.
@@ -4918,7 +4928,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4184 functions, 58.17% of bytes |
+| Verified on every applicable disc (L1) | 4185 functions, 58.20% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
