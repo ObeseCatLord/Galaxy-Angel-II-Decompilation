@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 263
+
+Fourteen private scripted playback runs passed 101 sampled comparisons. The movie opening routine ran separately from its callees on all five discs. Three further groups on Mugen 1, Zettai and Eigou 2 checked preparation, decoder setup, sound transfer and playback. Each replay matched its stock control input recording and state trace byte for byte. The verifier compared transfer descriptors and payloads of 2,048, 3,072 or 7,168 bytes. Two samples with extra notifications were excluded and the affected function passed in separate runs. Negative controls on Mugen 1 and Zettai detected all 23 deliberate changes. Sampling every 1,009 invocations establishes agreement for those calls only.
+
+Coverage is 19,142 of 32,393 pairs and 3,976 of 7,380 functions (53.88%).
+42 distinct issues remain. Of 13,251 outstanding pairs, 12,316 have
+no profile hit, 826 have incomplete returns, 14 have profile hits and
+95 use host replacements. Private audit SHA-256
+54e24415ba6dd7a2f02a8ddd99f2b01fe17f91b14236f65ed81646d679cd3e14
+
 ## Gameplay verification wave 262
 
 Six paired replays on Mugen 2 and Eigou 1 passed 1,346 comparisons, including 1,320 reference image transfers. Private boot scripts started movie playback with sampling every 1,009 invocations. The verifier accounted for synchronous IPU and DMA notifications during recorded effects and compared sound transfer descriptors and payloads. All six input recordings and state traces matched their stock controls. One Eigou 1 sample with an extra interrupt was excluded. A separate replay checked that function. Three negative controls detected all 44 deliberately changed results.
@@ -4568,7 +4578,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3962 functions, 55.04% of bytes |
+| Verified on every applicable disc (L1) | 3976 functions, 55.31% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
