@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 256
+
+Five paired replays checked 1,062 successful memory-card calls across all discs. These included 986 sceMcGetInfo calls, 49 sceMcGetDir calls, nine sceMcChdir calls and 18 sceMcGetEntSpace calls. The verifier compared outgoing buffers, callback effects, live return registers and memory. Controller recordings and state traces matched all five controls. Two deliberate-error runs revealed that saving failure examples charged the game clock again. The corrected verifier checks that the clock stays fixed during evidence collection. It detected all 283 deliberate return errors on Zettai and preserved the reference trace. Repeated runs and the host RPC implementation received no additional credit.
+
+Coverage is 18,954 of 32,393 pairs and 3,938 of 7,380 functions (53.36%).
+42 distinct issues remain. Of 13,439 outstanding pairs, 12,358 have
+no profile hit, 902 have incomplete returns, 84 have profile hits and
+95 use host replacements. Private audit SHA-256
+3500d4857ba28a1f76ce8693e5259fe85cfe97bcd1476759a89a1f35ab162d2f
+
 ## Gameplay verification wave 255
 
 Five paired replays checked 99 completed calls across C05345, sceMcRead and sceMcClose. A private verifier tracked each parent through its RPC callback, compared the outgoing buffer and replayed the recorded effects. It checked the copied return against the live registers and memory. An initial Zettai diagnostic double-counted eight cycles on each replayed dispatch. Restricting that charge to the original dispatch removed the discrepancy. All five controller recordings and state traces matched their controls, including the extended Eigou 2 route. All 24 deliberate return corruptions were detected. These checks cover successful calls with the host RPC service. The host service itself received no credit.
@@ -4498,7 +4508,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3934 functions, 54.71% of bytes |
+| Verified on every applicable disc (L1) | 3938 functions, 54.77% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
