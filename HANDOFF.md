@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 273
+
+Across all five discs, 33 probes yielded 17 accepted replay groups. All 13,233 comparisons passed and the corruption controls detected every altered result. Private builds routed selected direct tail calls through the existing dispatch table. Every checked call in the isolated dialogue and state-clearing groups was compared, and their input recordings and full traces matched the stock controls. Speaker, character and text-formatting replays sampled every 1,009 calls. The combined selection changed RAM and timing checkpoints on all five discs and was excluded. On Zettai, the two startup calls reproduced the full discrepancy. Heap initialization charged eight extra EE cycles during the exact-charge check and remains unverified.
+
+Coverage is 19,517 of 32,393 pairs and 4,139 of 7,380 functions (56.08%).
+61 distinct issues remain. Of 12,876 outstanding pairs, 11,950 have
+no profile hit, 831 have incomplete returns, 0 have profile hits and
+95 use host replacements. Private audit SHA-256
+cba2341a750c85e299da0484eb7e2489c1b115ba7f21d05b7a6c55c3b5e44260
+
 ## Gameplay verification wave 272
 
 Across all five discs, 28 probes used private event scripts and blank scratch cards. The 20 accepted replay groups passed 79 comparisons and detected every deliberately corrupted result. Opening dialogue history after choosing answers reached text, icon and list helpers. Longer input windows let slower scenes receive the same controls. The combined Mugen 1 scene showed a guest RAM difference at vsync 1380 under both sparse and full sampling. Both combined runs were excluded. Separate full checks of the cache wrapper and material effects matched the reference trace, as did a separate file cancellation replay. Other accepted groups sampled every 1,009 calls. The combined discrepancy remains open.
@@ -4668,7 +4678,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4132 functions, 57.40% of bytes |
+| Verified on every applicable disc (L1) | 4139 functions, 57.46% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
