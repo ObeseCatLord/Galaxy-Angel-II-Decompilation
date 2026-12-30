@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 312
+
+Eight mission replays screened previously unobserved functions. Three yielded new checks across Zettai, Mugen 2 and Eigou 2. Pilot, repeat and error-control runs reproduced the same controller input and game traces on each accepted route. All ten sampled calls matched and the checker detected all ten injected errors. The builds match the tested baseline.
+
+Coverage is 19,778 of 32,393 pairs and 4,222 of 7,380 functions (57.21%).
+64 distinct issues are recorded. Of 12,615 outstanding pairs, 11,701 have
+no profile hit, 807 have incomplete returns, 12 have profile hits and
+95 use host replacements. Private audit SHA-256
+d35cce1f0926b2694c93727c2b79042b6ad243d575a33c71e04063e35372ab90
+
 ## Gameplay verification wave 311
 
 Screened seven saved-game routes and six mission replays for previously unobserved functions. Six routes produced new matches. Repeated inputs and game traces matched across the initial, repeat and deliberate corruption runs. All 22 sampled comparisons passed and all 22 deliberate errors were detected. The five builds match the tested baseline.
@@ -5058,7 +5068,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4219 functions, 58.99% of bytes |
+| Verified on every applicable disc (L1) | 4222 functions, 59.06% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
