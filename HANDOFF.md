@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 289
+
+Private movie shortcuts tested the 20 remaining profiled targets across five discs. Zettai reference display matched the stock trace and controller inputs through frame 1,920. One call completed and its corruption control failed as expected. The audit excluded 27 incomplete returns and a separate decoder thread switch. Four other pairs had only incomplete returns. The Eigou 2 sound buffer discrepancy from wave 177 reproduced on call two and again in isolated snapshot replay with the same replacement hooks. The separate Eigou 2 movie release test diverged from stock at frame 1,260 with checkpoint holding both enabled and disabled. Neither Eigou 2 result received credit.
+
+Coverage is 19,636 of 32,393 pairs and 4,174 of 7,380 functions (56.56%).
+66 distinct issues are recorded. Of 12,757 outstanding pairs, 11,832 have
+no profile hit, 815 have incomplete returns, 15 have profile hits and
+95 use host replacements. Private audit SHA-256
+7e31bc0996e795a6b79650724d907dee48cc6f1ebd5f5c0081b7be673df9855b
+
 ## Gameplay verification wave 288
 
 Seven replays matched stock state traces and controller inputs with checkpoints enabled throughout. Private mission shortcuts reached movie playback on Mugen 1 and Eigou 2 and resource loading on Mugen 1. The other runs covered heap and file cache activity on Eigou 1 and loading on Mugen 2 and Zettai. All 720 completed comparisons passed and the negative controls detected all 720 injected changes. The audit excluded 35 incomplete calls. Separate map probes had no complete returns. The Eigou 1 save test used a copied test card and diverged at frame 8,760 with both graphics configurations. Slot 01 differed in both tests, so neither received credit.
