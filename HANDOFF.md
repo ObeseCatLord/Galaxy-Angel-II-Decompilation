@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 249
+
+Fourteen stock replays passed 75 comparisons across five discs. Of 2,250 calls in these replays, 2,175 had incomplete returns and received no credit. The longer Eigou 1 story route completed nine resource load comparisons. Eigou 2 memory card stepping remained incomplete on alternate cards and a script-assisted save route. All diagnostic builds were excluded, including a stalled Eigou 2 scan. In separate voice-enabled Eigou 1 tests, all ten history calls paused during the sound RPC. Native and original replays differed at one of 167 RAM checkpoints. Paired snapshots localized the difference to four bytes below the main thread stack pointer at vsync 9,720. Voice-enabled playback remains open. The stock binary and runtime hashes matched the previous regression run of 32,156,647 checks.
+
+Coverage is 18,884 of 32,393 pairs and 3,924 of 7,380 functions (53.17%).
+42 distinct issues remain. Of 13,509 outstanding pairs, 12,366 have
+no profile hit, 964 have incomplete returns, 84 have profile hits and
+95 use host replacements. Private audit SHA-256
+421766422d3d2babbb132c95508bbab760aea666394c56b982d0ea278019f596
+
 ## Gameplay verification wave 248
 
 Two private replays passed 20 comparisons. On a copied Eigou 1 save with the voice setting disabled, C03642 returned and matched ten times. The first recorded sample confirmed the setting in guest memory. The control omitted C03642 from the comparison set and matched the full state trace and all 38 inputs. The original voice-enabled route still has incomplete returns and audible playback remains unverified. The stock binary and runtime hashes matched the previous regression run of 32,156,647 checks.
@@ -4428,7 +4438,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3919 functions, 54.52% of bytes |
+| Verified on every applicable disc (L1) | 3924 functions, 54.65% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
