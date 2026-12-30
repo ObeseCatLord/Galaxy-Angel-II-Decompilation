@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 269
+
+Sixteen probes across all five discs used private launch scripts and blank scratch cards. Four routes yielded new comparisons. The two Mugen 1 battles exercised a memory copy and a model-slot move. Screen transitions reached material lookup on Mugen 2 and Eigou 1 and background-model cleanup on Eigou 1. Sampling every 1,009 calls yielded 53 matching comparisons. Repeats matched the probe traces and controller recordings, and the corruption controls caught all 53 altered results. Three other probes reached routines with incomplete returns. Those received no credit. The model-slot move remains unverified on Eigou 2.
+
+Coverage is 19,347 of 32,393 pairs and 4,068 of 7,380 functions (55.12%).
+50 distinct issues remain. Of 13,046 outstanding pairs, 12,123 have
+no profile hit, 828 have incomplete returns, 0 have profile hits and
+95 use host replacements. Private audit SHA-256
+1568d51c810b8d81761517f968569a51ec222dae47f9bf1082cedea9164e7a46
+
 ## Gameplay verification wave 268
 
 Two MPEG reference routines now perform their 64-bit scratchpad reads through the runtime in guest instruction order. All 32,156,647 regression checks passed. Five scripted playback groups matched stock traces after the private verifier accounted for eight scheduler cycles at each resumed loop block. Two additional groups exercised volume controls on Zettai and Mugen 2. Sampling was every 1,009 calls except for the Eigou 1 image replay, which used 10,009. Negative controls detected all 25 altered results. Fourteen comparisons earned new credit. Eleven other comparisons came from two Eigou 1 routines that still diverge when sampled more frequently. These and a separate Eigou 2 interaction remain open.
@@ -4628,7 +4638,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4065 functions, 56.83% of bytes |
+| Verified on every applicable disc (L1) | 4068 functions, 56.86% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
