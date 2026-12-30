@@ -270,3 +270,4 @@ five discs; "natives" counts the functions it added, "total" the native function
 | w244 | 2026-12-29 | Score Attack rematches and combat cleanup | 0 | 47 new pairs and 23 more functions verified on every applicable disc. | 7380 | 3,893 verified on every applicable disc. 13,595 pairs remain. |
 | w245 | 2026-12-29 | Story dispatch, movie playback and combat cleanup | 0 | 51 new pairs and 13 more functions verified on every applicable disc. | 7380 | 3,906 verified on every applicable disc. 13,544 pairs remain. |
 | w246 | 2026-12-29 | Dialogue history and combat replays | 0 | 14 new pairs and 11 more functions verified on every applicable disc. | 7380 | 3,917 verified on every applicable disc. 13,530 pairs remain. |
+| w247 | 2026-12-29 | Dialogue history playback and scrolling | 0 | Three new pairs and one more function verified on every applicable disc. | 7380 | 3,918 verified on every applicable disc. 13,527 pairs remain. |
