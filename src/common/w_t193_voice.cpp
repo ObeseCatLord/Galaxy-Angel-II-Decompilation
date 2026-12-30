@@ -2,6 +2,7 @@
 #include "ga2gen.h"
 
 #include "common/w_t114_frame.h"
+#include "ga2/data_addr_wave_t185.h"
 #include "ga2/data_addr_wave_t193.h"
 #include "ga2/field.h"
 #include "runtime/ga2_abi.h"
@@ -30,7 +31,15 @@ int32_t C07269(uint64_t unusedA0, uint32_t first, uint32_t second, uint64_t unus
     ::ga2::store<uint32_t>(targets + 4u, second);
     uint64_t a3 = addressA & 0xffff0000u, t0 = addressA & 0xffff0000u; // the lui of the two tables
     const auto remote = [&](uint32_t command, uint32_t entry, uint64_t value) {
-        return sceSdRemote(1u, command, entry, value, t0, arg5, arg6, arg7);
+        const int32_t result = sceSdRemote(1u, command, entry, value, t0, arg5, arg6, arg7);
+        // Both commands use the blocking RPC path. Its outgoing a3..t3 survive the
+        // return and supply the next request's words unless the caller overwrites them.
+        a3 = kData_Buf_SdRemote_t185;
+        t0 = 0x40u;
+        arg5 = kData_Buf_SdRemote_t185;
+        arg6 = 0x10u;
+        arg7 = 0u;
+        return result;
     };
     for (uint32_t voice = 0; voice < 2u; ++voice)
     {

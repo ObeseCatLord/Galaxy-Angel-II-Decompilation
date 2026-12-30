@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 290
+
+Successive voice commands now use the argument registers left by the preceding blocking sound request. All 32,156,707 regression checks and three saved Eigou 2 calls passed, including both former failures. A private movie shortcut reached both calls live. The 1,920-frame Eigou 2 state trace and inputs matched stock, and both corruption controls failed as expected. Supplementary runs matched both calls on Mugen 1, Mugen 2 and Zettai. Both Mugen traces matched stock. On Zettai, three sound position readings differed by three units at frame 960. That difference persisted with checkpoint holding enabled. No supplementary run earned new credit.
+
+Coverage is 19,637 of 32,393 pairs and 4,175 of 7,380 functions (56.57%).
+66 distinct issues are recorded. Of 12,756 outstanding pairs, 11,832 have
+no profile hit, 815 have incomplete returns, 14 have profile hits and
+95 use host replacements. Private audit SHA-256
+69893b55f89b1c8af3b59bb3fa687c9238e62349bb4064b60b48dd5f6efc6779
+
 ## Gameplay verification wave 289
 
 Private movie shortcuts tested the 20 remaining profiled targets across five discs. Zettai reference display matched the stock trace and controller inputs through frame 1,920. One call completed and its corruption control failed as expected. The audit excluded 27 incomplete returns and a separate decoder thread switch. Four other pairs had only incomplete returns. The Eigou 2 sound buffer discrepancy from wave 177 reproduced on call two and again in isolated snapshot replay with the same replacement hooks. The separate Eigou 2 movie release test diverged from stock at frame 1,260 with checkpoint holding both enabled and disabled. Neither Eigou 2 result received credit.
@@ -4838,7 +4848,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4174 functions, 57.87% of bytes |
+| Verified on every applicable disc (L1) | 4175 functions, 57.88% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

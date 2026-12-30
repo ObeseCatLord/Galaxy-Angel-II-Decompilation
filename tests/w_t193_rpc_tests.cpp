@@ -186,6 +186,7 @@ namespace tests
 #else
         constexpr uint32_t kLui = 0x00540000u;
 #endif
+        constexpr uint32_t kBuf = kData_Buf_SdRemote_t185;
         constexpr uint32_t kDown = 0x802du, kUp = 0xa02du, kKeep = 0x55555555u;
         struct Call
         {
@@ -200,19 +201,19 @@ namespace tests
         const Case cases[]{
             // below the first, above the second; then equal to the first, below the second
             {{0x1e00u, 0x4400u, 1u, 2u, 0x2000u, 0x3000u, 3u},
-             {{0x8020u, 0x1180u, kLui, kLui}, {0x8020u, 0x1280u, kLui, kLui}, {0x8010u, 0x980u, kDown, 0u},
-              {0x8010u, 0xa80u, kUp, 0u}, {0x8020u, 0x1181u, kUp, 0u}, {0x8020u, 0x1281u, kUp, 0u},
+             {{0x8020u, 0x1180u, kLui, kLui}, {0x8020u, 0x1280u, kBuf, 0x40u}, {0x8010u, 0x980u, kDown, 0u},
+              {0x8010u, 0xa80u, kUp, 0x40u}, {0x8020u, 0x1181u, kBuf, 0x40u}, {0x8020u, 0x1281u, kBuf, 0x40u},
               {0x8010u, 0xa81u, kDown, 0u}},
              {0xf00u, 0x1000u}, {0x2200u, 0x1800u}, {1u, kKeep}, {1u, 1u}},
             // above the first, equal to the second; then equal to both
             {{0x3000u, 0x4000u, 1u, 0x2000u, 0x4000u},
-             {{0x8020u, 0x1180u, kLui, kLui}, {0x8020u, 0x1280u, kLui, kLui}, {0x8010u, 0x980u, kUp, 1u},
-              {0x8020u, 0x1181u, kUp, 1u}, {0x8020u, 0x1281u, kUp, 1u}},
+             {{0x8020u, 0x1180u, kLui, kLui}, {0x8020u, 0x1280u, kBuf, 0x40u}, {0x8010u, 0x980u, kUp, 1u},
+              {0x8020u, 0x1181u, kBuf, 0x40u}, {0x8020u, 0x1281u, kBuf, 0x40u}},
              {0x1800u, 0x1000u}, {0x2000u, 0x2000u}, {1u, kKeep}, {kKeep, kKeep}},
             // equal to both; then negative answers, compared as unsigned
             {{0x2000u, 0x4000u, 0xfffffffeu, 0xfffffffcu, 1u, 2u},
-             {{0x8020u, 0x1180u, kLui, kLui}, {0x8020u, 0x1280u, kLui, kLui}, {0x8020u, 0x1181u, kDown, 0u},
-              {0x8020u, 0x1281u, kDown, 0u}, {0x8010u, 0x981u, kUp, 1u}, {0x8010u, 0xa81u, kUp, 1u}},
+             {{0x8020u, 0x1180u, kLui, kLui}, {0x8020u, 0x1280u, kBuf, 0x40u}, {0x8020u, 0x1181u, kDown, 0u},
+              {0x8020u, 0x1281u, kBuf, 0x40u}, {0x8010u, 0x981u, kUp, 1u}, {0x8010u, 0xa81u, kUp, 0x40u}},
              {0x1000u, 0xffffffffu}, {0x2000u, 0xfffffffeu}, {kKeep, 1u}, {kKeep, 1u}},
         };
         for (const Case &c : cases)
@@ -239,7 +240,9 @@ namespace tests
             {
                 const Call &call = c.calls[i];
                 GA2T_CHECK(function193(i) == call.function);
-                GA2T_CHECK(sent[i] == (Sent193{call.entry, call.value, call.t0, 0xa5u, 0xa6u, 0xa7u}));
+                const Sent193 expected = i == 0 ? Sent193{call.entry, call.value, call.t0, 0xa5u, 0xa6u, 0xa7u}
+                                                : Sent193{call.entry, call.value, call.t0, kBuf, 0x10u, 0u};
+                GA2T_CHECK(sent[i] == expected);
             }
             GA2T_CHECK(get32(kData_Arr_VoiceTarget_t193) == 0x1000u && get32(kData_Arr_VoiceTarget_t193 + 4u) == 0x2000u);
             for (uint32_t i = 0; i < 2u; ++i)
