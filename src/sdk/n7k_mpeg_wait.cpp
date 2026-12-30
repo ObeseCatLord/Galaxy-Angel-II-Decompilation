@@ -6,6 +6,7 @@
 #include "ga2gen.h"
 
 #include "ga2/field.h"
+#include "common/w_t114_frame.h"
 
 GA2_BEGIN_DISC_NS
 using ::ga2::field;
@@ -54,6 +55,12 @@ int32_t _sceMpegDispatchMpegCbNodata(gptr<void> mpeg)
 // way out. Result: the last IPU_CMD value (all of v0).
 uint64_t _sceMpegWaitIpuIdle64(gptr<void> dec)
 {
+    // The no-data callback receives a pointer into the guest stack below this frame.
+    ::ga2::GuestFrame frame(0xa0u);
+    for (uint32_t i = 0; i < 8u; ++i)
+        w114::save(frame, 0x10u * i, w114::kS0 + i);
+    w114::save(frame, 0x80u, 30u);
+    w114::save(frame, 0x90u, w114::kRa);
     int32_t turns = 0;
     int64_t cmd = static_cast<int64_t>(load<uint64_t>(0x10002000u));
     if (cmd >= 0 || (load<uint32_t>(0x10002010u) & 0x4000u) != 0u)

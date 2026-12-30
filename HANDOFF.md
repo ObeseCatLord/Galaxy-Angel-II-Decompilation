@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 265
+
+The IPU idle wait now reserves the original 160-byte guest stack frame so the no-data callback receives its argument at the correct address. In a Mugen 1 comparison the only final RAM difference between builds was a saved return address in an unused stack slot. The rebuilt game passed 32,156,647 regression checks and 2,309 separate sampled wait comparisons. The private verifier followed four original dispatch steps to the header reader’s return on every disc. Five header replays and two broader playback runs passed 451 comparisons. All matched their same-build control traces and input recordings. Negative controls detected 447 altered results. Sampling every 1,009 invocations covers only the observed calls.
+
+Coverage is 19,248 of 32,393 pairs and 4,026 of 7,380 functions (54.55%).
+42 distinct issues remain. Of 13,145 outstanding pairs, 12,224 have
+no profile hit, 826 have incomplete returns, 0 have profile hits and
+95 use host replacements. Private audit SHA-256
+15986b98812f749cf330e4a8166b4180a196cb8d31435d562d1f046bc1875e41
+
 ## Gameplay verification wave 264
 
 Twenty scripted playback replays passed 37 sampled comparisons across five discs. Each matched its paired stock control recording and state trace byte for byte. Private instrumentation accounted for synchronous IPU and DMA notifications during recorded effects. Three Eigou 1 samples with additional command values were dropped and received credit only on separate completed runs. Three negative controls rejected all five changed results. The sample interval was 1,009 invocations. A separate header-reader diagnostic exposed a callback stack pointer discrepancy. That experiment and its candidate fix are excluded from these totals.
@@ -4588,7 +4598,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3982 functions, 55.39% of bytes |
+| Verified on every applicable disc (L1) | 4026 functions, 55.88% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
