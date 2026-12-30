@@ -208,29 +208,34 @@ namespace tests
                 checkFrame();
                 interruptsBack();
                 // success: the target's low word may be zero as long as the whole register is not
-                for (const uint64_t target : {0x2000ull, 0x0000000100000000ull, 0xfedcba9876543210ull, 0x80000000ull})
+                for (const bool armCompare : {false, true})
                 {
-                    freshWorld(true, true);
-                    setTimer(scope);
-                    const int32_t got = run(kCompare, target, kArgument);
-                    const uint32_t nextSerial = kSerial + 1u;
-                    const uint32_t generation = ((nextSerial << 1u) & 0x3feu) | 1u;
-                    const uint32_t handle = (kObj << 4u) | generation;
-                    const uint32_t expect = (kRec << 4u) | (handle & 0xfeu) | 1u;
-                    GA2T_CHECK(static_cast<uint32_t>(got) == expect);
-                    GA2T_CHECK(!guest || reg(c, 2u) == static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(expect))));
-                    // the record: popped from the list (the list now starts at the next record), counter, target, argument
-                    GA2T_CHECK(rd32(kData_Word_836500_t131) == kRecNext);
-                    GA2T_CHECK(rd32(kRec + 4u) == handle && rd32(kRec + 8u) == static_cast<uint32_t>(target) && rd32(kRec + 0xcu) == kArgument);
-                    // SetTimerHandler(handle, compare, handler, record): handler word, compare, gp, common and mode bit 1 on the counter object
-                    GA2T_CHECK(rd32(kObj + 0x28u) == kHandler && rd64(kObj + 0x20u) == kCompare);
-                    GA2T_CHECK(rd32(kObj + 0x2cu) == 0x00bb1230u && rd32(kObj + 0x30u) == kRec);
-                    // StartTimerCounter(handle): bit 0 on as well, the object joins the alarm list
-                    GA2T_CHECK(rd32(kObj + 0xcu) == 3u && rd32(kAlarmHead) == kObj);
-                    GA2T_CHECK(rd32(kState + 0x14u) == kObjNext);
-                    checkPreserved(c);
-                    checkFrame();
-                    interruptsBack();
+                    for (const uint64_t target : {0x2000ull, 0x0000000100000000ull, 0xfedcba9876543210ull, 0x80000000ull})
+                    {
+                        freshWorld(true, true);
+                        setTimer(scope);
+                        if (armCompare) wr32(kState + 0x1cu, 0xffffffffu);
+                        const int32_t got = run(kCompare, target, kArgument);
+                        const uint32_t nextSerial = kSerial + 1u;
+                        const uint32_t generation = ((nextSerial << 1u) & 0x3feu) | 1u;
+                        const uint32_t handle = (kObj << 4u) | generation;
+                        const uint32_t expect = (kRec << 4u) | (handle & 0xfeu) | 1u;
+                        GA2T_CHECK(static_cast<uint32_t>(got) == expect);
+                        GA2T_CHECK(!guest || reg(c, 2u) == static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(expect))));
+                        // the record: popped from the list (the list now starts at the next record), counter, target, argument
+                        GA2T_CHECK(rd32(kData_Word_836500_t131) == kRecNext);
+                        GA2T_CHECK(rd32(kRec + 4u) == handle && rd32(kRec + 8u) == static_cast<uint32_t>(target) && rd32(kRec + 0xcu) == kArgument);
+                        // SetTimerHandler(handle, compare, handler, record): handler word, compare, gp, common and mode bit 1 on the counter object
+                        GA2T_CHECK(rd32(kObj + 0x28u) == kHandler && rd64(kObj + 0x20u) == kCompare);
+                        GA2T_CHECK(rd32(kObj + 0x2cu) == 0x00bb1230u && rd32(kObj + 0x30u) == kRec);
+                        // StartTimerCounter(handle): bit 0 on as well, the object joins the alarm list
+                        GA2T_CHECK(rd32(kObj + 0xcu) == 3u && rd32(kAlarmHead) == kObj);
+                        GA2T_CHECK(rd32(kState + 0x14u) == kObjNext);
+                        if (armCompare) GA2T_CHECK(c.cop0_errorepc == kAddr_iStartTimerCounter + 0x94u);
+                        checkPreserved(c);
+                        checkFrame();
+                        interruptsBack();
+                    }
                 }
             }
         return counters().failures - before;

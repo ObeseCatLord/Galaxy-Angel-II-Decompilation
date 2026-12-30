@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 303
+
+The nested compare call now supplies its own return address when the timer code updates ErrorEPC. The regression test caught 80 wrong values across five discs before the change. All 5,755 focused checks and the full suite passed afterward. Two historical failures passed on replay. One alarm snapshot could not reproduce the original state and was excluded. Fresh Eigou 2 movie runs reproduced all three register mismatches before the fix. Afterward, each of three selections matched its repeated trace and controller inputs through 1,920 vertical syncs, including the corruption control. All 53 sampled comparisons passed and all 53 injected errors were detected. Incomplete returns received no credit.
+
+Coverage is 19,687 of 32,393 pairs and 4,188 of 7,380 functions (56.75%).
+61 distinct issues are recorded. Of 12,706 outstanding pairs, 11,799 have
+no profile hit, 801 have incomplete returns, 11 have profile hits and
+95 use host replacements. Private audit SHA-256
+7b30c0ade05c81cc02c3ca80f7392cf333436b1d47aa64d819157684bc6d49bd
+
 ## Gameplay verification wave 302
 
 The marked mode 3 sequence now starts its sound only when it initializes the vectors, and passes zero for the paired task flag. The new test caught six wrong flags across the three applicable discs before the fix. All 1,883 focused checks and the five-disc suite passed afterward. Two live Mugen 1 battle runs each matched 12,851 completed effect updates, with 27 incomplete calls excluded. All 12,851 injected errors were detected. The four state traces and input logs matched through 13,200 vertical syncs. A separate run supplied 96 replayable snapshots, including 24 held-out cases. Six prior failures passed on replay. One older snapshot could not reproduce its recorded state under the original game and was excluded. Sparse runs with differing traces received no credit.

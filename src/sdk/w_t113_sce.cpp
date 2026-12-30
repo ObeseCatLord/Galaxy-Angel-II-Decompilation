@@ -17,6 +17,17 @@ namespace
     using ::ga2::at;
     using namespace ::ga2t37;
 
+    // SetNextComp can tail-call SetT2, which copies its return address into
+    // ErrorEPC. A direct native caller has no guest jal to supply that address.
+    void programCompare(uint64_t now, uint32_t returnAddress)
+    {
+        auto &ra = ::ga2::g_env.ctx->r[31];
+        const __m128i saved = ra;
+        ::ga2::abi::setScalarReg(ra, returnAddress);
+        SetNextComp(now);
+        ::ga2::g_env.ctx->r[31] = saved;
+    }
+
     uint32_t currentGp() { return static_cast<uint32_t>(_mm_cvtsi128_si32(::ga2::gpr128(28))); }
 }
 
@@ -66,7 +77,7 @@ int32_t iStartTimerCounter(int64_t id)
             return 0;
         g.reg(A0, now);
         epoch = g.begin(0x8cu, kAddr_SetNextComp, 0x94u);
-        SetNextComp(now);
+        programCompare(now, kAddr_iStartTimerCounter + 0x94u);
         if (!g.resume(epoch))
             return 0;
     }
@@ -135,7 +146,7 @@ int32_t iSetTimerHandler(int64_t id, uint64_t compare, uint64_t handler, uint32_
         return 0;
     g.reg(A0, now);
     epoch = g.begin(0xccu, kAddr_SetNextComp, 0xd4u);
-    SetNextComp(now);
+    programCompare(now, kAddr_iSetTimerHandler + 0xd4u);
     if (!g.resume(epoch))
         return 0;
     g.reg(V0, 0u);
