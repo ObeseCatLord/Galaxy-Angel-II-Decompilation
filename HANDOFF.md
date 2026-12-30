@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 250
+
+Five paired replays verified 1,336 calls to C00822. A private verifier executed the separately registered return instruction on a register copy while the live game continued through the original dispatcher. The same stock game binaries and controller scripts produced identical full state traces with the regular verifier. Eigou 2 used a private script shortcut. A negative control caught all three deliberate memory differences. Earlier experiments that changed scheduling or aborted were excluded. The separate benchmark combined 13 compatible startup runs into five and reproduced all 66 previously checked calls across 16 pairs without adding duplicate credit. Historical route indexing identified 841 candidate pairs across 187 routes for follow-up. Prior hits alone receive no credit.
+
+Coverage is 18,889 of 32,393 pairs and 3,925 of 7,380 functions (53.18%).
+42 distinct issues remain. Of 13,504 outstanding pairs, 12,366 have
+no profile hit, 959 have incomplete returns, 84 have profile hits and
+95 use host replacements. Private audit SHA-256
+d2158abf0006232ac2d36083855f49dea2d4d1ca3f2edce7cf72317b882f1a9b
+
 ## Gameplay verification wave 249
 
 Fourteen stock replays passed 75 comparisons across five discs. Of 2,250 calls in these replays, 2,175 had incomplete returns and received no credit. The longer Eigou 1 story route completed nine resource load comparisons. Eigou 2 memory card stepping remained incomplete on alternate cards and a script-assisted save route. All diagnostic builds were excluded, including a stalled Eigou 2 scan. In separate voice-enabled Eigou 1 tests, all ten history calls paused during the sound RPC. Native and original replays differed at one of 167 RAM checkpoints. Paired snapshots localized the difference to four bytes below the main thread stack pointer at vsync 9,720. Voice-enabled playback remains open. The stock binary and runtime hashes matched the previous regression run of 32,156,647 checks.
@@ -4438,7 +4448,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3924 functions, 54.65% of bytes |
+| Verified on every applicable disc (L1) | 3925 functions, 54.65% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
