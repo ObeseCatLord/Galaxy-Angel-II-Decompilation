@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 282
+
+The private verifier was charging guest time twice when a native replay dispatched a host replacement. A narrow change keeps the original charge and still checks the replayed effects. With the old verifier, all 42 startup checks across Zettai and Mugen 1 failed. The corrected five-disc batch verified five heap initialization calls and 40 Mugen 1 controller writes. Each repeat matched the uninstrumented stock trace and input log through frame 1,800. Corruption controls caught all 45 changes. The combined Mugen 1 battle now matches stock with exact charging and detects all 36 corruptions. Ordinary timing still differs at frame 2,760, so that run remains excluded.
+
+Coverage is 19,585 of 32,393 pairs and 4,156 of 7,380 functions (56.31%).
+66 distinct issues remain. Of 12,808 outstanding pairs, 11,876 have
+no profile hit, 817 have incomplete returns, 20 have profile hits and
+95 use host replacements. Private audit SHA-256
+6527abc27d25cea79d9b67673220835cae0a0f3ce5efe584a77e1b7711421495
+
 ## Gameplay verification wave 281
 
 Six combat profiles across five discs led to a Mugen 1 callback that read a host result from a void display handler. Preserving the guest return register cleared 23 of 36 mismatches. With the original handler, the wrapper passed all 36 calls in two runs through frame 4,800 and matched the stock trace and inputs. The control detected all 36 corruptions. With both natives installed, the earlier tutorial route matched stock twice and caught all six corruptions. The combined battle still differed in two RAM bytes at frame 2,760. Exact timing restored the trace but reported 24 extra EE cycles on the first call. Both combined battle runs are excluded. All 32,156,677 regression checks passed.
@@ -4758,7 +4768,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4155 functions, 57.62% of bytes |
+| Verified on every applicable disc (L1) | 4156 functions, 57.63% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
