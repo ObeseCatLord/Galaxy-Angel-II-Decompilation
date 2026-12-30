@@ -29,6 +29,11 @@ uint32_t galaxyScene409()
 void C01679(uint64_t unused,int64_t mode,uint64_t key,int32_t number,uint64_t unused2,uint32_t style,uint64_t texture,uint64_t text)
 {
     (void)unused; (void)unused2;
+    // The callback wrapper forwards guest v0 even though this handler is void.
+    const auto leaveWord = [](uint32_t word) {
+        if (auto *ctx = ::ga2::g_env.ctx)
+            ::ga2::abi::setScalarReg(ctx->r[2], static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(word))));
+    };
     bool tailApply=false, tailHide=false;
     uint32_t tailObject=0;
     {
@@ -67,24 +72,28 @@ void C01679(uint64_t unused,int64_t mode,uint64_t key,int32_t number,uint64_t un
 #if GA2_FAMILY_IS(A)
                         Game_C06836(object,static_cast<int64_t>(key),0);
 #else
-                        (void)Game_SetCgVisibleIfModeMatches(object,static_cast<int64_t>(key),0);
+                        leaveWord(Game_SetCgVisibleIfModeMatches(object,static_cast<int64_t>(key),0));
 #endif
                     }
                 }
+            } else {
+                leaveWord(0u);
             }
+        } else {
+            leaveWord(mode < 2 ? 1u : 3u);
         }
     }
     if(tailApply) {
 #if GA2_FAMILY_IS(A)
-        (void)Game_ApplySavedCg_C06835(gptr<void>(tailObject),static_cast<uint32_t>(key));
+        leaveWord(Game_ApplySavedCg_C06835(gptr<void>(tailObject),static_cast<uint32_t>(key)));
 #else
-        (void)Game_ApplySavedCg_C01889(gptr<void>(tailObject),key);
+        leaveWord(Game_ApplySavedCg_C01889(gptr<void>(tailObject),key));
 #endif
     } else if(tailHide) {
 #if GA2_FAMILY_IS(A)
         Game_C06836(gptr<void>(tailObject),static_cast<int64_t>(key),0);
 #else
-        (void)Game_SetCgVisibleIfModeMatches(gptr<void>(tailObject),static_cast<int64_t>(key),0);
+        leaveWord(Game_SetCgVisibleIfModeMatches(gptr<void>(tailObject),static_cast<int64_t>(key),0));
 #endif
     }
 }

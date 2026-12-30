@@ -25,6 +25,7 @@ void display409(bool guest,int64_t mode,bool enabled)
     put32(list+0x10,first); put32(first,second); put32(first+0x90,7); put32(second+0x90,8);
     put32(first+0x6c,12); put32(first+0x7c,13); put32(second+0x6c,14); put32(second+0x7c,15);
     invoke<&C01679>(env,guest,kAddr_C01679,uint64_t(0),mode,uint64_t(7),int32_t(0),uint64_t(0),uint32_t(0),uint64_t(0),uint64_t(0));
+    GA2T_CHECK(get(env.ctx,2u)==(enabled?8u:0u));
     GA2T_CHECK(get32(first+0x6c)==(enabled?6u:12u));
     GA2T_CHECK(get32(first+0x7c)==(enabled?1u:13u));
     GA2T_CHECK(get32(second+0x6c)==14 && get32(second+0x7c)==15);

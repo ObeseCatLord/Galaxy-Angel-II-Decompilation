@@ -473,13 +473,15 @@ void Game_C06836(::ga2::gptr<void> self, int64_t selector, int64_t gate)
     const bool direct = ctx && ctx->pc == entry;
     if (!direct)
     {
+        if (ctx) set32(*ctx, 2u, 0x002d0000u); // LUI in the branch delay slot
         const uint32_t value = ::ga2::load<uint32_t>(self.addr + 0x16cu);
         if (sx32(value) == static_cast<uint64_t>(selector) || gate != 0)
         {
             const uint32_t root = ::ga2::load<uint32_t>(kData_GameObjectPtr_C02874_2cca6c);
             const uint32_t manager = Game_GetWord458(::ga2::gptr<void>(root));
             const uint32_t object = ::ga2::load<uint32_t>(self.addr + 0x160u);
-            (void)Cg_SetVisible(::ga2::gptr<void>(manager), ::ga2::gptr<void>(object), 0);
+            const uint32_t visible = Cg_SetVisible(::ga2::gptr<void>(manager), ::ga2::gptr<void>(object), 0);
+            if (ctx) set32(*ctx, 2u, visible);
         }
         return;
     }

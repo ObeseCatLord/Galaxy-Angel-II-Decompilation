@@ -49,6 +49,16 @@ uint64_t Game_CallCallbackAt144_C01824(uint64_t self, uint64_t a1, uint64_t a2, 
         return self;
     const uint32_t word = field<uint32_t>(object, 0x148u);
     store<uint32_t>(frame.addr(), word);
+    // The scene display handler has eight register arguments and no C++ result.
+    // Calling it as a nine-argument value function would read an unrelated host
+    // register. The guest wrapper forwards the v0 left by the handler instead.
+    constexpr uint32_t displayEntry[]{0x164c90u, 0x16ef40u, 0x166730u, 0x171fa0u, 0x16fa60u};
+    if (callback == displayEntry[GA2_DISC])
+    {
+        ::ga2::call<void(uint64_t, int64_t, uint64_t, int32_t, uint64_t, uint32_t, uint64_t, uint64_t)>(
+            callback, self, static_cast<int64_t>(a1), a2, static_cast<int32_t>(a3), t0, static_cast<uint32_t>(t1), t2, t3);
+        return reg(2u);
+    }
     // the ninth argument is the callee's stack slot 0, where the original leaves the word
     return ::ga2::call<uint64_t(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint32_t)>(
         callback, self, a1, a2, a3, t0, t1, t2, t3, word);

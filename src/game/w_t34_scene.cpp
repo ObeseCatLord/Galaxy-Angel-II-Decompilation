@@ -38,13 +38,21 @@ namespace
 void Game_InitListNodesWithWord90_C02537(gptr<void> self, uint64_t key)
 {
     uint32_t node = field<uint32_t>(self, 0x10);
-    if (field<uint32_t>(self, 0x188) == 0u)
+    // C01679 can return directly after the walk. Keep the last lw or
+    // initializer result visible to its indirect caller in guest v0.
+    const uint32_t selector = field<uint32_t>(self, 0x188);
+    uint64_t result = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(selector)));
+    if (selector == 0u)
     {
         while (node != 0u)
         {
             const uint64_t word = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(Game_GetWord90(gptr<void>(node)))));
+            result = word;
             if (word == key)
+            {
                 Game_InitFields6C7C(gptr<void>(node));
+                result = 6u;
+            }
             node = field<uint32_t>(gptr<void>(node), 0);
         }
     }
@@ -53,11 +61,17 @@ void Game_InitListNodesWithWord90_C02537(gptr<void> self, uint64_t key)
         while (node != 0u)
         {
             const uint64_t word = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(Game_GetWord90(gptr<void>(node)))));
+            result = word;
             if (word == key)
+            {
                 Game_InitSceneState5(gptr<void>(node));
+                result = 5u;
+            }
             node = field<uint32_t>(gptr<void>(node), 0);
         }
     }
+    if (::ga2::g_env.ctx)
+        ::ga2::abi::setScalarReg(::ga2::g_env.ctx->r[2], result);
 }
 
 // orig mugen-1 0x19a738, eigou-1 0x19fe98, eigou-2 0x19b2c0; cluster C02330

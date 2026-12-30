@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 281
+
+Six combat profiles across five discs led to a Mugen 1 callback that read a host result from a void display handler. Preserving the guest return register cleared 23 of 36 mismatches. With the original handler, the wrapper passed all 36 calls in two runs through frame 4,800 and matched the stock trace and inputs. The control detected all 36 corruptions. With both natives installed, the earlier tutorial route matched stock twice and caught all six corruptions. The combined battle still differed in two RAM bytes at frame 2,760. Exact timing restored the trace but reported 24 extra EE cycles on the first call. Both combined battle runs are excluded. All 32,156,677 regression checks passed.
+
+Coverage is 19,579 of 32,393 pairs and 4,155 of 7,380 functions (56.30%).
+67 distinct issues remain. Of 12,814 outstanding pairs, 11,882 have
+no profile hit, 817 have incomplete returns, 20 have profile hits and
+95 use host replacements. Private audit SHA-256
+c336aac2091ca4784f16404b524b1f592122a167d87766f2a6a186c6d9cfbf01
+
 ## Gameplay verification wave 280
 
 Five movie replays exposed 17 previously unprofiled function-disc pairs. Isolated Common_CallbackStart checks passed twice per disc on Mugen 1 and Eigou 2. Repeat runs matched stock traces and input recordings, and the controls detected all four corrupted results. Decoder probes lost samples to thread switches on three discs. A combined Eigou 2 probe and an Eigou 1 heap probe diverged from stock. An extended Eigou 1 replay with skip inputs produced no callback sample. These diagnostics earned no credit.
@@ -4748,7 +4758,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4154 functions, 57.62% of bytes |
+| Verified on every applicable disc (L1) | 4155 functions, 57.62% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
