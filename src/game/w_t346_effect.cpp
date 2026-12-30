@@ -160,9 +160,10 @@ void C01926(float elapsed, float distance, gptr<void> descriptor, gptr<void> obj
             if (timer<=0.f) {
                 const uint32_t counter=scratchCount346[GA2_DISC], vectors=scratchVectors346[GA2_DISC];
                 if (special) {
-                    if (!load<uint32_t>(counter))
+                    if (!load<uint32_t>(counter)) {
                         for(unsigned i=0;i<3;++i) direction346(o,vectors+16*i,d,load<uint32_t>(d+0x28));
-                    sound346(o,0x59);
+                        sound346(o,0x59);
+                    }
                 } else if (!load<uint32_t>(otherCount346[GA2_DISC])) {
                     for(unsigned i=0;i<3;++i) direction346(o,otherVectors346[GA2_DISC]+16*i,d,load<uint32_t>(d+0x28));
                 }
@@ -172,7 +173,7 @@ void C01926(float elapsed, float distance, gptr<void> descriptor, gptr<void> obj
                 store<float>(d+0xb0,count<10?elapsed:load<float>(d+0xc));
                 ctx->f[12]=0.f;
                 (void)Game_CreateModelPairTask_C03141(object,ptr346(load<uint32_t>(o+model346)),descriptor,
-                    ptr346(special?vectors:otherVectors346[GA2_DISC]),0,2,1,0,0.f);
+                    ptr346(special?vectors:otherVectors346[GA2_DISC]),0,2,special ? 0u : 1u,0,0.f);
                 queue346(o,2);
             } else store<float>(d+0xb0,timer-elapsed);
             restore(); return;

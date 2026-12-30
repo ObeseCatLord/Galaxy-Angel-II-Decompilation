@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 302
+
+The marked mode 3 sequence now starts its sound only when it initializes the vectors, and passes zero for the paired task flag. The new test caught six wrong flags across the three applicable discs before the fix. All 1,883 focused checks and the five-disc suite passed afterward. Two live Mugen 1 battle runs each matched 12,851 completed effect updates, with 27 incomplete calls excluded. All 12,851 injected errors were detected. The four state traces and input logs matched through 13,200 vertical syncs. A separate run supplied 96 replayable snapshots, including 24 held-out cases. Six prior failures passed on replay. One older snapshot could not reproduce its recorded state under the original game and was excluded. Sparse runs with differing traces received no credit.
+
+Coverage is 19,678 of 32,393 pairs and 4,188 of 7,380 functions (56.75%).
+64 distinct issues are recorded. Of 12,715 outstanding pairs, 11,812 have
+no profile hit, 797 have incomplete returns, 11 have profile hits and
+95 use host replacements. Private audit SHA-256
+3c40d11930595996c89e76bccebce6ba41ab7f28e16be53063dc3cbd9d7ef77d
+
 ## Gameplay verification wave 301
 
 Two effect types now check the unscaled distance limit. Mode 3 resets both shot counters when the target leaves range. The historical Eigou 1 failure passed on replay, along with 250 focused checks and the five-disc test suite. During the first battle, the pilot and independent repeat each matched 1,364 completed effect updates. Two incomplete calls earned no credit. The verifier caught all 1,364 injected errors. Controller inputs and state traces matched the reference through 8,340 vertical syncs in all four runs. Mugen 1 remains open because its replay diverged from the archived battle.
@@ -4958,7 +4968,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4187 functions, 58.25% of bytes |
+| Verified on every applicable disc (L1) | 4188 functions, 58.38% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

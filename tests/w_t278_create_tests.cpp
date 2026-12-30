@@ -105,6 +105,33 @@ void cases278(Env &env)
     for(bool guest : {false,true})
     {
 #if GA2_DISC_IS(MUGEN_1) || GA2_DISC_IS(EIGOU_1) || GA2_DISC_IS(EIGOU_2)
+        // Mid-sequence shots use the retained vectors and do not start a new sound.
+        for (bool marked : {false,true})
+        {
+            seed278(env);
+            constexpr uint32_t counters[]{0,0x2e954c,0,0x2f75fc,0x2ea5fc};
+            constexpr uint32_t queues[]{0,0x2d2b40,0,0x2e0bc0,0x2d3bc0};
+            constexpr uint32_t groups[]{0,0x2e9080,0,0x2f7130,0x2ea130};
+            const uint32_t count=counters[GA2_DISC]+(marked?0:4);
+            put32(count,4);
+            put32(queues[GA2_DISC],extra); put32(extra+0xc,vec);
+            put32(game+voiceCount,0);
+            put32(groups[GA2_DISC]+96,0); put32(groups[GA2_DISC]+100,0);
+            put32(owner+0x170,3); put32(owner+(GA2_DISC_IS(EIGOU_1)?0x360:0x340),matrix);
+            put32(src,2); put32(src+4,marked?0x238c:0x238d);
+            put32(src+0x14,floatBitsOf(10.f)); put32(src+0x18,0); put32(src+0x1c,0);
+            put32(src+0xb0,0);
+            invoke<&C01926>(env,guest,kAddr_C01926,0.25f,5.f,gptr<void>(src),gptr<void>(owner));
+            GA2T_CHECK(get32(count)==5 && get32(src+0xb0)==floatBitsOf(0.25f));
+            GA2T_CHECK(get32(owner+budget)==92);
+            unsigned matches=0;
+            for(uint32_t d=kHeapBlock;d+0x90u<kHeapBlock+kHeapSize;d+=4)
+                if(get32(d+0x74u)==src && get32(d+0x78u)==owner) {
+                    ++matches;
+                    GA2T_CHECK(get32(d+0x88u)==(marked?0u:1u));
+                }
+            GA2T_CHECK(matches==1);
+        }
         for(uint64_t mode : {0ull,1ull,0x100000000ull})
         {
             seed278(env);
