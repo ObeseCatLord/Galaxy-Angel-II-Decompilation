@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 304
+
+The directed shot now receives the target object as its third argument. The previous call passed the shooter's position address. The regression test caught six failures across three applicable discs. All 130 focused checks and the full five-disc suite passed after the fix. The original failing snapshot also passed. Both live comparisons matched all 60 calls and the corruption control detected all 60 injected errors. The reference, both comparisons and the control recorded identical state traces and controller inputs through 10,860 vertical syncs.
+
+Coverage is 19,688 of 32,393 pairs and 4,188 of 7,380 functions (56.75%).
+60 distinct issues are recorded. Of 12,705 outstanding pairs, 11,798 have
+no profile hit, 801 have incomplete returns, 11 have profile hits and
+95 use host replacements. Private audit SHA-256
+dc83e4feb6e1a85f9804b90bca78672b61ce7d9635003a013b3bea66d77fb104
+
 ## Gameplay verification wave 303
 
 The nested compare call now supplies its own return address when the timer code updates ErrorEPC. The regression test caught 80 wrong values across five discs before the change. All 5,755 focused checks and the full suite passed afterward. Two historical failures passed on replay. One alarm snapshot could not reproduce the original state and was excluded. Fresh Eigou 2 movie runs reproduced all three register mismatches before the fix. Afterward, each of three selections matched its repeated trace and controller inputs through 1,920 vertical syncs, including the corruption control. All 53 sampled comparisons passed and all 53 injected errors were detected. Incomplete returns received no credit.

@@ -161,7 +161,7 @@ void Game_EmitDirectedObject_C02157(gptr<void> self,gptr<void> input,gptr<void> 
  ::ga2::g_env.ctx->f[20]=0.f;
  Game_RandomDirection_C01673(load<uint32_t>(sys320[GA2_DISC]),gptr<void>(f.addr()),self,other,::ga2::cvtWS(load<float>(input.addr+0xc)));
  const uint32_t m=load<uint32_t>(input.addr+4);
- Game_NewShotObject_C03022(params,self,self.addr+0x190,gptr<void>(m),gptr<const void>(f.addr()),0.f);
+ Game_NewShotObject_C03022(params,self,other.addr,gptr<void>(m),gptr<const void>(f.addr()),0.f);
  Game_NewIndexedCloneSprite_C02404(0x2c,sx320(m),1,0,0.f,0.f,0.f);
  Game_QueueModelPair_C01837(gptr<void>(manager()),2,sx320(self.addr+0x190));
  Game_UpdateVoiceReference_C01873(gptr<void>(load<uint32_t>(params.addr+0x58)),sx320(self.addr+0x190));

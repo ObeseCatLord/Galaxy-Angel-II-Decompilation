@@ -174,6 +174,14 @@ void emissions320(bool guest) {
  invoke<&Game_EmitDirectedObject_C02157>(env,guest,kAddr_Game_EmitDirectedObject_C02157,
   gptr<void>(owner),gptr<void>(input),gptr<void>(params),gptr<void>(other));
  GA2T_CHECK(get32(kData_Word_ObjSerial_t195)>0x100 && (!guest || env.preserved()));
+ // Locate the new shot by shooter and owner, independently of heap placement.
+ uint32_t shots=0;
+ for(uint32_t p=kHeapBlock;p+0x160<=kHeapBlock+kHeapSize;p+=4) {
+  if(get32(p+0xdc)!=owner || get32(p+0xe4)!=params) continue;
+  GA2T_CHECK(get32(p+0xe0)==other);
+  ++shots;
+ }
+ GA2T_CHECK(shots==1);
 }
 }
 int runW320Functions() {
