@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 295
+
+Private startup scripts and blank scratch cards reached one completed movie release per disc. The Zettai battle load used exact cycle charging. The Eigou 2 movie route ran with checkpoint and IOP holds disabled, still sampling every call. With exact charging enabled the same inputs reproduced a RAM divergence at frame 1,260. That diagnostic received no credit. On the accepted routes the reference, pilot, repeat and corruption runs matched in state traces and controller events through 3,600 and 1,920 frames respectively. Both corruption controls detected the injected change. One incomplete return on each disc was excluded.
+
+Coverage is 19,659 of 32,393 pairs and 4,183 of 7,380 functions (56.68%).
+66 distinct issues are recorded. Of 12,734 outstanding pairs, 11,816 have
+no profile hit, 808 have incomplete returns, 15 have profile hits and
+95 use host replacements. Private audit SHA-256
+3a3884b928af1604784c12718e1e25263ea3b1f6fe7807e4fcbc15a7a2c37b13
+
 ## Gameplay verification wave 294
 
 Three battle replays used private startup script shortcuts and blank scratch cards. The reference, pilot, repeat and corruption runs matched in controller input and state traces on each route. Mugen 1 passed 280 display-state calls, 274 vector calculations and five movie checks. Mugen 2 passed 640 display-state calls and 214 vector calculations. Eigou 1 passed 274 vector calculations. The controls detected all 1,687 injected changes. The accepted runs excluded 599 incomplete picture-header calls and 460 DMA calls interrupted by thread switches. An Eigou 2 diagnostic stalled during loading and was stopped. No diagnostic run earned credit.
@@ -4888,7 +4898,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4182 functions, 58.11% of bytes |
+| Verified on every applicable disc (L1) | 4183 functions, 58.12% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
