@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 285
+
+Eight controlled replays matched the reference state traces and controller inputs. Eigou 1 ship movement passed 247 comparisons. Eigou 2 map and deck routes passed 16, including four comparisons on pairs also exercised by the other route. Mugen 2 floor changes and room selections passed 141 comparisons. Repeated hits counted only once toward coverage. All 404 deliberate corruptions were detected. These tests launched ship events directly. Eigou 2 used private test overlays with event scripts checked byte for byte against Mugen 1. The results cover the functions exercised under those conditions and do not establish normal story progression. Two earlier deck probes with missing dependencies received no credit.
+
+Coverage is 19,612 of 32,393 pairs and 4,167 of 7,380 functions (56.46%).
+69 distinct issues remain. Of 12,781 outstanding pairs, 11,851 have
+no profile hit, 815 have incomplete returns, 20 have profile hits and
+95 use host replacements. Private audit SHA-256
+6743c23b228d61da2393eb7e9fbc8c93555cfd68ea1a842b027ea31eeac81a3b
+
 ## Gameplay verification wave 284
 
 Three isolated gameplay routes matched the stock state traces and controller recordings. The Eigou 1 resource loader completed three comparisons, the Eigou 2 combat update completed 300, and two Mugen 1 deck functions completed seven. Corruption controls caught all 310 changes. Six incomplete load calls and one incomplete combat call received no credit. The longer Eigou 1 selection and isolated heap startup showed timing and memory discrepancies. Two resource loader probes on Zettai and Mugen 2 also differed from stock. These four selections remain excluded, as do Eigou 2 map and deck routes that requested scripts missing from that disc.
@@ -4788,7 +4798,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4159 functions, 57.68% of bytes |
+| Verified on every applicable disc (L1) | 4167 functions, 57.79% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
