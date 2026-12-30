@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 259
+
+Thirty paired startup replays checked two terminal writes per selection on each of five discs. The private verifier followed both guest callbacks, kept the parent memory comparison open across the child calls and checked the return through each selected layer. For fflush the indirect stream write had to reach its caller before recording its result. The number of suspended continuations varied by disc. The accepted runs matched stock controller recordings, state traces and terminal messages. Six Zettai negative controls detected all twelve altered return values. These checks cover the observed startup writes only. Preliminary verifier trials were excluded.
+
+Coverage is 19,019 of 32,393 pairs and 3,951 of 7,380 functions (53.54%).
+42 distinct issues remain. Of 13,374 outstanding pairs, 12,358 have
+no profile hit, 837 have incomplete returns, 84 have profile hits and
+95 use host replacements. Private audit SHA-256
+73813ac76a2f6983e446a7e5e12fc49d94eb1fff01c154c28279caf41231f412
+
 ## Gameplay verification wave 258
 
 Ten paired replays verified InitSystemCallTableAddress, InitAlarm, InitTLBFunctions and _InitSys on all five discs. The private verifier followed each suspended call through its guest handler and checked the final return and effects. The parent routine recorded 56 effects per disc, including five guest overrides. An initial comparison counted an unused register as a second argument to GetOsdConfigParam. Both display configuration handlers take one pointer. The corrected verifier detected a deliberate pointer change, three altered memory writes and an altered return. All accepted controller recordings and state traces matched their controls. Preliminary runs with mixed selections were excluded.
@@ -4528,7 +4538,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3945 functions, 54.81% of bytes |
+| Verified on every applicable disc (L1) | 3951 functions, 54.86% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
