@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 253
+
+Five paired startup replays verified 875 calls to Common_DmaTagInterrupt_C04572 in exact-charge mode. The verifier recorded the separate continuation's hardware store without applying it, checked the native body's effects and return link, then matched the actual live write and callback return. All controller and state traces matched the stock controls. All 87 deliberate return corruptions were detected. Separate diagnostics found that the native body leaves the program counter at its entry until the wrapper returns, and that the full stock wrapper uses the fallback 16-cycle charge. The original handler spent zero cycles internally. An isolated Zettai wrapper with the measured zero charge passed 175 comparisons and matched its control. The stock mean charge remains unchanged. This batch verifies the exact-charge path only. Eight newly reached memory-card pairs returned incompletely and received no credit.
+
+Coverage is 18,914 of 32,393 pairs and 3,930 of 7,380 functions (53.25%).
+42 distinct issues remain. Of 13,479 outstanding pairs, 12,358 have
+no profile hit, 942 have incomplete returns, 84 have profile hits and
+95 use host replacements. Private audit SHA-256
+77226a555f4d6cd095424739768fd52dada15047df954b3d20c9afdbe0870250
+
 ## Gameplay verification wave 252
 
 Ten paired startup replays verified 25 calls to Common_KCopy_C05986, Common_KCopy_C06045 and Sce_kFindAddress_C05964. The private verifier ran the original loop blocks on temporary state, checked native registers at each dispatcher boundary, and restored the original entry block's output before the live scheduler continued. On each live callback return, registers, copied bytes and loop checkpoint counts matched the temporary execution. Totals were 3,390 words copied and 188,470 taken loop back edges. Controller recordings and state traces matched the stock controls on every disc. Two negative runs detected all four deliberately altered return values. The observed searches found both addresses. Empty copies and unsuccessful searches remain outside this batch.
@@ -4468,7 +4478,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3929 functions, 54.66% of bytes |
+| Verified on every applicable disc (L1) | 3930 functions, 54.66% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
