@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 309
+
+Six blank-card mission replays verified camera updates on both Eigou discs, texture loading on Zettai and Eigou 2, and projectile creation and cleanup on Zettai. Each pilot, repeat and error control matched on state traces and controller inputs. The repeats passed 39 sampled comparisons and the controls detected all 39 injected errors. The five-disc binaries match the previously tested suite.
+
+Coverage is 19,740 of 32,393 pairs and 4,214 of 7,380 functions (57.10%).
+62 distinct issues are recorded. Of 12,653 outstanding pairs, 11,751 have
+no profile hit, 795 have incomplete returns, 12 have profile hits and
+95 use host replacements. Private audit SHA-256
+3ae9a13c227ecaf55ad30a9aafc43b06735ac14bd4e1e75336b2350c363ab30c
+
 ## Gameplay verification wave 308
 
 Six blank-card missions compared 167 completed calls in the repeat runs. Each pilot, repeat and corruption control agreed on the controller inputs and state trace. The controls detected all 167 injected errors. Axl_BeginPrimitive now has gameplay coverage on all five discs. The same four new drawing routes also checked Axl_BuildMultitexBlock on Zettai and Mugen 2. The binaries match the previous five-disc test suite.
@@ -5028,7 +5038,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4202 functions, 58.66% of bytes |
+| Verified on every applicable disc (L1) | 4214 functions, 58.85% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
