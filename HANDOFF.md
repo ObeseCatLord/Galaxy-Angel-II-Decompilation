@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 306
+
+An Eigou 1 prebattle save reached the tree cleanup and texture cache calls. The three sampled runs matched on state traces and 257 controller presses through battle entry at 22,080 vertical syncs. All 12 completed comparisons passed and the control detected 12 injected errors. The 39 incomplete returns were excluded. The Eigou 2 movie replay checked one stream state update. The reference, repeat, pilot and corruption control matched through 9,000 vertical syncs, and the injected error was detected. The executable hashes match the previous five-disc suite.
+
+Coverage is 19,692 of 32,393 pairs and 4,190 of 7,380 functions (56.78%).
+61 distinct issues are recorded. Of 12,701 outstanding pairs, 11,796 have
+no profile hit, 799 have incomplete returns, 11 have profile hits and
+95 use host replacements. Private audit SHA-256
+c8d38c48e41169d645653bc3cfa94ec5f5235455336d5f2d359d3cbd1e793deb
+
 ## Gameplay verification wave 305
 
 A successful forward-facing spawn clears the delta register before the cooldown subtraction. Preserving the full cooldown on this path fixed the recorded memory mismatch. The regression test reproduced six failures on the three applicable discs before the fix. All 690 focused checks, the full five-disc suite and the historical snapshot passed afterward. The previous broad run sampled 15 of 15,628 calls. Each focused live run checked all 15,632 calls on its own route, and the control detected all 15,632 injected errors. The reference, both comparisons and the control matched on state traces and controller inputs through 12,540 vertical syncs.
@@ -4998,7 +5008,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4188 functions, 58.38% of bytes |
+| Verified on every applicable disc (L1) | 4190 functions, 58.39% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
