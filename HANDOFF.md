@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 252
+
+Ten paired startup replays verified 25 calls to Common_KCopy_C05986, Common_KCopy_C06045 and Sce_kFindAddress_C05964. The private verifier ran the original loop blocks on temporary state, checked native registers at each dispatcher boundary, and restored the original entry block's output before the live scheduler continued. On each live callback return, registers, copied bytes and loop checkpoint counts matched the temporary execution. Totals were 3,390 words copied and 188,470 taken loop back edges. Controller recordings and state traces matched the stock controls on every disc. Two negative runs detected all four deliberately altered return values. The observed searches found both addresses. Empty copies and unsuccessful searches remain outside this batch.
+
+Coverage is 18,909 of 32,393 pairs and 3,929 of 7,380 functions (53.24%).
+42 distinct issues remain. Of 13,484 outstanding pairs, 12,366 have
+no profile hit, 939 have incomplete returns, 84 have profile hits and
+95 use host replacements. Private audit SHA-256
+6347e037edf2116f45c21cc7e3b385ec8f4348b44b66fd347ea03437dd35b81c
+
 ## Gameplay verification wave 251
 
 Five paired startup replays verified seven calls to Axl_MapPluginSelector_C04936 on the path returning 4. A private verifier recorded the original eight-cycle checkpoint, replayed its result once, compared the register state at the dispatch boundary and checked the separate return block on a register copy. The live game retained its original dispatcher passes. All five controller recordings and state traces matched their stock controls. Deliberately changing the return value to 5 produced a mismatch. The first diagnostic verifier double-charged the checkpoint and was excluded. A short input recording on Eigou 2 was repeated with earlier inputs. Other selector values remain untested by this batch.
@@ -4458,7 +4468,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3926 functions, 54.65% of bytes |
+| Verified on every applicable disc (L1) | 3929 functions, 54.66% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
