@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 278
+
+A new Eigou 1 battle replay checked 60 STSF relocations. Movie setup ran once each on Mugen 1 and Eigou 2, and the Eigou 2 startup path yielded 382 character searches. All 444 comparisons passed. Each accepted replay matched its stock state trace and recorded inputs, and the corruption controls caught all 444 altered results. The Eigou 2 startup tests cover initialization and path handling only. Three other startup probes differed from stock and one dropped all samples on thread switches. Additional profiling exposed ten previously unobserved function-disc pairs. Profile hits alone earned no verification credit.
+
+Coverage is 19,575 of 32,393 pairs and 4,153 of 7,380 functions (56.27%).
+67 distinct issues remain. Of 12,818 outstanding pairs, 11,900 have
+no profile hit, 817 have incomplete returns, 6 have profile hits and
+95 use host replacements. Private audit SHA-256
+e314a56d04f83b1a7e5b6f35a42d0489515d449f33053b97e6d528800778928b
+
 ## Gameplay verification wave 277
 
 The private verifier routed the Zettai bit update at the actual entry following its leading no-op and checked 256 calls, completing this function across five discs. Two map routes each checked 21 record comparisons at a stride of 101. Battle routes checked every file-set relocation on Zettai (65), Mugen 2 (73) and Eigou 2 (83). All 519 comparisons passed. Each accepted replay matched its stock input recording and state trace, and the corruption controls detected all altered results. Seven other probes differed from stock and received no credit. Eigou 1 file relocation remains open. Its last battle probe diverged at the same iteration with and without the checkpoint hold.
@@ -4718,7 +4728,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4151 functions, 57.61% of bytes |
+| Verified on every applicable disc (L1) | 4153 functions, 57.61% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
