@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 294
+
+Three battle replays used private startup script shortcuts and blank scratch cards. The reference, pilot, repeat and corruption runs matched in controller input and state traces on each route. Mugen 1 passed 280 display-state calls, 274 vector calculations and five movie checks. Mugen 2 passed 640 display-state calls and 214 vector calculations. Eigou 1 passed 274 vector calculations. The controls detected all 1,687 injected changes. The accepted runs excluded 599 incomplete picture-header calls and 460 DMA calls interrupted by thread switches. An Eigou 2 diagnostic stalled during loading and was stopped. No diagnostic run earned credit.
+
+Coverage is 19,657 of 32,393 pairs and 4,182 of 7,380 functions (56.67%).
+66 distinct issues are recorded. Of 12,736 outstanding pairs, 11,819 have
+no profile hit, 806 have incomplete returns, 16 have profile hits and
+95 use host replacements. Private audit SHA-256
+8be81fda32d0a88ad11e3f302dd88372412dd47e72f144dd2bfb9c4619f17722
+
 ## Gameplay verification wave 293
 
 Eight private loading replays used disc-specific startup script shortcuts and blank scratch cards. Controller events and state traces matched the corresponding reference runs. The 2,400-frame Eigou 1 file test recorded one button press during loading, identical in all four runs. Four sound bank waits passed across Zettai, Mugen 1, Mugen 2 and Eigou 1. The Eigou 1 sound check used a longer 4,800-frame route. Twelve file opens passed across Zettai, Mugen 1 and both Eigou discs. Eigou 2 also passed one formatted output call. Controls caught all 17 injected changes. The audit excluded 948 incomplete returns. A separate diagnostic traced the last incomplete return in each of 11 Eigou 2 functions to a thread pause inside the original. That probe earned no credit.
