@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 271
+
+Thirty-one probes used private event scripts and blank scratch cards across five discs. Twenty-four replay groups contributed 1,267 comparisons. All matched, and the corruption controls caught every altered result. Reordering events and checking their helpers separately reached additional sound, panel, particle and menu functions. The two Eigou menu handlers were compared on every call, 1,202 on disc 1 and 17 on disc 2. Both full traces and the separate menu lookup replays matched the replacement-only references. The two sparse menu-handler runs differed in guest RAM and were excluded. Those discrepancies remain open. Other accepted routes sampled every 1,009 calls.
+
+Coverage is 19,423 of 32,393 pairs and 4,101 of 7,380 functions (55.57%).
+54 distinct issues remain. Of 12,970 outstanding pairs, 12,044 have
+no profile hit, 831 have incomplete returns, 0 have profile hits and
+95 use host replacements. Private audit SHA-256
+152bed5c4b966ca0801a24a7b9893916ab1daf1061eefa83c31c7d0f4340d8ef
+
 ## Gameplay verification wave 270
 
 Twenty-nine probes used private launch scripts and scratch cards across all five discs. Thirteen replay groups passed 596 comparisons and caught all 596 altered results in corruption controls. These included every call in a 137-flag test and all 435 animated-bar calls across two discs. Those animated-bar runs matched reference traces with just the required host replacements. Sparse checks of that routine had transient RAM differences at seven checkpoints on Eigou 2 and two on Zettai. Both discrepancies remain open and the sparse runs were excluded. Other groups sampled every 1,009 calls. Repeating the Eigou 2 transition without the outer routine exposed six more drawing helpers. Three incomplete returns received no credit.
@@ -4648,7 +4658,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4079 functions, 56.99% of bytes |
+| Verified on every applicable disc (L1) | 4101 functions, 57.25% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
