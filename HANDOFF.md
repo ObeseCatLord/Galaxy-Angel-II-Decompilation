@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 286
+
+Five replays matched the reference state traces and controller recordings. Private effect sequences on both Mugen discs checked 240 sound command calls. The stock Mugen 1 disc-transfer menu checked 2,323 calls, and two shorter runs checked 652 nested calls separately. Corruption controls detected all 3,215 deliberate changes. Five incomplete calls received no credit, including the only call to C01435. The menu tests do not establish a successful physical disc swap. The effect sequences on Zettai and both Eigou discs produced no new checks, and the Eigou 1 startup did not reach the same menu.
+
+Coverage is 19,625 of 32,393 pairs and 4,168 of 7,380 functions (56.48%).
+69 distinct issues remain. Of 12,768 outstanding pairs, 11,837 have
+no profile hit, 816 have incomplete returns, 20 have profile hits and
+95 use host replacements. Private audit SHA-256
+6c258b9970d1166abff218fadf11ef42327e6b6497387372046e4cd94079547d
+
 ## Gameplay verification wave 285
 
 Eight controlled replays matched the reference state traces and controller inputs. Eigou 1 ship movement passed 247 comparisons. Eigou 2 map and deck routes passed 16, including four comparisons on pairs also exercised by the other route. Mugen 2 floor changes and room selections passed 141 comparisons. Repeated hits counted only once toward coverage. All 404 deliberate corruptions were detected. These tests launched ship events directly. Eigou 2 used private test overlays with event scripts checked byte for byte against Mugen 1. The results cover the functions exercised under those conditions and do not establish normal story progression. Two earlier deck probes with missing dependencies received no credit.
@@ -4798,7 +4808,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4167 functions, 57.79% of bytes |
+| Verified on every applicable disc (L1) | 4168 functions, 57.79% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
