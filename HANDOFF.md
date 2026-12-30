@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 297
+
+An isolated startup script and blank scratch card exercised the missing-file retry loop during fleet loading through frame 2,304. Disc layer searches and stream opening each passed 190 comparisons with checkpoint and IOP holds disabled. State traces and controller events matched across the reference, pilot, repeat and corruption runs. Controls detected all 380 injected errors. One incomplete stream call was excluded. The separate movie-path probe had one incomplete return and one thread switch, so neither call earned credit. These checks cover file handling during retries only.
+
+Coverage is 19,665 of 32,393 pairs and 4,184 of 7,380 functions (56.69%).
+67 distinct issues are recorded. Of 12,728 outstanding pairs, 11,816 have
+no profile hit, 806 have incomplete returns, 11 have profile hits and
+95 use host replacements. Private audit SHA-256
+9ee27560549cb656fe5f649ba8a61d2e95940fc24a7feaaec766e3e3fa38150e
+
 ## Gameplay verification wave 296
 
 Private startup scripts used blank scratch cards with checkpoint and IOP holds disabled. Movie event handling passed 16 comparisons on Mugen 1, 28 on Mugen 2 and 16 on Eigou 2 through frame 1,920. One incomplete return per disc was excluded. Eigou 2 passed 190 file searches through frame 2,304 during fleet loading. This checks startup only. State traces and controller events matched across the reference, pilot, repeat and corruption runs for each route. Controls detected all 250 injected errors. A separate grouped Mugen 2 test crashed in heap release. Neither isolated replay reproduced the crash or returned a comparable result. The issue remains open and those tests earned no credit.
