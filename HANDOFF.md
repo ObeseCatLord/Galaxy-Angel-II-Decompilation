@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 267
+
+Eighteen scripted playback groups passed 74 sampled comparisons and detected all 74 deliberately altered results. Picture and slice decoding passed on all five discs. Fifteen groups matched stock controls, including two separate Eigou 2 image checks. Three broader groups reproduced the same input recordings and state traces on repeat runs. The private boot override entered movie playback directly. Sampling was every 1,009 invocations except for the Eigou 1 slice replay, which sampled one of 7,710 calls at an interval of 10,009. Seven later samples dropped in a separate run remain unverified. Combined image checks diverged from stock on both Eigou discs. Both isolated Eigou 1 checks also diverged. Those runs and two Mugen 1 scratchpad read mismatches earned no credit.
+
+Coverage is 19,330 of 32,393 pairs and 4,061 of 7,380 functions (55.03%).
+52 distinct issues remain. Of 13,063 outstanding pairs, 12,141 have
+no profile hit, 827 have incomplete returns, 0 have profile hits and
+95 use host replacements. Private audit SHA-256
+031ec94180320a6c3136f71e6baf428c5297b06758a7f177e1919958f7707157
+
 ## Gameplay verification wave 266
 
 Eleven scripted replay groups across five discs passed 407 comparisons with sampling every 1,009 invocations. Each group reproduced its input recording and state trace with the same selection of functions. Five decoder groups also matched stock runtime controls. Negative controls detected all 407 deliberately altered results. The private boot override entered movie playback directly. Nine incomplete returns earned no credit. Separate runs exposed a missing MPEG error callback on Zettai and Mugen 2 and register differences in three Eigou 2 timer functions. All five discrepancies remain open.
@@ -4608,7 +4618,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4050 functions, 56.56% of bytes |
+| Verified on every applicable disc (L1) | 4061 functions, 56.69% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
