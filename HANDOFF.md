@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 307
+
+Three blank-card replays of an Eigou 1 mission matched through 13,300 vertical syncs and 100 controller presses. The repeat passed all 19 completed comparisons across eight functions. The control detected all 19 injected errors. Of 1,320 calls to Axl_BeginPrimitive, the first was sampled and matched. The other four discs still need coverage for this function. The binaries match the previous five-disc test suite.
+
+Coverage is 19,693 of 32,393 pairs and 4,190 of 7,380 functions (56.78%).
+62 distinct issues are recorded. Of 12,700 outstanding pairs, 11,794 have
+no profile hit, 799 have incomplete returns, 12 have profile hits and
+95 use host replacements. Private audit SHA-256
+a39ee410f4ab6e7a3d8c5b3d3285212debb082870dc48654a1c242028b95ce99
+
 ## Gameplay verification wave 306
 
 An Eigou 1 prebattle save reached the tree cleanup and texture cache calls. The three sampled runs matched on state traces and 257 controller presses through battle entry at 22,080 vertical syncs. All 12 completed comparisons passed and the control detected 12 injected errors. The 39 incomplete returns were excluded. The Eigou 2 movie replay checked one stream state update. The reference, repeat, pilot and corruption control matched through 9,000 vertical syncs, and the injected error was detected. The executable hashes match the previous five-disc suite.
