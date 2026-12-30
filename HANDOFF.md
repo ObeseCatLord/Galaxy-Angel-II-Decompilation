@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 261
+
+Twenty-five paired startup replays checked the reset transfer, reset and reboot callers, module loading and controller startup. The private verifier compared each descriptor and all 104 packet bytes and checked that the masked channel 5 notification remained pending at replay. Replaying an already recorded host call no longer charged a second dispatch. The zero-argument sceSifStopDma entry still uses the runtime's unimplemented syscall fallback, so these comparisons establish agreement with that runtime only. All accepted controller recordings and state traces matched their controls. Zettai negative runs detected four changed returns, a changed memory byte and a separate change to the last recorded packet byte. Preliminary diagnostics were excluded.
+
+Coverage is 19,074 of 32,393 pairs and 3,962 of 7,380 functions (53.69%).
+42 distinct issues remain. Of 13,319 outstanding pairs, 12,358 have
+no profile hit, 826 have incomplete returns, 40 have profile hits and
+95 use host replacements. Private audit SHA-256
+17dc03102ee31baa8b76ed7f84dcc0c137b6f90aa53259c9f35b385670c581c1
+
 ## Gameplay verification wave 260
 
 Thirty paired startup and title replays verified the texture manager and its caller, graphics setup, DMA sends, queued graphics lists and display flips. The private verifier followed terminal callbacks and checked the GS finish interrupt in the enclosing initialization call. It attributed handler-free graphics transfer notifications only to the corresponding recorded channel start. For the VIF1 transfers it checked that the same interrupt stayed queued across each comparison. All accepted recordings and state traces matched the stock controls. Six Zettai negative controls detected 905 altered returns or saved registers. Short trials with too few recorded inputs and the separate display-system initialization probe were excluded.
@@ -4548,7 +4558,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3957 functions, 54.99% of bytes |
+| Verified on every applicable disc (L1) | 3962 functions, 55.04% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
