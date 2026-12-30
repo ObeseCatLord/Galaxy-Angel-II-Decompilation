@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 280
+
+Five movie replays exposed 17 previously unprofiled function-disc pairs. Isolated Common_CallbackStart checks passed twice per disc on Mugen 1 and Eigou 2. Repeat runs matched stock traces and input recordings, and the controls detected all four corrupted results. Decoder probes lost samples to thread switches on three discs. A combined Eigou 2 probe and an Eigou 1 heap probe diverged from stock. An extended Eigou 1 replay with skip inputs produced no callback sample. These diagnostics earned no credit.
+
+Coverage is 19,578 of 32,393 pairs and 4,154 of 7,380 functions (56.29%).
+67 distinct issues remain. Of 12,815 outstanding pairs, 11,883 have
+no profile hit, 817 have incomplete returns, 20 have profile hits and
+95 use host replacements. Private audit SHA-256
+00e1096291cf99d5590d5b44bd3db52bd1593630f4d92826e7938c23970b9839
+
 ## Gameplay verification wave 279
 
 The movie startup replay exercised Sce_RpcCallWord three times. Both positive runs matched stock state and recorded inputs, and the negative control caught all three altered results. This covers the helper during startup only. A separate two-argument battle fixture requested a null movie filename. Restoring the original three-argument battle command took the replay into combat and matched stock through 2,650 frames. Neither diagnostic route earned additional credit.
