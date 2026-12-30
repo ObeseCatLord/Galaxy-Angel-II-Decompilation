@@ -46,6 +46,8 @@ void C02163(::ga2::gptr<void> self,::ga2::gptr<void> source,::ga2::gptr<void> em
                 vu::set(4,vf4); vu::set(5,vf5);
                 if (vu::lane<vu::x>(vf4)<0.0f) return;
                 Game_CreateOwnedAndSprite_C02159(self,emitter,config);
+                // The sprite call clears f13, which the common cooldown tail subtracts.
+                dt=0.0f;
             }
             timer=load<float>(emitter.addr+0x10)+load<float>(config.addr+8);
         }

@@ -1,5 +1,8 @@
 // t322: synthetic BG index data and the three discs' model/effect constructors.
 #include "ga2gen.h"
+#if __has_include("ga2gen_slice.h")
+#include "ga2gen_slice.h"
+#endif
 #include "ga2/data_addr.h"
 #include "ga2/data_addr_n4_a.h"
 #include "ga2/data_addr_n5_b.h"
@@ -201,6 +204,17 @@ void effects322(bool guest)
         }
         if (guest) GA2T_CHECK(env.preserved());
     }
+    // A successful forward-facing spawn clears the delta register before the cooldown update.
+    seedEffects322(env);
+    constexpr uint32_t targetUnit=0x00b18000u;
+    putF(targetUnit+0x190u,10.f); putF(targetUnit+0x194u,20.f); putF(targetUnit+0x198u,34.f);
+    putF(config+0x10u,0.f);
+    putF(source+8u,2.f); putF(source+0xcu,9.f); putF(source+0x10u,3.f);
+    invoke<&C02163>(env,guest,kAddr_C02163,gptr<void>(self),gptr<void>(targetUnit),
+                    gptr<void>(config),gptr<void>(source),5.f,0.25f);
+    GA2T_CHECK(get32(kData_Word_ObjSerial_t209)==43u);
+    GA2T_CHECK(get32(config+0x10u)==floatBitsOf(2.f));
+    if (guest) GA2T_CHECK(env.preserved());
 }
 #endif
 }

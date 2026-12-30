@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 305
+
+A successful forward-facing spawn clears the delta register before the cooldown subtraction. Preserving the full cooldown on this path fixed the recorded memory mismatch. The regression test reproduced six failures on the three applicable discs before the fix. All 690 focused checks, the full five-disc suite and the historical snapshot passed afterward. The previous broad run sampled 15 of 15,628 calls. Each focused live run checked all 15,632 calls on its own route, and the control detected all 15,632 injected errors. The reference, both comparisons and the control matched on state traces and controller inputs through 12,540 vertical syncs.
+
+Coverage is 19,689 of 32,393 pairs and 4,188 of 7,380 functions (56.75%).
+59 distinct issues are recorded. Of 12,704 outstanding pairs, 11,797 have
+no profile hit, 801 have incomplete returns, 11 have profile hits and
+95 use host replacements. Private audit SHA-256
+0c362b0cabed6faafe4ed8c859376cc1e35947f011f96e5290b7cc84b4d7876e
+
 ## Gameplay verification wave 304
 
 The directed shot now receives the target object as its third argument. The previous call passed the shooter's position address. The regression test caught six failures across three applicable discs. All 130 focused checks and the full five-disc suite passed after the fix. The original failing snapshot also passed. Both live comparisons matched all 60 calls and the corruption control detected all 60 injected errors. The reference, both comparisons and the control recorded identical state traces and controller inputs through 10,860 vertical syncs.
