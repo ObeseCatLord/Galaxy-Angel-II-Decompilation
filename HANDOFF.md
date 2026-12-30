@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 276
+
+The private harness followed the original guest blocks to their actual returns for 256 bit updates on each Mugen and Eigou disc and 64 STSF file-set relocations in the Mugen 1 options replay. All 1,088 comparisons passed. Repeat replays matched stock input recordings and state traces, and every deliberately altered result was detected. A separate 66-call Mugen 1 menu replay was excluded because the sample at vsync 2,100 differed from stock by eight EE cycles and one IOP cycle. The excluded trace and control evidence are retained privately.
+
+Coverage is 19,565 of 32,393 pairs and 4,150 of 7,380 functions (56.23%).
+67 distinct issues remain. Of 12,828 outstanding pairs, 11,912 have
+no profile hit, 821 have incomplete returns, 0 have profile hits and
+95 use host replacements. Private audit SHA-256
+aeb444ea9c1528baab1dd8f4e3f10a284bcfb47e996028888c28fd20bcb3c003
+
 ## Gameplay verification wave 275
 
 In the initial Zettai replay, all 79 observed VM word writes stopped at an internal block boundary. The private comparison harness now follows the original guest continuation for this function under the same thread and recording guards. It requires a real return to the caller. The five audited scene replays checked 402 calls, 86 on Eigou 1 and 79 on each other disc. Each repeat matched its probe, stock input recording and state trace. The corruption controls caught all 402 altered results. Calls that parked their thread in the broader diagnostic runs received no credit.
