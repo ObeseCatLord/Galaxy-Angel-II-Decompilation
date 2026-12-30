@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 270
+
+Twenty-nine probes used private launch scripts and scratch cards across all five discs. Thirteen replay groups passed 596 comparisons and caught all 596 altered results in corruption controls. These included every call in a 137-flag test and all 435 animated-bar calls across two discs. Those animated-bar runs matched reference traces with just the required host replacements. Sparse checks of that routine had transient RAM differences at seven checkpoints on Eigou 2 and two on Zettai. Both discrepancies remain open and the sparse runs were excluded. Other groups sampled every 1,009 calls. Repeating the Eigou 2 transition without the outer routine exposed six more drawing helpers. Three incomplete returns received no credit.
+
+Coverage is 19,374 of 32,393 pairs and 4,079 of 7,380 functions (55.27%).
+52 distinct issues remain. Of 13,019 outstanding pairs, 12,093 have
+no profile hit, 831 have incomplete returns, 0 have profile hits and
+95 use host replacements. Private audit SHA-256
+2505ae66e6297bf8e4d5ab513cb4b954d41b069de7571a2d9c5fc72efed93e20
+
 ## Gameplay verification wave 269
 
 Sixteen probes across all five discs used private launch scripts and blank scratch cards. Four routes yielded new comparisons. The two Mugen 1 battles exercised a memory copy and a model-slot move. Screen transitions reached material lookup on Mugen 2 and Eigou 1 and background-model cleanup on Eigou 1. Sampling every 1,009 calls yielded 53 matching comparisons. Repeats matched the probe traces and controller recordings, and the corruption controls caught all 53 altered results. Three other probes reached routines with incomplete returns. Those received no credit. The model-slot move remains unverified on Eigou 2.
@@ -4638,7 +4648,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4068 functions, 56.86% of bytes |
+| Verified on every applicable disc (L1) | 4079 functions, 56.99% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
