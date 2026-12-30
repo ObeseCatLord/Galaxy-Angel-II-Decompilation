@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 291
+
+The original Eigou 2 title handler supports the tutorial action but its menu table omits it. A private test harness changed one menu byte in memory on both sides and used an unlocked scratch card. The original boot file and tutorial code were unchanged. The 2,520-frame runs reached scene 13 through the title screen. State traces, controller inputs and save files matched. The scene initializer passed once and two scene callbacks passed 546 times each. All 1,093 negative controls detected the injected changes. A longer probe requested a missing battle stage file and received no credit. This verifies the tutorial scene only, without establishing ordinary menu access or battle completion.
+
+Coverage is 19,640 of 32,393 pairs and 4,178 of 7,380 functions (56.61%).
+66 distinct issues are recorded. Of 12,753 outstanding pairs, 11,829 have
+no profile hit, 815 have incomplete returns, 14 have profile hits and
+95 use host replacements. Private audit SHA-256
+dd60246af75d3a9b673b1e9768b1c9c5b4dacec3162148f76a741660892f9fd6
+
 ## Gameplay verification wave 290
 
 Successive voice commands now use the argument registers left by the preceding blocking sound request. All 32,156,707 regression checks and three saved Eigou 2 calls passed, including both former failures. A private movie shortcut reached both calls live. The 1,920-frame Eigou 2 state trace and inputs matched stock, and both corruption controls failed as expected. Supplementary runs matched both calls on Mugen 1, Mugen 2 and Zettai. Both Mugen traces matched stock. On Zettai, three sound position readings differed by three units at frame 960. That difference persisted with checkpoint holding enabled. No supplementary run earned new credit.
@@ -4848,7 +4858,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4175 functions, 57.88% of bytes |
+| Verified on every applicable disc (L1) | 4178 functions, 57.97% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
