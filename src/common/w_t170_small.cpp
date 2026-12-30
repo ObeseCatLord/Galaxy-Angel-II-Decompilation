@@ -4,6 +4,7 @@
 #include "ga2/ee.h"
 #include "ga2/field.h"
 #include "runtime/ga2_abi.h"
+#include "runtime/ee_scheduler.h"
 
 #include <cstdint>
 
@@ -31,16 +32,41 @@ int32_t Common_AwaitFlagWakeThread_C00944()
 int32_t Common_DmaTagInterrupt_C04572(uint32_t channel, gptr<void> self)
 {
     (void)channel; // a0 is overwritten by the first load
-    const uint32_t reg = ::ga2::field<uint32_t>(self, 0x0);
+    uint32_t reg = ::ga2::field<uint32_t>(self, 0x0);
     uint32_t value = ::ga2::load<uint32_t>(reg);
+    uint64_t next = 0;
     if ((value & 0x800u) != 0u)
     {
         const uint64_t count = ::ga2::field<uint64_t>(self, 0x10);
         value |= 0x800u;
-        ::ga2::field<uint64_t>(self, 0x10) = count + 1u;
+        next = count + 1u;
+        ::ga2::field<uint64_t>(self, 0x10) = next;
+    }
+    // The final store and EI start a separate block. A live invocation crosses
+    // the dispatcher here. During effect replay the original owns scheduling.
+    auto *ctx = ::ga2::g_env.ctx;
+    auto *rt = ::ga2::g_env.runtime;
+    if (ctx && rt && ctx->pc == kAddr_Common_DmaTagInterrupt_C04572 &&
+        rt->eeScheduler().fiberBoundaries(ctx) && (ga2::diff::g_effectMode & 3u) != 2u)
+    {
+        ctx->pc = kAddr_Common_DmaTagInterrupt_C04572 + 0x24u;
+        ctx->in_delay_slot = false;
+        ::ga2::abi::setScalarReg(ctx->r[4], static_cast<int32_t>(reg));
+        ::ga2::abi::setScalarReg(ctx->r[3], static_cast<int32_t>(value));
+        ::ga2::abi::setScalarReg(ctx->r[2], next);
+        if (!rt->eeScheduler().fiberVirtualPass(ctx))
+        {
+            rt->eeScheduler().fiberRearmResumeThrow();
+            throw EeDispatcherTransfer{};
+        }
+        ctx = ::ga2::g_env.ctx;
+        reg = static_cast<uint32_t>(_mm_cvtsi128_si32(ctx->r[4]));
+        value = static_cast<uint32_t>(_mm_cvtsi128_si32(ctx->r[3]));
     }
     ::ga2::store<uint32_t>(reg, value);
     ::ga2::cop0::ei();
+    if (ctx && ctx->pc == kAddr_Common_DmaTagInterrupt_C04572 + 0x24u)
+        ctx->branch_pc = kAddr_Common_DmaTagInterrupt_C04572 + 0x30u;
     return 0;
 }
 

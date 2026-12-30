@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 254
+
+Verified 33 memory-card read alignment callbacks (C05349) across all five discs, including an extended Eigou 2 replay. These calls exercised only zero-length alignment copies. The verifier caught all eight deliberate corruptions. Restored the DMA interrupt handler's dispatcher boundary and recorded the measured zero internal cycle charge on each disc. With comparison disabled, the corrected handler matched reference inputs and state traces for 1,200 frames on each disc and 3,600 frames on Mugen 1 and Eigou 2. Separate comparisons passed for 875 DMA calls and all 33 card callbacks. The five disc suites passed 32,156,647 checks. All 898 runtime tests and the sound suite passed. Repeat runs earned no extra credit.
+
+Coverage is 18,919 of 32,393 pairs and 3,931 of 7,380 functions (53.27%).
+42 distinct issues remain. Of 13,474 outstanding pairs, 12,358 have
+no profile hit, 937 have incomplete returns, 84 have profile hits and
+95 use host replacements. Private audit SHA-256
+9067d76c7ff991ab5d618ffc4ad66de1a48b4a6ba6445404b0fd4c6c0bd8f8c8
+
 ## Gameplay verification wave 253
 
 Five paired startup replays verified 875 calls to Common_DmaTagInterrupt_C04572 in exact-charge mode. The verifier recorded the separate continuation's hardware store without applying it, checked the native body's effects and return link, then matched the actual live write and callback return. All controller and state traces matched the stock controls. All 87 deliberate return corruptions were detected. Separate diagnostics found that the native body leaves the program counter at its entry until the wrapper returns, and that the full stock wrapper uses the fallback 16-cycle charge. The original handler spent zero cycles internally. An isolated Zettai wrapper with the measured zero charge passed 175 comparisons and matched its control. The stock mean charge remains unchanged. This batch verifies the exact-charge path only. Eight newly reached memory-card pairs returned incompletely and received no credit.
@@ -4478,7 +4488,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3930 functions, 54.66% of bytes |
+| Verified on every applicable disc (L1) | 3931 functions, 54.67% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
