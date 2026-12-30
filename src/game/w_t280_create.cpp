@@ -142,7 +142,8 @@ gptr<void> Game_NewModelShotTask_C03126(gptr<void> owner,uint32_t word,gptr<void
     Axl_SetFloat_4(gptr<void>(load<uint32_t>(model+4)),0.0f);
     Axl_SetWord_0(gptr<void>(load<uint32_t>(load<uint32_t>(o+0x64)+4)),1);
     model=load<uint32_t>(o+0x64);
-    matrix280(model+0x10,owner.addr+0x780);
+    constexpr uint32_t ownerMatrix=GA2_DISC_IS(EIGOU_1) ? 0x870u : 0x780u;
+    matrix280(model+0x10,owner.addr+ownerMatrix);
     uint32_t p=load<uint32_t>(o+0xbc);
     for(uint32_t i=0;i<3;++i) store<uint32_t>(model+0x40+4*i,load<uint32_t>(p+4*i));
     matrix280(o+0x70,model+0x10);

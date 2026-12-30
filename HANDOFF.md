@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 300
+
+The shot constructor now reads the Eigou 1 owner matrix at offset 0x870. The other two applicable discs use 0x780. Four previously failing saved calls passed after the repair, as did all 140 focused checks and the five-disc test suite. In a battle on a blank scratch card, both live comparison runs matched all three completed calls. The verifier excluded one incomplete invocation and caught all three injected errors. The reference, pilot, repeat and corruption runs matched the original route's controller input and state trace through 8,340 vertical syncs. The separate effect update C01926 remains open.
+
+Coverage is 19,676 of 32,393 pairs and 4,187 of 7,380 functions (56.73%).
+66 distinct issues are recorded. Of 12,717 outstanding pairs, 11,813 have
+no profile hit, 797 have incomplete returns, 12 have profile hits and
+95 use host replacements. Private audit SHA-256
+ce52c6d75ab79a2e83d1b37c2facb27a2915dae4f2ad82fbcd5f99163f8e3c29
+
 ## Gameplay verification wave 299
 
 The private verifier followed the registered blocks of the channel 3 DMA handler until the original interrupt returned to the scheduler. Each accepted call reached the zero return address assigned by the interrupt dispatcher. Movie and battle introduction scripts on blank scratch cards yielded 38 comparisons on Zettai, 16 on Mugen 1, 37 on Mugen 2, 30 on Eigou 1 and 16 on Eigou 2. All five state traces and controller logs matched across reference, pilot, repeat and corruption runs. The controls caught all 137 injected errors at the same completed calls. The other 137 invocations stopped before the return and earned no credit.
@@ -4938,7 +4948,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4186 functions, 58.21% of bytes |
+| Verified on every applicable disc (L1) | 4187 functions, 58.25% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

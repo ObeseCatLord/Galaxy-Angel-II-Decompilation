@@ -189,6 +189,12 @@ namespace tests
                 seedFloats280();
                 f.env.ctx.vu0_vf[0]=_mm_set_ps(1.0f,0.0f,0.0f,0.0f);
                 uint32_t o=0;
+                if(which==0)
+                {
+                    // Distinguish the two owner layouts even when the rest of the fixture is zero.
+                    put32(kOwner+0x780,0x3f000000u);
+                    put32(kOwner+0x870,0x3f800000u);
+                }
                 if(which==0) o=static_cast<uint32_t>(invoke<&Game_NewModelShotTask_C03126>(f.env,true,kModelShot280,gptr<void>(kOwner),7u,gptr<void>(kParams),gptr<void>(kVector),9u,int64_t(0)));
                 if(which==1) o=static_cast<uint32_t>(invoke<&Game_NewRecordedShotTask_C03158>(f.env,true,kRecorded280,gptr<void>(kOwner),7u,gptr<void>(kParams),gptr<void>(kVector),9u,int64_t(0)));
                 if(which==2) o=static_cast<uint32_t>(invoke<&Game_NewRecordedMatrixShotTask_C03176>(f.env,true,kMatrixShot280,gptr<void>(kOwner),7u,gptr<void>(kParams),gptr<void>(kVector),9u,int64_t(0)));
@@ -198,6 +204,12 @@ namespace tests
                 GA2T_CHECK(record!=0 && get32(record+0x28)==kOwner && get32(record+0x2c)==7);
                 GA2T_CHECK(get32(o+0xb0)!=0);
                 GA2T_CHECK(get32(get32(o+0x60)+0x24)==o);
+                if(which==0)
+                {
+                    constexpr uint32_t first=GA2_DISC_IS(EIGOU_1) ? 0x3f800000u : 0x3f000000u;
+                    GA2T_CHECK(get32(get32(o+0x64)+0x10)==first);
+                    GA2T_CHECK(get32(o+0x70)==first);
+                }
                 if(which==2) GA2T_CHECK(get32(get32(o+0xb0)+0x228)==0x3f800000);
             }
 #else
