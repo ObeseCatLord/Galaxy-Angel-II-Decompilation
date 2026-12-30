@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 287
+
+A character resource moving between slots must check the source slot before requesting another load. All five disc builds now test cases where only one slot matches. The full suite passed 32,156,707 checks. The original Eigou 1 dialogue mismatch reproduced on calls 38, 40 and 43. After the fix, eight saved dialogue snapshots and one Eigou 2 slot snapshot passed. Holding checkpoints changed a stack byte at frame 1,560, so that replay received no credit. With checkpoints enabled throughout, the 5,400-frame state trace and controller inputs matched stock. All 51 completed comparisons passed, including the three former failures. Corruption controls detected all 51 changes. Six incomplete calls received no credit.
+
+Coverage is 19,626 of 32,393 pairs and 4,169 of 7,380 functions (56.49%).
+68 distinct issues remain. Of 12,767 outstanding pairs, 11,836 have
+no profile hit, 816 have incomplete returns, 20 have profile hits and
+95 use host replacements. Private audit SHA-256
+310d6d3a01638ac7315e5eedbe98914b9bcb0cabe8fdcd1fcfcd92af8a48d3f8
+
 ## Gameplay verification wave 286
 
 Five replays matched the reference state traces and controller recordings. Private effect sequences on both Mugen discs checked 240 sound command calls. The stock Mugen 1 disc-transfer menu checked 2,323 calls, and two shorter runs checked 652 nested calls separately. Corruption controls detected all 3,215 deliberate changes. Five incomplete calls received no credit, including the only call to C01435. The menu tests do not establish a successful physical disc swap. The effect sequences on Zettai and both Eigou discs produced no new checks, and the Eigou 1 startup did not reach the same menu.
@@ -4808,7 +4818,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4168 functions, 57.79% of bytes |
+| Verified on every applicable disc (L1) | 4169 functions, 57.81% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

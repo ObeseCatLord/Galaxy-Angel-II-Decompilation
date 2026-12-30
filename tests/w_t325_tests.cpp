@@ -66,8 +66,8 @@ void slots325(bool guest) {
     std::memset(mem(self),0,0x100);
     for(uint32_t i=0;i<count;++i) put32(self+base+8*i,0xffffffffu);
     put32(self+base,17); put32(self+base+4,23);
-    put32(self+base+8,31); put32(self+base+12,23);
-    // The destination already has the requested second word: move without a file request.
+    put32(self+base+8,31); put32(self+base+12,29);
+    // Only the source has the requested second word: move without a file request.
     invoke<&Game_SetAdvResourceSlot_C03418>(env,guest,kAddr_Game_SetAdvResourceSlot_C03418,
         gptr<void>(self),1,17u,23u,0ull);
     GA2T_CHECK(get32(self+base)==0xffffffffu && get32(self+base+4)==0);
@@ -96,10 +96,19 @@ void slots325(bool guest) {
     std::memcpy(mem(file),"adv/face/test",14);
     std::memcpy(mem(fmt[GA2_DISC]),"%s%s",5);
     std::memcpy(mem(Game_AddressOfData3232().addr),"adv/face/",10);
+    // Matching the destination alone must still request the new resource.
+    put32(self+base,31); put32(self+base+4,17);
+    invoke<&Game_SetAdvResourceSlot_C03418>(env,guest,kAddr_Game_SetAdvResourceSlot_C03418,
+        gptr<void>(self),0,17u,17u,1ull);
+    GA2T_CHECK(get32(self+base)==17 && get32(self+base+4)==17);
+    GA2T_CHECK(get32(self+base+8)==0xffffffffu && get32(self+base+12)==0);
+    GA2T_CHECK((get32(file+0x90u)&2u)!=0u);
+    put32(file+0x90u,0u);
+    // Moving the same resource back must leave the cache alone.
     invoke<&Game_SetAdvResourceSlot_C03418>(env,guest,kAddr_Game_SetAdvResourceSlot_C03418,
         gptr<void>(self),1,17u,17u,1ull);
     GA2T_CHECK(get32(self+base+8)==17 && get32(self+base+12)==17);
-    GA2T_CHECK((get32(file+0x90u)&2u)!=0u);
+    GA2T_CHECK(get32(file+0x90u)==0u);
     // Leave a valid cached filename in every scratch buffer. A spurious
     // request on a missing name would requeue this file.
     put32(record+0x148u,entries);

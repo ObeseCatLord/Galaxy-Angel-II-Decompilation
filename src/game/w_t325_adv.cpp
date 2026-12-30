@@ -61,7 +61,8 @@ void Game_SetAdvResourceSlot_C03418(gptr<void> self,int32_t slot,uint32_t key,ui
         store<uint32_t>(prev,0xffffffff); store<uint32_t>(prev+4,0);
         store<uint32_t>(dest,key); store<uint32_t>(dest+4,word);
     };
-    if(old>=0 && old!=slot && load<uint32_t>(dest+4)==word) {
+    // A move can reuse the resource already loaded in the source slot.
+    if(old>=0 && old!=slot && load<uint32_t>(self.addr+base+static_cast<uint32_t>(old)*8+4)==word) {
         moveSlot();
         return;
     }
