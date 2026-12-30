@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 288
+
+Seven replays matched stock state traces and controller inputs with checkpoints enabled throughout. Private mission shortcuts reached movie playback on Mugen 1 and Eigou 2 and resource loading on Mugen 1. The other runs covered heap and file cache activity on Eigou 1 and loading on Mugen 2 and Zettai. All 720 completed comparisons passed and the negative controls detected all 720 injected changes. The audit excluded 35 incomplete calls. Separate map probes had no complete returns. The Eigou 1 save test used a copied test card and diverged at frame 8,760 with both graphics configurations. Slot 01 differed in both tests, so neither received credit.
+
+Coverage is 19,635 of 32,393 pairs and 4,174 of 7,380 functions (56.56%).
+66 distinct issues are recorded. Of 12,758 outstanding pairs, 11,832 have
+no profile hit, 811 have incomplete returns, 20 have profile hits and
+95 use host replacements. Private audit SHA-256
+f63065caedf82f9294c227451fcb05c50b613288b58128dbb5244120fc73f56d
+
 ## Gameplay verification wave 287
 
 A character resource moving between slots must check the source slot before requesting another load. All five disc builds now test cases where only one slot matches. The full suite passed 32,156,707 checks. The original Eigou 1 dialogue mismatch reproduced on calls 38, 40 and 43. After the fix, eight saved dialogue snapshots and one Eigou 2 slot snapshot passed. Holding checkpoints changed a stack byte at frame 1,560, so that replay received no credit. With checkpoints enabled throughout, the 5,400-frame state trace and controller inputs matched stock. All 51 completed comparisons passed, including the three former failures. Corruption controls detected all 51 changes. Six incomplete calls received no credit.
@@ -4818,7 +4828,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4169 functions, 57.81% of bytes |
+| Verified on every applicable disc (L1) | 4174 functions, 57.87% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
