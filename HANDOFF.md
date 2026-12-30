@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 301
+
+Two effect types now check the unscaled distance limit. Mode 3 resets both shot counters when the target leaves range. The historical Eigou 1 failure passed on replay, along with 250 focused checks and the five-disc test suite. During the first battle, the pilot and independent repeat each matched 1,364 completed effect updates. Two incomplete calls earned no credit. The verifier caught all 1,364 injected errors. Controller inputs and state traces matched the reference through 8,340 vertical syncs in all four runs. Mugen 1 remains open because its replay diverged from the archived battle.
+
+Coverage is 19,677 of 32,393 pairs and 4,187 of 7,380 functions (56.73%).
+65 distinct issues are recorded. Of 12,716 outstanding pairs, 11,813 have
+no profile hit, 797 have incomplete returns, 11 have profile hits and
+95 use host replacements. Private audit SHA-256
+e0b8ecccb70d9c6bb9dec0b8e4200c20e96e66e85c337d7b2245e48d9523dcf0
+
 ## Gameplay verification wave 300
 
 The shot constructor now reads the Eigou 1 owner matrix at offset 0x870. The other two applicable discs use 0x780. Four previously failing saved calls passed after the repair, as did all 140 focused checks and the five-disc test suite. In a battle on a blank scratch card, both live comparison runs matched all three completed calls. The verifier excluded one incomplete invocation and caught all three injected errors. The reference, pilot, repeat and corruption runs matched the original route's controller input and state trace through 8,340 vertical syncs. The separate effect update C01926 remains open.

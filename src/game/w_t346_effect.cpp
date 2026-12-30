@@ -116,7 +116,7 @@ void C01926(float elapsed, float distance, gptr<void> descriptor, gptr<void> obj
         const float dot=projection346(o,temp);
         ctx->f[20]=dot;
         if (!(Libc_cosf(load<float>(d+0x10))<=dot) ||
-            !(distance<=upper) || !(load<float>(d+0x18)<=distance)) { restore(); return; }
+            !(distance<=load<float>(d+0x14)) || !(load<float>(d+0x18)<=distance)) { restore(); return; }
         const float period=load<float>(d+0xc);
         if (mode==2) {
             if (period<=timer) {
@@ -144,7 +144,15 @@ void C01926(float elapsed, float distance, gptr<void> descriptor, gptr<void> obj
         restore(); return;
     }
     if (type==2) {
-        if (!(distance<=upper) || !(load<float>(d+0x18)<=distance) || mode<1 || mode>7) {
+        if (!(distance<=load<float>(d+0x14)) || !(load<float>(d+0x18)<=distance)) {
+            // Both shot sequences restart when mode 3 leaves firing range.
+            if (mode==3) {
+                store<uint32_t>(scratchCount346[GA2_DISC],0);
+                store<uint32_t>(otherCount346[GA2_DISC],0);
+            }
+            restore(); return;
+        }
+        if (mode<1 || mode>7) {
             restore(); return;
         }
         const bool special=marked;

@@ -149,6 +149,29 @@ void effects(Env &e,bool guest)
     };
     run(1.5f,5.f); GA2T_CHECK(get32(desc+0xb0)==floatBitsOf(2.5f));
     run(1.f,20.f); GA2T_CHECK(get32(desc+0xb0)==floatBitsOf(2.5f));
+    constexpr uint32_t counts[]{0,0x2e954c,0,0x2f75fc,0x2ea5fc};
+    constexpr uint32_t slot=counts[GA2_DISC];
+    for (unsigned mode:{1u,3u}) {
+        put32(owner+0x170,mode);
+        for (float distance:{0.5f,20.f}) {
+            put32(slot,1); put32(slot+4,7);
+            run(0.5f,distance);
+            GA2T_CHECK(get32(slot)==(mode==3 ? 0u : 1u));
+            GA2T_CHECK(get32(slot+4)==(mode==3 ? 0u : 7u));
+            GA2T_CHECK(get32(desc+0xb0)==floatBitsOf(2.5f));
+        }
+    }
+    // Mode 7 doubles the scaled range here, but type 2 uses the raw limit.
+    put32(owner+0x170,7);
+    put32(owner+(GA2_DISC_IS(EIGOU_1)?0x360:0x340),node);
+    put32(node+0x16c,GA2_DISC_IS(EIGOU_1)?0x14:0xa);
+    put32(node+(GA2_DISC_IS(EIGOU_1)?0x7c0:0x6e0),floatBitsOf(448.f));
+    run(0.5f,15.f);
+    GA2T_CHECK(get32(desc+0xb0)==floatBitsOf(2.5f));
+    run(0.5f,10.f);
+    GA2T_CHECK(get32(desc+0xb0)==floatBitsOf(2.f));
+    put32(desc+0xb0,floatBitsOf(2.5f));
+    put32(owner+0x170,1);
     put32(owner+(GA2_DISC_IS(EIGOU_1)?0x220u:0x214u),1); run(1.f,5.f); GA2T_CHECK(get32(desc+0xb0)==floatBitsOf(2.5f));
     put32(owner+(GA2_DISC_IS(EIGOU_1)?0x220u:0x214u),0); put32(desc,0); run(1.f,5.f);
     GA2T_CHECK(get32(desc+0xb0)==floatBitsOf(2.5f));
