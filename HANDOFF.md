@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 283
+
+The corrected replay clock verified the Zettai history transition that had failed exact cycle accounting. The 10,200-frame run reproduced the earlier trace and inputs. On Zettai and Mugen 2, separate settings replays checked one vibration command and six controller writes per disc. Private instrumentation exposed direct tail jumps to the verifier. All five cases matched stock traces and input logs, and the negative controls caught all 15 corruptions. The Mugen 1 history transition still lacks a complete comparison.
+
+Coverage is 19,590 of 32,393 pairs and 4,158 of 7,380 functions (56.34%).
+65 distinct issues remain. Of 12,803 outstanding pairs, 11,871 have
+no profile hit, 817 have incomplete returns, 20 have profile hits and
+95 use host replacements. Private audit SHA-256
+472ddab90d6eed6c5ebeb1c01a76dd2f9e7305ea759d0b955c8f16125dbb8bda
+
 ## Gameplay verification wave 282
 
 The private verifier was charging guest time twice when a native replay dispatched a host replacement. A narrow change keeps the original charge and still checks the replayed effects. With the old verifier, all 42 startup checks across Zettai and Mugen 1 failed. The corrected five-disc batch verified five heap initialization calls and 40 Mugen 1 controller writes. Each repeat matched the uninstrumented stock trace and input log through frame 1,800. Corruption controls caught all 45 changes. The combined Mugen 1 battle now matches stock with exact charging and detects all 36 corruptions. Ordinary timing still differs at frame 2,760, so that run remains excluded.
@@ -4768,7 +4778,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4156 functions, 57.63% of bytes |
+| Verified on every applicable disc (L1) | 4158 functions, 57.64% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
