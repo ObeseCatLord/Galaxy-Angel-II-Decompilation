@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 255
+
+Five paired replays checked 99 completed calls across C05345, sceMcRead and sceMcClose. A private verifier tracked each parent through its RPC callback, compared the outgoing buffer and replayed the recorded effects. It checked the copied return against the live registers and memory. An initial Zettai diagnostic double-counted eight cycles on each replayed dispatch. Restricting that charge to the original dispatch removed the discrepancy. All five controller recordings and state traces matched their controls, including the extended Eigou 2 route. All 24 deliberate return corruptions were detected. These checks cover successful calls with the host RPC service. The host service itself received no credit.
+
+Coverage is 18,934 of 32,393 pairs and 3,934 of 7,380 functions (53.31%).
+42 distinct issues remain. Of 13,459 outstanding pairs, 12,358 have
+no profile hit, 922 have incomplete returns, 84 have profile hits and
+95 use host replacements. Private audit SHA-256
+c4cc280ad2317fe8a8de9966e3d5aef87b2b439e123457475943543e6b64d46e
+
 ## Gameplay verification wave 254
 
 Verified 33 memory-card read alignment callbacks (C05349) across all five discs, including an extended Eigou 2 replay. These calls exercised only zero-length alignment copies. The verifier caught all eight deliberate corruptions. Restored the DMA interrupt handler's dispatcher boundary and recorded the measured zero internal cycle charge on each disc. With comparison disabled, the corrected handler matched reference inputs and state traces for 1,200 frames on each disc and 3,600 frames on Mugen 1 and Eigou 2. Separate comparisons passed for 875 DMA calls and all 33 card callbacks. The five disc suites passed 32,156,647 checks. All 898 runtime tests and the sound suite passed. Repeat runs earned no extra credit.
@@ -4488,7 +4498,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3931 functions, 54.67% of bytes |
+| Verified on every applicable disc (L1) | 3934 functions, 54.71% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
