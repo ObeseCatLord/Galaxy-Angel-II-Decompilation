@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 311
+
+Screened seven saved-game routes and six mission replays for previously unobserved functions. Six routes produced new matches. Repeated inputs and game traces matched across the initial, repeat and deliberate corruption runs. All 22 sampled comparisons passed and all 22 deliberate errors were detected. The five builds match the tested baseline.
+
+Coverage is 19,771 of 32,393 pairs and 4,219 of 7,380 functions (57.17%).
+64 distinct issues are recorded. Of 12,622 outstanding pairs, 11,708 have
+no profile hit, 807 have incomplete returns, 12 have profile hits and
+95 use host replacements. Private audit SHA-256
+57fd7b318172276a638de5403d36be7449244716093d6da320bda0cdfb6a4119
+
 ## Gameplay verification wave 310
 
 The Eigou 1 gallery replay checked all 2,092 calls to C01231. Its pilot, repeat and corruption control matched the stock trace and all 19 controller presses through 8,640 vertical syncs. Three blank-card battles added ten sampled comparisons on Zettai and both Mugen discs. The controls detected all 2,102 injected errors. The five-disc binaries match the previously tested suite.
@@ -5048,7 +5058,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4216 functions, 58.93% of bytes |
+| Verified on every applicable disc (L1) | 4219 functions, 58.99% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
