@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 262
+
+Six paired replays on Mugen 2 and Eigou 1 passed 1,346 comparisons, including 1,320 reference image transfers. Private boot scripts started movie playback with sampling every 1,009 invocations. The verifier accounted for synchronous IPU and DMA notifications during recorded effects and compared sound transfer descriptors and payloads. All six input recordings and state traces matched their stock controls. One Eigou 1 sample with an extra interrupt was excluded. A separate replay checked that function. Three negative controls detected all 44 deliberately changed results.
+
+Coverage is 19,099 of 32,393 pairs and 3,962 of 7,380 functions (53.69%).
+42 distinct issues remain. Of 13,294 outstanding pairs, 12,358 have
+no profile hit, 826 have incomplete returns, 15 have profile hits and
+95 use host replacements. Private audit SHA-256
+5fca150e729d1f47d4082458195bd0639ddf9a8c774c7b6803c5ff7b3464b076
+
 ## Gameplay verification wave 261
 
 Twenty-five paired startup replays checked the reset transfer, reset and reboot callers, module loading and controller startup. The private verifier compared each descriptor and all 104 packet bytes and checked that the masked channel 5 notification remained pending at replay. Replaying an already recorded host call no longer charged a second dispatch. The zero-argument sceSifStopDma entry still uses the runtime's unimplemented syscall fallback, so these comparisons establish agreement with that runtime only. All accepted controller recordings and state traces matched their controls. Zettai negative runs detected four changed returns, a changed memory byte and a separate change to the last recorded packet byte. Preliminary diagnostics were excluded.
