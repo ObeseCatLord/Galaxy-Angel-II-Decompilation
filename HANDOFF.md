@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 264
+
+Twenty scripted playback replays passed 37 sampled comparisons across five discs. Each matched its paired stock control recording and state trace byte for byte. Private instrumentation accounted for synchronous IPU and DMA notifications during recorded effects. Three Eigou 1 samples with additional command values were dropped and received credit only on separate completed runs. Three negative controls rejected all five changed results. The sample interval was 1,009 invocations. A separate header-reader diagnostic exposed a callback stack pointer discrepancy. That experiment and its candidate fix are excluded from these totals.
+
+Coverage is 19,172 of 32,393 pairs and 3,982 of 7,380 functions (53.96%).
+42 distinct issues remain. Of 13,221 outstanding pairs, 12,298 have
+no profile hit, 826 have incomplete returns, 2 have profile hits and
+95 use host replacements. Private audit SHA-256
+870877569be420165ad8a8e6795edfc2566c277ea015f21d2860833efa7ac13c
+
 ## Gameplay verification wave 263
 
 Fourteen private scripted playback runs passed 101 sampled comparisons. The movie opening routine ran separately from its callees on all five discs. Three further groups on Mugen 1, Zettai and Eigou 2 checked preparation, decoder setup, sound transfer and playback. Each replay matched its stock control input recording and state trace byte for byte. The verifier compared transfer descriptors and payloads of 2,048, 3,072 or 7,168 bytes. Two samples with extra notifications were excluded and the affected function passed in separate runs. Negative controls on Mugen 1 and Zettai detected all 23 deliberate changes. Sampling every 1,009 invocations establishes agreement for those calls only.
@@ -4578,7 +4588,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3976 functions, 55.31% of bytes |
+| Verified on every applicable disc (L1) | 3982 functions, 55.39% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
