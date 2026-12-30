@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 258
+
+Ten paired replays verified InitSystemCallTableAddress, InitAlarm, InitTLBFunctions and _InitSys on all five discs. The private verifier followed each suspended call through its guest handler and checked the final return and effects. The parent routine recorded 56 effects per disc, including five guest overrides. An initial comparison counted an unused register as a second argument to GetOsdConfigParam. Both display configuration handlers take one pointer. The corrected verifier detected a deliberate pointer change, three altered memory writes and an altered return. All accepted controller recordings and state traces matched their controls. Preliminary runs with mixed selections were excluded.
+
+Coverage is 18,989 of 32,393 pairs and 3,945 of 7,380 functions (53.46%).
+42 distinct issues remain. Of 13,404 outstanding pairs, 12,358 have
+no profile hit, 867 have incomplete returns, 84 have profile hits and
+95 use host replacements. Private audit SHA-256
+6846df4ab605d75269d44111462f23eb293a5da721a94cc8b965a48e0ce9a5c9
+
 ## Gameplay verification wave 257
 
 Five paired startup replays checked ten FindAddress calls and fifteen calls to the two Sce_Copy wrappers. The verifier followed the guest syscall override through suspension, recorded its effects once and replayed them for the native caller. It checked the first matching address for each lookup and compared the destination bytes with the source for each copy. The live return registers, memory, controller inputs and state traces matched their controls. All five deliberate return errors were detected on Zettai. Only the three callers received credit.
@@ -4518,7 +4528,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3941 functions, 54.77% of bytes |
+| Verified on every applicable disc (L1) | 3945 functions, 54.81% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
