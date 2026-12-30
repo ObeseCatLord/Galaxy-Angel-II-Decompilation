@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 257
+
+Five paired startup replays checked ten FindAddress calls and fifteen calls to the two Sce_Copy wrappers. The verifier followed the guest syscall override through suspension, recorded its effects once and replayed them for the native caller. It checked the first matching address for each lookup and compared the destination bytes with the source for each copy. The live return registers, memory, controller inputs and state traces matched their controls. All five deliberate return errors were detected on Zettai. Only the three callers received credit.
+
+Coverage is 18,969 of 32,393 pairs and 3,941 of 7,380 functions (53.40%).
+42 distinct issues remain. Of 13,424 outstanding pairs, 12,358 have
+no profile hit, 887 have incomplete returns, 84 have profile hits and
+95 use host replacements. Private audit SHA-256
+565b7de600dde4ba456b6e3006d8a74c246586fbef4d25189492407a1a0144b9
+
 ## Gameplay verification wave 256
 
 Five paired replays checked 1,062 successful memory-card calls across all discs. These included 986 sceMcGetInfo calls, 49 sceMcGetDir calls, nine sceMcChdir calls and 18 sceMcGetEntSpace calls. The verifier compared outgoing buffers, callback effects, live return registers and memory. Controller recordings and state traces matched all five controls. Two deliberate-error runs revealed that saving failure examples charged the game clock again. The corrected verifier checks that the clock stays fixed during evidence collection. It detected all 283 deliberate return errors on Zettai and preserved the reference trace. Repeated runs and the host RPC implementation received no additional credit.
@@ -4508,7 +4518,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3938 functions, 54.77% of bytes |
+| Verified on every applicable disc (L1) | 3941 functions, 54.77% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
