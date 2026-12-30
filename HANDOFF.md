@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 293
+
+Eight private loading replays used disc-specific startup script shortcuts and blank scratch cards. Controller events and state traces matched the corresponding reference runs. The 2,400-frame Eigou 1 file test recorded one button press during loading, identical in all four runs. Four sound bank waits passed across Zettai, Mugen 1, Mugen 2 and Eigou 1. The Eigou 1 sound check used a longer 4,800-frame route. Twelve file opens passed across Zettai, Mugen 1 and both Eigou discs. Eigou 2 also passed one formatted output call. Controls caught all 17 injected changes. The audit excluded 948 incomplete returns. A separate diagnostic traced the last incomplete return in each of 11 Eigou 2 functions to a thread pause inside the original. That probe earned no credit.
+
+Coverage is 19,651 of 32,393 pairs and 4,182 of 7,380 functions (56.67%).
+66 distinct issues are recorded. Of 12,742 outstanding pairs, 11,829 have
+no profile hit, 804 have incomplete returns, 14 have profile hits and
+95 use host replacements. Private audit SHA-256
+049f6bac435ecc84e98fc73630b1f918df4dac0d1b2b61c397187cb13d3ad42a
+
 ## Gameplay verification wave 292
 
 A private harness exposed the tutorial menu option on a copied unlock save and selected stage 030300 at the loading transition because Eigou 2 lacks stage 010100. The original game file and battle routines stayed unchanged. The reference and monitored runs used the same setup. All 3,600 frames of trace data, controller events and saves matched across the four runs. One sound wait and seven model color comparisons passed. The controls caught all eight injected changes. The audit excluded 31 incomplete returns, including all calls to five other functions. This verifies the completed calls on the substituted stage only. The intended tutorial battle remains unverified.
@@ -4868,7 +4878,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4179 functions, 58.05% of bytes |
+| Verified on every applicable disc (L1) | 4182 functions, 58.11% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
