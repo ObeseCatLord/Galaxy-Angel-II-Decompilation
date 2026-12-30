@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 314
+
+Eight mission replays yielded four new pairs across three routes. The pilot, repeat and deliberate-error runs matched inputs and game traces on each accepted route. All four sampled calls matched and all four injected errors were detected. The builds match the tested baseline.
+
+Coverage is 19,783 of 32,393 pairs and 4,222 of 7,380 functions (57.21%).
+65 distinct issues are recorded. Of 12,610 outstanding pairs, 11,694 have
+no profile hit, 808 have incomplete returns, 13 have profile hits and
+95 use host replacements. Private audit SHA-256
+1e4141dc68edb673e6890ff9f999e03147ad94671355fe2171c3d7f67a71ce18
+
 ## Gameplay verification wave 313
 
 Screened eight missions and a separate timing variation. Zettai reproduced the same input and game trace on the pilot, repeat and corruption runs. The sampled collision effect matched, and the checker detected the injected error. The build matches the tested baseline.
