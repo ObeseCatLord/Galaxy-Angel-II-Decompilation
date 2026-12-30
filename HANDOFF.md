@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 248
+
+Two private replays passed 20 comparisons. On a copied Eigou 1 save with the voice setting disabled, C03642 returned and matched ten times. The first recorded sample confirmed the setting in guest memory. The control omitted C03642 from the comparison set and matched the full state trace and all 38 inputs. The original voice-enabled route still has incomplete returns and audible playback remains unverified. The stock binary and runtime hashes matched the previous regression run of 32,156,647 checks.
+
+Coverage is 18,867 of 32,393 pairs and 3,919 of 7,380 functions (53.10%).
+41 distinct issues remain. Of 13,526 outstanding pairs, 12,366 have
+no profile hit, 981 have incomplete returns, 84 have profile hits and
+95 use host replacements. Private audit SHA-256
+f05d8e5e3d5fb61c8fc6c6bb11fe5b58f690b65d1600bf7ad91a2305fd5ee677
+
 ## Gameplay verification wave 247
 
 Five replays on copied saves passed 10,383 comparisons. Zettai reached the history playback routine. Both Eigou discs verified the scrolling helper on two routes each, counting each disc once. Twelve Eigou 1 playback calls across two runs had incomplete returns and received no credit. Two other attempts recorded no target calls and were excluded. The stock binary and runtime hashes matched the previous regression run of 32,156,647 checks.
@@ -4418,7 +4428,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 3918 functions, 54.49% of bytes |
+| Verified on every applicable disc (L1) | 3919 functions, 54.52% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
