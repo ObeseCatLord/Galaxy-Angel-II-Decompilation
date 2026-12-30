@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 277
+
+The private verifier routed the Zettai bit update at the actual entry following its leading no-op and checked 256 calls, completing this function across five discs. Two map routes each checked 21 record comparisons at a stride of 101. Battle routes checked every file-set relocation on Zettai (65), Mugen 2 (73) and Eigou 2 (83). All 519 comparisons passed. Each accepted replay matched its stock input recording and state trace, and the corruption controls detected all altered results. Seven other probes differed from stock and received no credit. Eigou 1 file relocation remains open. Its last battle probe diverged at the same iteration with and without the checkpoint hold.
+
+Coverage is 19,571 of 32,393 pairs and 4,151 of 7,380 functions (56.25%).
+67 distinct issues remain. Of 12,822 outstanding pairs, 11,911 have
+no profile hit, 816 have incomplete returns, 0 have profile hits and
+95 use host replacements. Private audit SHA-256
+ca3eea73d9083dc70cc0df0826a0c00f11cde611f40227e7d0866127fcec63c4
+
 ## Gameplay verification wave 276
 
 The private harness followed the original guest blocks to their actual returns for 256 bit updates on each Mugen and Eigou disc and 64 STSF file-set relocations in the Mugen 1 options replay. All 1,088 comparisons passed. Repeat replays matched stock input recordings and state traces, and every deliberately altered result was detected. A separate 66-call Mugen 1 menu replay was excluded because the sample at vsync 2,100 differed from stock by eight EE cycles and one IOP cycle. The excluded trace and control evidence are retained privately.
@@ -4708,7 +4718,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4150 functions, 57.60% of bytes |
+| Verified on every applicable disc (L1) | 4151 functions, 57.61% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
