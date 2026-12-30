@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 275
+
+In the initial Zettai replay, all 79 observed VM word writes stopped at an internal block boundary. The private comparison harness now follows the original guest continuation for this function under the same thread and recording guards. It requires a real return to the caller. The five audited scene replays checked 402 calls, 86 on Eigou 1 and 79 on each other disc. Each repeat matched its probe, stock input recording and state trace. The corruption controls caught all 402 altered results. Calls that parked their thread in the broader diagnostic runs received no credit.
+
+Coverage is 19,560 of 32,393 pairs and 4,150 of 7,380 functions (56.23%).
+67 distinct issues remain. Of 12,833 outstanding pairs, 11,912 have
+no profile hit, 826 have incomplete returns, 0 have profile hits and
+95 use host replacements. Private audit SHA-256
+b59c0c9438678ed28f8007298ad918c39a064fd4771a30e6da721032131f1425
+
 ## Gameplay verification wave 274
 
 Across five discs, 27 probes yielded 20 accepted replay groups. Accepted groups requested comparison on every call. Two Zettai buffer flushes crossed thread switches and were dropped, leaving 569 checked flushes on that disc. All 20,723 comparisons passed, and corruption controls detected every altered result. Each accepted replay matched its stock input recording and full state trace. Scripted scenes exercised model construction, character effects, screen shake and history records with active sound channels. Isolated playback checks covered image processor synchronization, buffer flushing and two ring-buffer helpers. Together the two ring-buffer helpers accounted for 9,974 calls on Mugen 1 and 9,974 on Eigou 2. Five broader playback probes and a separate Eigou 2 transfer probe differed from stock and were excluded. The Eigou 2 battle probe reached combat without exercising any selected helper.
@@ -4688,7 +4698,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4149 functions, 57.59% of bytes |
+| Verified on every applicable disc (L1) | 4150 functions, 57.60% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
