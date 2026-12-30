@@ -12,7 +12,6 @@
 #include "ps2_runtime_macros.h"
 
 #include <cstdint>
-#include <cstring>
 
 GA2_BEGIN_DISC_NS
 namespace
@@ -32,11 +31,12 @@ namespace
     }
 
     // LD (the address is used as it is) into the low doubleword of a register.
-    __m128i loadDouble(uint32_t address)
+    __m128i loadPair(uint32_t first, uint32_t second)
     {
-        int64_t value;
-        std::memcpy(&value, &at<uint8_t>(address), 8);
-        return _mm_cvtsi64_si128(value);
+        // Scratchpad reads must reach the runtime in the order of the two LDs.
+        const auto lo = ::ga2::load<int64_t>(first);
+        const auto hi = ::ga2::load<int64_t>(second);
+        return PS2_PCPYLD(_mm_cvtsi64_si128(hi), _mm_cvtsi64_si128(lo));
     }
 
     // `mtsab rs, imm` with the SA register kept as the shift in bits: ((rs ^ imm) & 0xf) << 3 (the listings use imm 0).
@@ -215,7 +215,7 @@ namespace
         for (;;)
         {
             int32_t rows = field<int32_t>(self, 8);
-            __m128i t0 = PS2_PCPYLD(loadDouble(a2), loadDouble(a1));
+            __m128i t0 = loadPair(a1, a2);
             t0 = PS2_QFSRV(t0, t0, sa);
             __m128i t1 = PS2_PEXTLB(zero, t0);
             a1 += stride;
@@ -231,7 +231,7 @@ namespace
                     do
                     {
                         a2 += stride;
-                        t0 = PS2_PCPYLD(loadDouble(a2), loadDouble(a1));
+                        t0 = loadPair(a1, a2);
                         t0 = PS2_QFSRV(t0, t0, sa);
                         t1 = PS2_PEXTLB(zero, t0);
                         rows = static_cast<int32_t>(static_cast<uint32_t>(rows) - 1u);

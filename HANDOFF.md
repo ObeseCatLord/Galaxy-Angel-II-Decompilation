@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 268
+
+Two MPEG reference routines now perform their 64-bit scratchpad reads through the runtime in guest instruction order. All 32,156,647 regression checks passed. Five scripted playback groups matched stock traces after the private verifier accounted for eight scheduler cycles at each resumed loop block. Two additional groups exercised volume controls on Zettai and Mugen 2. Sampling was every 1,009 calls except for the Eigou 1 image replay, which used 10,009. Negative controls detected all 25 altered results. Fourteen comparisons earned new credit. Eleven other comparisons came from two Eigou 1 routines that still diverge when sampled more frequently. These and a separate Eigou 2 interaction remain open.
+
+Coverage is 19,342 of 32,393 pairs and 4,065 of 7,380 functions (55.08%).
+50 distinct issues remain. Of 13,051 outstanding pairs, 12,131 have
+no profile hit, 825 have incomplete returns, 0 have profile hits and
+95 use host replacements. Private audit SHA-256
+bd6d1050d78ff4212cd3c487591a5e32683950c372531700e34eaa4b94e704fb
+
 ## Gameplay verification wave 267
 
 Eighteen scripted playback groups passed 74 sampled comparisons and detected all 74 deliberately altered results. Picture and slice decoding passed on all five discs. Fifteen groups matched stock controls, including two separate Eigou 2 image checks. Three broader groups reproduced the same input recordings and state traces on repeat runs. The private boot override entered movie playback directly. Sampling was every 1,009 invocations except for the Eigou 1 slice replay, which sampled one of 7,710 calls at an interval of 10,009. Seven later samples dropped in a separate run remain unverified. Combined image checks diverged from stock on both Eigou discs. Both isolated Eigou 1 checks also diverged. Those runs and two Mugen 1 scratchpad read mismatches earned no credit.
@@ -4618,7 +4628,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4061 functions, 56.69% of bytes |
+| Verified on every applicable disc (L1) | 4065 functions, 56.83% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
