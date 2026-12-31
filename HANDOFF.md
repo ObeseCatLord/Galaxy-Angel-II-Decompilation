@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 322
+
+Nine pilots tested longer button holds for battle controls. Six routes reproduced their controller inputs and game traces. All 50 comparisons matched and every injected error was detected. One Eigou 2 battle contributed 37 distinct pairs, including cockpit camera and targeting behavior.
+
+Coverage is 19,916 of 32,393 pairs and 4,287 of 7,380 functions (58.09%).
+61 distinct issues are recorded. Of 12,477 outstanding pairs, 11,554 have
+no profile hit, 814 have incomplete returns, 14 have profile hits and
+95 use host replacements. Private audit SHA-256
+d819d2ca72b0f095b3effd8f3bba38e7cead0fb3ad2d349bb44d74f8acafc9cd
+
 ## Gameplay verification wave 321
 
 Two Eigou 1 battle routes reproduced controller inputs and game traces. Five sampled calls matched, including the same narrow text drawing function on both routes. All five injected errors were detected. The four distinct pairs complete C01661, C01662 and C01713 on all applicable discs.
@@ -5158,7 +5168,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4253 functions, 59.50% of bytes |
+| Verified on every applicable disc (L1) | 4287 functions, 60.02% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
