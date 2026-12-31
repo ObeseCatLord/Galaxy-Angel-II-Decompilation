@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 333
+
+Eight private movie playlist routes on Zettai, Mugen 1 and both Eigou discs completed the remaining checks for C05051, C05288, C05289, C05841 and C05846. Each repeat reproduced the input recording and state trace. All 20 sampled comparisons matched and the controls detected all 20 injected errors.
+
+Coverage is 20,006 of 32,393 pairs and 4,331 of 7,380 functions (58.69%).
+55 distinct issues are recorded. Of 12,387 outstanding pairs, 11,471 have
+no profile hit, 805 have incomplete returns, 16 have profile hits and
+95 use host replacements. Private audit SHA-256
+3cf4735ef2d317c59a53c9725fedafeed610b5738fe8d8feb1f101a8148c0589
+
 ## Gameplay verification wave 332
 
 The diagnostic formatter now records the indirect character callback through its guest continuations. With the native formatter installed, sceSnprintf and _sceMpegError1 passed on Zettai and Mugen 2. All 32,159,282 regression checks passed. Four movie runs matched all ten completed comparisons and the controls detected all ten injected errors.
@@ -5268,7 +5278,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4326 functions, 60.73% of bytes |
+| Verified on every applicable disc (L1) | 4331 functions, 60.91% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
