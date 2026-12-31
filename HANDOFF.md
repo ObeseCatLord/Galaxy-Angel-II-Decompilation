@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 342
+
+Zettai and Eigou 2 replays used a shortened mission timer, artificial starting positions and reduced charge requirements. The Eigou 2 scenario used a remapped Mugen 1 battle. Both repeats reproduced their pilot inputs and state traces and both controls detected the injected error.
+
+Coverage is 20,423 of 32,393 pairs and 4,490 of 7,380 functions (60.84%).
+54 distinct issues are recorded. Of 11,970 outstanding pairs, 11,041 have
+no profile hit, 818 have incomplete returns, 16 have profile hits and
+95 use host replacements. Private audit SHA-256
+32f3588db92870d5eaf353f8ec744c570f56c8254ef790d30400f6c66df78c57
+
 ## Gameplay verification wave 341
 
 Four replays across Mugen 1, Mugen 2 and Eigou 2 added 42 distinct function and disc pairs. The remapped Eigou 2 battle ran twice with different function selections. Removing the first 18 passes from the selection exposed seven additional functions. All four repeats reproduced their pilot inputs and state traces. All 76 sampled comparisons matched and controls caught all 76 injected errors.
@@ -5358,7 +5368,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4488 functions, 64.38% of bytes |
+| Verified on every applicable disc (L1) | 4490 functions, 64.39% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
