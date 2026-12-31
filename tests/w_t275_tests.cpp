@@ -114,6 +114,18 @@ void cases275()
         env,true,kAddr_Game_CreateModelTask_C07010,gptr<void>(matrix),int64_t{1},gptr<void>(0)));
     GA2T_CHECK(c!=0u && get32(c+0x80u)==0u);
     GA2T_CHECK(get32(c+0x84u)==1u);
+    GA2T_CHECK(get32(c+0x7cu)==0x3f800000u);
+    seed(env);
+    put32(source+0x364u,1u);
+    put32(source+0x180u,0x40000000u);
+    put32(source+0x18cu,0x40800000u);
+    const uint32_t task=static_cast<uint32_t>(invoke<&Game_CreateModelTask_C07010>(
+        env,true,kAddr_Game_CreateModelTask_C07010,gptr<void>(matrix),int64_t{5},gptr<void>(source)));
+    GA2T_CHECK(task!=0u && get32(task+0x80u)==source);
+    GA2T_CHECK(get32(task+0x7cu)==0x3f800000u);
+    const uint32_t model=get32(task+0x64u);
+    GA2T_CHECK(model!=0u && get32(model+0x40u)==0x40400000u);
+    GA2T_CHECK(get32(model+0x4cu)==0x40800000u);
     put32(
 #if GA2_DISC_IS(ZETTAI)
         0x2cd3a8u

@@ -108,7 +108,7 @@ void Game_DispatchModelState_C02562(gptr<void> self,gptr<void> other,uint64_t mo
 {
     std::optional<::ga2::GuestFrame> f(std::in_place,0x20u); frame291(*f,0u,2u,0x10u);
     if (mode>=7u) return;
-    if (mode==1u || mode==2u || mode==5u || mode==6u) return;
+    if (mode==2u || mode==5u || mode==6u) return;
     uint32_t obj=0u;
     if (mode==0u || mode==3u)
     {
@@ -125,7 +125,7 @@ void Game_DispatchModelState_C02562(gptr<void> self,gptr<void> other,uint64_t mo
             // The original tail calls this leaf with the frame already removed.
         }
     }
-    else
+    else if (mode==4u)
     {
         obj=word291(self.addr+0x28u);
 #if GA2_FAMILY_IS(A)
@@ -143,6 +143,7 @@ void Game_DispatchModelState_C02562(gptr<void> self,gptr<void> other,uint64_t mo
         Game_FindGroupReference_C01496(other,static_cast<int32_t>(word291(obj+keyOff)));
         obj=word291(self.addr+0x28u);
     }
+    // Mode 1 tail-calls the same clear operation as a missing selection.
     const uint32_t state=word291(manager291()+0xcu);
     const uint32_t target=word291(state);
     if (!obj) { f.reset(); Game_ClearWord_C02586(gptr<void>(target)); return; }

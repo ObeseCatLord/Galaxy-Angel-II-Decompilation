@@ -245,6 +245,7 @@ gptr<void> Game_CreateModelTask_C07010(gptr<void> matrix,int64_t index,gptr<void
     const uint32_t src=source.addr && load<uint32_t>(source.addr+0x364u) ? source.addr : 0u;
     store<uint32_t>(o+0x80u,src);
     copyQ275(o+0x70u,matrix.addr);
+    store<float>(o+0x7cu,1.0f);
     static constexpr uint32_t offsets[]={0x7cu,0x80u,0x84u,0x88u,0x110u,0x8cu};
     const uint32_t n=static_cast<uint32_t>(index)-1u;
     const uint32_t model=clone275(offsets[n<5u ? n : 5u]);
@@ -254,7 +255,9 @@ gptr<void> Game_CreateModelTask_C07010(gptr<void> matrix,int64_t index,gptr<void
     if(!model) { Common_QueueTreeOfWord30_C00090(p275(o)); return p275(o); }
     if(src) {
         namespace vu=::ga2::vu0;
-        vu::sqc2(model+0x40u,vu::add<vu::XYZ>(vu::lqc2(model+0x40u),vu::lqc2(src+0x180u),vu::lqc2(o+0x70u)));
+        // VADD.xyz vf4,vf4,vf5 keeps the source position in vf4.w.
+        const auto position=vu::lqc2(src+0x180u);
+        vu::sqc2(model+0x40u,vu::add<vu::XYZ>(position,position,vu::lqc2(o+0x70u)));
     } else copyQ275(model+0x40u,o+0x70u);
     Axl_SetFloat_4(p275(load<uint32_t>(model+4u)),0.0f);
     Axl_SetWord_0(p275(load<uint32_t>(load<uint32_t>(o+0x64u)+4u)),1u);

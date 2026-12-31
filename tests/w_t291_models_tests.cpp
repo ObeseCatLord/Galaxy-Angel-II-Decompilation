@@ -120,7 +120,9 @@ void cases291()
         for(uint64_t mode : {1ull,2ull,5ull,6ull,7ull,0x100000000ull})
         {
             seed291(e);
+            put32(slot+0x150u,9u);
             invoke<&Game_DispatchModelState_C02562>(e,guest,kAddr_Game_DispatchModelState_C02562,gptr<void>(self),gptr<void>(other),mode);
+            GA2T_CHECK(get32(slot+0x150u)==(mode==1u ? 0u : 9u));
             invoke<&Game_DispatchModelUpdate_C02698>(e,guest,kAddr_Game_DispatchModelUpdate_C02698,gptr<void>(self),gptr<void>(other),mode);
             GA2T_CHECK(get32(self+0x20u)==0u && stubs().seen.empty());
         }
