@@ -180,6 +180,9 @@ int runW284Step()
         for(unsigned i=0;i<4u;++i)
             GA2T_CHECK(lf284(self284+0xe0u+4u*i)==46.0f+float(i));
         const float expected[4]={54.0f,57.0f,60.0f,49.0f};
+        float scaledRow[4];
+        _mm_storeu_ps(scaledRow,env.ctx.vu0_vf[5]);
+        GA2T_CHECK(scaledRow[0]==8.f && scaledRow[1]==10.f && scaledRow[2]==12.f && scaledRow[3]==0.f);
         for(unsigned i=0;i<4u;++i) GA2T_CHECK(lf284(self284+0xf0u+4u*i)==expected[i]);
         const float x=direction284[0], y=direction284[1], z=direction284[2];
         const float transformed[4]={2.0f*x+4.0f*z,3.0f*y+5.0f*z,6.0f*z,0.0f};

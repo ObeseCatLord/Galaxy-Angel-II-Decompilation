@@ -138,7 +138,7 @@ namespace tests
             put32(target + 0xa4u, floatBitsOf(2.0f));
             put32(target + 0xa8u, floatBitsOf(0.0f));
             put32(target + 0xacu, floatBitsOf(1.0f));
-            put32(target + 0x90u, floatBitsOf(1.0f));
+            put32(target + 0x90u, floatBitsOf(2.0f));
             put32(target + 0x94u, floatBitsOf(0.0f));
             put32(target + 0x98u, floatBitsOf(0.0f));
             put32(target + 0x9cu, floatBitsOf(1.0f));
@@ -159,6 +159,7 @@ namespace tests
             put32(kSelf + kTaskFlag, 1u);
             (void)invoke<&C02086>(env, guest, kAddr_C02086, gptr<void>(kSelf), 0.0f);
             GA2T_CHECK(get32(kSelf + kOwner) == kCandidate);
+            GA2T_CHECK(get32(kStack - 0xb0u + 0x30u) == floatBitsOf(1.0f));
             GA2T_CHECK(get32(kSelf + kTimer) == floatBitsOf(0.0f));
             GA2T_CHECK(get32(kSelf + kState) == 2u);
             GA2T_CHECK(get32(kSelf + kCleared) == 1u);

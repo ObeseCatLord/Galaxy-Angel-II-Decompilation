@@ -169,10 +169,7 @@ void C02086(gptr<void> self, float dt)
 
     vf4 = vu::lqc2(target + 0x90u);
     vf6 = t35vu::squaredLength(vu::reg(5u), vf4);
-    vu::setQ(vu::sqrt(vu::lane<vu::x>(vf6)));
-    vu::setQ(vu::div(vu::lane<vu::w>(vu::reg(0u)), vu::lane<vu::x>(vf6)));
-    vf7 = vu::sub<vu::XYZW>(vu::reg(6u), vu::reg(0u), vu::reg(0u));
-    vf7 = vu::mulq<vu::XYZ>(vf7, vf4, vu::q());
+    t35vu::normalise(vf4, vf6, vf7);
     vu::set(4u, vf4);
     vu::set(5u, vf6);
     vu::set(6u, vf7);

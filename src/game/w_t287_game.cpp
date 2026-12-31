@@ -271,7 +271,7 @@ void Game_UpdateMovingEffect_C02019(gptr<void> self, float dt)
     float timer=load<float>(s+0xf8)+dt; store<float>(s+0xf8,timer);
     if(constant(0x20)<=timer || distance<constant(0x1c)) {
         store<uint32_t>(s+0xf8,0);
-        C02022(gptr<void>(target)); desired=goal();
+        C02022(self); desired=goal(); // The branch delay slot supplies the moving effect in a0.
     }
 #if GA2_FAMILY_IS(A)
     float speed=Game_GetFloatByRange168(gptr<void>(target))*constant(0x24);

@@ -179,10 +179,11 @@ void Game_StepPlacedModel_C03041(float delta, gptr<void> self)
     auto p=vu::lqc2(s+0xf0u);
     p=vu::mul<vu::XYZ>(p,p,vu::bc<0>(scaleReg2));
     vu::sqc2(s+0xf0u,p);
+    vu::set(5u,p); // The scaled row remains live after the position store.
     const auto origin=vu::lqc2(s+0xe0u);
     p=vu::add<vu::XYZW>(origin,origin,p);
     vu::sqc2(s+0xf0u,p);
-    vu::set(4u,p); vu::set(5u,vu::lqc2(s+0xf0u));
+    vu::set(4u,p);
     ctx->f[0]=load<float>(value284);
     store<float>(s+0xa8u,ctx->f[0]);
     store<uint32_t>(s+0xb4u,load<uint32_t>(load<uint32_t>(s+0xb0u)?reset284:mode284));
