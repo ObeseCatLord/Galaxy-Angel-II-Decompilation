@@ -28,22 +28,23 @@ constexpr uint32_t amountB=GA2_DISC_IS(EIGOU_1)?0x264:0x258;
 uint32_t game168() { return load<uint32_t>(games[GA2_DISC]); }
 uint64_t sx168(uint32_t x) { return static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(x))); }
 bool live168(uint32_t p) { return p && load<uint32_t>(p+aliveOff) && load<int32_t>(p+hpOff)>0; }
-uint64_t slot168(uint32_t attachment,uint32_t offset,uint64_t a1,uint64_t a2,uint64_t a3)
-{
-    const uint32_t slot=load<uint32_t>(attachment)+offset;
-    const int32_t adjustment=load<int16_t>(slot);
-    return ::ga2::call<uint64_t(gptr<void>,uint64_t,uint64_t,uint64_t)>(
-        load<uint32_t>(slot+4),gptr<void>(attachment+static_cast<uint32_t>(adjustment)),a1,a2,a3);
-}
+// CLODModel slots 7 and 5 have different signatures. The original uses a1
+// and a2 respectively for the unadjusted object while looking up the slot.
 uint32_t check168(uint32_t owner)
 {
     const uint32_t object=load<uint32_t>(owner+attachmentOff);
-    return static_cast<uint32_t>(slot168(object,0x38,sx168(object),w114::reg(6),w114::reg(7)));
+    const uint32_t slot=load<uint32_t>(object)+0x38;
+    t35vu::setGprLow(5,object);
+    const auto self=gptr<void>(object+static_cast<uint32_t>(load<int16_t>(slot)));
+    return ::ga2::call<uint32_t(gptr<void>)>(load<uint32_t>(slot+4),self);
 }
-void setState168(uint32_t owner,uint32_t value)
+void setState168(uint32_t owner,int32_t value)
 {
     const uint32_t object=load<uint32_t>(owner+attachmentOff);
-    (void)slot168(object,0x28,value,sx168(object),w114::reg(7));
+    const uint32_t slot=load<uint32_t>(object)+0x28;
+    t35vu::setGprLow(6,object);
+    const auto self=gptr<void>(object+static_cast<uint32_t>(load<int16_t>(slot)));
+    (void)::ga2::call<uint32_t(gptr<void>,int32_t)>(load<uint32_t>(slot+4),self,value);
 }
 void begin168(uint32_t self)
 {

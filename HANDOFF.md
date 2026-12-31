@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 334
+
+Corrected the level-of-detail model calls in C03168 to use the signatures for virtual slots 5 and 7, the signed pointer adjustment and the original scratch registers. The archived Eigou 1 mismatch now passes. The five-disc suite passed 32,159,356 checks. The Eigou 1 battle passed all 298 completed comparisons. Private Eigou 2 and Mugen 1 scenarios changed starting orders, position and charge requirements, with an expanded weapon range on Mugen 1. They added seven sampled comparisons. All three battles repeated with matching traces and rejected all 305 deliberately corrupted comparisons. Incomplete returns earned no credit.
+
+Coverage is 20,013 of 32,393 pairs and 4,334 of 7,380 functions (58.73%).
+54 distinct issues are recorded. Of 12,380 outstanding pairs, 11,462 have
+no profile hit, 807 have incomplete returns, 16 have profile hits and
+95 use host replacements. Private audit SHA-256
+10558615e0aa088e0d8829600f137f734c34fe0815a47ffc1999771a19c84cd2
+
 ## Gameplay verification wave 333
 
 Eight private movie playlist routes on Zettai, Mugen 1 and both Eigou discs completed the remaining checks for C05051, C05288, C05289, C05841 and C05846. Each repeat reproduced the input recording and state trace. All 20 sampled comparisons matched and the controls detected all 20 injected errors.
@@ -5278,7 +5288,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4331 functions, 60.91% of bytes |
+| Verified on every applicable disc (L1) | 4334 functions, 60.98% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
