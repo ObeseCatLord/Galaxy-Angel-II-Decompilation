@@ -5,10 +5,10 @@
   "bytes_total": 2112176,
   "bytes_native": 2112176,
   "bytes_native_pct": 100.0,
-  "functions_verified_all_discs": 4305,
-  "functions_verified_all_discs_pct": 58.33,
-  "bytes_verified_all_discs": 1271104,
-  "bytes_verified_all_discs_pct": 60.18,
+  "functions_verified_all_discs": 4315,
+  "functions_verified_all_discs_pct": 58.47,
+  "bytes_verified_all_discs": 1274428,
+  "bytes_verified_all_discs_pct": 60.34,
   "gameplay_batches": [
     {
       "percent": 50,

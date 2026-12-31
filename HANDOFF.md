@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 325
+
+Six battle routes screened previously unseen functions across all five discs. Four routes reproduced their recorded inputs and state traces. All 18 sampled comparisons passed, and the controls caught all 18 injected errors. The checks included team colour bars, timed effects, model updates and packet recording.
+
+Coverage is 19,970 of 32,393 pairs and 4,315 of 7,380 functions (58.47%).
+61 distinct issues are recorded. Of 12,423 outstanding pairs, 11,506 have
+no profile hit, 807 have incomplete returns, 15 have profile hits and
+95 use host replacements. Private audit SHA-256
+f6cc41731e48d15e241e44233853c107e2c174353aad5634be3386aeba4269f9
+
 ## Gameplay verification wave 324
 
 Five gameplay routes reproduced the original state traces and controller inputs. A private verifier followed registered sprite drawing blocks to the original caller. All 71 sampled calls matched on repeat, and the controls detected all 71 injected errors. Interpolation passed 61 comparisons on Mugen 1, four on Eigou 1 and one on Eigou 2. The unlock flag callback passed two comparisons on Zettai and three on Mugen 2.
@@ -5188,7 +5198,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4305 functions, 60.18% of bytes |
+| Verified on every applicable disc (L1) | 4315 functions, 60.34% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
