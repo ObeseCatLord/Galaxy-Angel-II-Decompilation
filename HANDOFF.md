@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 321
+
+Two Eigou 1 battle routes reproduced controller inputs and game traces. Five sampled calls matched, including the same narrow text drawing function on both routes. All five injected errors were detected. The four distinct pairs complete C01661, C01662 and C01713 on all applicable discs.
+
+Coverage is 19,868 of 32,393 pairs and 4,253 of 7,380 functions (57.63%).
+61 distinct issues are recorded. Of 12,525 outstanding pairs, 11,604 have
+no profile hit, 813 have incomplete returns, 13 have profile hits and
+95 use host replacements. Private audit SHA-256
+64815aedf53138a7f8eb671c0d4ee28f0c50aa19591f0eda5589fa6ecf77e298
+
 ## Gameplay verification wave 320
 
 Checked each proposed battle against its disc archive before running the eight eligible pilots. Five routes reproduced their controller inputs and traces across the pilot, repeat and injected-error runs. Zettai contributed 21 new pairs, Mugen 2 three and Eigou 2 two. The checker caught all 26 injected errors.
@@ -5148,7 +5158,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4250 functions, 59.47% of bytes |
+| Verified on every applicable disc (L1) | 4253 functions, 59.50% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
