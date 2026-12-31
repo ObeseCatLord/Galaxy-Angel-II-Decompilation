@@ -162,8 +162,9 @@ void C07073(gptr<void> self,float dt)
             if (allowsScene415(currentOwner) && alive415(currentOwner))
                 Game_ClaimCurrentSceneRecord_C06848(gptr<void>(currentOwner),0x11u);
             Common_QueueTreeOfWord30_C00090(self);
-            return;
         }
+        // Both impact paths skip the lifetime update, even when the projectile continues.
+        return;
     }
     if (0.5f<=load<float>(s+0x154u)) store<float>(s+0x144u,load<float>(s+0x144u)+dt);
     else store<float>(s+0x154u,load<float>(s+0x154u)+dt);

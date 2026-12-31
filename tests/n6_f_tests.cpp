@@ -6,6 +6,7 @@
 #include "ga2/data_addr_n5_c.h"
 #include "ga2/data_addr_n6_f.h"
 #include "ga2/fpu.h"
+#include "ga2/ee.h"
 #include "test_support.h"
 #include "w_fp_support.h"
 
@@ -1438,6 +1439,11 @@ namespace tests
             W32(node + 8, kHeap + 0x6000);
             W32(node + 0x10, g);
             W32(node + 0x14, kHeap + 0x4000);
+            // A zero element count still leaves the copied quadword in t9.
+            W32(g + 0x10, 0);
+            ::ga2::setGpr128(25, _mm_setzero_si128());
+            Common_UpdateObjectFrames(gptr<void>(X));
+            GA2T_CHECK(_mm_movemask_epi8(_mm_cmpeq_epi32(::ga2::gpr128(25), _mm_set_epi32(0x44, 0x33, 0x22, 0x11))) == 0xffff);
             W32(g + 0x10, 1);
             W32(kHeap + 0x6000 + 0x50, kHeap + 0x6000 + 0x50);
             W32(kHeap + 0x6000 + 0x58, 0);

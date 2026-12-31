@@ -51,6 +51,17 @@ void movement413(bool guest)
     GA2T_CHECK(get32(self+0x100)==floatBitsOf(0.25f) && get32(self+0xf0)==0);
     GA2T_CHECK(get32(self+0xe8)==0 && get32(self+0xec)==0);
     GA2T_CHECK(!guest || env.preserved());
+#if GA2_DISC_IS(MUGEN_1)
+    // Use distinguishable quiet NaNs to check the destination of each position add.
+    setup413(env);
+    for(unsigned i=0;i<3;++i) {
+        put32(self+0x70+4*i,0xffc00011u);
+        put32(self+0xc0+4*i,0x7fc00022u);
+    }
+    invoke<&C03138>(env,guest,kAddr_C03138,gptr<void>(self),0.25f);
+    GA2T_CHECK(get32(self+0x70)==0xffc00011u && get32(self+0x74)==0xffc00011u);
+    GA2T_CHECK(get32(self+0x78)==0x7fc00022u && (!guest || env.preserved()));
+#endif
 }
 }
 #endif

@@ -100,8 +100,9 @@ void turn413(uint32_t self,uint32_t sp,float dt)
     auto a=vu::lqc2(self+0xc0), b=vu::lqc2(sp+0x70);
     a=vu::mul<vu::XYZ>(a,a,b); a=vu::add<vu::X>(a,a,vu::bc<1>(a)); a=vu::add<vu::X>(a,a,vu::bc<2>(a));
     vu::set(4,a); vu::set(5,b);
+    ::ga2::setGpr128(25,_mm_castps_si128(a));
     float cosine=vu::lane<vu::x>(a);
-    if(1.f<=cosine) cosine=1.f; else if(cosine< -1.f) cosine=-1.f;
+    if(!(cosine<1.f)) cosine=1.f; else if(cosine< -1.f) cosine=-1.f;
     const float angle=Libc_acosf_C05483(cosine);
     const uint32_t currentInfo=load<uint32_t>(self+0xd4);
     const uint32_t base=load<uint32_t>(self+0xfc)?0xcc:0x9c;
@@ -144,7 +145,14 @@ void C03138(gptr<void> self,float dt)
     for(unsigned i=0;i<3;++i) movement[i]=(load<float>(s+0xc0+4*i)*speed)*dt;
     store<uint32_t>(s+0xf4,0); store<float>(sp+0xc,1.f); store<float>(sp+0x1c,1.f);
     for(unsigned i=0;i<3;++i) {
-        const float next=load<float>(s+0x70+4*i)+movement[i];
+        const float position=load<float>(s+0x70+4*i);
+        float next=position+movement[i];
+#if GA2_DISC_IS(MUGEN_1)
+        // The reference adds x and y to the position registers, but z to the step register.
+        // Preserve the first operand's quieted payload when both inputs are NaNs.
+        if(position!=position && movement[i]!=movement[i])
+            next=::ga2::floatFromBits(::ga2::bitsOfFloat(i==2?movement[i]:position)|0x00400000u);
+#endif
         store<float>(sp+0x10+4*i,next); store<float>(sp+4*i,next-movement[i]);
         store<float>(s+0x70+4*i,next);
     }

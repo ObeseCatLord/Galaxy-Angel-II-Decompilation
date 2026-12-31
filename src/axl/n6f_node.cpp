@@ -213,7 +213,9 @@ namespace
         do
         {
             const uint32_t s3 = at<uint32_t>(s1 + 8u), P = at<uint32_t>(s1 + 0x10u);
-            ::ga2::store128(s3 + 0x10u, ::ga2::load128(P));
+            const auto element = ::ga2::load128(P);
+            ::ga2::setGpr128(25, element);
+            ::ga2::store128(s3 + 0x10u, element);
             if (at<uint32_t>(P + 0x10u) != 0u)
             {
                 const uint32_t out = elemMatrix(F, at<uint32_t>(s1 + 0x14u), kData_ObjVec_2dbbb0);
