@@ -1,5 +1,6 @@
 // Synthetic slot selection and emission cases for t320.
 #include "ga2gen.h"
+#include "ga2/data_addr_wave_t206.h"
 #include "ga2/data_addr_wave_t186.h"
 #include "ga2/data_addr_wave_t195.h"
 #include "ga2/data_addr_wave_t199.h"
@@ -160,6 +161,31 @@ void emission320(Env &env) {
  for(uint32_t i=0;i<521;++i) put32(kData_RandomState+4*i,0x1234567u*(i+1u));
  for(uint32_t i=0;i<6*16*2;++i) put32(queues[GA2_DISC]+4*i,0);
 }
+// A hit on the current slot uses the scene selected through the root's array.
+void impact320(bool guest) {
+ Env env; if(!env.ok) return;
+ constexpr uint32_t roots[]={0x2b6640,0x2d2b40,0x2b8140,0x2e0bc0,0x2d3bc0};
+ constexpr uint32_t pending[]={0x2ccb18,0x2e9068,0x2ce638,0x2f7118,0x2ea118};
+ constexpr uint32_t root=0x940000, scenes=0x941000, scene=0x942000, records=0x943000;
+ emission320(env);
+ put32(sys+st,2); put32(sys+cur,1); put32(target+0x168,1); put32(target+valid,1);
+ put32(sys+(GA2_DISC_IS(EIGOU_1)?0xd8c:0xba0),other);
+ put32(req,1); put32(req+4,0); put32(req+8,0); put32(req+0x10,1);
+ put32(roots[GA2_DISC],root); put32(root+0xc,scenes); put32(scenes+8,scene);
+ put32(scene+0x90,floatBitsOf(3.f)); put32(scene+0x94,floatBitsOf(4.f));
+ put32(pending[GA2_DISC],0); put32(pending[GA2_DISC]+4,0);
+ // Only the vibration table admits the target at distance five.
+ put32(kData_Ptr_SlgModelTable_t206-4,records+0x200);
+ put32(kData_Ptr_SlgModelTable_t206,records);
+ put32(records+0x14,records+0x100); put32(records+0x18,records+0x114);
+ put32(records+0x108,floatBitsOf(6.f));
+ for(unsigned group : {5u,13u}) put32(queues[GA2_DISC]+(group*6+2)*8+4,1);
+ invoke<&Game_TransferSlotAmount_C01654>(env,guest,kAddr_Game_TransferSlotAmount_C01654,
+  gptr<void>(sys),gptr<void>(req));
+ GA2T_CHECK(env.ctx.vu0_q==5.f);
+ GA2T_CHECK(get32(pending[GA2_DISC])==0 && get32(pending[GA2_DISC]+4)!=0);
+ GA2T_CHECK(!guest || env.preserved());
+}
 void emissions320(bool guest) {
  Env env; if(!env.ok) return;
  emission320(env);
@@ -186,7 +212,7 @@ void emissions320(bool guest) {
 }
 int runW320Functions() {
  const int before=::ga2test::counters().failures;
- for(bool guest : {false,true}) { selection320(guest); emissions320(guest); }
+ for(bool guest : {false,true}) { selection320(guest); emissions320(guest); impact320(guest); }
  return ::ga2test::counters().failures-before;
 }
 GA2T_REGISTER(runW320Functions);

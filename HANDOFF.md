@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 329
+
+Combat effects now select the active scene through the scene array and use the separate vibration distance table. All 32,159,261 regression checks passed. The Mugen 1 pilot, repeat and corruption control reproduced 277 inputs and identical traces. All 534 sampled comparisons matched and the control caught every injected error. C02374 passed 35 comparisons. C01903 had incomplete returns and earned no credit.
+
+Coverage is 19,990 of 32,393 pairs and 4,324 of 7,380 functions (58.59%).
+59 distinct issues are recorded. Of 12,403 outstanding pairs, 11,485 have
+no profile hit, 808 have incomplete returns, 15 have profile hits and
+95 use host replacements. Private audit SHA-256
+e1c36c0ea3acbf8244464ffd2748aada8c41cc0e194e66b249b79c9607def458
+
 ## Gameplay verification wave 328
 
 The projectile update now preserves the first matrix row in t0 for the following sine calculation. All 32,159,243 regression checks and 16 archived failure cases passed. Two Eigou 1 battles repeated their controller inputs and traces on the rebuilt game. All 460 comparisons matched and the controls caught all 460 injected errors. Of these, 96 checked the projectile update, including all 64 calls that had previously failed. Six late RAM samples on the second route differed from the older build. The current runs agreed throughout.
@@ -5228,7 +5238,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4323 functions, 60.38% of bytes |
+| Verified on every applicable disc (L1) | 4324 functions, 60.49% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

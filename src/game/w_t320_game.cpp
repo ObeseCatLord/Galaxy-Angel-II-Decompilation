@@ -33,7 +33,7 @@ uint64_t sx320(uint32_t v) { return static_cast<uint64_t>(static_cast<int64_t>(s
 uint32_t sys() { return load<uint32_t>(sys320[GA2_DISC]); }
 uint32_t slot(uint32_t index) { return load<uint32_t>(sys()+0x178u+index*4u); }
 uint32_t manager() {
- return load<uint32_t>(load<uint32_t>(root320[GA2_DISC])+0xcu+load<uint32_t>(sys()+state320)*4u);
+ return load<uint32_t>(load<uint32_t>(load<uint32_t>(root320[GA2_DISC])+0xcu)+load<uint32_t>(sys()+state320)*4u);
 }
 void refill(uint32_t p,int32_t amount,float scale) {
  if(!load<uint32_t>(p+flag320)) return;

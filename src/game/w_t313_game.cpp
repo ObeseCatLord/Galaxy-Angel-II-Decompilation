@@ -62,12 +62,11 @@ namespace
         vu::setQ(vu::sqrt(vu::lane<vu::x>(vu::reg(4))));
         return vu::q();
     }
-    float first313(uint32_t index,uint32_t stride,uint32_t offset,uint32_t shift,uint32_t inv)
+    float first313(uint32_t index,uint32_t tableOffset,uint32_t offset,uint32_t shift,uint32_t inv)
     {
-        const uint32_t record=load<uint32_t>(models313[GA2_DISC])+index*16u;
+        const uint32_t record=load<uint32_t>(models313[GA2_DISC]+tableOffset)+index*16u;
         const uint32_t begin=load<uint32_t>(record+4u), end=load<uint32_t>(record+8u);
         const uint32_t count=static_cast<uint32_t>(static_cast<int32_t>(end-begin)>>shift)*inv;
-        (void)stride;
         return count ? load<float>(begin+offset) : 0.0f;
     }
 }
@@ -110,7 +109,7 @@ void Game_QueueModelPair_C01837(gptr<void> self,int32_t group,uint64_t target)
     old=load<uint32_t>(pending313[GA2_DISC]);
     if(old) Game_QueueTableEntryIfGlobalWord_C01856(static_cast<int64_t>(sx313(old)));
     if(first) {
-        const float limit=first313(first,0x38,0xc,3,0xb6db6db7u);
+        const float limit=first313(first,0,0xc,3,0xb6db6db7u);
         if(!target || distance<limit) {
             store<uint32_t>(pending313[GA2_DISC],Game_CreateAnimTask_C01853(static_cast<int32_t>(first)).addr);
             store<uint32_t>(self.addr+0x130,load<uint32_t>(self.addr+0x60));
@@ -130,7 +129,7 @@ void Game_QueueModelPair_C01837(gptr<void> self,int32_t group,uint64_t target)
 #endif
     }
     if(second) {
-        const float limit=first313(second,0x14,8,2,0xcccccccdu);
+        const float limit=first313(second,4,8,2,0xcccccccdu);
         if(!target || distance<limit) {
 #if GA2_FAMILY_IS(A)
             const uint32_t task=Game_NewSlgModel_C06831(static_cast<int32_t>(second));
