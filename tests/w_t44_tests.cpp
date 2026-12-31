@@ -150,7 +150,7 @@ namespace tests
             const uint32_t self = 0xd00000u, game = 0xd10000u, out = 0xd20000u;
             const auto E = [](uint32_t k) { return 0xd30000u + k * 0x1000u; };
             ::ga2test::installArena();
-            ::ga2test::installContext();
+            auto &ctx = ::ga2test::installContext();
             wr(kData_Ptr_Table_C02046, game);
             wf(kData_Float_Radius_C02046, 3.0f);
             wr(self + kAnchor, E(0));
@@ -200,7 +200,14 @@ namespace tests
             GA2T_CHECK(eigou1 ? (outAt(3) == E(8) && outAt(4) == E(9) && outAt(5) == 0xeeeeeeeeu) : outAt(3) == 0xeeeeeeeeu);
             // the count stops the walk
             reset();
+            ctx.vu0_vf[4] = _mm_set1_ps(-1.f);
+            ctx.vu0_vf[5] = _mm_set1_ps(-1.f);
             GA2T_CHECK(Game_CollectNearbyEntities_C02046(gptr<void>(self), gptr<uint32_t>(out), 2) == 2);
+            float anchor[4], squared[4];
+            _mm_storeu_ps(anchor, ctx.vu0_vf[4]);
+            _mm_storeu_ps(squared, ctx.vu0_vf[5]);
+            GA2T_CHECK(anchor[0] == 0.f && anchor[1] == 0.f && anchor[2] == 0.f && anchor[3] == 0.f);
+            GA2T_CHECK(squared[0] == 9.f && squared[1] == 4.f && squared[2] == 4.f && squared[3] == 7.f);
             GA2T_CHECK(outAt(0) == E(0) && outAt(1) == E(1) && outAt(2) == 0xeeeeeeeeu);
             reset();
             GA2T_CHECK(Game_CollectNearbyEntities_C02046(gptr<void>(self), gptr<uint32_t>(out), 3) == 3);

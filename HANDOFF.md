@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 339
+
+The distance calculation now preserves the anchor in vf4 and the accumulated squared distance vector in vf5. The previously failing capture matched after the fix. The full suite passed 32,159,401 checks, including register assertions on all five discs.
+
+Coverage is 20,331 of 32,393 pairs and 4,450 of 7,380 functions (60.30%).
+54 distinct issues are recorded. Of 12,062 outstanding pairs, 11,133 have
+no profile hit, 818 have incomplete returns, 16 have profile hits and
+95 use host replacements. Private audit SHA-256
+85ed33d18afc488df3e71b20ca409f7600c0f78bea7ac6bada7350cf0b7d2b3a
+
 ## Gameplay verification wave 338
 
 Five battles with six allies at staggered distances added 87 function and disc pairs. Each replay reproduced its pilot inputs and state trace. All 392 sampled calls matched and the controls detected all 392 injected errors. The Eigou 2 scenario used a remapped Mugen 1 battle. Six incomplete returns received no credit.

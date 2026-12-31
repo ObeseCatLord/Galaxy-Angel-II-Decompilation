@@ -71,6 +71,8 @@ int32_t Game_CollectNearbyEntities_C02046(gptr<void> self, gptr<uint32_t> out, i
                 vf5 = vu::mul<vu::XYZ>(vf5, vf5, vf5);
                 vf5 = vu::add<vu::X>(vf5, vf5, vu::bc<vu::y>(vf5));
                 vf5 = vu::add<vu::X>(vf5, vf5, vu::bc<vu::z>(vf5));
+                vu::set(4u, vf4);
+                vu::set(5u, vf5);
                 const float distance = vu::lane<vu::x>(vf5);
                 float radius = ::ga2::at<float>(kData_Float_Radius_C02046);
                 radius = radius * radius;
