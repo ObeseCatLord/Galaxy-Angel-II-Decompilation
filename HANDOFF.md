@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 332
+
+The diagnostic formatter now records the indirect character callback through its guest continuations. With the native formatter installed, sceSnprintf and _sceMpegError1 passed on Zettai and Mugen 2. All 32,159,282 regression checks passed. Four movie runs matched all ten completed comparisons and the controls detected all ten injected errors.
+
+Coverage is 19,996 of 32,393 pairs and 4,326 of 7,380 functions (58.62%).
+55 distinct issues are recorded. Of 12,397 outstanding pairs, 11,479 have
+no profile hit, 808 have incomplete returns, 15 have profile hits and
+95 use host replacements. Private audit SHA-256
+1fa47e19408dedabfad05d7955e2e3f1abdcb9410652616a649715bc0d59e088
+
 ## Gameplay verification wave 331
 
 The frame updater preserves the copied quadword in t9. Guided projectiles skip the lifetime update on impact and retain the original floating-point behavior during movement. All 32,159,282 regression checks and six archived failures passed. Mugen 1 matched 974 comparisons, including 12 for C03138. Mugen 2 matched 6,155 comparisons, including 119 for C07073 and 581 for C06844. Both controls caught every injected error.

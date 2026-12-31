@@ -3464,7 +3464,16 @@ namespace
                     return;
             }
         }
+        // The emitter is a jalr, even when the formatter itself was reached by a direct call.
+        // Keep the guest frame and the real link through any callback continuations.
+        const auto &scheduler = env.runtime->eeScheduler();
+        ::ga2::diff::IndirectCall call;
+        if ((::ga2::diff::g_effectMode & 3u) == 1u)
+            call = ::ga2::diff::indirectCallBegin(env.rdram, regs.ctx, target,
+                ::ga2::diff::IndirectCallBoundary{site, site + 8u, scheduler.eeCycleCount()});
         ::ga2::abi::calloutGuestFrame(target, site);
+        if (call.logged)
+            ::ga2::diff::indirectCallEnd(call, env.ctx, scheduler.eeCycleCount());
     }
 
     void runDiagnosticFloatArgs()
