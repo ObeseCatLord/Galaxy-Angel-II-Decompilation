@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 346
+
+Two artificial battle scenarios reproduced 195 and 210 controller events and their pilot state traces. Four sampled calls matched and all four injected errors were detected. Two functions reached coverage on every applicable disc.
+
+Coverage is 20,470 of 32,393 pairs and 4,513 of 7,380 functions (61.15%).
+54 distinct issues are recorded. Of 11,923 outstanding pairs, 10,988 have
+no profile hit, 824 have incomplete returns, 16 have profile hits and
+95 use host replacements. Private audit SHA-256
+1b118cf4b86a10e5534c48d6354e5f08644def34645dea12cb36df568151789c
+
 ## Gameplay verification wave 345
 
 Three battles on Eigou 1, Zettai and Mugen 2 selected all functions with no recorded profile hit on their respective discs. The scenarios used artificial starting positions and reduced charge requirements. The Zettai and Eigou 1 scenarios also lowered enemy shields. All repeats reproduced the pilot inputs and state traces. All 48 sampled calls matched and controls caught all 48 injected errors.
@@ -5398,7 +5408,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4511 functions, 64.74% of bytes |
+| Verified on every applicable disc (L1) | 4513 functions, 64.75% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
