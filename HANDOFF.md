@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 330
+
+The collision update now passes the trail type in t0 and clears the alternate cost flag in t1. Both archived failures and all 32,159,273 regression checks passed. Two Mugen 2 battles matched on repeat, with 8,076 comparisons and 8,076 detected corruptions. The collision update accounted for 687 comparisons including the two historical call numbers.
+
+Coverage is 19,991 of 32,393 pairs and 4,325 of 7,380 functions (58.60%).
+59 distinct issues are recorded. Of 12,402 outstanding pairs, 11,484 have
+no profile hit, 808 have incomplete returns, 15 have profile hits and
+95 use host replacements. Private audit SHA-256
+5255900a4fed05595b8443ef7d11a0db6396ff12e2ad03c7e2c9d7d03a1a9f64
+
 ## Gameplay verification wave 329
 
 Combat effects now select the active scene through the scene array and use the separate vibration distance table. All 32,159,261 regression checks passed. The Mugen 1 pilot, repeat and corruption control reproduced 277 inputs and identical traces. All 534 sampled comparisons matched and the control caught every injected error. C02374 passed 35 comparisons. C01903 had incomplete returns and earned no credit.
@@ -5238,7 +5248,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4324 functions, 60.49% of bytes |
+| Verified on every applicable disc (L1) | 4325 functions, 60.59% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

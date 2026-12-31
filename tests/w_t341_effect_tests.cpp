@@ -139,6 +139,22 @@ void counterEffect341(bool guest,uint32_t state)
     put32(self+0x168,state); put32(self+0x5ec,0); putFloat(self+0x1a8,1.f);
     put32(self+0x2fc,link); put32(self+0x1dc,100); putFloat(self+0x280,1.f);
     put32(info+0x28,3);
+    if(state==3) {
+        // The trail variant passes 2 in t0 and clears t1, selecting the scaled cost.
+        seedModelSet341(system);
+        put32(0x600000+4*0x34,0x601000);
+
+        put32(counters,1); put32(info,2); put32(info+4,0x238c); put32(info+8,0x935000);
+        put32(info+0x8c,7); putFloat(self+0x280,2.f);
+        put32(self+0x16c,3); put32(queueTable+2*6*8,0); put32(queueTable+2*6*8+4,0);
+        invoke<&Game_AdvanceCollisionEffect_C06844>(env,guest,kAddr_Game_AdvanceCollisionEffect_C06844,
+            0.5f,0.f,gptr<void>(info),gptr<void>(self));
+        GA2T_CHECK(get32(self+0x1dc)==94 && get32(counters)==2);
+        const uint32_t task=get32(0x702000+3*4)+0x60; // first recycled handle
+        GA2T_CHECK(task>0x60 && get32(task+0xec)==2 && get32(task+0xf0)==0);
+        GA2T_CHECK(!guest || env.preserved());
+        return;
+    }
     invoke<&Game_AdvanceCollisionEffect_C06844>(env,guest,kAddr_Game_AdvanceCollisionEffect_C06844,
         0.5f,0.f,gptr<void>(info),gptr<void>(self));
     if(state==4) {
@@ -182,6 +198,7 @@ int runW341Effect() {
     for(bool guest:{false,true}) {
         effect341(guest);
         counterEffect341(guest,2);
+        counterEffect341(guest,3);
         counterEffect341(guest,4);
     }
 #endif

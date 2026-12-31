@@ -217,7 +217,7 @@ void Game_AdvanceCollisionEffect_C06844(float delta,float value,gptr<void> infoP
             store<float>(info+0x80,duration);
         }
         f341(12,0.0f);
-        (void)Game_CreateTrailModelTask_C07076(selfPtr,link,infoPtr,ptr341(vectors),0,2,0.0f);
+        (void)Game_CreateTrailModelTask_C07076(selfPtr,link,infoPtr,ptr341(vectors),2,0,0.0f);
     } else {
         const uint32_t direction=sp+0x50;
         if(state==5 && word341(info+4)==0x238c) (void)Game_CreateModelObject_C07111(self);
