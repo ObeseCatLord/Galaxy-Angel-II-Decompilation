@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 316
+
+Eleven pilots across five discs yielded three audited routes. Two Mugen 1 mission variants matched C01933 and C02840. The Eigou 1 route matched ten calls to C00503. All three repeated their inputs and traces and passed their corruption controls.
+
+Coverage is 19,789 of 32,393 pairs and 4,225 of 7,380 functions (57.25%).
+63 distinct issues are recorded. Of 12,604 outstanding pairs, 11,688 have
+no profile hit, 808 have incomplete returns, 13 have profile hits and
+95 use host replacements. Private audit SHA-256
+83eac58c9681dee90b3af2a22fff19ed16ecbf280019ce55efc0fb8c33e33c9a
+
 ## Gameplay verification wave 315
 
 Corrected voice indices in C02156 and C03066, preserved the vector accumulator and took the timer decrement from the parent task. Added timer regression checks for all three applicable discs. The five-disc build passed 32,159,155 checks. All three live routes reproduced controller inputs and game traces across the initial, repeat and corruption runs. All four sampled calls matched and the checker caught all four injected errors. The archived fixtures omit data needed to replay the corrected sound path offline.
@@ -5098,7 +5108,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4223 functions, 59.08% of bytes |
+| Verified on every applicable disc (L1) | 4225 functions, 59.08% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
