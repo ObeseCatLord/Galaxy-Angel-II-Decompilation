@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 347
+
+C07177 now stores all three transformed endpoint coordinates before the collision probe. The original Mugen 2 failure passed isolated replay and all 32,159,425 regression checks passed.
+
+Coverage is 20,472 of 32,393 pairs and 4,514 of 7,380 functions (61.17%).
+53 distinct issues are recorded. Of 11,921 outstanding pairs, 10,987 have
+no profile hit, 823 have incomplete returns, 16 have profile hits and
+95 use host replacements. Private audit SHA-256
+42fe0c93ac6f396e0e8a7c717e639ead88fc28ecd5d2ce58c86396837b139bfd
+
 ## Gameplay verification wave 346
 
 Two artificial battle scenarios reproduced 195 and 210 controller events and their pilot state traces. Four sampled calls matched and all four injected errors were detected. Two functions reached coverage on every applicable disc.
@@ -5408,7 +5418,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4513 functions, 64.75% of bytes |
+| Verified on every applicable disc (L1) | 4514 functions, 64.78% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

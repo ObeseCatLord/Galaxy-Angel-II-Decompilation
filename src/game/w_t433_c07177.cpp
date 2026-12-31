@@ -59,6 +59,8 @@ void C07177(gptr<void> self, float dt)
     ::ga2::g_env.ctx->f[0]=px; ::ga2::g_env.ctx->f[1]=py; ::ga2::g_env.ctx->f[2]=pz; ::ga2::g_env.ctx->f[6]=1.f;
     ::ga2::g_env.ctx->f[3]=y; ::ga2::g_env.ctx->f[4]=z; ::ga2::g_env.ctx->f[5]=x; ::ga2::g_env.ctx->f[6]=1.f;
     const uint32_t owner=load<uint32_t>(s+0x8cu);
+    // Retain the endpoint on the effect before dispatching the probe.
+    store<float>(s+0x74u,px); store<float>(s+0x78u,py); store<float>(s+0x7cu,pz);
     store<uint32_t>(sp+0x40u,owner?load<uint32_t>(model+0x0cu):0u);
     store<uint32_t>(sp+0x44u,load<uint32_t>(load<uint32_t>(s+0x80u)+0x168u));
     store<uint32_t>(sp+0x48u,0u); store<uint32_t>(sp+0x4cu,0u);

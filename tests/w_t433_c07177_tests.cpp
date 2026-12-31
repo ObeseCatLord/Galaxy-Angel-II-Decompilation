@@ -37,6 +37,9 @@ void emptyProbe(bool guest, uint32_t route)
     GA2T_CHECK(get32(self+0x68u)==floatBitsOf(10.f));
     GA2T_CHECK(get32(self+0x6cu)==floatBitsOf(20.f));
     GA2T_CHECK(get32(self+0x70u)==floatBitsOf(30.f));
+    GA2T_CHECK(get32(self+0x74u)==floatBitsOf(10.f));
+    GA2T_CHECK(get32(self+0x78u)==floatBitsOf(20.f));
+    GA2T_CHECK(get32(self+0x7cu)==floatBitsOf(32.f));
     GA2T_CHECK(get32(kStack-0xd0u+0x38u)==floatBitsOf(32.f));
     GA2T_CHECK(get32(self+0x84u)==floatBitsOf(3.f));
     GA2T_CHECK(get32(self+0x8cu)==source); // A zero probe result does not clear the queued owner.
