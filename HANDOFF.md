@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 349
+
+Enabling the previously verified C04624 helper let both drawing routines return in an artificial battle. The repeat reproduced 68 controller inputs and the state trace. All 78 beam and 12 fading beam comparisons matched, and the control detected all 90 injected errors.
+
+Coverage is 20,475 of 32,393 pairs and 4,516 of 7,380 functions (61.19%).
+54 distinct issues are recorded. Of 11,918 outstanding pairs, 10,987 have
+no profile hit, 820 have incomplete returns, 16 have profile hits and
+95 use host replacements. Private audit SHA-256
+85889afe2bdac47e5234c9bc54718c6a0866ac5eca938da3f6a4ebb470bee940
+
 ## Gameplay verification wave 348
 
 Sampling every seventh call during an artificial battle yielded 22 complete comparisons for C07178. All matched on repeat and the control detected all 22 injected errors. The replay reproduced the pilot state trace and 210 controller events.
@@ -5428,7 +5438,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4514 functions, 64.78% of bytes |
+| Verified on every applicable disc (L1) | 4516 functions, 64.93% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
