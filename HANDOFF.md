@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 338
+
+Five battles with six allies at staggered distances added 87 function and disc pairs. Each replay reproduced its pilot inputs and state trace. All 392 sampled calls matched and the controls detected all 392 injected errors. The Eigou 2 scenario used a remapped Mugen 1 battle. Six incomplete returns received no credit.
+
+Coverage is 20,330 of 32,393 pairs and 4,450 of 7,380 functions (60.30%).
+55 distinct issues are recorded. Of 12,063 outstanding pairs, 11,134 have
+no profile hit, 818 have incomplete returns, 16 have profile hits and
+95 use host replacements. Private audit SHA-256
+50a8fe2e9cf89baccf4cde6f69ce8c763661a4ea0dc0c424e40a3a1bdea82ca3
+
 ## Gameplay verification wave 337
 
 The moving effect now rerolls its own offsets instead of passing its target to C02022. C03041 preserves the scaled row in vf5 and C02086 normalizes the current direction by its length. All four archived register failures passed and both previous crash scenarios completed. The five-disc suite passed 32,159,391 checks. Eleven controlled battles repeated 49 comparisons and rejected all 49 deliberately corrupted results. Six previous issues closed.
@@ -5318,7 +5328,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4435 functions, 63.67% of bytes |
+| Verified on every applicable disc (L1) | 4450 functions, 63.86% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
