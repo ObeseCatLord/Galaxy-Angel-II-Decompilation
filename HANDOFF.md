@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 326
+
+Sixteen pilots yielded five routes with new comparisons across all five discs. Controller events and state traces repeated exactly. All 64 sampled comparisons matched and the controls detected all 64 injected errors. On Mugen 1 a change in battle inputs exposed 12 functions including model task creation, projected object filtering and rotated sprite drawing.
+
+Coverage is 19,987 of 32,393 pairs and 4,322 of 7,380 functions (58.56%).
+61 distinct issues are recorded. Of 12,406 outstanding pairs, 11,488 have
+no profile hit, 808 have incomplete returns, 15 have profile hits and
+95 use host replacements. Private audit SHA-256
+fcc90b50cc81c1e6add3d9e0ab0306324ff602dc843298ca7b6193cda232f7fd
+
 ## Gameplay verification wave 325
 
 Six battle routes screened previously unseen functions across all five discs. Four routes reproduced their recorded inputs and state traces. All 18 sampled comparisons passed, and the controls caught all 18 injected errors. The checks included team colour bars, timed effects, model updates and packet recording.
@@ -5198,7 +5208,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4315 functions, 60.34% of bytes |
+| Verified on every applicable disc (L1) | 4322 functions, 60.37% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
