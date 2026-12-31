@@ -5,6 +5,10 @@
 
 GA2_BEGIN_DISC_NS
 #if !GA2_FAMILY_IS(A)
+namespace salvo410 {
+void updateFreeFrame(uint32_t data,uint32_t sp);
+void updateVisual(uint32_t data,uint32_t sp,float dt);
+}
 namespace tests {
 namespace {
 using namespace ::t115test;
@@ -30,6 +34,25 @@ void seed410(Env &env) {
     put32(invalidHandle,0xffffffffu); put32(task+0x140,0xffffffffu);
     put32(owner+animatorOffset,animator); vtableSlot(animator,table,0x28,-8,stubAddress(0));
     vtableSlot(animator,table,0x38,4,stubAddress(1));
+}
+void freeFlightLanes410() {
+    Env env; if(!env.ok) return; seed410(env);
+    constexpr uint32_t data=task+0x60, shot=0x960000, frame=kStack-0x400;
+    constexpr uint32_t coefficients[]={0x362e9c5a,0xb94fb222,0x3c08873d,0xbe2aaaa3};
+    for(uint32_t i=0;i<4;++i) put32(kData_AxlSinCoefs+4*i,coefficients[i]);
+    for(uint32_t i=0;i<4;++i) put32(data+0x20+0x14*i,floatBitsOf(1.f));
+    put32(data+0x28,floatBitsOf(-0.375f));
+    put32(data+0xd4,floatBitsOf(1.f)); put32(data+0xdc,shot);
+    put32(data+0x18,floatBitsOf(0.5f)); put32(data+0xa0,floatBitsOf(1.f));
+    env.ctx.r[8]=_mm_setzero_si128();
+    salvo410::updateFreeFrame(data,frame);
+    uint32_t words[4];
+    std::memcpy(words,&env.ctx.r[8],sizeof words);
+    for(unsigned i=0;i<4;++i) GA2T_CHECK(words[i]==get32(data+0x20+4*i));
+    salvo410::updateVisual(data,frame,0.25f);
+    std::memcpy(words,&env.ctx.vu0_vf[6],sizeof words);
+    GA2T_CHECK(words[2]==floatBitsOf(-0.375f));
+    GA2T_CHECK(get32(data+0x18)==floatBitsOf(0.75f));
 }
 void ownerGate410(bool guest) {
     Env env; if(!env.ok) return; seed410(env);
@@ -141,6 +164,7 @@ void delayed410(bool guest,float start,float dt,uint32_t count,bool expires) {
 }
 int runW410C03071() {
     const int before=::ga2test::counters().failures;
+    freeFlightLanes410();
     for(bool guest:{false,true}) {
         ownerGate410(guest); waitForAnimation410(guest); waitForSharedEffect410(guest); attachedFlight410(guest,false); attachedFlight410(guest,true);
         retire410(guest,3,false); retire410(guest,1,true);

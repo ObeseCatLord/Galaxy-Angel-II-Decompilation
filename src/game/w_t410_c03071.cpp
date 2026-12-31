@@ -380,7 +380,11 @@ void updateAttachedFrame(uint32_t data,uint32_t sp) {
 }
 void updateFreeFrame(uint32_t data,uint32_t sp) {
     liveRegister(16,data+0x60);
-    for(uint32_t i=0;i<0x40;i+=0x10) ::ga2::store128(data+0x60+i,::ga2::load128(data+0x20+i));
+    // The first quadword stays in t0. Axl_Sin reads the upper lanes after the scalar move.
+    const auto first=::ga2::load128(data+0x20);
+    ::ga2::setGpr128(8,first);
+    ::ga2::store128(data+0x60,first);
+    for(uint32_t i=0x10;i<0x40;i+=0x10) ::ga2::store128(data+0x60+i,::ga2::load128(data+0x20+i));
     scaleFrame(data+0x60,sp+0x340,data+0x60,load<float>(data+0xd4));
 }
 // Invert a rigid transform using its transposed rotation and translated origin.

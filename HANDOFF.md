@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 328
+
+The projectile update now preserves the first matrix row in t0 for the following sine calculation. All 32,159,243 regression checks and 16 archived failure cases passed. Two Eigou 1 battles repeated their controller inputs and traces on the rebuilt game. All 460 comparisons matched and the controls caught all 460 injected errors. Of these, 96 checked the projectile update, including all 64 calls that had previously failed. Six late RAM samples on the second route differed from the older build. The current runs agreed throughout.
+
+Coverage is 19,989 of 32,393 pairs and 4,323 of 7,380 functions (58.58%).
+60 distinct issues are recorded. Of 12,404 outstanding pairs, 11,486 have
+no profile hit, 808 have incomplete returns, 15 have profile hits and
+95 use host replacements. Private audit SHA-256
+5083e940137308b90d65547d08cc93144e9303c2181291177cfa686469f09ad5
+
 ## Gameplay verification wave 327
 
 Eight pilots covered battles on all five discs. The Mugen 2 battle reproduced 160 controller events and the original state trace. Its sampled model update dispatch matched on repeat and the control detected the injected error.
