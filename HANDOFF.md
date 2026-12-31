@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 320
+
+Checked each proposed battle against its disc archive before running the eight eligible pilots. Five routes reproduced their controller inputs and traces across the pilot, repeat and injected-error runs. Zettai contributed 21 new pairs, Mugen 2 three and Eigou 2 two. The checker caught all 26 injected errors.
+
+Coverage is 19,864 of 32,393 pairs and 4,250 of 7,380 functions (57.59%).
+61 distinct issues are recorded. Of 12,529 outstanding pairs, 11,608 have
+no profile hit, 813 have incomplete returns, 13 have profile hits and
+95 use host replacements. Private audit SHA-256
+c9bd9bcc9fb6b2b0a89c63e499a8dc58c983e025c0689e6aa0789cf258a6dfcc
+
 ## Gameplay verification wave 319
 
 Six pilots led to three audited routes with 25 matching comparisons. Eigou 1 contributed eight new pairs, Eigou 2 seven and Zettai six. Matched controller inputs, repeat traces and injected-error checks confirmed each accepted route. The Zettai control finished independently after its controller exited and passed the same audit.
@@ -5138,7 +5148,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4243 functions, 59.41% of bytes |
+| Verified on every applicable disc (L1) | 4250 functions, 59.47% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
