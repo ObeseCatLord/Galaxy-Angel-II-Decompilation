@@ -302,6 +302,7 @@ gptr<void> Game_CreateTransformedTask_C03066(gptr<void> parent,uint64_t word,gpt
         auto acc=vu::mula<vu::XYZW>(vu::reg(0),vu::lqc2(src),vu::bc<vu::x>(v));
         acc=vu::madda<vu::XYZW>(acc,vu::lqc2(src+16),vu::bc<vu::y>(v));
         acc=vu::madda<vu::XYZW>(acc,vu::lqc2(src+32),vu::bc<vu::z>(v));
+        vu::setAcc(acc);
         auto out=vu::madd<vu::XYZW>(vu::reg(9),acc,vu::lqc2(src+48),vu::bc<vu::w>(v));
         const auto input=vu::lqc2(sp);
         const auto result=vu::add<vu::XYZ>(out,out,input);
@@ -342,9 +343,9 @@ gptr<void> Game_CreateTransformedTask_C03066(gptr<void> parent,uint64_t word,gpt
     const uint32_t d=load<uint32_t>(desc+static_cast<uint32_t>(index)*4u);
     const uint32_t e=load<uint32_t>(desc+static_cast<uint32_t>(tag)*4u);
     store<uint32_t>(o+0xb0u,d); store<uint32_t>(o+0xb4u,e);
-    Game_UpdateVoiceReference_C01873(p275(load<uint32_t>(static_cast<uint32_t>(word)+0x58u)),static_cast<uint32_t>(word)+0x190u);
+    Game_UpdateVoiceReference_C01873(p275(load<uint32_t>(parent.addr+0x28u)),static_cast<uint32_t>(word)+0x190u);
     const uint32_t w=static_cast<uint32_t>(word);
-    const uint32_t end=load<uint32_t>(w+timeOff)-load<uint32_t>(o+0x74u);
+    const uint32_t end=load<uint32_t>(w+timeOff)-load<uint32_t>(parent.addr+0x1cu);
     store<uint32_t>(w+timeOff,end);
     store<uint32_t>(r+0x18u,1u); store<uint32_t>(r+0x10u,1u); store<uint32_t>(r+0x14u,0u);
     return p275(o);

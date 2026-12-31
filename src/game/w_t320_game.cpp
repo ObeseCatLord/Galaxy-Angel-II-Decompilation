@@ -152,7 +152,7 @@ void Game_EmitDirectedShot_C02156(gptr<void> self,gptr<void> input,gptr<void> pa
  Game_NewShotTask_C03015(gptr<const void>(params.addr),self,other.addr,gptr<const void>(m),gptr<const void>(f.addr()));
  Game_NewIndexedCloneSprite_C02404(load<uint32_t>(params.addr)==0x13?0x35:0x31,sx320(m),1,0,0.f,0.f,0.f);
  Game_QueueModelPair_C01837(gptr<void>(manager()),2,sx320(self.addr+0x190));
- Game_UpdateVoiceReference_C01873(gptr<void>(load<uint32_t>(params.addr+0x74)),sx320(self.addr+0x190));
+ Game_UpdateVoiceReference_C01873(gptr<void>(load<uint32_t>(params.addr+0x7c)),sx320(self.addr+0x190));
 }
 
 // orig mugen-1 0x18b4a8, eigou-1 0x190b40, eigou-2 0x18bfc8; cluster C02157

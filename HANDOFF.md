@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 315
+
+Corrected voice indices in C02156 and C03066, preserved the vector accumulator and took the timer decrement from the parent task. Added timer regression checks for all three applicable discs. The five-disc build passed 32,159,155 checks. All three live routes reproduced controller inputs and game traces across the initial, repeat and corruption runs. All four sampled calls matched and the checker caught all four injected errors. The archived fixtures omit data needed to replay the corrected sound path offline.
+
+Coverage is 19,786 of 32,393 pairs and 4,223 of 7,380 functions (57.22%).
+63 distinct issues are recorded. Of 12,607 outstanding pairs, 11,692 have
+no profile hit, 808 have incomplete returns, 12 have profile hits and
+95 use host replacements. Private audit SHA-256
+1798034c2745c03a2d8b6677fa6d0a544300f62fd882b21ff4dac912f8efc747
+
 ## Gameplay verification wave 314
 
 Eight mission replays yielded four new pairs across three routes. The pilot, repeat and deliberate-error runs matched inputs and game traces on each accepted route. All four sampled calls matched and all four injected errors were detected. The builds match the tested baseline.
@@ -5088,7 +5098,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4222 functions, 59.06% of bytes |
+| Verified on every applicable disc (L1) | 4223 functions, 59.08% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

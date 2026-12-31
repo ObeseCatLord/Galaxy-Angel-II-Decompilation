@@ -126,10 +126,15 @@ void cases275()
 #else
     seed(env);
     put32(obj+0x0cu,0x3f800000u);
+    constexpr uint32_t timerOffset=GA2_DISC_IS(EIGOU_1) ? 0x21cu : 0x210u;
+    put32(obj+0x1cu,7u);
+    put32(source+timerOffset,31u);
+    put32(matrix+0x30u,0x40000000u);
     const uint32_t c=static_cast<uint32_t>(invoke<&Game_CreateTransformedTask_C03066>(
         env,true,kAddr_Game_CreateTransformedTask_C03066,gptr<void>(obj),uint64_t{source},
         gptr<void>(matrix),int64_t{0},int64_t{1}));
     GA2T_CHECK(c!=0u);
+    GA2T_CHECK(get32(source+timerOffset)==24u);
     if(c) {
         GA2T_CHECK(get32(c+0x80u)==source && get32(c+0x88u)==matrix);
         GA2T_CHECK(get32(get32(c+0x8cu))==1u && get32(get32(c+0x90u))==0u);
