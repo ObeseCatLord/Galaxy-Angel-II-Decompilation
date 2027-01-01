@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 372
+
+Six replays on Zettai, Mugen 1 and Mugen 2 passed 42 comparisons on repeat and detected all injected errors. Private scenarios used low shields and the extra battle setting to exercise unit effects. Controller shutdown was sampled every 101 calls. Timing, final RAM and thread state matched the reference in all six replays. Two intermediate RAM samples differed during the shutdown test. Separate burst-effect pilots failed three comparisons on each of two discs and were excluded.
+
+Coverage is 20,661 of 32,393 pairs and 4,560 of 7,380 functions (61.79%).
+73 distinct issues are recorded. Of 11,732 outstanding pairs, 10,856 have
+no profile hit, 761 have incomplete returns, 20 have profile hits and
+95 use host replacements. Private audit SHA-256
+a8b28d7a2edd779378dafe3ef809d80784922e3cb96a91edb8d4fff531e32f94
+
 ## Gameplay verification wave 371
 
 Private battle scenarios enabled camera and ability icon settings with local Mugen 2 resources, added a background object on Eigou 1 and triggered game over on both Eigou discs. Six replays passed 1,966 comparisons on repeat and detected all injected errors. The Eigou UI tests sampled every 101 calls. Mugen 1 used exact cycle accounting for four functions and tested the fifth separately. All six matched reference timing, final RAM and thread state. One Eigou 2 replay had three intermediate RAM hash differences. Three other runs diverged in timing and were excluded.
