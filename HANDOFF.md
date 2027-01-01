@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 358
+
+Rewinding dialogue on Mugen 2 verified two calls to C04038 and one to Axl_ReleaseNodesFromIndex_C04525. Both 8,760-vsync runs reproduced every scripted input and trace sample. The stock replay matched the full trace, final thread state and all 32 MiB of final EE RAM. All three corruption controls failed as expected. The first Eigou 1 pilot stopped before its last three inputs and earned no credit. Mugen 1 and Eigou 2 reached gameplay without hitting either target.
+
+Coverage is 20,533 of 32,393 pairs and 4,530 of 7,380 functions (61.38%).
+56 distinct issues are recorded. Of 11,860 outstanding pairs, 10,963 have
+no profile hit, 784 have incomplete returns, 18 have profile hits and
+95 use host replacements. Private audit SHA-256
+71d6a9caed83cf84d5030565cf1224874aa9a533974b644eb08de6be876617b9
+
 ## Gameplay verification wave 357
 
 Rewinding dialogue on a scratch copy of a Zettai save verified two calls to C04038 and one to Axl_ReleaseNodesFromIndex_C04525. Two 10,440-vsync runs reproduced the same controller inputs and trace. The stock run matched every trace sample, final thread state and all 32 MiB of final EE RAM. The checker detected all three deliberately corrupted comparisons. The incomplete C04002 return and the profile hit for C04539 remain unverified.
