@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 375
+
+Seven replays used private test missions to exercise battle sequence commands through the original dispatcher. They added 146 verified function and disc pairs and completed 59 functions on every applicable disc. All 201 comparisons passed on repeat and detected all 201 injected errors. No calls were incomplete. Each replay matched original timing, sampled RAM hashes, final RAM and thread state. Two shield tests reached no targets. One pilot missed five inputs and was excluded. Its replacement passed with a shorter controller sequence.
+
+Coverage is 20,816 of 32,393 pairs and 4,622 of 7,380 functions (62.63%).
+71 distinct issues are recorded. Of 11,577 outstanding pairs, 10,695 have
+no profile hit, 761 have incomplete returns, 26 have profile hits and
+95 use host replacements. Private audit SHA-256
+f81a37f315a82c35618add4da276dfccde5ca2ba0b995900bea3a9db8650e1fd
+
 ## Gameplay verification wave 374
 
 Private battle scenarios adjusted shields and enemy positions. On Eigou 1, the unit explosion setting exercised the alternate burst effect. All 1,577 comparisons passed on repeat and all injected errors were detected. The Eigou 1 replay checked every call with exact cycle accounting, including 1,264 calls to the corrected burst routine. The three replays matched reference timing, sampled RAM hashes, final RAM and thread state.
@@ -5684,7 +5694,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4563 functions, 65.95% of bytes |
+| Verified on every applicable disc (L1) | 4622 functions, 66.31% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
