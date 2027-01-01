@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 364
+
+Isolating C00799 on Zettai and Mugen 2 completed its coverage on all five discs. Both runs matched stock timing, sampled RAM hashes, final RAM and thread state. Four completed comparisons passed on repeat and caught all four injected errors. Four incomplete calls received no credit. The earlier combined replays with C03212 remain excluded.
+
+Coverage is 20,576 of 32,393 pairs and 4,543 of 7,380 functions (61.56%).
+64 distinct issues are recorded. Of 11,817 outstanding pairs, 10,948 have
+no profile hit, 761 have incomplete returns, 13 have profile hits and
+95 use host replacements. Private audit SHA-256
+f6c2c505aca0f60022e14543369695a017a84f0e6edc4fc1c44daa07fd00680e
+
 ## Gameplay verification wave 363
 
 Six replays added nine function-disc pairs and completed C03377 and C03545 on every applicable disc. All 12 completed comparisons passed on repeat, and the controls caught all 12 injected errors. Nineteen incomplete calls earned no credit. One Eigou 2 replay differed at 49 intermediate RAM samples. All six matched stock timing, final RAM and thread state. Four other replays diverged from stock and remain excluded, as do pilots without completed comparisons and a route with an unresolved register mismatch.
@@ -5574,7 +5584,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4542 functions, 65.77% of bytes |
+| Verified on every applicable disc (L1) | 4543 functions, 65.78% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
