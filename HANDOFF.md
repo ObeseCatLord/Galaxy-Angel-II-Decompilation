@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 363
+
+Six replays added nine function-disc pairs and completed C03377 and C03545 on every applicable disc. All 12 completed comparisons passed on repeat, and the controls caught all 12 injected errors. Nineteen incomplete calls earned no credit. One Eigou 2 replay differed at 49 intermediate RAM samples. All six matched stock timing, final RAM and thread state. Four other replays diverged from stock and remain excluded, as do pilots without completed comparisons and a route with an unresolved register mismatch.
+
+Coverage is 20,574 of 32,393 pairs and 4,542 of 7,380 functions (61.54%).
+64 distinct issues are recorded. Of 11,819 outstanding pairs, 10,948 have
+no profile hit, 763 have incomplete returns, 13 have profile hits and
+95 use host replacements. Private audit SHA-256
+38b6285f095bbde9ca122c708ceade8b985a705a3d2886fa521b8c69026ad788
+
 ## Gameplay verification wave 362
 
 C03376 now passes the embedded flag map to the save-bit setter. The offset is zero on Zettai, eight bytes on both Mugen discs and Eigou 1, and twelve on Eigou 2. The previous code wrote to the wrong word on four discs. A new regression failed on those four discs before the fix and passed on all five afterward. All 32,159,490 checks passed. Three previously failing Mugen 1 recordings now match, and separate live runs of C03974, C03982 and C04033 repeated their original controller inputs. All six comparisons passed with no dropped samples and all six corruption controls fired. Each 10,470-vsync run matched the full stock trace, final thread state and 32 MiB of final EE RAM. This completes C03982 across all five discs.
@@ -5564,7 +5574,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4540 functions, 65.75% of bytes |
+| Verified on every applicable disc (L1) | 4542 functions, 65.77% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
