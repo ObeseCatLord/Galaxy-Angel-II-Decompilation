@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 357
+
+Rewinding dialogue on a scratch copy of a Zettai save verified two calls to C04038 and one to Axl_ReleaseNodesFromIndex_C04525. Two 10,440-vsync runs reproduced the same controller inputs and trace. The stock run matched every trace sample, final thread state and all 32 MiB of final EE RAM. The checker detected all three deliberately corrupted comparisons. The incomplete C04002 return and the profile hit for C04539 remain unverified.
+
+Coverage is 20,531 of 32,393 pairs and 4,530 of 7,380 functions (61.38%).
+56 distinct issues are recorded. Of 11,862 outstanding pairs, 10,970 have
+no profile hit, 784 have incomplete returns, 13 have profile hits and
+95 use host replacements. Private audit SHA-256
+9dfa788ee4dfb7a899f9d1e3cb2852a7d16525fe693a09b7055041162fb355c6
+
 ## Gameplay verification wave 356
 
 The Eigou 1 replay verified the last outstanding _sceMpegErrorBdec call across the five discs. The checker now accounts for one enabled channel 4 interrupt without a guest handler when IPU input DMA completes inside the logged 32-bit D_ENABLEW resume write. All 32,159,430 regression checks passed. Two 2,220-vsync runs reproduced the same inputs and trace, with 113 callback comparisons and one recovery comparison passing. Intentional corruption failed all 114 comparisons. The stock replay differed at one intermediate EE RAM hash. All other trace fields, final thread state and all 32 MiB of final EE RAM matched. Only the recovery pair adds coverage.
