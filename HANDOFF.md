@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 361
+
+Three accepted runs added six pairs and completed C03239, C03645 and C03714 on every applicable disc. All seven completed comparisons passed and the checker detected all seven deliberate corruptions. Three calls had incomplete returns and contributed no comparisons. Final thread states and all 32 MiB of final EE RAM matched stock in each accepted run. Intermediate EE RAM hashes differed at 30 checkpoints on Eigou 2 and one on Mugen 1. Two separate C03217 runs passed 114 individual comparisons but diverged from stock, so neither earned credit. Mugen 1 C03974 reproduced the one-byte discrepancy previously seen through C03982 and C04033.
+
+Coverage is 20,562 of 32,393 pairs and 4,539 of 7,380 functions (61.50%).
+63 distinct issues are recorded. Of 11,831 outstanding pairs, 10,948 have
+no profile hit, 774 have incomplete returns, 14 have profile hits and
+95 use host replacements. Private audit SHA-256
+2fcc4ec60488f3292450fb8b6f40378a8172ce127774fbea8a8c3e0f241fe58c
+
 ## Gameplay verification wave 360
 
 Eight accepted dialogue history replays added nine pairs and completed C03727 and C03976 on every applicable disc. All 23 completed comparisons passed and the checker detected all 23 corruptions. Ten additional calls had incomplete returns and contributed no comparisons. All eight final thread states and 32 MiB EE RAM snapshots matched stock. Isolated C03974 on Eigou 2 had 30 intermediate RAM hash differences with matching timing and final memory. The grouped Eigou 2 selection diverged by one vsync and earned no credit. A Mugen 1 C03982 comparison reproduced the one-byte difference seen through C04033 and remains open.
@@ -5544,7 +5554,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4536 functions, 65.62% of bytes |
+| Verified on every applicable disc (L1) | 4539 functions, 65.68% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
