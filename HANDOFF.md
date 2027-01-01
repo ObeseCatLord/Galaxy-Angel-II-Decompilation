@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 365
+
+Six bonus menu replays on private copies of the system saves reached three previously unobserved functions on each disc. Repeated play and pause inputs exercised sound commands 0x65 and 0x66 and the queueing function for 0x66. All 14 comparisons passed on repeat and all 14 injected errors were detected. Timing, sampled RAM hashes, final RAM and thread state matched stock. No calls were dropped in the accepted replays. The Mugen 2 pilots did not reach their targets.
+
+Coverage is 20,582 of 32,393 pairs and 4,543 of 7,380 functions (61.56%).
+64 distinct issues are recorded. Of 11,811 outstanding pairs, 10,942 have
+no profile hit, 761 have incomplete returns, 13 have profile hits and
+95 use host replacements. Private audit SHA-256
+9a7c18bc3894bee9d66b3455f70acff59a76b65ae54575f41a8ab4ffa59b4de5
+
 ## Gameplay verification wave 364
 
 Isolating C00799 on Zettai and Mugen 2 completed its coverage on all five discs. Both runs matched stock timing, sampled RAM hashes, final RAM and thread state. Four completed comparisons passed on repeat and caught all four injected errors. Four incomplete calls received no credit. The earlier combined replays with C03212 remain excluded.
