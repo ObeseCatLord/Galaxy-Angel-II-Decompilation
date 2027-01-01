@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 379
+
+Eleven accepted save-menu replays verified 48 additional pairs. All 58,102 comparisons passed on repeat and detected all 58,102 injected errors. Each accepted run matched original timing, sampled memory hashes, final RAM and thread state. The checker skipped 63 incomplete colour-statistics calls and two packet calls that switched threads. An earlier sampled Mugen 2 thumbnail replay diverged from stock and remains excluded. The replacement used the original cycle counts and checked every completed call. Neither Eigou 2 pilot reached the intended capture path.
+
+Coverage is 20,970 of 32,393 pairs and 4,672 of 7,380 functions (63.31%).
+72 distinct issues are recorded. Of 11,423 outstanding pairs, 10,523 have
+no profile hit, 764 have incomplete returns, 41 have profile hits and
+95 use host replacements. Private audit SHA-256
+f1c1320591d414b7377c3ed8435682139216efc876d6363c769e19a4e5f22a1c
+
 ## Gameplay verification wave 378
 
 Seven private battle replays exercised background object lookup and marking on all five discs. A separate Mugen 2 replay verified screen capture when opening the save menu. All eleven comparisons passed on repeat and caught all eleven injected errors. Every run matched original timing, sampled memory hashes, final RAM and thread state. The additional functions observed in the save profile remain unverified.
