@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 377
+
+Four private battle replays on Mugen 1 and both Eigou discs verified 24 additional pairs and completed 21 functions. All 624 comparisons passed on repeat and detected all 624 injected errors. Original timing, sampled RAM hashes, final RAM and thread state matched throughout the accepted runs. Three isolated pilots using a different model slot again recorded incomplete returns for C02929 and received no credit.
+
+Coverage is 20,911 of 32,393 pairs and 4,670 of 7,380 functions (63.28%).
+71 distinct issues are recorded. Of 11,482 outstanding pairs, 10,607 have
+no profile hit, 764 have incomplete returns, 16 have profile hits and
+95 use host replacements. Private audit SHA-256
+b8f61b153ae8f278ded38f58287750b78b4c763d992c53cefe0ddec8d00fb08d
+
 ## Gameplay verification wave 376
 
 Twelve replays of private battle sequences added 71 verified pairs and completed 27 functions. Separate runs exercised the input wait, subsequent scene commands and their callees. All 3,688 comparisons passed on repeat and caught all 3,688 injected errors. Every accepted replay matched original timing, sampled RAM hashes, final RAM and thread state. Three pilots each recorded one incomplete return for C02929. They received no credit. Reruns verified the other targets while leaving C02929 open on Mugen 1 and both Eigou discs.
@@ -5704,7 +5714,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4649 functions, 66.48% of bytes |
+| Verified on every applicable disc (L1) | 4670 functions, 66.58% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
