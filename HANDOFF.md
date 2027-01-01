@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 362
+
+C03376 now passes the embedded flag map to the save-bit setter. The offset is zero on Zettai, eight bytes on both Mugen discs and Eigou 1, and twelve on Eigou 2. The previous code wrote to the wrong word on four discs. A new regression failed on those four discs before the fix and passed on all five afterward. All 32,159,490 checks passed. Three previously failing Mugen 1 recordings now match, and separate live runs of C03974, C03982 and C04033 repeated their original controller inputs. All six comparisons passed with no dropped samples and all six corruption controls fired. Each 10,470-vsync run matched the full stock trace, final thread state and 32 MiB of final EE RAM. This completes C03982 across all five discs.
+
+Coverage is 20,565 of 32,393 pairs and 4,540 of 7,380 functions (61.52%).
+60 distinct issues are recorded. Of 11,828 outstanding pairs, 10,948 have
+no profile hit, 772 have incomplete returns, 13 have profile hits and
+95 use host replacements. Private audit SHA-256
+a7c8a1f2833f3f363cfb7870e2dcc789f6ddb1b27f868f43559de1c3d3311359
+
 ## Gameplay verification wave 361
 
 Three accepted runs added six pairs and completed C03239, C03645 and C03714 on every applicable disc. All seven completed comparisons passed and the checker detected all seven deliberate corruptions. Three calls had incomplete returns and contributed no comparisons. Final thread states and all 32 MiB of final EE RAM matched stock in each accepted run. Intermediate EE RAM hashes differed at 30 checkpoints on Eigou 2 and one on Mugen 1. Two separate C03217 runs passed 114 individual comparisons but diverged from stock, so neither earned credit. Mugen 1 C03974 reproduced the one-byte discrepancy previously seen through C03982 and C04033.
@@ -5554,7 +5564,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4539 functions, 65.68% of bytes |
+| Verified on every applicable disc (L1) | 4540 functions, 65.75% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 

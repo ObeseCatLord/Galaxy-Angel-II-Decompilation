@@ -189,10 +189,14 @@ void C03376(float duration,float angle,gptr<void> self,int64_t index,uint64_t mo
     const uint32_t db=resource352();
     const int32_t flag=Game_FindPairValue(Game_GetPairAddr12C(gptr<void>(db),0),static_cast<int32_t>(index),-1);
     if(flag>=0) {
+        // The call delay slot advances to the embedded flag map on later discs.
+        // Both setters add their own eight-byte header before indexing the bits.
+        constexpr uint32_t mapOffset = GA2_DISC_IS(ZETTAI) ? 0u : GA2_DISC_IS(EIGOU_2) ? 12u : 8u;
+        const auto flags = gptr<void>(sceneObject352() + mapOffset);
 #if GA2_FAMILY_IS(A)
-        Game_SetSceneSaveFlag_C06788(gptr<void>(sceneObject352()),static_cast<uint32_t>(flag),1);
+        Game_SetSceneSaveFlag_C06788(flags,static_cast<uint32_t>(flag),1);
 #else
-        (void)Game_SetBitInMap8(gptr<void>(sceneObject352()),static_cast<uint32_t>(flag),1);
+        (void)Game_SetBitInMap8(flags,static_cast<uint32_t>(flag),1);
 #endif
     }
     C03375(self,static_cast<int32_t>(index),mode);

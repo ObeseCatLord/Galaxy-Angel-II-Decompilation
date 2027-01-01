@@ -44,8 +44,22 @@ void transition352(bool guest,int64_t mode) {
     // Eigou 1 has a fifth panel slot here. All panel slots start empty.
     put32(panel+0x70,0);
     put32(object+0x9c,0); put32(object+0x48,0);
+    // A positive lookup sets bit 31 in the scene's first flag word. The
+    // surrounding words include the save header on the later discs.
+    if(mode==0) {
+        put32(scenes[GA2_DISC],scene);
+        put32(scene+0x1c,game);
+        put32(db+0x130,table); put32(db+0x134,table+8);
+        put32(table,0); put32(table+4,31);
+        for(uint32_t offset=4;offset<=24;offset+=4) put32(game+offset,0x12560000u+offset);
+    }
     invoke<&C03376>(e,guest,kAddr_C03376,0.25f,0.5f,gptr<void>(object),int64_t(0),static_cast<uint64_t>(mode),int64_t(20));
     if(mode==0) {
+        constexpr uint32_t flagWord[]{8,16,16,16,20};
+        for(uint32_t offset=4;offset<=24;offset+=4) {
+            const uint32_t bit=offset==flagWord[GA2_DISC] ? 0x80000000u : 0u;
+            GA2T_CHECK(get32(game+offset)==((0x12560000u+offset)|bit));
+        }
         GA2T_CHECK(get32(object+0xa4)==(GA2_DISC_IS(EIGOU_1) ? 7u : 6u));
         GA2T_CHECK(get32(object+0x54)==0);
     } else if(mode==2) {
