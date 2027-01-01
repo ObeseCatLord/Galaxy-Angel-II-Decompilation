@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 376
+
+Twelve replays of private battle sequences added 71 verified pairs and completed 27 functions. Separate runs exercised the input wait, subsequent scene commands and their callees. All 3,688 comparisons passed on repeat and caught all 3,688 injected errors. Every accepted replay matched original timing, sampled RAM hashes, final RAM and thread state. Three pilots each recorded one incomplete return for C02929. They received no credit. Reruns verified the other targets while leaving C02929 open on Mugen 1 and both Eigou discs.
+
+Coverage is 20,887 of 32,393 pairs and 4,649 of 7,380 functions (62.99%).
+71 distinct issues are recorded. Of 11,506 outstanding pairs, 10,631 have
+no profile hit, 764 have incomplete returns, 16 have profile hits and
+95 use host replacements. Private audit SHA-256
+d63c38984d8c728b36cad547966f489458298219925ab8895d82d1132a68f1a0
+
 ## Gameplay verification wave 375
 
 Seven replays used private test missions to exercise battle sequence commands through the original dispatcher. They added 146 verified function and disc pairs and completed 59 functions on every applicable disc. All 201 comparisons passed on repeat and detected all 201 injected errors. No calls were incomplete. Each replay matched original timing, sampled RAM hashes, final RAM and thread state. Two shield tests reached no targets. One pilot missed five inputs and was excluded. Its replacement passed with a shorter controller sequence.
@@ -5694,7 +5704,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4622 functions, 66.31% of bytes |
+| Verified on every applicable disc (L1) | 4649 functions, 66.48% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
