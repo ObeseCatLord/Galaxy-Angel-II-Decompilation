@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 356
+
+The Eigou 1 replay verified the last outstanding _sceMpegErrorBdec call across the five discs. The checker now accounts for one enabled channel 4 interrupt without a guest handler when IPU input DMA completes inside the logged 32-bit D_ENABLEW resume write. All 32,159,430 regression checks passed. Two 2,220-vsync runs reproduced the same inputs and trace, with 113 callback comparisons and one recovery comparison passing. Intentional corruption failed all 114 comparisons. The stock replay differed at one intermediate EE RAM hash. All other trace fields, final thread state and all 32 MiB of final EE RAM matched. Only the recovery pair adds coverage.
+
+Coverage is 20,529 of 32,393 pairs and 4,530 of 7,380 functions (61.38%).
+56 distinct issues are recorded. Of 11,864 outstanding pairs, 10,974 have
+no profile hit, 783 have incomplete returns, 12 have profile hits and
+95 use host replacements. Private audit SHA-256
+d72e71ff5ceb642b98857e47636c32c8d8b09b47d6af9a1a55ccbe980404bdb8
+
 ## Gameplay verification wave 355
 
 The checker now accounts for a synchronous IPU soft reset when the recorded control write matches and no interrupt handler ran. Selecting the restore callback exposed its command write for comparison. Seven calls to C05287 passed across Zettai, both Mugen discs and Eigou 2. Together with the restore callback, 546 calls matched and the controls caught all 546 injected errors. The full regression suite passed 32,159,430 checks. Pilot, repeat and corruption runs reproduced the same inputs and state traces on each accepted route. The original reference matched scene samples, timers and I/O memory. Full main memory hashes differed at 24 checkpoints. Final byte comparisons found only differences below the stack pointer, with identical thread snapshots. Eigou 1 remains open because its sampled error call crossed a scheduler boundary and the shorter replay did not reach it.
@@ -5494,7 +5504,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4529 functions, 65.55% of bytes |
+| Verified on every applicable disc (L1) | 4530 functions, 65.56% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
