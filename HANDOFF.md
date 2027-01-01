@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 368
+
+Five replays added 18 pairs on Zettai and one on Mugen 2. Private mission variants reduced the flagship shield and moved enemies closer to trigger game over. All 191 completed comparisons passed on repeat and caught the injected errors. Two sampled calls did not return. Two replays had eight and five intermediate RAM differences respectively. All five matched reference timing, final RAM and thread state. A separate sampled run diverged and remains excluded. Its ten targets passed in two smaller replays that compared every call.
+
+Coverage is 20,611 of 32,393 pairs and 4,547 of 7,380 functions (61.61%).
+65 distinct issues are recorded. Of 11,782 outstanding pairs, 10,901 have
+no profile hit, 761 have incomplete returns, 25 have profile hits and
+95 use host replacements. Private audit SHA-256
+15b4142dc4ca6411bb8d13205a971d137888e656db7de8f9aa8848461697412e
+
 ## Gameplay verification wave 367
 
 Three private test builds routed selected direct tail jumps through the runtime function table. Five completed C00785 comparisons passed on repeat and all five corruption controls detected the injected errors. Six calls did not complete and received no credit. All three replays matched the unmodified builds in timing, sampled RAM hashes, final RAM and thread state. The two other selected functions were not observed.
@@ -5614,7 +5624,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4545 functions, 65.83% of bytes |
+| Verified on every applicable disc (L1) | 4547 functions, 65.83% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
