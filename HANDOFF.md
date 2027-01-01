@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 378
+
+Seven private battle replays exercised background object lookup and marking on all five discs. A separate Mugen 2 replay verified screen capture when opening the save menu. All eleven comparisons passed on repeat and caught all eleven injected errors. Every run matched original timing, sampled memory hashes, final RAM and thread state. The additional functions observed in the save profile remain unverified.
+
+Coverage is 20,922 of 32,393 pairs and 4,672 of 7,380 functions (63.31%).
+71 distinct issues are recorded. Of 11,471 outstanding pairs, 10,574 have
+no profile hit, 764 have incomplete returns, 38 have profile hits and
+95 use host replacements. Private audit SHA-256
+55c53ad224b4fda47e5d6bbe0f846540fbc4eb85f854985fae7103d3ad2a840f
+
 ## Gameplay verification wave 377
 
 Four private battle replays on Mugen 1 and both Eigou discs verified 24 additional pairs and completed 21 functions. All 624 comparisons passed on repeat and detected all 624 injected errors. Original timing, sampled RAM hashes, final RAM and thread state matched throughout the accepted runs. Three isolated pilots using a different model slot again recorded incomplete returns for C02929 and received no credit.
@@ -5714,7 +5724,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4670 functions, 66.58% of bytes |
+| Verified on every applicable disc (L1) | 4672 functions, 66.58% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
