@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 381
+
+Sixteen replays added 41 pairs and completed 30 functions across all applicable discs. All 144,791 completed comparisons passed on repeat and detected all injected errors. The two Eigou thumbnail runs excluded 174 incomplete calls. Four Eigou 1 replays used the same private fixture in both builds to request the port's battle skip and signal script completion after the win was recorded. These verify 23 results-screen functions, without establishing an unassisted victory. A skip-only pilot never reached results and received no credit. One assisted replay differed at eight intermediate EE RAM samples. All timing, thread states and final RAM images matched the corresponding reference.
+
+Coverage is 21,044 of 32,393 pairs and 4,721 of 7,380 functions (63.97%).
+72 distinct issues are recorded. Of 11,349 outstanding pairs, 10,463 have
+no profile hit, 764 have incomplete returns, 27 have profile hits and
+95 use host replacements. Private audit SHA-256
+d134a06c697e07a9b1b8ce7345a7d0021c003ac15ca410b8d9265bbec0dcbede
+
 ## Gameplay verification wave 380
 
 Nine accepted replays added 33 pairs and completed 19 functions on every applicable disc. All 46 comparisons passed on repeat and detected all 46 injected errors. A private scenario shortcut returned Eigou 2 to the title screen before entering normal story play. Two Eigou 2 replays differed from stock at one intermediate EE RAM sample each (vsync 7440). All nine matched stock timing, thread state and final RAM byte for byte. Two incomplete card operations and unsuccessful menu probes received no credit.
@@ -5744,7 +5754,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4691 functions, 66.72% of bytes |
+| Verified on every applicable disc (L1) | 4721 functions, 67.10% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
