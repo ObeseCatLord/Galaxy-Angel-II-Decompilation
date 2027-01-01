@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 370
+
+Five replays used private battle scenarios, including reduced flagship shields and repositioned enemies. All 762 completed comparisons passed on repeat and detected the injected errors. C01313 had 61 additional incomplete calls. Four cleanup functions used exact cycle charging. All five replays matched reference timing, final RAM and thread state. One had four intermediate RAM hash differences. Three other runs were excluded for final RAM or timing differences, including an isolated timing difference in C02044 on Eigou 1.
+
+Coverage is 20,635 of 32,393 pairs and 4,553 of 7,380 functions (61.69%).
+68 distinct issues are recorded. Of 11,758 outstanding pairs, 10,888 have
+no profile hit, 761 have incomplete returns, 14 have profile hits and
+95 use host replacements. Private audit SHA-256
+b124ce4556bfad6eda73be994abc1984f8ac0c25f2d081d0c81aa932537e7b73
+
 ## Gameplay verification wave 369
 
 Two replays used an artificial battle setup to trigger game over on Mugen 2. The tests separated unit cleanup functions from their shared callees. All 122 calls to the 11 selected functions matched on repeat, and the controls caught all 122 deliberate errors. Both replays matched the reference timing, sampled RAM hashes, final RAM and thread state.
@@ -5634,7 +5644,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4548 functions, 65.83% of bytes |
+| Verified on every applicable disc (L1) | 4553 functions, 65.86% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
