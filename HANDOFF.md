@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 355
+
+The checker now accounts for a synchronous IPU soft reset when the recorded control write matches and no interrupt handler ran. Selecting the restore callback exposed its command write for comparison. Seven calls to C05287 passed across Zettai, both Mugen discs and Eigou 2. Together with the restore callback, 546 calls matched and the controls caught all 546 injected errors. The full regression suite passed 32,159,430 checks. Pilot, repeat and corruption runs reproduced the same inputs and state traces on each accepted route. The original reference matched scene samples, timers and I/O memory. Full main memory hashes differed at 24 checkpoints. Final byte comparisons found only differences below the stack pointer, with identical thread snapshots. Eigou 1 remains open because its sampled error call crossed a scheduler boundary and the shorter replay did not reach it.
+
+Coverage is 20,528 of 32,393 pairs and 4,529 of 7,380 functions (61.37%).
+56 distinct issues are recorded. Of 11,865 outstanding pairs, 10,974 have
+no profile hit, 783 have incomplete returns, 13 have profile hits and
+95 use host replacements. Private audit SHA-256
+4c6dc46d6e568ae8d5e5cbae63ed1c0ef61a3f0f11db90b29bb363f6fb415839
+
 ## MPEG conversion timing on all five discs
 
 C05274 now uses the measured 184-cycle average, including callees. Its wait loop counts time the scheduler already spent processing DMA interrupts. Without that adjustment the profiled translation used 256 cycles per call. The new late-interrupt regression failed before the fix and passed afterward.
