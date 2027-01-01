@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 373
+
+C02424 now multiplies the random draw before division and centers the burst by subtracting half the span. All six failing captures reproduced before the fix and passed afterward. The five-disc suite passed 32,159,500 checks. Repeating the two original battle scenarios with exact cycle accounting matched all 706 burst calls and both cleanup calls. The controls caught all 708 injected errors. Both replays matched reference timing, sampled RAM hashes, final RAM and thread state.
+
+Coverage is 20,665 of 32,393 pairs and 4,560 of 7,380 functions (61.79%).
+71 distinct issues are recorded. Of 11,728 outstanding pairs, 10,856 have
+no profile hit, 761 have incomplete returns, 16 have profile hits and
+95 use host replacements. Private audit SHA-256
+ca26b5f87e43637c69f2e0347b87793d29c4e4ef7aa6dbd08ef7a0fea661b7db
+
 ## Gameplay verification wave 372
 
 Six replays on Zettai, Mugen 1 and Mugen 2 passed 42 comparisons on repeat and detected all injected errors. Private scenarios used low shields and the extra battle setting to exercise unit effects. Controller shutdown was sampled every 101 calls. Timing, final RAM and thread state matched the reference in all six replays. Two intermediate RAM samples differed during the shutdown test. Separate burst-effect pilots failed three comparisons on each of two discs and were excluded.

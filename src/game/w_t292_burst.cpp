@@ -14,7 +14,6 @@ constexpr uint32_t pos292=0x180u;
 #else
 constexpr uint32_t pos292=0x190u;
 #endif
-float random292() { return ::ga2::fdivS(static_cast<float>(static_cast<int32_t>(Common_RandomNext31())),::ga2::floatFromBits(0x4effffffu)); }
 float axis292(uint32_t self,unsigned axis)
 {
     const uint32_t vt=load<uint32_t>(self);
@@ -41,21 +40,23 @@ void Game_StepRandomBurst_C02424(float dt,gptr<void> self)
         const uint32_t fallback=load<uint32_t>(s+4u);
         if(link || fallback)
         {
-            float half;
-            if(link) half=load<float>(link+0x30u)*0.5f;
+            float span;
+            if(link) span=load<float>(link+0x30u)*0.5f;
             else
             {
 #if GA2_FAMILY_IS(A)
-                half=Game_GetFloatByRange168(gptr<void>(fallback))*0.5f;
+                span=Game_GetFloatByRange168(gptr<void>(fallback))*0.5f;
 #else
-                half=Game_GetFloatByState16C(gptr<void>(fallback))*0.5f;
+                span=Game_GetFloatByState16C(gptr<void>(fallback))*0.5f;
 #endif
             }
             for(unsigned i=0;i<3;++i)
             {
                 const float base=link?axis292(load<uint32_t>(s),i):load<float>(load<uint32_t>(s+4u)+pos292+4u*i);
-                const float r=random292();
-                store<float>(sp+4u*i,(base+half*r)-half);
+                // The EE scales the draw before division and subtracts half of that span.
+                const float draw=static_cast<float>(static_cast<int32_t>(Common_RandomNext31()));
+                const float scaled=::ga2::fdivS(span*draw,::ga2::floatFromBits(0x4effffffu));
+                store<float>(sp+4u*i,(base+scaled)-span*0.5f);
             }
         }
 #if GA2_FAMILY_IS(A)

@@ -1,6 +1,7 @@
 // Synthetic guest and typed cases for the offset shot and unit operations.
 #include "ga2gen.h"
 #include "ga2/data_addr_n1.h"
+#include "ga2/data_addr_n5_b.h"
 #include "ga2/data_addr_wave_t105.h"
 #include "ga2/data_addr_wave_t131.h"
 #include "ga2/data_addr_wave_t167.h"
@@ -172,9 +173,15 @@ void cases292()
         put32(obj+0x60,link); put32(link,vt); put16(vt+0x78,0x10);
         put32(vt+0x7c,stubAddress(0)); put32(link+0x30,0x40000000u);
         for(unsigned i=0;i<3;++i) stubs().results[0].push_back(link);
+        // Zero random draws select the low edge of a burst centered at (2,0,0).
+        put32(kData_RandomIndex,0);
+        for(unsigned i=1;i<=3;++i) put32(kData_RandomState+4*i,0);
         put32(obj+0x68,0x40000000u);
         invoke<&Game_StepRandomBurst_C02424>(env,guest,kAddr_Game_StepRandomBurst_C02424,0.5f,gptr<void>(obj));
         GA2T_CHECK(stubs().served[0]==3 && stubs().seen[0].a0==link+0x10);
+        GA2T_CHECK(get32(kStack-0x50)==floatBitsOf(1.5f) &&
+                   get32(kStack-0x4c)==floatBitsOf(-0.5f) &&
+                   get32(kStack-0x48)==floatBitsOf(-0.5f));
         GA2T_CHECK(get32(obj+0x68)!=0x40000000u && (!guest || env.preserved()));
 
         seed(env);
