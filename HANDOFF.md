@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 374
+
+Private battle scenarios adjusted shields and enemy positions. On Eigou 1, the unit explosion setting exercised the alternate burst effect. All 1,577 comparisons passed on repeat and all injected errors were detected. The Eigou 1 replay checked every call with exact cycle accounting, including 1,264 calls to the corrected burst routine. The three replays matched reference timing, sampled RAM hashes, final RAM and thread state.
+
+Coverage is 20,670 of 32,393 pairs and 4,563 of 7,380 functions (61.83%).
+71 distinct issues are recorded. Of 11,723 outstanding pairs, 10,853 have
+no profile hit, 761 have incomplete returns, 14 have profile hits and
+95 use host replacements. Private audit SHA-256
+f1e7a078e8b8d82bb759559637ae9879bd1d79d8efdc93fbe6826aa5c228a00e
+
 ## Gameplay verification wave 373
 
 C02424 now multiplies the random draw before division and centers the burst by subtracting half the span. All six failing captures reproduced before the fix and passed afterward. The five-disc suite passed 32,159,500 checks. Repeating the two original battle scenarios with exact cycle accounting matched all 706 burst calls and both cleanup calls. The controls caught all 708 injected errors. Both replays matched reference timing, sampled RAM hashes, final RAM and thread state.
@@ -5674,7 +5684,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4560 functions, 65.91% of bytes |
+| Verified on every applicable disc (L1) | 4563 functions, 65.95% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
