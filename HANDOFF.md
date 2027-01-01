@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 369
+
+Two replays used an artificial battle setup to trigger game over on Mugen 2. The tests separated unit cleanup functions from their shared callees. All 122 calls to the 11 selected functions matched on repeat, and the controls caught all 122 deliberate errors. Both replays matched the reference timing, sampled RAM hashes, final RAM and thread state.
+
+Coverage is 20,622 of 32,393 pairs and 4,548 of 7,380 functions (61.63%).
+65 distinct issues are recorded. Of 11,771 outstanding pairs, 10,901 have
+no profile hit, 761 have incomplete returns, 14 have profile hits and
+95 use host replacements. Private audit SHA-256
+8db4cb7bf760a64ca9541d10f2ba5b6329e1148a4da9b772786426f498d6eb23
+
 ## Gameplay verification wave 368
 
 Five replays added 18 pairs on Zettai and one on Mugen 2. Private mission variants reduced the flagship shield and moved enemies closer to trigger game over. All 191 completed comparisons passed on repeat and caught the injected errors. Two sampled calls did not return. Two replays had eight and five intermediate RAM differences respectively. All five matched reference timing, final RAM and thread state. A separate sampled run diverged and remains excluded. Its ten targets passed in two smaller replays that compared every call.
@@ -5624,7 +5634,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4547 functions, 65.83% of bytes |
+| Verified on every applicable disc (L1) | 4548 functions, 65.83% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
