@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 359
+
+Eight dialogue history replays added 14 function-disc pairs and completed C04038, C04525, C04539 and C04049 on every applicable disc. All 23 comparisons passed, and deliberate corruption triggered all 23 expected failures. Repeated runs reproduced the controller inputs and traces. Final thread state and all 32 MiB of final EE RAM matched stock in each accepted run. One Eigou 2 route differed at 30 intermediate RAM hashes. Two separate C04033 tests earned no credit. Mugen 1 had a one-byte mismatch and Eigou 2 diverged by one vsync at iteration 5,703 with different final RAM. A separate Mugen 1 run isolated and verified C04539.
+
+Coverage is 20,547 of 32,393 pairs and 4,534 of 7,380 functions (61.44%).
+58 distinct issues are recorded. Of 11,846 outstanding pairs, 10,948 have
+no profile hit, 784 have incomplete returns, 19 have profile hits and
+95 use host replacements. Private audit SHA-256
+9bd6fc38cc94fcccc8379349ccabf147a6c757ae34b85e6122ada9de90685022
+
 ## Gameplay verification wave 358
 
 Rewinding dialogue on Mugen 2 verified two calls to C04038 and one to Axl_ReleaseNodesFromIndex_C04525. Both 8,760-vsync runs reproduced every scripted input and trace sample. The stock replay matched the full trace, final thread state and all 32 MiB of final EE RAM. All three corruption controls failed as expected. The first Eigou 1 pilot stopped before its last three inputs and earned no credit. Mugen 1 and Eigou 2 reached gameplay without hitting either target.
@@ -5524,7 +5534,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4530 functions, 65.56% of bytes |
+| Verified on every applicable disc (L1) | 4534 functions, 65.60% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
