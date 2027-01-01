@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 353
+
+Eight bonus menu replays on private copies of unlocked saves reproduced their recorded inputs and state traces. Nine sampled calls matched and the controls detected all nine injected errors. All nine function-disc pairs had lacked profile hits. C01151 passed on five discs, C01215 on Zettai and Eigou 2, and C01230 on Mugen 1 and Eigou 2. All three functions now have coverage on every applicable disc.
+
+Coverage is 20,524 of 32,393 pairs and 4,529 of 7,380 functions (61.37%).
+56 distinct issues are recorded. Of 11,869 outstanding pairs, 10,975 have
+no profile hit, 783 have incomplete returns, 16 have profile hits and
+95 use host replacements. Private audit SHA-256
+d88e050798490c9c8a4f06e62435b4a0c71ef2e45451373c40f9b624e2926b79
+
 ## Gameplay verification wave 352
 
 Eight staged battles and one stock Mugen 1 disc-transfer menu replay matched their input and state traces. All 2,415 sampled comparisons passed and controls detected every injected error. The 37 comparisons on new targets added 19 function-disc pairs and completed coverage for three functions. The menu test covers the calls observed during disc selection only.
@@ -5468,7 +5478,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4526 functions, 65.52% of bytes |
+| Verified on every applicable disc (L1) | 4529 functions, 65.55% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
