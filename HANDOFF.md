@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 352
+
+Eight staged battles and one stock Mugen 1 disc-transfer menu replay matched their input and state traces. All 2,415 sampled comparisons passed and controls detected every injected error. The 37 comparisons on new targets added 19 function-disc pairs and completed coverage for three functions. The menu test covers the calls observed during disc selection only.
+
+Coverage is 20,515 of 32,393 pairs and 4,526 of 7,380 functions (61.33%).
+56 distinct issues are recorded. Of 11,878 outstanding pairs, 10,984 have
+no profile hit, 783 have incomplete returns, 16 have profile hits and
+95 use host replacements. Private audit SHA-256
+8ba256eb38a10e390b020cf0a6602f5dbe93d790500fda33f88d8d6539fb78f0
+
 ## Gameplay verification wave 351
 
 Five staged battles and eight graphics startup scenarios passed repeat trace checks. The verifier matched 1,881 sampled calls and detected all 1,881 injected errors in the control runs. Of those comparisons, 43 covered 18 new function-disc pairs. Six functions reached coverage on every applicable disc.
@@ -5458,7 +5468,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4523 functions, 65.40% of bytes |
+| Verified on every applicable disc (L1) | 4526 functions, 65.52% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
