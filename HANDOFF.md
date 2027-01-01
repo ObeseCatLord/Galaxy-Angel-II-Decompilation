@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 351
+
+Five staged battles and eight graphics startup scenarios passed repeat trace checks. The verifier matched 1,881 sampled calls and detected all 1,881 injected errors in the control runs. Of those comparisons, 43 covered 18 new function-disc pairs. Six functions reached coverage on every applicable disc.
+
+Coverage is 20,496 of 32,393 pairs and 4,523 of 7,380 functions (61.29%).
+53 distinct issues are recorded. Of 11,897 outstanding pairs, 10,987 have
+no profile hit, 799 have incomplete returns, 16 have profile hits and
+95 use host replacements. Private audit SHA-256
+05d18ec570251d4973a6e97249c3fa0142c210c771133b4936a9804044047c21
+
 ## Gameplay verification wave 350
 
 The verifier now replays changes that callbacks make to the upper half of t9. This resolved the vf5 discrepancy on Eigou 2 call 212. The battle trace matched the earlier run, and all 141 verifier tests and 32,159,425 regression checks passed.
@@ -5448,7 +5458,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4517 functions, 65.12% of bytes |
+| Verified on every applicable disc (L1) | 4523 functions, 65.40% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
