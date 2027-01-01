@@ -194,8 +194,16 @@ int32_t _doCSC2(uint64_t mpeg, uint32_t destination, int32_t blocks)
     (void)_sceMpegDispatchMpegCallback(static_cast<uint64_t>(static_cast<int64_t>(owner)), gptr<int32_t>(sp));
     const uint32_t error = load<uint32_t>(sp + 0x24u);
     const int32_t expected = load<int32_t>(sp + 0x30u);
+    // DMA callbacks can run while this frame is suspended. The profile includes
+    // that time. Count it once, including the back edges already charged by spin.
+    auto &scheduler = ::ga2::g_env.runtime->eeScheduler();
+    const uint64_t start = scheduler.eeCycleCount();
+    const uint64_t paid = ::ga2::g_env.liveCycles;
     while (load<int32_t>(sp + 0x20u) < expected)
         ::ga2::abi::spin(8u);
+    const uint64_t elapsed = scheduler.eeCycleCount() - start;
+    if (elapsed > ::ga2::g_env.liveCycles - paid)
+        ::ga2::g_env.liveCycles = paid + elapsed;
     if (error != 0u)
         (void)_sceMpegError(mpeg, kData_Str_CscHandlerError_t176, reg176i(6u), reg176i(7u), reg176i(8u), reg176i(9u),
                             reg176i(10u), reg176i(11u));

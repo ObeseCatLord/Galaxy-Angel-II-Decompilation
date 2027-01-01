@@ -325,6 +325,8 @@ namespace tests
             std::vector<Effect> effects;
             uint64_t result = 99u;
             unsigned seenBeforeLate = 0u;
+            constexpr uint32_t handlerCycles = 37u;
+            uint64_t liveAtCheckpoint = 0u;
             world.ctx.cop0_status = c.status;
             world.run(
                 [&](R5900Context &ctx, PS2Runtime &rt) {
@@ -334,6 +336,8 @@ namespace tests
                             if (g_csc.calls != 1u || seenBeforeLate != 0u)
                                 return;
                             seenBeforeLate = g_csc.calls;
+                            liveAtCheckpoint = ::ga2::g_env.liveCycles;
+                            rt.eeScheduler().accountCycles(handlerCycles);
                             put32(g_csc.id + 0x24u, 1u);
                             put32(g_csc.id + 0x20u, c.expected);
                         });
@@ -349,7 +353,12 @@ namespace tests
             if (c.error)
                 GA2T_CHECK(g_csc.events.back() == 0u && g_csc.message == kData_Str_CscHandlerError_t176);
             if (c.late)
+            {
                 GA2T_CHECK(seenBeforeLate == 1u && get32(frame + 0x20u) == c.expected);
+#ifndef runNative
+                GA2T_CHECK(::ga2::abi::g_lastLiveCycles == liveAtCheckpoint + handlerCycles);
+#endif
+            }
             GA2T_CHECK(g_csc.seenTaken == 0u && g_csc.seenError == 0u);
             GA2T_CHECK(g_csc.seenBlocks == static_cast<uint32_t>(c.blocks) && g_csc.seenExpected == c.expected);
             GA2T_CHECK(g_csc.seenDestination == ((c.destination + 0x000ffc00u) & 0x0fffffffu));

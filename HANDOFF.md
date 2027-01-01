@@ -4,6 +4,12 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## MPEG conversion timing on all five discs
+
+C05274 now uses the measured 184-cycle average, including callees. Its wait loop counts time the scheduler already spent processing DMA interrupts. Without that adjustment the profiled translation used 256 cycles per call. The new late-interrupt regression failed before the fix and passed afterward.
+
+The five paired movie routes covered 343 conversions. All 5,094 scene samples and 133 I/O memory hashes matched. Main memory hashes differed at 36 checkpoints. At the end of each route the only differences were 10 bytes below the main thread's stack pointer. The full suite passed 32,159,430 checks. Lockstep discarded the suspended calls before comparison, so the corruption runs could not validate C05274. Coverage remains unchanged.
+
 ## Gameplay verification wave 353
 
 Eight bonus menu replays on private copies of unlocked saves reproduced their recorded inputs and state traces. Nine sampled calls matched and the controls detected all nine injected errors. All nine function-disc pairs had lacked profile hits. C01151 passed on five discs, C01215 on Zettai and Eigou 2, and C01230 on Mugen 1 and Eigou 2. All three functions now have coverage on every applicable disc.
