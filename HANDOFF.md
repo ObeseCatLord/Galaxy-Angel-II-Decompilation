@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 395
+
+Private settings menu replays queried type information on live objects and tested an immediate return through the scene's virtual table. Two early pilots inserted extra calls inside the function under comparison and were excluded. The corrected observer waited for the outer call to return and rechecked the descriptor's virtual table before making further queries. The assisted calls do not establish normal retail use of those methods. Three groups per disc used one audited reference after matching the inputs, build, observer and initial card state. All 43 comparisons passed on repeat and the verifier detected all 43 injected errors. Timing, thread state, sampled RAM hashes and final RAM matched each reference.
+
+Coverage is 21,892 of 32,393 pairs and 4,901 of 7,380 functions (66.41%).
+76 distinct issues are recorded. Of 10,501 outstanding pairs, 9,612 have
+no profile hit, 751 have incomplete returns, 43 have profile hits and
+95 use host replacements. Private audit SHA-256
+ce1167f1e682b846548ea62963e7276e38f944f31940d2c9475370b485ccef5e
+
 ## Gameplay verification wave 394
 
 Private battle replays called short virtual methods when the game installed a virtual table or dispatched a method on a live object. The observer checked each table entry and restricted calls to immediate returns, constants and simple address calculations. It checked calculated results against the object fields and only followed pointers during an existing virtual call. These assisted calls do not establish that retail gameplay normally selects those slots. All 129 comparisons passed on repeat, all 129 injected errors were detected, and timing, thread state, sampled RAM hashes and final RAM matched the reference with the same observer on all five discs.
@@ -5884,7 +5894,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4894 functions, 68.05% of bytes |
+| Verified on every applicable disc (L1) | 4901 functions, 68.08% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
