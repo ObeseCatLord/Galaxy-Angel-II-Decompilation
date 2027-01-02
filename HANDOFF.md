@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 394
+
+Private battle replays called short virtual methods when the game installed a virtual table or dispatched a method on a live object. The observer checked each table entry and restricted calls to immediate returns, constants and simple address calculations. It checked calculated results against the object fields and only followed pointers during an existing virtual call. These assisted calls do not establish that retail gameplay normally selects those slots. All 129 comparisons passed on repeat, all 129 injected errors were detected, and timing, thread state, sampled RAM hashes and final RAM matched the reference with the same observer on all five discs.
+
+Coverage is 21,859 of 32,393 pairs and 4,894 of 7,380 functions (66.31%).
+76 distinct issues are recorded. Of 10,534 outstanding pairs, 9,645 have
+no profile hit, 751 have incomplete returns, 43 have profile hits and
+95 use host replacements. Private audit SHA-256
+250a4e4b8fb8daf20d99bbe303f56e056291038de14a61fb8d7516fb7ffd1650
+
 ## Gameplay verification wave 393
 
 Private battle scenarios on Mugen 1, Eigou 2 and Zettai exercised Old Crest initialization. The observer queried type information after the game installed a virtual table and checked the name against the disc metadata. These assisted tests do not establish normal retail use of the queries. A Mugen 1 fixture with a texture reference-count assertion was excluded. A separate mission reached the same types without the assertion. Six groups shared three audited references. All 39 comparisons passed on repeat, all 39 injected errors were detected, and timing, thread state, sampled RAM hashes and final RAM matched the corresponding reference.
@@ -5874,7 +5884,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4867 functions, 67.98% of bytes |
+| Verified on every applicable disc (L1) | 4894 functions, 68.05% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
