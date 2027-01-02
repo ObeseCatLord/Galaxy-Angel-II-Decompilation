@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 386
+
+Four private battle shortcuts reached the end of the introductory movie on Zettai, Mugen 1, Mugen 2 and Eigou 1. Each replay completed one C01394 comparison. Eigou 1 also completed one C03212 comparison. All five passed on repeat and detected the injected errors. The four replays matched stock timing, thread state, sampled memory hashes and final memory. Calls that stopped before returning contributed nothing. The Eigou 2 pilot entered the movie scene without reaching C01394 and received no credit.
+
+Coverage is 21,070 of 32,393 pairs and 4,734 of 7,380 functions (64.15%).
+73 distinct issues are recorded. Of 11,323 outstanding pairs, 10,449 have
+no profile hit, 751 have incomplete returns, 28 have profile hits and
+95 use host replacements. Private audit SHA-256
+f60edcccc0084060d6bdec487067ff43aa139fd794f883b2dc053a11bf2768b3
+
 ## Gameplay verification wave 385
 
 Resetting sound options from the in-game menu reached Game_InitializeSceneBytes_C01567 on Mugen 1 and both Eigou discs. The Eigou 2 replay used a private title shortcut. Each disc completed one comparison, repeated it with the same trace and detected the injected error. All three matched stock timing, thread state, sampled RAM hashes and final RAM. The two additional extras-menu probes contributed no verification credit.
