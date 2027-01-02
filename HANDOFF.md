@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 382
+
+Eight replays added 11 pairs and completed eight functions across all applicable discs. All 316 comparisons passed on repeat and detected all 316 injected errors. Two Eigou 2 text routines sampled every hundredth call. The memory-card handler completed one of 1,022 calls. The other 1,021 and two incomplete Mugen 1 calls received no credit. A private shortcut returned Eigou 2 to its title screen before normal chapter play. All replays matched reference timing and thread state. Each sampled text replay had 79 intermediate EE RAM differences. Final differences of 89 and 33 bytes were confined to unused stack space below the stack pointer.
+
+Coverage is 21,055 of 32,393 pairs and 4,729 of 7,380 functions (64.08%).
+72 distinct issues are recorded. Of 11,338 outstanding pairs, 10,458 have
+no profile hit, 760 have incomplete returns, 25 have profile hits and
+95 use host replacements. Private audit SHA-256
+c75e4b7fd2e732f305ccd483256e65fb7c1b69701d976981d46b0fd5e0e8d3e6
+
 ## Gameplay verification wave 381
 
 Sixteen replays added 41 pairs and completed 30 functions across all applicable discs. All 144,791 completed comparisons passed on repeat and detected all injected errors. The two Eigou thumbnail runs excluded 174 incomplete calls. Four Eigou 1 replays used the same private fixture in both builds to request the port's battle skip and signal script completion after the win was recorded. These verify 23 results-screen functions, without establishing an unassisted victory. A skip-only pilot never reached results and received no credit. One assisted replay differed at eight intermediate EE RAM samples. All timing, thread states and final RAM images matched the corresponding reference.
@@ -5754,7 +5764,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4721 functions, 67.10% of bytes |
+| Verified on every applicable disc (L1) | 4729 functions, 67.23% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
