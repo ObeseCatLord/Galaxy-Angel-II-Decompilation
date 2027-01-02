@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 387
+
+A private battle shortcut on Eigou 2 requested movie index 43, absent from the disc's lookup table. A local table entry redirected the request to an existing clip on the same disc for both the stock and comparison runs. This assisted replay checks the movie and selection code only. It does not establish that the unmodified shortcut plays the intended clip. The four functions completed 244 comparisons, passed on repeat and detected all 244 injected errors. Timing, thread state, sampled RAM hashes and final RAM matched stock. Interrupted calls and two incomplete Mugen 1 decoder probes received no credit.
+
+Coverage is 21,074 of 32,393 pairs and 4,738 of 7,380 functions (64.20%).
+73 distinct issues are recorded. Of 11,319 outstanding pairs, 10,445 have
+no profile hit, 751 have incomplete returns, 28 have profile hits and
+95 use host replacements. Private audit SHA-256
+2dbec95a792072f154770ff58ea6a297b01e82e530b0305b2f377c1bbd89b34c
+
 ## Gameplay verification wave 386
 
 Four private battle shortcuts reached the end of the introductory movie on Zettai, Mugen 1, Mugen 2 and Eigou 1. Each replay completed one C01394 comparison. Eigou 1 also completed one C03212 comparison. All five passed on repeat and detected the injected errors. The four replays matched stock timing, thread state, sampled memory hashes and final memory. Calls that stopped before returning contributed nothing. The Eigou 2 pilot entered the movie scene without reaching C01394 and received no credit.
@@ -5804,7 +5814,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4734 functions, 67.33% of bytes |
+| Verified on every applicable disc (L1) | 4738 functions, 67.36% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
