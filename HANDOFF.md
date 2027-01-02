@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 397
+
+During graphics initialization on each disc, a private observer checked the live plugin table and queried six formats per selector. Two early attempts stopped when the dispatcher yielded at a jump table and were excluded. The corrected observer checked the selected address before resuming, validated the returned format and buffer size, and restored the temporary stack word and registers. Only the separately profiled return blocks received credit. Assisted queries do not establish that ordinary play selects these formats. All 65 comparisons passed on repeat, all 65 injected errors were detected, and timing, thread state, sampled memory hashes and final memory matched the references.
+
+Coverage is 22,036 of 32,393 pairs and 4,971 of 7,380 functions (67.36%).
+76 distinct issues are recorded. Of 10,357 outstanding pairs, 9,468 have
+no profile hit, 751 have incomplete returns, 43 have profile hits and
+95 use host replacements. Private audit SHA-256
+479bfad0fd543a577588c72d92370653914c1423355cb1c62f94c0d8e19455ed
+
 ## Gameplay verification wave 396
 
 Private replays used unlocked cards for bonus pages and settings windows and mission overlays for battles. An observer checked live object and dispatch table identities before calling type accessors and short virtual methods. These assisted calls do not establish how often retail play requests them. Twelve groups reused an audited original with the same inputs, observer, build and starting card. All 97 comparisons passed on repeat across 27 groups. The verifier caught all 97 injected errors. Timing, thread state, sampled memory hashes and final memory matched the references.
@@ -5904,7 +5914,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4918 functions, 68.14% of bytes |
+| Verified on every applicable disc (L1) | 4971 functions, 68.16% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
