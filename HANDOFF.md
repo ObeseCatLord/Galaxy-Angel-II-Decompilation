@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 399
+
+During title updates, a private observer used the game's constructors to initialize temporary scene objects on the guest stack. It checked each virtual table before querying type information, calling empty methods or testing the skeleton scene destructor with deletion disabled. The observer restored the stack storage and registers before normal dispatch. These assisted tests cover the methods on initialized objects. They do not demonstrate playthroughs of the corresponding scenes. All 51 comparisons passed on repeat and all 51 injected errors were detected. Timing, thread state, sampled memory hashes and final memory matched the references.
+
+Coverage is 22,162 of 32,393 pairs and 4,999 of 7,380 functions (67.74%).
+76 distinct issues are recorded. Of 10,231 outstanding pairs, 9,341 have
+no profile hit, 751 have incomplete returns, 44 have profile hits and
+95 use host replacements. Private audit SHA-256
+d8f5a8bcaf88d6bcf574cd083e913625c49d9b85cc579669a9b7a79ceebc4876
+
 ## Gameplay verification wave 398
 
 During controller input and title scene dispatch, the private observer identified live objects by their virtual tables and checked the target slot. Disc metadata established the base class relationship. The observer explicitly called 11 controller and four scene base implementations per disc, restricted to immediate returns and constant zero results. These assisted calls exercise methods normally overridden by the derived classes. All 75 comparisons passed on repeat and the verifier detected all 75 injected errors. Timing, thread state, sampled memory hashes and final memory matched the references.
@@ -5924,7 +5934,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4986 functions, 68.16% of bytes |
+| Verified on every applicable disc (L1) | 4999 functions, 68.19% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
