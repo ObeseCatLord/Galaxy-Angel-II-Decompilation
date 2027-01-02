@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 390
+
+A private observer queried the original type accessor when an existing virtual call identified a live object. It checked the dispatch slot and returned class name against the disc metadata. The reference and comparison runs used the same observer. These assisted checks cover type queries and their dependencies. They do not show that retail gameplay normally requests this metadata. Sixteen replays reproduced the same object, dispatch and type records. All 511 comparisons passed on repeat, all 511 injected errors were detected, and the timing, thread state, sampled RAM hashes and final RAM matched the reference. The accepted Eigou 2 runs used the 26 inputs that played before the stop point.
+
+Coverage is 21,439 of 32,393 pairs and 4,793 of 7,380 functions (64.95%).
+76 distinct issues are recorded. Of 10,954 outstanding pairs, 10,065 have
+no profile hit, 751 have incomplete returns, 43 have profile hits and
+95 use host replacements. Private audit SHA-256
+eaf93e0651e6ff73368bdb0b0b179ac979e3d83590d62444a377a8756f4b2f2c
+
 ## Gameplay verification wave 389
 
 A private fixture enlarged the settings scene allocation and selected the original 3D effect test handlers. The missing model and animation paths pointed to a paired icon model and animation on each disc. Both reference and comparison builds used the same fixture. Controller input activated the model. The update and draw routines matched on 1,594 completed calls and on repeat. All 1,594 injected errors were detected. Timing, thread state, sampled RAM hashes and final RAM matched the reference. The draw comparisons cover the idle path. The 168 interrupted draw calls after activation received no credit. This test makes no claim about the original missing effect, retail menu access or the modified factory and constructor.
@@ -5834,7 +5844,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4747 functions, 67.46% of bytes |
+| Verified on every applicable disc (L1) | 4793 functions, 67.65% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
