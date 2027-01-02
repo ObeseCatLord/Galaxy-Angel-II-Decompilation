@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 385
+
+Resetting sound options from the in-game menu reached Game_InitializeSceneBytes_C01567 on Mugen 1 and both Eigou discs. The Eigou 2 replay used a private title shortcut. Each disc completed one comparison, repeated it with the same trace and detected the injected error. All three matched stock timing, thread state, sampled RAM hashes and final RAM. The two additional extras-menu probes contributed no verification credit.
+
+Coverage is 21,065 of 32,393 pairs and 4,734 of 7,380 functions (64.15%).
+73 distinct issues are recorded. Of 11,328 outstanding pairs, 10,451 have
+no profile hit, 756 have incomplete returns, 26 have profile hits and
+95 use host replacements. Private audit SHA-256
+6582f6a6dfc077789ba02055d94549ebfa6c4d616ece270375007a52436cd7dc
+
 ## Gameplay verification wave 384
 
 Two GPU replays completed two interface functions on their last applicable disc. A restored guest revealed the route when a menu input changed from Down to Up. Both GPU replays used the same private title shortcut and chapter-eight save. The caller and callee ran in separate selections. Each completed one comparison, passed on repeat and detected its injected error. Both replays matched stock timing, thread state, sampled RAM hashes and final RAM. The guest supplied only the route. Incomplete memory-card and movie calls received no credit.
@@ -5784,7 +5794,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4733 functions, 67.33% of bytes |
+| Verified on every applicable disc (L1) | 4734 functions, 67.33% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
