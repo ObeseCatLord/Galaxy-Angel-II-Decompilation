@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 392
+
+The private observer queried the original type accessor after a game routine installed a new virtual table in an object. It checked the table and returned class name against the disc metadata. These assisted checks do not establish that retail gameplay normally requests this metadata. Two groups per disc shared a single audited reference with the same observer, game build, mission and inputs. All 135 comparisons passed on repeat and all 135 injected errors were detected. Timing, thread state, sampled RAM hashes and final RAM matched the reference in all ten groups.
+
+Coverage is 21,706 of 32,393 pairs and 4,859 of 7,380 functions (65.84%).
+76 distinct issues are recorded. Of 10,687 outstanding pairs, 9,798 have
+no profile hit, 751 have incomplete returns, 43 have profile hits and
+95 use host replacements. Private audit SHA-256
+4dfea74fbe2cf9a868892bf7145c2f017a5e7d89bb76bf1f7e7b16d9a854e62c
+
 ## Gameplay verification wave 391
 
 A private observer identified live objects from virtual calls and checked the dispatch target and slot before querying the original type accessor. Where a function referred to several strings, the returned class name still had to match the disc's class symbol exactly. These assisted tests cover the queries and their dependencies. They do not establish that retail gameplay normally requests this metadata. All 15 replays reproduced the observed objects and type records. All 139 comparisons passed on repeat and all 139 injected errors were detected. Timing, thread state, sampled RAM hashes and final RAM matched the reference with the same observer.
@@ -5854,7 +5864,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4828 functions, 67.81% of bytes |
+| Verified on every applicable disc (L1) | 4859 functions, 67.94% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
