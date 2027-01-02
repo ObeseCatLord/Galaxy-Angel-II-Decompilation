@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 389
+
+A private fixture enlarged the settings scene allocation and selected the original 3D effect test handlers. The missing model and animation paths pointed to a paired icon model and animation on each disc. Both reference and comparison builds used the same fixture. Controller input activated the model. The update and draw routines matched on 1,594 completed calls and on repeat. All 1,594 injected errors were detected. Timing, thread state, sampled RAM hashes and final RAM matched the reference. The draw comparisons cover the idle path. The 168 interrupted draw calls after activation received no credit. This test makes no claim about the original missing effect, retail menu access or the modified factory and constructor.
+
+Coverage is 21,119 of 32,393 pairs and 4,747 of 7,380 functions (64.32%).
+76 distinct issues are recorded. Of 11,274 outstanding pairs, 10,385 have
+no profile hit, 751 have incomplete returns, 43 have profile hits and
+95 use host replacements. Private audit SHA-256
+50e2fcea2a181bccc2be7b5e76732ca4580af10b670ece69c834ce0007dc3523
+
 ## Gameplay verification wave 388
 
 A private test build redirected the settings constructor to the original material test handlers. Both the reference and comparison runs used this selector and a synthetic three-row list. The test establishes handler behavior under that setup. It does not establish retail menu access or verify the modified constructor. Fifteen replays reproduced 1,145 successful comparisons and detected all 1,145 injected errors. Timing, thread state, sampled RAM hashes and final RAM matched the reference. Three additional routines on Eigou 2 had memory mismatches in the initial tests and remain unverified.
@@ -5824,7 +5834,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4745 functions, 67.43% of bytes |
+| Verified on every applicable disc (L1) | 4747 functions, 67.46% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
