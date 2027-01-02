@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 398
+
+During controller input and title scene dispatch, the private observer identified live objects by their virtual tables and checked the target slot. Disc metadata established the base class relationship. The observer explicitly called 11 controller and four scene base implementations per disc, restricted to immediate returns and constant zero results. These assisted calls exercise methods normally overridden by the derived classes. All 75 comparisons passed on repeat and the verifier detected all 75 injected errors. Timing, thread state, sampled memory hashes and final memory matched the references.
+
+Coverage is 22,111 of 32,393 pairs and 4,986 of 7,380 functions (67.56%).
+76 distinct issues are recorded. Of 10,282 outstanding pairs, 9,393 have
+no profile hit, 751 have incomplete returns, 43 have profile hits and
+95 use host replacements. Private audit SHA-256
+9dd01989b90454a47a30cf1456dd3bed18689412f985209d361b8784ad45e3a9
+
 ## Gameplay verification wave 397
 
 During graphics initialization on each disc, a private observer checked the live plugin table and queried six formats per selector. Two early attempts stopped when the dispatcher yielded at a jump table and were excluded. The corrected observer checked the selected address before resuming, validated the returned format and buffer size, and restored the temporary stack word and registers. Only the separately profiled return blocks received credit. Assisted queries do not establish that ordinary play selects these formats. All 65 comparisons passed on repeat, all 65 injected errors were detected, and timing, thread state, sampled memory hashes and final memory matched the references.
@@ -5914,7 +5924,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4971 functions, 68.16% of bytes |
+| Verified on every applicable disc (L1) | 4986 functions, 68.16% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
