@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 391
+
+A private observer identified live objects from virtual calls and checked the dispatch target and slot before querying the original type accessor. Where a function referred to several strings, the returned class name still had to match the disc's class symbol exactly. These assisted tests cover the queries and their dependencies. They do not establish that retail gameplay normally requests this metadata. All 15 replays reproduced the observed objects and type records. All 139 comparisons passed on repeat and all 139 injected errors were detected. Timing, thread state, sampled RAM hashes and final RAM matched the reference with the same observer.
+
+Coverage is 21,571 of 32,393 pairs and 4,828 of 7,380 functions (65.42%).
+76 distinct issues are recorded. Of 10,822 outstanding pairs, 9,933 have
+no profile hit, 751 have incomplete returns, 43 have profile hits and
+95 use host replacements. Private audit SHA-256
+1e62351337742c03c165230325c7c3dba157c1416d28666223ce9e7f196ad690
+
 ## Gameplay verification wave 390
 
 A private observer queried the original type accessor when an existing virtual call identified a live object. It checked the dispatch slot and returned class name against the disc metadata. The reference and comparison runs used the same observer. These assisted checks cover type queries and their dependencies. They do not show that retail gameplay normally requests this metadata. Sixteen replays reproduced the same object, dispatch and type records. All 511 comparisons passed on repeat, all 511 injected errors were detected, and the timing, thread state, sampled RAM hashes and final RAM matched the reference. The accepted Eigou 2 runs used the 26 inputs that played before the stop point.
@@ -5844,7 +5854,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 4793 functions, 67.65% of bytes |
+| Verified on every applicable disc (L1) | 4828 functions, 67.81% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
