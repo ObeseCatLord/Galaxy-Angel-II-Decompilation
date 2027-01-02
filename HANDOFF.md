@@ -4,6 +4,16 @@ Start here, then `AGENTS.md` (translator rules) and `docs/CONVENTIONS.md` (the f
 file at the end of every session and after every merged wave: state, not history. The progress block below and the
 wave log (`docs/WAVES.md`) are refreshed by the merge script on every merge; the rest is written by the coordinator.
 
+## Gameplay verification wave 401
+
+A private diagnostic compared the active title scene's type with its base type. It used the game's constructors and dispatch tables to test type descriptors and temporary exception objects, then checked cleanup with deletion disabled. These assisted calls initialize type metadata and do not demonstrate a thrown exception during ordinary play. Three groups per disc separated callers from callees and shared an audited original with identical instrumentation and inputs. All 230 comparisons passed on repeat and the verifier detected all 230 injected errors. Timing, thread state, sampled memory hashes and final memory matched the instrumented originals.
+
+Coverage is 22,323 of 32,393 pairs and 5,032 of 7,380 functions (68.18%).
+76 distinct issues are recorded. Of 10,070 outstanding pairs, 9,181 have
+no profile hit, 751 have incomplete returns, 43 have profile hits and
+95 use host replacements. Private audit SHA-256
+d6168dfefc7ed5de78935e3ef190b96ae32c80fa5c0146d8b083a44a7af92f56
+
 ## Gameplay verification wave 400
 
 Private title replays initialized temporary 3D effect and material test scenes through the original constructors. The observer checked type information, an empty method and cleanup with no owned resources and deletion disabled. It checked that the framework retained its previous value and that cleanup restored the base scene table. A separate Eigou 1 replay checked the disc-change constructor observed in the prior batch. These assisted calls do not establish normal access to the test scenes or verify a disc swap. All 26 comparisons passed on repeat and the verifier detected all 26 injected errors. Timing, thread state, sampled memory hashes and final memory matched the references.
@@ -5944,7 +5954,7 @@ a gameplay pass on every disc containing the function.
 |---|---|
 | Native functions | 7380 of 7380 (100.00%) |
 | Native code bytes | 100.00% |
-| Verified on every applicable disc (L1) | 5005 functions, 68.21% of bytes |
+| Verified on every applicable disc (L1) | 5032 functions, 68.30% of bytes |
 | Last merged wave | w156 (save initialization, event registers and leader targeting), 2026-12-28 |
 <!-- progress:end -->
 
